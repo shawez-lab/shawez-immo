@@ -1,0 +1,793 @@
+{
+ "jour": "2026-11-28-1635",
+ "biens": [
+  {
+   "ref": "520",
+   "src": "assets/biens/520/video.mp4",
+   "mot": "CHEVIGNY",
+   "nom": "t3-chevigny-terrasse",
+   "versions": [
+    {
+     "id": "v1",
+     "instagram": true,
+     "style": "chiffre_choc",
+     "accroche": "200 000 €,|terrasse, jardin|et garage",
+     "plans": [
+      [
+       19.25,
+       20.25,
+       1
+      ],
+      [
+       13.45,
+       14.35,
+       1
+      ],
+      [
+       14.4,
+       15.3,
+       1
+      ],
+      [
+       21.25,
+       22.2,
+       1,
+       "Jardin plein ouest"
+      ],
+      [
+       17.35,
+       18.25,
+       1
+      ],
+      [
+       18.3,
+       19.2,
+       1
+      ],
+      [
+       22.25,
+       23.25,
+       1
+      ],
+      [
+       15.35,
+       16.3,
+       1
+      ],
+      [
+       16.4,
+       17.3,
+       1
+      ],
+      [
+       20.3,
+       21.2,
+       1
+      ],
+      [
+       23.3,
+       26.3,
+       1
+      ]
+     ],
+     "legende": "À Chevigny-Saint-Sauveur, un T3 de 61,49 m² avec terrasse, jardin privatif orienté ouest et grand garage fermé en sous-sol, pour 200 000 €.\n\nCommente CHEVIGNY et je t’envoie la visite complète en privé 📩\n\n#chevignysaintsauveur #t3avecjardin #garageferme #appartementdijon #immobiliercotedor"
+    },
+    {
+     "id": "v2",
+     "instagram": false,
+     "style": "question",
+     "accroche": "Plus de 25 m²|pour recevoir,|tu dis oui ?",
+     "plans": [
+      [
+       13.45,
+       14.35,
+       1
+      ],
+      [
+       14.4,
+       15.3,
+       1,
+       "Cuisine ouverte"
+      ],
+      [
+       16.4,
+       17.3,
+       1
+      ],
+      [
+       19.25,
+       20.25,
+       1
+      ],
+      [
+       17.35,
+       18.25,
+       1
+      ],
+      [
+       18.3,
+       19.2,
+       1
+      ],
+      [
+       25.35,
+       26.3,
+       1
+      ],
+      [
+       23.3,
+       24.25,
+       1
+      ],
+      [
+       24.35,
+       25.3,
+       1
+      ],
+      [
+       15.35,
+       16.3,
+       1
+      ],
+      [
+       20.3,
+       23.25,
+       1
+      ]
+     ],
+     "legende": "Une pièce de vie lumineuse de plus de 25 m², cuisine ouverte, et la terrasse juste derrière. Tu invites qui en premier ?\n\nCommente CHEVIGNY et je t’envoie la visite complète en privé 📩\n\n#piecedevie #cuisineouverte #recevoir #t3lumineux #dijonmetropole"
+    },
+    {
+     "id": "v3",
+     "instagram": false,
+     "style": "revelation",
+     "accroche": "Rez-de-chaussée ?|Attends de voir|le jardin",
+     "plans": [
+      [
+       17.35,
+       18.25,
+       1
+      ],
+      [
+       13.45,
+       14.35,
+       1
+      ],
+      [
+       23.3,
+       24.25,
+       1
+      ],
+      [
+       14.4,
+       15.3,
+       1
+      ],
+      [
+       15.35,
+       16.3,
+       1
+      ],
+      [
+       18.3,
+       19.2,
+       1,
+       "Salle de bains"
+      ],
+      [
+       24.35,
+       25.3,
+       1
+      ],
+      [
+       25.35,
+       26.3,
+       1
+      ],
+      [
+       22.25,
+       23.25,
+       1
+      ],
+      [
+       16.4,
+       17.3,
+       1
+      ],
+      [
+       19.25,
+       22.2,
+       1
+      ]
+     ],
+     "legende": "Tu crois qu’un rez-de-chaussée, c’est sombre ? Celui-ci ouvre sur une terrasse et un jardin privatif plein ouest.\n\nCommente CHEVIGNY et je t’envoie la visite complète en privé 📩\n\n#rezdejardin #jardinprivatif #terrasseouest #vieexterieure #chevigny"
+    },
+    {
+     "id": "v4",
+     "instagram": false,
+     "style": "autre",
+     "accroche": "Ton garage fermé|t’attend au sous-sol",
+     "plans": [
+      [
+       22.25,
+       23.25,
+       1
+      ],
+      [
+       21.25,
+       22.2,
+       1
+      ],
+      [
+       13.45,
+       14.35,
+       1,
+       "Résidence de 2013"
+      ],
+      [
+       24.35,
+       25.3,
+       1
+      ],
+      [
+       16.4,
+       17.3,
+       1
+      ],
+      [
+       14.4,
+       15.3,
+       1
+      ],
+      [
+       23.3,
+       24.25,
+       1
+      ],
+      [
+       15.35,
+       16.3,
+       1
+      ],
+      [
+       25.35,
+       26.3,
+       1
+      ],
+      [
+       20.3,
+       21.2,
+       1
+      ],
+      [
+       17.35,
+       20.25,
+       1
+      ]
+     ],
+     "legende": "Plus besoin de tourner pour te garer : un grand garage individuel fermé en sous-sol, aux normes PMR, avec ce T3 de deux chambres.\n\nCommente CHEVIGNY et je t’envoie la visite complète en privé 📩\n\n#garage #residencerecente #deuxchambres #premierachat #cotedorimmobilier"
+    }
+   ]
+  },
+  {
+   "ref": "483",
+   "src": "assets/biens/483/video.mp4",
+   "mot": "LOFT",
+   "nom": "loft-sauna-dijon",
+   "versions": [
+    {
+     "id": "v1",
+     "instagram": true,
+     "style": "chiffre_choc",
+     "accroche": "42 m²,|un sauna|et un jacuzzi",
+     "plans": [
+      [
+       19.6,
+       21.2,
+       1
+      ],
+      [
+       24.0,
+       25.6,
+       1,
+       "Jacuzzi balnéo"
+      ],
+      [
+       22.7,
+       23.9,
+       1
+      ],
+      [
+       15.7,
+       17.2,
+       1
+      ],
+      [
+       8.0,
+       9.3,
+       1
+      ],
+      [
+       28.0,
+       29.6,
+       1,
+       "Douche à l’italienne"
+      ],
+      [
+       12.2,
+       13.6,
+       1
+      ],
+      [
+       31.9,
+       34.7,
+       1
+      ]
+     ],
+     "legende": "42 m² en plein cœur historique de Dijon, avec sauna, jacuzzi balnéo et cheminée d’ambiance. Prix : 178 500 €.\n\nCommente LOFT et je t’envoie la visite complète en privé 📩\n\n#loftdijon #sauna #jacuzzi #coeurhistorique #biendexception"
+    },
+    {
+     "id": "v2",
+     "instagram": false,
+     "style": "question",
+     "accroche": "Ton week-end spa,|sans quitter Dijon ?",
+     "plans": [
+      [
+       26.15,
+       27.9,
+       1
+      ],
+      [
+       18.4,
+       19.55,
+       1,
+       "Cheminée d’ambiance"
+      ],
+      [
+       15.7,
+       17.4,
+       1
+      ],
+      [
+       3.85,
+       5.0,
+       1
+      ],
+      [
+       9.3,
+       10.45,
+       1
+      ],
+      [
+       29.7,
+       31.3,
+       1
+      ],
+      [
+       13.65,
+       15.65,
+       1
+      ],
+      [
+       19.6,
+       22.7,
+       1
+      ]
+     ],
+     "legende": "Sauna, jacuzzi, coin nuit cosy : un vrai loft-spa à pied des restaurants et des monuments. Tu y emmènes qui ?\n\nCommente LOFT et je t’envoie la visite complète en privé 📩\n\n#weekendspa #escapade #loftspa #dijon #sortiradijon"
+    },
+    {
+     "id": "v3",
+     "instagram": false,
+     "style": "business",
+     "accroche": "Clé en main,|déco et équipements|inclus",
+     "plans": [
+      [
+       9.3,
+       10.45,
+       1
+      ],
+      [
+       7.85,
+       9.3,
+       1,
+       "Location courte durée"
+      ],
+      [
+       11.1,
+       12.2,
+       1
+      ],
+      [
+       24.0,
+       25.6,
+       1
+      ],
+      [
+       2.0,
+       3.8,
+       1
+      ],
+      [
+       27.95,
+       29.65,
+       1
+      ],
+      [
+       22.7,
+       23.9,
+       1
+      ],
+      [
+       5.0,
+       7.8,
+       1
+      ]
+     ],
+     "legende": "Déjà exploité en location courte durée avec un fort taux de remplissage, décoration et équipements inclus : tu reprends une activité qui tourne.\n\nCommente LOFT et je t’envoie la visite complète en privé 📩\n\n#investissementlocatif #courteduree #cleenmain #rendement #investirdijon"
+    },
+    {
+     "id": "v4",
+     "instagram": false,
+     "style": "lieu_exception",
+     "accroche": "Un loft-spa|en plein cœur|historique de Dijon",
+     "plans": [
+      [
+       31.9,
+       33.6,
+       1
+      ],
+      [
+       12.2,
+       13.6,
+       1
+      ],
+      [
+       19.6,
+       21.0,
+       1,
+       "Sauna"
+      ],
+      [
+       15.7,
+       17.2,
+       1
+      ],
+      [
+       23.9,
+       25.4,
+       1,
+       "Jacuzzi"
+      ],
+      [
+       29.7,
+       31.2,
+       1
+      ],
+      [
+       3.85,
+       5.0,
+       1
+      ],
+      [
+       26.15,
+       29.6,
+       1
+      ]
+     ],
+     "legende": "Pierres apparentes, belle hauteur sous plafond, salle d’eau en marbre : un loft rare au cœur historique de Dijon.\n\nCommente LOFT et je t’envoie la visite complète en privé 📩\n\n#loftdexception #pierresapparentes #dijoncentre #piedaterre #immobilierdeluxe"
+    }
+   ]
+  },
+  {
+   "ref": "461",
+   "src": "assets/biens/461/video.mp4",
+   "mot": "MARRAKECH",
+   "nom": "studio-marrakech-dijon",
+   "versions": [
+    {
+     "id": "v1",
+     "instagram": true,
+     "style": "chiffre_choc",
+     "accroche": "129 000 €|et une baignoire|balnéo",
+     "plans": [
+      [
+       13.0,
+       14.6,
+       1
+      ],
+      [
+       3.5,
+       5.0,
+       1
+      ],
+      [
+       8.5,
+       10.0,
+       1
+      ],
+      [
+       14.6,
+       15.8,
+       1,
+       "Balnéothérapie"
+      ],
+      [
+       1.0,
+       2.6,
+       1
+      ],
+      [
+       22.0,
+       23.6,
+       1
+      ],
+      [
+       18.0,
+       19.5,
+       1
+      ],
+      [
+       29.0,
+       32.0,
+       1
+      ]
+     ],
+     "legende": "Un studio de 19,15 m² rénové par un architecte, avec baignoire balnéothérapie et rétroprojecteur, pour 129 000 €.\n\nCommente MARRAKECH et je t’envoie la visite complète en privé 📩\n\n#studiodijon #balneo #renovationarchitecte #premierachat #studiodexception"
+    },
+    {
+     "id": "v2",
+     "instagram": false,
+     "style": "autre",
+     "accroche": "Marrakech,|à deux pas|du parc Darcy",
+     "plans": [
+      [
+       0.0,
+       1.6,
+       1
+      ],
+      [
+       4.0,
+       5.6,
+       1
+      ],
+      [
+       17.0,
+       18.6,
+       1
+      ],
+      [
+       9.0,
+       10.5,
+       1,
+       "Rétroprojecteur"
+      ],
+      [
+       13.2,
+       14.8,
+       1
+      ],
+      [
+       24.0,
+       25.6,
+       1
+      ],
+      [
+       19.5,
+       21.0,
+       1
+      ],
+      [
+       30.0,
+       33.0,
+       1
+      ]
+     ],
+     "legende": "Une inspiration Marrakech au calme d’une cour intérieure, à deux pas du parc Darcy et du centre-ville.\n\nCommente MARRAKECH et je t’envoie la visite complète en privé 📩\n\n#inspirationmarrakech #parcdarcy #dijoncentreville #decoration #pieddaterre"
+    },
+    {
+     "id": "v3",
+     "instagram": false,
+     "style": "question",
+     "accroche": "Rétroprojecteur ou balnéo,|tu commences|par quoi ?",
+     "plans": [
+      [
+       8.5,
+       10.2,
+       1
+      ],
+      [
+       13.5,
+       15.2,
+       1
+      ],
+      [
+       2.0,
+       3.5,
+       1,
+       "Kitchenette sur mesure"
+      ],
+      [
+       5.5,
+       7.0,
+       1
+      ],
+      [
+       22.5,
+       24.0,
+       1
+      ],
+      [
+       17.5,
+       19.0,
+       1
+      ],
+      [
+       0.5,
+       1.8,
+       1
+      ],
+      [
+       27.5,
+       30.5,
+       1
+      ]
+     ],
+     "legende": "Soirée film au rétroprojecteur ou bain balnéo : dans ce studio, tu n’as pas à choisir.\n\nCommente MARRAKECH et je t’envoie la visite complète en privé 📩\n\n#soireecinema #bainbalneo #cocooning #studiorenove #vieadijon"
+    },
+    {
+     "id": "v4",
+     "instagram": false,
+     "style": "autre",
+     "accroche": "Une cour intérieure|où personne|ne te voit",
+     "plans": [
+      [
+       0.0,
+       1.6,
+       1
+      ],
+      [
+       22.0,
+       23.6,
+       1,
+       "Coin extérieur"
+      ],
+      [
+       25.0,
+       26.6,
+       1
+      ],
+      [
+       6.0,
+       7.6,
+       1
+      ],
+      [
+       11.0,
+       12.5,
+       1
+      ],
+      [
+       14.0,
+       15.5,
+       1
+      ],
+      [
+       19.0,
+       20.5,
+       1
+      ],
+      [
+       2.5,
+       4.0,
+       1
+      ],
+      [
+       29.5,
+       32.5,
+       1
+      ]
+     ],
+     "legende": "Niché au calme d’une cour intérieure, à l’abri des regards, avec un petit coin extérieur. Syndic bénévole et faibles charges.\n\nCommente MARRAKECH et je t’envoie la visite complète en privé 📩\n\n#courinterieure #calme #faiblescharges #investissementdijon #studiocalme"
+    }
+   ]
+  },
+  {
+   "ref": "481",
+   "src": "assets/biens/481/video.mp4",
+   "mot": "ETUDIANT",
+   "nom": "t2-etudiant-dijon",
+   "mode": "photos",
+   "versions": [
+    {
+     "id": "v1",
+     "instagram": true,
+     "style": "chiffre_choc",
+     "accroche": "Moins de 70 000 €|pour un T2 à Dijon",
+     "photos": [
+      12,
+      9,
+      4,
+      10,
+      3,
+      2
+     ],
+     "lignes": [
+      "Chambre séparée",
+      "",
+      "Salle d’eau",
+      "Salle de sport",
+      ""
+     ],
+     "legende": "Un T2 de 28,66 m² avec chambre séparée, en résidence étudiante à Dijon, à 66 900 €. Il est déjà loué.\n\nCommente ETUDIANT et je t’envoie la visite complète en privé 📩\n\n#t2dijon #petitbudget #investissementlocatif #residenceetudiante #immobilierdijon"
+    },
+    {
+     "id": "v2",
+     "instagram": false,
+     "style": "business",
+     "accroche": "Ton locataire|est déjà là",
+     "photos": [
+      8,
+      7,
+      2,
+      12,
+      11,
+      5
+     ],
+     "lignes": [
+      "329 € par mois",
+      "Salle de détente",
+      "",
+      "",
+      ""
+     ],
+     "legende": "Pas de visite, pas de dossier à trier : le logement est déjà loué, 329 € versés chaque mois au propriétaire.\n\nCommente ETUDIANT et je t’envoie la visite complète en privé 📩\n\n#revenuspassifs #dejaloue #loyer #investisseur #rentabilite"
+    },
+    {
+     "id": "v3",
+     "instagram": false,
+     "style": "question",
+     "accroche": "Un hôtel ?|Non, ta résidence|étudiante",
+     "photos": [
+      3,
+      2,
+      6,
+      9,
+      10,
+      4
+     ],
+     "lignes": [
+      "Salle de détente",
+      "",
+      "Chambre séparée",
+      "",
+      ""
+     ],
+     "legende": "Wi-Fi, accueil, salle de sport, coach sportif, baby-foot, cuisine partagée : la résidence inclut tout ça. Tu t’attendais à ça ?\n\nCommente ETUDIANT et je t’envoie la visite complète en privé 📩\n\n#servicesinclus #salledesport #vieetudiante #dijonetudiant #placement"
+    },
+    {
+     "id": "v4",
+     "instagram": false,
+     "style": "question",
+     "accroche": "Ton enfant|étudie à Dijon ?",
+     "photos": [
+      9,
+      10,
+      2,
+      3,
+      4,
+      12
+     ],
+     "lignes": [
+      "Salle d’eau",
+      "Salle de détente",
+      "Salle de sport",
+      "",
+      ""
+     ],
+     "legende": "Un T2 fonctionnel avec chambre séparée, salle d’eau et services de résidence, pensé pour la vie étudiante à Dijon.\n\nCommente ETUDIANT et je t’envoie la visite complète en privé 📩\n\n#etudiantdijon #logementetudiant #parents #t2meuble #rentreeetudiante"
+    }
+   ]
+  }
+ ]
+}
