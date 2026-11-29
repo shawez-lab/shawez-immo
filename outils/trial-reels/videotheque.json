@@ -1,0 +1,391 @@
+{
+ "_lisezmoi": "Vidéothèque de reprise : les vidéos de Shawez qu'on a le droit de reprendre telles quelles ou en nouveaux styles, sur tous les réseaux. Tri fait le 27/11/2026 en regardant chaque fichier image par image (planches de 8 à 24 images par vidéo) et la grille des 165 Reels du compte. Ce fichier est public (il est servi avec le site) : jamais de nom de client, jamais d'adresse, jamais la raison commerciale d'une mise à l'écart. Une vidéo qui n'est pas dans « pretes » ne sort pas.",
+ "maj": "2026-11-27",
+ "regles": [
+  "Le bien est en vente aujourd'hui dans annonces.json (ou c'est un conseil sans bien).",
+  "Le prix écrit ou dit dans la vidéo est le prix du jour, à l'euro près. Sinon la vidéo est écartée, on ne la retouche pas.",
+  "Aucun nom de rue, aucun prénom ni nom d'une autre personne à l'écran.",
+  "Shawez est à l'image.",
+  "Fichier source en 1080x1920 au minimum. Les petites vidéos du mur du site (v1.mp4 à v47.mp4, 640 ou 720 de large) ne servent jamais de source.",
+  "Pas de diaporama de photos (dossiers avec diaporama.json).",
+  "La musique collée dans un fichier venu d'Instagram ne part jamais sur un autre réseau : on coupe le son et on met un son de la plateforme.",
+  "Une vidéo où Shawez parle a besoin de son fichier avec le son. Les video.mp4 sans piste son du site ne suffisent pas.",
+  "Instagram : Trial Reels uniquement. Jamais de Reel normal."
+ ],
+ "familles": {
+  "course": "Shawez entre et traverse le bien d'un seul mouvement au grand angle, musique, peu ou pas de texte, parfois le prix en très gros dès la première image.",
+  "parole": "Shawez parle face caméra, avec un chiffre fort à l'écran.",
+  "sketch": "Une petite scène jouée dans le bien."
+ },
+ "pretes": [
+  {
+   "cle": "beaune-course",
+   "ref": "527",
+   "famille": "course",
+   "duree_s": 85,
+   "prix_ecran": "2 500 000 €",
+   "prix_du_jour": 2500000,
+   "reel": "Dew_FiqtKYj",
+   "vues_reel": 23100,
+   "definition": "1080x1920",
+   "fichier_depot": "assets/biens/527/video-hd.mp4",
+   "fichier_mac": "~/TrialReels-Studio/inputs/Dew_FiqtKYj.mp4",
+   "note": "Le fichier du Mac (52 Mo) est le meilleur. Le Reel DexSMiOtwA5 (19 000 vues) est la même vidéo coupée à 44 s : on la refait depuis celui-ci."
+  },
+  {
+   "cle": "chateau-visite",
+   "ref": "438",
+   "famille": "course",
+   "duree_s": 30,
+   "prix_ecran": null,
+   "prix_du_jour": 1600000,
+   "reel": null,
+   "definition": "1080x1920",
+   "fichier_depot": "assets/biens/438/video-hd.mp4",
+   "fichier_mac": "~/TrialReels-Studio/work/masters-20261106/438-video-hd.mp4",
+   "note": "Drone, entrée par la grande porte, escalier, cuisine. Aucun texte à l'écran."
+  },
+  {
+   "cle": "chateau-3-pieces-paris",
+   "ref": "438",
+   "famille": "course",
+   "duree_s": 49,
+   "prix_ecran": "1 600 000 €",
+   "prix_du_jour": 1600000,
+   "reel": "DaTD9fkIVvM",
+   "vues_reel": 20200,
+   "definition": "1440x2560",
+   "fichier_depot": null,
+   "fichier_mac": "~/TrialReels-Studio/inputs/DaTD9fkIVvM.mp4",
+   "note": "Publiée d'abord par le compte de l'agence. Elle ne sert pas aux fiches du site (pas de mot-clé)."
+  },
+  {
+   "cle": "studio-marrakech",
+   "ref": "461",
+   "famille": "course",
+   "duree_s": 35,
+   "prix_ecran": null,
+   "prix_du_jour": 129000,
+   "reel": null,
+   "definition": "1080x1920",
+   "fichier_depot": "assets/biens/461/video-hd.mp4",
+   "fichier_mac": "~/TrialReels-Studio/work/masters-20261106/461-video-hd.mp4",
+   "note": "Costume rose, il entre par la porte. Aucun texte à l'écran."
+  },
+  {
+   "cle": "studio-bali",
+   "ref": "461BALI",
+   "famille": "course",
+   "duree_s": 40,
+   "prix_ecran": null,
+   "prix_du_jour": 129000,
+   "reel": null,
+   "definition": "1080x1920",
+   "fichier_depot": "assets/biens/461BALI/video-hd.mp4",
+   "fichier_mac": "~/TrialReels-Studio/work/masters-20261106/461BALI-video-hd.mp4",
+   "note": "Il se filme dans le miroir rond. Aucun texte à l'écran."
+  },
+  {
+   "cle": "loft-sauna",
+   "ref": "483",
+   "famille": "course",
+   "duree_s": 35,
+   "prix_ecran": null,
+   "prix_du_jour": 178500,
+   "reel": null,
+   "definition": "1080x1920",
+   "fichier_depot": "assets/biens/483/video-hd.mp4",
+   "fichier_mac": "~/TrialReels-Studio/work/masters-20261106/483-video-hd.mp4",
+   "note": "Cuisine verte, sauna, jacuzzi. Aucun texte à l'écran."
+  },
+  {
+   "cle": "t4-deux-balcons",
+   "ref": "519",
+   "famille": "course",
+   "duree_s": 40,
+   "prix_ecran": null,
+   "prix_du_jour": 139000,
+   "reel": "Del8q6GtmLp",
+   "vues_reel": 3132,
+   "definition": "1080x1920",
+   "fichier_depot": "assets/biens/519/video-hd.mp4",
+   "fichier_mac": "~/TrialReels-Studio/inputs/Del8q6GtmLp.mp4",
+   "note": "Texte à l'écran : « 1 appart. 2 balcons. Tu choisis lequel ? ». Ni prix ni rue."
+  },
+  {
+   "cle": "neuilly-cuisine-cachee",
+   "ref": "525",
+   "famille": "sketch",
+   "duree_s": 20,
+   "prix_ecran": null,
+   "prix_du_jour": 419000,
+   "reel": "De_2l5lNFiG",
+   "vues_reel": 5271,
+   "definition": "1080x1920",
+   "fichier_depot": null,
+   "fichier_mac": "~/TrialReels-Studio/inputs/De_2l5lNFiG.mp4",
+   "note": "Aucun prix à l'écran."
+  },
+  {
+   "cle": "chevigny-200000",
+   "ref": "520",
+   "famille": "parole",
+   "duree_s": 34,
+   "prix_ecran": "200 000 €",
+   "prix_du_jour": 200000,
+   "reel": "Del2B4OtNOJ",
+   "vues_reel": 3117,
+   "definition": "1080x1920",
+   "fichier_depot": "assets/biens/520/video-hd.mp4",
+   "fichier_mac": "~/TrialReels-Studio/inputs/Del2B4OtNOJ.mp4",
+   "note": "Il parle : garder son fichier avec le son."
+  }
+ ],
+ "a_recuperer": [
+  {
+   "cle": "tabac-course",
+   "ref": "tabac-521",
+   "famille": "course",
+   "duree_s": 43,
+   "reel": "DeoO_6ft7lS",
+   "vues_reel": 56100,
+   "manque": "aucun fichier"
+  },
+  {
+   "cle": "sci-en-voiture",
+   "ref": null,
+   "famille": "parole",
+   "duree_s": 67,
+   "reel": "Ddq3KiaNlac",
+   "vues_reel": 61900,
+   "manque": "le fichier assets/biens/425/video.mp4 est la bonne vidéo mais sans le son"
+  },
+  {
+   "cle": "neuilly-course-419000",
+   "ref": "525",
+   "famille": "course",
+   "duree_s": 47,
+   "reel": "DgAdFLZoYWS",
+   "vues_reel": 4817,
+   "manque": "aucun fichier ; remplace la course à l'ancien prix"
+  },
+  {
+   "cle": "chevigny-course-1",
+   "ref": "520",
+   "famille": "course",
+   "reel": "Deb6gfONsBI",
+   "vues_reel": 6466,
+   "manque": "aucun fichier"
+  },
+  {
+   "cle": "chevigny-course-2",
+   "ref": "520",
+   "famille": "course",
+   "reel": "DecRdsBtZE-",
+   "vues_reel": 6111,
+   "manque": "aucun fichier"
+  },
+  {
+   "cle": "corcelles-course",
+   "ref": null,
+   "famille": "course",
+   "duree_s": 90,
+   "reel": "DgAzgPKRHkV",
+   "vues_reel": 5379,
+   "manque": "aucun fichier ; prix à l'écran 990 000 € à confirmer avant reprise"
+  },
+  {
+   "cle": "corcelles-2",
+   "ref": null,
+   "famille": "parole",
+   "reel": "Df2qrvgxP_T",
+   "vues_reel": 4528,
+   "manque": "aucun fichier"
+  },
+  {
+   "cle": "chateau-1-6-million",
+   "ref": "438",
+   "famille": "parole",
+   "reel": "DV8exL8iG8q",
+   "vues_reel": 4201,
+   "manque": "aucun fichier"
+  }
+ ],
+ "a_verifier": [
+  {
+   "ref": "403",
+   "fichier_depot": "assets/biens/403/video.mp4",
+   "duree_s": 12,
+   "point": "Le texte dit « il reste 15 terrains » : nombre à confirmer. Fichier sans le son alors qu'il parle."
+  },
+  {
+   "ref": "513",
+   "fichier_depot": "assets/biens/513/video.mp4",
+   "duree_s": 47,
+   "point": "Un prénom apparaît à l'écran. Fichier sans le son alors qu'il parle."
+  },
+  {
+   "ref": "469",
+   "fichier_depot": "assets/biens/Mandat/video-hd.mp4",
+   "duree_s": 30,
+   "point": "Même maison que l'ancienne référence « Mandat ». Intérieur daté : second choix pour une sortie haut de gamme."
+  },
+  {
+   "ref": "431",
+   "fichier_depot": "assets/biens/431/video.mp4",
+   "duree_s": 41,
+   "point": "Le prix dit dans la vidéo (55 000 €) n'est pas le prix du jour (52 500 €). Fichier sans le son."
+  },
+  {
+   "reel": "DdJjownN3eZ",
+   "vues_reel": 4034,
+   "point": "Contenu à regarder avant de décider."
+  },
+  {
+   "reel": "DaZEoi2JQJp",
+   "vues_reel": 6191,
+   "point": "Studio Marrakech : vérifier si c'est le même montage que assets/biens/461."
+  },
+  {
+   "reel": "DcmAYGDN_sX",
+   "vues_reel": 5774,
+   "point": "T3 annoncé à 149 000 € à l'écran : retrouver de quel bien il s'agit et comparer au prix du jour avant toute reprise."
+  }
+ ],
+ "ecartees": [
+  {
+   "reel": "De96mNoN1jl",
+   "ref": "525",
+   "vues_reel": 61100,
+   "raison": "prix à l'écran 450 000 €, prix du jour 419 000 €",
+   "fichiers": [
+    "assets/biens/525/video.mp4",
+    "assets/biens/525/video-hd.mp4",
+    "~/TrialReels-Studio/inputs/De96mNoN1jl.mp4"
+   ]
+  },
+  {
+   "reel": "DfAaiCyopTy",
+   "ref": "525",
+   "raison": "version publiée par le compte de l'agence"
+  },
+  {
+   "reel": "DeueJVbNGWw",
+   "ref": "529",
+   "vues_reel": 10300,
+   "raison": "prix à l'écran 350 000 €, prix du jour 329 000 €"
+  },
+  {
+   "reel": "Dej6eibNLq9",
+   "ref": "519",
+   "vues_reel": 6269,
+   "raison": "nom de rue à l'écran"
+  },
+  {
+   "ref": "415",
+   "raison": "d'autres personnes à l'image, dont des enfants"
+  },
+  {
+   "ref": "441",
+   "raison": "déjà exclue dans choisir.py"
+  },
+  {
+   "ref": "506",
+   "raison": "pas un dossier de Shawez"
+  },
+  {
+   "reels": [
+    "Dd4nwiGRg_F",
+    "DdWpzIpt2DH"
+   ],
+   "raison": "pas un dossier de Shawez"
+  },
+  {
+   "refs": [
+    "394",
+    "501"
+   ],
+   "raison": "sous offre"
+  },
+  {
+   "refs": [
+    "452IMMEUBLE",
+    "494",
+    "504",
+    "508",
+    "512"
+   ],
+   "raison": "retirées de la vente"
+  },
+  {
+   "reels": [
+    "Dcg36QqtKxc",
+    "Dd_U4J3IcY-",
+    "DasoBSjocVH",
+    "DdB3MzWNjuh",
+    "DbWCyOfoi2F"
+   ],
+   "raison": "statut du bien à vérifier"
+  },
+  {
+   "reels": [
+    "DdbwSTfsN24",
+    "De2Dw9oleZS",
+    "DfeffbpzkSK"
+   ],
+   "raison": "vidéos d'autres comptes, publiées en collaboration"
+  },
+  {
+   "refs": [
+    "394",
+    "446",
+    "481",
+    "494",
+    "507",
+    "509",
+    "529",
+    "Combottes"
+   ],
+   "raison": "diaporamas de photos"
+  },
+  {
+   "reels": [
+    "Dd9YFnco13e",
+    "DbELNGFNq-g",
+    "DeFDrEIo5Ua",
+    "DeCtfnPuIiR",
+    "DfCVO2rNZfE",
+    "Da27gBioe2D",
+    "DewpwRsNtQL",
+    "Dd8dR5Lq5ux",
+    "DehcnqTNELn",
+    "DadtOutoiBN",
+    "DcJkUI4tBz4",
+    "DWR3XklDIzf",
+    "DeobYVVtEmq"
+   ],
+   "raison": "pas une vidéo de bien (extraits de podcast et divers)"
+  }
+ ],
+ "biens_en_vente_sans_video": {
+  "refs": [
+   "530",
+   "534",
+   "533",
+   "510",
+   "474",
+   "349A"
+  ],
+  "note": "Plus deux terrains. 349A n'a qu'un diaporama (ancienne référence Combottes)."
+ },
+ "compte": {
+  "pretes": 9,
+  "a_recuperer": 8,
+  "a_verifier": 7
+ },
+ "a_faire": [
+  "Récupérer les 8 fichiers de « a_recuperer » seulement après le oui de Shawez (8 fichiers, environ 200 Mo, depuis son compte Instagram vers ~/TrialReels-Studio/inputs).",
+  "Tant que la course de Neuilly au prix de 419 000 € n'est pas là, ne monter aucune version depuis assets/biens/525/video*.mp4.",
+  "Le dossier du Bureau « GRAVELIN IMMO - Médias site » (42 vidéos de Shawez) n'est plus à sa place depuis le 27/11 au soir : la suite du stock est là."
+ ]
+}
