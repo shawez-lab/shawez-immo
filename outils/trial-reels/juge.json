@@ -1,5 +1,5 @@
 {
- "maj": "2026-11-28T06:52",
+ "maj": "2026-11-29T06:51",
  "regles": {
   "fenetre": "Trial Reels publiés depuis 14 jours, jugés 24 h après publication",
   "gagnant": "au moins 3 fois la médiane du réseau (plancher 30 vues sur Instagram), ou au moins 2 réactions",
@@ -12,25 +12,25 @@
   "mediane_vues": 0,
   "gagnant_des": 30,
   "perdant_sous": 0,
-  "versions_jugees": 124,
+  "versions_jugees": 122,
   "versions_en_cours": 0,
   "par_reseau": {
    "instagram": {
     "mediane_vues": 0,
     "gagnant_des": 30,
     "perdant_sous": 0,
-    "versions_mesurees": 124
+    "versions_mesurees": 122
    },
    "tiktok": {
-    "mediane_vues": 59,
-    "gagnant_des": 177,
-    "perdant_sous": 29,
+    "mediane_vues": 61,
+    "gagnant_des": 183,
+    "perdant_sous": 30,
     "versions_mesurees": 33
    },
    "youtube": {
-    "mediane_vues": 104,
-    "gagnant_des": 313,
-    "perdant_sous": 52,
+    "mediane_vues": 106,
+    "gagnant_des": 319,
+    "perdant_sous": 53,
     "versions_mesurees": 44
    },
    "facebook": {
@@ -115,7 +115,7 @@
    "mediane_vues": 0,
    "meilleure": {
     "id": "TR-1911-501-v4",
-    "vues": 1050
+    "vues": 1052
    }
   },
   "lieu_exception": {
@@ -139,7 +139,7 @@
    "mediane_vues": 0,
    "meilleure": {
     "id": "TR-1811-525-x",
-    "vues": 523
+    "vues": 525
    }
   },
   "defi_1pourcent": {
@@ -151,7 +151,7 @@
    "mediane_vues": 0,
    "meilleure": {
     "id": "TR-1911-438-v1",
-    "vues": 1542
+    "vues": 1540
    }
   },
   "question": {
@@ -175,7 +175,7 @@
    "mediane_vues": 0,
    "meilleure": {
     "id": "TR-2011-507-v1",
-    "vues": 176
+    "vues": 174
    }
   },
   "business": {
@@ -187,7 +187,7 @@
    "mediane_vues": 0,
    "meilleure": {
     "id": "TR-1811-483-v5",
-    "vues": 770
+    "vues": 772
    }
   },
   "descriptif": {
@@ -223,13 +223,13 @@
   "autre": {
    "definition": "rien de ce qui précède",
    "statut": "gagnant",
-   "versions_jugees": 29,
-   "gagnants": 19,
+   "versions_jugees": 27,
+   "gagnants": 18,
    "perdants": 0,
    "mediane_vues": 0,
    "meilleure": {
     "id": "TR-1811-483-v2",
-    "vues": 1465
+    "vues": 1469
    }
   }
  },
@@ -326,15 +326,14 @@
    "statut": "fort"
   },
   "estimation": {
-   "versions_jugees": 9,
-   "gagnants": 5,
+   "versions_jugees": 7,
+   "gagnants": 4,
    "messages_prives": 0,
    "mediane_vues": 107,
    "statut": "fort"
   }
  },
  "gagnants_recents": [],
- "consigne_monteur": "Refais en priorité trois styles, pour les acheteurs le lieu_exception du gîte de Corcelles-les-Monts à 990 000 € (5 245 vues, 60 partages, 5 enregistrements, 3 commentaires le 21/11) et le style autre de la maison de Neuilly 525 (4 523 vues, 41 partages, 11 enregistrements), pour les vendeurs un chiffre_choc face caméra de Shawez avec le prix réel d'une vente signé dès la première seconde (meilleure version 1 050 vues), chacun fini par un mot-clé ManyChat à commenter (VISITE, ESTIMATION). Au plus 3 Trial Reels par jour, en alternant acheteurs et vendeurs, préparés pour partir dès que le plafond Metricool se libère le 1er décembre, et un des trois chaque jour sur un bien du vivier jamais sorti. Coupés : les conseils vendeurs sans chiffre (3 vues et 100 % de sortie avant 3 s, 124 vues et 84,7 %), les T2/T3 sous 200 000 € (116 à 167 vues), les accroches longues en texte et tout style de styles_interdits.",
- "consigne_codex": "Ne livre plus aucun Trial Reel dans un style de styles_interdits : il sera refusé. Livre d'abord des variantes des gagnants_recents (même accroche, autre musique, autres premiers plans).",
- "max_par_jour": 3
+ "consigne_monteur": "Chaque version porte un « style » de la liste. Jamais un style de styles_interdits, jamais un bien de biens_en_pause. Au moins 80 % des versions du jour dans styles_gagnants (sur les biens les plus forts), au plus 20 % dans styles_a_tester. Chaque Trial Reel programmé est ajouté à registre.json. BOUCLE DU JOUR (Shawez, 18/11/2026 : « dès que ça marche pas, le lendemain on change ; quand ça marche on ne touche pas, on multiplie ») : 1. chaque Reel de gagnants_recents de moins de 72 h est refait en 3 versions le lendemain, même style et même accroche, en ne changeant qu'UNE chose à la fois (autre bien, ou autres premiers plans, ou autre heure) ; 2. un style reste gagnant tant qu'il reste devant : on ne l'abandonne jamais sur une seule vidéo ; 3. chaque jour, une version au moins teste une accroche jamais publiée ; 4. jamais deux jours de suite la même accroche quand elle a fait zéro réaction. Plafond Metricool : 8 publications par 24 h, tous réseaux.",
+ "consigne_codex": "Ne livre plus aucun Trial Reel dans un style de styles_interdits : il sera refusé. Livre d'abord des variantes des gagnants_recents (même accroche, autre musique, autres premiers plans)."
 }
