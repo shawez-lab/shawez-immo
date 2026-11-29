@@ -32,3 +32,26 @@ Chiffres de son compte au 27/11 : 165 Reels, 794 000 vues. 13 Reels font 60 % de
 ## Quand la vidéothèque s'agrandit
 
 Une vidéo entre dans « pretes » seulement après avoir été regardée image par image et cochée sur toutes les règles ci-dessus, avec son bien, son prix à l'écran, sa durée, sa famille et son fichier. Les vidéos de « a_recuperer » attendent l'accord de Shawez.
+
+## Ce que chaque agent fait
+
+### Monteur (7 h 35 et 19 h 35)
+1. `git pull --rebase`, lire cette consigne, `videotheque.json` et `juge.json`.
+2. Choisir dans « pretes » les 2 vidéos les moins récemment sorties sur Instagram (champ `cle` des versions du registre dont `source` vaut `videotheque`). Jamais deux fois le même bien dans la journée sur Instagram si un autre attend.
+3. Pour chacune, regarder la planche (une image par seconde) et choisir le moment fort. Fabriquer avec `styles.py` les styles pas encore sortis pour cette vidéo, dans cet ordre : `originale`, `fort`, `meilleur`, `duel` (avec une autre vidéo de « pretes » d'un autre bien). Regarder chaque fichier fini.
+4. Mettre les fichiers en ligne par la branche `trial-media` (procédure habituelle), vérifier chaque adresse.
+5. Instagram : 2 Reels d'essai par passage, soit 4 par jour, ou 8 par jour si les trois chiffres de la règle 5 tiennent. Musique par audioConfiguration, avec un morceau au moins aussi long que la vidéo (lire `durationMs` dans la réponse et changer de morceau sinon), `videoVolume` 0 sauf vidéo où Shawez parle.
+6. Registre : chaque version fabriquée, publiée ou non, va dans `registre.json` avec `source` « videotheque », `cle`, `forme` (originale, fort, meilleur, duel), `ref`, `mot`, `style` donné par `juge.py --classer` sur la légende, `media`, et `uuid` pour les versions Instagram. C'est ce registre qui nourrit le Studio viral et le Diffuseur.
+7. Plus de `choisir.py`, plus de `fabriquer.py`, plus de 16 versions avec bandeau.
+
+### Studio viral (11 h 13 et 17 h 13, lundi à samedi)
+Prendre dans le registre les versions `source` « videotheque » pas encore sorties sur le réseau. 2 TikTok et 2 Shorts YouTube par passage, soit 4 et 4 par jour, chacune avec un son de la plateforme ajouté dans l'éditeur et vérifié après publication. Durée libre jusqu'à 90 s : la règle des 7 à 30 s et des sous-titres obligatoires ne s'applique plus aux vidéos de la vidéothèque, qui n'ont pas de texte ajouté.
+
+### Diffuseur (7 h 50, 11 h 50, 15 h 50, 19 h 50)
+Ne diffuse plus que les versions `source` « videotheque ». 1 publication par jour et par réseau sur Threads, LinkedIn, Pinterest, Bluesky, et 1 sur Google Business (type photo). Rien sur TikTok, YouTube et Facebook (TikTok et YouTube sont au Studio viral, Facebook attend un son libre de droits). Les plafonds plus hauts de `diffusion.py` ne sont plus utilisés.
+
+### Chef d'orchestre (8 h 47, lundi à samedi)
+Mesure chaque jour les trois chiffres de la règle 5 sur les Reels d'essai de la vidéothèque et écrit dans `juge.json` : `max_par_jour` 4, ou 8 quand les trois chiffres tiennent sur 7 jours. Il ne demande plus au Monteur de versions avec bandeau ni de biens hors vidéothèque. Il compte le budget Metricool du mois et l'écrit dans sa trace.
+
+### Surveillance publications (toutes les 3 heures)
+Le plafond de huit publications par 24 heures est remplacé par la règle 6 : 20 par jour au plus, arrêt à 1 500 dans le mois. La vraie cause des échecs « account limit » de novembre était la limite de 1 800 publications par mois. Si la file Instagram est vide, il ne la remplit plus lui-même : il le note pour le Monteur.
