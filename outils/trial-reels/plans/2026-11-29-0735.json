@@ -1,0 +1,770 @@
+{
+ "jour": "2026-11-29-0735",
+ "choisir": "choisir.py a rendu 425 513 403 431 ; vivier : 425 513 403 431 527 438 415 520 483 461 481 446 507 509 525",
+ "ecartes": {
+  "425": "face caméra avec sous-titres ou textes incrustés (planche revue 29/11 07h35)",
+  "513": "face caméra avec sous-titres ou textes incrustés (planche revue 29/11 07h35)",
+  "403": "face caméra avec sous-titres ou textes incrustés (planche revue 29/11 07h35)",
+  "431": "face caméra avec sous-titres ou textes incrustés (planche revue 29/11 07h35)"
+ },
+ "remplacants": "les 4 biens rendus sont face caméra : remplacés par les suivants du vivier dans l’ordre de choisir.py : 527 438 415 520.",
+ "instagram": "creneaux.py : 11:00 527, 12:30 438, 15:00 415, 17:00 520 (aucune Trial Reel en attente dans Metricool).",
+ "biens": [
+  {
+   "ref": "527",
+   "src": "assets/biens/527/video.mp4",
+   "mot": "BEAUNE",
+   "nom": "hotel-beaune-cour",
+   "versions": [
+    {
+     "id": "v1",
+     "instagram": true,
+     "style": "chiffre_choc",
+     "accroche": "2 500 000 €|pour un hôtel particulier|à Beaune",
+     "legende": "360 m² de pierre, de poutres et une cave voûtée, organisés autour d’une cour intérieure, dans le cœur historique de Beaune.\n\nCommente BEAUNE et je t’envoie la visite complète en privé 📩\n\n#beaune #hotelparticulier #immobilierdeluxe #pierreancienne #bourgognepatrimoine",
+     "publier": "2026-11-29T11:00",
+     "photos": [
+      1,
+      21,
+      22,
+      13,
+      17,
+      26
+     ],
+     "lignes": [
+      "",
+      "360 m²",
+      "",
+      "",
+      ""
+     ]
+    },
+    {
+     "id": "v2",
+     "instagram": false,
+     "style": "question",
+     "accroche": "Pied-à-terre|ou patrimoine locatif ?",
+     "legende": "Trois appartements indépendants en monopropriété : tu en habites un, tu loues les autres, ou tu reçois toute la famille ?\n\nCommente BEAUNE et je t’envoie la visite complète en privé 📩\n\n#investissementlocatif #monopropriete #piedaterre #capitaledesvins #immobilierbeaune",
+     "photos": [
+      3,
+      9,
+      14,
+      24,
+      5,
+      20
+     ],
+     "lignes": [
+      "",
+      "",
+      "3 appartements",
+      "",
+      ""
+     ]
+    },
+    {
+     "id": "v3",
+     "instagram": false,
+     "style": "autre",
+     "accroche": "Un local pro de 58 m²|déjà dans l’immeuble",
+     "legende": "Un local professionnel indépendant de 58,08 m², actuellement vacant, au rez-de-chaussée d’un hôtel particulier du XVIIe : ton activité et ta maison au même endroit.\n\nCommente BEAUNE et je t’envoie la visite complète en privé 📩\n\n#localcommercial #professionliberale #beaunecentre #investir #hotelparticulierbeaune",
+     "photos": [
+      26,
+      10,
+      12,
+      23,
+      7,
+      2
+     ],
+     "lignes": [
+      "",
+      "Local de 58 m²",
+      "",
+      "",
+      ""
+     ]
+    },
+    {
+     "id": "v4",
+     "instagram": false,
+     "style": "autre",
+     "accroche": "Un appartement classé B|dans un hôtel du XVIIe",
+     "legende": "Au deuxième étage, 117,03 m² Carrez rénovés en 2025 : les poutres anciennes et une pompe à chaleur réversible indépendante.\n\nCommente BEAUNE et je t’envoie la visite complète en privé 📩\n\n#dpeb #renovationenergetique #poutres #appartementdecharme #cotedorimmobilier",
+     "photos": [
+      16,
+      22,
+      6,
+      8,
+      19,
+      25
+     ],
+     "lignes": [
+      "",
+      "",
+      "DPE B",
+      "",
+      ""
+     ]
+    }
+   ],
+   "mode": "photos"
+  },
+  {
+   "ref": "438",
+   "src": "assets/biens/438/video.mp4",
+   "mot": "CHATEAU",
+   "nom": "chateau-saint-gervais",
+   "versions": [
+    {
+     "id": "v1",
+     "instagram": true,
+     "style": "chiffre_choc",
+     "accroche": "1 600 000 €,|18 pièces|et un étang",
+     "plans": [
+      [
+       8.3,
+       10.2,
+       1
+      ],
+      [
+       13.3,
+       15.1,
+       1
+      ],
+      [
+       5.2,
+       7.1,
+       1,
+       "520 m²"
+      ],
+      [
+       24.2,
+       26.1,
+       1
+      ],
+      [
+       17.2,
+       19.1,
+       1
+      ],
+      [
+       1.3,
+       3.1,
+       1
+      ],
+      [
+       19.2,
+       22.1,
+       1
+      ]
+     ],
+     "legende": "Un château de 520 m², 18 pièces et sept chambres, au cœur d’un domaine de 15 hectares avec étang et parc d’agrément.\n\nCommente CHATEAU et je t’envoie la visite complète en privé 📩\n\n#chateau #domainedexception #immobilierdeprestige #bourgogne #saonetloire",
+     "publier": "2026-11-29T12:30"
+    },
+    {
+     "id": "v2",
+     "instagram": false,
+     "style": "question",
+     "accroche": "Sept chambres :|tu invites qui|en premier ?",
+     "plans": [
+      [
+       24.2,
+       26.1,
+       1
+      ],
+      [
+       27.2,
+       29.1,
+       1
+      ],
+      [
+       15.2,
+       17.2,
+       1
+      ],
+      [
+       11.2,
+       13.1,
+       1,
+       "7 chambres"
+      ],
+      [
+       0.05,
+       1.25,
+       1
+      ],
+      [
+       3.3,
+       5.1,
+       1
+      ],
+      [
+       13.3,
+       16.1,
+       1
+      ]
+     ],
+     "legende": "Sept chambres au château, et en plus une maison d’amis d’environ 60 m² avec deux chambres. Il reste à faire la liste.\n\nCommente CHATEAU et je t’envoie la visite complète en privé 📩\n\n#maisondamis #grandefamille #recevoir #weekendencampagne #chateauavendre"
+    },
+    {
+     "id": "v3",
+     "instagram": false,
+     "style": "autre",
+     "accroche": "Derrière le château,|un colombier|et une écurie",
+     "plans": [
+      [
+       3.3,
+       5.1,
+       1
+      ],
+      [
+       19.2,
+       21.2,
+       1
+      ],
+      [
+       1.3,
+       3.1,
+       1,
+       "Colombier"
+      ],
+      [
+       8.3,
+       10.2,
+       1
+      ],
+      [
+       27.2,
+       29.1,
+       1
+      ],
+      [
+       15.2,
+       17.2,
+       1
+      ],
+      [
+       5.2,
+       8.1,
+       1
+      ]
+     ],
+     "legende": "Autour du château : un colombier, une grange, une écurie et une étable, avec des caves sous toute la bâtisse principale.\n\nCommente CHATEAU et je t’envoie la visite complète en privé 📩\n\n#colombier #ecurie #viedechateau #patrimoinerural #chevaux"
+    },
+    {
+     "id": "v4",
+     "instagram": false,
+     "style": "defi_1pourcent",
+     "accroche": "Seul 1 % repère|l’étang du premier coup",
+     "plans": [
+      [
+       11.2,
+       13.1,
+       1
+      ],
+      [
+       0.05,
+       1.25,
+       1
+      ],
+      [
+       20.2,
+       22.1,
+       1
+      ],
+      [
+       5.3,
+       7.1,
+       1,
+       "Étang"
+      ],
+      [
+       29.2,
+       29.95,
+       0.4
+      ],
+      [
+       17.2,
+       19.1,
+       1
+      ],
+      [
+       8.3,
+       11.1,
+       1
+      ]
+     ],
+     "legende": "Mets pause et cherche l’étang : il se cache dans un parc d’agrément taillé selon l’art topiaire, à quinze minutes de Beaune.\n\nCommente CHATEAU et je t’envoie la visite complète en privé 📩\n\n#defi #artopiaire #etangprive #naturebourgogne #cotedebeaune"
+    }
+   ]
+  },
+  {
+   "ref": "415",
+   "src": "assets/biens/415/video.mp4",
+   "mot": "DUPLEX",
+   "nom": "duplex-dijon-centre",
+   "versions": [
+    {
+     "id": "v1",
+     "instagram": true,
+     "style": "chiffre_choc",
+     "accroche": "220 000 €|pour un duplex|au dernier étage",
+     "plans": [
+      [
+       13.75,
+       15.5,
+       1
+      ],
+      [
+       1.15,
+       2.8,
+       1
+      ],
+      [
+       10.08,
+       11.9,
+       1,
+       "92 m² au sol"
+      ],
+      [
+       32.7,
+       34.6,
+       1
+      ],
+      [
+       5,
+       6.4,
+       1
+      ],
+      [
+       37.33,
+       38.2,
+       1
+      ],
+      [
+       27.9,
+       30.6,
+       1
+      ]
+     ],
+     "legende": "En plein cœur de Dijon, 92 m² au sol (69 m² Carrez) sur deux niveaux, avec une pièce de vie de 49 m² et une cheminée fonctionnelle.\n\nCommente DUPLEX et je t’envoie la visite complète en privé 📩\n\n#dijon #duplexavendre #dernieretage #appartementdijon #cheminee",
+     "publier": "2026-11-29T15:00"
+    },
+    {
+     "id": "v2",
+     "instagram": false,
+     "style": "autre",
+     "accroche": "Monte l’escalier,|une suite t’attend",
+     "plans": [
+      [
+       30,
+       31.5,
+       1
+      ],
+      [
+       34.7,
+       35.5,
+       1
+      ],
+      [
+       38.27,
+       39.1,
+       1
+      ],
+      [
+       16.5,
+       18.2,
+       1,
+       "Salle de bains privée"
+      ],
+      [
+       3,
+       4.6,
+       1
+      ],
+      [
+       8.25,
+       10,
+       1
+      ],
+      [
+       12,
+       12.8,
+       1
+      ],
+      [
+       13.75,
+       16.5,
+       1
+      ]
+     ],
+     "legende": "À l’étage, une chambre avec sa propre salle de bains. En bas, la pièce de vie, une autre chambre et une salle d’eau.\n\nCommente DUPLEX et je t’envoie la visite complète en privé 📩\n\n#suiteparentale #escalier #duplexdecharme #viedecouple #dijonimmo"
+    },
+    {
+     "id": "v3",
+     "instagram": false,
+     "style": "chiffre_choc",
+     "accroche": "49 m² de pièce de vie,|tu la vois comment ?",
+     "plans": [
+      [
+       6.48,
+       8.15,
+       1
+      ],
+      [
+       10.08,
+       11.9,
+       1
+      ],
+      [
+       27.9,
+       29.5,
+       1,
+       "Cuisine américaine"
+      ],
+      [
+       36.43,
+       37.3,
+       1
+      ],
+      [
+       1.15,
+       2.8,
+       1
+      ],
+      [
+       16.5,
+       18.2,
+       1
+      ],
+      [
+       3,
+       5.6,
+       1
+      ]
+     ],
+     "legende": "Cuisine américaine équipée, coin salon devant la cheminée, grande table pour recevoir : 49 m² à imaginer à ta façon.\n\nCommente DUPLEX et je t’envoie la visite complète en privé 📩\n\n#piecedevie #cuisineamericaine #deco #amenagement #appartementcharme"
+    },
+    {
+     "id": "v4",
+     "instagram": false,
+     "style": "autre",
+     "accroche": "Sous les toits|du cœur de Dijon",
+     "plans": [
+      [
+       32.7,
+       34.6,
+       1
+      ],
+      [
+       5,
+       6.4,
+       1
+      ],
+      [
+       13.75,
+       15.5,
+       1,
+       "Cœur de Dijon"
+      ],
+      [
+       12,
+       12.8,
+       1
+      ],
+      [
+       29,
+       30,
+       1
+      ],
+      [
+       34.7,
+       35.5,
+       1
+      ],
+      [
+       8.25,
+       10,
+       1
+      ],
+      [
+       36.43,
+       39.1,
+       1
+      ]
+     ],
+     "legende": "Deuxième et dernier étage, deux niveaux de charme et d’authenticité, avec une cave en plus. Le centre-ville à tes pieds.\n\nCommente DUPLEX et je t’envoie la visite complète en privé 📩\n\n#centrevilledijon #soustoits #charmeancien #vivreadijon #bourgognefranchecomte"
+    }
+   ]
+  },
+  {
+   "ref": "520",
+   "src": "assets/biens/520/video.mp4",
+   "mot": "CHEVIGNY",
+   "nom": "t3-chevigny-jardin",
+   "versions": [
+    {
+     "id": "v1",
+     "instagram": true,
+     "style": "chiffre_choc",
+     "accroche": "61 m², 2 chambres|et un jardin|plein ouest",
+     "plans": [
+      [
+       21.25,
+       22.2,
+       1
+      ],
+      [
+       19.25,
+       20.25,
+       1
+      ],
+      [
+       14.4,
+       15.3,
+       1
+      ],
+      [
+       13.45,
+       14.35,
+       1,
+       "200 000 €"
+      ],
+      [
+       16.4,
+       17.3,
+       1
+      ],
+      [
+       17.35,
+       18.25,
+       1
+      ],
+      [
+       24.35,
+       25.3,
+       1
+      ],
+      [
+       18.3,
+       19.2,
+       1
+      ],
+      [
+       22.25,
+       23.25,
+       1
+      ],
+      [
+       15.35,
+       16.3,
+       1
+      ],
+      [
+       23.3,
+       26.3,
+       1
+      ]
+     ],
+     "legende": "Un T3 de 61,49 m² au rez-de-chaussée d’une résidence de 2013, avec terrasse, jardin privatif orienté ouest et garage fermé, pour 200 000 €.\n\nCommente CHEVIGNY et je t’envoie la visite complète en privé 📩\n\n#chevignysaintsauveur #appartementavecjardin #t3 #dijonimmobilier #residencerecente",
+     "publier": "2026-11-29T17:00"
+    },
+    {
+     "id": "v2",
+     "instagram": false,
+     "style": "question",
+     "accroche": "Ton apéro|au soleil couchant,|c’est ici ?",
+     "plans": [
+      [
+       23.3,
+       24.25,
+       1
+      ],
+      [
+       22.25,
+       23.25,
+       1
+      ],
+      [
+       25.35,
+       26.3,
+       1,
+       "Jardin ouest"
+      ],
+      [
+       13.45,
+       14.35,
+       1
+      ],
+      [
+       15.35,
+       16.3,
+       1
+      ],
+      [
+       14.4,
+       15.3,
+       1
+      ],
+      [
+       18.3,
+       19.2,
+       1
+      ],
+      [
+       16.4,
+       17.3,
+       1
+      ],
+      [
+       17.35,
+       18.25,
+       1
+      ],
+      [
+       20.3,
+       21.2,
+       1
+      ],
+      [
+       19.25,
+       22.2,
+       1
+      ]
+     ],
+     "legende": "La terrasse et le jardin privatif sont orientés ouest : le soleil reste avec toi jusqu’au soir.\n\nCommente CHEVIGNY et je t’envoie la visite complète en privé 📩\n\n#aperitif #couchersoleil #terrasse #jardinprive #viedouce"
+    },
+    {
+     "id": "v3",
+     "instagram": false,
+     "style": "autre",
+     "accroche": "Ouvre la baie vitrée,|le jardin est à toi",
+     "plans": [
+      [
+       14.4,
+       15.3,
+       1
+      ],
+      [
+       24.35,
+       25.3,
+       1
+      ],
+      [
+       21.25,
+       22.2,
+       1
+      ],
+      [
+       16.4,
+       17.3,
+       1,
+       "Terrasse"
+      ],
+      [
+       13.45,
+       14.35,
+       1
+      ],
+      [
+       20.3,
+       21.2,
+       1
+      ],
+      [
+       17.35,
+       18.25,
+       1
+      ],
+      [
+       15.35,
+       16.3,
+       1
+      ],
+      [
+       18.3,
+       19.2,
+       1
+      ],
+      [
+       22.25,
+       23.25,
+       1
+      ],
+      [
+       23.3,
+       26.3,
+       1
+      ]
+     ],
+     "legende": "Depuis la pièce de vie lumineuse de plus de 25 m², tu passes directement sur la terrasse puis dans ton jardin.\n\nCommente CHEVIGNY et je t’envoie la visite complète en privé 📩\n\n#baievitree #pieceavivre #exterieur #rezdejardin #metropoledijon"
+    },
+    {
+     "id": "v4",
+     "instagram": false,
+     "style": "autre",
+     "accroche": "Volets électriques,|garage fermé,|résidence sécurisée",
+     "plans": [
+      [
+       18.3,
+       19.2,
+       1
+      ],
+      [
+       15.35,
+       16.3,
+       1
+      ],
+      [
+       20.3,
+       21.2,
+       1
+      ],
+      [
+       24.35,
+       25.3,
+       1
+      ],
+      [
+       22.25,
+       23.25,
+       1,
+       "Garage PMR"
+      ],
+      [
+       16.4,
+       17.3,
+       1
+      ],
+      [
+       13.45,
+       14.35,
+       1
+      ],
+      [
+       23.3,
+       24.25,
+       1
+      ],
+      [
+       14.4,
+       15.3,
+       1
+      ],
+      [
+       19.25,
+       20.25,
+       1
+      ],
+      [
+       21.25,
+       24.25,
+       1
+      ]
+     ],
+     "legende": "Double vitrage, volets roulants électriques, résidence sécurisée et grand garage individuel aux normes PMR : tout est pensé pour être tranquille.\n\nCommente CHEVIGNY et je t’envoie la visite complète en privé 📩\n\n#securite #garageindividuel #confort #premiereacquisition #cotedor"
+    }
+   ]
+  }
+ ],
+ "outil": "527 : video-hd porte un bandeau de prix et de surface incrusté sur toute la durée (358 m², différent des 360 m² de l’annonce) → montage photo par photo avec outils/biens/diaporama.monter, ordre de photos choisi (champ photos). 438, 415, 520 : fabriquer.py ; 520 seulement les plans de 13,45 à 26,3 s (Shawez face caméra après)."
+}
