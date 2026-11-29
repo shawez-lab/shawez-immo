@@ -12,7 +12,11 @@ Le 29/11, la première vidéo de Beaune est sortie floue sur TikTok : elle avait
 
 ## La musique
 
-- Choisir le titre n°1 du moment en France sur https://tokchart.com/fr/musique-tiktok (classement du jour).
+Règle de Shawez du 29/11 : jamais de chanson française, même en tête des classements (Aya Nakamura et compagnie : non). Uniquement des titres anglais ou américains du top international, et seulement ceux qui sont vraiment bons : pas de paroles vulgaires, pas de titre grossier (« Burn This Shit Down » exclu), une ambiance qui va avec le bien.
+
+- Prendre le classement mondial du jour : Spotify Global sur https://kworb.net/spotify/country/global_daily.html, puis vérifier que le titre est dans la bibliothèque du réseau.
+- Écarter les titres de Noël, les titres en espagnol ou dans une autre langue que l'anglais, et ceux dont le titre ou les paroles sont vulgaires.
+- Le 29/11, le bon choix était « Flower In A Hurricane » de Justice avec Tame Impala et SZA (n°1 mondial sur Spotify, présent sur TikTok et Threads).
 - La musique s'ajoute uniquement dans la bibliothèque du réseau, au moment de publier. Jamais de chanson du commerce collée dans le fichier : vidéo coupée ou retirée.
 - Les vidéos de la vidéothèque (`trial/2026-11-29/styles/`) n'ont pas de piste son.
 
