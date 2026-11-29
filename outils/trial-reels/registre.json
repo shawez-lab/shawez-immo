@@ -28753,8 +28753,8 @@
    "legende": "2 500 000 € en plein cœur de Beaune. Tu entres ? Un hôtel particulier du XVIIe avec sa cour intérieure, ses poutres et sa cave voûtée. Dedans, trois appartements et un local.",
    "media": "https://d22cdb07.shawez-immo.pages.dev/trial/2026-11-29/styles/beaune-course-fort.mp4",
    "statut": "publie",
-   "instagram": false,
-   "note": "29/11 21h30 : publiée depuis le Chrome de Shawez, sans Metricool. Instagram non fait : le site web d'Instagram ne propose ni Reel d'essai ni musique.",
+   "instagram": true,
+   "note": "29/11 21h30 : publiée depuis le Chrome de Shawez, sans Metricool. Instagram non fait : le site web d'Instagram ne propose ni Reel d'essai ni musique. | Monteur 29/11 21h41 : même coupe (0-18 s) programmée en Reel d'essai Instagram par Metricool le 03/12 12:30.",
    "diffusions": {
     "tiktok": {
      "uuid": "",
@@ -28779,7 +28779,72 @@
      "heure": "21:42",
      "via": "chrome"
     }
-   }
+   },
+   "uuid": "-314613027454500480",
+   "publication_instagram": "2026-12-03T12:30",
+   "media_instagram": "https://a848af79.shawez-immo.pages.dev/trial/2026-11-29/styles/beaune-course-fort.mp4"
+  },
+  {
+   "id": "TR-2911-beaune-course-duel",
+   "date": "2026-11-29",
+   "heure": "21:30",
+   "ref": "527",
+   "cle": "beaune-course",
+   "forme": "duel",
+   "source": "videotheque",
+   "mot": "BEAUNE",
+   "style": "question",
+   "legende": "Tu choisis lequel ?",
+   "media": "https://a848af79.shawez-immo.pages.dev/trial/2026-11-29/styles/beaune-course-duel-chevigny-200000.mp4",
+   "statut": "publie",
+   "instagram": false
+  },
+  {
+   "id": "TR-2911-chevigny-200000-originale",
+   "date": "2026-11-29",
+   "heure": "21:30",
+   "ref": "520",
+   "cle": "chevigny-200000",
+   "forme": "originale",
+   "source": "videotheque",
+   "mot": "CHEVIGNY",
+   "style": "chiffre_choc",
+   "legende": "200 000 € pour un T3 de 61 m² avec terrasse, jardin privatif et garage à Chevigny-Saint-Sauveur. Tu t'y vois ?",
+   "media": "https://a848af79.shawez-immo.pages.dev/trial/2026-11-29/styles/chevigny-200000-originale.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "4223223534603157770",
+   "publication_instagram": "2026-12-03T20:00"
+  },
+  {
+   "id": "TR-2911-chevigny-200000-fort",
+   "date": "2026-11-29",
+   "heure": "21:30",
+   "ref": "520",
+   "cle": "chevigny-200000",
+   "forme": "fort",
+   "source": "videotheque",
+   "mot": "CHEVIGNY",
+   "style": "chiffre_choc",
+   "legende": "200 000 € pour un T3 de 61 m² avec terrasse, jardin privatif et garage à Chevigny-Saint-Sauveur. Tu t'y vois ?",
+   "media": "https://a848af79.shawez-immo.pages.dev/trial/2026-11-29/styles/chevigny-200000-fort.mp4",
+   "statut": "publie",
+   "instagram": false
+  },
+  {
+   "id": "TR-2911-chevigny-200000-meilleur",
+   "date": "2026-11-29",
+   "heure": "21:30",
+   "ref": "520",
+   "cle": "chevigny-200000",
+   "forme": "meilleur",
+   "source": "videotheque",
+   "mot": "CHEVIGNY",
+   "style": "chiffre_choc",
+   "legende": "200 000 € pour un T3 de 61 m² avec terrasse, jardin privatif et garage à Chevigny-Saint-Sauveur. Tu t'y vois ?",
+   "media": "https://a848af79.shawez-immo.pages.dev/trial/2026-11-29/styles/chevigny-200000-meilleur.mp4",
+   "statut": "publie",
+   "instagram": false
   }
  ]
 }
