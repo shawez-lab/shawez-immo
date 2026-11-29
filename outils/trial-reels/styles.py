@@ -13,6 +13,8 @@ où Shawez parle et dont le son ne contient que sa voix.
                                                  -> deux biens l'un au-dessus de l'autre
 Options : --sortie <dossier> (défaut trial/<AAAA-MM-JJ>/styles), --garder-son
 Refuse toute vidéo qui n'est pas dans « pretes », dont le bien n'est plus en vente ou dont le prix a changé.
+Refuse aussi toute source trop compressée (29/11 : Beaune sortie floue sur TikTok, fabriquée depuis la copie
+du dépôt à 2 Mb/s alors que le Mac avait la même vidéo à 4,9 Mb/s) : rapatrier d'abord le fichier du Mac.
 """
 import argparse, datetime, json, os, subprocess, sys
 
@@ -22,12 +24,23 @@ VIDEOTHEQUE = os.path.join(ICI, 'videotheque.json')
 ANNONCES = os.path.join(DEPOT, 'annonces.json')
 FORMAT = 'scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30'
 PLAFOND_OCTETS = 23 * 1024 * 1024  # Cloudflare Pages refuse un fichier de plus de 25 Mio
+# débit vidéo minimal d'une source 1080x1920 pour qu'elle ne sorte pas floue après la recompression des réseaux
+SEUILS_KBPS = {'h264': 4000, 'hevc': 2500, 'vp9': 2500, 'av1': 2000}
+
+
+def qualite(f):
+    j = json.loads(subprocess.check_output(
+        ['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=codec_name,bit_rate,width,height',
+         '-show_entries', 'format=bit_rate', '-of', 'json', f]).decode())
+    s = j['streams'][0]
+    br = s.get('bit_rate') or j.get('format', {}).get('bit_rate') or 0
+    return s.get('codec_name'), int(int(br) / 1000), int(s.get('width') or 0), int(s.get('height') or 0)
 
 
 def codec(duree_s):
-    # qualité maximale qui tient sous le plafond : CRF 18, débit plafonné selon la durée
+    # qualité maximale qui tient sous le plafond : CRF 16, débit plafonné selon la durée
     kbps = int(min(9000, PLAFOND_OCTETS * 8 / 1000 / max(duree_s, 1) * 0.92 - 200))
-    return ['-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-maxrate', f'{kbps}k',
+    return ['-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-maxrate', f'{kbps}k',
             '-bufsize', f'{kbps * 2}k', '-pix_fmt', 'yuv420p', '-profile:v', 'high',
             '-movflags', '+faststart']
 
@@ -43,9 +56,17 @@ def charger(cle):
         sys.exit(f'REFUS {cle} : le bien {v["ref"]} n’est plus en vente ({(a or {}).get("status")})')
     if v.get('prix_du_jour') and float(a.get('prix') or 0) != float(v['prix_du_jour']):
         sys.exit(f'REFUS {cle} : prix noté {v["prix_du_jour"]} ≠ prix du jour {a.get("prix")}')
+    refus = []
     for chemin in (os.path.expanduser(v.get('fichier_mac') or ''), os.path.join(DEPOT, v.get('fichier_depot') or '')):
         if chemin and os.path.isfile(chemin):
+            c, kbps, w, h = qualite(chemin)
+            if min(w, h) < 1080 or kbps < SEUILS_KBPS.get(c, 4000):
+                refus.append(f'{chemin} ({c}, {w}x{h}, {kbps} kb/s)')
+                continue
             return v, chemin
+    if refus:
+        sys.exit(f'REFUS {cle} : source trop compressée, la vidéo sortirait floue : ' + ' ; '.join(refus)
+                 + '. Rapatrier d’abord le meilleur fichier du Mac (device_stage_files) puis recommencer.')
     sys.exit(f'REFUS {cle} : aucun fichier source trouvé')
 
 

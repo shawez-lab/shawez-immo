@@ -2,6 +2,14 @@
 
 Depuis le 29/11/2026, Shawez veut que les vidéos partent de son Chrome, sur son MacBook, et plus par Metricool, avec les musiques en tendance de chaque réseau. Cette fiche dit ce qui marche, réseau par réseau, testé le 29/11.
 
+## La qualité d'abord
+
+Le 29/11, la première vidéo de Beaune est sortie floue sur TikTok : elle avait été fabriquée depuis la copie du dépôt (`assets/biens/527/video-hd.mp4`, H.264 à 2 Mb/s), une copie déjà compressée par Instagram, puis TikTok l'a recompressée. Shawez veut que ça n'arrive plus jamais.
+
+- Toujours fabriquer depuis le meilleur fichier : celui du Mac (`~/TrialReels-Studio/inputs/` ou `work/masters-*`), rapatrié avec `device_stage_files`. `styles.py` refuse maintenant toute source sous 4 Mb/s en H.264 (2,5 Mb/s en VP9 ou HEVC) ou sous 1080 px.
+- Avant de publier, comparer une image en taille réelle de la version à publier : pierre, visage et texte doivent être nets.
+- Après publication, ouvrir la vidéo publiée et vérifier la musique, le lieu et la netteté.
+
 ## La musique
 
 - Choisir le titre n°1 du moment en France sur https://tokchart.com/fr/musique-tiktok (classement du jour).

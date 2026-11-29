@@ -28751,38 +28751,39 @@
    "mot": "BEAUNE",
    "style": "chiffre_choc",
    "legende": "2 500 000 € en plein cœur de Beaune. Tu entres ? Un hôtel particulier du XVIIe avec sa cour intérieure, ses poutres et sa cave voûtée. Dedans, trois appartements et un local.",
-   "media": "https://d22cdb07.shawez-immo.pages.dev/trial/2026-11-29/styles/beaune-course-fort.mp4",
+   "media": "https://trial-media.shawez-immo.pages.dev/trial/2026-11-29/styles/beaune-course-fort-v2.mp4",
    "statut": "publie",
    "instagram": true,
-   "note": "29/11 21h30 : publiée depuis le Chrome de Shawez, sans Metricool. Instagram non fait : le site web d'Instagram ne propose ni Reel d'essai ni musique. | Monteur 29/11 21h41 : même coupe (0-18 s) programmée en Reel d'essai Instagram par Metricool le 03/12 12:30.",
+   "note": "29/11 21h30 : publiée depuis le Chrome de Shawez, sans Metricool. Instagram non fait : le site web d'Instagram ne propose ni Reel d'essai ni musique. | Monteur 29/11 21h41 : même coupe (0-18 s) programmée en Reel d'essai Instagram par Metricool le 03/12 12:30. | 29/11 22h10 : la première version était floue (fabriquée depuis la copie du dépôt à 2 Mb/s). Supprimée sur TikTok, Threads et LinkedIn à la demande de Shawez, refaite depuis le fichier du Mac (-v2) et republiée. Le Reel d'essai Instagram du 03/12 12:30 doit lui aussi passer sur la version -v2.",
    "diffusions": {
     "tiktok": {
      "uuid": "",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7713693141450181910",
+     "url": "https://www.tiktok.com/@shawez_immo/video/7713702834490887446",
      "date": "2026-11-29",
-     "heure": "21:31",
-     "via": "chrome",
-     "musique": "Tchiki - Aya Nakamura"
-    },
-    "threads": {
-     "uuid": "",
-     "url": "https://www.threads.com/@shawez_immo/post/DgVsm2MjOjZ",
-     "date": "2026-11-29",
-     "heure": "21:38",
+     "heure": "22:05",
      "via": "chrome",
      "musique": "Tchiki - Aya Nakamura"
     },
     "linkedin": {
      "uuid": "",
-     "url": "https://www.linkedin.com/feed/update/urn:li:activity:7532905309619769345/",
+     "url": "https://www.linkedin.com/feed/update/urn:li:activity:7532913420187209728/",
      "date": "2026-11-29",
-     "heure": "21:42",
+     "heure": "22:08",
      "via": "chrome"
+    },
+    "threads": {
+     "uuid": "",
+     "url": "https://www.threads.com/@shawez_immo/post/DgVwt13DF57",
+     "date": "2026-11-29",
+     "heure": "22:10",
+     "via": "chrome",
+     "musique": "Tchiki - Aya Nakamura"
     }
    },
    "uuid": "-314613027454500480",
    "publication_instagram": "2026-12-03T12:30",
-   "media_instagram": "https://a848af79.shawez-immo.pages.dev/trial/2026-11-29/styles/beaune-course-fort.mp4"
+   "media_instagram": "https://a848af79.shawez-immo.pages.dev/trial/2026-11-29/styles/beaune-course-fort.mp4",
+   "source_fichier": "~/TrialReels-Studio/inputs/Dew_FiqtKYj.mp4 (VP9 4,9 Mb/s)"
   },
   {
    "id": "TR-2911-beaune-course-duel",
