@@ -28739,6 +28739,47 @@
    "media": "https://5c517d12.shawez-immo.pages.dev/trial/2026-11-29/styles/studio-bali-duel-beaune-course.mp4",
    "statut": "publie",
    "instagram": false
+  },
+  {
+   "id": "TR-2911-beaune-course-fort",
+   "date": "2026-11-29",
+   "heure": "21:30",
+   "ref": "527",
+   "cle": "beaune-course",
+   "forme": "fort",
+   "source": "videotheque",
+   "mot": "BEAUNE",
+   "style": "chiffre_choc",
+   "legende": "2 500 000 € en plein cœur de Beaune. Tu entres ? Un hôtel particulier du XVIIe avec sa cour intérieure, ses poutres et sa cave voûtée. Dedans, trois appartements et un local.",
+   "media": "https://d22cdb07.shawez-immo.pages.dev/trial/2026-11-29/styles/beaune-course-fort.mp4",
+   "statut": "publie",
+   "instagram": false,
+   "note": "29/11 21h30 : publiée depuis le Chrome de Shawez, sans Metricool. Instagram non fait : le site web d'Instagram ne propose ni Reel d'essai ni musique.",
+   "diffusions": {
+    "tiktok": {
+     "uuid": "",
+     "url": "https://www.tiktok.com/@shawez_immo/video/7713693141450181910",
+     "date": "2026-11-29",
+     "heure": "21:31",
+     "via": "chrome",
+     "musique": "Tchiki - Aya Nakamura"
+    },
+    "threads": {
+     "uuid": "",
+     "url": "https://www.threads.com/@shawez_immo/post/DgVsm2MjOjZ",
+     "date": "2026-11-29",
+     "heure": "21:38",
+     "via": "chrome",
+     "musique": "Tchiki - Aya Nakamura"
+    },
+    "linkedin": {
+     "uuid": "",
+     "url": "https://www.linkedin.com/feed/update/urn:li:activity:7532905309619769345/",
+     "date": "2026-11-29",
+     "heure": "21:42",
+     "via": "chrome"
+    }
+   }
   }
  ]
 }
