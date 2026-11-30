@@ -28267,7 +28267,15 @@
    "instagram": true,
    "uuid": "-3834046070880252708",
    "publication_instagram": "2026-12-04T17:00",
-   "musique": "Keep On Moving - Giulio Cercato"
+   "musique": "Keep On Moving - Giulio Cercato",
+   "diffusions": {
+    "tiktok": {
+     "uuid": "tiktokstudio-programme-30/11-12h00-son-Spectacular-Moment",
+     "url": "",
+     "date": "2026-11-30",
+     "heure": "12:00"
+    }
+   }
   },
   {
    "id": "TR-3011-studio-bali-originale",
@@ -28285,7 +28293,15 @@
    "instagram": true,
    "uuid": "-5463732658605309252",
    "publication_instagram": "2026-12-04T20:00",
-   "musique": "Magic City - Giulio Cercato"
+   "musique": "Magic City - Giulio Cercato",
+   "diffusions": {
+    "tiktok": {
+     "uuid": "tiktokstudio-programme-30/11-18h35-son-MAFIA",
+     "url": "",
+     "date": "2026-11-30",
+     "heure": "18:35"
+    }
+   }
   }
  ]
 }
