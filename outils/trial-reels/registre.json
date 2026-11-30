@@ -2,95 +2,6 @@
  "_lisezmoi": "Un Trial Reel par entrée, heure de Paris. Le Monteur ajoute chaque Trial Reel qu'il programme (id, date, heure, ref, mot, style de juge.json, accroche, légende, source, uuid Metricool, statut publie). Le Juge ajoute l'adresse du reel, les vues et le verdict. Rien n'est supprimé avant 30 jours.",
  "versions": [
   {
-   "id": "TR-3010-525-a",
-   "date": "2026-10-30",
-   "heure": "12:00",
-   "ref": "525",
-   "mot": "NEUILLY",
-   "style": "revelation",
-   "accroche": "",
-   "legende": "Une porte intégrée à la cuisine, puis une autre pièce derrière.",
-   "source": "boss",
-   "statut": "publie",
-   "uuid": "-6189122406761414049",
-   "diffusions": {
-    "tiktok": {
-     "uuid": "-7757100384996208922",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7702535179226664199",
-     "date": "2026-10-30",
-     "heure": "19:50"
-    },
-    "threads": {
-     "uuid": "-1634844984833325616",
-     "url": "https://www.threads.com/@shawez_immo/post/DfLHiXmDDSY",
-     "date": "2026-10-31",
-     "heure": "22:25"
-    },
-    "youtube": {
-     "uuid": "4790614202138708145",
-     "url": "https://www.youtube.com/shorts/9K-VoOsh6f8",
-     "date": "2026-10-31",
-     "heure": "16:10"
-    },
-    "linkedin": {
-     "uuid": "-1851240169760470663",
-     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7522782224337981440",
-     "date": "2026-11-01",
-     "heure": "23:10"
-    },
-    "facebook": {
-     "uuid": "4112876079778647088",
-     "url": "https://facebook.com/reel/2361480924662279",
-     "date": "2026-11-02",
-     "heure": "00:50"
-    }
-   },
-   "reseaux": {
-    "facebook": {
-     "vues": 3,
-     "duree_moy": 1.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-15T06:56"
-    },
-    "youtube": {
-     "vues": 1057,
-     "duree_moy": 4.0,
-     "partages": 0,
-     "enregistrements": 5,
-     "commentaires": 0,
-     "mesure_le": "2026-11-14T06:51"
-    },
-    "threads": {
-     "vues": 3,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-14T06:51"
-    },
-    "linkedin": {
-     "vues": 10,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-15T06:56"
-    }
-   },
-   "verdicts": {
-    "instagram": "perdant",
-    "youtube": "gagnant",
-    "facebook": "perdant",
-    "threads": "perdant",
-    "linkedin": "perdant"
-   },
-   "vues_total": 1071,
-   "vues": 0,
-   "verdict": "gagnant"
-  },
-  {
    "id": "TR-3110-438-v5",
    "date": "2026-10-31",
    "heure": "10:00",
@@ -213,282 +124,6 @@
    "enregistrements": 3,
    "commentaires": 0,
    "mesure_le": "2026-11-16T06:52"
-  },
-  {
-   "id": "TR-2910-438-v9",
-   "date": "2026-10-30",
-   "heure": "08:00",
-   "ref": "438",
-   "mot": "CHATEAU",
-   "style": "lieu_exception",
-   "accroche": "Un château du XVIIIe à vendre en Bourgogne",
-   "legende": "Un château du XVIIIe à vendre en Bourgogne, avec son parc, son étang et sa vue sur la Côte de Beaune 🏰\n\nCommente CHÂTEAU",
-   "source": "monteur",
-   "uuid": "-9217244776360358854",
-   "statut": "publie",
-   "diffusions": {
-    "tiktok": {
-     "uuid": "-3852791488884748314",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7702519905257573652",
-     "date": "2026-10-30",
-     "heure": "18:50"
-    },
-    "youtube": {
-     "uuid": "1757997404951038026",
-     "url": "https://www.youtube.com/shorts/zrbAJXM5t_0",
-     "date": "2026-10-31",
-     "heure": "01:50"
-    },
-    "facebook": {
-     "uuid": "-5811305558207738314",
-     "url": "https://facebook.com/reel/29961697146764592",
-     "date": "2026-10-31",
-     "heure": "17:50"
-    },
-    "threads": {
-     "uuid": "-8288701786863221229",
-     "url": "https://www.threads.com/@shawez_immo/post/DfK9P7JFK5a",
-     "date": "2026-10-31",
-     "heure": "20:55"
-    },
-    "linkedin": {
-     "uuid": "-3848500054325050599",
-     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7522714302512795648",
-     "date": "2026-11-01",
-     "heure": "18:40"
-    }
-   },
-   "url": "https://www.instagram.com/reel/DfHAAR4jzLn/",
-   "vues": 2248,
-   "duree_moy": 7.03,
-   "partages": 25,
-   "enregistrements": 1,
-   "commentaires": 4,
-   "mesure_le": "2026-11-13T06:52",
-   "verdicts": {
-    "instagram": "gagnant",
-    "youtube": "moyen",
-    "facebook": "perdant",
-    "threads": "moyen",
-    "linkedin": "perdant"
-   },
-   "vues_total": 2642,
-   "verdict": "gagnant",
-   "reseaux": {
-    "facebook": {
-     "vues": 45,
-     "duree_moy": 4.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-14T06:51"
-    },
-    "youtube": {
-     "vues": 23,
-     "duree_moy": 5.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-14T06:51"
-    },
-    "threads": {
-     "vues": 38,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-14T06:51"
-    },
-    "linkedin": {
-     "vues": 7,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-15T06:56"
-    }
-   }
-  },
-  {
-   "id": "TR-2910-438-v10",
-   "date": "2026-10-30",
-   "heure": "09:36",
-   "ref": "438",
-   "mot": "CHATEAU",
-   "style": "question",
-   "accroche": "Combien vaut un château du XVIIIe en Bourgogne ?",
-   "legende": "Combien vaut un château du XVIIIe avec étang, à 15 minutes de Beaune ? 🏰 Le prix est dans la vidéo.\n\nCommente CHÂTEAU et",
-   "source": "monteur",
-   "uuid": "-7635133103491496929",
-   "statut": "publie",
-   "diffusions": {
-    "tiktok": {
-     "uuid": "4757384116007684293",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7702525084757511444",
-     "date": "2026-10-30",
-     "heure": "19:10"
-    },
-    "youtube": {
-     "uuid": "5061979450544636766",
-     "url": "https://www.youtube.com/shorts/Gd8RPG0jKFA",
-     "date": "2026-10-31",
-     "heure": "02:50"
-    },
-    "facebook": {
-     "uuid": "684987826694213059",
-     "url": "https://facebook.com/reel/1689294136246417",
-     "date": "2026-10-31",
-     "heure": "18:50"
-    },
-    "threads": {
-     "uuid": "4540298629009917219",
-     "url": "https://www.threads.com/@shawez_immo/post/DfLArWliPvF",
-     "date": "2026-10-31",
-     "heure": "21:25"
-    },
-    "linkedin": {
-     "uuid": "5875178977977057904",
-     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7522736948390641664",
-     "date": "2026-11-01",
-     "heure": "20:10"
-    }
-   },
-   "url": "https://www.instagram.com/reel/DfHKu7sDtFN/",
-   "vues": 318,
-   "duree_moy": 4.97,
-   "partages": 1,
-   "enregistrements": 1,
-   "commentaires": 0,
-   "mesure_le": "2026-11-13T06:52",
-   "verdicts": {
-    "instagram": "moyen",
-    "youtube": "gagnant",
-    "facebook": "perdant",
-    "threads": "perdant",
-    "linkedin": "perdant"
-   },
-   "vues_total": 1148,
-   "verdict": "gagnant",
-   "reseaux": {
-    "facebook": {
-     "vues": 13,
-     "duree_moy": 5.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-14T06:51"
-    },
-    "youtube": {
-     "vues": 467,
-     "duree_moy": 4.0,
-     "partages": 1,
-     "enregistrements": 2,
-     "commentaires": 0,
-     "mesure_le": "2026-11-14T06:51"
-    },
-    "threads": {
-     "vues": 5,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-14T06:51"
-    },
-    "linkedin": {
-     "vues": 12,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-15T06:56"
-    }
-   }
-  },
-  {
-   "id": "TR-2910-438-v11",
-   "date": "2026-10-30",
-   "heure": "11:12",
-   "ref": "438",
-   "mot": "CHATEAU",
-   "style": "chiffre_choc",
-   "accroche": "7 chambres, un parc, un étang",
-   "legende": "7 chambres, un parc et un étang autour d’un château du XVIIIe, à 15 minutes de Beaune 🏰\n\nCommente CHÂTEAU et je t’envoie",
-   "source": "monteur",
-   "uuid": "-3838576438328082119",
-   "statut": "publie",
-   "diffusions": {
-    "tiktok": {
-     "uuid": "6331064278086666985",
-     "url": "",
-     "date": "2026-10-30",
-     "heure": "19:30"
-    },
-    "youtube": {
-     "uuid": "6710631395234697142",
-     "url": "https://www.youtube.com/shorts/b2XaLzemiaI",
-     "date": "2026-10-31",
-     "heure": "17:50"
-    },
-    "facebook": {
-     "uuid": "2576384569259019383",
-     "url": "https://facebook.com/reel/938712909117087",
-     "date": "2026-10-31",
-     "heure": "19:50"
-    },
-    "threads": {
-     "uuid": "-4549140924057170944",
-     "url": "https://www.threads.com/@shawez_immo/post/DfLEG7Fk0WP",
-     "date": "2026-10-31",
-     "heure": "21:55"
-    },
-    "linkedin": {
-     "uuid": "1163731593768814231",
-     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7522759591189958656",
-     "date": "2026-11-01",
-     "heure": "21:40"
-    }
-   },
-   "url": "https://www.instagram.com/reel/DfHVyX6kQ0y/",
-   "vues": 470,
-   "duree_moy": 4.37,
-   "partages": 2,
-   "enregistrements": 0,
-   "commentaires": 2,
-   "mesure_le": "2026-11-13T06:52",
-   "verdicts": {
-    "instagram": "moyen",
-    "youtube": "moyen",
-    "facebook": "perdant",
-    "linkedin": "perdant"
-   },
-   "vues_total": 640,
-   "verdict": "moyen",
-   "reseaux": {
-    "facebook": {
-     "vues": 2,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-14T06:51"
-    },
-    "youtube": {
-     "vues": 153,
-     "duree_moy": 2.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-14T06:51"
-    },
-    "linkedin": {
-     "vues": 15,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-15T06:56"
-    }
-   }
   },
   {
    "id": "TR-2910-438-v12",
@@ -614,123 +249,6 @@
    "mesure_le": "2026-11-15T06:56"
   },
   {
-   "id": "TR-2910-438-v13",
-   "date": "2026-10-30",
-   "heure": "14:24",
-   "ref": "438",
-   "mot": "CHATEAU",
-   "style": "revelation",
-   "accroche": "Attends de voir l’intérieur",
-   "legende": "Attends de voir l’intérieur 👀 Vestibule majestueux, boiseries et cheminées d’époque dans ce château du XVIIIe près de Be",
-   "source": "monteur",
-   "uuid": "5119725269619589699",
-   "statut": "publie",
-   "diffusions": {
-    "tiktok": {
-     "uuid": "2123843324576483531",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7702546094223314198",
-     "date": "2026-10-30",
-     "heure": "20:30"
-    },
-    "threads": {
-     "uuid": "2092065877952579772",
-     "url": "https://www.threads.com/@shawez_immo/post/DfLK-PMCHei",
-     "date": "2026-10-31",
-     "heure": "22:55"
-    },
-    "youtube": {
-     "uuid": "8347293003507844716",
-     "url": "https://www.youtube.com/shorts/RCqzyStLavs",
-     "date": "2026-10-31",
-     "heure": "16:40"
-    },
-    "linkedin": {
-     "uuid": "-5400411548071801362",
-     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7522804870140166144",
-     "date": "2026-11-02",
-     "heure": "00:40"
-    },
-    "facebook": {
-     "uuid": "4054641084582348696",
-     "url": "https://facebook.com/reel/1717289020015263",
-     "date": "2026-11-02",
-     "heure": "13:05"
-    },
-    "pinterest": {
-     "uuid": "-4191735154956678261",
-     "url": "",
-     "date": "2026-11-01",
-     "heure": "12:10"
-    },
-    "bluesky": {
-     "uuid": "-3366950842148042574",
-     "url": "",
-     "date": "2026-11-01",
-     "heure": "12:10"
-    },
-    "gmb": {
-     "uuid": "4283087373872089930",
-     "url": "https://maps.google.com/maps?cid=18403966589051072643",
-     "date": "2026-11-02",
-     "heure": "09:05"
-    }
-   },
-   "reseaux": {
-    "tiktok": {
-     "vues": 866,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 11,
-     "commentaires": 0,
-     "mesure_le": "2026-11-13T06:52",
-     "verdict": "moyen"
-    },
-    "youtube": {
-     "vues": 1020,
-     "duree_moy": 3.0,
-     "partages": 0,
-     "enregistrements": 7,
-     "commentaires": 0,
-     "mesure_le": "2026-11-14T06:51"
-    },
-    "facebook": {
-     "vues": 2,
-     "duree_moy": 1.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    },
-    "threads": {
-     "vues": 20,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-14T06:51"
-    },
-    "linkedin": {
-     "vues": 4,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-15T06:56"
-    }
-   },
-   "verdicts": {
-    "instagram": "perdant",
-    "tiktok": "moyen",
-    "youtube": "gagnant",
-    "facebook": "perdant",
-    "threads": "moyen",
-    "linkedin": "perdant"
-   },
-   "vues_total": 1912,
-   "vues": 0,
-   "verdict": "gagnant"
-  },
-  {
    "id": "TR-2910-438-v14",
    "date": "2026-10-31",
    "heure": "21:36",
@@ -851,129 +369,6 @@
    "enregistrements": 0,
    "commentaires": 0,
    "mesure_le": "2026-11-14T06:51"
-  },
-  {
-   "id": "TR-2910-438-v15",
-   "date": "2026-10-30",
-   "heure": "19:12",
-   "ref": "438",
-   "mot": "CHATEAU",
-   "style": "lieu_exception",
-   "accroche": "Ce château domine la campagne bourguignonne",
-   "legende": "Ce château du XVIIIe domine la campagne bourguignonne, à 15 minutes de Beaune 🏰\n\nCommente CHÂTEAU et je t’envoie la visi",
-   "source": "monteur",
-   "uuid": "-6565565531765783601",
-   "statut": "publie",
-   "diffusions": {
-    "tiktok": {
-     "uuid": "-3839667039306038886",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7702555885217893654",
-     "date": "2026-10-30",
-     "heure": "21:10"
-    },
-    "youtube": {
-     "uuid": "7027034634565992968",
-     "url": "https://www.youtube.com/shorts/qR4osQyi4rI",
-     "date": "2026-10-31",
-     "heure": "22:50"
-    },
-    "facebook": {
-     "uuid": "4242447265310854649",
-     "url": "https://facebook.com/reel/1656508556485843",
-     "date": "2026-10-31",
-     "heure": "20:50"
-    },
-    "threads": {
-     "uuid": "940824658625054536",
-     "url": "https://www.threads.com/@shawez_immo/post/DfLOZ_vDkAq",
-     "date": "2026-10-31",
-     "heure": "23:25"
-    },
-    "linkedin": {
-     "uuid": "-8186215069639553493",
-     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7522827513346048000",
-     "date": "2026-11-02",
-     "heure": "02:10"
-    },
-    "pinterest": {
-     "uuid": "-7634342165888676845",
-     "url": "",
-     "date": "2026-11-01",
-     "heure": "12:40"
-    },
-    "bluesky": {
-     "uuid": "2232946470475615146",
-     "url": "",
-     "date": "2026-11-01",
-     "heure": "12:40"
-    },
-    "gmb": {
-     "uuid": "51779005911221208",
-     "url": "https://maps.google.com/maps?cid=18403966589051072643",
-     "date": "2026-11-02",
-     "heure": "16:20"
-    }
-   },
-   "url": "https://www.instagram.com/reel/DfIMyCfEr6a/",
-   "vues": 596,
-   "duree_moy": 4.76,
-   "partages": 1,
-   "enregistrements": 0,
-   "commentaires": 2,
-   "mesure_le": "2026-11-13T06:52",
-   "reseaux": {
-    "tiktok": {
-     "vues": 1186,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 29,
-     "commentaires": 0,
-     "mesure_le": "2026-11-13T06:52",
-     "verdict": "gagnant"
-    },
-    "facebook": {
-     "vues": 2,
-     "duree_moy": 1.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-14T06:51"
-    },
-    "youtube": {
-     "vues": 4,
-     "duree_moy": 5.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-14T06:51"
-    },
-    "threads": {
-     "vues": 11,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-14T06:51"
-    },
-    "linkedin": {
-     "vues": 13,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    }
-   },
-   "verdicts": {
-    "instagram": "moyen",
-    "tiktok": "gagnant",
-    "youtube": "perdant",
-    "facebook": "perdant",
-    "threads": "perdant",
-    "linkedin": "perdant"
-   },
-   "vues_total": 1811,
-   "verdict": "gagnant"
   },
   {
    "id": "TR-3010-461-v1",
@@ -1621,122 +1016,6 @@
    },
    "vues_total": 6364,
    "verdict": "gagnant"
-  },
-  {
-   "id": "TR-3010-461-v4",
-   "date": "2026-10-31",
-   "heure": "06:24",
-   "ref": "461",
-   "mot": "MARRAKECH",
-   "style": "revelation",
-   "accroche": "Derrière cette porte, une balnéo",
-   "legende": "Derrière cette porte, une baignoire balnéo 🫖 Studio inspiration Marrakech, à deux pas du Parc Darcy.\n\nCommente MARRAKECH",
-   "source": "monteur",
-   "uuid": "4173925076132514912",
-   "statut": "publie",
-   "diffusions": {
-    "threads": {
-     "uuid": "7173369019492155963",
-     "url": "https://www.threads.com/@shawez_immo/post/DfLR1lnjHDh",
-     "date": "2026-10-31",
-     "heure": "23:55"
-    },
-    "tiktok": {
-     "uuid": "7330764082560452651",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7702983619098250518",
-     "date": "2026-11-01",
-     "heure": "00:50"
-    },
-    "youtube": {
-     "uuid": "3003947607229747069",
-     "url": "https://www.youtube.com/shorts/ahKHILWs1B4",
-     "date": "2026-10-31",
-     "heure": "17:10"
-    },
-    "linkedin": {
-     "uuid": "-7150023901876632341",
-     "url": "https://linkedin.com/feed/update/urn:li:ugcPost:7523054089040011265",
-     "date": "2026-11-02",
-     "heure": "17:10"
-    },
-    "pinterest": {
-     "uuid": "6788011881887385999",
-     "url": "",
-     "date": "2026-11-01",
-     "heure": "13:10"
-    },
-    "bluesky": {
-     "uuid": "-7352649135995796440",
-     "url": "",
-     "date": "2026-11-01",
-     "heure": "13:10"
-    },
-    "facebook": {
-     "uuid": "3327972829442951690",
-     "url": "https://facebook.com/reel/29827686650150131",
-     "date": "2026-11-02",
-     "heure": "17:50"
-    }
-   },
-   "reseaux": {
-    "tiktok": {
-     "vues": 76,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 2,
-     "commentaires": 0,
-     "mesure_le": "2026-11-14T06:51"
-    },
-    "youtube": {
-     "vues": 6,
-     "duree_moy": 3.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-14T06:51"
-    },
-    "facebook": {
-     "vues": 5,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    },
-    "threads": {
-     "vues": 6,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-14T06:51"
-    },
-    "linkedin": {
-     "vues": 5,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    }
-   },
-   "verdicts": {
-    "instagram": "perdant",
-    "tiktok": "perdant",
-    "youtube": "perdant",
-    "facebook": "perdant",
-    "threads": "perdant",
-    "linkedin": "perdant"
-   },
-   "vues_total": 249,
-   "vues": 152,
-   "verdict": "perdant",
-   "url": "https://www.instagram.com/reel/DfO1StBEXfY/",
-   "duree_moy": 3.79,
-   "partages": 0,
-   "enregistrements": 0,
-   "commentaires": 0,
-   "mesure_le": "2026-11-16T06:52"
   },
   {
    "id": "TR-3010-438-v4",
@@ -14930,7 +14209,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "verdicts": {
     "instagram": "gagnant",
     "tiktok": "gagnant",
@@ -14939,7 +14218,7 @@
     "threads": "perdant",
     "linkedin": "gagnant"
    },
-   "vues_total": 920,
+   "vues_total": 921,
    "verdict": "gagnant",
    "diffusions": {
     "threads": {
@@ -14993,12 +14272,12 @@
    },
    "reseaux": {
     "tiktok": {
-     "vues": 289,
+     "vues": 290,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 6,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     },
     "facebook": {
@@ -15007,7 +14286,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     },
     "threads": {
@@ -15016,7 +14295,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     },
     "linkedin": {
@@ -15025,7 +14304,7 @@
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     },
     "youtube": {
@@ -15034,7 +14313,7 @@
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     }
    }
@@ -15082,7 +14361,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "verdicts": {
     "instagram": "gagnant",
     "tiktok": "gagnant",
@@ -15150,7 +14429,7 @@
      "partages": 0,
      "enregistrements": 8,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     },
     "facebook": {
@@ -15159,7 +14438,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     },
     "threads": {
@@ -15168,7 +14447,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     },
     "linkedin": {
@@ -15177,7 +14456,7 @@
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     },
     "youtube": {
@@ -15186,7 +14465,7 @@
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     }
    }
@@ -15332,7 +14611,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -15403,7 +14682,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -15480,7 +14759,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "reseaux": {
     "tiktok": {
      "vues": 350,
@@ -15488,16 +14767,16 @@
      "partages": 0,
      "enregistrements": 5,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     },
     "threads": {
-     "vues": 9,
+     "vues": 10,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     },
     "youtube": {
@@ -15506,7 +14785,7 @@
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     }
    },
@@ -15516,7 +14795,7 @@
     "youtube": "moyen",
     "threads": "perdant"
    },
-   "vues_total": 525,
+   "vues_total": 526,
    "verdict": "gagnant"
   },
   {
@@ -15583,7 +14862,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "verdicts": {
     "instagram": "moyen"
    },
@@ -15610,7 +14889,7 @@
    "partages": 2,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -15732,7 +15011,7 @@
      "partages": 1,
      "enregistrements": 6,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     },
     "threads": {
@@ -15741,7 +15020,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     },
     "youtube": {
@@ -15750,7 +15029,7 @@
      "partages": 0,
      "enregistrements": 4,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     }
    },
@@ -15829,7 +15108,7 @@
      "partages": 0,
      "enregistrements": 4,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     },
     "youtube": {
@@ -15838,7 +15117,7 @@
      "partages": 1,
      "enregistrements": 2,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     }
    },
@@ -15910,7 +15189,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -15942,7 +15221,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -16070,7 +15349,7 @@
      "partages": 0,
      "enregistrements": 4,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     },
     "threads": {
@@ -16079,7 +15358,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     },
     "youtube": {
@@ -16088,7 +15367,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     }
    },
@@ -16167,7 +15446,7 @@
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     }
    },
@@ -16238,7 +15517,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -16314,7 +15593,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -16392,16 +15671,16 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     },
     "tiktok": {
-     "vues": 946,
+     "vues": 958,
      "duree_moy": 0.0,
      "partages": 5,
      "enregistrements": 26,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     },
     "facebook": {
@@ -16410,7 +15689,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     },
     "linkedin": {
@@ -16419,7 +15698,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -16430,7 +15709,7 @@
     "threads": "perdant",
     "linkedin": "perdant"
    },
-   "vues_total": 960,
+   "vues_total": 972,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -16499,7 +15778,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     }
    },
@@ -16570,7 +15849,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -16628,7 +15907,7 @@
    "partages": 1,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "verdicts": {
     "instagram": "gagnant",
     "youtube": "moyen"
@@ -16642,7 +15921,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     }
    }
@@ -16777,7 +16056,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     },
     "youtube": {
@@ -16786,7 +16065,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     }
    },
@@ -16858,7 +16137,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -16928,7 +16207,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "verdicts": {
     "instagram": "gagnant",
     "youtube": "perdant"
@@ -16942,7 +16221,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    }
@@ -17018,7 +16297,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     },
     "youtube": {
@@ -17027,7 +16306,7 @@
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     }
    },
@@ -17105,7 +16384,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     }
    },
@@ -17241,7 +16520,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     },
     "linkedin": {
@@ -17250,7 +16529,7 @@
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -17328,7 +16607,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     },
     "youtube": {
@@ -17337,7 +16616,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     }
    },
@@ -17409,7 +16688,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -17528,12 +16807,12 @@
    },
    "reseaux": {
     "tiktok": {
-     "vues": 27,
+     "vues": 28,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 3,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     },
     "facebook": {
@@ -17551,7 +16830,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -17561,7 +16840,7 @@
     "facebook": "perdant",
     "linkedin": "perdant"
    },
-   "vues_total": 33,
+   "vues_total": 34,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -17630,7 +16909,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     },
     "youtube": {
@@ -17639,7 +16918,7 @@
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     }
    },
@@ -17711,7 +16990,7 @@
      "partages": 0,
      "enregistrements": 3,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     },
     "linkedin": {
@@ -17720,7 +16999,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -17786,7 +17065,7 @@
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     }
    },
@@ -17858,12 +17137,12 @@
    },
    "reseaux": {
     "tiktok": {
-     "vues": 37,
+     "vues": 39,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     },
     "linkedin": {
@@ -17872,7 +17151,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -17881,7 +17160,7 @@
     "tiktok": "gagnant",
     "linkedin": "perdant"
    },
-   "vues_total": 38,
+   "vues_total": 40,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -17950,7 +17229,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     },
     "linkedin": {
@@ -17959,7 +17238,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -18031,7 +17310,7 @@
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     }
    },
@@ -18160,7 +17439,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "verdicts": {
     "instagram": "gagnant",
     "facebook": "perdant"
@@ -18244,7 +17523,7 @@
      "partages": 0,
      "enregistrements": 3,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     },
     "linkedin": {
@@ -18253,7 +17532,7 @@
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -18437,7 +17716,7 @@
      "partages": 0,
      "enregistrements": 3,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     },
     "threads": {
@@ -18446,7 +17725,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     },
     "linkedin": {
@@ -18455,7 +17734,7 @@
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     }
    },
@@ -18534,7 +17813,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     },
     "facebook": {
@@ -18543,7 +17822,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     }
    },
@@ -18715,7 +17994,7 @@
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     },
     "youtube": {
@@ -18724,7 +18003,7 @@
      "partages": 0,
      "enregistrements": 5,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     }
    },
@@ -18802,7 +18081,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     },
     "facebook": {
@@ -18811,7 +18090,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     }
    },
@@ -18966,12 +18245,12 @@
    },
    "reseaux": {
     "tiktok": {
-     "vues": 771,
+     "vues": 776,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 5,
      "commentaires": 1,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     },
     "threads": {
@@ -18980,7 +18259,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -18989,7 +18268,7 @@
     "tiktok": "gagnant",
     "threads": "perdant"
    },
-   "vues_total": 772,
+   "vues_total": 777,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -19148,7 +18427,7 @@
    "partages": 0,
    "enregistrements": 1,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "verdicts": {
     "instagram": "gagnant",
     "tiktok": "gagnant",
@@ -19156,7 +18435,7 @@
     "facebook": "moyen",
     "linkedin": "perdant"
    },
-   "vues_total": 1540,
+   "vues_total": 1541,
    "verdict": "gagnant",
    "diffusions": {
     "threads": {
@@ -19204,12 +18483,12 @@
    },
    "reseaux": {
     "tiktok": {
-     "vues": 248,
+     "vues": 249,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 6,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     },
     "facebook": {
@@ -19218,7 +18497,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     },
     "linkedin": {
@@ -19227,7 +18506,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     },
     "youtube": {
@@ -19236,7 +18515,7 @@
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     }
    }
@@ -19434,7 +18713,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "verdicts": {
     "instagram": "gagnant",
     "tiktok": "gagnant",
@@ -19449,7 +18728,7 @@
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     },
     "facebook": {
@@ -19458,7 +18737,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     }
    }
@@ -19640,12 +18919,12 @@
    },
    "reseaux": {
     "tiktok": {
-     "vues": 749,
+     "vues": 751,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 3,
      "commentaires": 1,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     }
    },
@@ -19653,7 +18932,7 @@
     "instagram": "moyen",
     "tiktok": "gagnant"
    },
-   "vues_total": 749,
+   "vues_total": 751,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -19798,7 +19077,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     }
    },
@@ -20045,7 +19324,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     },
     "youtube": {
@@ -20054,7 +19333,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     }
    },
@@ -20196,7 +19475,7 @@
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     }
    },
@@ -20273,7 +19552,7 @@
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 4,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     }
    },
@@ -20649,7 +19928,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     },
     "youtube": {
@@ -20658,7 +19937,7 @@
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     }
    },
@@ -20777,7 +20056,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -20901,7 +20180,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     },
     "tiktok": {
@@ -20910,7 +20189,7 @@
      "partages": 0,
      "enregistrements": 3,
      "commentaires": 1,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     },
     "facebook": {
@@ -20919,7 +20198,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     },
     "youtube": {
@@ -20928,7 +20207,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -21002,7 +20281,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     },
     "youtube": {
@@ -21011,7 +20290,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -21077,7 +20356,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     },
     "youtube": {
@@ -21086,7 +20365,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -21152,7 +20431,7 @@
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     }
    },
@@ -21223,7 +20502,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     },
     "youtube": {
@@ -21232,7 +20511,7 @@
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     }
    },
@@ -21327,7 +20606,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -21409,16 +20688,16 @@
     }
    },
    "url": "https://www.instagram.com/reel/Df9ZeXWgkgb/",
-   "vues": 140,
-   "duree_moy": 3.65,
+   "vues": 143,
+   "duree_moy": 3.89,
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
-   "vues_total": 140,
+   "vues_total": 143,
    "verdict": "gagnant"
   },
   {
@@ -21469,12 +20748,12 @@
    },
    "reseaux": {
     "tiktok": {
-     "vues": 727,
+     "vues": 728,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 7,
      "commentaires": 2,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     }
    },
@@ -21482,7 +20761,7 @@
     "instagram": "moyen",
     "tiktok": "gagnant"
    },
-   "vues_total": 727,
+   "vues_total": 728,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -21639,7 +20918,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -21801,16 +21080,16 @@
    "media": "https://f3ae49ce.shawez-immo.pages.dev/trial/2026-11-20/hotel-beaune-cour-527-v1.mp4",
    "instagram": true,
    "url": "https://www.instagram.com/reel/Df9jdrtGG54/",
-   "vues": 1037,
+   "vues": 1039,
    "duree_moy": 6.46,
    "partages": 6,
    "enregistrements": 1,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
-   "vues_total": 1037,
+   "vues_total": 1039,
    "verdict": "gagnant"
   },
   {
@@ -21872,7 +21151,7 @@
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 1,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     },
     "linkedin": {
@@ -21881,7 +21160,7 @@
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -21996,7 +21275,7 @@
    "partages": 0,
    "enregistrements": 1,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -22057,12 +21336,12 @@
    },
    "reseaux": {
     "tiktok": {
-     "vues": 55,
+     "vues": 56,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 3,
      "commentaires": 3,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     },
     "youtube": {
@@ -22071,7 +21350,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     },
     "linkedin": {
@@ -22080,7 +21359,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -22090,7 +21369,7 @@
     "youtube": "perdant",
     "linkedin": "perdant"
    },
-   "vues_total": 66,
+   "vues_total": 67,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -22141,7 +21420,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -22200,7 +21479,7 @@
      "partages": 0,
      "enregistrements": 3,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     }
    },
@@ -22232,7 +21511,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -22299,12 +21578,12 @@
    },
    "reseaux": {
     "tiktok": {
-     "vues": 229,
+     "vues": 230,
      "duree_moy": 0.0,
      "partages": 0,
-     "enregistrements": 1,
+     "enregistrements": 2,
      "commentaires": 1,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     },
     "facebook": {
@@ -22313,7 +21592,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     },
     "linkedin": {
@@ -22322,7 +21601,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -22332,7 +21611,7 @@
     "facebook": "moyen",
     "linkedin": "perdant"
    },
-   "vues_total": 237,
+   "vues_total": 238,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -22384,22 +21663,22 @@
    },
    "reseaux": {
     "tiktok": {
-     "vues": 21,
+     "vues": 22,
      "duree_moy": 0.0,
      "partages": 0,
-     "enregistrements": 1,
+     "enregistrements": 2,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
-     "verdict": "perdant"
+     "mesure_le": "2026-11-30T06:52",
+     "verdict": "gagnant"
     }
    },
    "verdicts": {
     "instagram": "moyen",
-    "tiktok": "perdant"
+    "tiktok": "gagnant"
    },
-   "vues_total": 21,
+   "vues_total": 22,
    "vues": 0,
-   "verdict": "moyen"
+   "verdict": "gagnant"
   },
   {
    "id": "TR-2011-520-v4",
@@ -22470,7 +21749,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -22542,7 +21821,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     }
    },
@@ -22602,12 +21881,12 @@
    },
    "reseaux": {
     "tiktok": {
-     "vues": 168,
+     "vues": 173,
      "duree_moy": 0.0,
      "partages": 0,
-     "enregistrements": 5,
-     "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "enregistrements": 6,
+     "commentaires": 1,
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     }
    },
@@ -22615,7 +21894,7 @@
     "instagram": "moyen",
     "tiktok": "gagnant"
    },
-   "vues_total": 168,
+   "vues_total": 173,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -22688,7 +21967,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -22754,7 +22033,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     },
     "tiktok": {
@@ -22763,16 +22042,16 @@
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     },
     "linkedin": {
-     "vues": 11,
+     "vues": 12,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -22782,7 +22061,7 @@
     "threads": "perdant",
     "linkedin": "perdant"
    },
-   "vues_total": 285,
+   "vues_total": 286,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -22874,7 +22153,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     },
     "youtube": {
@@ -22883,7 +22162,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -22936,7 +22215,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -23002,7 +22281,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     },
     "linkedin": {
@@ -23011,7 +22290,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -23165,16 +22444,16 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     },
     "tiktok": {
-     "vues": 36,
+     "vues": 39,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 3,
      "commentaires": 1,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     },
     "linkedin": {
@@ -23183,7 +22462,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -23193,7 +22472,7 @@
     "threads": "perdant",
     "linkedin": "perdant"
    },
-   "vues_total": 49,
+   "vues_total": 52,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -23244,7 +22523,7 @@
      "partages": 0,
      "enregistrements": 3,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     }
    },
@@ -23303,7 +22582,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -23409,16 +22688,16 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     },
     "tiktok": {
-     "vues": 64,
+     "vues": 66,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 4,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     },
     "linkedin": {
@@ -23427,7 +22706,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -23437,7 +22716,7 @@
     "threads": "perdant",
     "linkedin": "perdant"
    },
-   "vues_total": 78,
+   "vues_total": 80,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -23488,7 +22767,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     }
    },
@@ -23547,7 +22826,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -23659,7 +22938,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     },
     "tiktok": {
@@ -23668,7 +22947,7 @@
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 1,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     },
     "youtube": {
@@ -23677,7 +22956,7 @@
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     },
     "linkedin": {
@@ -23686,7 +22965,7 @@
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -23748,7 +23027,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     }
    },
@@ -23807,7 +23086,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -23913,7 +23192,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     },
     "tiktok": {
@@ -23922,7 +23201,7 @@
      "partages": 0,
      "enregistrements": 7,
      "commentaires": 3,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     }
    },
@@ -24117,7 +23396,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     },
     "linkedin": {
@@ -24126,7 +23405,7 @@
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -24227,7 +23506,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     }
    },
@@ -24315,7 +23594,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     }
    },
@@ -24402,7 +23681,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -24549,7 +23828,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -24610,7 +23889,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -24676,7 +23955,7 @@
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 2,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     },
     "youtube": {
@@ -24685,7 +23964,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     },
     "linkedin": {
@@ -24694,7 +23973,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -24914,7 +24193,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -24981,16 +24260,16 @@
    "media": "https://af3e4492.shawez-immo.pages.dev/trial/2026-11-20/chateau-beaune-salons-438-v1.mp4",
    "instagram": true,
    "url": "https://www.instagram.com/reel/DgAZ0DoiJtu/",
-   "vues": 1297,
-   "duree_moy": 13.08,
+   "vues": 1298,
+   "duree_moy": 13.07,
    "partages": 2,
    "enregistrements": 1,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
-   "vues_total": 1297,
+   "vues_total": 1298,
    "verdict": "gagnant"
   },
   {
@@ -25058,7 +24337,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -25138,7 +24417,7 @@
    "partages": 1,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -25193,12 +24472,12 @@
    },
    "reseaux": {
     "tiktok": {
-     "vues": 136,
+     "vues": 140,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 5,
      "commentaires": 4,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "gagnant"
     }
    },
@@ -25206,7 +24485,7 @@
     "instagram": "moyen",
     "tiktok": "gagnant"
    },
-   "vues_total": 136,
+   "vues_total": 140,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -25257,7 +24536,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -25345,7 +24624,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -25467,7 +24746,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -25568,7 +24847,7 @@
    "partages": 0,
    "enregistrements": 1,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -25610,7 +24889,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -25674,7 +24953,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -25721,7 +25000,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     },
     "youtube": {
@@ -25730,7 +25009,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "moyen"
     }
    },
@@ -25772,7 +25051,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -25813,7 +25092,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -25860,7 +25139,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -25932,7 +25211,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -26073,7 +25352,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -26114,7 +25393,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -26216,7 +25495,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -26257,7 +25536,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -26313,7 +25592,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -26354,7 +25633,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -26395,7 +25674,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -26715,7 +25994,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-11-29T06:51",
+     "mesure_le": "2026-11-30T06:52",
      "verdict": "perdant"
     }
    },
@@ -27089,7 +26368,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -27113,7 +26392,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-11-29T06:51",
+   "mesure_le": "2026-11-30T06:52",
    "verdicts": {
     "instagram": "moyen"
    },
@@ -28783,7 +28062,34 @@
    "uuid": "-314613027454500480",
    "publication_instagram": "2026-12-03T12:30",
    "media_instagram": "https://a848af79.shawez-immo.pages.dev/trial/2026-11-29/styles/beaune-course-fort.mp4",
-   "source_fichier": "~/TrialReels-Studio/inputs/Dew_FiqtKYj.mp4 (VP9 4,9 Mb/s)"
+   "source_fichier": "~/TrialReels-Studio/inputs/Dew_FiqtKYj.mp4 (VP9 4,9 Mb/s)",
+   "reseaux": {
+    "tiktok": {
+     "vues": 230,
+     "duree_moy": 0.0,
+     "partages": 0,
+     "enregistrements": 3,
+     "commentaires": 0,
+     "mesure_le": "2026-11-30T06:52",
+     "verdict": "gagnant"
+    },
+    "threads": {
+     "vues": 36,
+     "duree_moy": 0.0,
+     "partages": 0,
+     "enregistrements": 0,
+     "commentaires": 0,
+     "mesure_le": "2026-11-30T06:52",
+     "verdict": "en_cours"
+    }
+   },
+   "verdicts": {
+    "tiktok": "gagnant",
+    "threads": "en_cours"
+   },
+   "vues_total": 266,
+   "vues": 0,
+   "verdict": "gagnant"
   },
   {
    "id": "TR-2911-beaune-course-duel",
