@@ -28302,6 +28302,72 @@
      "heure": "18:35"
     }
    }
+  },
+  {
+   "id": "TR-3011-chateau-visite-meilleur",
+   "date": "2026-11-30",
+   "heure": "16:35",
+   "ref": "438",
+   "cle": "chateau-visite",
+   "forme": "meilleur",
+   "source": "videotheque",
+   "mot": "CHÂTEAU",
+   "style": "chiffre_choc",
+   "legende": "1 600 000 € : la grande porte s'ouvre sur un vestibule majestueux, dans un château du XVIIIe face à la Côte de Beaune. T",
+   "media": "https://2c46feba.shawez-immo.pages.dev/trial/2026-11-30/styles/chateau-visite-meilleur.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "2214546092463639537",
+   "publication_instagram": "2026-12-03T15:00",
+   "musique": "Midnight Dreamer - Giulio Cercato"
+  },
+  {
+   "id": "TR-3011-studio-marrakech-meilleur",
+   "date": "2026-11-30",
+   "heure": "16:35",
+   "ref": "461",
+   "cle": "studio-marrakech",
+   "forme": "meilleur",
+   "source": "videotheque",
+   "mot": "MARRAKECH",
+   "style": "chiffre_choc",
+   "legende": "129 000 € et une baignoire balnéothérapie dans un studio inspiration Marrakech, rénové à neuf par architecte à deux pas ",
+   "media": "https://2c46feba.shawez-immo.pages.dev/trial/2026-11-30/styles/studio-marrakech-meilleur.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "-540924039203503442",
+   "publication_instagram": "2026-12-05T11:00",
+   "musique": "Neon Circuit - Adam Griffith"
+  },
+  {
+   "id": "TR-3011-chateau-visite-duel",
+   "date": "2026-11-30",
+   "heure": "16:35",
+   "ref": "438",
+   "cle": "chateau-visite",
+   "forme": "duel",
+   "source": "videotheque",
+   "mot": "CHÂTEAU",
+   "style": "question",
+   "legende": "Tu choisis lequel ?",
+   "media": "https://2c46feba.shawez-immo.pages.dev/trial/2026-11-30/styles/chateau-visite-duel-loft-sauna.mp4",
+   "statut": "publie",
+   "instagram": false
+  },
+  {
+   "id": "TR-3011-studio-marrakech-duel",
+   "date": "2026-11-30",
+   "heure": "16:35",
+   "ref": "461",
+   "cle": "studio-marrakech",
+   "forme": "duel",
+   "source": "videotheque",
+   "mot": "MARRAKECH",
+   "style": "question",
+   "legende": "Tu choisis lequel ?",
+   "media": "https://2c46feba.shawez-immo.pages.dev/trial/2026-11-30/styles/studio-marrakech-duel-studio-bali.mp4",
+   "statut": "publie",
+   "instagram": false
   }
  ]
 }
