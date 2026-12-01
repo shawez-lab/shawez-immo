@@ -27292,7 +27292,15 @@
    "legende": "129 000 € pour un studio inspiration Bali rénové par architecte, avec baignoire balnéo et rétroprojecteur intégré. Tu t'",
    "media": "https://e42ab3ac.shawez-immo.pages.dev/trial/2026-11-29/styles/studio-bali-originale.mp4",
    "statut": "publie",
-   "instagram": false
+   "instagram": false,
+   "diffusions": {
+    "youtube": {
+     "uuid": "https://youtube.com/shorts/Z9A9-S_PzjA",
+     "url": "",
+     "date": "2026-12-02",
+     "heure": "12:00"
+    }
+   }
   },
   {
    "id": "TR-2911-studio-bali-fort",
@@ -27505,7 +27513,15 @@
    "statut": "publie",
    "instagram": true,
    "uuid": "1064464233401961453",
-   "publication_instagram": "2026-12-04T11:00"
+   "publication_instagram": "2026-12-04T11:00",
+   "diffusions": {
+    "youtube": {
+     "uuid": "https://youtube.com/shorts/tc9_4QN1ahM",
+     "url": "",
+     "date": "2026-12-02",
+     "heure": "18:30"
+    }
+   }
   },
   {
    "id": "TR-3011-studio-marrakech-fort",
