@@ -3405,7 +3405,7 @@
     "nbpiecees": "9",
     "nbsdb": "1",
     "nbse": "1",
-    "prix_vente": "419 000 €",
+    "prix_vente": "399 000 €",
     "surf_carrez": "142,10 m²",
     "surfterrn": "429 m²",
     "terrasse": "OUI",
@@ -3489,8 +3489,8 @@
     }
    },
    "pieces": 9,
-   "prix": 419000.0,
-   "prix_precedent": 450000.0,
+   "prix": 399000.0,
+   "prix_precedent": 419000.0,
    "ref": "525",
    "status": "en vente",
    "status_changed": "2026-10-23",
@@ -5110,6 +5110,20 @@
    "ref": "506",
    "texte": "Sous compromis — Maison de 5 pièces, 84 m², à Dijon.\n\nPrix : 220 000 €, honoraires inclus.\n\n• Terrain de 314 m²\n• Terrasse\n• Garage\n\nDépenses annuelles d'énergie estimées entre 3 630 € et 4 950 € (usage standard).\n\nRéférence 506, GRAVELIN IMMO. Visites et informations : Shawez Ali, 07 67 57 92 28.",
    "titre": "Maison 5 pièces, 84 m² à Dijon"
+  },
+  {
+   "action": "mettre à jour",
+   "cle": "prix-399000",
+   "date": "2026-12-01",
+   "lien": "https://shawez-immo.com/biens/525-maison-neuilly-crimolois/",
+   "photos": [
+    "https://shawez-immo.com/annonces/525/3.jpg",
+    "https://shawez-immo.com/annonces/525/1.jpg",
+    "https://shawez-immo.com/annonces/525/2.jpg"
+   ],
+   "ref": "525",
+   "texte": "Maison de 9 pièces, 149 m², à Neuilly-Crimolois.\n\nPrix : 399 000 €, honoraires inclus.\n\n• Terrain de 429 m²\n• Terrasse\n• Garage\n\nDépenses annuelles d'énergie estimées entre 710 € et 1 010 € (usage standard).\n\nRéférence 525, GRAVELIN IMMO. Visites et informations : Shawez Ali, 07 67 57 92 28.",
+   "titre": "Maison 9 pièces, 149 m² à Neuilly-Crimolois"
   }
  ]
 }

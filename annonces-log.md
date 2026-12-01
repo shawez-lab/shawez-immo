@@ -162,3 +162,7 @@ Chaque passage de `outils/sync_annonces.py` ajoute ici les changements constaté
 
 - Annonce 506 : statut « sous offre » → « sous compromis » (mention de l'agence : Sous-compromis, Exclusivité, Nouveauté).
 - Annonce 500A : absente des pages de l'agence et fiche hors ligne, sans mention → « retirée ».
+
+## 2026-12-01
+
+- Annonce 525 : prix 419 000 € → 399 000 €.
