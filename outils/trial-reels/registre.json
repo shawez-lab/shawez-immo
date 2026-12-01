@@ -27843,6 +27843,48 @@
    "autre": "t4-deux-balcons",
    "publication": "2026-12-06T12:30",
    "musique": "Perfect Day - LAVLO (881565988138068)"
+  },
+  {
+   "id": "TR-0112-loft-sauna-duel",
+   "date": "2026-12-01",
+   "heure": "19:35",
+   "ref": "483",
+   "cle": "loft-sauna",
+   "forme": "duel",
+   "source": "videotheque",
+   "mot": "LOFT",
+   "style": "chiffre_choc",
+   "legende": "178 500 € pour un loft avec sauna privé à Dijon, ou 1 600 000 € pour un château face à la Côte de Beaune. Tu choisis leq",
+   "media": "https://3980879d.shawez-immo.pages.dev/trial/2026-12-01/styles/loft-sauna-duel-chateau-visite.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "-7235772847481142814",
+   "autre": "chateau-visite",
+   "publication": "2026-12-06T17:00",
+   "musique": "Catch The Spirit (Instrumental) - Global Genius (617195401283615)",
+   "debut": 5,
+   "debut2": 10
+  },
+  {
+   "id": "TR-0112-studio-bali-duel",
+   "date": "2026-12-01",
+   "heure": "19:35",
+   "ref": "461BALI",
+   "cle": "studio-bali",
+   "forme": "duel",
+   "source": "videotheque",
+   "mot": "BALI",
+   "style": "chiffre_choc",
+   "legende": "129 000 € pour un studio inspiration Bali rénové par architecte, ou 139 000 € pour un T4 avec 2 balcons. Tu choisis lequ",
+   "media": "https://3980879d.shawez-immo.pages.dev/trial/2026-12-01/styles/studio-bali-duel-t4-deux-balcons.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "3931131963977450647",
+   "autre": "t4-deux-balcons",
+   "publication": "2026-12-06T20:00",
+   "musique": "Living Loud (Instrumental) - Ella Joy Meir (939668751945301)",
+   "debut": 5,
+   "debut2": 2
   }
  ]
 }
