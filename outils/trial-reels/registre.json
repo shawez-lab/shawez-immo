@@ -25792,6 +25792,48 @@
    },
    "vues_total": 1,
    "verdict": "en_cours"
+  },
+  {
+   "id": "TR-0212-chateau-visite-duel",
+   "date": "2026-12-02",
+   "heure": "07:35",
+   "ref": "438",
+   "cle": "chateau-visite",
+   "forme": "duel",
+   "source": "videotheque",
+   "mot": "CHÂTEAU",
+   "style": "chiffre_choc",
+   "legende": "1 600 000 € pour un château du XVIIIe avec vue sur la Côte de Beaune, ou 129 000 € pour un studio inspiration Marrakech ",
+   "media": "https://0dc0027a.shawez-immo.pages.dev/trial/2026-12-02/styles/chateau-visite-duel-studio-marrakech.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "2150774545986113044",
+   "autre": "studio-marrakech",
+   "publication": "2026-12-07T11:00",
+   "musique": "The Best Day - Ruby Amanfu (1123342089228911)",
+   "debut": 10,
+   "debut2": 0
+  },
+  {
+   "id": "TR-0212-studio-marrakech-duel",
+   "date": "2026-12-02",
+   "heure": "07:35",
+   "ref": "461",
+   "cle": "studio-marrakech",
+   "forme": "duel",
+   "source": "videotheque",
+   "mot": "MARRAKECH",
+   "style": "chiffre_choc",
+   "legende": "129 000 € chacun : deux studios rénovés par architecte à Dijon, ambiance Marrakech ou ambiance Bali ? Tu choisis lequel ",
+   "media": "https://0dc0027a.shawez-immo.pages.dev/trial/2026-12-02/styles/studio-marrakech-duel-studio-bali.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "-7971328390055311866",
+   "autre": "studio-bali",
+   "publication": "2026-12-07T17:00",
+   "musique": "Bright - Giulio Cercato (1050875711127643)",
+   "debut": 12,
+   "debut2": 4
   }
  ]
 }
