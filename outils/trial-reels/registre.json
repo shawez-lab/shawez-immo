@@ -24938,7 +24938,15 @@
    "statut": "publie",
    "instagram": true,
    "uuid": "2369904469185216755",
-   "publication_instagram": "2026-12-03T11:00"
+   "publication_instagram": "2026-12-03T11:00",
+   "diffusions": {
+    "youtube": {
+     "uuid": "https://youtube.com/shorts/2ng6iMFINyY",
+     "url": "",
+     "date": "2026-12-02",
+     "heure": "19:15"
+    }
+   }
   },
   {
    "id": "TR-2911-loft-sauna-meilleur",
@@ -25241,7 +25249,15 @@
    "statut": "publie",
    "instagram": true,
    "uuid": "5121524273899784597",
-   "publication_instagram": "2026-12-04T12:30"
+   "publication_instagram": "2026-12-04T12:30",
+   "diffusions": {
+    "youtube": {
+     "uuid": "https://youtube.com/shorts/s2r7piShTSw",
+     "url": "",
+     "date": "2026-12-02",
+     "heure": "19:45"
+    }
+   }
   },
   {
    "id": "TR-3011-t4-deux-balcons-originale",
