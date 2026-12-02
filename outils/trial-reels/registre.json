@@ -2,873 +2,6 @@
  "_lisezmoi": "Un Trial Reel par entrée, heure de Paris. Le Monteur ajoute chaque Trial Reel qu'il programme (id, date, heure, ref, mot, style de juge.json, accroche, légende, source, uuid Metricool, statut publie). Le Juge ajoute l'adresse du reel, les vues et le verdict. Rien n'est supprimé avant 30 jours.",
  "versions": [
   {
-   "id": "TR-2910-438-v12",
-   "date": "2026-11-01",
-   "heure": "07:12",
-   "ref": "438",
-   "mot": "CHATEAU",
-   "style": "lieu_exception",
-   "accroche": "Château du XVIIIe, vue sur la Côte de Beaune",
-   "legende": "Château du XVIIIe avec vue dégagée sur la Côte de Beaune, à 15 minutes de Beaune 🏰\n\nCommente CHÂTEAU et je t’envoie la v",
-   "source": "monteur",
-   "uuid": "6029667125028932436",
-   "statut": "publie",
-   "diffusions": {
-    "tiktok": {
-     "uuid": "7321322869051051552",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7702540508484095254",
-     "date": "2026-10-30",
-     "heure": "20:10"
-    },
-    "threads": {
-     "uuid": "1222775713621626364",
-     "url": "https://www.threads.com/@shawez_immo/post/DfNKAs5kzv6",
-     "date": "2026-11-01",
-     "heure": "17:25"
-    },
-    "youtube": {
-     "uuid": "-3970219969505967946",
-     "url": "https://www.youtube.com/shorts/wtj1K3mEdJk",
-     "date": "2026-11-01",
-     "heure": "08:40"
-    },
-    "pinterest": {
-     "uuid": "8236865238479619195",
-     "url": "",
-     "date": "2026-11-01",
-     "heure": "17:10"
-    },
-    "bluesky": {
-     "uuid": "-8047696122215903635",
-     "url": "",
-     "date": "2026-11-01",
-     "heure": "17:10"
-    },
-    "linkedin": {
-     "uuid": "3781487871134418966",
-     "url": "https://linkedin.com/feed/update/urn:li:ugcPost:7523370011449643008",
-     "date": "2026-11-03",
-     "heure": "14:05"
-    },
-    "facebook": {
-     "uuid": "6844008640444059070",
-     "url": "https://facebook.com/reel/1854802482357407",
-     "date": "2026-11-03",
-     "heure": "13:05"
-    }
-   },
-   "reseaux": {
-    "tiktok": {
-     "vues": 1056,
-     "duree_moy": 0.0,
-     "partages": 2,
-     "enregistrements": 15,
-     "commentaires": 0,
-     "mesure_le": "2026-11-13T06:52",
-     "verdict": "gagnant"
-    },
-    "youtube": {
-     "vues": 151,
-     "duree_moy": 2.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-15T06:56",
-     "verdict": "moyen"
-    },
-    "facebook": {
-     "vues": 9,
-     "duree_moy": 1.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-17T06:52"
-    },
-    "threads": {
-     "vues": 5,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-15T06:56",
-     "verdict": "perdant"
-    },
-    "linkedin": {
-     "vues": 9,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-17T06:52"
-    }
-   },
-   "verdicts": {
-    "instagram": "gagnant",
-    "tiktok": "gagnant",
-    "youtube": "moyen",
-    "facebook": "perdant",
-    "threads": "perdant",
-    "linkedin": "perdant"
-   },
-   "vues_total": 3175,
-   "vues": 1947,
-   "verdict": "gagnant",
-   "tentatives": [
-    "2026-10-30 12:48 refusée (quota Instagram)"
-   ],
-   "rattrapage": "2026-10-31 11h35 monteur",
-   "url": "https://www.instagram.com/reel/DfMD101Dm0f/",
-   "duree_moy": 5.36,
-   "partages": 5,
-   "enregistrements": 2,
-   "commentaires": 11,
-   "mesure_le": "2026-11-15T06:56"
-  },
-  {
-   "id": "TR-3010-461-v1",
-   "date": "2026-11-01",
-   "heure": "21:36",
-   "ref": "461",
-   "mot": "MARRAKECH",
-   "style": "lieu_exception",
-   "accroche": "Marrakech, en plein cœur de Dijon",
-   "legende": "Marrakech, en plein cœur de Dijon 🫖 Un studio rénové par architecte, au calme d’une cour intérieure, à deux pas du Parc ",
-   "source": "monteur",
-   "uuid": "4769261936517988629",
-   "statut": "publie",
-   "diffusions": {
-    "tiktok": {
-     "uuid": "-3465484903954824684",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7702561145701305622",
-     "date": "2026-10-30",
-     "heure": "21:30"
-    },
-    "youtube": {
-     "uuid": "-4019888482564420199",
-     "url": "https://www.youtube.com/shorts/2a1dqFRXSfY",
-     "date": "2026-10-31",
-     "heure": "23:50"
-    },
-    "threads": {
-     "uuid": "1149287082135211069",
-     "url": "https://www.threads.com/@shawez_immo/post/DfO1RjXCVQV",
-     "date": "2026-11-02",
-     "heure": "09:00"
-    },
-    "pinterest": {
-     "uuid": "7806108691710299334",
-     "url": "https://www.pinterest.es/pin/1143844005392481295",
-     "date": "2026-11-02",
-     "heure": "17:10"
-    },
-    "bluesky": {
-     "uuid": "-621797071533028091",
-     "url": "",
-     "date": "2026-11-02",
-     "heure": "17:10"
-    }
-   },
-   "reseaux": {
-    "tiktok": {
-     "vues": 1145,
-     "duree_moy": 0.0,
-     "partages": 2,
-     "enregistrements": 7,
-     "commentaires": 0,
-     "mesure_le": "2026-11-13T06:52",
-     "verdict": "gagnant"
-    },
-    "youtube": {
-     "vues": 2,
-     "duree_moy": 7.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-14T06:51",
-     "verdict": "perdant"
-    },
-    "threads": {
-     "vues": 4,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    }
-   },
-   "verdicts": {
-    "instagram": "perdant",
-    "tiktok": "gagnant",
-    "youtube": "perdant",
-    "threads": "perdant"
-   },
-   "vues_total": 1366,
-   "vues": 215,
-   "verdict": "gagnant",
-   "tentatives": [
-    "2026-10-30 20:48 refusée (quota Instagram)"
-   ],
-   "rattrapage": "2026-10-31 11h35 monteur",
-   "url": "https://www.instagram.com/reel/DfOZrk-Ezu6/",
-   "duree_moy": 4.71,
-   "partages": 1,
-   "enregistrements": 0,
-   "commentaires": 0,
-   "mesure_le": "2026-11-16T06:52"
-  },
-  {
-   "id": "TR-3010-438-v1",
-   "date": "2026-11-02",
-   "heure": "00:00",
-   "ref": "438",
-   "mot": "CHATEAU",
-   "style": "chiffre_choc",
-   "accroche": "15 hectares, 7 chambres et un étang",
-   "legende": "15 hectares, 7 chambres et un étang autour d’un château du XVIIIe, à 15 minutes de Beaune 🏰\n\nCommente CHÂTEAU et je t’en",
-   "source": "monteur",
-   "uuid": "3970699118410286073",
-   "statut": "publie",
-   "diffusions": {
-    "tiktok": {
-     "uuid": "8020415788269978749",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7702890915215559958",
-     "date": "2026-10-31",
-     "heure": "18:50"
-    },
-    "youtube": {
-     "uuid": "-4858081730859351447",
-     "url": "https://www.youtube.com/shorts/WsST_xgus0M",
-     "date": "2026-10-31",
-     "heure": "18:50"
-    },
-    "facebook": {
-     "uuid": "7795890851385722419",
-     "url": "https://facebook.com/reel/3013972935604497",
-     "date": "2026-10-31",
-     "heure": "21:50"
-    },
-    "threads": {
-     "uuid": "-4371900084820163630",
-     "url": "https://www.threads.com/@shawez_immo/post/DfO4d20myb-",
-     "date": "2026-11-02",
-     "heure": "09:30"
-    },
-    "pinterest": {
-     "uuid": "6146597953821820934",
-     "url": "https://www.pinterest.es/pin/1143844005392483341",
-     "date": "2026-11-02",
-     "heure": "17:40"
-    },
-    "bluesky": {
-     "uuid": "-7494799976465150241",
-     "url": "",
-     "date": "2026-11-02",
-     "heure": "17:40"
-    }
-   },
-   "tentatives": [
-    "2026-10-30 22:24 refusée (quota Instagram)"
-   ],
-   "rattrapage": "2026-10-31 11h35 monteur",
-   "reseaux": {
-    "tiktok": {
-     "vues": 1098,
-     "duree_moy": 0.0,
-     "partages": 1,
-     "enregistrements": 17,
-     "commentaires": 0,
-     "mesure_le": "2026-11-14T06:51",
-     "verdict": "gagnant"
-    },
-    "facebook": {
-     "vues": 12,
-     "duree_moy": 4.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-14T06:51",
-     "verdict": "perdant"
-    },
-    "youtube": {
-     "vues": 283,
-     "duree_moy": 2.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-14T06:51",
-     "verdict": "moyen"
-    }
-   },
-   "url": "https://www.instagram.com/reel/DfN3fwBik1P/",
-   "vues": 199,
-   "duree_moy": 3.82,
-   "partages": 0,
-   "enregistrements": 0,
-   "commentaires": 0,
-   "mesure_le": "2026-11-15T06:56",
-   "verdicts": {
-    "instagram": "perdant",
-    "tiktok": "gagnant",
-    "youtube": "moyen",
-    "facebook": "perdant"
-   },
-   "vues_total": 1592,
-   "verdict": "gagnant"
-  },
-  {
-   "id": "TR-3010-438-v2",
-   "date": "2026-11-01",
-   "heure": "16:48",
-   "ref": "438",
-   "mot": "CHATEAU",
-   "style": "lieu_exception",
-   "accroche": "Château du XVIIIe, à 15 min de Beaune",
-   "legende": "Château du XVIIIe à 15 minutes de Beaune, dans un domaine de 15 hectares avec parc et étang 🏰\n\nCommente CHÂTEAU et je t’",
-   "source": "monteur",
-   "uuid": "-6446444720003857795",
-   "statut": "publie",
-   "diffusions": {
-    "tiktok": {
-     "uuid": "-5805940221657658836",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7702914165043776790",
-     "date": "2026-10-31",
-     "heure": "20:20"
-    },
-    "youtube": {
-     "uuid": "-5897245677357282658",
-     "url": "https://www.youtube.com/shorts/cCGmOewsc1M",
-     "date": "2026-10-31",
-     "heure": "20:50"
-    },
-    "facebook": {
-     "uuid": "-8780010317308542280",
-     "url": "https://facebook.com/reel/1466729382217677",
-     "date": "2026-10-31",
-     "heure": "23:50"
-    },
-    "threads": {
-     "uuid": "3758240679937459525",
-     "url": "https://www.threads.com/@shawez_immo/post/DfOubJiki2x",
-     "date": "2026-11-02",
-     "heure": "08:00"
-    },
-    "pinterest": {
-     "uuid": "6106563614639345569",
-     "url": "https://www.pinterest.es/pin/1143844005392477299",
-     "date": "2026-11-02",
-     "heure": "16:10"
-    },
-    "bluesky": {
-     "uuid": "7660459618386135557",
-     "url": "",
-     "date": "2026-11-02",
-     "heure": "16:10"
-    },
-    "linkedin": {
-     "uuid": "4940212630756213565",
-     "url": "https://linkedin.com/feed/update/urn:li:ugcPost:7523801516122460160",
-     "date": "2026-11-04",
-     "heure": "18:40"
-    }
-   },
-   "tentatives": [
-    "2026-10-31 01:36 refusée (quota Instagram)"
-   ],
-   "rattrapage": "2026-10-31 11h35 monteur",
-   "reseaux": {
-    "tiktok": {
-     "vues": 42,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 2,
-     "commentaires": 0,
-     "mesure_le": "2026-11-14T06:51",
-     "verdict": "perdant"
-    },
-    "facebook": {
-     "vues": 5,
-     "duree_moy": 1.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-14T06:51",
-     "verdict": "perdant"
-    },
-    "youtube": {
-     "vues": 310,
-     "duree_moy": 2.0,
-     "partages": 0,
-     "enregistrements": 2,
-     "commentaires": 0,
-     "mesure_le": "2026-11-14T06:51",
-     "verdict": "moyen"
-    },
-    "threads": {
-     "vues": 21,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    },
-    "linkedin": {
-     "vues": 5,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-18T06:51"
-    }
-   },
-   "url": "https://www.instagram.com/reel/DfNwjevj52t/",
-   "vues": 698,
-   "duree_moy": 6.86,
-   "partages": 1,
-   "enregistrements": 1,
-   "commentaires": 0,
-   "mesure_le": "2026-11-15T06:56",
-   "verdicts": {
-    "instagram": "moyen",
-    "tiktok": "perdant",
-    "youtube": "moyen",
-    "facebook": "perdant",
-    "threads": "moyen",
-    "linkedin": "perdant"
-   },
-   "vues_total": 1081,
-   "verdict": "moyen"
-  },
-  {
-   "id": "TR-3010-461-v3",
-   "date": "2026-11-02",
-   "heure": "03:00",
-   "ref": "461",
-   "mot": "MARRAKECH",
-   "style": "chiffre_choc",
-   "accroche": "19 m², balnéo et rétroprojecteur",
-   "legende": "19 m², une balnéo et un rétroprojecteur intégré, dans un studio inspiration Marrakech à Dijon 🫖\n\nCommente MARRAKECH et j",
-   "source": "monteur",
-   "uuid": "2089247968644255312",
-   "statut": "publie",
-   "diffusions": {
-    "tiktok": {
-     "uuid": "2222048081844782416",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7702925694304636182",
-     "date": "2026-10-31",
-     "heure": "21:05"
-    },
-    "youtube": {
-     "uuid": "2033334256103016513",
-     "url": "https://www.youtube.com/shorts/VqBe89Uudbo",
-     "date": "2026-11-01",
-     "heure": "00:50"
-    },
-    "facebook": {
-     "uuid": "1353070244162782288",
-     "url": "https://facebook.com/reel/1441045060757454",
-     "date": "2026-11-01",
-     "heure": "00:50"
-    },
-    "threads": {
-     "uuid": "-1597441571957092500",
-     "url": "https://www.threads.com/@shawez_immo/post/DfQUkRVFCqk",
-     "date": "2026-11-02",
-     "heure": "22:55"
-    },
-    "pinterest": {
-     "uuid": "6770310471375864174",
-     "url": "https://www.pinterest.es/pin/1143844005392572018",
-     "date": "2026-11-03",
-     "heure": "18:10"
-    }
-   },
-   "tentatives": [
-    "2026-10-31 03:12 refusée (quota Instagram)"
-   ],
-   "rattrapage": "2026-10-31 11h35 monteur",
-   "reseaux": {
-    "tiktok": {
-     "vues": 813,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-14T06:51",
-     "verdict": "moyen"
-    },
-    "facebook": {
-     "vues": 2,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-14T06:51",
-     "verdict": "perdant"
-    },
-    "youtube": {
-     "vues": 1,
-     "duree_moy": 1.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-15T06:56",
-     "verdict": "perdant"
-    },
-    "threads": {
-     "vues": 1,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    }
-   },
-   "url": "https://www.instagram.com/reel/DfOL-VIoAJZ/",
-   "verdicts": {
-    "instagram": "perdant",
-    "tiktok": "moyen",
-    "youtube": "perdant",
-    "facebook": "perdant",
-    "threads": "perdant"
-   },
-   "vues_total": 1009,
-   "vues": 193,
-   "verdict": "moyen",
-   "duree_moy": 31.63,
-   "partages": 0,
-   "enregistrements": 0,
-   "commentaires": 0,
-   "mesure_le": "2026-11-16T06:52"
-  },
-  {
-   "id": "TR-3010-438-v3",
-   "date": "2026-11-01",
-   "heure": "12:00",
-   "ref": "438",
-   "mot": "CHATEAU",
-   "style": "chiffre_choc",
-   "accroche": "1 600 000 € et 15 hectares de domaine",
-   "legende": "1 600 000 € pour un château du XVIIIe de 520 m² et son domaine de 15 hectares, près de Beaune 🏰\n\nCommente CHÂTEAU et je ",
-   "source": "monteur",
-   "uuid": "-8508363940926044719",
-   "statut": "publie",
-   "tentatives": [
-    "2026-10-31 04:48 refusée (quota Instagram)"
-   ],
-   "rattrapage": "2026-10-31 11h35 monteur",
-   "diffusions": {
-    "threads": {
-     "uuid": "5418194680640389781",
-     "url": "https://www.threads.com/@shawez_immo/post/DfNQ4fSAX7U",
-     "date": "2026-11-01",
-     "heure": "18:25"
-    },
-    "tiktok": {
-     "uuid": "874897316233105303",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7703261982354312470",
-     "date": "2026-11-01",
-     "heure": "18:50"
-    },
-    "youtube": {
-     "uuid": "-7643428968521774203",
-     "url": "https://www.youtube.com/shorts/II9GaWOsM50",
-     "date": "2026-11-01",
-     "heure": "12:10"
-    },
-    "pinterest": {
-     "uuid": "-3932059495443513106",
-     "url": "https://www.pinterest.es/pin/1143844005392474968",
-     "date": "2026-11-02",
-     "heure": "15:40"
-    },
-    "bluesky": {
-     "uuid": "4594664720762357339",
-     "url": "",
-     "date": "2026-11-02",
-     "heure": "15:40"
-    },
-    "linkedin": {
-     "uuid": "6391909691797162548",
-     "url": "https://linkedin.com/feed/update/urn:li:ugcPost:7523709615457337344",
-     "date": "2026-11-04",
-     "heure": "12:35"
-    }
-   },
-   "url": "https://www.instagram.com/reel/DfMlNTRgCC1/",
-   "vues": 6159,
-   "duree_moy": 6.27,
-   "partages": 14,
-   "enregistrements": 5,
-   "commentaires": 2,
-   "mesure_le": "2026-11-15T06:56",
-   "reseaux": {
-    "tiktok": {
-     "vues": 36,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 3,
-     "commentaires": 0,
-     "mesure_le": "2026-11-15T06:56",
-     "verdict": "perdant"
-    },
-    "youtube": {
-     "vues": 156,
-     "duree_moy": 2.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-15T06:56",
-     "verdict": "moyen"
-    },
-    "threads": {
-     "vues": 4,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-15T06:56",
-     "verdict": "perdant"
-    },
-    "linkedin": {
-     "vues": 9,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-18T06:51"
-    }
-   },
-   "verdicts": {
-    "instagram": "gagnant",
-    "tiktok": "perdant",
-    "youtube": "moyen",
-    "threads": "perdant",
-    "linkedin": "perdant"
-   },
-   "vues_total": 6364,
-   "verdict": "gagnant"
-  },
-  {
-   "id": "TR-3010-438-v4",
-   "date": "2026-11-01",
-   "heure": "19:12",
-   "ref": "438",
-   "mot": "CHATEAU",
-   "style": "lieu_exception",
-   "accroche": "Un château avec colombier et écurie",
-   "legende": "Un château du XVIIIe avec colombier, écurie, maison d’amis et étang, à 15 minutes de Beaune 🏰\n\nCommente CHÂTEAU et je t’",
-   "source": "monteur",
-   "uuid": "8550321858532690317",
-   "statut": "publie",
-   "tentatives": [
-    "2026-10-31 08:00 refusée (quota Instagram)"
-   ],
-   "rattrapage": "2026-10-31 11h35 monteur",
-   "diffusions": {
-    "threads": {
-     "uuid": "-7495838367809255508",
-     "url": "https://www.threads.com/@shawez_immo/post/DfOxm3NAWhC",
-     "date": "2026-11-02",
-     "heure": "08:30"
-    },
-    "pinterest": {
-     "uuid": "8379808476453359205",
-     "url": "https://www.pinterest.es/pin/1143844005392479405",
-     "date": "2026-11-02",
-     "heure": "16:40"
-    },
-    "tiktok": {
-     "uuid": "5924701667506409000",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7703644586685697282",
-     "date": "2026-11-02",
-     "heure": "19:35"
-    },
-    "youtube": {
-     "uuid": "-9230784846871803",
-     "url": "https://www.youtube.com/shorts/Bd5txWsxfZ4",
-     "date": "2026-11-02",
-     "heure": "09:00"
-    },
-    "bluesky": {
-     "uuid": "930560519327072273",
-     "url": "",
-     "date": "2026-11-02",
-     "heure": "16:40"
-    }
-   },
-   "url": "https://www.instagram.com/reel/DfNWQkCE2iY/",
-   "vues": 886,
-   "duree_moy": 4.7,
-   "partages": 4,
-   "enregistrements": 1,
-   "commentaires": 2,
-   "mesure_le": "2026-11-15T06:56",
-   "verdicts": {
-    "instagram": "moyen",
-    "tiktok": "perdant",
-    "youtube": "moyen",
-    "threads": "moyen"
-   },
-   "vues_total": 1110,
-   "verdict": "moyen",
-   "reseaux": {
-    "tiktok": {
-     "vues": 29,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    },
-    "threads": {
-     "vues": 36,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    },
-    "youtube": {
-     "vues": 159,
-     "duree_moy": 3.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    }
-   }
-  },
-  {
-   "id": "TR-3010-461-v5",
-   "date": "2026-11-01",
-   "heure": "09:36",
-   "ref": "461",
-   "mot": "MARRAKECH",
-   "style": "lieu_exception",
-   "accroche": "Le Maroc en plein centre de Dijon",
-   "legende": "Le Maroc en plein centre de Dijon 🫖 Un studio inspiration Marrakech, au calme d’une cour intérieure.\n\nCommente MARRAKECH",
-   "source": "monteur",
-   "uuid": "1557015589827135358",
-   "statut": "publie",
-   "diffusions": {
-    "tiktok": {
-     "uuid": "4180063563519968397",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7702948835424865558",
-     "date": "2026-10-31",
-     "heure": "22:35"
-    },
-    "youtube": {
-     "uuid": "-3622918416329653462",
-     "url": "https://www.youtube.com/shorts/nIufDHQDGtI",
-     "date": "2026-11-01",
-     "heure": "02:50"
-    },
-    "facebook": {
-     "uuid": "-6130042535138801182",
-     "url": "https://facebook.com/reel/1058162960576414",
-     "date": "2026-11-01",
-     "heure": "13:05"
-    },
-    "threads": {
-     "uuid": "-3529281293901083613",
-     "url": "https://www.threads.com/@shawez_immo/post/DfNNcWRE63u",
-     "date": "2026-11-01",
-     "heure": "17:55"
-    },
-    "pinterest": {
-     "uuid": "4582691891019531480",
-     "url": "https://www.pinterest.es/pin/1143844005392492442",
-     "date": "2026-11-02",
-     "heure": "15:10"
-    },
-    "bluesky": {
-     "uuid": "-8587480909109900200",
-     "url": "",
-     "date": "2026-11-02",
-     "heure": "15:10"
-    },
-    "linkedin": {
-     "uuid": "6972208381473999842",
-     "url": "https://linkedin.com/feed/update/urn:li:ugcPost:7523663120448540673",
-     "date": "2026-11-04",
-     "heure": "09:30"
-    },
-    "gmb": {
-     "uuid": "5118038301415328824",
-     "url": "https://maps.google.com/maps?cid=18403966589051072643",
-     "date": "2026-11-04",
-     "heure": "13:05"
-    }
-   },
-   "tentatives": [
-    "2026-10-31 11:12 refusée (quota Instagram)"
-   ],
-   "rattrapage": "2026-10-31 11h35 monteur",
-   "reseaux": {
-    "tiktok": {
-     "vues": 2115,
-     "duree_moy": 0.0,
-     "partages": 1,
-     "enregistrements": 25,
-     "commentaires": 2,
-     "mesure_le": "2026-11-14T06:51",
-     "verdict": "gagnant"
-    },
-    "facebook": {
-     "vues": 13,
-     "duree_moy": 2.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-15T06:56",
-     "verdict": "perdant"
-    },
-    "youtube": {
-     "vues": 284,
-     "duree_moy": 4.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-15T06:56",
-     "verdict": "moyen"
-    },
-    "threads": {
-     "vues": 5,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-15T06:56",
-     "verdict": "perdant"
-    },
-    "linkedin": {
-     "vues": 20,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-18T06:51"
-    }
-   },
-   "url": "https://www.instagram.com/reel/DfMUUpnjKQl/",
-   "vues": 267,
-   "duree_moy": 4.43,
-   "partages": 0,
-   "enregistrements": 0,
-   "commentaires": 0,
-   "mesure_le": "2026-11-15T06:56",
-   "verdicts": {
-    "instagram": "perdant",
-    "tiktok": "gagnant",
-    "youtube": "moyen",
-    "facebook": "perdant",
-    "threads": "perdant",
-    "linkedin": "perdant"
-   },
-   "vues_total": 2702,
-   "verdict": "gagnant"
-  },
-  {
    "id": "TR-0111-438-v1",
    "date": "2026-11-03",
    "heure": "03:00",
@@ -1304,120 +437,6 @@
    }
   },
   {
-   "id": "TR-0111-438-v6",
-   "date": "2026-11-01",
-   "heure": "07:35",
-   "ref": "438",
-   "mot": "CHÂTEAU",
-   "style": "revelation",
-   "accroche": "Cette porte cache un vestibule majestueux",
-   "legende": "Cette porte cache un vestibule majestueux, l’entrée d’un château du XVIIIe de 18 pièces 🚪\n\nCommente CHÂTEAU et je t’envo",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://0250888e.shawez-immo.pages.dev/trial/2026-11-01/chateau-438-v6.mp4",
-   "a_programmer": true,
-   "diffusions": {
-    "threads": {
-     "uuid": "3535961402132156314",
-     "url": "https://www.threads.com/@shawez_immo/post/DfNXv7Kj7pm",
-     "date": "2026-11-01",
-     "heure": "19:25"
-    },
-    "pinterest": {
-     "uuid": "-1513820433001396494",
-     "url": "",
-     "date": "2026-11-01",
-     "heure": "18:40"
-    },
-    "bluesky": {
-     "uuid": "928112569593512948",
-     "url": "",
-     "date": "2026-11-01",
-     "heure": "18:40"
-    },
-    "youtube": {
-     "uuid": "7577019910052791384",
-     "url": "https://www.youtube.com/shorts/E8ce3sdNr20",
-     "date": "2026-11-01",
-     "heure": "13:40"
-    },
-    "tiktok": {
-     "uuid": "7344905563452164023",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7703481720523246870",
-     "date": "2026-11-02",
-     "heure": "09:00"
-    },
-    "linkedin": {
-     "uuid": "5800576459823924081",
-     "url": "https://linkedin.com/feed/update/urn:li:ugcPost:7523416551807676416",
-     "date": "2026-11-03",
-     "heure": "17:10"
-    },
-    "facebook": {
-     "uuid": "1414167077485035676",
-     "url": "https://facebook.com/reel/1404469429416753",
-     "date": "2026-11-03",
-     "heure": "17:50"
-    }
-   },
-   "reseaux": {
-    "tiktok": {
-     "vues": 758,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 10,
-     "commentaires": 2,
-     "mesure_le": "2026-11-16T06:52"
-    },
-    "youtube": {
-     "vues": 188,
-     "duree_moy": 2.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-15T06:56",
-     "verdict": "moyen"
-    },
-    "facebook": {
-     "vues": 3,
-     "duree_moy": 3.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-17T06:52"
-    },
-    "threads": {
-     "vues": 8,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-15T06:56",
-     "verdict": "perdant"
-    },
-    "linkedin": {
-     "vues": 20,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-17T06:52"
-    }
-   },
-   "verdicts": {
-    "instagram": "perdant",
-    "tiktok": "moyen",
-    "youtube": "moyen",
-    "facebook": "perdant",
-    "threads": "perdant",
-    "linkedin": "perdant"
-   },
-   "vues_total": 976,
-   "vues": 0,
-   "verdict": "moyen"
-  },
-  {
    "id": "TR-0111-438-v7",
    "date": "2026-11-03",
    "heure": "06:00",
@@ -1534,111 +553,6 @@
    "verdict": "moyen"
   },
   {
-   "id": "TR-0111-438-v9",
-   "date": "2026-11-01",
-   "heure": "07:35",
-   "ref": "438",
-   "mot": "CHÂTEAU",
-   "style": "question",
-   "accroche": "Ton prochain Noël en famille ici ?",
-   "legende": "Ton prochain Noël en famille, dans la cuisine d’un château du XVIIIe près de Beaune 🎄 Tu dis oui ?\n\nCommente CHÂTEAU et ",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://0250888e.shawez-immo.pages.dev/trial/2026-11-01/chateau-438-v9.mp4",
-   "a_programmer": true,
-   "diffusions": {
-    "threads": {
-     "uuid": "-8125884138944903324",
-     "url": "https://www.threads.com/@shawez_immo/post/DfNem-iARuI",
-     "date": "2026-11-01",
-     "heure": "20:25"
-    },
-    "pinterest": {
-     "uuid": "-6607514970377205732",
-     "url": "https://www.pinterest.es/pin/1143844005392460706",
-     "date": "2026-11-02",
-     "heure": "12:10"
-    },
-    "bluesky": {
-     "uuid": "2028067268458857162",
-     "url": "",
-     "date": "2026-11-02",
-     "heure": "12:10"
-    },
-    "youtube": {
-     "uuid": "-1109505418817288163",
-     "url": "https://www.youtube.com/shorts/62lLn0wKtdg",
-     "date": "2026-11-01",
-     "heure": "16:10"
-    },
-    "tiktok": {
-     "uuid": "-6099464418897018086",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7703504287971937559",
-     "date": "2026-11-02",
-     "heure": "10:30"
-    },
-    "linkedin": {
-     "uuid": "4290395549113139706",
-     "url": "https://linkedin.com/feed/update/urn:li:ugcPost:7523439251280146432",
-     "date": "2026-11-03",
-     "heure": "18:40"
-    },
-    "facebook": {
-     "uuid": "7790724221792767601",
-     "url": "https://facebook.com/reel/1489905443077612",
-     "date": "2026-11-03",
-     "heure": "19:50"
-    }
-   },
-   "reseaux": {
-    "tiktok": {
-     "vues": 18,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    },
-    "youtube": {
-     "vues": 155,
-     "duree_moy": 72.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-15T06:56",
-     "verdict": "moyen"
-    },
-    "facebook": {
-     "vues": 3,
-     "duree_moy": 1.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-17T06:52"
-    },
-    "threads": {
-     "vues": 22,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-15T06:56",
-     "verdict": "moyen"
-    }
-   },
-   "verdicts": {
-    "instagram": "perdant",
-    "tiktok": "perdant",
-    "youtube": "moyen",
-    "facebook": "perdant",
-    "threads": "moyen"
-   },
-   "vues_total": 198,
-   "vues": 0,
-   "verdict": "moyen"
-  },
-  {
    "id": "TR-0111-438-v10",
    "date": "2026-11-03",
    "heure": "12:30",
@@ -1726,90 +640,6 @@
     "threads": "perdant"
    },
    "vues_total": 163,
-   "verdict": "perdant"
-  },
-  {
-   "id": "TR-0111-438-v11",
-   "date": "2026-11-01",
-   "heure": "07:35",
-   "ref": "438",
-   "mot": "CHÂTEAU",
-   "style": "chiffre_choc",
-   "accroche": "18 pièces et des caves sous tout le château",
-   "legende": "18 pièces sur 520 m², et des caves sous l’ensemble du château 🍷\n\nCommente CHÂTEAU et je t’envoie la visite complète en p",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://0250888e.shawez-immo.pages.dev/trial/2026-11-01/chateau-438-v11.mp4",
-   "a_programmer": true,
-   "diffusions": {
-    "threads": {
-     "uuid": "5294181546894052274",
-     "url": "https://www.threads.com/@shawez_immo/post/DfNleVZCJY2",
-     "date": "2026-11-01",
-     "heure": "21:25"
-    },
-    "pinterest": {
-     "uuid": "-1262103983153198633",
-     "url": "https://www.pinterest.es/pin/1143844005392464400",
-     "date": "2026-11-02",
-     "heure": "13:10"
-    },
-    "bluesky": {
-     "uuid": "-8347004541791745053",
-     "url": "",
-     "date": "2026-11-02",
-     "heure": "13:10"
-    },
-    "youtube": {
-     "uuid": "6526857736810676879",
-     "url": "https://www.youtube.com/shorts/spLlTznK6Uc",
-     "date": "2026-11-01",
-     "heure": "17:10"
-    },
-    "tiktok": {
-     "uuid": "3197703405534137095",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7703528242807950614",
-     "date": "2026-11-02",
-     "heure": "12:00"
-    }
-   },
-   "reseaux": {
-    "tiktok": {
-     "vues": 51,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 4,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    },
-    "threads": {
-     "vues": 13,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-15T06:56",
-     "verdict": "perdant"
-    },
-    "youtube": {
-     "vues": 2,
-     "duree_moy": 3.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-15T06:56",
-     "verdict": "perdant"
-    }
-   },
-   "verdicts": {
-    "instagram": "perdant",
-    "tiktok": "perdant",
-    "youtube": "perdant",
-    "threads": "perdant"
-   },
-   "vues_total": 65,
-   "vues": 0,
    "verdict": "perdant"
   },
   {
@@ -2063,1152 +893,6 @@
      "mesure_le": "2026-11-18T06:51"
     }
    }
-  },
-  {
-   "id": "TR-0111-438-v15",
-   "date": "2026-11-01",
-   "heure": "07:35",
-   "ref": "438",
-   "mot": "CHÂTEAU",
-   "style": "lieu_exception",
-   "accroche": "Un château où la faune est chez elle",
-   "legende": "Un château où la faune est chez elle, sur 15 hectares dont 10 de bois, dans le calme près de Beaune 🦌\n\nCommente CHÂTEAU ",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://0250888e.shawez-immo.pages.dev/trial/2026-11-01/chateau-438-v15.mp4",
-   "a_programmer": true,
-   "diffusions": {
-    "threads": {
-     "uuid": "961588561527459182",
-     "url": "https://www.threads.com/@shawez_immo/post/DfNvxOcAh2m",
-     "date": "2026-11-01",
-     "heure": "22:55"
-    },
-    "pinterest": {
-     "uuid": "6285746235835500042",
-     "url": "https://www.pinterest.es/pin/1143844005392470698",
-     "date": "2026-11-02",
-     "heure": "14:40"
-    },
-    "bluesky": {
-     "uuid": "-4553568841912923856",
-     "url": "",
-     "date": "2026-11-02",
-     "heure": "14:40"
-    },
-    "youtube": {
-     "uuid": "-2657441953456763570",
-     "url": "https://www.youtube.com/shorts/fFLkVklUizY",
-     "date": "2026-11-01",
-     "heure": "21:50"
-    },
-    "tiktok": {
-     "uuid": "5534684729346838362",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7703632999660752150",
-     "date": "2026-11-02",
-     "heure": "18:50"
-    }
-   },
-   "reseaux": {
-    "tiktok": {
-     "vues": 9,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    },
-    "youtube": {
-     "vues": 20,
-     "duree_moy": 8.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-15T06:56",
-     "verdict": "perdant"
-    },
-    "threads": {
-     "vues": 33,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-15T06:56",
-     "verdict": "moyen"
-    }
-   },
-   "verdicts": {
-    "instagram": "perdant",
-    "tiktok": "perdant",
-    "youtube": "perdant",
-    "threads": "moyen"
-   },
-   "vues_total": 62,
-   "vues": 0,
-   "verdict": "moyen"
-  },
-  {
-   "id": "TR-0111-461-v1",
-   "date": "2026-11-01",
-   "heure": "19:35",
-   "ref": "461",
-   "mot": "MARRAKECH",
-   "style": "chiffre_choc",
-   "accroche": "129 000 € à deux pas du Parc Darcy",
-   "legende": "129 000 € pour un studio d’architecte, à deux pas du Parc Darcy et du centre-ville 🌳\n\nCommente MARRAKECH et je t’envoie ",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://e352d382.shawez-immo.pages.dev/trial/2026-11-01/marrakech-461-v1.mp4",
-   "a_programmer": true,
-   "diffusions": {
-    "threads": {
-     "uuid": "-730215957265170284",
-     "url": "https://www.threads.com/@shawez_immo/post/DfO8e-ugh1G",
-     "date": "2026-11-02",
-     "heure": "10:00"
-    },
-    "pinterest": {
-     "uuid": "-3931302843563095643",
-     "url": "https://www.pinterest.es/pin/1143844005392486156",
-     "date": "2026-11-02",
-     "heure": "18:10"
-    },
-    "youtube": {
-     "uuid": "-1826055714257026546",
-     "url": "https://www.youtube.com/shorts/t4WqbNszXPY",
-     "date": "2026-11-02",
-     "heure": "09:30"
-    },
-    "tiktok": {
-     "uuid": "3559922770967938767",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7703656350613540118",
-     "date": "2026-11-02",
-     "heure": "20:20"
-    },
-    "facebook": {
-     "uuid": "4106787475459687394",
-     "url": "https://facebook.com/reel/1177763287911498",
-     "date": "2026-11-04",
-     "heure": "09:00"
-    }
-   },
-   "reseaux": {
-    "tiktok": {
-     "vues": 328,
-     "duree_moy": 0.0,
-     "partages": 1,
-     "enregistrements": 4,
-     "commentaires": 5,
-     "mesure_le": "2026-11-16T06:52"
-    },
-    "youtube": {
-     "vues": 115,
-     "duree_moy": 2.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    },
-    "facebook": {
-     "vues": 3,
-     "duree_moy": 14.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-18T06:51"
-    }
-   },
-   "verdicts": {
-    "instagram": "perdant",
-    "tiktok": "moyen",
-    "youtube": "perdant",
-    "facebook": "perdant"
-   },
-   "vues_total": 443,
-   "vues": 0,
-   "verdict": "moyen"
-  },
-  {
-   "id": "TR-0111-461-v2",
-   "date": "2026-11-01",
-   "heure": "19:35",
-   "ref": "461",
-   "mot": "MARRAKECH",
-   "style": "chiffre_choc",
-   "accroche": "19,15 m² tout sur mesure",
-   "legende": "19,15 m² Carrez où chaque centimètre compte : cuisine et rangements faits sur mesure 📐\n\nCommente MARRAKECH et je t’envoi",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://e352d382.shawez-immo.pages.dev/trial/2026-11-01/marrakech-461-v2.mp4",
-   "a_programmer": true,
-   "diffusions": {
-    "threads": {
-     "uuid": "6887571600497657724",
-     "url": "https://www.threads.com/@shawez_immo/post/DfO_W0sFP7S",
-     "date": "2026-11-02",
-     "heure": "10:30"
-    },
-    "pinterest": {
-     "uuid": "-7184895014960084901",
-     "url": "https://www.pinterest.es/pin/1143844005392631335",
-     "date": "2026-11-02",
-     "heure": "18:40"
-    },
-    "youtube": {
-     "uuid": "-2117191525890635533",
-     "url": "https://www.youtube.com/shorts/hsTYCF-Vg2o",
-     "date": "2026-11-02",
-     "heure": "10:00"
-    },
-    "tiktok": {
-     "uuid": "-5199391913440358485",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7703852635522190595",
-     "date": "2026-11-03",
-     "heure": "09:00"
-    }
-   },
-   "reseaux": {
-    "tiktok": {
-     "vues": 18,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-17T06:52"
-    },
-    "threads": {
-     "vues": 8,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    },
-    "youtube": {
-     "vues": 89,
-     "duree_moy": 2.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    }
-   },
-   "verdicts": {
-    "instagram": "perdant",
-    "tiktok": "perdant",
-    "youtube": "perdant",
-    "threads": "perdant"
-   },
-   "vues_total": 115,
-   "vues": 0,
-   "verdict": "perdant"
-  },
-  {
-   "id": "TR-0111-461-v3",
-   "date": "2026-11-01",
-   "heure": "19:35",
-   "ref": "461",
-   "mot": "MARRAKECH",
-   "style": "chiffre_choc",
-   "accroche": "13 lots seulement, une cour au calme",
-   "legende": "13 lots seulement dans la copropriété, au calme d’une cour intérieure, loin du bruit de la ville 🤫\n\nCommente MARRAKECH e",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://e352d382.shawez-immo.pages.dev/trial/2026-11-01/marrakech-461-v3.mp4",
-   "a_programmer": true,
-   "diffusions": {
-    "threads": {
-     "uuid": "2228764242136285826",
-     "url": "https://www.threads.com/@shawez_immo/post/DfPmMG4j6AF",
-     "date": "2026-11-02",
-     "heure": "16:10"
-    },
-    "pinterest": {
-     "uuid": "7177649658343212378",
-     "url": "https://www.pinterest.es/pin/1143844005392490672",
-     "date": "2026-11-02",
-     "heure": "19:10"
-    },
-    "youtube": {
-     "uuid": "-603678608010097479",
-     "url": "https://www.youtube.com/shorts/9fQJQagD3Nc",
-     "date": "2026-11-02",
-     "heure": "10:30"
-    },
-    "tiktok": {
-     "uuid": "-4771747348984215120",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7703863644286618902",
-     "date": "2026-11-03",
-     "heure": "09:45"
-    }
-   },
-   "reseaux": {
-    "tiktok": {
-     "vues": 33,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-17T06:52"
-    },
-    "threads": {
-     "vues": 16,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    },
-    "youtube": {
-     "vues": 82,
-     "duree_moy": 2.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    }
-   },
-   "verdicts": {
-    "instagram": "perdant",
-    "tiktok": "perdant",
-    "youtube": "perdant",
-    "threads": "perdant"
-   },
-   "vues_total": 131,
-   "vues": 0,
-   "verdict": "perdant"
-  },
-  {
-   "id": "TR-0111-461-v4",
-   "date": "2026-11-01",
-   "heure": "19:35",
-   "ref": "461",
-   "mot": "MARRAKECH",
-   "style": "chiffre_choc",
-   "accroche": "129 000 € et 23 % de rendement saisonnier",
-   "legende": "129 000 €, et un rendement locatif saisonnier annoncé de 23 % pour ce studio clé en main 📈\n\nCommente MARRAKECH et je t’e",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://e352d382.shawez-immo.pages.dev/trial/2026-11-01/marrakech-461-v4.mp4",
-   "a_programmer": true,
-   "diffusions": {
-    "threads": {
-     "uuid": "780964627698175816",
-     "url": "https://www.threads.com/@shawez_immo/post/DfPprLAjBFF",
-     "date": "2026-11-02",
-     "heure": "16:40"
-    },
-    "pinterest": {
-     "uuid": "-4772942470042990193",
-     "url": "https://www.pinterest.es/pin/1143844005392546833",
-     "date": "2026-11-03",
-     "heure": "12:10"
-    },
-    "youtube": {
-     "uuid": "-1431692076130023637",
-     "url": "https://www.youtube.com/shorts/xTM4dLUpf6g",
-     "date": "2026-11-02",
-     "heure": "11:00"
-    },
-    "tiktok": {
-     "uuid": "-1724036225055768101",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7703875437541330198",
-     "date": "2026-11-03",
-     "heure": "10:30"
-    }
-   },
-   "reseaux": {
-    "tiktok": {
-     "vues": 34,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-17T06:52"
-    },
-    "threads": {
-     "vues": 6,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    },
-    "youtube": {
-     "vues": 108,
-     "duree_moy": 2.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    }
-   },
-   "verdicts": {
-    "instagram": "perdant",
-    "tiktok": "perdant",
-    "youtube": "perdant",
-    "threads": "perdant"
-   },
-   "vues_total": 148,
-   "vues": 0,
-   "verdict": "perdant"
-  },
-  {
-   "id": "TR-0111-461-v5",
-   "date": "2026-11-01",
-   "heure": "19:35",
-   "ref": "461",
-   "mot": "MARRAKECH",
-   "style": "chiffre_choc",
-   "accroche": "Ton 1er appart à 129 000 €",
-   "legende": "Ton premier achat, et il ne ressemble à aucun autre : 129 000 € pour un studio inspiration Marrakech 🔑\n\nCommente MARRAKE",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://e352d382.shawez-immo.pages.dev/trial/2026-11-01/marrakech-461-v5.mp4",
-   "a_programmer": true,
-   "diffusions": {
-    "threads": {
-     "uuid": "-5266063856541087024",
-     "url": "https://www.threads.com/@shawez_immo/post/DfPu0h3lZJY",
-     "date": "2026-11-02",
-     "heure": "17:25"
-    },
-    "pinterest": {
-     "uuid": "1852232078658652657",
-     "url": "https://www.pinterest.es/pin/1143844005392548537",
-     "date": "2026-11-03",
-     "heure": "12:40"
-    },
-    "youtube": {
-     "uuid": "3597135555271018770",
-     "url": "https://www.youtube.com/shorts/vs0eZvzvwgM",
-     "date": "2026-11-02",
-     "heure": "11:30"
-    },
-    "tiktok": {
-     "uuid": "1023081890808744743",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7703886884245884163",
-     "date": "2026-11-03",
-     "heure": "11:15"
-    }
-   },
-   "reseaux": {
-    "tiktok": {
-     "vues": 36,
-     "duree_moy": 0.0,
-     "partages": 1,
-     "enregistrements": 3,
-     "commentaires": 0,
-     "mesure_le": "2026-11-17T06:52"
-    },
-    "youtube": {
-     "vues": 325,
-     "duree_moy": 3.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    }
-   },
-   "verdicts": {
-    "instagram": "perdant",
-    "tiktok": "perdant",
-    "youtube": "moyen"
-   },
-   "vues_total": 361,
-   "vues": 0,
-   "verdict": "moyen"
-  },
-  {
-   "id": "TR-0111-461-v6",
-   "date": "2026-11-01",
-   "heure": "19:35",
-   "ref": "461",
-   "mot": "MARRAKECH",
-   "style": "lieu_exception",
-   "accroche": "Studio d’exception en plein centre-ville",
-   "legende": "Studio d’exception en plein centre-ville de Dijon, entièrement rénové avec des finitions haut de gamme ✨\n\nCommente MARRA",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://e352d382.shawez-immo.pages.dev/trial/2026-11-01/marrakech-461-v6.mp4",
-   "a_programmer": true,
-   "diffusions": {
-    "threads": {
-     "uuid": "613235176444544529",
-     "url": "https://www.threads.com/@shawez_immo/post/DfPyQDklK47",
-     "date": "2026-11-02",
-     "heure": "17:55"
-    },
-    "pinterest": {
-     "uuid": "7747694313938436524",
-     "url": "https://www.pinterest.es/pin/1143844005392550118",
-     "date": "2026-11-03",
-     "heure": "13:10"
-    },
-    "youtube": {
-     "uuid": "-5945301313168782742",
-     "url": "https://www.youtube.com/shorts/ptG-rWM41hY",
-     "date": "2026-11-02",
-     "heure": "12:00"
-    },
-    "tiktok": {
-     "uuid": "3193885242477986630",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7703899014705548566",
-     "date": "2026-11-03",
-     "heure": "12:00"
-    }
-   },
-   "reseaux": {
-    "tiktok": {
-     "vues": 52,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 2,
-     "commentaires": 0,
-     "mesure_le": "2026-11-17T06:52"
-    },
-    "threads": {
-     "vues": 2,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    },
-    "youtube": {
-     "vues": 186,
-     "duree_moy": 3.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    }
-   },
-   "verdicts": {
-    "instagram": "perdant",
-    "tiktok": "perdant",
-    "youtube": "moyen",
-    "threads": "perdant"
-   },
-   "vues_total": 240,
-   "vues": 0,
-   "verdict": "moyen"
-  },
-  {
-   "id": "TR-0111-461-v7",
-   "date": "2026-11-01",
-   "heure": "19:35",
-   "ref": "461",
-   "mot": "MARRAKECH",
-   "style": "defi_1pourcent",
-   "accroche": "1 % seulement trouve la kitchenette du premier essai",
-   "legende": "1 % seulement repère la kitchenette sur mesure du premier essai 👀 Elle est sous tes yeux, à toi de jouer.\n\nCommente MARR",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://e352d382.shawez-immo.pages.dev/trial/2026-11-01/marrakech-461-v7.mp4",
-   "a_programmer": true,
-   "diffusions": {
-    "threads": {
-     "uuid": "-4385960172402817048",
-     "url": "https://www.threads.com/@shawez_immo/post/DfP1o2OCWXE",
-     "date": "2026-11-02",
-     "heure": "18:25"
-    },
-    "pinterest": {
-     "uuid": "363268847984266996",
-     "url": "https://www.pinterest.es/pin/1143844005392551749",
-     "date": "2026-11-03",
-     "heure": "13:40"
-    },
-    "youtube": {
-     "uuid": "5496941152244157429",
-     "url": "https://www.youtube.com/shorts/PmRwSGJ07E4",
-     "date": "2026-11-02",
-     "heure": "12:30"
-    },
-    "tiktok": {
-     "uuid": "6284331759789754659",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7703910100657786134",
-     "date": "2026-11-03",
-     "heure": "12:45"
-    }
-   },
-   "reseaux": {
-    "tiktok": {
-     "vues": 40,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-17T06:52"
-    },
-    "youtube": {
-     "vues": 222,
-     "duree_moy": 3.0,
-     "partages": 0,
-     "enregistrements": 2,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    }
-   },
-   "verdicts": {
-    "instagram": "perdant",
-    "tiktok": "perdant",
-    "youtube": "moyen"
-   },
-   "vues_total": 262,
-   "vues": 0,
-   "verdict": "moyen"
-  },
-  {
-   "id": "TR-0111-461-v8",
-   "date": "2026-11-01",
-   "heure": "19:35",
-   "ref": "461",
-   "mot": "MARRAKECH",
-   "style": "defi_1pourcent",
-   "accroche": "Seul 1 % compte tous les jets",
-   "legende": "Seul 1 % arrive à compter tous les jets de cette baignoire balnéo 🛁 Tu en vois combien ?\n\nCommente MARRAKECH et je t’env",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://e352d382.shawez-immo.pages.dev/trial/2026-11-01/marrakech-461-v8.mp4",
-   "a_programmer": true,
-   "diffusions": {
-    "threads": {
-     "uuid": "-5808790122442373542",
-     "url": "https://www.threads.com/@shawez_immo/post/DfP5E5KjEvV",
-     "date": "2026-11-02",
-     "heure": "18:55"
-    },
-    "pinterest": {
-     "uuid": "7200119808060442380",
-     "url": "https://www.pinterest.es/pin/1143844005392553450",
-     "date": "2026-11-03",
-     "heure": "14:10"
-    },
-    "youtube": {
-     "uuid": "-3437140462597681711",
-     "url": "https://www.youtube.com/shorts/phTymxCBIeE",
-     "date": "2026-11-02",
-     "heure": "13:00"
-    },
-    "tiktok": {
-     "uuid": "-1054408906360994050",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7703921918952410390",
-     "date": "2026-11-03",
-     "heure": "13:30"
-    }
-   },
-   "reseaux": {
-    "tiktok": {
-     "vues": 57,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-17T06:52"
-    },
-    "threads": {
-     "vues": 3,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    },
-    "youtube": {
-     "vues": 1041,
-     "duree_moy": 4.0,
-     "partages": 0,
-     "enregistrements": 4,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    }
-   },
-   "verdicts": {
-    "instagram": "perdant",
-    "tiktok": "perdant",
-    "youtube": "gagnant",
-    "threads": "perdant"
-   },
-   "vues_total": 1100,
-   "vues": 0,
-   "verdict": "gagnant"
-  },
-  {
-   "id": "TR-0111-461-v9",
-   "date": "2026-11-01",
-   "heure": "19:35",
-   "ref": "461",
-   "mot": "MARRAKECH",
-   "style": "lieu_exception",
-   "accroche": "Un pied-à-terre en plein cœur de Dijon",
-   "legende": "Un pied-à-terre en plein cœur de Dijon, pour tes week-ends ou ta semaine de travail 🌙\n\nCommente MARRAKECH et je t’envoie",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://e352d382.shawez-immo.pages.dev/trial/2026-11-01/marrakech-461-v9.mp4",
-   "a_programmer": true,
-   "diffusions": {
-    "threads": {
-     "uuid": "7820001063483164479",
-     "url": "https://www.threads.com/@shawez_immo/post/DfP8f_OiSgX",
-     "date": "2026-11-02",
-     "heure": "19:25"
-    },
-    "youtube": {
-     "uuid": "-8742001381831127295",
-     "url": "https://www.youtube.com/shorts/3_lDyOwLSlI",
-     "date": "2026-11-02",
-     "heure": "13:30"
-    },
-    "pinterest": {
-     "uuid": "3931688968114882325",
-     "url": "https://www.pinterest.es/pin/1143844005392555843",
-     "date": "2026-11-03",
-     "heure": "14:40"
-    },
-    "tiktok": {
-     "uuid": "-8290083921939775065",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7704004084067519766",
-     "date": "2026-11-03",
-     "heure": "18:50"
-    }
-   },
-   "reseaux": {
-    "tiktok": {
-     "vues": 163,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 2,
-     "commentaires": 0,
-     "mesure_le": "2026-11-17T06:52"
-    },
-    "threads": {
-     "vues": 8,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    },
-    "youtube": {
-     "vues": 168,
-     "duree_moy": 2.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    }
-   },
-   "verdicts": {
-    "instagram": "perdant",
-    "tiktok": "perdant",
-    "youtube": "moyen",
-    "threads": "perdant"
-   },
-   "vues_total": 339,
-   "vues": 0,
-   "verdict": "moyen"
-  },
-  {
-   "id": "TR-0111-461-v10",
-   "date": "2026-11-01",
-   "heure": "19:35",
-   "ref": "461",
-   "mot": "MARRAKECH",
-   "style": "defi_1pourcent",
-   "accroche": "Seul 1 % met pause sur le thé versé",
-   "legende": "Seul 1 % arrive à mettre pause pile quand le thé coule 🫖 Tu tentes ? Studio inspiration Marrakech à Dijon.\n\nCommente MAR",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://e352d382.shawez-immo.pages.dev/trial/2026-11-01/marrakech-461-v10.mp4",
-   "a_programmer": true,
-   "diffusions": {
-    "threads": {
-     "uuid": "-1115752971905512724",
-     "url": "https://www.threads.com/@shawez_immo/post/DfP_8GnDwDL",
-     "date": "2026-11-02",
-     "heure": "19:55"
-    },
-    "youtube": {
-     "uuid": "2402963474559485052",
-     "url": "https://www.youtube.com/shorts/kuUoWrapqP4",
-     "date": "2026-11-02",
-     "heure": "14:00"
-    },
-    "pinterest": {
-     "uuid": "-5836083969894039021",
-     "url": "https://www.pinterest.es/pin/1143844005392558182",
-     "date": "2026-11-03",
-     "heure": "15:10"
-    },
-    "tiktok": {
-     "uuid": "7281277144219207112",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7704015777300499734",
-     "date": "2026-11-03",
-     "heure": "19:35"
-    }
-   },
-   "reseaux": {
-    "tiktok": {
-     "vues": 63,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-17T06:52"
-    }
-   },
-   "verdicts": {
-    "instagram": "perdant",
-    "tiktok": "perdant"
-   },
-   "vues_total": 63,
-   "vues": 0,
-   "verdict": "perdant"
-  },
-  {
-   "id": "TR-0111-461-v11",
-   "date": "2026-11-01",
-   "heure": "19:35",
-   "ref": "461",
-   "mot": "MARRAKECH",
-   "style": "defi_1pourcent",
-   "accroche": "Seul 1 % réussit à deviner la pièce cachée",
-   "legende": "Seul 1 % réussit à deviner la pièce cachée derrière cette porte 👀 Indice : on s’y détend.\n\nCommente MARRAKECH et je t’en",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://e352d382.shawez-immo.pages.dev/trial/2026-11-01/marrakech-461-v11.mp4",
-   "a_programmer": true,
-   "diffusions": {
-    "threads": {
-     "uuid": "4964807281119740899",
-     "url": "https://www.threads.com/@shawez_immo/post/DfQDXZrE-Aa",
-     "date": "2026-11-02",
-     "heure": "20:25"
-    },
-    "youtube": {
-     "uuid": "6294079408475491279",
-     "url": "https://www.youtube.com/shorts/dZvndSicP0w",
-     "date": "2026-11-02",
-     "heure": "14:30"
-    },
-    "pinterest": {
-     "uuid": "5352665961819032091",
-     "url": "https://www.pinterest.es/pin/1143844005392560336",
-     "date": "2026-11-03",
-     "heure": "15:40"
-    },
-    "tiktok": {
-     "uuid": "1136645830415631895",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7704027313142304022",
-     "date": "2026-11-03",
-     "heure": "20:20"
-    }
-   },
-   "reseaux": {
-    "tiktok": {
-     "vues": 63,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 2,
-     "commentaires": 0,
-     "mesure_le": "2026-11-17T06:52"
-    },
-    "threads": {
-     "vues": 24,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    },
-    "youtube": {
-     "vues": 1,
-     "duree_moy": 3.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    }
-   },
-   "verdicts": {
-    "instagram": "perdant",
-    "tiktok": "perdant",
-    "youtube": "perdant",
-    "threads": "moyen"
-   },
-   "vues_total": 88,
-   "vues": 0,
-   "verdict": "moyen"
-  },
-  {
-   "id": "TR-0111-461-v12",
-   "date": "2026-11-01",
-   "heure": "19:35",
-   "ref": "461",
-   "mot": "MARRAKECH",
-   "style": "defi_1pourcent",
-   "accroche": "99 % ratent l’écran qui descend",
-   "legende": "99 % ratent le moment où l’écran apparaît. Toi, tu l’as vu ? 🎬 Studio inspiration Marrakech à Dijon.\n\nCommente MARRAKECH",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://e352d382.shawez-immo.pages.dev/trial/2026-11-01/marrakech-461-v12.mp4",
-   "a_programmer": true,
-   "diffusions": {
-    "threads": {
-     "uuid": "4791142112246121053",
-     "url": "https://www.threads.com/@shawez_immo/post/DfQGy3pD2UW",
-     "date": "2026-11-02",
-     "heure": "20:55"
-    },
-    "youtube": {
-     "uuid": "-371917116440623744",
-     "url": "https://www.youtube.com/shorts/t6X6_fs8m5s",
-     "date": "2026-11-02",
-     "heure": "16:10"
-    },
-    "pinterest": {
-     "uuid": "3783532511215501441",
-     "url": "https://www.pinterest.es/pin/1143844005392747200",
-     "date": "2026-11-03",
-     "heure": "16:10"
-    },
-    "tiktok": {
-     "uuid": "7951856508826961050",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7704246513207168278",
-     "date": "2026-11-04",
-     "heure": "10:30"
-    }
-   },
-   "reseaux": {
-    "threads": {
-     "vues": 1,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    },
-    "tiktok": {
-     "vues": 28,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 2,
-     "commentaires": 0,
-     "mesure_le": "2026-11-18T06:51"
-    },
-    "youtube": {
-     "vues": 1,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    }
-   },
-   "verdicts": {
-    "instagram": "perdant",
-    "tiktok": "perdant",
-    "youtube": "perdant",
-    "threads": "perdant"
-   },
-   "vues_total": 30,
-   "vues": 0,
-   "verdict": "perdant"
-  },
-  {
-   "id": "TR-0111-461-v13",
-   "date": "2026-11-01",
-   "heure": "19:35",
-   "ref": "461",
-   "mot": "MARRAKECH",
-   "style": "business",
-   "accroche": "Investissement locatif à forte attractivité",
-   "legende": "Investissement locatif à étudier : studio clé en main, faibles charges et syndic bénévole 💼\n\nCommente MARRAKECH et je t’",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://e352d382.shawez-immo.pages.dev/trial/2026-11-01/marrakech-461-v13.mp4",
-   "a_programmer": true,
-   "diffusions": {
-    "threads": {
-     "uuid": "-3384735720894543154",
-     "url": "https://www.threads.com/@shawez_immo/post/DfQKRzFDA_w",
-     "date": "2026-11-02",
-     "heure": "21:25"
-    },
-    "youtube": {
-     "uuid": "2094621862652956543",
-     "url": "https://www.youtube.com/shorts/NQqZmpOkc8I",
-     "date": "2026-11-02",
-     "heure": "16:40"
-    },
-    "pinterest": {
-     "uuid": "-1520444118874175643",
-     "url": "https://www.pinterest.es/pin/1143844005392564797",
-     "date": "2026-11-03",
-     "heure": "16:40"
-    },
-    "tiktok": {
-     "uuid": "-1175722561331116196",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7704281192832453910",
-     "date": "2026-11-04",
-     "heure": "12:45"
-    }
-   },
-   "reseaux": {
-    "tiktok": {
-     "vues": 27,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-18T06:51"
-    },
-    "youtube": {
-     "vues": 7,
-     "duree_moy": 7.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    }
-   },
-   "verdicts": {
-    "instagram": "perdant",
-    "tiktok": "perdant",
-    "youtube": "perdant"
-   },
-   "vues_total": 32,
-   "vues": 0,
-   "verdict": "perdant"
-  },
-  {
-   "id": "TR-0111-461-v14",
-   "date": "2026-11-01",
-   "heure": "19:35",
-   "ref": "461",
-   "mot": "MARRAKECH",
-   "style": "detail_surprenant",
-   "accroche": "Un rétroprojecteur dans 19 m²",
-   "legende": "Un rétroprojecteur intégré dans 19 m², pour tes soirées film au calme d’une cour intérieure 🍿\n\nCommente MARRAKECH et je ",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://e352d382.shawez-immo.pages.dev/trial/2026-11-01/marrakech-461-v14.mp4",
-   "a_programmer": true,
-   "diffusions": {
-    "threads": {
-     "uuid": "-9066475957556722035",
-     "url": "https://www.threads.com/@shawez_immo/post/DfQNtZXAhGr",
-     "date": "2026-11-02",
-     "heure": "21:55"
-    },
-    "youtube": {
-     "uuid": "2684651950728171481",
-     "url": "https://www.youtube.com/shorts/7YxYaMtXTtc",
-     "date": "2026-11-02",
-     "heure": "17:10"
-    },
-    "pinterest": {
-     "uuid": "67206621615377575",
-     "url": "https://www.pinterest.es/pin/1143844005392567119",
-     "date": "2026-11-03",
-     "heure": "17:10"
-    }
-   },
-   "reseaux": {
-    "youtube": {
-     "vues": 1,
-     "duree_moy": 14.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    }
-   },
-   "verdicts": {
-    "instagram": "perdant",
-    "youtube": "perdant"
-   },
-   "vues_total": 1,
-   "vues": 0,
-   "verdict": "perdant"
-  },
-  {
-   "id": "TR-0111-461-v15",
-   "date": "2026-11-01",
-   "heure": "19:35",
-   "ref": "461",
-   "mot": "MARRAKECH",
-   "style": "revelation",
-   "accroche": "Ce que cache le fond du studio",
-   "legende": "Ce que cache le fond du studio : une porte qui s’ouvre sur un petit coin extérieur 🌿\n\nCommente MARRAKECH et je t’envoie ",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://e352d382.shawez-immo.pages.dev/trial/2026-11-01/marrakech-461-v15.mp4",
-   "a_programmer": true,
-   "diffusions": {
-    "threads": {
-     "uuid": "5060729149451485475",
-     "url": "https://www.threads.com/@shawez_immo/post/DfQRImWjeFs",
-     "date": "2026-11-02",
-     "heure": "22:25"
-    },
-    "youtube": {
-     "uuid": "-6854896089254638076",
-     "url": "https://www.youtube.com/shorts/c1HpwGcrGK8",
-     "date": "2026-11-02",
-     "heure": "17:50"
-    },
-    "pinterest": {
-     "uuid": "-7891686384235036255",
-     "url": "https://www.pinterest.es/pin/1143844005392569602",
-     "date": "2026-11-03",
-     "heure": "17:40"
-    }
-   },
-   "reseaux": {
-    "threads": {
-     "vues": 15,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    },
-    "youtube": {
-     "vues": 2,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-16T06:52"
-    }
-   },
-   "verdicts": {
-    "instagram": "perdant",
-    "youtube": "perdant",
-    "threads": "perdant"
-   },
-   "vues_total": 17,
-   "vues": 0,
-   "verdict": "perdant"
   },
   {
    "id": "TR-0211-438-v1",
@@ -13556,8 +11240,7 @@
      "partages": 0,
      "enregistrements": 6,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
-     "verdict": "gagnant"
+     "mesure_le": "2026-12-02T06:52"
     },
     "facebook": {
      "vues": 234,
@@ -13565,8 +11248,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
-     "verdict": "gagnant"
+     "mesure_le": "2026-12-02T06:52"
     },
     "threads": {
      "vues": 2,
@@ -13574,17 +11256,15 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
-     "verdict": "perdant"
+     "mesure_le": "2026-12-02T06:52"
     },
     "linkedin": {
-     "vues": 29,
+     "vues": 30,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
-     "verdict": "gagnant"
+     "mesure_le": "2026-12-02T06:52"
     },
     "youtube": {
      "vues": 255,
@@ -13592,8 +11272,7 @@
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
-     "verdict": "gagnant"
+     "mesure_le": "2026-12-02T06:52"
     }
    }
   },
@@ -13708,7 +11387,7 @@
      "partages": 0,
      "enregistrements": 8,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52"
+     "mesure_le": "2026-12-02T06:52"
     },
     "facebook": {
      "vues": 174,
@@ -13716,7 +11395,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52"
+     "mesure_le": "2026-12-02T06:52"
     },
     "threads": {
      "vues": 2,
@@ -13724,7 +11403,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52"
+     "mesure_le": "2026-12-02T06:52"
     },
     "linkedin": {
      "vues": 25,
@@ -13732,7 +11411,7 @@
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52"
+     "mesure_le": "2026-12-02T06:52"
     },
     "youtube": {
      "vues": 129,
@@ -13740,7 +11419,7 @@
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52"
+     "mesure_le": "2026-12-02T06:52"
     }
    }
   },
@@ -13885,7 +11564,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-01T06:52",
+   "mesure_le": "2026-12-02T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -13956,7 +11635,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-01T06:52",
+   "mesure_le": "2026-12-02T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -14033,24 +11712,24 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-01T06:52",
+   "mesure_le": "2026-12-02T06:52",
    "reseaux": {
     "tiktok": {
-     "vues": 350,
+     "vues": 351,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 5,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     },
     "threads": {
-     "vues": 11,
+     "vues": 12,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     },
     "youtube": {
@@ -14059,7 +11738,7 @@
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "moyen"
     }
    },
@@ -14069,7 +11748,7 @@
     "youtube": "moyen",
     "threads": "perdant"
    },
-   "vues_total": 527,
+   "vues_total": 529,
    "verdict": "gagnant"
   },
   {
@@ -14136,7 +11815,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-01T06:52",
+   "mesure_le": "2026-12-02T06:52",
    "verdicts": {
     "instagram": "moyen"
    },
@@ -14163,7 +11842,7 @@
    "partages": 2,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-01T06:52",
+   "mesure_le": "2026-12-02T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -14280,12 +11959,12 @@
    },
    "reseaux": {
     "tiktok": {
-     "vues": 295,
+     "vues": 296,
      "duree_moy": 0.0,
      "partages": 1,
      "enregistrements": 6,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     },
     "threads": {
@@ -14294,16 +11973,16 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     },
     "youtube": {
-     "vues": 1166,
+     "vues": 1167,
      "duree_moy": 3.0,
      "partages": 0,
      "enregistrements": 4,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     }
    },
@@ -14313,7 +11992,7 @@
     "youtube": "gagnant",
     "threads": "perdant"
    },
-   "vues_total": 1469,
+   "vues_total": 1471,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -14377,12 +12056,12 @@
    },
    "reseaux": {
     "tiktok": {
-     "vues": 38,
+     "vues": 39,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 4,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     },
     "youtube": {
@@ -14391,7 +12070,7 @@
      "partages": 1,
      "enregistrements": 2,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     }
    },
@@ -14400,7 +12079,7 @@
     "tiktok": "gagnant",
     "youtube": "gagnant"
    },
-   "vues_total": 195,
+   "vues_total": 196,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -14463,7 +12142,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -14495,7 +12174,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-01T06:52",
+   "mesure_le": "2026-12-02T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -14623,7 +12302,7 @@
      "partages": 0,
      "enregistrements": 4,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     },
     "threads": {
@@ -14632,16 +12311,16 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     },
     "youtube": {
-     "vues": 483,
+     "vues": 484,
      "duree_moy": 4.0,
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     }
    },
@@ -14651,7 +12330,7 @@
     "youtube": "gagnant",
     "threads": "perdant"
    },
-   "vues_total": 744,
+   "vues_total": 745,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -14720,7 +12399,7 @@
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     }
    },
@@ -14791,7 +12470,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -14867,7 +12546,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-01T06:52",
+   "mesure_le": "2026-12-02T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -14945,16 +12624,16 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     },
     "tiktok": {
-     "vues": 983,
+     "vues": 1012,
      "duree_moy": 0.0,
-     "partages": 5,
+     "partages": 6,
      "enregistrements": 26,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     },
     "facebook": {
@@ -14963,7 +12642,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "moyen"
     },
     "linkedin": {
@@ -14972,7 +12651,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -14983,7 +12662,7 @@
     "threads": "perdant",
     "linkedin": "perdant"
    },
-   "vues_total": 997,
+   "vues_total": 1026,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -15052,7 +12731,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "moyen"
     }
    },
@@ -15123,7 +12802,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -15181,7 +12860,7 @@
    "partages": 1,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-01T06:52",
+   "mesure_le": "2026-12-02T06:52",
    "verdicts": {
     "instagram": "gagnant",
     "youtube": "moyen"
@@ -15195,7 +12874,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "moyen"
     }
    }
@@ -15330,7 +13009,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "moyen"
     },
     "youtube": {
@@ -15339,7 +13018,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "moyen"
     }
    },
@@ -15411,7 +13090,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -15481,7 +13160,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-01T06:52",
+   "mesure_le": "2026-12-02T06:52",
    "verdicts": {
     "instagram": "gagnant",
     "youtube": "perdant"
@@ -15495,7 +13174,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    }
@@ -15571,7 +13250,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "moyen"
     },
     "youtube": {
@@ -15580,7 +13259,7 @@
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     }
    },
@@ -15658,7 +13337,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "moyen"
     }
    },
@@ -15794,16 +13473,16 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "moyen"
     },
     "linkedin": {
-     "vues": 10,
+     "vues": 11,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -15812,7 +13491,7 @@
     "facebook": "moyen",
     "linkedin": "perdant"
    },
-   "vues_total": 11,
+   "vues_total": 12,
    "vues": 0,
    "verdict": "moyen"
   },
@@ -15881,7 +13560,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     },
     "youtube": {
@@ -15890,7 +13569,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "moyen"
     }
    },
@@ -15962,7 +13641,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -16086,7 +13765,7 @@
      "partages": 0,
      "enregistrements": 3,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     },
     "facebook": {
@@ -16104,7 +13783,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -16183,7 +13862,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     },
     "youtube": {
@@ -16192,7 +13871,7 @@
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "moyen"
     }
    },
@@ -16264,16 +13943,16 @@
      "partages": 0,
      "enregistrements": 3,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     },
     "linkedin": {
-     "vues": 5,
+     "vues": 7,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -16282,7 +13961,7 @@
     "tiktok": "gagnant",
     "linkedin": "perdant"
    },
-   "vues_total": 49,
+   "vues_total": 51,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -16339,7 +14018,7 @@
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     }
    },
@@ -16416,7 +14095,7 @@
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     },
     "linkedin": {
@@ -16425,7 +14104,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -16503,7 +14182,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     },
     "linkedin": {
@@ -16512,7 +14191,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -16579,12 +14258,12 @@
    },
    "reseaux": {
     "tiktok": {
-     "vues": 38,
+     "vues": 39,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     }
    },
@@ -16592,7 +14271,7 @@
     "instagram": "moyen",
     "tiktok": "gagnant"
    },
-   "vues_total": 38,
+   "vues_total": 39,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -16713,7 +14392,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-01T06:52",
+   "mesure_le": "2026-12-02T06:52",
    "verdicts": {
     "instagram": "gagnant",
     "facebook": "perdant"
@@ -16792,12 +14471,12 @@
    },
    "reseaux": {
     "tiktok": {
-     "vues": 42,
+     "vues": 43,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 3,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     },
     "linkedin": {
@@ -16806,7 +14485,7 @@
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -16815,7 +14494,7 @@
     "tiktok": "gagnant",
     "linkedin": "perdant"
    },
-   "vues_total": 52,
+   "vues_total": 53,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -16990,7 +14669,7 @@
      "partages": 0,
      "enregistrements": 3,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     },
     "threads": {
@@ -16999,16 +14678,16 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     },
     "linkedin": {
-     "vues": 14,
+     "vues": 15,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     }
    },
@@ -17018,7 +14697,7 @@
     "threads": "perdant",
     "linkedin": "gagnant"
    },
-   "vues_total": 43,
+   "vues_total": 44,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -17087,7 +14766,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     },
     "facebook": {
@@ -17096,7 +14775,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "moyen"
     }
    },
@@ -17268,7 +14947,7 @@
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     },
     "youtube": {
@@ -17277,7 +14956,7 @@
      "partages": 0,
      "enregistrements": 5,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     }
    },
@@ -17355,7 +15034,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "moyen"
     },
     "facebook": {
@@ -17364,7 +15043,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "moyen"
     }
    },
@@ -17519,12 +15198,12 @@
    },
    "reseaux": {
     "tiktok": {
-     "vues": 778,
+     "vues": 780,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 5,
      "commentaires": 1,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     },
     "threads": {
@@ -17533,7 +15212,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -17542,7 +15221,7 @@
     "tiktok": "gagnant",
     "threads": "perdant"
    },
-   "vues_total": 779,
+   "vues_total": 781,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -17701,7 +15380,7 @@
    "partages": 0,
    "enregistrements": 1,
    "commentaires": 0,
-   "mesure_le": "2026-12-01T06:52",
+   "mesure_le": "2026-12-02T06:52",
    "verdicts": {
     "instagram": "gagnant",
     "tiktok": "gagnant",
@@ -17762,7 +15441,7 @@
      "partages": 0,
      "enregistrements": 6,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     },
     "facebook": {
@@ -17771,7 +15450,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "moyen"
     },
     "linkedin": {
@@ -17780,7 +15459,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     },
     "youtube": {
@@ -17789,7 +15468,7 @@
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     }
    }
@@ -17987,22 +15666,22 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-01T06:52",
+   "mesure_le": "2026-12-02T06:52",
    "verdicts": {
     "instagram": "gagnant",
     "tiktok": "gagnant",
     "facebook": "moyen"
    },
-   "vues_total": 209,
+   "vues_total": 210,
    "verdict": "gagnant",
    "reseaux": {
     "tiktok": {
-     "vues": 15,
+     "vues": 16,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     },
     "facebook": {
@@ -18011,7 +15690,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "moyen"
     }
    }
@@ -18193,12 +15872,12 @@
    },
    "reseaux": {
     "tiktok": {
-     "vues": 754,
+     "vues": 755,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 3,
      "commentaires": 1,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     }
    },
@@ -18206,7 +15885,7 @@
     "instagram": "moyen",
     "tiktok": "gagnant"
    },
-   "vues_total": 754,
+   "vues_total": 755,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -18346,12 +16025,12 @@
    },
    "reseaux": {
     "youtube": {
-     "vues": 1055,
+     "vues": 1056,
      "duree_moy": 4.0,
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     }
    },
@@ -18359,7 +16038,7 @@
     "instagram": "moyen",
     "youtube": "gagnant"
    },
-   "vues_total": 1055,
+   "vues_total": 1056,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -18598,7 +16277,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "moyen"
     },
     "youtube": {
@@ -18607,7 +16286,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "moyen"
     }
    },
@@ -18749,7 +16428,7 @@
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     }
    },
@@ -18826,7 +16505,7 @@
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 4,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     }
    },
@@ -19202,7 +16881,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     },
     "youtube": {
@@ -19211,7 +16890,7 @@
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     }
    },
@@ -19330,7 +17009,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -19454,16 +17133,16 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     },
     "tiktok": {
-     "vues": 59,
+     "vues": 60,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 3,
      "commentaires": 1,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     },
     "facebook": {
@@ -19472,7 +17151,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "moyen"
     },
     "youtube": {
@@ -19481,7 +17160,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -19492,7 +17171,7 @@
     "facebook": "moyen",
     "threads": "perdant"
    },
-   "vues_total": 68,
+   "vues_total": 69,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -19555,7 +17234,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     },
     "youtube": {
@@ -19564,7 +17243,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -19630,7 +17309,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     },
     "youtube": {
@@ -19639,7 +17318,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -19705,7 +17384,7 @@
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     }
    },
@@ -19776,7 +17455,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     },
     "youtube": {
@@ -19785,7 +17464,7 @@
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     }
    },
@@ -19880,7 +17559,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -19967,7 +17646,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-01T06:52",
+   "mesure_le": "2026-12-02T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -20022,12 +17701,12 @@
    },
    "reseaux": {
     "tiktok": {
-     "vues": 731,
+     "vues": 734,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 7,
      "commentaires": 2,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     }
    },
@@ -20035,7 +17714,7 @@
     "instagram": "moyen",
     "tiktok": "gagnant"
    },
-   "vues_total": 731,
+   "vues_total": 734,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -20192,7 +17871,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -20359,7 +18038,7 @@
    "partages": 6,
    "enregistrements": 1,
    "commentaires": 0,
-   "mesure_le": "2026-12-01T06:52",
+   "mesure_le": "2026-12-02T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -20420,21 +18099,21 @@
    },
    "reseaux": {
     "tiktok": {
-     "vues": 33,
+     "vues": 36,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 1,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     },
     "linkedin": {
-     "vues": 7,
+     "vues": 8,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -20443,7 +18122,7 @@
     "tiktok": "gagnant",
     "linkedin": "perdant"
    },
-   "vues_total": 40,
+   "vues_total": 44,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -20549,7 +18228,7 @@
    "partages": 0,
    "enregistrements": 1,
    "commentaires": 0,
-   "mesure_le": "2026-12-01T06:52",
+   "mesure_le": "2026-12-02T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -20610,21 +18289,21 @@
    },
    "reseaux": {
     "tiktok": {
-     "vues": 58,
+     "vues": 62,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 3,
      "commentaires": 3,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     },
     "youtube": {
-     "vues": 2,
+     "vues": 3,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     },
     "linkedin": {
@@ -20633,7 +18312,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -20643,7 +18322,7 @@
     "youtube": "perdant",
     "linkedin": "perdant"
    },
-   "vues_total": 69,
+   "vues_total": 74,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -20694,7 +18373,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -20753,7 +18432,7 @@
      "partages": 0,
      "enregistrements": 3,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     }
    },
@@ -20785,7 +18464,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-01T06:52",
+   "mesure_le": "2026-12-02T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -20857,7 +18536,7 @@
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 1,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     },
     "facebook": {
@@ -20866,7 +18545,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "moyen"
     },
     "linkedin": {
@@ -20875,7 +18554,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -20937,12 +18616,12 @@
    },
    "reseaux": {
     "tiktok": {
-     "vues": 23,
+     "vues": 26,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     }
    },
@@ -20950,7 +18629,7 @@
     "instagram": "moyen",
     "tiktok": "gagnant"
    },
-   "vues_total": 23,
+   "vues_total": 26,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -21023,7 +18702,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-01T06:52",
+   "mesure_le": "2026-12-02T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -21095,7 +18774,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "moyen"
     }
    },
@@ -21155,12 +18834,12 @@
    },
    "reseaux": {
     "tiktok": {
-     "vues": 177,
+     "vues": 183,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 6,
      "commentaires": 1,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     }
    },
@@ -21168,7 +18847,7 @@
     "instagram": "moyen",
     "tiktok": "gagnant"
    },
-   "vues_total": 177,
+   "vues_total": 183,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -21241,7 +18920,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-01T06:52",
+   "mesure_le": "2026-12-02T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -21307,25 +18986,25 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     },
     "tiktok": {
-     "vues": 274,
+     "vues": 275,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     },
     "linkedin": {
-     "vues": 12,
+     "vues": 15,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -21335,7 +19014,7 @@
     "threads": "perdant",
     "linkedin": "perdant"
    },
-   "vues_total": 287,
+   "vues_total": 291,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -21427,7 +19106,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     },
     "youtube": {
@@ -21436,7 +19115,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -21489,7 +19168,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-01T06:52",
+   "mesure_le": "2026-12-02T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -21555,7 +19234,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "moyen"
     },
     "linkedin": {
@@ -21564,7 +19243,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -21718,16 +19397,16 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     },
     "tiktok": {
-     "vues": 41,
+     "vues": 42,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 3,
      "commentaires": 1,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     },
     "linkedin": {
@@ -21736,7 +19415,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -21746,7 +19425,7 @@
     "threads": "perdant",
     "linkedin": "perdant"
    },
-   "vues_total": 54,
+   "vues_total": 55,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -21797,7 +19476,7 @@
      "partages": 0,
      "enregistrements": 3,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     }
    },
@@ -21856,7 +19535,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -21962,16 +19641,16 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     },
     "tiktok": {
-     "vues": 68,
+     "vues": 70,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 4,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     },
     "linkedin": {
@@ -21980,7 +19659,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -21990,7 +19669,7 @@
     "threads": "perdant",
     "linkedin": "perdant"
    },
-   "vues_total": 82,
+   "vues_total": 84,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -22041,7 +19720,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "moyen"
     }
    },
@@ -22100,7 +19779,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -22212,16 +19891,16 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     },
     "tiktok": {
-     "vues": 14,
+     "vues": 15,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 1,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     },
     "youtube": {
@@ -22230,7 +19909,7 @@
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "moyen"
     },
     "linkedin": {
@@ -22239,7 +19918,7 @@
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -22250,7 +19929,7 @@
     "threads": "perdant",
     "linkedin": "perdant"
    },
-   "vues_total": 176,
+   "vues_total": 177,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -22301,7 +19980,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "moyen"
     }
    },
@@ -22360,7 +20039,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -22466,16 +20145,16 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     },
     "tiktok": {
-     "vues": 63,
+     "vues": 66,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 7,
      "commentaires": 3,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     }
    },
@@ -22484,7 +20163,7 @@
     "tiktok": "gagnant",
     "threads": "perdant"
    },
-   "vues_total": 65,
+   "vues_total": 68,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -22670,7 +20349,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     },
     "linkedin": {
@@ -22679,7 +20358,7 @@
      "partages": 0,
      "enregistrements": 1,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -22780,7 +20459,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "moyen"
     }
    },
@@ -22868,7 +20547,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "moyen"
     }
    },
@@ -22955,7 +20634,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -23102,7 +20781,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -23163,7 +20842,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-01T06:52",
+   "mesure_le": "2026-12-02T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -23224,12 +20903,12 @@
    },
    "reseaux": {
     "tiktok": {
-     "vues": 53,
+     "vues": 54,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 2,
      "commentaires": 2,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     },
     "youtube": {
@@ -23238,16 +20917,16 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "moyen"
     },
     "linkedin": {
-     "vues": 7,
+     "vues": 8,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -23257,7 +20936,7 @@
     "youtube": "moyen",
     "linkedin": "perdant"
    },
-   "vues_total": 174,
+   "vues_total": 176,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -23467,7 +21146,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-01T06:52",
+   "mesure_le": "2026-12-02T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -23539,7 +21218,7 @@
    "partages": 2,
    "enregistrements": 1,
    "commentaires": 0,
-   "mesure_le": "2026-12-01T06:52",
+   "mesure_le": "2026-12-02T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -23611,7 +21290,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-01T06:52",
+   "mesure_le": "2026-12-02T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -23691,7 +21370,7 @@
    "partages": 1,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-01T06:52",
+   "mesure_le": "2026-12-02T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -23746,12 +21425,12 @@
    },
    "reseaux": {
     "tiktok": {
-     "vues": 145,
+     "vues": 149,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 5,
      "commentaires": 4,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     }
    },
@@ -23759,7 +21438,7 @@
     "instagram": "moyen",
     "tiktok": "gagnant"
    },
-   "vues_total": 145,
+   "vues_total": 149,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -23805,12 +21484,12 @@
    },
    "reseaux": {
     "youtube": {
-     "vues": 22,
+     "vues": 23,
      "duree_moy": 3.0,
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -23818,7 +21497,7 @@
     "instagram": "moyen",
     "youtube": "perdant"
    },
-   "vues_total": 22,
+   "vues_total": 23,
    "vues": 0,
    "verdict": "moyen"
   },
@@ -23898,7 +21577,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -24020,7 +21699,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -24121,7 +21800,7 @@
    "partages": 0,
    "enregistrements": 1,
    "commentaires": 0,
-   "mesure_le": "2026-12-01T06:52",
+   "mesure_le": "2026-12-02T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -24163,7 +21842,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -24227,7 +21906,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -24274,7 +21953,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     },
     "youtube": {
@@ -24283,7 +21962,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "moyen"
     }
    },
@@ -24320,12 +21999,12 @@
    },
    "reseaux": {
     "threads": {
-     "vues": 3,
+     "vues": 4,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -24333,7 +22012,7 @@
     "instagram": "moyen",
     "threads": "perdant"
    },
-   "vues_total": 3,
+   "vues_total": 4,
    "vues": 0,
    "verdict": "moyen"
   },
@@ -24366,7 +22045,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -24413,7 +22092,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-01T06:52",
+   "mesure_le": "2026-12-02T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -24485,7 +22164,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-01T06:52",
+   "mesure_le": "2026-12-02T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -24626,7 +22305,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -24667,7 +22346,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -24769,7 +22448,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -24810,7 +22489,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -24866,7 +22545,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -24907,7 +22586,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -24948,7 +22627,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -25268,7 +22947,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "perdant"
     }
    },
@@ -25642,7 +23321,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-01T06:52",
+   "mesure_le": "2026-12-02T06:52",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -25666,7 +23345,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-01T06:52",
+   "mesure_le": "2026-12-02T06:52",
    "verdicts": {
     "instagram": "moyen"
    },
@@ -27401,12 +25080,12 @@
    "source_fichier": "~/TrialReels-Studio/inputs/Dew_FiqtKYj.mp4 (VP9 4,9 Mb/s)",
    "reseaux": {
     "tiktok": {
-     "vues": 717,
+     "vues": 1026,
      "duree_moy": 0.0,
      "partages": 0,
-     "enregistrements": 9,
+     "enregistrements": 10,
      "commentaires": 1,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "gagnant"
     },
     "threads": {
@@ -27415,7 +25094,7 @@
      "partages": 0,
      "enregistrements": 0,
      "commentaires": 0,
-     "mesure_le": "2026-12-01T06:52",
+     "mesure_le": "2026-12-02T06:52",
      "verdict": "moyen"
     }
    },
@@ -27424,7 +25103,7 @@
     "tiktok": "gagnant",
     "threads": "moyen"
    },
-   "vues_total": 754,
+   "vues_total": 1063,
    "vues": 0,
    "verdict": "gagnant"
   },
@@ -27885,6 +25564,234 @@
    "musique": "Living Loud (Instrumental) - Ella Joy Meir (939668751945301)",
    "debut": 5,
    "debut2": 2
+  },
+  {
+   "id": "TR-0112-estimation-x",
+   "date": "2026-12-01",
+   "heure": "08:30",
+   "ref": "estimation",
+   "mot": "ESTIMATION",
+   "style": "autre",
+   "legende": "Il existe un site du gouvernement qui donne le prix réel des ventes, adresse par adresse.\n\nÇa s'appelle DVF, c'est publi",
+   "source": "autre",
+   "uuid": "4301952527318008359",
+   "url": "https://www.instagram.com/reel/DgZcq9Bp7WA/",
+   "statut": "publie",
+   "vues": 119,
+   "duree_moy": 4.22,
+   "partages": 0,
+   "enregistrements": 0,
+   "commentaires": 0,
+   "mesure_le": "2026-12-02T06:52",
+   "verdicts": {
+    "instagram": "gagnant"
+   },
+   "vues_total": 119,
+   "verdict": "gagnant"
+  },
+  {
+   "id": "TR-0112-podcast-x",
+   "date": "2026-12-01",
+   "heure": "09:07",
+   "ref": "podcast",
+   "mot": "PODCAST",
+   "style": "autre",
+   "legende": "Ta voiture est assurée. Ta maison aussi. Mais ton revenu ?\n\nJ’ai posé la question à Clément Vozinski, spécialiste prévoy",
+   "source": "autre",
+   "uuid": "-8071534568150316720",
+   "url": "https://www.instagram.com/reel/DgZg3iPAHZE/",
+   "statut": "publie"
+  },
+  {
+   "id": "TR-0112-estimation-x2",
+   "date": "2026-12-01",
+   "heure": "11:00",
+   "ref": "estimation",
+   "mot": "ESTIMATION",
+   "style": "autre",
+   "legende": "Deux secondes sur tes photos, et l'acheteur a déjà décidé.\n\nLumière grise, pièce en désordre, cadrage de travers : il pa",
+   "source": "autre",
+   "uuid": "2759226781200174149",
+   "url": "https://www.instagram.com/reel/DgZuJOyqh4n/",
+   "statut": "publie"
+  },
+  {
+   "id": "TR-0112-podcast-x2",
+   "date": "2026-12-01",
+   "heure": "11:37",
+   "ref": "podcast",
+   "mot": "PODCAST",
+   "style": "question",
+   "legende": "Si demain tu ne peux plus travailler, qui paie les factures ?\n\nLe prêt, l’électricité, les courses… tout continue. Cléme",
+   "source": "autre",
+   "uuid": "2425964001572569620",
+   "url": "https://www.instagram.com/reel/DgZyFZ5IFFT/",
+   "statut": "publie"
+  },
+  {
+   "id": "TR-0112-estimation-x3",
+   "date": "2026-12-01",
+   "heure": "12:00",
+   "ref": "estimation",
+   "mot": "ESTIMATION",
+   "style": "autre",
+   "legende": "« On va attendre que le marché remonte. »\n\nAttendre douze mois, ce n'est pas neutre. Taxe foncière, charges, crédit qui ",
+   "source": "autre",
+   "uuid": "5487536795722860785",
+   "url": "https://www.instagram.com/reel/DgZ0101BOpt/",
+   "statut": "publie"
+  },
+  {
+   "id": "TR-0112-527-x",
+   "date": "2026-12-01",
+   "heure": "12:30",
+   "ref": "527",
+   "mot": "BEAUNE",
+   "style": "chiffre_choc",
+   "legende": "2 500 000 € derrière cette porte. Tu entres ? 👀\n\nUn hôtel particulier du XVIIe en plein centre de Beaune, autour de sa c",
+   "source": "autre",
+   "uuid": "-3989053126144867954",
+   "url": "https://www.instagram.com/reel/DgZ4NUVlPMH/",
+   "statut": "publie",
+   "vues": 245,
+   "duree_moy": 6.71,
+   "partages": 0,
+   "enregistrements": 0,
+   "commentaires": 0,
+   "mesure_le": "2026-12-02T06:52",
+   "verdicts": {
+    "instagram": "gagnant"
+   },
+   "vues_total": 245,
+   "verdict": "gagnant"
+  },
+  {
+   "id": "TR-0112-podcast-x3",
+   "date": "2026-12-01",
+   "heure": "14:07",
+   "ref": "podcast",
+   "mot": "PODCAST",
+   "style": "question",
+   "legende": "Indépendant ? Ton revenu, c’est toi. Et s’il s’arrête ?\n\nQuestion simple, que presque personne ne se pose. J’en ai parlé",
+   "source": "autre",
+   "uuid": "-6056557262541208520",
+   "url": "https://www.instagram.com/reel/DgaDYW5El4E/",
+   "statut": "publie"
+  },
+  {
+   "id": "TR-0112-estimation-x4",
+   "date": "2026-12-01",
+   "heure": "15:00",
+   "ref": "estimation",
+   "mot": "ESTIMATION",
+   "style": "chiffre_choc",
+   "legende": "280 000 € au lieu de 290 000 €. Et tout s'est joué dans les quinze premiers jours.\n\nLes visites du troisième mois ne rat",
+   "source": "autre",
+   "uuid": "-4289231319746330621",
+   "url": "https://www.instagram.com/reel/DgaKKUJAz4s/",
+   "statut": "publie"
+  },
+  {
+   "id": "TR-0112-podcast-x4",
+   "date": "2026-12-01",
+   "heure": "16:37",
+   "ref": "podcast",
+   "mot": "PODCAST",
+   "style": "autre",
+   "legende": "On assure la voiture sans réfléchir. Le revenu de la famille, beaucoup moins.\n\nClément Vozinski, spécialiste prévoyance ",
+   "source": "autre",
+   "uuid": "8338270137747784409",
+   "url": "https://www.instagram.com/reel/DgaUc84HAf5/",
+   "statut": "publie"
+  },
+  {
+   "id": "TR-0112-estimation-x5",
+   "date": "2026-12-01",
+   "heure": "17:00",
+   "ref": "estimation",
+   "mot": "ESTIMATION",
+   "style": "autre",
+   "legende": "Trois choses sur ton prix que personne ne te dira avant que tu signes le mandat.\n\nLa troisième est celle qui coûte le pl",
+   "source": "autre",
+   "uuid": "1907248491688906444",
+   "url": "https://www.instagram.com/reel/DgaYvy0t7Ja/",
+   "statut": "publie"
+  },
+  {
+   "id": "TR-0112-estimation-x6",
+   "date": "2026-12-01",
+   "heure": "18:30",
+   "ref": "estimation",
+   "mot": "ESTIMATION",
+   "style": "autre",
+   "legende": "Un acheteur décide en deux secondes s'il clique sur ton annonce ou s'il passe.\n\nCe n'est pas une question de prix, c'est",
+   "source": "autre",
+   "uuid": "-5160506448258185507",
+   "url": "https://www.instagram.com/reel/DgahbNyJgwH/",
+   "statut": "publie"
+  },
+  {
+   "id": "TR-0112-estimation-x7",
+   "date": "2026-12-01",
+   "heure": "19:00",
+   "ref": "estimation",
+   "mot": "ESTIMATION",
+   "style": "autre",
+   "legende": "Il existe un site du gouvernement où tu peux voir à combien s'est vendu chaque appartement, adresse par adresse.\n\nL'anno",
+   "source": "autre",
+   "uuid": "225873767300351745",
+   "url": "https://www.instagram.com/reel/DgalxipqyFU/",
+   "statut": "publie"
+  },
+  {
+   "id": "TR-0112-podcast-x5",
+   "date": "2026-12-01",
+   "heure": "19:07",
+   "ref": "podcast",
+   "mot": "PODCAST",
+   "style": "autre",
+   "legende": "La question à se poser avant de signer n’importe quelle assurance.\n\nEt si mon salaire s’arrêtait demain ? Clément Vozins",
+   "source": "autre",
+   "uuid": "3508573576303886568",
+   "url": "https://www.instagram.com/reel/Dgal_aekQxr/",
+   "statut": "publie"
+  },
+  {
+   "id": "TR-0112-estimation-x8",
+   "date": "2026-12-01",
+   "heure": "20:00",
+   "ref": "estimation",
+   "mot": "ESTIMATION",
+   "style": "autre",
+   "legende": "Attendre le printemps pour vendre, ça peut te coûter cher.\n\nTout le monde met son bien en vente en mars. Plus de biens e",
+   "source": "autre",
+   "uuid": "-2514207098372995784",
+   "url": "https://www.instagram.com/reel/DgasHqVhmzh/",
+   "statut": "publie"
+  },
+  {
+   "id": "TR-0112-estimation-x9",
+   "date": "2026-12-01",
+   "heure": "21:30",
+   "ref": "estimation",
+   "mot": "ESTIMATION",
+   "style": "autre",
+   "legende": "Tous les prix de vente signés à Dijon sont publics, en accès libre.\n\nPresque personne ne va les regarder avant de fixer ",
+   "source": "autre",
+   "uuid": "7744754902560165824",
+   "url": "https://www.instagram.com/reel/Dga179AgAYa/",
+   "statut": "publie",
+   "vues": 1,
+   "duree_moy": 5.28,
+   "partages": 0,
+   "enregistrements": 0,
+   "commentaires": 0,
+   "mesure_le": "2026-12-02T06:52",
+   "verdicts": {
+    "instagram": "en_cours"
+   },
+   "vues_total": 1,
+   "verdict": "en_cours"
   }
  ]
 }

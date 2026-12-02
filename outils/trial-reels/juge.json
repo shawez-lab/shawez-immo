@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-01T06:52",
+ "maj": "2026-12-02T06:52",
  "regles": {
   "fenetre": "Trial Reels publiés depuis 14 jours, jugés 24 h après publication",
   "gagnant": "au moins 3 fois la médiane du réseau (plancher 30 vues sur Instagram), ou au moins 2 réactions",
@@ -12,44 +12,44 @@
   "mediane_vues": 0,
   "gagnant_des": 30,
   "perdant_sous": 0,
-  "versions_jugees": 120,
-  "versions_en_cours": 0,
+  "versions_jugees": 121,
+  "versions_en_cours": 1,
   "par_reseau": {
    "instagram": {
     "mediane_vues": 0,
     "gagnant_des": 30,
     "perdant_sous": 0,
-    "versions_mesurees": 120
+    "versions_mesurees": 122
    },
    "tiktok": {
-    "mediane_vues": 63,
-    "gagnant_des": 189,
-    "perdant_sous": 31,
-    "versions_mesurees": 33
+    "mediane_vues": 64,
+    "gagnant_des": 192,
+    "perdant_sous": 32,
+    "versions_mesurees": 32
    },
    "youtube": {
     "mediane_vues": 105,
     "gagnant_des": 315,
     "perdant_sous": 52,
-    "versions_mesurees": 43
+    "versions_mesurees": 42
    },
    "facebook": {
     "mediane_vues": 2,
     "gagnant_des": 30,
     "perdant_sous": 1,
-    "versions_mesurees": 16
+    "versions_mesurees": 15
    },
    "threads": {
     "mediane_vues": 2,
     "gagnant_des": 300,
     "perdant_sous": 20,
-    "versions_mesurees": 47
+    "versions_mesurees": 46
    },
    "linkedin": {
     "mediane_vues": 8,
     "gagnant_des": 300,
     "perdant_sous": 20,
-    "versions_mesurees": 22
+    "versions_mesurees": 21
    },
    "pinterest": {
     "mediane_vues": 0,
@@ -109,13 +109,13 @@
   "chiffre_choc": {
    "definition": "le prix ou un chiffre fort dès le premier mot (« 2 500 000 € derrière cette porte », « 18 pièces, 520 m², un étang »)",
    "statut": "gagnant",
-   "versions_jugees": 45,
-   "gagnants": 29,
+   "versions_jugees": 46,
+   "gagnants": 30,
    "perdants": 0,
    "mediane_vues": 0,
    "meilleure": {
-    "id": "TR-1911-501-v4",
-    "vues": 1055
+    "id": "TR-2911-beaune-course-fort",
+    "vues": 1063
    }
   },
   "lieu_exception": {
@@ -139,7 +139,7 @@
    "mediane_vues": 0,
    "meilleure": {
     "id": "TR-1811-525-x",
-    "vues": 527
+    "vues": 529
    }
   },
   "defi_1pourcent": {
@@ -175,7 +175,7 @@
    "mediane_vues": 0,
    "meilleure": {
     "id": "TR-2011-507-v1",
-    "vues": 176
+    "vues": 177
    }
   },
   "business": {
@@ -187,7 +187,7 @@
    "mediane_vues": 0,
    "meilleure": {
     "id": "TR-1811-483-v5",
-    "vues": 779
+    "vues": 781
    }
   },
   "descriptif": {
@@ -226,7 +226,7 @@
    "mediane_vues": 0,
    "meilleure": {
     "id": "TR-1811-483-v2",
-    "vues": 1469
+    "vues": 1471
    }
   }
  },
@@ -316,8 +316,8 @@
    "statut": "fort"
   },
   "527": {
-   "versions_jugees": 11,
-   "gagnants": 7,
+   "versions_jugees": 12,
+   "gagnants": 8,
    "messages_prives": 1,
    "mediane_vues": 0,
    "statut": "fort"
@@ -336,15 +336,38 @@
    "ref": "527",
    "style": "chiffre_choc",
    "vues": 0,
-   "vues_total": 754,
+   "vues_total": 1063,
    "gagnant_sur": [
     "tiktok"
    ],
    "url": null,
    "date": "2026-11-29"
+  },
+  {
+   "id": "TR-0112-527-x",
+   "ref": "527",
+   "style": "chiffre_choc",
+   "vues": 245,
+   "vues_total": 245,
+   "gagnant_sur": [
+    "instagram"
+   ],
+   "url": "https://www.instagram.com/reel/DgZ4NUVlPMH/",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "TR-0112-estimation-x",
+   "ref": "estimation",
+   "style": "autre",
+   "vues": 119,
+   "vues_total": 119,
+   "gagnant_sur": [
+    "instagram"
+   ],
+   "url": "https://www.instagram.com/reel/DgZcq9Bp7WA/",
+   "date": "2026-12-01"
   }
  ],
- "consigne_monteur": "Aucune version de la vidéothèque n'est encore mesurée sur Instagram (le premier Reel d'essai, chateau-visite originale, sort le 02/12 à 12 h 30) ; la seule mesure est beaune-course fort sur TikTok, 754 vues, et sur le compte la vidéo entière du 30/11 a fait 1 139 vues, 13,9 s regardées, 7 partages : les vidéos entières d'abord. À refaire en premier : sur Instagram les originales jamais sorties, beaune-course, neuilly-cuisine-cachee (prix du jour vérifié par styles.py) et chateau-3-pieces-paris, puis leur forme fort ; sur TikTok et YouTube beaune-course fort, puis les originales chateau-visite, studio-marrakech et loft-sauna. Mis de côté : les duels (deux déjà en file les 05 et 06/12, plus aucun avant que les originales soient mesurées), t4-deux-balcons sur Instagram tant qu'il n'a pas de mot dans motscles, et tout Reel d'essai hors vidéothèque ; 4 Reels d'essai Instagram par jour au plus, la file est déjà pleine jusqu'au 05/12.",
- "consigne_codex": "Ne livre plus aucun Trial Reel dans un style de styles_interdits : il sera refusé. Livre d'abord des variantes des gagnants_recents (même accroche, autre musique, autres premiers plans).",
- "max_par_jour": 4
+ "consigne_monteur": "Chaque version porte un « style » de la liste. Jamais un style de styles_interdits, jamais un bien de biens_en_pause. Au moins 80 % des versions du jour dans styles_gagnants (sur les biens les plus forts), au plus 20 % dans styles_a_tester. Chaque Trial Reel programmé est ajouté à registre.json. BOUCLE DU JOUR (Shawez, 18/11/2026 : « dès que ça marche pas, le lendemain on change ; quand ça marche on ne touche pas, on multiplie ») : 1. chaque Reel de gagnants_recents de moins de 72 h est refait en 3 versions le lendemain, même style et même accroche, en ne changeant qu'UNE chose à la fois (autre bien, ou autres premiers plans, ou autre heure) ; 2. un style reste gagnant tant qu'il reste devant : on ne l'abandonne jamais sur une seule vidéo ; 3. chaque jour, une version au moins teste une accroche jamais publiée ; 4. jamais deux jours de suite la même accroche quand elle a fait zéro réaction. Plafond Metricool : 8 publications par 24 h, tous réseaux.",
+ "consigne_codex": "Ne livre plus aucun Trial Reel dans un style de styles_interdits : il sera refusé. Livre d'abord des variantes des gagnants_recents (même accroche, autre musique, autres premiers plans)."
 }
