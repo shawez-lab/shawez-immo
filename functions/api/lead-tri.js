@@ -52,7 +52,7 @@ const sansAccents = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, ''
 
 function regle9(exclusions, ...champs) {
   const t = sansAccents(champs.join(' '));
-  if (exclusions.adresses.some(a => t.includes(a))) return true;
+  if (exclusions.adresses.some(a => t.includes(sansAccents(a).trim()))) return true;
   return exclusions.noms.some(n => new RegExp(`\\b${sansAccents(n)}\\b`).test(t));
 }
 
@@ -74,7 +74,7 @@ async function annoncesCompactes(env, request) {
     if (!r.ok) return { liste: '', index: {} };
     const a = (await r.json()).annonces || {};
     const index = {};
-    const lignes = Object.entries(a).map(([ref, x]) => {
+    const lignes = Object.entries(a).filter(([, x]) => x.status === 'en vente').map(([ref, x]) => {
       const c = x.caracteristiques || {};
       const prix = c.prix_honoraires_inclus || (x.prix ? `${Number(x.prix).toLocaleString('fr-FR')} €` : '');
       index[ref] = { prix, commune: x.commune || '' };
@@ -229,6 +229,8 @@ export async function onRequest({ request, env }) {
 
     const base = await journal(env).catch(e => { console.log('lead-tri journal', e.message); return null; });
     const { jour } = heureParis();
+    // Une réponse conservée reste soumise aux exclusions actuelles.
+    const exclu = regle9(exclusions, mail.de, mail.nom_expediteur, mail.corps.slice(-400));
     if (base && !test) {
       // Déjà confirmé par le script (applique:…) ou décision « rien » → doublon.
       // Analysé mais pas confirmé → on renvoie la réponse conservée, sans nouvel appel facturé (attente : créneau réévalué).
@@ -237,12 +239,14 @@ export async function onRequest({ request, env }) {
       if (deja) {
         const confirme = String(deja.raison || '').startsWith('applique:');
         if (confirme || deja.decision === 'rien') return json(200, { decision: 'rien', raison_decision: 'doublon', decision_initiale: deja.decision, categorie: null, reponse: null });
-        if (!['analyse_impossible', 'plafond'].includes(deja.raison)) {
+        if (!exclu && !['analyse_impossible', 'plafond'].includes(deja.raison)) {
           const g = await base.prepare('SELECT resultat FROM leads_reponses WHERE id = ?1').bind(mail.id).first();
           if (g && g.resultat) {
             const r = JSON.parse(g.resultat);
-            if (r.decision === 'attente' && creneauOuvert()) { r.decision = 'envoyer'; r.raison_decision = 'reprise_creneau'; }
+            const ouvert = creneauOuvert();
+            if (r.decision === 'attente' && ouvert) { r.decision = 'envoyer'; r.raison_decision = 'reprise_creneau'; }
             if (r.decision === 'envoyer' && env.LEAD_MODE !== 'live') { r.decision = 'brouillon'; r.raison_decision = 'mode_test'; }
+            else if (r.decision === 'envoyer' && !ouvert) { r.decision = 'attente'; r.raison_decision = 'hors_creneau'; }
             return json(200, { ...r, reprise: true, cout: 0 });
           }
         }
@@ -250,7 +254,7 @@ export async function onRequest({ request, env }) {
     }
 
     // Règle 9 avant tout appel
-    if (regle9(exclusions, mail.de, mail.nom_expediteur, mail.corps.slice(-400))) {
+    if (exclu) {
       if (base && !test) await base.prepare('INSERT OR IGNORE INTO leads_tri (id, recu, de, decision, raison, origine, cout, jour, cree) VALUES (?1,?2,?3,?4,?5,?6,0,?7,?8)')
         .bind(mail.id, mail.recu, mail.de, 'rien', 'regle9', 'regle9', jour, new Date().toISOString()).run();
       return json(200, { decision: 'rien', raison_decision: 'regle9', categorie: null, reponse: null, notification: '' });
