@@ -23848,6 +23848,48 @@
    "instagram": true,
    "uuid": "8386646151527810820",
    "note": "Fabriqué le 03/12 16h40 (passage relancé à la main), duel avec loft-sauna (Marrakech 4-24 s, loft 3-23 s), musique Vinyl (140 s)"
+  },
+  {
+   "id": "TR-0312-chateau-visite-fort-1935",
+   "date": "2026-12-09",
+   "heure": "15:00",
+   "ref": "438",
+   "cle": "chateau-visite",
+   "forme": "fort",
+   "source": "videotheque",
+   "mot": "CHÂTEAU",
+   "style": "lieu_exception",
+   "legende": "Château du XVIIIe à 15 minutes de Beaune, vestibule majestueux et vue dégagée sur la Côte de Beaune : 1 600 000 €. Comme",
+   "media": "https://b59dc41e.shawez-immo.pages.dev/trial/2026-12-03/styles/chateau-visite-fort.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "-8916344301195605995",
+   "publication": "2026-12-09T15:00",
+   "musique": "Sunny Side Up - Nick Gallant (384023976079933)",
+   "debut": 13,
+   "fin": 30,
+   "note": "Fabriqué le 03/12 19h35 : porte d'entrée avec Shawez, escalier, cuisine (13-30 s, 17 s). Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire)."
+  },
+  {
+   "id": "TR-0312-studio-bali-fort-1935",
+   "date": "2026-12-09",
+   "heure": "20:00",
+   "ref": "461BALI",
+   "cle": "studio-bali",
+   "forme": "fort",
+   "source": "videotheque",
+   "mot": "BALI",
+   "style": "lieu_exception",
+   "legende": "Bali, en plein centre de Dijon. Un studio rénové par architecte avec sa baignoire balnéothérapie, à 129 000 €. Commente ",
+   "media": "https://b59dc41e.shawez-immo.pages.dev/trial/2026-12-03/styles/studio-bali-fort.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "8548402521584191588",
+   "publication": "2026-12-09T20:00",
+   "musique": "Sunny Side Up - Ella Joy Meir (3638600732889609)",
+   "debut": 21,
+   "fin": 39.5,
+   "note": "Fabriqué le 03/12 19h35 : baignoire balnéo, kitchenette, chambre, salle de bains, Shawez dans le miroir à la fin (21-39,5 s, 18,5 s)."
   }
  ]
 }
