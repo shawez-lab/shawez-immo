@@ -447,6 +447,9 @@ function estCloture(t) {
   for (const f of FORMULES_CLOTURE) x = x.replace(new RegExp('\\b' + f + '\\b', 'g'), ' ');
   return !x.replace(/\s+/g, '');
 }
+const MAX_AUTO = 2;
+const RELAIS_IG = 'Je regarde ça et je te réponds moi-même très vite 🙏';
+const RELAIS_WA = 'Je regarde ça et je vous réponds moi-même très vite 🙏';
 const CLOTURES = ['Avec plaisir, belle journée à toi 😊', 'Merci à toi, à bientôt 🙂', 'Pas de souci, belle journée à toi 😊', 'Avec plaisir, à bientôt 🙂'];
 const MENTION_IA = 'Réponse rapide de mon assistant IA, je prends le relais moi-même 🙂';
 const MENTION_IA_EN = 'Quick reply from my AI assistant, I’ll take it from here myself 🙂';
@@ -673,6 +676,24 @@ export async function onRequest({ request, env }) {
         .bind(contact, sens, String(texte).slice(0, 1000), cle || '', new Date().toISOString()).run().catch(() => {});
     };
     const dejaEcrit = fil.some(m => m.sens === 'out');
+    // Décision de Shawez du 02/12/2026 : « maximum 2 messages au début, et après il faut dire que Shawez va recontacter.
+    // Une fois que j'ai écrit, plus jamais de message automatique. » Après 2 réponses automatiques en 30 jours, la 3e est un
+    // relais court (une seule fois), puis le contact passe en « stop » : plus rien ne part automatiquement, Shawez garde la main.
+    // Une conversation qui a déjà dépassé 2 réponses (Shawez y discute peut-être déjà) passe en stop sans aucun message.
+    if (!test && base && contact) {
+      const r = await base.prepare("SELECT COUNT(*) AS n FROM dm_fil WHERE contact = ?1 AND sens = 'out' AND cree > ?2")
+        .bind(contact, new Date(Date.now() - 30 * 864e5).toISOString()).first().catch(() => null);
+      const n = r ? Number(r.n) || 0 : 0;
+      if (n >= MAX_AUTO) {
+        await noter('in', commentaire, '');
+        await memoriserStop(env, contact, compte, 'relais_shawez');
+        if (n > MAX_AUTO) return sansMessage('relais_shawez', { a_reprendre: true });
+        const wa = source === 'whatsapp';
+        const t = wa ? RELAIS_WA : RELAIS_IG;
+        await noter('out', t, 'relais_shawez');
+        return json(200, { ...blocManyChat(t, null, false, wa), envoyer: 'oui', origine: 'relais_shawez', a_reprendre: true, cout: 0 });
+      }
+    }
     // WhatsApp : un contact d'avant la mise en service n'est servi que si cette fonction lui a déjà écrit
     if (source === 'whatsapp' && waContactExistant && !dejaEcrit) { await noter('in', commentaire, ''); return sansMessage('wa_contact_existant', { a_reprendre: true }); }
     if (dejaEcrit && estCloture(commentaire)) {
