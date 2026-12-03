@@ -57,7 +57,7 @@ def carac(a):
         # (ex. « Interne,null »). Retirer seulement ces éléments, sans toucher
         # aux décimales françaises ni modifier les données brutes de l'annonce.
         if isinstance(v, str) and any(p.strip().lower() == 'null' for p in v.split(',')):
-            v = ', '.join(p.strip() for p in v.split(',') if p.strip() and p.strip().lower() != 'null')
+            v = ','.join(p.strip() for p in v.split(',') if p.strip() and p.strip().lower() != 'null')
         if v and not str(v).startswith('TRAD_'):
             out[k] = v
     return out
