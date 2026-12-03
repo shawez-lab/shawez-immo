@@ -22483,6 +22483,12 @@
      "url": "https://www.pinterest.es/pin/1143844005394972913",
      "date": "2026-12-02",
      "heure": "18:20"
+    },
+    "linkedin": {
+     "uuid": "3451033728941705357",
+     "url": "",
+     "date": "2026-12-03",
+     "heure": "12:50"
     }
    },
    "url": "https://www.instagram.com/reel/Dgcc8wQCc9C/",
@@ -22577,6 +22583,12 @@
      "url": "",
      "date": "2026-12-01",
      "heure": "18:30"
+    },
+    "bluesky": {
+     "uuid": "-1701157351571370497",
+     "url": "",
+     "date": "2026-12-03",
+     "heure": "17:40"
     }
    },
    "url": "https://www.instagram.com/reel/DgdGNNNHR1p/",
@@ -22663,6 +22675,12 @@
      "url": "https://bsky.app/profile/shawez.bsky.social/post/3n3p7b7icrg27",
      "date": "2026-12-02",
      "heure": "17:40"
+    },
+    "gmb": {
+     "uuid": "-7748176808971713605",
+     "url": "",
+     "date": "2026-12-03",
+     "heure": "13:30"
     }
    }
   },
@@ -22866,6 +22884,12 @@
      "url": "",
      "date": "2026-12-01",
      "heure": "18:00"
+    },
+    "pinterest": {
+     "uuid": "4814931944075706385",
+     "url": "",
+     "date": "2026-12-03",
+     "heure": "18:40"
     }
    },
    "uuid": "-314613027454500480",
@@ -22944,6 +22968,12 @@
      "url": "https://linkedin.com/feed/update/urn:li:ugcPost:7533860256838344706",
      "date": "2026-12-02",
      "heure": "12:50"
+    },
+    "threads": {
+     "uuid": "189870961941365894",
+     "url": "",
+     "date": "2026-12-03",
+     "heure": "12:20"
     }
    }
   },
