@@ -23814,6 +23814,40 @@
    "instagram": true,
    "uuid": "1211833391932329710",
    "note": "Fabriqué le 03/12 16h35, duel avec studio-marrakech (loft 4-24 s, studio 1-21 s), musique Campfired (63 s)"
+  },
+  {
+   "id": "TR-0312-studio-bali-duel-chateau",
+   "date": "2026-12-07",
+   "heure": "15:00",
+   "ref": "461BALI",
+   "cle": "studio-bali",
+   "forme": "duel",
+   "source": "videotheque",
+   "mot": "BALI",
+   "style": "chiffre_choc",
+   "legende": "129 000 € pour un studio inspiration Bali avec baignoire balnéo, ou 1 600 000 € pour un château de 18 pièces à 15 minute",
+   "media": "https://bda41dff.shawez-immo.pages.dev/trial/2026-12-03/styles/studio-bali-duel-chateau-visite.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "-2469804425810590960",
+   "note": "Fabriqué le 03/12 16h40 (passage relancé à la main), duel avec chateau-visite (Bali 4-24 s, château 10-30 s), musique Get Up Funk (161 s)"
+  },
+  {
+   "id": "TR-0312-studio-marrakech-duel-loft",
+   "date": "2026-12-09",
+   "heure": "11:00",
+   "ref": "461",
+   "cle": "studio-marrakech",
+   "forme": "duel",
+   "source": "videotheque",
+   "mot": "MARRAKECH",
+   "style": "chiffre_choc",
+   "legende": "129 000 € pour un studio inspiration Marrakech près du parc Darcy, ou 178 500 € pour un loft avec sauna privé à Dijon. T",
+   "media": "https://bda41dff.shawez-immo.pages.dev/trial/2026-12-03/styles/studio-marrakech-duel-loft-sauna.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "8386646151527810820",
+   "note": "Fabriqué le 03/12 16h40 (passage relancé à la main), duel avec loft-sauna (Marrakech 4-24 s, loft 3-23 s), musique Vinyl (140 s)"
   }
  ]
 }
