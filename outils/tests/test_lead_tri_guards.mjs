@@ -15,11 +15,11 @@ const CLOSED = '2026-12-02T20:00:00Z'; // Wednesday, 21:00 in Paris.
 const ADDRESS = 'held@example.invalid';
 const RealDate = globalThis.Date;
 
-function database({ cached = true, decision = 'attente', confirmed = false } = {}) {
+function database({ cached = true, decision = 'attente', confirmed = false, reply } = {}) {
   const tri = cached ? { decision, raison: confirmed ? 'applique:envoye' : (decision === 'attente' ? 'attente_libellee' : 'ok') } : null;
   const result = {
     categorie: 'acheteur', email: ADDRESS, bien_ref: 'FIXTURE',
-    reponse: { objet: 'Re: Demande fictive', corps: 'Bonjour. Quel moment vous convient pour en parler ?' },
+    reponse: { objet: 'Re: Demande fictive', corps: reply || 'Bonjour. Quel moment vous convient pour en parler ?' },
     decision, raison_decision: decision === 'attente' ? 'hors_creneau' : 'ok', cout: 0.1,
   };
   const state = { tri, result: cached ? result : null };
@@ -79,6 +79,9 @@ test('lead-tri guards, entirely offline', { concurrency: false }, async t => {
     { name: 'confirmed decision keeps the existing duplicate response', confirmed: true, address: ADDRESS, expected: 'rien', reason: 'doublon' },
     { name: 'missing exclusion configuration still fails closed', invalid: true, status: 503, expected: 'rien', error: 'configuration_exclusions' },
     { name: 'allowed unconfirmed send decision remains send during the time window', decision: 'envoyer', expected: 'envoyer', reason: 'ok' },
+    { name: 'withdrawn listing invalidates only its unconfirmed cached reply', listingStatus: 'retirée', expected: 'brouillon', reason: 'analyse_impossible', reanalyse: true },
+    { name: 'changed quoted price invalidates the unconfirmed cached reply', reply: 'Le prix est de 200 000 €. Quel moment vous convient ?', expected: 'brouillon', reason: 'analyse_impossible', reanalyse: true },
+    { name: 'unreadable catalogue holds the reply without claiming withdrawal', catalogueUnavailable: true, expected: 'attente', reason: 'catalogue_indisponible' },
   ];
   for (const c of cases) await t.test(c.name, async () => {
     const now = RealDate.parse(c.now || OPEN);
@@ -87,11 +90,20 @@ test('lead-tri guards, entirely offline', { concurrency: false }, async t => {
       static now() { return now; }
     };
     calls = 0;
+    let assetCalls = 0;
     const env = {
       MANYCHAT_TOKEN: 'fixture-only-not-a-secret', LEAD_MODE: c.mode || 'live',
       REGLE9_LEAD_ADRESSES: c.invalid ? '' : JSON.stringify([c.address || 'blocked@example.invalid']),
       REGLE9_LEAD_NOMS: JSON.stringify(['Interdit Fictif']),
-      DB: database(c), ASSETS: { fetch: denyNetwork },
+      DB: database(c), ASSETS: { fetch: async url => {
+        assetCalls++;
+        assert.equal(String(url), 'https://fixture.invalid/annonces.json');
+        if (c.catalogueUnavailable) return new Response('', { status: 503 });
+        return new Response(JSON.stringify({ annonces: { FIXTURE: {
+          status: c.listingStatus || 'en vente', commune: 'Ville Fictive',
+          caracteristiques: { prix_honoraires_inclus: '190 000 €' },
+        } } }), { headers: { 'Content-Type': 'application/json' } });
+      } },
       // Deliberately no model API key or other real credential.
     };
     const request = new Request('https://fixture.invalid/api/lead-tri', {
@@ -104,8 +116,15 @@ test('lead-tri guards, entirely offline', { concurrency: false }, async t => {
     assert.equal(result.decision, c.expected);
     if (c.reason) assert.equal(result.raison_decision, c.reason);
     if (c.error) assert.equal(result.error, c.error);
-    if (c.expected === 'rien') assert.equal(result.reponse, null);
+    if (c.expected === 'rien' || c.catalogueUnavailable) assert.equal(result.reponse, null);
+    if (c.reanalyse) {
+      // No model key: falling through to the existing analysis path yields a draft, never the stale reply.
+      assert.equal(result.reprise, undefined);
+      assert.equal(result.reponse, null);
+    }
+    else if (c.expected === 'rien') assert.equal(assetCalls, 0);
     else { assert.equal(result.reprise, true); assert.equal(result.cout, 0); }
-    assert.equal(calls, 0, 'No model call or asset/network request is allowed in these fixtures');
+    if (c.expected !== 'rien') assert.equal(assetCalls, 1);
+    assert.equal(calls, 0, 'No model call or network request is allowed in these fixtures');
   });
 });

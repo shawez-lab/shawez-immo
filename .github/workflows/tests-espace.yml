@@ -1,9 +1,10 @@
 name: Tests de l'espace estimation (en ligne)
 
-# Parcours /estimer/ → résultat → accueil → pictogramme → /mon-espace/, sur le site en ligne, iPhone 13 et ordinateur,
-# avec la vraie recherche d'adresses et la vraie base ; contrôle de la fourchette sur 10 adresses ; Lighthouse mobile.
-# Les essais utilisent des e-mails en @test.invalid (aucun e-mail, aucune alerte, hors Google Sheet) et suppriment
-# leur compte à la fin. Branches espace-estimation et systeme-parfait → leur aperçu ; branche main → shawez-immo.com.
+# Push et pull request : tests locaux uniquement, sans accès au site ni à sa base.
+# Validation en ligne sur demande explicite : vraie recherche d'adresses et vraie base partagée.
+# Les contacts @test.invalid ne reçoivent pas d'e-mail et ne déclenchent pas leur propre alerte, mais
+# /api/espace/taches et tachesAuPassage peuvent traiter les courriers réels déjà dus : ce n'est pas une base isolée.
+# Branches espace-estimation et systeme-parfait → leur aperçu ; branche main → shawez-immo.com.
 on:
   workflow_dispatch:
     inputs:
@@ -21,6 +22,8 @@ on:
       - 'functions/**'
       - 'outils/espace/**'
       - 'outils/tests-espace/**'
+      - 'outils/tests/test_lead_tri_guards.mjs'
+      - 'outils/tests/test_lead_tri_availability.mjs'
       - 'estimer/**'
       - 'mon-espace/**'
       - 'admin/**'
@@ -32,8 +35,11 @@ on:
       - 'functions/**'
       - 'outils/espace/**'
       - 'outils/tests-espace/**'
+      - 'outils/tests/test_lead_tri_guards.mjs'
+      - 'outils/tests/test_lead_tri_availability.mjs'
       - 'mon-espace/**'
       - 'admin/**'
+      - '.github/workflows/tests-espace.yml'
 
 permissions:
   contents: read
@@ -58,9 +64,12 @@ jobs:
       - run: npm ci
       - name: Tests node (authentification et droits)
         run: npm run test:node
+      - name: Tests des reprises de leads et du catalogue (sans réseau)
+        working-directory: .
+        run: node --test outils/tests/test_lead_tri_guards.mjs outils/tests/test_lead_tri_availability.mjs
 
   en-ligne:
-    if: github.event_name != 'pull_request'
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     defaults:
