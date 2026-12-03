@@ -23760,6 +23760,40 @@
    "uuid": "-2200935078558612196",
    "url": "https://www.instagram.com/reel/DgdKQCVMMPC/",
    "statut": "publie"
+  },
+  {
+   "id": "TR-0312-chateau-visite-duel",
+   "date": "2026-12-06",
+   "heure": "15:00",
+   "ref": "438",
+   "cle": "chateau-visite",
+   "forme": "duel",
+   "source": "videotheque",
+   "mot": "CHÂTEAU",
+   "style": "chiffre_choc",
+   "legende": "1 600 000 € pour un château du XVIIIe face à la Côte de Beaune, ou 178 500 € pour un loft avec sauna privé à Dijon. Tu c",
+   "media": "https://ddc0dcd6.shawez-immo.pages.dev/trial/2026-12-03/styles/chateau-visite-duel-loft-sauna.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "6982948768188482236",
+   "note": "Fabriqué le 03/12 07h35, duel avec loft-sauna (château 10-30 s, loft 4-24 s), musique Pop The Top"
+  },
+  {
+   "id": "TR-0312-studio-marrakech-duel",
+   "date": "2026-12-08",
+   "heure": "17:00",
+   "ref": "461",
+   "cle": "studio-marrakech",
+   "forme": "duel",
+   "source": "videotheque",
+   "mot": "MARRAKECH",
+   "style": "chiffre_choc",
+   "legende": "129 000 € pour un studio inspiration Marrakech près du parc Darcy, ou 1 600 000 € pour un château face à la Côte de Beau",
+   "media": "https://ddc0dcd6.shawez-immo.pages.dev/trial/2026-12-03/styles/studio-marrakech-duel-chateau-visite.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "-3995590674961904436",
+   "note": "Fabriqué le 03/12 07h35, duel avec chateau-visite (0-20 s chacun), musique Walk Of Fame"
   }
  ]
 }
