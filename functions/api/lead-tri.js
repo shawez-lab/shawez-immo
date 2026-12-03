@@ -16,10 +16,12 @@ import { listePrivee } from '../_lib/exclusions-privees.js';
      decision : envoyer | brouillon | attente | rien,  (+ raison_decision)
      notification : une ligne pour Shawez, origine, cout
    }
-   Le script Gmail applique la décision : « envoyer » → envoi ; « brouillon » → brouillon Gmail ; « attente » → libellé,
+   Le script Gmail applique la décision : « envoyer » → envoi ; « brouillon » → état « En attente »
+   (mode_serveur_non_live, sans création de brouillon Gmail) ; « attente » → libellé,
    envoi au prochain créneau (lun-sam 8 h-20 h) ; « rappel » → prospect sans e-mail fiable : notification « à rappeler » ;
    « rien » → libellé seulement. Puis il CONFIRME : POST {action:'confirme', id, applique:'brouillon|envoye|attente|rappel|rien'}.
-   Tant que ce n'est pas confirmé, un nouvel appel renvoie la même réponse (conservée), sans nouvel appel facturé.
+   Tant que ce n'est pas confirmé, un nouvel appel reprend la réponse conservée si le catalogue la permet encore.
+   Un bien retiré ou un prix devenu incohérent impose une nouvelle analyse ; aucune réponse confirmée n'est reprise.
 
    Mode : tant que env.LEAD_MODE !== 'live', la décision n'est jamais « envoyer » (brouillon à la place).
    GET ?test=1 → essai sur un faux mail d'acheteur, sans rien écrire dans la base.
@@ -52,7 +54,7 @@ const sansAccents = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, ''
 
 function regle9(exclusions, ...champs) {
   const t = sansAccents(champs.join(' '));
-  if (exclusions.adresses.some(a => t.includes(a))) return true;
+  if (exclusions.adresses.some(a => t.includes(sansAccents(a).trim()))) return true;
   return exclusions.noms.some(n => new RegExp(`\\b${sansAccents(n)}\\b`).test(t));
 }
 
@@ -71,18 +73,19 @@ function creneauOuvert(d = new Date()) {
 async function annoncesCompactes(env, request) {
   try {
     const r = await env.ASSETS.fetch(new URL('/annonces.json', request.url));
-    if (!r.ok) return { liste: '', index: {} };
-    const a = (await r.json()).annonces || {};
+    if (!r.ok) return { liste: '', index: {}, lisible: false };
+    const a = (await r.json()).annonces;
+    if (!a || typeof a !== 'object' || Array.isArray(a)) return { liste: '', index: {}, lisible: false };
     const index = {};
-    const lignes = Object.entries(a).map(([ref, x]) => {
+    const lignes = Object.entries(a).filter(([, x]) => x.status === 'en vente').map(([ref, x]) => {
       const c = x.caracteristiques || {};
       const prix = c.prix_honoraires_inclus || (x.prix ? `${Number(x.prix).toLocaleString('fr-FR')} €` : '');
       index[ref] = { prix, commune: x.commune || '' };
       const type = (x.chemin || '').split('/')[3] || '';
       return `${ref} | ${type} ${c.nbpiecees ? c.nbpiecees + ' p.' : ''} | ${x.commune || ''} | ${c.surf_carrez || c.surf_habitable || ''} | ${prix}`;
     });
-    return { liste: lignes.join('\n').slice(0, 12000), index };
-  } catch (e) { console.log('lead-tri annonces', e.message); return { liste: '', index: {} }; }
+    return { liste: lignes.join('\n').slice(0, 12000), index, lisible: true };
+  } catch (e) { console.log('lead-tri annonces', e.message); return { liste: '', index: {}, lisible: false }; }
 }
 
 const CONSIGNES = `Tu tries les demandes reçues par Shawez Ali, agent immobilier chez Gravelin Immo à Dijon (30 rue Bannelier),
@@ -229,28 +232,45 @@ export async function onRequest({ request, env }) {
 
     const base = await journal(env).catch(e => { console.log('lead-tri journal', e.message); return null; });
     const { jour } = heureParis();
+    // Une réponse conservée reste soumise aux exclusions actuelles.
+    const exclu = regle9(exclusions, mail.de, mail.nom_expediteur, mail.corps.slice(-400));
+    let catalogue = null;
     if (base && !test) {
       // Déjà confirmé par le script (applique:…) ou décision « rien » → doublon.
-      // Analysé mais pas confirmé → on renvoie la réponse conservée, sans nouvel appel facturé (attente : créneau réévalué).
+      // Analysé mais pas confirmé → reprise sans appel facturé si le catalogue reste cohérent ; créneau réévalué.
       // Échec d'analyse ou plafond → nouvelle analyse.
       const deja = await base.prepare('SELECT decision, raison FROM leads_tri WHERE id = ?1').bind(mail.id).first();
       if (deja) {
         const confirme = String(deja.raison || '').startsWith('applique:');
         if (confirme || deja.decision === 'rien') return json(200, { decision: 'rien', raison_decision: 'doublon', decision_initiale: deja.decision, categorie: null, reponse: null });
-        if (!['analyse_impossible', 'plafond'].includes(deja.raison)) {
+        if (!exclu && !['analyse_impossible', 'plafond'].includes(deja.raison)) {
           const g = await base.prepare('SELECT resultat FROM leads_reponses WHERE id = ?1').bind(mail.id).first();
           if (g && g.resultat) {
             const r = JSON.parse(g.resultat);
-            if (r.decision === 'attente' && creneauOuvert()) { r.decision = 'envoyer'; r.raison_decision = 'reprise_creneau'; }
-            if (r.decision === 'envoyer' && env.LEAD_MODE !== 'live') { r.decision = 'brouillon'; r.raison_decision = 'mode_test'; }
-            return json(200, { ...r, reprise: true, cout: 0 });
+            let reprendre = true;
+            const reference = propre(r.bien_ref || r.ref_citee, 80);
+            if (['attente', 'envoyer'].includes(r.decision) && reference) {
+              catalogue = await annoncesCompactes(env, request);
+              // Une panne de lecture ne signifie pas que le bien a été retiré : attendre sans envoyer.
+              if (!catalogue.lisible) return json(200, { ...r, decision: 'attente', raison_decision: 'catalogue_indisponible', reponse: null, reprise: true, cout: 0 });
+              const bien = catalogue.index[reference];
+              // Refaire seulement l'analyse de ce message si disponibilité ou prix cité ont changé.
+              reprendre = r.bien_ref ? !!bien && !controle(r.reponse, bien.prix) : !bien;
+            }
+            if (reprendre) {
+              const ouvert = creneauOuvert();
+              if (r.decision === 'attente' && ouvert) { r.decision = 'envoyer'; r.raison_decision = 'reprise_creneau'; }
+              if (r.decision === 'envoyer' && env.LEAD_MODE !== 'live') { r.decision = 'brouillon'; r.raison_decision = 'mode_test'; }
+              else if (r.decision === 'envoyer' && !ouvert) { r.decision = 'attente'; r.raison_decision = 'hors_creneau'; }
+              return json(200, { ...r, reprise: true, cout: 0 });
+            }
           }
         }
       }
     }
 
     // Règle 9 avant tout appel
-    if (regle9(exclusions, mail.de, mail.nom_expediteur, mail.corps.slice(-400))) {
+    if (exclu) {
       if (base && !test) await base.prepare('INSERT OR IGNORE INTO leads_tri (id, recu, de, decision, raison, origine, cout, jour, cree) VALUES (?1,?2,?3,?4,?5,?6,0,?7,?8)')
         .bind(mail.id, mail.recu, mail.de, 'rien', 'regle9', 'regle9', jour, new Date().toISOString()).run();
       return json(200, { decision: 'rien', raison_decision: 'regle9', categorie: null, reponse: null, notification: '' });
@@ -269,7 +289,7 @@ export async function onRequest({ request, env }) {
         notification: `Nouveau mail de ${mail.nom_expediteur || mail.de} : « ${mail.objet} » (plafond du jour atteint, à traiter à la main)` });
     }
 
-    const { liste, index } = await annoncesCompactes(env, request);
+    const { liste, index } = catalogue || await annoncesCompactes(env, request);
     let res = null, usage = null, origine = 'claude';
     try {
       ({ res, usage } = await analyser(env, mail, liste));

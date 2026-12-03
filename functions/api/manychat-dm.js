@@ -17,7 +17,8 @@ import { listePrivee } from '../_lib/exclusions-privees.js';
    Le registre vidéo → bien est le fichier /videos-biens.json (public, aucune donnée sensible : jamais d'adresse
    exacte, jamais de nom de vendeur). Les données d'un bien viennent de annonces.json (prix, surface, pièces,
    commune, DPE) ou, pour un bien sans annonce publique, de l'entrée « manuel » du registre.
-   Si rien n'est reconnu, ou si Claude ne répond pas, un message simple et honnête part quand même.
+   Si rien n'est reconnu, ou si Claude ne répond pas, un message simple est proposé seulement si
+   les oppositions, limites et écritures de suivi sont confirmées. État D1 inconnu : aucun envoi.
 */
 
 const MODELE = 'claude-sonnet-5-5';
@@ -473,33 +474,58 @@ function sansSalut(t) {
 
 const sansMessage = (raison, extra = {}) => json(200, { message: '', fiche_url: '', envoyer: 'non', raison, ...extra });
 
+// Une opposition, un compteur ou une trace d'envoi inconnus ne valent jamais « libre ».
+// Garder le contrat ManyChat en chaînes oui/non, y compris pendant une panne D1.
+class EtatDmIndisponible extends Error {
+  constructor(etape) { super('etat_dm_indisponible'); this.etape = etape; }
+}
+async function etatDm(etape, operation) {
+  try {
+    const resultat = await operation();
+    if (resultat === undefined || resultat?.success === false) throw new Error('resultat_d1_invalide');
+    return resultat;
+  } catch (e) {
+    if (e instanceof EtatDmIndisponible) throw e;
+    throw new EtatDmIndisponible(etape);
+  }
+}
+async function ecritureDm(etape, operation) {
+  return etatDm(etape, async () => {
+    const resultat = await operation();
+    if (!resultat || typeof resultat !== 'object') throw new Error('ecriture_d1_non_confirmee');
+    return resultat;
+  });
+}
+
 async function journal(env) {
   if (!env.DB) return null;
-  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS dm_instagram (
+  await ecritureDm('initialisation', () => env.DB.prepare(`CREATE TABLE IF NOT EXISTS dm_instagram (
     evenement TEXT PRIMARY KEY, contact TEXT, compte TEXT, post TEXT, ref TEXT, jour TEXT,
-    origine TEXT, entree INTEGER, sortie INTEGER, cout REAL, cree TEXT)`).run();
-  await env.DB.prepare('CREATE TABLE IF NOT EXISTS dm_stop (cle TEXT PRIMARY KEY, motif TEXT, cree TEXT)').run();
+    origine TEXT, entree INTEGER, sortie INTEGER, cout REAL, cree TEXT)`).run());
+  await ecritureDm('initialisation', () => env.DB.prepare('CREATE TABLE IF NOT EXISTS dm_stop (cle TEXT PRIMARY KEY, motif TEXT, cree TEXT)').run());
   // Fil de conversation : derniers messages reçus et envoyés par contact, pour poursuivre un échange sans le perdre
-  await env.DB.prepare('CREATE TABLE IF NOT EXISTS dm_fil (id INTEGER PRIMARY KEY AUTOINCREMENT, contact TEXT, sens TEXT, texte TEXT, cle TEXT, cree TEXT)').run();
-  await env.DB.prepare('CREATE INDEX IF NOT EXISTS dm_fil_contact ON dm_fil (contact, id)').run();
+  await ecritureDm('initialisation', () => env.DB.prepare('CREATE TABLE IF NOT EXISTS dm_fil (id INTEGER PRIMARY KEY AUTOINCREMENT, contact TEXT, sens TEXT, texte TEXT, cle TEXT, cree TEXT)').run());
+  await ecritureDm('initialisation', () => env.DB.prepare('CREATE INDEX IF NOT EXISTS dm_fil_contact ON dm_fil (contact, id)').run());
   return env.DB;
 }
 
 // Stop mémorisé : une personne qui a dit stop (par son contact ManyChat ou son compte Instagram) ne reçoit plus
 // aucune réponse automatique, sur tous les flux, jusqu'à ce que Shawez retire la ligne de dm_stop.
 async function estStoppe(env, contact, compte) {
-  const b = await journal(env).catch(() => null);
-  if (!b) return false;
+  const b = await etatDm('lecture_stop', () => journal(env));
+  if (!b) throw new EtatDmIndisponible('base_absente');
   const cles = [contact && `c:${contact}`, compte && `i:${compte}`].filter(Boolean);
-  if (!cles.length) return false;
-  const r = await b.prepare(`SELECT 1 FROM dm_stop WHERE cle IN (${cles.map((_, i) => '?' + (i + 1)).join(',')}) LIMIT 1`).bind(...cles).first().catch(() => null);
+  if (!cles.length) throw new EtatDmIndisponible('identite_stop_absente');
+  const r = await etatDm('lecture_stop', () => b.prepare(`SELECT 1 FROM dm_stop WHERE cle IN (${cles.map((_, i) => '?' + (i + 1)).join(',')}) LIMIT 1`).bind(...cles).first());
   return !!r;
 }
 async function memoriserStop(env, contact, compte, motif) {
-  const b = await journal(env).catch(() => null);
-  if (!b) return;
-  for (const cle of [contact && `c:${contact}`, compte && `i:${compte}`].filter(Boolean)) {
-    await b.prepare('INSERT OR IGNORE INTO dm_stop VALUES (?1,?2,?3)').bind(cle, motif, new Date().toISOString()).run().catch(() => {});
+  const b = await etatDm('ecriture_stop', () => journal(env));
+  if (!b) throw new EtatDmIndisponible('base_absente');
+  const cles = [contact && `c:${contact}`, compte && `i:${compte}`].filter(Boolean);
+  if (!cles.length) throw new EtatDmIndisponible('identite_stop_absente');
+  for (const cle of cles) {
+    await ecritureDm('ecriture_stop', () => b.prepare('INSERT OR IGNORE INTO dm_stop VALUES (?1,?2,?3)').bind(cle, motif, new Date().toISOString()).run());
   }
 }
 
@@ -596,7 +622,7 @@ export async function onRequest({ request, env }) {
       commentaire = propre(c.comment || c.commentaire, 500);
       intention = /^vend/i.test(propre(c.intention, 20)) ? 'vendre' : '';
       post = propre(c.post || c.post_id || c.reel || c.url, 300);
-      if(source==='reel_identifie'){reelEntree=await reelPublie(env.DB,mediaNatif);if(!reelEntree)return sansMessage('reel_non_identifie');if(!testEntree&&!await entreeReelActive(env.DB,mediaNatif))return sansMessage('reel_en_preparation');post=reelEntree.url;commentaire=STOP.test(commentaire)?commentaire:'';intention='';}
+      if(source==='reel_identifie'){reelEntree=await etatDm('lecture_reel',()=>reelPublie(env.DB,mediaNatif));if(!reelEntree)return sansMessage('reel_non_identifie');if(!testEntree&&!await etatDm('lecture_reel',()=>entreeReelActive(env.DB,mediaNatif)))return sansMessage('reel_en_preparation');post=reelEntree.url;commentaire=STOP.test(commentaire)?commentaire:'';intention='';}
       // Vendeur : clé à part, pour qu'une réponse du matin à un autre commentaire ne bloque jamais un vendeur (une réponse vendeur par jour)
       if (intention) post = 'vendre';
       contact = propre(c.contact_id || c.user_id, 80);
@@ -633,10 +659,12 @@ export async function onRequest({ request, env }) {
       const brut = new TextEncoder().encode(`${contact}|${mediaNatif||idReel(post)}|${commentaire}|${fenetre}`);
       evenement = [...new Uint8Array(await crypto.subtle.digest('SHA-256', brut))].slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join('');
     }
-    const base = await journal(env).catch(e => { console.log('journal', e.message); return null; });
-    if(base&&!test&&source!=='whatsapp'&&mediaNatif)attributionToken=await noterMedia(base,evenement,mediaNatif,post);
+    const base = await etatDm('initialisation', () => journal(env));
+    if (!test && !base) throw new EtatDmIndisponible('base_absente');
+    if (!test && !contact) throw new EtatDmIndisponible('identite_contact_absente');
+    if(base&&!test&&source!=='whatsapp'&&mediaNatif)attributionToken=await etatDm('ecriture_attribution',()=>noterMedia(base,evenement,mediaNatif,post));
     const jour = jourParis();
-    if(mediaNatif&&!test&&source!=='dm'&&source!=='whatsapp'&&!/^story/i.test(source||'')){if(!base)return sansMessage('antidoublon_indisponible');if(!await reserverReponseReel(base,contact,mediaNatif,jour))return sansMessage('doublon_reel');}
+    if(mediaNatif&&!test&&source!=='dm'&&source!=='whatsapp'&&!/^story/i.test(source||'')){if(!base)return sansMessage('antidoublon_indisponible');if(!await etatDm('reservation_reel',()=>reserverReponseReel(base,contact,mediaNatif,jour)))return sansMessage('doublon_reel');}
     // Image seule en message privé : repère court à la place du lien signé d'Instagram.
     // Pendant le défi pause, une image seule ou « je l'ai eu » en privé, c'est sans doute la capture promise par la vidéo.
     const prive = source === 'dm' || /^story/i.test(source || '') || /^(story|dm)/i.test(post || '');
@@ -647,15 +675,15 @@ export async function onRequest({ request, env }) {
     if (base && !test) {
       // Stories et DM directs : antidoublon par message seulement (décision de Shawez du 20/10 : plus de limite d'une réponse par jour)
       const story = /^(story|dm|wa)/i.test(post || '') || source === 'dm' || source === 'whatsapp';
-      const deja = await base.prepare(`SELECT 1 FROM dm_instagram WHERE (evenement = ?1 AND origine <> 'hors_creneau') OR (?5 = 0 AND contact = ?2 AND post = ?3 AND jour = ?4 AND ${ENVOYE}) LIMIT 1`)
-        .bind(evenement, contact, mediaNatif||idReel(post), jour, story ? 1 : 0).first();
+      const deja = await etatDm('lecture_doublon', () => base.prepare(`SELECT 1 FROM dm_instagram WHERE (evenement = ?1 AND origine <> 'hors_creneau') OR (?5 = 0 AND contact = ?2 AND post = ?3 AND jour = ?4 AND ${ENVOYE}) LIMIT 1`)
+        .bind(evenement, contact, mediaNatif||idReel(post), jour, story ? 1 : 0).first());
       if (deja) return sansMessage('doublon');
       // Déclencheur « tous les Reels » (source=reel_tous) : il passe 1 minute après les déclencheurs par Reel.
       // Si ce contact a déjà reçu une réponse à un COMMENTAIRE dans les 15 dernières minutes, c'est le même commentaire : on ne répond pas deux fois.
       // Un DM, une story ou un message resté sans réponse (hors sujet, refus) ne bloque jamais un commentaire (bug du 27/10 : « Je veux vendre ma maison » ignoré).
       if (source === 'reel_tous') {
-        const recent = await base.prepare(`SELECT 1 FROM dm_instagram WHERE contact = ?1 AND ${ENVOYE} AND post NOT IN ('dm','wa') AND post NOT LIKE 'story%' AND cree > ?2 LIMIT 1`)
-          .bind(contact, new Date(Date.now() - 15 * 60000).toISOString()).first();
+        const recent = await etatDm('lecture_doublon', () => base.prepare(`SELECT 1 FROM dm_instagram WHERE contact = ?1 AND ${ENVOYE} AND post NOT IN ('dm','wa') AND post NOT LIKE 'story%' AND cree > ?2 LIMIT 1`)
+          .bind(contact, new Date(Date.now() - 15 * 60000).toISOString()).first());
         if (recent) return sansMessage('doublon_reel_tous');
       }
     }
@@ -668,12 +696,13 @@ export async function onRequest({ request, env }) {
     let fil = [];
     if (base && !test && contact) {
       const depuis = new Date(Date.now() - 30 * 864e5).toISOString();
-      const r = await base.prepare('SELECT sens, texte, cle, cree FROM dm_fil WHERE contact = ?1 AND cree > ?2 ORDER BY id DESC LIMIT 8').bind(contact, depuis).all().catch(() => null);
-      fil = ((r && r.results) || []).reverse();
+      const r = await etatDm('lecture_fil', () => base.prepare('SELECT sens, texte, cle, cree FROM dm_fil WHERE contact = ?1 AND cree > ?2 ORDER BY id DESC LIMIT 8').bind(contact, depuis).all());
+      if (!r || !Array.isArray(r.results)) throw new EtatDmIndisponible('lecture_fil');
+      fil = r.results.reverse();
     }
     const noter = async (sens, texte, cle) => {
-      if (base && !test && contact && texte) await base.prepare('INSERT INTO dm_fil (contact, sens, texte, cle, cree) VALUES (?1,?2,?3,?4,?5)')
-        .bind(contact, sens, String(texte).slice(0, 1000), cle || '', new Date().toISOString()).run().catch(() => {});
+      if (base && !test && contact && texte) await ecritureDm('ecriture_fil', () => base.prepare('INSERT INTO dm_fil (contact, sens, texte, cle, cree) VALUES (?1,?2,?3,?4,?5)')
+        .bind(contact, sens, String(texte).slice(0, 1000), cle || '', new Date().toISOString()).run());
     };
     const dejaEcrit = fil.some(m => m.sens === 'out');
     // Décision de Shawez du 02/12/2026 : « maximum 2 messages au début, et après il faut dire que Shawez va recontacter.
@@ -681,9 +710,10 @@ export async function onRequest({ request, env }) {
     // relais court (une seule fois), puis le contact passe en « stop » : plus rien ne part automatiquement, Shawez garde la main.
     // Une conversation qui a déjà dépassé 2 réponses (Shawez y discute peut-être déjà) passe en stop sans aucun message.
     if (!test && base && contact) {
-      const r = await base.prepare("SELECT COUNT(*) AS n FROM dm_fil WHERE contact = ?1 AND sens = 'out' AND cree > ?2")
-        .bind(contact, new Date(Date.now() - 30 * 864e5).toISOString()).first().catch(() => null);
-      const n = r ? Number(r.n) || 0 : 0;
+      const r = await etatDm('lecture_compteur', () => base.prepare("SELECT COUNT(*) AS n FROM dm_fil WHERE contact = ?1 AND sens = 'out' AND cree > ?2")
+        .bind(contact, new Date(Date.now() - 30 * 864e5).toISOString()).first());
+      if (!r || !Number.isSafeInteger(r.n) || r.n < 0) throw new EtatDmIndisponible('lecture_compteur');
+      const n = r.n;
       if (n >= MAX_AUTO) {
         await noter('in', commentaire, '');
         await memoriserStop(env, contact, compte, 'relais_shawez');
@@ -712,7 +742,7 @@ export async function onRequest({ request, env }) {
       let bien=await trouverBien(env,request,reelEntree.url);
       if(!bien&&reelEntree.mot_cle)bien=await trouverBien(env,request,'mot:'+sansAccents(reelEntree.mot_cle));
       const texte=messageEntreeReel(prenom,{bien:!!bien,estimation:/^estimation$/i.test(reelEntree.mot_cle||'')});
-      if(!testEntree)await base.prepare('INSERT OR IGNORE INTO dm_instagram VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)').bind(evenement,contact,compte,mediaNatif,bien?.ref||'',jour,'reel_identifie',0,0,0,new Date().toISOString()).run();
+      if(!testEntree)await ecritureDm('ecriture_journal',()=>base.prepare('INSERT OR IGNORE INTO dm_instagram VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)').bind(evenement,contact,compte,mediaNatif,bien?.ref||'',jour,'reel_identifie',0,0,0,new Date().toISOString()).run());
       if(!testEntree)await noter('out',texte,bien?reelEntree.url:'');
       return json(200,{...attacherMedia(blocManyChat(texte,bien,true),attributionToken),envoyer:testEntree?'non':'oui',test_reponse:testEntree,message_envoye:false,origine:testEntree?'reel_identifie_test':'reel_identifie',media_id_recu:mediaNatif,attribution:'media_id_verifie',cout:0});
     }
@@ -736,14 +766,14 @@ export async function onRequest({ request, env }) {
       // le mot, et la suite repart du mot reçu. C'est la réponse de secours sans bien, pas de rédaction, coût nul.
       // Une seule demande de ce type par contact et par jour, pour ne jamais tourner en boucle sur ses commentaires.
       if (base && !test) {
-        const dejaDemande = await base.prepare("SELECT 1 FROM dm_instagram WHERE contact = ?1 AND jour = ?2 AND origine = 'preciser' LIMIT 1")
-          .bind(contact, jour).first().catch(() => null);
+        const dejaDemande = await etatDm('lecture_doublon', () => base.prepare("SELECT 1 FROM dm_instagram WHERE contact = ?1 AND jour = ?2 AND origine = 'preciser' LIMIT 1")
+          .bind(contact, jour).first());
         if (dejaDemande) return muet('inconnu_deja_demande');
       }
       const tp = dejaEcrit ? sansSalut(secours(prenom, null)) : secours(prenom, null);
       if (base && !test) {
-        await base.prepare('INSERT OR IGNORE INTO dm_instagram VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)')
-          .bind(evenement, contact, compte, mediaNatif||idReel(post), '', jour, 'preciser', 0, 0, 0, new Date().toISOString()).run().catch(() => {});
+        await ecritureDm('ecriture_journal', () => base.prepare('INSERT OR IGNORE INTO dm_instagram VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)')
+          .bind(evenement, contact, compte, mediaNatif||idReel(post), '', jour, 'preciser', 0, 0, 0, new Date().toISOString()).run());
         await noter('out', tp, '');
       }
       return json(200, { ...attacherMedia(blocManyChat(tp, null, true),attributionToken), envoyer: 'oui', origine: 'preciser', cout: 0 });
@@ -787,14 +817,15 @@ export async function onRequest({ request, env }) {
     if (base && !test && bien && bien.ref && !prive && source !== 'whatsapp') {
       // Même bien déjà envoyé aujourd'hui à ce contact (un même commentaire peut passer par le déclencheur de la vidéo
       // et par celui du mot-clé) : jamais un second message sur le même bien
-      const memeBien = await base.prepare(`SELECT 1 FROM dm_instagram WHERE contact = ?1 AND ref = ?2 AND jour = ?3 AND ${ENVOYE} AND post NOT IN ('dm','wa') AND post NOT LIKE 'story%' LIMIT 1`)
-        .bind(contact, String(bien.ref), jour).first().catch(() => null);
+      const memeBien = await etatDm('lecture_doublon', () => base.prepare(`SELECT 1 FROM dm_instagram WHERE contact = ?1 AND ref = ?2 AND jour = ?3 AND ${ENVOYE} AND post NOT IN ('dm','wa') AND post NOT LIKE 'story%' LIMIT 1`)
+        .bind(contact, String(bien.ref), jour).first());
       if (memeBien) return sansMessage('doublon_bien');
     }
     let depense = 0;
     if (base) {
-      const r = await base.prepare('SELECT COALESCE(SUM(cout), 0) AS c FROM dm_instagram WHERE jour = ?1').bind(jour).first();
-      depense = (r && r.c) || 0;
+      const r = await etatDm('lecture_budget', () => base.prepare('SELECT COALESCE(SUM(cout), 0) AS c FROM dm_instagram WHERE jour = ?1').bind(jour).first());
+      if (!r || !Number.isFinite(r.c) || r.c < 0) throw new EtatDmIndisponible('lecture_budget');
+      depense = r.c;
     }
 
     // 3. Rédaction par Claude, contrôlée ; sinon secours
@@ -849,6 +880,7 @@ export async function onRequest({ request, env }) {
           texte = secours(prenom, bien, source === 'whatsapp'); origine = `secours_${refus}`;
         }
       } catch (e) {
+        if (e instanceof EtatDmIndisponible) throw e;
         console.log('manychat-dm claude', e.message);
         if (e.usage) usage = e.usage;
         texte = secours(prenom, bien, source === 'whatsapp');
@@ -864,10 +896,10 @@ export async function onRequest({ request, env }) {
       texte = `${texte}\n${anglais ? MENTION_IA_EN : MENTION_IA}`;
 
     if (base) {
-      await base.prepare('INSERT OR IGNORE INTO dm_instagram VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)')
+      await ecritureDm('ecriture_journal', () => base.prepare('INSERT OR IGNORE INTO dm_instagram VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)')
         .bind(evenement, contact, compte, source === 'dm' ? 'dm' : mediaNatif||idReel(post), bien ? bien.ref || '' : '', jour, origine,
           usage ? usage.input_tokens || 0 : 0, usage ? usage.output_tokens || 0 : 0, cout, new Date().toISOString())
-        .run().catch(e => console.log('journal insert', e.message));
+        .run());
     }
     await noter('in', commentaire, cleBien);
     await noter('out', texte, cleBien);
@@ -877,6 +909,10 @@ export async function onRequest({ request, env }) {
     if (intention === 'vendre') bloc.fiche_url = ESTIMER;
     return json(200, { ...attacherMedia(bloc,attributionToken), media_id_recu:mediaNatif, attribution:mediaNatif?'media_id_declare':'media_id_absent', envoyer: 'oui', origine, cout: Math.round(cout * 1e5) / 1e5, depense_jour: Math.round((depense + cout) * 1e4) / 1e4 });
   } catch (e) {
+    if (e instanceof EtatDmIndisponible) {
+      console.log('manychat-dm attente_d1', e.etape);
+      return sansMessage('attente_d1', { origine: 'attente_d1', a_reprendre: true, etape: e.etape });
+    }
     console.log('manychat-dm', e && e.stack);
     return json(500, { error: 'serveur' });
   }
