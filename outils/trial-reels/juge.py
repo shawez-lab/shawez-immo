@@ -269,9 +269,24 @@ def quand(v):
 
 
 def quand_reseau(v, reseau):
+    # Le registre récent distingue la fabrication de la publication Instagram.
+    # Un horaire explicite invalide ne doit pas retomber sur une fabrication
+    # plus ancienne et rendre artificiellement la vidéo mûre.
+    if reseau == 'instagram':
+        for champ in ('publication_instagram', 'publication'):
+            if v.get(champ) is not None:
+                texte = v[champ]
+                if not isinstance(texte, str) or 'T' not in texte:
+                    raise ValueError('Horodatage de publication incomplet')
+                publication = dt.datetime.fromisoformat(texte)
+                if publication.tzinfo is not None:
+                    publication = publication.astimezone(ZoneInfo('Europe/Paris')).replace(tzinfo=None)
+                return publication
     d = (v.get('diffusions') or {}).get(reseau) or {}
-    if reseau == 'instagram' or not d.get('date'):
+    if not d:
         return quand(v)
+    if not d.get('date'):
+        raise ValueError('Date de diffusion manquante pour ce réseau')
     return dt.datetime.strptime('%s %s' % (d['date'], d.get('heure', '00:00')), '%Y-%m-%d %H:%M')
 
 
@@ -307,14 +322,14 @@ def juger(args):
     for v in registre['versions']:
         mi = mesures['instagram']
         m = mi.get(v['id']) or (mi.get(cle_normale(v.get('url'))) if v.get('url') else None) or mi.get(str(v.get('uuid', '')))
-        if m:
+        if m and m.get('vues') is not None:
             v.update(m)
             v['mesure_le'] = horodatage
         for reseau in RESEAUX[1:]:
             d = (v.get('diffusions') or {}).get(reseau) or {}
             mr = mesures[reseau]
             m = (mr.get(cle_normale(d.get('url'), reseau)) if d.get('url') else None) or mr.get(str(d.get('uuid', ''))) or mr.get(v['id'])
-            if m:
+            if m and m.get('vues') is not None:
                 v.setdefault('reseaux', {})[reseau] = dict(m, mesure_le=horodatage)
 
     def mesure(v, reseau):
@@ -424,7 +439,7 @@ def juger(args):
             'perdant': 'moins de %s fois la médiane du réseau et aucune réaction suffisante' % PERDANT_X,
             'style_interdit': 'dès %d versions jugées sans aucune gagnante et au moins 2/3 de perdantes ; jamais levé automatiquement' % STYLE_BAN_N,
             'bien_en_pause': '%d versions jugées sans gagnante ni message privé : pause de %d jours' % (BIEN_PAUSE_N, PAUSE_JOURS),
-            'quota_du_jour': 'au moins %d %% des versions du jour dans un style gagnant, au plus %d %% dans un style à tester, zéro dans un style interdit ; 15 Trial Reels au plus sur 24 heures glissantes' % (QUOTA_GAGNANTS, TESTS_MAX),
+            'quota_du_jour': 'au moins %d %% des versions du jour dans un style gagnant, au plus %d %% dans un style à tester, zéro dans un style interdit ; cadence et budget selon CONSIGNE-VIDEO.md et le plafond explicite max_par_jour' % (QUOTA_GAGNANTS, TESTS_MAX),
         },
         'seuils': {'mediane_vues': mediane if effectifs_murs['instagram'] >= MEDIANE_MIN_N else None,
                    'gagnant_des': seuil_g if effectifs_murs['instagram'] >= MEDIANE_MIN_N else None,
@@ -455,15 +470,18 @@ def juger(args):
                              "en ne changeant qu'UNE chose à la fois (autre bien, ou autres premiers plans, ou autre heure) ; "
                              "2. un style reste gagnant tant qu'il reste devant : on ne l'abandonne jamais sur une seule vidéo ; "
                              "3. chaque jour, une version au moins teste une accroche jamais publiée ; "
-                             "4. jamais deux jours de suite la même accroche quand elle a fait zéro réaction. Plafond Metricool : 8 publications par 24 h, tous réseaux." % (QUOTA_GAGNANTS, TESTS_MAX)),
+                             "4. jamais deux jours de suite la même accroche quand elle a fait zéro réaction. Respecter la cadence et le budget de CONSIGNE-VIDEO.md et le plafond explicite max_par_jour." % (QUOTA_GAGNANTS, TESTS_MAX)),
         'consigne_codex': ("Ne livre plus aucun Trial Reel dans un style de styles_interdits : il sera refusé. "
                            "Livre d'abord des variantes des gagnants_recents (même accroche, autre musique, autres premiers plans)."),
     }
-    # Preserve the existing explicit daily cap; this patch does not select a new cap.
-    if 'max_par_jour' in precedent:
-        juge['max_par_jour'] = precedent['max_par_jour']
+    # Les décisions opérationnelles de Boss ne sont pas recalculées à partir
+    # des statistiques : conserver exactement ses consignes et son plafond.
+    for champ in ('max_par_jour', 'consigne_monteur', 'consigne_codex'):
+        if champ in precedent:
+            juge[champ] = precedent[champ]
     juge['qualite_donnees'] = {
         'instagram_sans_preuve_exclus': sum('vues' in v and not mesure(v, 'instagram') for v in registre['versions']),
+        'mesures_ignorees_sans_vues': sum(m.get('vues') is None for rows in mesures.values() for m in rows.values()),
         'leads_fournis': bool(args.leads),
         'saves_tiktok_youtube_utilises': False,
     }
@@ -512,4 +530,5 @@ def main():
 
 if __name__ == '__main__':
     main()
+
 

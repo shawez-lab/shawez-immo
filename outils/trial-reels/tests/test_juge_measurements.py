@@ -1,5 +1,6 @@
 """Targeted, offline tests; all judge writes are redirected to a temporary directory."""
 import contextlib
+import datetime as dt
 import importlib.util
 import io
 import json
@@ -50,6 +51,64 @@ def only_tiktok():
             for i in range(4)]
 
 class MeasurementIntegrity(unittest.TestCase):
+    def test_instagram_publication_time_overrides_earlier_creation_time(self):
+        v=base(1,10000)
+        v['publication_instagram']='2026-12-01T18:30'
+        reg, verdict=run(fixed,[v]+[base(i) for i in range(2,6)])
+        self.assertEqual(reg['versions'][0]['verdicts']['instagram'],'en_cours')
+        self.assertEqual(verdict['seuils']['par_reseau']['instagram']['versions_mures_mesurees'],4)
+
+    def test_instagram_generic_publication_and_specific_precedence(self):
+        v=base(1,10000)
+        v['publication']='2026-12-01T18:30'
+        now=dt.datetime(2026,12,2,6,52)
+        self.assertAlmostEqual(fixed.age_observation_h(v,'instagram',now),12+22/60)
+        v['publication_instagram']='2026-12-01T20:30:00+00:00'
+        self.assertAlmostEqual(fixed.age_observation_h(v,'instagram',now),9+22/60)
+
+    def test_invalid_explicit_publication_never_falls_back_to_creation(self):
+        v=base(1,10000)
+        for value in ('invalid','2026-12-01',''):
+            v['publication_instagram']=value
+            self.assertIsNone(fixed.age_observation_h(v,'instagram',dt.datetime(2026,12,2,6,52)))
+
+    def test_each_network_uses_its_own_diffusion_date(self):
+        v=base(1,10000)
+        v['publication_instagram']='2026-12-03T12:30'
+        v['diffusions']={'tiktok':{'date':'2026-11-30','heure':'06:00'},
+                         'youtube':{'date':'2026-12-01','heure':'18:30'}}
+        v['reseaux']={r:{'vues':100,'mesure_le':'2026-12-02T06:52'} for r in ('tiktok','youtube')}
+        now=dt.datetime(2026,12,2,6,52)
+        self.assertGreater(fixed.age_observation_h(v,'tiktok',now),48)
+        self.assertAlmostEqual(fixed.age_observation_h(v,'youtube',now),12+22/60)
+        self.assertIsNone(fixed.age_observation_h(v,'instagram',now))
+        v['diffusions']['tiktok']={'url':'https://example.invalid/video'}
+        self.assertIsNone(fixed.age_observation_h(v,'tiktok',now))
+
+    def test_explicit_operational_instructions_and_cap_survive_recalculation(self):
+        previous={'consigne_monteur':'Consigne actuelle : 4 essais, aucun duel supplémentaire.',
+                  'consigne_codex':'Médias autorisés seulement; garder la voix.',
+                  'max_par_jour':4,
+                  'interdits':{'pov':{'source':'boss','raison':'Décision existante'}}}
+        reg, verdict=run(fixed,[base(i) for i in range(4)],previous)
+        for field in ('consigne_monteur','consigne_codex','max_par_jour','interdits'):
+            self.assertEqual(verdict[field],previous[field])
+        self.assertNotIn('15 Trial Reels',verdict['regles']['quota_du_jour'])
+        self.assertIn('CONSIGNE-VIDEO.md',verdict['regles']['quota_du_jour'])
+
+    def test_unavailable_refresh_does_not_erase_or_redate_previous_valid_measure(self):
+        v=base(1,120,measured='2026-11-30T07:00')
+        v['reseaux']={'tiktok':{'vues':80,'mesure_le':'2026-11-30T07:00'}}
+        tsv='TEST-1\t\t\t\t\t\tinstagram\nTEST-1\t\t\t\t\t\ttiktok\n'
+        reg, verdict=run(fixed,[v]+[base(i) for i in range(2,6)],tsv=tsv)
+        saved=reg['versions'][0]
+        self.assertEqual(saved['vues'],120)
+        self.assertEqual(saved['mesure_le'],'2026-11-30T07:00')
+        self.assertEqual(saved['reseaux']['tiktok']['vues'],80)
+        self.assertEqual(saved['reseaux']['tiktok']['mesure_le'],'2026-11-30T07:00')
+        self.assertEqual(saved['verdicts']['instagram'],'en_cours')
+        self.assertEqual(verdict['qualite_donnees']['mesures_ignorees_sans_vues'],2)
+
     def test_non_instagram_never_creates_instagram_view(self):
         reg, verdict = run(fixed, only_tiktok(), twice=True)
         self.assertEqual(verdict['seuils']['par_reseau']['instagram']['versions_mesurees'],0)
@@ -123,3 +182,4 @@ class MeasurementIntegrity(unittest.TestCase):
 
 if __name__=='__main__':
     unittest.main(verbosity=2)
+
