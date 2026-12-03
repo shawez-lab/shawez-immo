@@ -16,7 +16,8 @@ import { listePrivee } from '../_lib/exclusions-privees.js';
      decision : envoyer | brouillon | attente | rien,  (+ raison_decision)
      notification : une ligne pour Shawez, origine, cout
    }
-   Le script Gmail applique la décision : « envoyer » → envoi ; « brouillon » → brouillon Gmail ; « attente » → libellé,
+   Le script Gmail applique la décision : « envoyer » → envoi ; « brouillon » → état « En attente »
+   (mode_serveur_non_live, sans création de brouillon Gmail) ; « attente » → libellé,
    envoi au prochain créneau (lun-sam 8 h-20 h) ; « rappel » → prospect sans e-mail fiable : notification « à rappeler » ;
    « rien » → libellé seulement. Puis il CONFIRME : POST {action:'confirme', id, applique:'brouillon|envoye|attente|rappel|rien'}.
    Tant que ce n'est pas confirmé, un nouvel appel reprend la réponse conservée si le catalogue la permet encore.
