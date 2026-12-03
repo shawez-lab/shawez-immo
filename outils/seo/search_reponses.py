@@ -162,6 +162,8 @@ def appliquer(s, chemin, root):
             s = re.sub(r'(<meta ' + attr + r' content=")[^"]*(")', lambda m: m[1] + html.escape(titre, quote=True) + m[2], s)
     s = re.sub(r'<!-- search-prix-intro -->.*?<!-- /search-prix-intro -->', '', s, flags=re.S)
     s = s.replace('Le mandat</strong>, simple ou exclusif : je vous explique les deux, vous choisissez.', 'Le mandat exclusif</strong> : je prends uniquement des mandats exclusifs en vente, pour un seul prix et un suivi cohérent.')
+    if chemin == '/estimation-immobiliere-dijon/':
+        s = s.replace('nous parlerons du mandat, simple ou exclusif.', 'nous parlerons du mandat exclusif.')
     s = balisage(s, chemin)
     if 'Mandat exclusif ou mandat simple' in s:
         s = re.sub(r'(<details><summary>Mandat exclusif ou mandat simple.*?</summary><div class="a"><p>).*?(</p>)', lambda m: m[1] + MANDAT + m[2], s, flags=re.S)

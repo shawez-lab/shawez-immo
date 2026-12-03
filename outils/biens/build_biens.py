@@ -51,7 +51,16 @@ def oui(t, k):
 
 
 def carac(a):
-    return {k: v for k, v in (a.get('caracteristiques') or {}).items() if v and not str(v).startswith('TRAD_')}
+    out = {}
+    for k, v in (a.get('caracteristiques') or {}).items():
+        # Le fournisseur peut joindre une valeur vide littérale à une valeur réelle
+        # (ex. « Interne,null »). Retirer seulement ces éléments, sans toucher
+        # aux décimales françaises ni modifier les données brutes de l'annonce.
+        if isinstance(v, str) and any(p.strip().lower() == 'null' for p in v.split(',')):
+            v = ','.join(p.strip() for p in v.split(',') if p.strip() and p.strip().lower() != 'null')
+        if v and not str(v).startswith('TRAD_'):
+            out[k] = v
+    return out
 
 
 TERRAINS = ('Terrain', 'Terrain à bâtir')
