@@ -166,3 +166,7 @@ Chaque passage de `outils/sync_annonces.py` ajoute ici les changements constaté
 ## 2026-12-01
 
 - Annonce 525 : prix 419 000 € → 399 000 €.
+
+## 2026-12-03
+
+- Annonce 519 : prix 139 000 € → 119 000 €.

@@ -3225,7 +3225,7 @@
     "nbniveaux": "1",
     "nbpiecees": "4",
     "nbsdb": "1",
-    "prix_honoraires_inclus": "139 000 €",
+    "prix_honoraires_inclus": "119 000 €",
     "surf_carrez": "68,36 m²",
     "terrasse": "NON",
     "type_chauffage": "Radiateur",
@@ -3283,7 +3283,8 @@
     }
    },
    "pieces": 4,
-   "prix": 139000.0,
+   "prix": 119000.0,
+   "prix_precedent": 139000.0,
    "ref": "519",
    "status": "en vente",
    "status_changed": "2026-10-22",
@@ -3644,7 +3645,6 @@
    ],
    "photos": {
     "fichiers": [
-     "1.jpg",
      "2.jpg",
      "3.jpg",
      "4.jpg",
@@ -3661,6 +3661,7 @@
      "15.jpg",
      "16.jpg",
      "17.jpg",
+     "1.jpg",
      "18.jpg",
      "19.jpg",
      "20.jpg",
@@ -5124,6 +5125,20 @@
    "ref": "525",
    "texte": "Maison de 9 pièces, 149 m², à Neuilly-Crimolois.\n\nPrix : 399 000 €, honoraires inclus.\n\n• Terrain de 429 m²\n• Terrasse\n• Garage\n\nDépenses annuelles d'énergie estimées entre 710 € et 1 010 € (usage standard).\n\nRéférence 525, GRAVELIN IMMO. Visites et informations : Shawez Ali, 07 67 57 92 28.",
    "titre": "Maison 9 pièces, 149 m² à Neuilly-Crimolois"
+  },
+  {
+   "action": "mettre à jour",
+   "cle": "prix-119000",
+   "date": "2026-12-03",
+   "lien": "https://shawez-immo.com/biens/519-appartement-dijon/",
+   "photos": [
+    "https://shawez-immo.com/annonces/519/1.jpg",
+    "https://shawez-immo.com/annonces/519/2.jpg",
+    "https://shawez-immo.com/annonces/519/3.jpg"
+   ],
+   "ref": "519",
+   "texte": "Appartement de 4 pièces, 68,36 m², à Dijon.\n\nPrix : 119 000 €, honoraires inclus.\n\n• Balcon\n• Cave\n• 3 chambres\n\nDépenses annuelles d'énergie estimées entre 1 550 € et 2 160 € (usage standard).\n\nRéférence 519, GRAVELIN IMMO. Visites et informations : Shawez Ali, 07 67 57 92 28.",
+   "titre": "Appartement 4 pièces, 68 m² à Dijon"
   }
  ]
 }
