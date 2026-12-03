@@ -9254,10 +9254,10 @@
    "commentaires": 0,
    "mesure_le": "2026-11-27T06:53",
    "verdicts": {
-    "instagram": "moyen"
+    "instagram": "perdant"
    },
    "vues_total": 0,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-1811-estimation-x",
@@ -9331,10 +9331,10 @@
    "commentaires": 0,
    "mesure_le": "2026-12-03T06:52",
    "verdicts": {
-    "instagram": "gagnant"
+    "instagram": "moyen"
    },
    "vues_total": 107,
-   "verdict": "gagnant"
+   "verdict": "moyen"
   },
   {
    "id": "TR-1811-527-x",
@@ -9402,10 +9402,10 @@
    "commentaires": 0,
    "mesure_le": "2026-12-03T06:52",
    "verdicts": {
-    "instagram": "gagnant"
+    "instagram": "perdant"
    },
    "vues_total": 33,
-   "verdict": "gagnant"
+   "verdict": "perdant"
   },
   {
    "id": "TR-1811-525-x",
@@ -10308,10 +10308,10 @@
    "commentaires": 0,
    "mesure_le": "2026-12-03T06:52",
    "verdicts": {
-    "instagram": "gagnant"
+    "instagram": "moyen"
    },
    "vues_total": 316,
-   "verdict": "gagnant"
+   "verdict": "moyen"
   },
   {
    "id": "TR-1811-415-v2",
@@ -10617,11 +10617,11 @@
    "commentaires": 0,
    "mesure_le": "2026-12-03T06:52",
    "verdicts": {
-    "instagram": "gagnant",
+    "instagram": "moyen",
     "youtube": "moyen"
    },
    "vues_total": 422,
-   "verdict": "gagnant",
+   "verdict": "moyen",
    "reseaux": {
     "youtube": {
      "vues": 99,
@@ -10914,11 +10914,11 @@
    "commentaires": 0,
    "mesure_le": "2026-12-03T06:52",
    "verdicts": {
-    "instagram": "gagnant",
+    "instagram": "moyen",
     "youtube": "perdant"
    },
    "vues_total": 117,
-   "verdict": "gagnant",
+   "verdict": "moyen",
    "reseaux": {
     "youtube": {
      "vues": 6,
@@ -12126,11 +12126,11 @@
    "commentaires": 0,
    "mesure_le": "2026-12-03T06:52",
    "verdicts": {
-    "instagram": "gagnant",
+    "instagram": "moyen",
     "facebook": "perdant"
    },
    "vues_total": 107,
-   "verdict": "gagnant",
+   "verdict": "moyen",
    "reseaux": {
     "facebook": {
      "vues": 0,
@@ -13387,12 +13387,12 @@
    "commentaires": 0,
    "mesure_le": "2026-12-03T06:52",
    "verdicts": {
-    "instagram": "gagnant",
-    "tiktok": "gagnant",
+    "instagram": "moyen",
+    "tiktok": "perdant",
     "facebook": "moyen"
    },
    "vues_total": 210,
-   "verdict": "gagnant",
+   "verdict": "moyen",
    "reseaux": {
     "tiktok": {
      "vues": 16,
@@ -13401,7 +13401,7 @@
      "enregistrements": 2,
      "commentaires": 0,
      "mesure_le": "2026-12-03T06:52",
-     "verdict": "gagnant"
+     "verdict": "perdant"
     },
     "facebook": {
      "vues": 2,
@@ -13601,7 +13601,6 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "tiktok": "gagnant"
    },
    "vues_total": 757,
@@ -13754,7 +13753,6 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "youtube": "gagnant"
    },
    "vues_total": 1056,
@@ -14010,7 +14008,6 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "youtube": "moyen",
     "facebook": "moyen"
    },
@@ -14148,16 +14145,15 @@
      "enregistrements": 2,
      "commentaires": 0,
      "mesure_le": "2026-12-03T06:52",
-     "verdict": "gagnant"
+     "verdict": "moyen"
     }
    },
    "verdicts": {
-    "instagram": "moyen",
-    "youtube": "gagnant"
+    "youtube": "moyen"
    },
    "vues_total": 78,
    "vues": 0,
-   "verdict": "gagnant"
+   "verdict": "moyen"
   },
   {
    "id": "TR-1911-446-v1",
@@ -14229,7 +14225,6 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "tiktok": "gagnant"
    },
    "vues_total": 251,
@@ -14614,7 +14609,6 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "youtube": "gagnant",
     "threads": "perdant"
    },
@@ -14733,12 +14727,11 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "youtube": "perdant"
    },
    "vues_total": 1,
    "vues": 0,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-1911-525-v4",
@@ -14862,7 +14855,7 @@
      "enregistrements": 3,
      "commentaires": 1,
      "mesure_le": "2026-12-03T06:52",
-     "verdict": "gagnant"
+     "verdict": "moyen"
     },
     "facebook": {
      "vues": 6,
@@ -14884,15 +14877,14 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
-    "tiktok": "gagnant",
+    "tiktok": "moyen",
     "youtube": "perdant",
     "facebook": "moyen",
     "threads": "perdant"
    },
    "vues_total": 69,
    "vues": 0,
-   "verdict": "gagnant"
+   "verdict": "moyen"
   },
   {
    "id": "TR-1911-527-v2",
@@ -14967,13 +14959,12 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "youtube": "perdant",
     "threads": "perdant"
    },
    "vues_total": 5,
    "vues": 0,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-1911-527-v3",
@@ -15042,13 +15033,12 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "youtube": "perdant",
     "threads": "perdant"
    },
    "vues_total": 12,
    "vues": 0,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-1911-527-v4",
@@ -15108,7 +15098,6 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "youtube": "gagnant"
    },
    "vues_total": 298,
@@ -15188,7 +15177,6 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "youtube": "gagnant",
     "linkedin": "perdant"
    },
@@ -15283,12 +15271,11 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "threads": "perdant"
    },
    "vues_total": 2,
    "vues": 0,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-1911-438-v4b",
@@ -15367,10 +15354,10 @@
    "commentaires": 0,
    "mesure_le": "2026-12-03T06:52",
    "verdicts": {
-    "instagram": "gagnant"
+    "instagram": "moyen"
    },
    "vues_total": 143,
-   "verdict": "gagnant"
+   "verdict": "moyen"
   },
   {
    "id": "TR-1911-415-v2",
@@ -15430,7 +15417,6 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "tiktok": "gagnant"
    },
    "vues_total": 734,
@@ -15595,12 +15581,11 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "threads": "perdant"
    },
    "vues_total": 2,
    "vues": 0,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-1911-520-v2",
@@ -15824,7 +15809,7 @@
      "enregistrements": 1,
      "commentaires": 1,
      "mesure_le": "2026-12-03T06:52",
-     "verdict": "gagnant"
+     "verdict": "moyen"
     },
     "linkedin": {
      "vues": 8,
@@ -15837,13 +15822,12 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
-    "tiktok": "gagnant",
+    "tiktok": "moyen",
     "linkedin": "perdant"
    },
    "vues_total": 44,
    "vues": 0,
-   "verdict": "gagnant"
+   "verdict": "moyen"
   },
   {
    "id": "TR-2011-527-v3",
@@ -16036,7 +16020,6 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "tiktok": "gagnant",
     "youtube": "perdant",
     "linkedin": "perdant"
@@ -16097,12 +16080,11 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "youtube": "perdant"
    },
    "vues_total": 5,
    "vues": 0,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-2011-438-v4",
@@ -16152,16 +16134,15 @@
      "enregistrements": 3,
      "commentaires": 0,
      "mesure_le": "2026-12-03T06:52",
-     "verdict": "gagnant"
+     "verdict": "moyen"
     }
    },
    "verdicts": {
-    "instagram": "moyen",
-    "youtube": "gagnant"
+    "youtube": "moyen"
    },
    "vues_total": 180,
    "vues": 0,
-   "verdict": "gagnant"
+   "verdict": "moyen"
   },
   {
    "id": "TR-2011-520-v1",
@@ -16185,10 +16166,10 @@
    "commentaires": 0,
    "mesure_le": "2026-12-03T06:52",
    "verdicts": {
-    "instagram": "gagnant"
+    "instagram": "moyen"
    },
    "vues_total": 163,
-   "verdict": "gagnant"
+   "verdict": "moyen"
   },
   {
    "id": "TR-2011-520-v2",
@@ -16278,7 +16259,6 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "tiktok": "gagnant",
     "facebook": "moyen",
     "linkedin": "perdant"
@@ -16341,16 +16321,15 @@
      "enregistrements": 2,
      "commentaires": 0,
      "mesure_le": "2026-12-03T06:52",
-     "verdict": "gagnant"
+     "verdict": "perdant"
     }
    },
    "verdicts": {
-    "instagram": "moyen",
-    "tiktok": "gagnant"
+    "tiktok": "perdant"
    },
    "vues_total": 26,
    "vues": 0,
-   "verdict": "gagnant"
+   "verdict": "perdant"
   },
   {
    "id": "TR-2011-520-v4",
@@ -16423,10 +16402,10 @@
    "commentaires": 0,
    "mesure_le": "2026-12-03T06:52",
    "verdicts": {
-    "instagram": "gagnant"
+    "instagram": "moyen"
    },
    "vues_total": 131,
-   "verdict": "gagnant"
+   "verdict": "moyen"
   },
   {
    "id": "TR-2011-501-v2",
@@ -16498,7 +16477,6 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "facebook": "moyen"
    },
    "vues_total": 1,
@@ -16559,16 +16537,15 @@
      "enregistrements": 6,
      "commentaires": 1,
      "mesure_le": "2026-12-03T06:52",
-     "verdict": "gagnant"
+     "verdict": "moyen"
     }
    },
    "verdicts": {
-    "instagram": "moyen",
-    "tiktok": "gagnant"
+    "tiktok": "moyen"
    },
    "vues_total": 184,
    "vues": 0,
-   "verdict": "gagnant"
+   "verdict": "moyen"
   },
   {
    "id": "TR-2011-501-v4",
@@ -16641,10 +16618,10 @@
    "commentaires": 0,
    "mesure_le": "2026-12-03T06:52",
    "verdicts": {
-    "instagram": "gagnant"
+    "instagram": "moyen"
    },
    "vues_total": 153,
-   "verdict": "gagnant"
+   "verdict": "moyen"
   },
   {
    "id": "TR-2011-461-v2",
@@ -16728,7 +16705,6 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "tiktok": "gagnant",
     "threads": "perdant",
     "linkedin": "perdant"
@@ -16839,13 +16815,12 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "youtube": "perdant",
     "threads": "perdant"
    },
    "vues_total": 6,
    "vues": 0,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-2011-494-v1",
@@ -16889,10 +16864,10 @@
    "commentaires": 0,
    "mesure_le": "2026-12-03T06:52",
    "verdicts": {
-    "instagram": "gagnant"
+    "instagram": "moyen"
    },
    "vues_total": 375,
-   "verdict": "gagnant"
+   "verdict": "moyen"
   },
   {
    "id": "TR-2011-494-v2",
@@ -16967,7 +16942,6 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "youtube": "moyen",
     "linkedin": "perdant"
    },
@@ -17126,7 +17100,7 @@
      "enregistrements": 3,
      "commentaires": 1,
      "mesure_le": "2026-12-03T06:52",
-     "verdict": "gagnant"
+     "verdict": "moyen"
     },
     "linkedin": {
      "vues": 9,
@@ -17139,14 +17113,13 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
-    "tiktok": "gagnant",
+    "tiktok": "moyen",
     "threads": "perdant",
     "linkedin": "perdant"
    },
    "vues_total": 55,
    "vues": 0,
-   "verdict": "gagnant"
+   "verdict": "moyen"
   },
   {
    "id": "TR-2011-481-v2",
@@ -17196,16 +17169,15 @@
      "enregistrements": 3,
      "commentaires": 0,
      "mesure_le": "2026-12-03T06:52",
-     "verdict": "gagnant"
+     "verdict": "moyen"
     }
    },
    "verdicts": {
-    "instagram": "moyen",
-    "youtube": "gagnant"
+    "youtube": "moyen"
    },
    "vues_total": 108,
    "vues": 0,
-   "verdict": "gagnant"
+   "verdict": "moyen"
   },
   {
    "id": "TR-2011-481-v3",
@@ -17259,12 +17231,11 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "youtube": "perdant"
    },
    "vues_total": 1,
    "vues": 0,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-2011-481-v4",
@@ -17383,7 +17354,6 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "tiktok": "gagnant",
     "threads": "perdant",
     "linkedin": "perdant"
@@ -17444,7 +17414,6 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "youtube": "moyen"
    },
    "vues_total": 93,
@@ -17503,12 +17472,11 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "youtube": "perdant"
    },
    "vues_total": 3,
    "vues": 0,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-2011-446-v4",
@@ -17620,7 +17588,7 @@
      "enregistrements": 2,
      "commentaires": 1,
      "mesure_le": "2026-12-03T06:52",
-     "verdict": "gagnant"
+     "verdict": "perdant"
     },
     "youtube": {
      "vues": 138,
@@ -17642,15 +17610,14 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
-    "tiktok": "gagnant",
+    "tiktok": "perdant",
     "youtube": "moyen",
     "threads": "perdant",
     "linkedin": "perdant"
    },
    "vues_total": 177,
    "vues": 0,
-   "verdict": "gagnant"
+   "verdict": "moyen"
   },
   {
    "id": "TR-2011-507-v2",
@@ -17704,7 +17671,6 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "youtube": "moyen"
    },
    "vues_total": 90,
@@ -17763,12 +17729,11 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "youtube": "perdant"
    },
    "vues_total": 38,
    "vues": 0,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-2011-507-v4",
@@ -17878,7 +17843,6 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "tiktok": "gagnant",
     "threads": "perdant"
    },
@@ -18082,13 +18046,12 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "threads": "perdant",
     "linkedin": "perdant"
    },
    "vues_total": 13,
    "vues": 0,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-2011-525-v2",
@@ -18183,7 +18146,6 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "youtube": "moyen"
    },
    "vues_total": 77,
@@ -18271,7 +18233,6 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "facebook": "moyen"
    },
    "vues_total": 27,
@@ -18358,12 +18319,11 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "threads": "perdant"
    },
    "vues_total": 9,
    "vues": 0,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-2011-527-v1c",
@@ -18505,12 +18465,11 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "threads": "perdant"
    },
    "vues_total": 1,
    "vues": 0,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-2011-438-v4c",
@@ -18563,10 +18522,10 @@
    "commentaires": 0,
    "mesure_le": "2026-12-03T06:52",
    "verdicts": {
-    "instagram": "gagnant"
+    "instagram": "moyen"
    },
    "vues_total": 392,
-   "verdict": "gagnant"
+   "verdict": "moyen"
   },
   {
    "id": "TR-2011-415-v2c",
@@ -18650,7 +18609,6 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "tiktok": "gagnant",
     "youtube": "moyen",
     "linkedin": "perdant"
@@ -18867,10 +18825,10 @@
    "commentaires": 0,
    "mesure_le": "2026-12-03T06:52",
    "verdicts": {
-    "instagram": "gagnant"
+    "instagram": "moyen"
    },
    "vues_total": 152,
-   "verdict": "gagnant"
+   "verdict": "moyen"
   },
   {
    "id": "TR-2011-527-v2d",
@@ -19011,10 +18969,10 @@
    "commentaires": 0,
    "mesure_le": "2026-12-03T06:52",
    "verdicts": {
-    "instagram": "gagnant"
+    "instagram": "moyen"
    },
    "vues_total": 116,
-   "verdict": "gagnant"
+   "verdict": "moyen"
   },
   {
    "id": "TR-2011-520-v2d",
@@ -19091,10 +19049,10 @@
    "commentaires": 0,
    "mesure_le": "2026-12-03T06:52",
    "verdicts": {
-    "instagram": "gagnant"
+    "instagram": "moyen"
    },
    "vues_total": 381,
-   "verdict": "gagnant"
+   "verdict": "moyen"
   },
   {
    "id": "TR-2011-483-v2d",
@@ -19154,7 +19112,6 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "tiktok": "gagnant"
    },
    "vues_total": 151,
@@ -19213,12 +19170,11 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "youtube": "perdant"
    },
    "vues_total": 23,
    "vues": 0,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-2011-483-v4d",
@@ -19301,12 +19257,11 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "threads": "perdant"
    },
    "vues_total": 1,
    "vues": 0,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-2011-501-v2b",
@@ -19423,12 +19378,11 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "threads": "perdant"
    },
    "vues_total": 1,
    "vues": 0,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-2011-461-v2b",
@@ -19521,10 +19475,10 @@
    "commentaires": 0,
    "mesure_le": "2026-12-03T06:52",
    "verdicts": {
-    "instagram": "gagnant"
+    "instagram": "moyen"
    },
    "vues_total": 133,
-   "verdict": "gagnant"
+   "verdict": "moyen"
   },
   {
    "id": "TR-2011-481-v2b",
@@ -19566,12 +19520,11 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "threads": "perdant"
    },
    "vues_total": 1,
    "vues": 0,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-2011-481-v3b",
@@ -19630,12 +19583,11 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "threads": "perdant"
    },
    "vues_total": 6,
    "vues": 0,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-2011-446-v1b",
@@ -19686,7 +19638,6 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "youtube": "moyen",
     "threads": "perdant"
    },
@@ -19728,12 +19679,11 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "threads": "perdant"
    },
    "vues_total": 4,
    "vues": 0,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-2011-446-v3b",
@@ -19769,12 +19719,11 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "threads": "perdant"
    },
    "vues_total": 3,
    "vues": 0,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-2011-446-v4b",
@@ -19813,10 +19762,10 @@
    "commentaires": 0,
    "mesure_le": "2026-12-03T06:52",
    "verdicts": {
-    "instagram": "gagnant"
+    "instagram": "moyen"
    },
    "vues_total": 167,
-   "verdict": "gagnant"
+   "verdict": "moyen"
   },
   {
    "id": "TR-2111-501-v2",
@@ -19885,10 +19834,10 @@
    "commentaires": 0,
    "mesure_le": "2026-12-03T06:52",
    "verdicts": {
-    "instagram": "gagnant"
+    "instagram": "moyen"
    },
    "vues_total": 238,
-   "verdict": "gagnant"
+   "verdict": "moyen"
   },
   {
    "id": "TR-2111-461-v2",
@@ -20029,12 +19978,11 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "threads": "perdant"
    },
    "vues_total": 9,
    "vues": 0,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-2111-507-v2",
@@ -20070,12 +20018,11 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "threads": "perdant"
    },
    "vues_total": 2,
    "vues": 0,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-2111-507-v3",
@@ -20172,12 +20119,11 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "threads": "perdant"
    },
    "vues_total": 2,
    "vues": 0,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-2111-509-v3",
@@ -20213,12 +20159,11 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "threads": "perdant"
    },
    "vues_total": 2,
    "vues": 0,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-2111-509-v4",
@@ -20269,12 +20214,11 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "threads": "perdant"
    },
    "vues_total": 6,
    "vues": 0,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-2111-525-v2",
@@ -20310,12 +20254,11 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "threads": "perdant"
    },
    "vues_total": 1,
    "vues": 0,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-2111-525-v3",
@@ -20351,12 +20294,11 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "threads": "perdant"
    },
    "vues_total": 1,
    "vues": 0,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-2111-525-v4",
@@ -20671,12 +20613,11 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "threads": "perdant"
    },
    "vues_total": 1,
    "vues": 0,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-2111-415-v2",
@@ -21042,10 +20983,10 @@
    "commentaires": 0,
    "mesure_le": "2026-12-03T06:52",
    "verdicts": {
-    "instagram": "gagnant"
+    "instagram": "moyen"
    },
    "vues_total": 124,
-   "verdict": "gagnant"
+   "verdict": "moyen"
   },
   {
    "id": "TR-2211-estimation-x2",
@@ -21066,10 +21007,10 @@
    "commentaires": 0,
    "mesure_le": "2026-12-03T06:52",
    "verdicts": {
-    "instagram": "moyen"
+    "instagram": "perdant"
    },
    "vues_total": 3,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-2711-527-v1",
@@ -22499,10 +22440,10 @@
    "commentaires": 0,
    "mesure_le": "2026-12-03T06:52",
    "verdicts": {
-    "instagram": "gagnant"
+    "instagram": "en_cours"
    },
    "vues_total": 772,
-   "verdict": "gagnant"
+   "verdict": "en_cours"
   },
   {
    "id": "TR-2911-chateau-visite-fort",
@@ -22599,10 +22540,10 @@
    "commentaires": 0,
    "mesure_le": "2026-12-03T06:52",
    "verdicts": {
-    "instagram": "gagnant"
+    "instagram": "en_cours"
    },
    "vues_total": 150,
-   "verdict": "gagnant"
+   "verdict": "en_cours"
   },
   {
    "id": "TR-2911-studio-marrakech-fort",
@@ -22917,7 +22858,6 @@
     }
    },
    "verdicts": {
-    "instagram": "moyen",
     "tiktok": "gagnant",
     "threads": "moyen"
    },
@@ -23430,10 +23370,10 @@
    "commentaires": 0,
    "mesure_le": "2026-12-03T06:52",
    "verdicts": {
-    "instagram": "gagnant"
+    "instagram": "moyen"
    },
    "vues_total": 120,
-   "verdict": "gagnant"
+   "verdict": "moyen"
   },
   {
    "id": "TR-0112-podcast-x",
@@ -23634,10 +23574,10 @@
    "commentaires": 0,
    "mesure_le": "2026-12-03T06:52",
    "verdicts": {
-    "instagram": "moyen"
+    "instagram": "perdant"
    },
    "vues_total": 2,
-   "verdict": "moyen"
+   "verdict": "perdant"
   },
   {
    "id": "TR-0212-chateau-visite-duel",
