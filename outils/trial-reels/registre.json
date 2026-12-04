@@ -21344,6 +21344,12 @@
      "url": "",
      "date": "2026-12-02",
      "heure": "19:15"
+    },
+    "threads": {
+     "uuid": "-5197732938264066913",
+     "url": "",
+     "date": "2026-12-04",
+     "heure": "12:20"
     }
    },
    "url": "https://www.instagram.com/reel/Dge3_zrAjk3/",
@@ -21457,6 +21463,12 @@
      "url": "",
      "date": "2026-12-03",
      "heure": "12:00"
+    },
+    "pinterest": {
+     "uuid": "-7045105889808136708",
+     "url": "",
+     "date": "2026-12-04",
+     "heure": "18:20"
     }
    },
    "url": "https://www.instagram.com/reel/DgfhBUHH42B/",
@@ -21713,6 +21725,12 @@
      "url": "",
      "date": "2026-12-02",
      "heure": "18:30"
+    },
+    "bluesky": {
+     "uuid": "8135658287306065549",
+     "url": "",
+     "date": "2026-12-04",
+     "heure": "17:40"
     }
    }
   },
