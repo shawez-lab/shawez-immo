@@ -22701,7 +22701,17 @@
    "statut": "publie",
    "instagram": true,
    "uuid": "3770627772637528251",
-   "note": "Fabriqué le 04/12 07h35. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire, pas d'accès à l'ordinateur depuis ce passage) ; t4-deux-balcons sans mot ; variante de « meilleur » avec une autre ouverture. Ouverture : baignoire balnéo éclairée (26-30,5 s), puis toute la visite, 39 s. Musique Motivation Funk (bbox)."
+   "note": "Fabriqué le 04/12 07h35. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire, pas d'accès à l'ordinateur depuis ce passage) ; t4-deux-balcons sans mot ; variante de « meilleur » avec une autre ouverture. Ouverture : baignoire balnéo éclairée (26-30,5 s), puis toute la visite, 39 s. Musique Motivation Funk (bbox).",
+   "diffusions": {
+    "youtube": {
+     "uuid": "https://youtube.com/shorts/ajNjoHyHFiU",
+     "url": "",
+     "date": "2026-12-04",
+     "heure": "19:15",
+     "via": "chrome",
+     "musique": "Groove Tube (bibliothèque YouTube)"
+    }
+   }
   },
   {
    "id": "TR-0412-chateau-visite-meilleur",
@@ -22718,7 +22728,17 @@
    "statut": "publie",
    "instagram": true,
    "uuid": "316967389049145701",
-   "note": "Fabriqué le 04/12 07h35. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire, pas d'accès à l'ordinateur depuis ce passage) ; t4-deux-balcons sans mot ; variante de « meilleur » avec une autre ouverture. Ouverture : drone sur le château et le domaine (5-11 s), puis toute la visite, 36 s. Musique Magic City (Giulio Cercato)."
+   "note": "Fabriqué le 04/12 07h35. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire, pas d'accès à l'ordinateur depuis ce passage) ; t4-deux-balcons sans mot ; variante de « meilleur » avec une autre ouverture. Ouverture : drone sur le château et le domaine (5-11 s), puis toute la visite, 36 s. Musique Magic City (Giulio Cercato).",
+   "diffusions": {
+    "youtube": {
+     "uuid": "https://youtube.com/shorts/6noAKHmJ-u0",
+     "url": "",
+     "date": "2026-12-04",
+     "heure": "19:45",
+     "via": "chrome",
+     "musique": "The Marble Cinematic University (bibliothèque YouTube)"
+    }
+   }
   },
   {
    "id": "TR-0412-studio-marrakech-fort-bain",
