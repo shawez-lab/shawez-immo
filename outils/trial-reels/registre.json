@@ -22709,6 +22709,42 @@
    "instagram": true,
    "uuid": "316967389049145701",
    "note": "Fabriqué le 04/12 07h35. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire, pas d'accès à l'ordinateur depuis ce passage) ; t4-deux-balcons sans mot ; variante de « meilleur » avec une autre ouverture. Ouverture : drone sur le château et le domaine (5-11 s), puis toute la visite, 36 s. Musique Magic City (Giulio Cercato)."
+  },
+  {
+   "id": "TR-0412-studio-marrakech-fort-bain",
+   "date": "2026-12-10",
+   "heure": "17:00",
+   "ref": "461",
+   "cle": "studio-marrakech",
+   "forme": "fort",
+   "source": "videotheque",
+   "mot": "MARRAKECH",
+   "style": "detail_surprenant",
+   "legende": "Une baignoire balnéothérapie et un rétroprojecteur dans 19 m² rénovés par architecte, à deux pas du parc Darcy : 129 000",
+   "media": "https://0b3030e6.shawez-immo.pages.dev/trial/2026-12-04/styles/studio-marrakech-fort-bain.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "951372340227031128",
+   "publication_instagram": "2026-12-10T17:00",
+   "note": "Fabriqué le 04/12 10h30 (passage de 07h35 relancé en retard). Nouvelle coupe 13-31 s : ouverture sur la baignoire balnéo, chambre, Shawez assis, thé. Musique Catch The Spirit (Instrumental), 219 s. Beaune et Chevigny toujours refusés par styles.py (fichier du Mac nécessaire)."
+  },
+  {
+   "id": "TR-0412-chateau-visite-originale-r2",
+   "date": "2026-12-11",
+   "heure": "11:00",
+   "ref": "438",
+   "cle": "chateau-visite",
+   "forme": "originale",
+   "source": "videotheque",
+   "mot": "CHÂTEAU",
+   "style": "lieu_exception",
+   "legende": "Château du XVIIIe au cœur d'un domaine de 15 hectares, avec vue dégagée sur la Côte de Beaune : 1 600 000 €. Tu entres ?",
+   "media": "https://0b3030e6.shawez-immo.pages.dev/trial/2026-12-04/styles/chateau-visite-originale-r2.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "-5098927075256088784",
+   "publication_instagram": "2026-12-11T11:00",
+   "note": "Fabriqué le 04/12 10h30. Originale refaite avec une autre musique, comme demandé par le Chef d'orchestre : Bright (Giulio Cercato), 60 s pour 30 s de vidéo."
   }
  ]
 }
