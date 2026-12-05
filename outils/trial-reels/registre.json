@@ -21844,12 +21844,12 @@
    "source": "videotheque",
    "mot": "CHÂTEAU",
    "style": "chiffre_choc",
-   "legende": "1 600 000 € pour un château de 18 pièces à 15 minutes de Beaune, ou 139 000 € pour un T4 avec 2 balcons à Dijon. Tu choi",
+   "legende": "1 600 000 € pour un château de 18 pièces à 15 minutes de Beaune, ou 119 000 € pour un T4 avec 2 balcons à Dijon. Tu choi",
    "media": "https://ec3fe1f3.shawez-immo.pages.dev/trial/2026-12-03/styles/chateau-visite-duel-t4-deux-balcons.mp4",
    "statut": "publie",
    "instagram": true,
    "uuid": "4326966912677334105",
-   "note": "Fabriqué le 03/12 16h35, duel avec t4-deux-balcons (château 10-30 s, T4 4-24 s), musique Quirky Bossa (48 s)"
+   "note": "Fabriqué le 03/12 16h35, duel avec t4-deux-balcons (château 10-30 s, T4 4-24 s), musique Quirky Bossa (48 s) Légende corrigée le 05/12 07h50 par le Monteur : prix du T4 passé à 119 000 € (prix du jour annonces.json), même vidéo, nouvel id Metricool 455107616."
   },
   {
    "id": "TR-0312-loft-sauna-duel-marrakech",
