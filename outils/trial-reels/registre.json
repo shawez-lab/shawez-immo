@@ -21976,7 +21976,17 @@
    "musique": "Sunny Side Up - Ella Joy Meir (3638600732889609)",
    "debut": 21,
    "fin": 39.5,
-   "note": "Fabriqué le 03/12 19h35 : baignoire balnéo, kitchenette, chambre, salle de bains, Shawez dans le miroir à la fin (21-39,5 s, 18,5 s)."
+   "note": "Fabriqué le 03/12 19h35 : baignoire balnéo, kitchenette, chambre, salle de bains, Shawez dans le miroir à la fin (21-39,5 s, 18,5 s).",
+   "diffusions": {
+    "youtube": {
+     "uuid": "https://youtube.com/shorts/gakqIXGuhdU",
+     "url": "",
+     "date": "2026-12-05",
+     "heure": "19:30",
+     "via": "chrome",
+     "musique": "Spring In My Step (bibliothèque YouTube)"
+    }
+   }
   },
   {
    "id": "TR-0412-loft-sauna-meilleur",
