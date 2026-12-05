@@ -34,14 +34,16 @@ jobs:
       - name: Téléchargement et préparation
         run: python3 outils/dvf.py
 
-      - name: Quartiers Dijon, pilier et maillage depuis les ventes publiées
-        run: python3 outils/seo/dijon_quartiers.py
+      # Le push avec GITHUB_TOKEN ne déclenche pas le workflow de construction.
+      # Finaliser ici les pages, leurs liens de contact et leurs métadonnées.
+      - name: Construction des pages depuis les ventes publiées
+        run: python3 outils/build.py
 
       - name: Commit s'il y a des changements
         run: |
           git config user.name "donnees-dvf"
           git config user.email "donnees-dvf@users.noreply.github.com"
-          git add -A donnees-dvf estimation-immobiliere-dijon prix-immobilier-dijon index.html conseils-vendeurs biens sitemap.xml plan-du-site
+          git add -A donnees-dvf conseils '*.html' sitemap.xml sitemap-videos.xml _redirects
           if git diff --cached --quiet; then
             echo "Données inchangées."
           else
