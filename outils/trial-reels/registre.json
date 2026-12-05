@@ -22087,6 +22087,40 @@
    "uuid": "-5098927075256088784",
    "publication_instagram": "2026-12-11T11:00",
    "note": "Fabriqué le 04/12 10h30. Originale refaite avec une autre musique, comme demandé par le Chef d'orchestre : Bright (Giulio Cercato), 60 s pour 30 s de vidéo."
+  },
+  {
+   "id": "TR-0512-studio-marrakech-fort-entree",
+   "date": "2026-12-11",
+   "heure": "17:00",
+   "ref": "461",
+   "cle": "studio-marrakech",
+   "forme": "fort",
+   "source": "videotheque",
+   "mot": "MARRAKECH",
+   "style": "chiffre_choc",
+   "legende": "129 000 € pour 19 m² rénovés par architecte, avec une baignoire balnéothérapie au pied du lit. À deux pas du parc Darcy,",
+   "media": "https://128aefdc.shawez-immo.pages.dev/trial/2026-12-05/styles/studio-marrakech-fort-entree.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "2967333530350930745",
+   "note": "Fabriqué le 05/12 19h35. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire) ; t4-deux-balcons sans mot-clé. Nouvelle coupe 0-16 s : arrivée par la cour, kitchenette, lit, écran, baignoire balnéo. Musique The Best Day (130 s)."
+  },
+  {
+   "id": "TR-0512-chateau-visite-fort-drone",
+   "date": "2026-12-12",
+   "heure": "15:00",
+   "ref": "438",
+   "cle": "chateau-visite",
+   "forme": "fort",
+   "source": "videotheque",
+   "mot": "CHÂTEAU",
+   "style": "lieu_exception",
+   "legende": "Un château du XVIIIe qui domine la campagne bourguignonne, face à la Côte de Beaune, sur 15 hectares : 1 600 000 €.",
+   "media": "https://128aefdc.shawez-immo.pages.dev/trial/2026-12-05/styles/chateau-visite-fort-drone.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "-2289701489279547653",
+   "note": "Fabriqué le 05/12 19h35. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire) ; t4-deux-balcons sans mot-clé. Nouvelle coupe 0-17 s : drone, allée, entrée avec Shawez, escalier d'honneur. Musique Keep Going (Instrumental) (182 s)."
   }
  ]
 }
