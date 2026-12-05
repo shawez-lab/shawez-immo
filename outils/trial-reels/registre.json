@@ -20471,7 +20471,17 @@
    "legende": "Un studio inspiration Marrakech à 129 000 €, rénové par architecte, avec baignoire balnéo et rétroprojecteur intégré. Tu",
    "media": "https://47feab5d.shawez-immo.pages.dev/trial/2026-11-29/styles/studio-marrakech-fort.mp4",
    "statut": "publie",
-   "instagram": false
+   "instagram": false,
+   "diffusions": {
+    "youtube": {
+     "uuid": "https://youtube.com/shorts/_GoNLicqoP4",
+     "url": "",
+     "date": "2026-12-05",
+     "heure": "19:00",
+     "via": "chrome",
+     "musique": "Arabian Nightfall (bibliothèque YouTube)"
+    }
+   }
   },
   {
    "id": "TR-2911-studio-marrakech-meilleur",
