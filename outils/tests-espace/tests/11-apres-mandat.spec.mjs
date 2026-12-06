@@ -207,10 +207,10 @@ test('après le mandat : comptes rendus, offres, notaire et documents saisis dan
   await ligne.locator('[data-doc-nature]').selectOption('mandat');
   await ligne.locator('input[data-depot="document"]').setInputFiles({ name: 'mandat-signe.pdf', mimeType: 'application/pdf', buffer: PDF });
   await expect(ligne.locator('.ee-files .ee-ok')).toContainText('Fichier ajouté');
-  await expect(ligne.locator('.ee-files .ee-flist li')).toContainText('Mandat · déposé par l\'agence, visible par le vendeur');
+  await expect(ligne.locator('.ee-files .ee-flist li').filter({ hasText: 'mandat-signe.pdf' })).toContainText('Mandat · déposé par l\'agence, visible par le vendeur');
   await ligne.locator('[data-doc-nature]').selectOption('');
   await ligne.locator('input[data-depot="document"]').setInputFiles({ name: 'plan-du-lot.pdf', mimeType: 'application/pdf', buffer: PDF });
-  await expect(ligne.locator('.ee-files .ee-flist li')).toHaveCount(2);
+  await expect(ligne.locator('.ee-files .ee-flist li')).toHaveCount(3);   // avec l'estimation complète faite par le site
   expect(await page.evaluate(async (id) => (await fetch('/api/espace/admin/fichier?demande=' + id + '&role=document&libelle=secret', { method: 'POST', headers: { 'Content-Type': 'application/pdf' }, body: '%PDF-1.4 x' })).status, c.id)).toBe(400);
 
   // le journal du dossier garde tout
@@ -277,7 +277,8 @@ test('après le mandat : comptes rendus, offres, notaire et documents saisis dan
   const autre = await client(browser, info, { adresse: '12 rue musette dijon', surface: '55' }, { prenom: 'Luc', nom: 'Autre' });
   const da = (await moi(autre.page)).demandes;
   expect(da.length).toBe(1);
-  expect(da[0]).toMatchObject({ comptes_rendus: [], offres: [], notaire: null, fichiers: [] });
+  expect(da[0]).toMatchObject({ comptes_rendus: [], offres: [], notaire: null });
+  expect(da[0].fichiers.map((f) => f.role)).toEqual(['estimation']);     // la sienne, rien de l'autre dossier
   await autre.ctx.close();
   // sans connexion
   await api(pc, '/deconnexion', {});

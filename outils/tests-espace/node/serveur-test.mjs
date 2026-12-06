@@ -39,7 +39,7 @@ export async function demarrer({ port = Number(process.env.EE_NODE_PORT || 8893)
     await new Promise((r) => setTimeout(r, 500));
   }
   return {
-    base, boite,
+    base, boite, etat,      // etat : le dossier de la base locale (pour relire une table sans passer par l'espace agence)
     async arreter() {
       p.kill('SIGTERM'); srvBoite.close();
       await new Promise((r) => setTimeout(r, 500));

@@ -7,6 +7,11 @@ import { rattacherDemande } from '../../_lib/attribution-reels.js';
      GET  /api/espace/sante                 état : base, données DVF, e-mail
      POST /api/espace/estimation            parcours /estimer/ : enregistre la demande, crée le compte (sans mot de passe),
                                             renvoie la fourchette tout de suite
+     POST /api/espace/estimation/suite      { cle, reference } → l'estimation complète de cette demande : la page la lance dès
+                                            que le résultat s'affiche. Le PDF est fabriqué et rangé, l'e-mail part au client
+                                            (PDF joint, ou lien), puis le PDF à l'agence. Rend le lien du PDF et l'état de
+                                            l'e-mail. L'alerte à l'agence, elle, est partie avec POST /estimation
+     GET  /api/espace/estimation/pdf?cle=…&reference=…   le PDF, pour celui qui vient de faire l'estimation
      POST /api/espace/acces                 { email } → 1re étape de la connexion : « mot_de_passe » si l'espace en a un,
                                             sinon lien de connexion envoyé (même réponse pour une adresse inconnue)
      POST /api/espace/lien                  { email, vers? } → lien de connexion par e-mail (30 min, usage unique) ;
@@ -46,7 +51,8 @@ import { rattacherDemande } from '../../_lib/attribution-reels.js';
      POST /api/espace/admin/visite          { demande, debut | debut_local, prevenir? } fixe la visite ; { demande, annuler: true }
      GET  /api/espace/admin/avis?demande=…  avis de valeur : brouillon, ventes comparables réelles (DVF), valeurs proposées
      POST /api/espace/admin/avis            { demande, contenu } enregistre le brouillon (notes, atouts, vigilance, fourchette, stratégie)
-     POST /api/espace/admin/avis/brouillon?demande=…   dépôt du PDF brouillon (corps = le PDF ; invisible pour le vendeur)
+     POST /api/espace/admin/avis/pdf        { demande } fabrique le PDF du brouillon avec le gabarit unique (invisible pour le vendeur)
+     POST /api/espace/admin/avis/brouillon?demande=…   dépôt d'un PDF fait ailleurs comme brouillon (corps = le PDF)
      POST /api/espace/admin/avis/valider    { demande, prevenir? } : le brouillon devient l'avis de valeur du vendeur
      GET  /api/espace/admin/journal?demande=…   tout ce qui s'est passé sur un dossier
      POST /api/espace/admin/reglages        { rdv_url } : page de réservation Google Agenda (facultatif) ;
@@ -88,8 +94,10 @@ import {
   mailStatut, mailVisite, mailOuverture, lienAgenda, heureFr, AGENCE, DUREE_VISITE,
   OFFRES, ETAPES_NOTAIRE, DOCUMENTS, mailCompteRendu, mailOffre, mailNotaire, heuresCalmes, eurosFr,
 } from '../../_lib/suivi.js';
-import { envoyer, mailPossible, mailClients, peutEcrire, destinatairesAlerte, adresseDeTest, gabarit, paragraphe, bouton, esc } from '../../_lib/mail.js';
-import { deposer, lire as lireFichier, supprimerFichier, fichiersDe, supprimerFichiersDe, TAILLE_MAX } from '../../_lib/fichiers.js';
+import { envoyer, mailPossible, mailClients, peutEcrire, peutJoindre, origineImages, destinatairesAlerte, adresseDeTest, gabarit, paragraphe, bouton, esc, pieces as piecesJointes } from '../../_lib/mail.js';
+import { deposer, ranger, octetsDe, lire as lireFichier, supprimerFichier, fichiersDe, supprimerFichiersDe, TAILLE_MAX } from '../../_lib/fichiers.js';
+import { ouvrirGabarit, ecrirePdf } from '../../_lib/pdf-estimation.js';
+import { creneauRappel, texteRappel, invitation } from '../../_lib/rappel-agenda.js';
 import { mesurer, tableau, delaiFr, PROMESSES, PERIODES } from '../../_lib/promesses.js';
 import { agendaOccupe, retirerOccupes, adresseIcsValide } from '../../_lib/agenda.js';
 import { ombre, rapportOmbre, socleConfigure } from '../../_lib/socle.js';
@@ -99,6 +107,7 @@ export async function onRequest(context) {
   const chemin = '/' + [].concat(params.route || []).join('/');
   try {
     reglerHachage(env);
+    origineImages(request.url);
     verifierOrigine(request);
     const r = ROUTES[`${request.method} ${chemin}`];
     if (!r) return json(404, { error: 'introuvable' });
@@ -122,6 +131,8 @@ const ROUTES = {
   'GET /sante': sante,
   'POST /estimation': estimation,
   'POST /estimation/fourchette': estimationFourchette,
+  'POST /estimation/suite': estimationSuite,
+  'GET /estimation/pdf': estimationPdf,
   'POST /acces': acces,
   'POST /lien': lienDemander,
   'POST /lien/ouvrir': lienOuvrir,
@@ -161,6 +172,7 @@ const ROUTES = {
   'POST /admin/visite': adminVisite,
   'GET /admin/avis': adminAvisLire,
   'POST /admin/avis': adminAvisEnregistrer,
+  'POST /admin/avis/pdf': adminAvisPdf,
   'POST /admin/avis/brouillon': adminAvisBrouillon,
   'POST /admin/avis/valider': adminAvisValider,
   'GET /admin/journal': adminJournal,
@@ -179,7 +191,7 @@ const ROUTES = {
 
 /* Version de l'API : les tests sur l'aperçu attendent de la voir avant de commencer (le site met une à deux minutes
    à se mettre à jour après une poussée). À changer à chaque évolution de l'API. */
-const VERSION = '2026-10-29.1';
+const VERSION = '2026-12-06.1';
 
 /* Clé du flux Google Sheet : on ne garde que son empreinte. Celle-ci est la clé de mise en service ; dès qu'un admin
    en génère une nouvelle (/admin/ → « Google Sheet »), c'est l'empreinte en base qui fait foi. */
@@ -417,17 +429,19 @@ async function estimation(ctx) {
   // Hors Côte-d'Or, la fourchette se calcule dans un second appel (POST /estimation/fourchette) : la demande est
   // toujours enregistrée et l'agence prévenue d'abord, même si la lecture des ventes de la commune échoue ensuite.
   const res = await estimer(env, request.url, rep, { distant: false });
+  // Estimation complète (PDF, e-mails, rappel d'agenda) : sur shawez-immo.com, pour toute demande qui n'a pas l'air d'un robot.
+  const complete = lieu === 'shawez' && !suspect;
   const ref = reference();
   let demandeId = null;
   try {
     demandeId = (await base.prepare(
       `INSERT INTO demandes (reference, compte_id, source, type, adresse, code_postal, commune, lat, lon, reponses, contact,
-         prix_bas, prix_haut, prix_m2, comparables, rayon, donnees_du, cree_le, en_attente, cle, suspect, resultat)
-       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?21, ?22) RETURNING id`
+         prix_bas, prix_haut, prix_m2, comparables, rayon, donnees_du, cree_le, en_attente, cle, suspect, resultat, suite)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?21, ?22, ?23) RETURNING id`
     ).bind(ref, compte.id, lieu, rep.type, rep.adresse, rep.code_postal, rep.commune, rep.lat, rep.lon,
       JSON.stringify(rep), JSON.stringify(contact),
       res.fourchette ? res.bas : null, res.fourchette ? res.haut : null, res.fourchette ? res.prix_m2 : null,
-      res.comparables ?? null, res.rayon ?? null, res.donnees_du || null, t, enAttente, cle, suspect ? 1 : 0, JSON.stringify(res)).first()).id;
+      res.comparables ?? null, res.rayon ?? null, res.donnees_du || null, t, enAttente, cle, suspect ? 1 : 0, JSON.stringify(res), complete ? 'a_faire' : null).first()).id;
   } catch (e) {
     // deux envois arrivés en même temps avec la même clé : le second rend la demande du premier
     const r = await rejouer();
@@ -440,12 +454,17 @@ async function estimation(ctx) {
   if (!suspect) await journal(base, demandeId, 'estimation', 'client', { duree: Math.round(Math.min(Number(d.duree) || 0, 2 * 3600000)), fourchette: !!res.fourchette }).catch((e) => console.log('journal estimation', e && e.message));
   if (nouveau) cookie = await ouvrirSession(env, compte.id);
 
-  // fourchette encore en calcul : l'e-mail au client part au second appel, avec la vraie fourchette
-  const ecrireAuClient = !suspect && res.raison !== 'calcul' && peutEcrire(env, contact.email);
-  if (!adresseDeTest(contact.email)) ctx.waitUntil(notifier(env, request, ref, rep, contact, res, lieu, suspect).catch((e) => console.log('notification', e && e.message)));
-  // L'e-mail au client est attendu (8 s au plus) : la page ne dit « un e-mail vient de partir » que s'il est vraiment parti.
+  // L'alerte à l'agence part tout de suite, comme toujours : elle n'attend ni le PDF ni l'e-mail au client. Pour une
+  // estimation complète, elle porte l'invitation d'agenda « Rappeler … ».
+  if (!adresseDeTest(contact.email)) ctx.waitUntil(notifier(env, request, ref, rep, contact, res, lieu, suspect, { agenda: complete, creeLe: t }).catch((e) => console.log('notification', e && e.message)));
+
+  // Estimation complète (PDF, e-mail au client avec le PDF, PDF à l'agence) : c'est une seconde requête, que la page
+  // lance dès que le résultat s'affiche (POST /estimation/suite). Chaque requête garde ainsi un temps de calcul court,
+  // et le résultat ne dépend jamais du PDF. Si la page ne la lance pas, la reprise s'en charge (voir suitesDues).
+  // Sans estimation complète (site de l'agence) : l'e-mail au client part d'ici, attendu 8 s au plus, pour que la page
+  // ne dise « un e-mail vient de partir » que s'il est vraiment parti. Fourchette encore en calcul : il part au second appel.
   let mailParti = false;
-  if (ecrireAuClient) {
+  if (!complete && !suspect && res.raison !== 'calcul' && peutEcrire(env, contact.email)) {
     const envoi = mailResultat(env, request, compte, ref, rep, contact, res, lieu).catch((e) => { console.log('mail client', e && e.message); return false; });
     ctx.waitUntil(envoi);
     mailParti = await Promise.race([envoi, new Promise((r) => setTimeout(() => r(false), 8000))]);
@@ -492,6 +511,8 @@ async function estimationFourchette(ctx) {
   let lien = 'indisponible';
   let contact = {};
   try { contact = JSON.parse(dem.contact || '{}'); } catch (e) { /* contact illisible */ }
+  // estimation complète : le PDF et l'e-mail au client partent avec la requête suivante de la page (POST /estimation/suite)
+  if (dem.suite) return json(200, { resultat: res, lien });
   const compte = dem.compte_id ? await base.prepare('SELECT * FROM comptes WHERE id = ?1').bind(dem.compte_id).first() : null;
   if (compte && !dem.suspect && contact.email && !adresseDeTest(contact.email) && peutEcrire(env, contact.email)) {
     const envoi = mailResultat(env, request, compte, dem.reference, rep, contact, res, dem.source).catch((e) => { console.log('mail client', e && e.message); return false; });
@@ -499,6 +520,217 @@ async function estimationFourchette(ctx) {
     if ((await Promise.race([envoi, new Promise((r) => setTimeout(() => r(false), 8000))])) === true) lien = 'envoye';
   }
   return json(200, { resultat: res, lien });
+}
+
+/* =====================================================================================================
+   ESTIMATION COMPLÈTE : le PDF, l'e-mail au client, le PDF à l'agence
+   =====================================================================================================
+   À l'enregistrement d'une estimation sur shawez-immo.com (POST /estimation), l'alerte part tout de suite à l'agence,
+   avec une invitation d'agenda « Rappeler … » qui dit tout du dossier : elle n'attend rien.
+   L'estimation complète est une seconde requête, lancée par la page dès que le résultat s'affiche
+   (POST /estimation/suite). Dans l'ordre :
+     1. l'estimation complète en PDF (gabarit unique, functions/_lib/pdf-estimation.js), rangée dans le dossier ;
+     2. l'e-mail au client, PDF joint (si le site peut lui écrire) ;
+     3. le PDF à l'agence, dans le fil de l'alerte (même sujet) ;
+     4. le journal du dossier.
+   Deux requêtes plutôt qu'une : chacune garde un temps de calcul court, et ni le résultat ni l'alerte ne dépendent du PDF.
+   Un seul traitement par demande : « suite » passe de a_faire à en_cours (prise en charge) puis faite. Si la page ne lance
+   pas la seconde requête, ou si le traitement s'interrompt, la reprise (visiteurs suivants, puis /api/espace/taches
+   chaque heure) le refait. Jamais deux fois. */
+
+const SUITE_PERIMEE = 4 * 60000;      // une prise en charge sans fin au bout de 4 minutes : on la considère perdue
+const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
+
+let GABARIT_PDF = null;
+let AVIS_GOOGLE;
+async function gabaritPdf(env, request) {
+  if (!GABARIT_PDF) {
+    const r = await env.ASSETS.fetch(new URL('/assets/pdf/gabarit.bin', request.url));
+    if (!r.ok) throw new Error('gabarit du PDF absent (' + r.status + ')');
+    GABARIT_PDF = ouvrirGabarit(new Uint8Array(await r.arrayBuffer()));
+  }
+  return GABARIT_PDF;
+}
+/* Note et nombre d'avis de la fiche Google de Shawez, tels que le site les affiche (avis.json, tenu par outils/avis.py). */
+async function avisGoogle(env, request) {
+  if (AVIS_GOOGLE === undefined) {
+    try {
+      const r = await env.ASSETS.fetch(new URL('/avis.json', request.url));
+      const j = r.ok ? await r.json() : null;
+      AVIS_GOOGLE = j && j.fiche && j.fiche.note && j.fiche.nombre ? { note: j.fiche.note, nombre: j.fiche.nombre, releve: j.fiche.releve_le || '' } : null;
+    } catch (e) { AVIS_GOOGLE = null; }
+  }
+  return AVIS_GOOGLE;
+}
+
+/* Les données du PDF d'une demande : ce que le vendeur a décrit, la fourchette calculée, les ventes comparables réelles. */
+async function donneesPdf(env, request, dem, rep, c, res) {
+  let comp = { ventes: [], marche: {}, assez: false };
+  if (rep.type !== 'autre') comp = await ventesComparables(env, request.url, rep, { n: 12 }).catch((e) => { console.log('ventes du pdf', e && e.message); return comp; });
+  return {
+    genre: 'estimation', reference: dem.reference, date: paris(new Date(dem.cree_le)).date, fabrique_le: maintenant(),
+    client: { civilite: c.civilite || '', prenom: c.prenom || '', nom: c.nom || '' },
+    bien: {
+      type: rep.type === 'autre' ? 'autre' : rep.type, autre_type: rep.type === 'autre' ? rep.autre_type || 'autre' : '', type_libelle: typeLibelle(rep), adresse: dem.adresse || rep.adresse || '', code_postal: dem.code_postal || '', commune: dem.commune || '',
+      surface: rep.surface ?? null, pieces: rep.pieces ?? null, chambres: rep.chambres ?? null,
+      etage: rep.type === 'appartement' ? rep.etage ?? null : null, etages_immeuble: rep.type === 'appartement' ? rep.etages_immeuble ?? null : null,
+      terrain: rep.type === 'maison' ? rep.terrain ?? null : null, niveaux: rep.type === 'maison' ? rep.niveaux ?? null : null,
+      epoque: rep.epoque && rep.epoque !== 'nsp' ? LIBELLES.epoque[rep.epoque].replace(' – ', ' à ') : '', etat: LIBELLES.etat[rep.etat] || '',
+      atouts: Object.keys(ATOUTS_LIB).filter((k) => rep[k]).map((k) => ATOUTS_LIB[k]),
+      delai: rep.delai && rep.delai !== 'nsp' ? LIBELLES.delai[rep.delai] || '' : '', prix_ideal: rep.prix_ideal || null,
+      lignes: rep.type === 'autre' && rep.message ? [['Votre message', rep.message]] : [],
+    },
+    estimation: res || {}, marche: comp.marche || {}, ventes: comp.ventes || [],
+    avis_google: await avisGoogle(env, request),
+  };
+}
+const nomPdf = (dem) => `Estimation ${[dem.commune, dem.reference].filter(Boolean).join(' ')}.pdf`;
+
+async function pdfDemande(env, request, dem, rep, c, res) {
+  const { octets, pages } = await ecrirePdf(await gabaritPdf(env, request), await donneesPdf(env, request, dem, rep, c, res));
+  return { octets, pages, nom: nomPdf(dem) };
+}
+
+/* Le PDF d'une demande, tel qu'il est rangé dans son dossier ; fabriqué et rangé s'il n'y est pas encore. */
+async function pdfRange(env, request, dem, { fabriquer = true } = {}) {
+  const base = await db(env);
+  let fichier = (await fichiersDe(env, [dem.id])).find((f) => f.role === 'estimation') || null;
+  if (fichier) return { fichier, octets: null };
+  if (!fabriquer) return { fichier: null, octets: null };
+  const rep = lireJson(dem.reponses), c = lireJson(dem.contact), res = lireJson(dem.resultat);
+  const pdf = await pdfDemande(env, request, dem, rep, c, res);
+  fichier = await ranger(env, pdf.octets, { demandeId: dem.id, compteId: dem.compte_id, role: 'estimation', par: 'agence', pdfSeul: true, nom: pdf.nom });
+  await journal(base, dem.id, 'estimation_pdf', 'systeme', { fichier: fichier.id, pages: pdf.pages, octets: pdf.octets.length }).catch(() => {});
+  return { fichier, octets: pdf.octets };
+}
+
+async function suiteEstimation(ctx, demandeId, { calculer = false } = {}) {
+  const { request, env } = ctx;
+  const base = await db(env);
+  const pris = await base.prepare(
+    `UPDATE demandes SET suite = 'en_cours', suite_le = ?1, suite_essais = suite_essais + 1
+      WHERE id = ?2 AND (suite = 'a_faire' OR (suite = 'en_cours' AND suite_le < ?3))`
+  ).bind(maintenant(), demandeId, new Date(Date.now() - SUITE_PERIMEE).toISOString()).run();
+  if (!(pris.meta && pris.meta.changes === 1)) return { pris: false };
+  let dem = await base.prepare('SELECT * FROM demandes WHERE id = ?1').bind(demandeId).first();
+  const rep = lireJson(dem.reponses), c = lireJson(dem.contact);
+  let res = lireJson(dem.resultat);
+  // hors Côte-d'Or, fourchette jamais calculée (page fermée avant le second appel) : la reprise la calcule ici
+  if (res.raison === 'calcul') {
+    if (!calculer) { await base.prepare("UPDATE demandes SET suite = 'a_faire' WHERE id = ?1").bind(dem.id).run(); return { pris: false, attente: true }; }
+    try { res = await estimer(env, request.url, rep); } catch (e) { res = { fourchette: false, raison: 'donnees_indisponibles', donnees_du: res.donnees_du || null, annees: res.annees, source: res.source }; }
+    await base.prepare('UPDATE demandes SET prix_bas = ?1, prix_haut = ?2, prix_m2 = ?3, comparables = ?4, rayon = ?5, donnees_du = ?6, resultat = ?7 WHERE id = ?8')
+      .bind(res.fourchette ? res.bas : null, res.fourchette ? res.haut : null, res.fourchette ? res.prix_m2 : null, res.comparables ?? null, res.rayon ?? null, res.donnees_du || null, JSON.stringify(res), dem.id).run();
+    dem = await base.prepare('SELECT * FROM demandes WHERE id = ?1').bind(dem.id).first();
+  }
+  // 1. le PDF. S'il ne se fabrique pas (ou au troisième essai), l'e-mail au client part quand même, sans lui.
+  let fichier = null, octets = null;
+  if (dem.suite_essais <= 2) {
+    try {
+      const r = await pdfRange(env, request, dem);
+      fichier = r.fichier; octets = r.octets || (await octetsDe(env, r.fichier));
+    } catch (e) { console.log('pdf estimation', e && e.stack); }
+  }
+  // 2. les courriers : le même PDF pour le client et pour l'agence. Une reprise après un incident ne les renvoie pas :
+  //    le journal fait foi (« suite_estimation » est écrit juste après l'envoi). L'alerte, elle, est déjà partie.
+  let mail = 'non', alertes = 0, courrier = null;
+  const deja = await base.prepare("SELECT detail FROM evenements WHERE demande_id = ?1 AND type = 'suite_estimation' ORDER BY id DESC LIMIT 1").bind(dem.id).first();
+  if (deja) {
+    await base.prepare("UPDATE demandes SET suite = 'faite', suite_le = ?1 WHERE id = ?2").bind(maintenant(), dem.id).run();
+    return { pris: true, fichier, mail: lireJson(deja.detail).mail_client || 'non' };
+  }
+  let joint = false;
+  if (!adresseDeTest(c.email)) {
+    // Le PDF part en pièce jointe quand le service d'envoi sait la porter ; sinon l'e-mail donne un lien vers lui.
+    // Jamais un « PDF joint » annoncé sans le PDF.
+    joint = !!(fichier && octets) && await peutJoindre(env);
+    const jointes = joint ? piecesJointes([{ nom: fichier.nom, octets }]) : [];
+    const pdf = fichier && dem.cle ? new URL(`/api/espace/estimation/pdf?cle=${encodeURIComponent(dem.cle)}&reference=${encodeURIComponent(dem.reference)}`, request.url).toString() : null;
+    mail = 'indisponible';
+    const compte = dem.compte_id ? await base.prepare('SELECT * FROM comptes WHERE id = ?1').bind(dem.compte_id).first() : null;
+    if (compte && c.email && peutEcrire(env, c.email)) {
+      const parti = await mailResultat(env, request, compte, dem.reference, rep, c, res, dem.source, { pieces: jointes, pdf }).catch((e) => { console.log('mail client', e && e.message); return false; });
+      if (parti === true) mail = 'envoye';
+    }
+    // le PDF à l'agence, dans le fil de l'alerte partie avec la demande (même sujet) : Shawez l'a sous la main, et c'est
+    // la pièce du relais quand le site ne peut pas écrire au client
+    if (fichier) alertes = (await notifierPdf(env, request, dem, rep, c, res, { pieces: jointes, pdf, mailClient: mail }).catch((e) => { console.log('pdf agence', e && e.message); return 0; })) || 0;
+    if (mail === 'indisponible' && compte && c.email) {
+      // le courrier du client, prêt à partir de la boîte de l'agence : « texte » accompagne le PDF en pièce jointe,
+      // « texte_lien » le remplace quand la pièce ne peut pas être jointe
+      const avecPiece = await mailResultat(env, request, compte, dem.reference, rep, c, res, dem.source, { pieces: fichier ? [{}] : [], relais: true }).catch(() => null);
+      const avecLien = fichier && pdf ? await mailResultat(env, request, compte, dem.reference, rep, c, res, dem.source, { pdf, relais: true }).catch(() => null) : null;
+      if (avecPiece) courrier = { ...avecPiece, ...(avecLien ? { texte_lien: avecLien.texte } : {}), pdf: fichier ? fichier.nom : null };
+    }
+  }
+  await journal(base, dem.id, 'suite_estimation', 'systeme', { pdf: fichier ? fichier.id : null, pdf_joint: joint, mail_client: mail, alertes, ...(courrier ? { courrier } : {}) }).catch((e) => console.log('journal suite', e && e.message));
+  await base.prepare("UPDATE demandes SET suite = 'faite', suite_le = ?1 WHERE id = ?2").bind(maintenant(), dem.id).run();
+  return { pris: true, fichier, mail };
+}
+
+/* Reprise : les demandes dont la suite n'a pas abouti (page fermée avant la fourchette, incident en cours de route). */
+async function suitesDues(ctx, max = 2, now = new Date()) {
+  const base = await db(ctx.env);
+  const t = now.getTime(), iso = (ms) => new Date(t - ms).toISOString();
+  const r = await base.prepare(
+    `SELECT id FROM demandes WHERE cree_le > ?1 AND ((suite = 'a_faire' AND cree_le < ?2) OR (suite = 'en_cours' AND suite_le < ?3)) ORDER BY id LIMIT ?4`
+  ).bind(iso(3 * 86400000), iso(2 * 60000), iso(SUITE_PERIMEE), max).all();
+  let n = 0;
+  for (const l of r.results || []) {
+    const s = await suiteEstimation(ctx, l.id, { calculer: true }).catch((e) => { console.log('reprise suite', e && e.stack); return null; });
+    if (s && s.pris) n++;
+  }
+  return n;
+}
+
+const demandeParCle = async (base, cle, ref) => {
+  if (typeof cle !== 'string' || !/^[A-Za-z0-9-]{16,64}$/.test(cle) || typeof ref !== 'string' || !ref || ref.length > 40) throw new Erreur(400, 'champs', { champ: 'cle' });
+  const dem = await base.prepare('SELECT * FROM demandes WHERE cle = ?1 AND reference = ?2').bind(cle, ref).first();
+  if (!dem) throw new Erreur(404, 'introuvable');
+  return dem;
+};
+
+/* La page de résultat demande l'estimation complète : la suite se fait ici (PDF, e-mail au client, PDF à l'agence), ou
+   on attend celle qu'une autre requête a déjà prise en charge. Fourchette hors Côte-d'Or jamais calculée (second appel
+   de la page perdu) : elle se calcule ici, et la réponse rend aussi le résultat, que la page affiche. */
+async function estimationSuite(ctx) {
+  const { request, env } = ctx;
+  const d = await corps(request);
+  await limiter(env, 'suite:' + ip(request), 60, 3600);
+  const base = await db(env);
+  let dem = await demandeParCle(base, d.cle, typeof d.reference === 'string' ? d.reference.slice(0, 40) : '');
+  if (dem.suite === 'a_faire' || dem.suite === 'en_cours') {
+    const travail = suiteEstimation(ctx, dem.id, { calculer: true }).catch((e) => { console.log('suite estimation', e && e.stack); return null; });
+    ctx.waitUntil(travail);        // le visiteur peut fermer la page : le PDF et les e-mails vont au bout
+    await travail;
+    for (let i = 0; i < 24; i++) {
+      dem = await base.prepare('SELECT * FROM demandes WHERE id = ?1').bind(dem.id).first();
+      if (!dem || dem.suite === 'faite') break;
+      await attendre(500);
+    }
+  }
+  if (!dem) throw new Erreur(404, 'introuvable');
+  const fichier = (await fichiersDe(env, [dem.id])).find((f) => f.role === 'estimation') || null;
+  const trace = await base.prepare("SELECT detail FROM evenements WHERE demande_id = ?1 AND type = 'suite_estimation' ORDER BY id DESC LIMIT 1").bind(dem.id).first();
+  const res = lireJson(dem.resultat);
+  return json(200, {
+    etat: dem.suite || null,
+    resultat: res.raison === 'calcul' ? null : res,
+    pdf: fichier ? { nom: fichier.nom, taille: fichier.taille, lien: `/api/espace/estimation/pdf?cle=${encodeURIComponent(dem.cle)}&reference=${encodeURIComponent(dem.reference)}` } : null,
+    mail: trace ? lireJson(trace.detail).mail_client || 'indisponible' : 'indisponible',
+  });
+}
+
+/* Le PDF, pour celui qui vient de faire l'estimation (il a la clé de sa demande, gardée par son navigateur). */
+async function estimationPdf({ request, env }) {
+  const url = new URL(request.url);
+  await limiter(env, 'pdf:' + ip(request), 60, 3600);
+  const base = await db(env);
+  const dem = await demandeParCle(base, url.searchParams.get('cle'), String(url.searchParams.get('reference') || '').slice(0, 40));
+  // le PDF se fabrique à la demande s'il manque encore (estimation complète seulement, et jamais pendant le calcul de la fourchette)
+  const { fichier } = await pdfRange(env, request, dem, { fabriquer: !!dem.suite && lireJson(dem.resultat).raison !== 'calcul' });
+  if (!fichier) throw new Erreur(404, 'introuvable');
+  return lireFichier(env, fichier);
 }
 
 async function connexion({ request, env }) {
@@ -1360,14 +1592,32 @@ function fiche(rep) {
 }
 
 /* Alerte immédiate à l'agence : fiche complète, fourchette, bouton appeler, lien vers la demande dans l'admin. */
-async function notifier(env, request, ref, rep, c, res, lieu, suspect) {
-  if (!mailPossible(env)) { await noterAlerte(env, { quand: maintenant(), destinataires: destinatairesAlerte(env).length, partis: 0, voies: [], erreurs: ['aucun service d\'envoi relié au site'] }); return; }
+async function notifier(env, request, ref, rep, c, res, lieu, suspect, { agenda = false, creeLe = null } = {}) {
+  if (!mailPossible(env)) { await noterAlerte(env, { quand: maintenant(), destinataires: destinatairesAlerte(env).length, partis: 0, voies: [], erreurs: ['aucun service d\'envoi relié au site'] }); return 0; }
   const nom = [c.civilite, c.prenom, c.nom].filter(Boolean).join(' ');
   const fourchette = res.fourchette ? `${euros(res.bas)} – ${euros(res.haut)} (${res.comparables} ventes, rayon ${rayonLibelle(res.rayon)})` : res.raison === 'calcul' ? "Hors Côte-d'Or : fourchette calculée dans la foulée sur les ventes DVF de sa commune, à voir dans l'espace agence" : 'Pas de fourchette automatique : rappel promis au plus vite';
   const lignes = [['Contact', nom], ['Téléphone', c.telephone], ['E-mail', c.email], ['Fourchette', fourchette], ...fiche(rep), ['Site', lieu === 'gravelin' ? 'gravelin-immo.com' : 'shawez-immo.com']];
   if (suspect) lignes.unshift(['À vérifier', 'Robot possible (formulaire rempli trop vite ou champ caché rempli)']);
+  if (agenda) lignes.push(['Estimation complète', 'Le PDF suit dans un second message, sous le même sujet']);
   const tel = 'tel:' + c.telephone.replace(/[^\d+]/g, '');
   const admin = new URL('/admin/?q=' + encodeURIComponent(ref), request.url).toString();
+  // rappel pour l'agenda : tout de suite en journée, sinon à 9 h le prochain jour ouvré
+  const quand = agenda ? creneauRappel(new Date()) : null;
+  const rappel = quand ? {
+    titre: `Rappeler ${[c.prenom, c.nom].filter(Boolean).join(' ')} : estimation ${rep.commune || ''}${res.fourchette ? ` (${euros(res.bas)} à ${euros(res.haut)})` : ''}`.replace(/\s+/g, ' ').trim(),
+    description: texteRappel({
+      contact: [nom, c.telephone, c.email].filter(Boolean).join('\n'),
+      origine: `Estimation en ligne sur shawez-immo.com${creeLe ? `, ${quandFr(creeLe)}` : ''}.\nRéférence ${ref}.${LIBELLES.delai[rep.delai] ? `\nSon projet de vente : ${LIBELLES.delai[rep.delai].toLowerCase()}.` : ''}${rep.prix_ideal ? `\nPrix en tête : ${euros(rep.prix_ideal)}.` : ''}`,
+      bien: fiche(rep).filter(([k]) => !['Prix idéal', 'Délai', 'Message'].includes(k)).map(([k, v]) => `${k} : ${v}`).join('\n') + (rep.message ? `\nSon message : ${rep.message}` : ''),
+      estimation: res.fourchette ? `${euros(res.bas)} à ${euros(res.haut)}, soit environ ${euros(res.prix_m2)} le m².\n${res.comparables} ventes comparables, à moins de ${rayonLibelle(res.rayon)}.`
+        : res.raison === 'calcul' ? 'Fourchette en cours de calcul sur les ventes de sa commune : elle est dans le dossier et dans le PDF.'
+          : 'Pas de fourchette automatique : la valeur est à étudier.',
+      aDire: ['Proposer la visite d\'estimation, offerte, sous 48 heures.',
+        rep.prix_ideal && res.fourchette && rep.prix_ideal > res.haut ? `Son prix en tête dépasse le haut de la fourchette de ${euros(rep.prix_ideal - res.haut)} : en parler.` : '',
+        !res.fourchette && res.raison !== 'calcul' ? 'Pas de chiffre envoyé : annoncer que la valeur se donne après la visite.' : ''],
+      liens: [`Dossier : ${admin}`, 'Estimation complète en PDF : dans le dossier, et dans le second e-mail reçu.'],
+    }),
+  } : null;
   const html = gabarit(`${rep.commune || 'Nouvelle estimation'} — ${nom}`, `
 <tr><td style="padding:4px 24px 12px;">${bouton(tel, 'Appeler ' + (c.prenom || ''), true, lieu)}${bouton('mailto:' + c.email + '?subject=' + encodeURIComponent('Votre estimation ' + ref), 'Répondre', false, lieu)}</td></tr>
 <tr><td style="padding:0 24px 8px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;line-height:1.45;">
@@ -1378,12 +1628,41 @@ ${lignes.map(([k, v]) => `<tr><td style="padding:7px 12px 7px 0;color:#6B655C;bo
   const bilan = { quand: maintenant(), destinataires: 0, partis: 0, voies: [], erreurs: [] };
   for (const to of destinatairesAlerte(env)) {
     const detail = {};
-    const ok = await envoyer(env, { to, subject: `${suspect ? '[à vérifier] ' : ''}Estimation ${rep.commune || ''} — ${nom} — ${c.telephone}`, text, html, replyTo: c.email }, detail);
+    const ics = rappel ? invitation({ uid: `estimation-${ref}@shawez-immo.com`, titre: rappel.titre, description: rappel.description, lieu: rep.adresse || '', debut: quand.debut, fin: quand.fin, organisateur: env.MAIL_FROM || 'estimation@shawez-immo.com', destinataire: to }) : null;
+    const ok = await envoyer(env, { to, subject: `${suspect ? '[à vérifier] ' : ''}${sujetAlerte(rep, c)}`, text, html, replyTo: c.email, agenda: ics }, detail);
     bilan.destinataires++;
     if (ok) { bilan.partis++; if (!bilan.voies.includes(detail.voie)) bilan.voies.push(detail.voie); }
     else bilan.erreurs.push(sansAdresses([detail.resend, detail.email, detail.mailer, detail.raison].filter(Boolean).join(' · ')).slice(0, 300));
   }
   await noterAlerte(env, bilan);
+  return bilan.partis;
+}
+
+const sujetAlerte = (rep, c) => `Estimation ${rep.commune || ''} — ${[c.civilite, c.prenom, c.nom].filter(Boolean).join(' ')} — ${c.telephone}`;
+
+/* L'estimation complète en PDF, pour l'agence : un second message, quelques secondes après l'alerte et sous le même
+   sujet (même fil dans la boîte). Il dit aussi si le client a reçu la sienne. Rend le nombre de messages partis. */
+async function notifierPdf(env, request, dem, rep, c, res, { pieces = [], pdf = null, mailClient = null } = {}) {
+  if (!mailPossible(env) || (!pieces.length && !pdf)) return 0;
+  const nom = [c.civilite, c.prenom, c.nom].filter(Boolean).join(' ');
+  const admin = new URL('/admin/?q=' + encodeURIComponent(dem.reference), request.url).toString();
+  const lignes = [
+    ['Estimation complète', pieces.length ? 'PDF joint à ce message, rangé dans le dossier et dans l\'espace du vendeur' : 'PDF rangé dans le dossier et dans l\'espace du vendeur, à ouvrir par le bouton ci-dessous'],
+    ['Fourchette', res.fourchette ? `${euros(res.bas)} – ${euros(res.haut)}` : 'Pas de fourchette automatique'],
+    ['E-mail au client', mailClient === 'envoye' ? (pieces.length ? 'Parti, avec le PDF' : 'Parti, avec le lien vers son PDF') : 'Pas parti : le site ne peut pas encore écrire à cette adresse'],
+  ];
+  const html = gabarit(`Estimation complète — ${nom}`, `
+${pieces.length || !pdf ? '' : `<tr><td style="padding:4px 24px 8px;">${bouton(pdf, 'Ouvrir le PDF', true, dem.source)}</td></tr>`}
+<tr><td style="padding:4px 24px 8px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;line-height:1.45;">
+${lignes.map(([k, v]) => `<tr><td style="padding:7px 12px 7px 0;color:#6B655C;border-bottom:1px solid #ECE8E0;vertical-align:top;width:38%;">${esc(k)}</td><td style="padding:7px 0;border-bottom:1px solid #ECE8E0;">${esc(v)}</td></tr>`).join('')}
+</table></td></tr>
+<tr><td style="padding:12px 24px 8px;font-size:13px;color:#6B655C;">Référence ${esc(dem.reference)} · <a href="${esc(admin)}" style="color:#8A6614;">ouvrir la demande dans l'espace agence</a></td></tr>`, dem.source);
+  const text = `Estimation complète ${dem.reference}\n\n${lignes.map(([k, v]) => `${k} : ${v}`).join('\n')}${pieces.length || !pdf ? '' : `\n\nLe PDF : ${pdf}`}\n\nAdmin : ${admin}`;
+  let partis = 0;
+  for (const to of destinatairesAlerte(env)) {
+    if (await envoyer(env, { to, subject: sujetAlerte(rep, c), text, html, replyTo: c.email, pieces })) partis++;
+  }
+  return partis;
 }
 
 const sansAdresses = (t) => String(t || '').replace(/[^\s<>"'(),;:]+@[^\s<>"'(),;:]+/g, '(adresse)');
@@ -1394,30 +1673,57 @@ async function noterAlerte(env, bilan) {
 }
 
 /* E-mail immédiat au client : sa fourchette, les ventes utilisées, la suite, le lien vers son espace. */
-async function mailResultat(env, request, compte, ref, rep, c, res, lieu) {
-  const lien = await lienConnexion(env, request, compte.id);
+async function mailResultat(env, request, compte, ref, rep, c, res, lieu, { pieces = [], pdf = null, relais = false } = {}) {
+  const lien = relais ? '' : await lienConnexion(env, request, compte.id);
   const espace = `${new URL(request.url).origin}/mon-espace/`;
   const bien = rep.type === 'maison' ? 'votre maison' : rep.type === 'appartement' ? 'votre appartement' : 'votre bien';
-  let sujet, intro, introHtml;
+  // Écrit comme Shawez parle à un vendeur : des phrases courtes, pas de parenthèses, rien d'administratif.
+  let sujet, lignes, joint;
   if (res.fourchette) {
     sujet = `Votre estimation : ${euros(res.bas)} – ${euros(res.haut)}`;
-    const base = `${res.comparables} ventes réelles autour de chez vous (rayon de ${rayonLibelle(res.rayon)}, données publiques DVF${res.donnees_du ? ' à jour de ' + moisFr(res.donnees_du) : ''})`;
-    intro = `Voici la première estimation de ${bien}, ${rep.adresse} :\n\n${euros(res.bas)} – ${euros(res.haut)}  (environ ${euros(res.prix_m2)}/m²)\n\nElle s'appuie sur ${base}.\nC'est une fourchette indicative, à confirmer par une visite : le calcul ne voit ni la lumière, ni la vue, ni les finitions.`;
-    introHtml = paragraphe(`Bonjour ${esc(c.prenom)},<br>voici la première estimation de ${bien}, ${esc(rep.adresse)} :`)
-      + `<tr><td style="padding:4px 24px 8px;font-size:28px;line-height:1.2;font-weight:bold;">${esc(euros(res.bas))} – ${esc(euros(res.haut))}</td></tr>`
-      + paragraphe(`Soit environ ${esc(euros(res.prix_m2))}/m². Elle s'appuie sur ${esc(base)}.<br><br><b>C'est une fourchette indicative, à confirmer par une visite</b> : le calcul ne voit ni la lumière, ni la vue, ni les finitions.`);
+    lignes = [
+      `Je suis parti de ${res.comparables} ventes réelles autour de chez vous, dans un rayon de ${rayonLibelle(res.rayon)}. Ce sont les prix signés chez le notaire et publiés par l'État${res.donnees_du ? ', à jour de ' + moisFr(res.donnees_du) : ''}.`,
+      'C\'est une fourchette indicative, à confirmer par une visite. Le calcul ne voit ni la lumière ni l\'état du bien, et c\'est souvent là que le prix se joue.',
+    ];
+    joint = pieces.length ? 'Tout le détail est dans le PDF joint, avec les ventes une par une et ce qu\'il vous reste une fois les honoraires déduits.'
+      : 'Tout le détail est dans votre estimation complète en PDF, avec les ventes une par une et ce qu\'il vous reste une fois les honoraires déduits.';
   } else {
     sujet = 'Votre demande d\'estimation est bien arrivée';
-    intro = `J'ai bien reçu votre demande pour ${bien}, ${rep.adresse}.\nIl n'y a pas assez de ventes comparables pour vous donner une fourchette automatique fiable : je l'étudie moi-même et je vous rappelle au plus vite.`;
-    introHtml = paragraphe(`Bonjour ${esc(c.prenom)},<br>j'ai bien reçu votre demande pour ${bien}, ${esc(rep.adresse)}.<br>Il n'y a pas assez de ventes comparables pour vous donner une fourchette automatique fiable : je l'étudie moi-même et <b>je vous rappelle au plus vite</b>.`);
+    lignes = [res.raison === 'type' ? 'Ce type de bien ne se calcule pas en ligne. Je regarde votre dossier moi-même et je vous rappelle au plus vite.'
+      : res.raison === 'sans_dvf' ? 'Dans votre secteur, l\'État ne publie pas les prix des ventes, alors je ne vous donne pas un chiffre au hasard. J\'étudie votre bien moi-même et je vous rappelle au plus vite.'
+        : res.raison === 'donnees_indisponibles' || res.raison === 'donnees_absentes' ? 'Les ventes de votre commune n\'ont pas pu être lues aujourd\'hui. Je reprends le calcul moi-même et je vous rappelle au plus vite avec une première fourchette.'
+          : 'Il n\'y a pas eu assez de ventes comparables autour de chez vous pour un chiffre fiable, alors je ne vous en donne pas au hasard. J\'étudie votre bien moi-même et je vous rappelle au plus vite.'];
+    joint = pieces.length ? 'Le récapitulatif de votre demande est dans le PDF joint, avec la suite étape par étape.'
+      : 'Le récapitulatif de votre demande est prêt en PDF, avec la suite étape par étape.';
   }
-  const suite = 'La suite : je vous appelle pour en parler. Si vous le souhaitez, je passe voir le bien (c\'est offert et sans engagement), puis je vous remets un avis de valeur détaillé, par écrit.';
+  // sans pièce jointe possible, le PDF s'ouvre par un lien : la phrase le dit, le lien la suit
+  const parLien = !pieces.length && !!pdf;
+  if (pieces.length || parLien) lignes.splice(1, 0, joint);
+  const enTexte = (l) => (parLien && l === joint ? `${l} ${res.fourchette ? 'Elle' : 'Il'} s'ouvre ici :\n${pdf}` : l);
+  const ouverture = res.fourchette ? `Voici la première estimation de ${bien}, ${rep.adresse}.` : `J'ai bien reçu votre demande pour ${bien}, ${rep.adresse}.`;
+  const prix = res.fourchette ? `${euros(res.bas)} – ${euros(res.haut)}` : '';
+  const suite = res.fourchette
+    ? 'Je vous appelle pour en parler. Si vous le souhaitez, je passe voir le bien, c\'est offert et sans engagement, puis je vous remets un avis de valeur détaillé, par écrit.'
+    : 'Si vous le souhaitez, je passe voir le bien, c\'est offert et sans engagement, puis je vous remets un avis de valeur détaillé, par écrit.';
+  // Le même texte, sans lien vers l'espace (sans e-mail du site, le client n'y recevrait pas son lien de connexion) :
+  // gardé au journal quand le site ne peut pas écrire à cette adresse, pour qu'il parte tel quel depuis la boîte de
+  // l'agence (aucune phrase à réécrire, aucun chiffre à recopier).
+  if (relais) {
+    return {
+      a: c.email, sujet,
+      texte: `Bonjour ${c.prenom},\n\n${ouverture}\n\n${prix ? `${prix}\nSoit environ ${euros(res.prix_m2)} le m².\n\n` : ''}${lignes.map(enTexte).join('\n\n')}\n\n${suite}\n\nRéférence ${ref}\n\nShawez\n07 67 57 92 28`,
+    };
+  }
   return envoyer(env, {
     to: c.email,
     subject: sujet,
     replyTo: 'shawez@gravelin-immo.com',
-    text: `Bonjour ${c.prenom},\n\n${intro}\n\n${suite}\n\nVotre espace (estimation, avancement, documents) :\n${lien}\nCe lien est valable 30 minutes. Passé ce délai, demandez-en un nouveau sur ${espace}\n\nRéférence ${ref}\n\n${SIGNATURE}`,
-    html: gabarit(res.fourchette ? 'Votre estimation' : 'Votre demande est bien arrivée', introHtml + paragraphe(esc(suite))
+    pieces,
+    text: `Bonjour ${c.prenom},\n\n${ouverture}\n\n${prix ? `${prix}\nSoit environ ${euros(res.prix_m2)} le m².\n\n` : ''}${lignes.map(enTexte).join('\n\n')}\n\n${suite}\n\nVotre espace, avec l'estimation, l'avancement et vos documents :\n${lien}\nCe lien est valable 30 minutes. Passé ce délai, demandez-en un nouveau sur ${espace}\n\nRéférence ${ref}\n\n${SIGNATURE}`,
+    html: gabarit(res.fourchette ? 'Votre estimation' : 'Votre demande est bien arrivée',
+      paragraphe(`Bonjour ${esc(c.prenom)},<br>${esc(ouverture)}`)
+      + (prix ? `<tr><td style="padding:4px 24px 0;font-size:28px;line-height:1.2;font-weight:bold;">${esc(prix)}</td></tr>` + paragraphe(`Soit environ ${esc(euros(res.prix_m2))} le m².`) : '')
+      + lignes.map((l) => paragraphe(l === joint ? `<b>${esc(l)}</b>` : esc(l)) + (parLien && l === joint ? `<tr><td style="padding:0 24px 8px;">${bouton(pdf, 'Ouvrir mon estimation complète', true, lieu)}</td></tr>` : '')).join('') + paragraphe(esc(suite))
       + `<tr><td style="padding:0 24px 8px;">${bouton(lien, 'Ouvrir mon espace', true, lieu)}${bouton('tel:+33767579228', 'Appeler Shawez', false, lieu)}</td></tr>`
       + paragraphe(`<span style="font-size:14px;color:#6B655C;">Le bouton « Ouvrir mon espace » est valable 30 minutes. Passé ce délai, demandez un nouveau lien sur <a href="${esc(espace)}" style="color:inherit;">la page Mon espace</a>. Référence ${esc(ref)}.</span><br><br>${SIGNATURE_HTML}`), lieu),
   });
@@ -1895,7 +2201,7 @@ async function taches(ctx) {
   // tests locaux seulement (variable HORLOGE_TEST) : l'heure peut être donnée, pour vérifier le rappel de la veille
   const faux = String(ctx.env.HORLOGE_TEST || '') === '1' ? new Date(new URL(ctx.request.url).searchParams.get('maintenant') || '') : null;
   const now = faux && !Number.isNaN(faux.getTime()) ? faux : new Date();
-  return json(200, { ok: true, rappels: await rappels(ctx, now), courriers: await courriersDus(ctx, now) });
+  return json(200, { ok: true, rappels: await rappels(ctx, now), courriers: await courriersDus(ctx, now), suites: await suitesDues(ctx, 3, now) });
 }
 
 /* B03 d'AIMMO, en ombre : la même question posée au socle AIMMO, en tâche de fond. L'envoi du site ne l'attend jamais
@@ -1926,12 +2232,14 @@ function tachesAuPassage(ctx) {
   const h = paris(new Date(t)).h;
   if (h >= 18 && h < 21) ctx.waitUntil(rappels(ctx).catch((e) => console.log('taches', e && e.message)));
   if (h >= 8 && h < 21) ctx.waitUntil(courriersDus(ctx).catch((e) => console.log('courriers', e && e.message)));
+  ctx.waitUntil(suitesDues(ctx, 1).catch((e) => console.log('suites', e && e.message)));
 }
 
 /* ---------------------- Avis de valeur ----------------------
    L'agence prépare le brouillon dans /admin/ : les ventes comparables réelles viennent de DVF, la fourchette proposée
    est celle de l'estimation quand il y avait au moins 5 ventes ; sinon elle reste vide et Shawez la saisit lui-même.
-   Le PDF est fabriqué dans le navigateur de l'agence (assets/avis/), déposé ici comme brouillon, puis validé en un clic. */
+   Le PDF est fabriqué ici, avec le même gabarit que l'estimation en ligne (POST /admin/avis/pdf), gardé comme brouillon,
+   puis validé en un clic. */
 
 /* Les trois points proposés par défaut reprennent ce que le site promet déjà aux vendeurs (page « Vendre à Dijon ») ;
    Shawez les adapte à chaque bien. */
@@ -1957,12 +2265,15 @@ function lireContenuAvis(c) {
     strategie: strat,
     prix_bas: entier(c.prix_bas, 1000, 100000000, { nom: 'prix_bas' }),
     prix_haut: entier(c.prix_haut, 1000, 100000000, { nom: 'prix_haut' }),
+    // le prix de marché, entre les deux (facultatif) : c'est l'agent qui le donne, il n'est jamais déduit des deux autres
+    prix_marche: entier(c.prix_marche, 1000, 100000000, { nom: 'prix_marche' }),
     date_visite: texte(c.date_visite, 10, { nom: 'date_visite' }),
     // ventes citées dans le PDF, choisies par l'agent parmi les ventes proposées (absent : le choix par défaut)
     ventes: Array.isArray(c.ventes) ? c.ventes.slice(0, 12).map((x) => texte(x, 200, { nom: 'ventes' })).filter(Boolean) : null,
   };
   if (r.date_visite && (!/^\d{4}-\d{2}-\d{2}$/.test(r.date_visite) || Number.isNaN(Date.parse(r.date_visite)))) throw new Erreur(400, 'champs', { champ: 'date_visite' });
   if (r.prix_bas != null && r.prix_haut != null && r.prix_haut < r.prix_bas) throw new Erreur(400, 'champs', { champ: 'prix_haut' });
+  if (r.prix_marche != null && ((r.prix_bas != null && r.prix_marche < r.prix_bas) || (r.prix_haut != null && r.prix_marche > r.prix_haut))) throw new Erreur(400, 'champs', { champ: 'prix_marche' });
   return r;
 }
 
@@ -1988,6 +2299,7 @@ async function dossierAvis(env, request, dem) {
       // jamais de prix inventé : la fourchette de l'estimation n'est proposée que si elle reposait sur assez de ventes
       prix_bas: contenu.prix_bas ?? (comp.assez && dem.prix_bas ? dem.prix_bas : null),
       prix_haut: contenu.prix_haut ?? (comp.assez && dem.prix_haut ? dem.prix_haut : null),
+      prix_marche: contenu.prix_marche ?? null,
       date_visite: contenu.date_visite || dateVisite,
     },
     donnees: {
@@ -2035,7 +2347,41 @@ async function adminAvisEnregistrer({ request, env }) {
   return json(200, await dossierAvis(env, request, dem));
 }
 
-/* Le PDF brouillon : gardé avec les fichiers de la demande, sous le rôle « brouillon » (le vendeur ne le voit pas). */
+/* Le PDF de l'avis de valeur, fabriqué ici avec le gabarit unique : le même que l'estimation en ligne, pour que tous les
+   documents remis à un vendeur se ressemblent (functions/_lib/pdf-estimation.js). Il part du brouillon enregistré :
+   notes de visite, points forts, points à pondérer, ventes choisies, prix décidés par l'agent, stratégie. Il remplace le
+   brouillon précédent ; le vendeur ne le voit qu'après validation. */
+async function adminAvisPdf({ request, env }) {
+  const moiAdmin = await exigerAdmin(request, env);
+  const d = await corps(request, 1000);
+  const dem = await demandeAdmin(request, env, d.demande);
+  const base = await db(env);
+  if (!(await base.prepare('SELECT demande_id FROM avis WHERE demande_id = ?1').bind(dem.id).first())) throw new Erreur(409, 'avis_absent');
+  const dossier = await dossierAvis(env, request, dem);
+  const c = dossier.contenu, b = dossier.donnees.bien, q = lireJson(dem.reponses);
+  // jamais d'avis de valeur sans fourchette décidée par l'agent
+  if (!c.prix_bas || !c.prix_haut) throw new Erreur(400, 'champs', { champ: 'prix_bas' });
+  const { octets } = await ecrirePdf(await gabaritPdf(env, request), {
+    genre: 'avis', reference: dem.reference, date: paris(new Date()).date, fabrique_le: maintenant(),
+    client: dossier.donnees.client,
+    bien: {
+      ...b, autre_type: q.type === 'autre' ? q.autre_type || 'autre' : '', epoque: String(b.epoque || '').replace(' – ', ' à '), notes: c.notes,
+      lignes: c.date_visite ? [['Visite du', jourFr(c.date_visite)]] : [],
+    },
+    prix: { presentation: c.prix_haut, marche: c.prix_marche || null, plancher: c.prix_bas },
+    marche: dossier.donnees.marche || {}, ventes: (dossier.donnees.ventes || []).map((v) => ({ ...v, source: 'DVF' })),
+    forces: c.atouts, reserves: c.vigilance, strategie: c.strategie,
+    avis_google: await avisGoogle(env, request),
+  });
+  for (const f of (await fichiersDe(env, [dem.id])).filter((x) => x.role === 'brouillon')) await supprimerFichier(env, f);
+  const nom = `Avis de valeur - ${dem.adresse || dem.reference}`.replace(/[\\/:*?"<>|]+/g, ' ').slice(0, 100) + '.pdf';
+  const f = await ranger(env, octets, { demandeId: dem.id, compteId: moiAdmin.id, role: 'brouillon', par: 'agence', pdfSeul: true, nom });
+  await base.prepare('UPDATE avis SET fichier_id = ?1, maj_le = ?2 WHERE demande_id = ?3').bind(f.id, maintenant(), dem.id).run();
+  return json(201, { fichier: fichierPublic(f) });
+}
+
+/* Un PDF fait ailleurs, déposé comme brouillon : gardé avec les fichiers de la demande, sous le rôle « brouillon » (le
+   vendeur ne le voit pas). */
 async function adminAvisBrouillon({ request, env }) {
   const moiAdmin = await exigerAdmin(request, env);
   const dem = await demandeAdmin(request, env, new URL(request.url).searchParams.get('demande'));

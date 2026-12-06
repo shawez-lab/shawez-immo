@@ -147,11 +147,19 @@ export async function afficherResultat(page) {
   return { statut: rep.status(), corps: await rep.json() };
 }
 
+/* Juste après le résultat, l'estimation complète se prépare (PDF, e-mail au client, alerte à l'agence). On attend qu'elle
+   soit finie : la boîte d'envoi et le dossier ne bougent plus quand le test continue. Sans ligne de PDF (site de
+   l'agence, demande écartée), rien à attendre. */
+export async function suiteFinie(page) {
+  await page.waitForFunction(() => { const z = document.querySelector('#ee-pdf'); return !z || z.hidden || !z.classList.contains('attente'); }, null, { timeout: 40000 });
+}
+
 /* Parcours complet : rend { contact, reponse }. */
 export async function estimationComplete(page, o = {}, c = {}) {
   await parcours(page, o);
   const contact = await coordonnees(page, c);
   const reponse = await afficherResultat(page);
+  await suiteFinie(page);
   return { contact, reponse };
 }
 

@@ -146,13 +146,19 @@ test('rappel de visite : envoyé la veille à 18 h, une seule fois', async ({ pa
   expect(r.demande.statut).toBe('visite');
   await viderBoite(request);
   const veille = new Date(new Date(j + 'T12:00:00Z').getTime() - 86400000).toISOString().slice(0, 10);
-  const taches = async (h) => (await request.get(`${SITE}/api/espace/taches?maintenant=${veille}T${h}:00Z`)).json();
-  expect((await taches('15:30')).rappels).toBe(0);                 // 17 h 30 à Paris
-  expect((await taches('16:05')).rappels).toBeGreaterThanOrEqual(1);   // 18 h 05
+  // heures données à Paris : le test tient en heure d'été comme en heure d'hiver
+  const midi = new Date(veille + 'T12:00:00Z');
+  const decalage = Number(midi.toLocaleString('en-GB', { timeZone: 'Europe/Paris', hour: '2-digit', hour12: false })) - 12;
+  const taches = async (hParis) => {
+    const [h, min] = hParis.split(':').map(Number);
+    return (await request.get(`${SITE}/api/espace/taches?maintenant=${veille}T${String(h - decalage).padStart(2, '0')}:${String(min).padStart(2, '0')}:00Z`)).json();
+  };
+  expect((await taches('17:30')).rappels).toBe(0);
+  expect((await taches('18:05')).rappels).toBeGreaterThanOrEqual(1);
   const rappel = await courrier(request, pour(c.contact.email, /Rappel : visite d'estimation demain à 10 h/));
   expect(rappel.length).toBe(1);
   expect(rappel[0].text).toContain('titre de propriété');
-  expect((await taches('17:05')).rappels).toBe(0);                 // déjà parti
+  expect((await taches('19:05')).rappels).toBe(0);                 // déjà parti
   expect((await courrier(request, pour(c.contact.email, /Rappel/), { attente: 1500 })).length).toBe(1);
   await c.ctx.close();
 });

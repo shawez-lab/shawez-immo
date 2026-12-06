@@ -110,15 +110,16 @@ test('avis de valeur : préparé dans /admin/, PDF à la charte avec les ventes 
   expect(pdf.getAuthor()).toContain('Shawez Ali');
   expect(t.octets.length).toBeGreaterThan(40000);
   expect(t.octets.length).toBeLessThan(600000);
+  // le vendeur ne voit que son estimation complète, faite par le site : jamais le brouillon
   let d = (await moi(c.page)).demandes[0];
-  expect(d.fichiers.length).toBe(0);
+  expect(d.fichiers.map((f) => f.role)).toEqual(['estimation']);
   expect(d.statut).toBe('recue');
   expect((await telecharger(c.page, brouillon.id)).statut).toBe(404);
   // refaire le PDF remplace le brouillon (un seul à la fois)
   await ed.locator('[data-av="notes"]').fill('Appartement traversant, très lumineux.');
   await ed.locator('[data-avis-pdf]').click();
   await expect(ed.locator('.ee-ok')).toContainText('PDF créé', { timeout: 60000 });
-  await expect(ligne.locator('.ee-flist li')).toHaveCount(1);
+  await expect(ligne.locator('.ee-flist li')).toHaveCount(2);            // l'estimation du site et un seul brouillon
   expect((await telecharger(page, brouillon.id)).statut).toBe(404);
 
   // 4. validation en un clic (avec confirmation) : statut, espace du vendeur, e-mail, journal
@@ -141,10 +142,10 @@ test('avis de valeur : préparé dans /admin/, PDF à la charte avec les ventes 
   const carte = c.page.locator('#me-cards .ee-card').first();
   await expect(carte.locator('.ee-etape span')).toHaveText('Étape 4 sur 10');
   await expect(carte.locator('[data-test="etape"]')).toHaveText('Avis de valeur');
-  await expect(carte.locator('.ee-avis a')).toContainText('Télécharger mon avis de valeur');
+  await expect(carte.locator('.ee-avis a[download]')).toContainText('Télécharger mon avis de valeur');
   d = (await moi(c.page)).demandes[0];
-  expect(d.fichiers.map((f) => f.role)).toEqual(['avis']);
-  const tc = await telecharger(c.page, d.fichiers[0].id);
+  expect(d.fichiers.map((f) => f.role).sort()).toEqual(['avis', 'estimation']);
+  const tc = await telecharger(c.page, d.fichiers.find((f) => f.role === 'avis').id);
   expect(tc).toMatchObject({ statut: 200, type: 'application/pdf' });
   expect((await PDFDocument.load(Uint8Array.from(tc.octets))).getPageCount()).toBeGreaterThanOrEqual(6);
   writeFileSync(`captures/${info.project.name}-avis-de-valeur.pdf`, Buffer.from(tc.octets));

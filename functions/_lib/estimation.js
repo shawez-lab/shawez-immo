@@ -243,6 +243,12 @@ export async function ventesComparables(env, requestUrl, r, { n = 12, candidats 
     Object.assign(marche, {
       comparables: comps.length, m2_median: Math.round(quantile(pm2, 0.5)), m2_bas: Math.round(q1), m2_haut: Math.round(q3),
       rayon: Math.min(trouve.recherche, Math.max(50, Math.ceil(comps[comps.length - 1].d / 50) * 50)),
+      // pour l'estimation en PDF : chaque vente sur l'axe des prix, et la médiane année par année (à partir de 3 ventes)
+      points: pm2,
+      par_annee: (idx.annees || []).map((a) => {
+        const l = comps.filter((c) => Math.floor(c.mois / 100) === a).map((c) => c.pm2).sort((x, y) => x - y);
+        return { annee: a, ventes: l.length, m2_median: l.length >= 3 ? Math.round(quantile(l, 0.5)) : null };
+      }),
     });
   } else Object.assign(marche, { comparables: 0, rayon: trouve.recherche });
   // les plus proches du bien : distance, écart de surface, ancienneté de la vente

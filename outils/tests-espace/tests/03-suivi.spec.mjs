@@ -98,6 +98,8 @@ test('suivi complet : statut, rappel, notes, avis de valeur PDF, photos du clien
   await expect(carte.locator('[data-test="etape"]')).toHaveText('Premier appel');
   await expect(carte.locator('.ee-etape span')).toHaveText('Étape 2 sur 10');
   await expect(carte).not.toContainText('Rappeler lundi');
+  // son estimation complète reste à portée de main
+  await expect(carte.locator('[data-test="estimation-pdf"] a')).toContainText('Ouvrir mon estimation complète (PDF)');
 
   // 5. visite prévue
   await ligne.locator('[data-f="statut"]').selectOption('visite');
@@ -111,13 +113,15 @@ test('suivi complet : statut, rappel, notes, avis de valeur PDF, photos du clien
   await expect(ligne.locator('.ee-files .ee-err')).toContainText('doit être un fichier PDF');
   await ligne.locator('input[data-depot="avis"]').setInputFiles({ name: 'Avis-de-valeur-Besancon.pdf', mimeType: 'application/pdf', buffer: PDF });
   await expect(ligne.locator('.ee-files .ee-ok')).toContainText('Avis de valeur déposé');
-  await expect(ligne.locator('.ee-flist li')).toHaveCount(1);
+  // deux fichiers au dossier : l'estimation complète faite par le site, et l'avis de valeur
+  await expect(ligne.locator('.ee-flist li')).toHaveCount(2);
+  await expect(ligne.locator('.ee-flist li').first()).toContainText('estimation complète faite par le site, visible par le vendeur');
   await expect(ligne.locator('summary .st')).toHaveText('Avis de valeur envoyé');   // le statut suit
 
   // 7. le client le télécharge
   await pc.reload();
   await expect(carte.locator('[data-test="etape"]')).toHaveText('Avis de valeur');
-  const bouton = carte.locator('.ee-avis a');
+  const bouton = carte.locator('.ee-avis a[download]');
   await expect(bouton).toContainText('Télécharger mon avis de valeur (PDF)');
   const [dl] = await Promise.all([pc.waitForEvent('download'), bouton.click()]);
   expect(dl.suggestedFilename()).toBe('Avis-de-valeur-Besancon.pdf');
@@ -147,9 +151,9 @@ test('suivi complet : statut, rappel, notes, avis de valeur PDF, photos du clien
 
   // 9. l'agence voit les fichiers du client ; un autre client n'y a pas accès
   await page.reload();
-  await expect(ligne.locator('.ee-flist li')).toHaveCount(3);
+  await expect(ligne.locator('.ee-flist li')).toHaveCount(4);
   const fichiers = (await moi(pc)).demandes[0].fichiers;
-  expect(fichiers.map((f) => f.role).sort()).toEqual(['avis', 'document', 'photo']);
+  expect(fichiers.map((f) => f.role).sort()).toEqual(['avis', 'document', 'estimation', 'photo']);
   const intrus = await browser.newContext({ ...info.project.use, baseURL: SITE });
   const pi = await intrus.newPage();
   await fausseBan(pi);
@@ -167,6 +171,8 @@ test('suivi complet : statut, rappel, notes, avis de valeur PDF, photos du clien
   await expect(carte.locator('.ee-flist li')).toHaveCount(1);
   const avis = fichiers.find((f) => f.role === 'avis');
   expect((await api(pc, '/fichier/supprimer', { id: avis.id }))._status).toBe(404);
+  // ni l'estimation complète faite par le site
+  expect((await api(pc, '/fichier/supprimer', { id: fichiers.find((f) => f.role === 'estimation').id }))._status).toBe(404);
 
   // 11. filtres et export CSV
   await page.locator('#ad-site').selectOption('gravelin');

@@ -114,7 +114,7 @@ PICTO_CSS = """/* Pictogramme « Mon espace » de l'en-tête : mène à /mon-esp
 .nav-compte:hover{background:rgba(127,127,127,.18);}
 .nav-compte:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
 .nav-compte .nc-txt{display:none;}
-.nav-compte .nc-dot{display:none;position:absolute;top:-1px;right:-1px;width:11px;height:11px;border-radius:50%;background:#3FA66B;box-shadow:0 0 0 2px rgba(15,14,12,.35);}
+.nav-compte .nc-dot{display:none;position:absolute;top:-1px;right:-1px;width:11px;height:11px;border-radius:50%;background:#3FA66B;box-shadow:0 0 0 2px rgba(14,26,79,.35);}
 .nav-compte.is-in .nc-dot{display:block;}
 @media(min-width:760px){.nav-compte.is-in{width:auto;padding:0 16px 0 13px;}.nav-compte.is-in .nc-txt{display:inline;}.nav-compte.is-in .nc-dot{position:static;box-shadow:none;width:9px;height:9px;order:-1;}}
 @media(max-width:359px){.nav-compte{width:38px;height:38px;}}

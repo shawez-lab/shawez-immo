@@ -167,7 +167,7 @@
 .ee-row>summary .st.recue{background:var(--accent-soft);color:var(--accent-text);}
 .ee-row>summary .st.avis{background:rgba(47,122,79,.12);color:#215A39;}
 .ee-row[open]>summary{border-bottom:1px solid var(--line);}
-.ee-row .in{padding:16px;display:grid;gap:18px;}
+.ee-row .in{padding:16px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr);}
 @media(min-width:900px){.ee-row .in{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);}}
 .ee-row .acts{display:flex;flex-wrap:wrap;gap:8px;}
 .ee-row .acts .btn{min-height:44px;}
@@ -187,6 +187,15 @@
 .ee-q-s{font-size:1.4rem;}
 .ee-price-txt{font-size:clamp(2rem,6vw,3rem);}
 .ee-ref{margin-top:0;border-top:0;}
+/* l'estimation complète en PDF, dans la carte du résultat, juste au-dessus des boutons */
+.ee-pdf{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:22px;padding:16px 18px;border:1px solid var(--night-line);border-radius:12px;background:rgba(255,255,255,.06);}
+.ee-pdf[hidden]{display:none;}
+.ee-pdf i{flex:0 0 auto;display:grid;place-items:center;width:42px;height:52px;border-radius:5px;background:#FFFFFF;color:#0E1A4F;font-style:normal;font-size:.68rem;font-weight:700;letter-spacing:.04em;}
+.ee-pdf p{flex:1 1 180px;min-width:0;margin:0;font-size:.92rem;line-height:1.45;color:#DCE4FA;}
+.ee-pdf p b{display:block;margin-bottom:2px;font-size:1.02rem;color:#FFFFFF;}
+.ee-res .ee-pdf .btn{flex:0 0 auto;width:auto;min-height:48px;}
+.ee-pdf.attente i{opacity:.5;}
+@media(max-width:559px){.ee-res .ee-pdf .btn{width:100%;}}
 .ee-card .fp-txt{font-size:1.3rem;}
 .ee-nav-col{flex-direction:column;align-items:stretch;}
 .ee-nav-col .btn{width:100%;white-space:normal;text-align:center;}

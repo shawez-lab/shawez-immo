@@ -25,13 +25,14 @@ test('accueil : « Prendre rendez-vous » mène au bloc, 2 clics, la demande arr
   await viderBoite(request);
   await page.goto('/');
 
-  // le 2e bouton du haut de page n'envoie plus chez l'agence : il mène au rendez-vous
-  const hero = page.locator('#hero .btn-row');
-  await expect(hero.locator('a')).toHaveCount(2);
-  await expect(hero.locator('a').first()).toHaveText(/Connaître le prix de mon bien/);
-  await expect(hero.locator('a[href*="gravelin-immo.com"]')).toHaveCount(0);
+  // le haut de page demande l'adresse du bien et n'envoie pas chez l'agence ; « Prendre rendez-vous » mène au bloc
+  await expect(page.locator('#hero input[name="adresse"]')).toBeVisible();
+  await expect(page.locator('#hero a[href*="gravelin-immo.com"]')).toHaveCount(0);
   await expect(page.locator('#hero')).not.toContainText('dans la journée');
-  await hero.getByRole('link', { name: 'Prendre rendez-vous' }).click();
+  const appel = page.locator('.acc-cmp-cta');
+  await expect(appel.locator('a')).toHaveCount(2);
+  await expect(appel.locator('a').first()).toHaveAttribute('href', '/estimer/');
+  await appel.getByRole('link', { name: 'Prendre rendez-vous' }).click();
   const bloc = page.locator('#rdv [data-rdv]');
   await expect(bloc).toBeInViewport();
   await expect(bloc.locator('.rdvx-day').first()).toBeVisible();

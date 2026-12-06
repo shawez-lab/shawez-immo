@@ -28,7 +28,7 @@
   }
   function lienFichier(f){return C.api+'/fichier?id='+encodeURIComponent(f.id);}
   function fichier(f){
-    return '<li data-fid="'+EE.esc(f.id)+'"><a href="'+lienFichier(f)+'" target="_blank" rel="noopener"><i aria-hidden="true">'+(f.role==='avis'?'AVIS':f.type==='application/pdf'?'PDF':'IMG')+'</i><span><b>'+EE.esc(f.nom)+'</b><small>'+EE.taille(f.taille)+' · '+(f.role==='avis'?'avis de valeur, visible par le vendeur':f.role==='brouillon'?'brouillon, invisible pour le vendeur':f.depose_par==='client'?'déposé par le client':(f.libelle?EE.esc(f.libelle)+' · ':'')+'déposé par l\'agence, visible par le vendeur')+' · '+EE.jour(f.cree_le)+'</small></span></a><button type="button" data-fsuppr="'+EE.esc(f.id)+'" aria-label="Retirer '+EE.esc(f.nom)+'">Retirer</button></li>';
+    return '<li data-fid="'+EE.esc(f.id)+'"><a href="'+lienFichier(f)+'" target="_blank" rel="noopener"><i aria-hidden="true">'+(f.role==='avis'?'AVIS':f.type==='application/pdf'?'PDF':'IMG')+'</i><span><b>'+EE.esc(f.nom)+'</b><small>'+EE.taille(f.taille)+' · '+(f.role==='avis'?'avis de valeur, visible par le vendeur':f.role==='estimation'?'estimation complète faite par le site, visible par le vendeur':f.role==='brouillon'?'brouillon, invisible pour le vendeur':f.depose_par==='client'?'déposé par le client':(f.libelle?EE.esc(f.libelle)+' · ':'')+'déposé par l\'agence, visible par le vendeur')+' · '+EE.jour(f.cree_le)+'</small></span></a><button type="button" data-fsuppr="'+EE.esc(f.id)+'" aria-label="Retirer '+EE.esc(f.nom)+'">Retirer</button></li>';
   }
   function retard(d){ return !!(d.action&&d.action.retard); }
   function echeance(iso){ if(!iso)return ''; var j=EE.quandCourt(iso); return j; }
@@ -248,7 +248,7 @@
     var jr=$('[data-journal]',row); if(jr&&jr.open)journal(jr,x.id);
     stats();
   }
-  var TRACES={ouverture:'Dossier ouvert par l\'agence',espace_ouvert:'Espace du vendeur ouvert',lien_espace:'Lien de son espace préparé pour le vendeur',estimation:'Estimation faite en ligne',statut:'Statut',visite_demandee:'Créneaux proposés par le vendeur',visite_fixee:'Visite fixée',visite_annulee:'Visite annulée',visite_agenda:'Page de réservation ouverte par le vendeur',rappel_visite:'Rappel de visite',avis_prepare:'Avis de valeur : brouillon commencé',avis_envoye:'Avis de valeur envoyé',mail:'E-mail au vendeur',cr_publie:'Compte rendu de visite publié',cr_supprime:'Compte rendu de visite supprimé',offre_recue:'Offre reçue',offre_statut:'Offre',offre_supprimee:'Offre supprimée',notaire:'Notaire',document:'Document déposé'};
+  var TRACES={ouverture:'Dossier ouvert par l\'agence',espace_ouvert:'Espace du vendeur ouvert',lien_espace:'Lien de son espace préparé pour le vendeur',estimation:'Estimation faite en ligne',statut:'Statut',visite_demandee:'Créneaux proposés par le vendeur',visite_fixee:'Visite fixée',visite_annulee:'Visite annulée',visite_agenda:'Page de réservation ouverte par le vendeur',rappel_visite:'Rappel de visite',avis_prepare:'Avis de valeur : brouillon commencé',avis_envoye:'Avis de valeur envoyé',mail:'E-mail au vendeur',cr_publie:'Compte rendu de visite publié',cr_supprime:'Compte rendu de visite supprimé',offre_recue:'Offre reçue',offre_statut:'Offre',offre_supprimee:'Offre supprimée',notaire:'Notaire',document:'Document déposé',estimation_pdf:'Estimation complète en PDF rangée dans le dossier',suite_estimation:'Estimation complète envoyée',relais_estimation:'Suite de l\'estimation faite hors du site'};
   function trace(e){
     var d=e.detail||{}, t=TRACES[e.type]||e.type;
     if(e.type==='statut')t='Statut : '+(STATUTS[e.vers]||e.vers)+(d.raison?' ('+d.raison+')':'');
@@ -263,6 +263,9 @@
     else if(e.type==='offre_supprimee')t='Offre supprimée : '+EE.euros(d.montant);
     else if(e.type==='notaire')t='Notaire'+(d.nom?' : '+d.nom:'')+((d.faites||[]).length?' · '+d.faites.join(', '):'')+(d.rdv?' · acte prévu le '+EE.jour(d.rdv):'');
     else if(e.type==='document')t='Document déposé : '+(d.libelle?d.libelle+' · ':'')+(d.nom||'');
+    else if(e.type==='estimation_pdf'&&d.pages)t='Estimation complète en PDF rangée dans le dossier ('+d.pages+' pages)';
+    else if(e.type==='suite_estimation')t='Estimation complète : '+(d.pdf?'PDF fait':'PDF non fait')+' · e-mail au vendeur '+(d.mail_client==='envoye'?'parti'+(d.pdf?(d.pdf_joint===false?', avec le lien vers son PDF':', PDF joint'):''):d.mail_client==='non'?'non envoyé (adresse d\'essai)':'pas parti (envoi aux vendeurs pas encore ouvert)')+(d.pdf?' · '+(d.alertes?'PDF envoyé à l\'agence':'PDF non envoyé à l\'agence'):'');
+    else if(e.type==='relais_estimation')t='Suite de l\'estimation : '+([d.mail_client==='envoye'?'e-mail au vendeur parti de la boîte de l\'agence':'',d.agenda?'rappel posé dans l\'agenda':'',d.crm?'fiche à jour dans le CRM':''].filter(Boolean).join(' · ')||(d.ignore?'rien à faire (essai)':'rien à faire'));
     return '<li><span>'+EE.esc(t)+'</span><span>'+EE.esc(EE.quandCourt(e.cree_le))+'</span></li>';
   }
   /* Dernière trace d'un dossier : ce qui s'y est passé en dernier, et quand. Relue après chaque action de l'agence. */
@@ -294,7 +297,7 @@
   },true);
   $('#ad-rows').addEventListener('change',function(e){ var s=e.target.closest('[data-f=statut]'); if(!s)return; var row=s.closest('.ee-row'); $('[data-raison-f]',row).hidden=!(s.value==='pause'||s.value==='close'); });
 
-  /* ---------- avis de valeur : brouillon, PDF fabriqué dans le navigateur, validation en un clic ---------- */
+  /* ---------- avis de valeur : brouillon, PDF fabriqué par le site avec le gabarit unique, validation en un clic ---------- */
   function lignesTxt(l){return (l||[]).join('\n');}
   function avisOuvrir(row,id){
     var ed=$('[data-avis-ed]',row); ed.hidden=false; ed.innerHTML='<div class="ee-load" style="height:90px;" role="status" aria-label="Chargement"></div>';
@@ -321,6 +324,7 @@
       '<div class="field"><label for="'+p+'vi">Points de vigilance <small>(un par ligne)</small></label><textarea id="'+p+'vi" data-av="vigilance">'+EE.esc(lignesTxt(c.vigilance))+'</textarea></div>'+
       '<div class="ee-2"><div class="field"><label for="'+p+'pb">Valeur basse (€)</label><input type="number" inputmode="numeric" id="'+p+'pb" data-av="prix_bas" min="1000" step="1000" value="'+(c.prix_bas||'')+'"></div>'+
       '<div class="field"><label for="'+p+'ph">Valeur haute (€)</label><input type="number" inputmode="numeric" id="'+p+'ph" data-av="prix_haut" min="1000" step="1000" value="'+(c.prix_haut||'')+'"></div></div>'+
+      '<div class="field"><label for="'+p+'pm">Prix de marché (€) <small>(facultatif : le prix auquel il devrait se signer, entre les deux)</small></label><input type="number" inputmode="numeric" id="'+p+'pm" data-av="prix_marche" min="1000" step="1000" value="'+(c.prix_marche||'')+'"></div>'+
       (d.donnees.estimation&&d.donnees.assez_de_ventes?'<p class="hint">Estimation en ligne : '+EE.euros(d.donnees.estimation.prix_bas)+' – '+EE.euros(d.donnees.estimation.prix_haut)+'. Ajustez après la visite : c\'est votre fourchette qui figure dans l\'avis.</p>':'')+
       strat+
       '<p class="ee-err" role="alert" hidden></p><p class="ee-ok" role="status" hidden></p>'+
@@ -340,30 +344,26 @@
     var ed=$('[data-avis-ed]',row), v=function(k){return $('[data-av='+k+']',ed).value;};
     var titres=$$('[data-av=strat-titre]',ed), textes=$$('[data-av=strat-texte]',ed);
     var boites=$$('[data-av-vente]',ed);
-    return {notes:v('notes'),atouts:v('atouts').split('\n'),vigilance:v('vigilance').split('\n'),prix_bas:v('prix_bas')||null,prix_haut:v('prix_haut')||null,date_visite:v('date_visite'),
+    return {notes:v('notes'),atouts:v('atouts').split('\n'),vigilance:v('vigilance').split('\n'),prix_bas:v('prix_bas')||null,prix_haut:v('prix_haut')||null,prix_marche:v('prix_marche')||null,date_visite:v('date_visite'),
       ventes:boites.length?boites.filter(function(b){return b.checked;}).map(function(b){return b.getAttribute('data-av-vente');}):null,
       strategie:titres.map(function(t,k){return {titre:t.value,texte:textes[k].value};})};
   }
-  function nomPdf(d){ return ('Avis de valeur - '+(d.donnees.bien.adresse||d.reference)).replace(/[\\/:*?"<>|]+/g,' ').slice(0,100)+'.pdf'; }
   function avisPdf(row,id,b){
     var ed=$('[data-avis-ed]',row), cA=avisContenu(row);
     // jamais de prix inventé : sans fourchette saisie par l'agent, pas d'avis de valeur
     if(!(+cA.prix_bas>0)||!(+cA.prix_haut>0)){zoneMsg(ed,'Indiquez la fourchette de prix (valeur basse et valeur haute) : c\'est la vôtre qui figure dans l\'avis.');$('[data-av=prix_bas]',ed).focus();return;}
     if(+cA.prix_haut<+cA.prix_bas){zoneMsg(ed,'La valeur haute doit dépasser la valeur basse.');$('[data-av=prix_haut]',ed).focus();return;}
+    if(cA.prix_marche&&(+cA.prix_marche<+cA.prix_bas||+cA.prix_marche>+cA.prix_haut)){zoneMsg(ed,'Le prix de marché se place entre la valeur basse et la valeur haute.');$('[data-av=prix_marche]',ed).focus();return;}
     b.disabled=true; zoneMsg(ed,'Enregistrement…',true);
     EE.api('/admin/avis',{body:{demande:id,contenu:cA}}).then(function(d){
       if(d._status!==200){b.disabled=false;zoneMsg(ed,EE.messageChamp(d));return;}
       AVIS[id]=d; var x=demande(id); if(x)x.avis={prepare_le:d.avis.prepare_le,valide_le:d.avis.valide_le};
       var nv=$('[data-test=avis-ventes] b',ed); if(nv&&d.donnees.assez_de_ventes)nv.textContent=d.donnees.ventes.length+' ventes réelles';
       zoneMsg(ed,'Création du PDF…',true);
-      return EE.script(C.avisPdf||'/assets/avis/avis-pdf.js?v=1').then(function(){
-        return window.EEAvis.generer({site:d.site,reference:d.reference,date:new Date().toISOString().slice(0,10),contenu:d.contenu,donnees:d.donnees});
-      }).then(function(octets){
-        var f=new Blob([octets],{type:'application/pdf'});
-        return EE.api('/admin/avis/brouillon?demande='+id,{fichier:f,nom:nomPdf(d),delai:120000});
-      }).then(function(r){
+      // le PDF sort du même gabarit que l'estimation en ligne : il est fabriqué par le site, pas par cet appareil
+      return EE.api('/admin/avis/pdf',{body:{demande:id},delai:120000}).then(function(r){
         b.disabled=false;
-        if(r._status!==201){zoneMsg(ed,EE.message(r));return;}
+        if(r._status!==201){zoneMsg(ed,r._status?EE.message(r):'Le PDF n\'a pas pu être créé. Réessayez, ou déposez un PDF fait ailleurs (plus bas).');return;}
         d.avis.fichier=r.fichier;
         var lien=$('[data-avis-lien]',ed); lien.href=lienFichier(r.fichier); lien.hidden=false;
         $('[data-avis-valider]',ed).hidden=false;
@@ -371,7 +371,7 @@
         if(x){x.fichiers=(x.fichiers||[]).filter(function(k){return k.role!=='brouillon';});x.fichiers.push(r.fichier);}
         liste.insertAdjacentHTML('beforeend',fichier(r.fichier));
         zoneMsg(ed,'PDF créé ('+EE.taille(r.fichier.taille)+'). Relisez-le, puis validez : il part dans l\'espace du vendeur.',true);
-      },function(){ b.disabled=false; zoneMsg(ed,'Le PDF n\'a pas pu être créé sur cet appareil. Réessayez, ou déposez un PDF fait ailleurs (plus bas).'); });
+      },function(){ b.disabled=false; zoneMsg(ed,'Le PDF n\'a pas pu être créé. Réessayez, ou déposez un PDF fait ailleurs (plus bas).'); });
     });
   }
   function avisValider(row,id,b){
@@ -775,7 +775,7 @@
 
   /* ---------- ouvrir un dossier à la main : un vendeur venu par téléphone, une recommandation, un mandat déjà signé ---------- */
   var NV={lat:null}, nvCle=EE.uuid(), nvItems=[], nvSel=-1, nvTmr=null, nvSeq=0;
-  var NV_SOURCES=['https://api-adresse.data.gouv.fr/search/','https://data.geopf.fr/geocodage/search'];
+  var NV_SOURCES=['https://data.geopf.fr/geocodage/search','https://api-adresse.data.gouv.fr/search/'];
   var NV_MSG={nom_vendeur:'Indiquez son prénom ou son nom.',telephone:'Indiquez son téléphone (ou son e-mail).',email:'Cette adresse e-mail n\'est pas valide.',adresse:'Indiquez l\'adresse du bien.',surface:'La surface n\'est pas valide.',code_postal:'Choisissez l\'adresse dans la liste.',email_agence:'C\'est une adresse de l\'agence : indiquez l\'e-mail du vendeur, ou laissez vide.'};
   $('#ad-demandes .ee-tools').insertAdjacentHTML('beforeend','<button type="button" class="btn btn-primary" id="ad-nv-btn" aria-expanded="false">Ouvrir un dossier</button>');
   function nvForm(){

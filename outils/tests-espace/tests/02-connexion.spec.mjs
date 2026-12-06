@@ -335,8 +335,10 @@ test('deuxième estimation avec le même e-mail sans être connecté : résultat
   expect(reponse.statut).toBe(201);
   expect(reponse.corps.resultat.fourchette).toBe(true);                         // le résultat s'affiche quand même
   expect(reponse.corps.compte).toBeNull();
-  expect(reponse.corps.espace).toMatchObject({ connecte: false, existant: true, en_attente: true, lien: 'envoye' });
+  expect(reponse.corps.espace).toMatchObject({ connecte: false, existant: true, en_attente: true });
   await expect(p2.locator('#ee-apres')).toContainText('Vous avez déjà un espace');
+  // l'e-mail part avec l'estimation complète, juste après le résultat : la page ne l'annonce qu'une fois parti
+  await expect(p2.locator('#ee-apres')).toContainText('Ouvrez le lien que nous venons de vous envoyer par e-mail');
   expect((await moi(p2)).compte).toBeNull();                                    // aucune session ouverte
   // le titulaire ne voit pas cette demande tant que l'adresse n'est pas prouvée…
   let m = await moi(page);

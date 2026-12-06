@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => { await fausseBan(page); });
 
 test('appartement : six étapes, un écran de coordonnées, fourchette affichée tout de suite, sans mot de passe', async ({ page }) => {
   await page.goto('/estimer/');
-  await expect(page.locator('h1')).toContainText('Combien vaut votre bien');
+  await expect(page.locator('h1')).toContainText('Une fourchette de prix');
   await expect(etape(page, 'adresse').locator('.ee-count')).toHaveText('Étape 1 sur 6');
   await choisirAdresse(page, '30 rue bannelier dijon');
   await expect(page.locator('#ee-picked')).toContainText('30 Rue Bannelier 21000 Dijon');
@@ -58,6 +58,15 @@ test('appartement : six étapes, un écran de coordonnées, fourchette affichée
   expect(corps.resultat.comparables).toBeGreaterThanOrEqual(5);
   expect(corps.resultat.haut).toBeGreaterThan(corps.resultat.bas);
 
+  // l'estimation complète en PDF : prête en quelques secondes, elle s'ouvre depuis le résultat
+  const lienPdf = res.locator('[data-test="pdf-lien"]');
+  await expect(lienPdf).toBeVisible({ timeout: 40000 });
+  await expect(res.locator('[data-test="pdf"]')).toContainText('Votre estimation complète est prête');
+  const fichierPdf = await page.request.get(await lienPdf.getAttribute('href'));
+  expect(fichierPdf.status()).toBe(200);
+  expect(fichierPdf.headers()['content-type']).toBe('application/pdf');
+  expect((await fichierPdf.body()).subarray(0, 5).toString()).toBe('%PDF-');
+
   // après le résultat seulement : l'espace est créé, mot de passe proposé en option
   await expect(page.locator('#ee-apres')).toContainText(c.email);
   await expect(page.locator('#ee-mdp-form')).toBeVisible();
@@ -66,6 +75,8 @@ test('appartement : six étapes, un écran de coordonnées, fourchette affichée
   expect(m.compte).toMatchObject({ email: c.email, prenom: 'Claire', nom: 'Martin', civilite: 'Mme', mot_de_passe: false });
   expect(m.demandes).toHaveLength(1);
   expect(m.demandes[0].prix_bas).toBe(corps.resultat.bas);
+  // le PDF est rangé dans son dossier
+  expect(m.demandes[0].fichiers.map((f) => f.role)).toEqual(['estimation']);
 });
 
 test('maison : terrain et niveaux demandés, fourchette affichée', async ({ page }) => {
@@ -306,7 +317,8 @@ test('double clic sur « Connaître le prix de mon bien » : une seule demande',
   await coordonnees(page);
   await assezLent(page);
   let envois = 0;
-  page.on('request', (r) => { if (r.url().includes('/api/espace/estimation') && r.method() === 'POST') envois++; });
+  // (la page demande ensuite son PDF à /estimation/suite : ce n'est pas une seconde demande)
+  page.on('request', (r) => { if (/\/api\/espace\/estimation$/.test(new URL(r.url()).pathname) && r.method() === 'POST') envois++; });
   await page.locator('#ee-submit').dblclick();
   await expect(page.locator('#ee-result')).toBeVisible();
   expect(envois).toBe(1);
