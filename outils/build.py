@@ -165,7 +165,7 @@ def patch(s, f=''):
 
 def patch_provenance(s, f=''):
     """Conserve l'origine de campagne jusqu'au formulaire personnel d'estimation."""
-    if f.startswith(PRIVEES + ('estimer/', 'merci/')):
+    if f.startswith(PRIVEES + ('estimer/', 'merci/', 'visite/')):
         return s.replace(PROVENANCE + '\n', '').replace(PROVENANCE, '')
     if PROVENANCE not in s and re.search(r'''(?:href|action)=["']/estimation-immobiliere-dijon/''', s):
         i = s.rfind('</body>')

@@ -17,7 +17,8 @@ before(async () => {
   // comme en production aujourd'hui : un service d'envoi qui n'écrit qu'à l'agence, et rien de plus
   ferme = await demarrer({ port: PORT + 4, variables: { HORLOGE_TEST: '1', RESEND_API_KEY: '', MAILER: 'factice' } });
   // un service d'envoi qui ne porte pas les pièces jointes (Worker d'envoi pas encore à jour) : les e-mails donnent un lien
-  liens = await demarrer({ port: PORT + 8, variables: { HORLOGE_TEST: '1', PIECES_JOINTES: '0' } });
+  // sur ce site, la vue du ciel est lue auprès d'un service local qui répond à la place de l'IGN
+  liens = await demarrer({ port: PORT + 8, variables: { HORLOGE_TEST: '1', PIECES_JOINTES: '0', VUE_DU_CIEL: 'locale' } });
 });
 after(async () => { for (const s of [site, ferme, liens]) if (s) await s.arreter(); });
 
@@ -62,7 +63,11 @@ test('estimation à Dijon : le PDF est fait tout de suite, rangé dans le dossie
   assert.equal(r.headers.get('content-security-policy'), null); assert.equal(r.headers.get('x-robots-tag'), 'noindex');
   const octets = new Uint8Array(await r.arrayBuffer());
   assert.equal(octets.length, s.pdf.taille); assert.equal(Buffer.from(octets.subarray(0, 5)).toString('latin1'), '%PDF-');
-  assert.match(Buffer.from(octets).toString('latin1'), /\/Type\/Pages\/Kids\[[^\]]+\]\/Count 7/, '7 pages');
+  const lisible = Buffer.from(octets).toString('latin1');
+  assert.match(lisible, /\/Type\/Pages\/Kids\[[^\]]+\]\/Count 10/, '10 pages');
+  // « Choisir un créneau » mène à la page /visite/ de ce dossier, sans connexion ; pas de vue du ciel quand elle est coupée
+  assert.ok(lisible.includes(`/URI(${site.base}/visite/?c=${cle}&r=${ref})`), 'le lien du créneau porte la clé de la demande');
+  assert.doesNotMatch(lisible, /\/Vue \d+ 0 R/);
   // dans l'espace du vendeur : le fichier y est, il peut l'ouvrir, pas le retirer
   const moi = await lina.appel('/moi');
   const fichiers = moi.demandes[0].fichiers.filter((f) => f.role === 'estimation');
@@ -173,14 +178,14 @@ test('demande douteuse (champ leurre rempli) : ni PDF ni rappel, l\'alerte part 
   assert.equal(pour(site, email).length, 0, 'rien au « client »');
 });
 
-test('fonds de commerce : pas de fourchette, un PDF de 5 pages, et un courrier qui dit pourquoi', async () => {
+test('fonds de commerce : pas de fourchette, un PDF de 7 pages, et un courrier qui dit pourquoi', async () => {
   const c = client(site.base), k = cleNeuve(), email = emailTest('fonds');
   const e = await demander(c, FONDS, email, { cle: k });
   assert.equal(e._status, 201); assert.equal(e.resultat.fourchette, false); assert.equal(e.resultat.raison, 'type');
   const s = await c.appel('/estimation/suite', { corps: { cle: k, reference: e.reference } });
   assert.equal(s.etat, 'faite'); assert.equal(s.mail, 'envoye');
   const pdf = Buffer.from(await (await fetch(site.base + s.pdf.lien)).arrayBuffer()).toString('latin1');
-  assert.match(pdf, /\/Type\/Pages\/Kids\[[^\]]+\]\/Count 5/);
+  assert.match(pdf, /\/Type\/Pages\/Kids\[[^\]]+\]\/Count 7/);
   const [m] = await courriers(site, email);
   assert.equal(m.subject, 'Votre demande d\'estimation est bien arrivée');
   for (const t of ['J\'ai bien reçu votre demande pour votre bien, 12 Rue Musette 21000 Dijon.', 'Ce type de bien ne se calcule pas en ligne.', 'Le récapitulatif de votre demande est dans le PDF joint']) assert.ok(m.text.includes(t), t);
@@ -293,4 +298,53 @@ test('quand le service d\'envoi ne porte pas les pièces jointes : pas de « PDF
   const d = JSON.parse(sqlite.prepare("SELECT e.detail FROM evenements e JOIN demandes d ON d.id = e.demande_id WHERE d.reference = ? AND e.type = 'suite_estimation'").get(e.reference).detail);
   sqlite.close();
   assert.equal(d.pdf_joint, false); assert.equal(d.mail_client, 'envoye'); assert.equal(d.alertes, 1);
+});
+
+test('la vue du ciel : lue quand le PDF se fabrique, posée en couverture avec son fondu', async () => {
+  const c = client(liens.base), k = cleNeuve();
+  const e = await demander(c, DIJON, emailTest('vue', 'test.invalid'), { cle: k });
+  assert.equal(e._status, 201);
+  const s = await c.appel('/estimation/suite', { corps: { cle: k, reference: e.reference } });
+  assert.equal(s.etat, 'faite'); assert.ok(s.pdf.taille > 200000 && s.pdf.taille < 800000, `poids ${s.pdf.taille}`);
+  const pdf = Buffer.from(await (await fetch(liens.base + s.pdf.lien)).arrayBuffer()).toString('latin1');
+  assert.match(pdf, /\/Vue \d+ 0 R/); assert.match(pdf, /\/FonduVue<<\/SMask/); assert.match(pdf, /\/Type\/Pages\/Kids\[[^\]]+\]\/Count 10/);
+});
+
+test('le créneau de visite depuis le PDF : la clé de la demande suffit, rien à retaper, une seule demande, l\'agence prévenue', async () => {
+  const c = client(site.base), k = cleNeuve(), email = emailTest('visite');
+  const e = await demander(c, DIJON, email, { cle: k });
+  assert.equal(e._status, 201);
+  await c.appel('/estimation/suite', { corps: { cle: k, reference: e.reference } });
+  await courriers(site, ADMIN, 1);
+  // un autre navigateur, sans session : celui qui ouvre le PDF reçu par e-mail
+  const autre = client(site.base), q = `?cle=${k}&reference=${e.reference}`;
+  const v = await autre.appel('/estimation/visite' + q);
+  assert.equal(v._status, 200); assert.equal(v.prenom, 'Lina'); assert.equal(v.commune, 'Dijon'); assert.equal(v.ouverte, true); assert.equal(v.visite, null);
+  assert.ok(v.jours.length >= 3, 'des créneaux sur plusieurs jours');
+  assert.deepEqual(Object.keys(v).filter((x) => x !== '_status').sort(), ['agenda', 'commune', 'duree', 'jours', 'ouverte', 'prenom', 'visite'], 'ni e-mail, ni téléphone, ni adresse, ni prix');
+  const creneau = v.jours[1].heures[0].debut, avant = pour(site, ADMIN).filter((m) => m.reply_to === email).length;
+  const d = await autre.appel('/estimation/visite', { corps: { cle: k, reference: e.reference, creneau } });
+  assert.equal(d._status, 201); assert.equal(d.creneau, creneau);
+  // le même créneau redemandé (double toucher, page rechargée) : rien de plus
+  const encore = await autre.appel('/estimation/visite', { corps: { cle: k, reference: e.reference, creneau } });
+  assert.equal(encore._status, 200); assert.equal(encore.rejoue, true);
+  await attendre(600);
+  const alertes = pour(site, ADMIN).filter((m) => m.reply_to === email).slice(avant);
+  assert.equal(alertes.length, 1, 'une alerte de visite, une seule');
+  // la page le redit, le créneau n'est plus proposé à personne, et le vendeur le voit dans son espace
+  const apres = await autre.appel('/estimation/visite' + q);
+  assert.deepEqual(apres.visite, { etat: 'demandee', debut: null, creneaux: [creneau] });
+  assert.ok(!apres.jours.some((j) => j.heures.some((h) => h.debut === creneau)), 'le créneau demandé n\'est plus proposé');
+  assert.ok(!(await client(site.base).appel('/creneaux')).jours.some((j) => j.heures.some((h) => h.debut === creneau)));
+  assert.ok(JSON.stringify((await c.appel('/moi')).demandes[0]).includes(creneau), 'la visite demandée est dans l\'espace du vendeur');
+  // il change d'avis : un autre créneau libre remplace le premier
+  const second = apres.jours[2].heures[0].debut;
+  assert.equal((await autre.appel('/estimation/visite', { corps: { cle: k, reference: e.reference, creneau: second } }))._status, 201);
+  assert.deepEqual((await autre.appel('/estimation/visite' + q)).visite.creneaux, [second]);
+  // sans la bonne clé, rien ; un créneau qui n'existe pas ou déjà pris est refusé
+  assert.equal((await autre.appel(`/estimation/visite?cle=${cleNeuve()}&reference=${e.reference}`))._status, 404);
+  assert.equal((await autre.appel('/estimation/visite', { corps: { cle: cleNeuve(), reference: e.reference, creneau } }))._status, 404);
+  assert.equal((await autre.appel('/estimation/visite', { corps: { cle: k, reference: e.reference, creneau: '2020-01-06T09:00:00.000Z' } })).error, 'creneau_pris');
+  const voisin = client(site.base), k2 = cleNeuve(), e2 = await demander(voisin, DIJON, emailTest('voisin'), { cle: k2 });
+  assert.equal((await voisin.appel('/estimation/visite', { corps: { cle: k2, reference: e2.reference, creneau: second } })).error, 'creneau_pris', 'deux vendeurs ne prennent pas le même créneau');
 });

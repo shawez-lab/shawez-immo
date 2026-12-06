@@ -432,7 +432,7 @@ function preparer(d) {
     // et ce que seul l'agent peut fournir (avis de clients, message filmé, garantie, acheteurs en recherche)
     vue: d.vue && d.vue.octets ? d.vue : null,
     creneaux: Array.isArray(d.creneaux) ? d.creneaux.filter((k) => k && k.debut && k.jour && k.heure).slice(0, 3) : [],
-    delai: String(b.delai_cle || ''), contenu: d.contenu || {},
+    delai: String(b.delai_cle || ''), contenu: d.contenu || {}, agendaRelie: d.agenda === 'relie',
   };
   const tel = x.conseiller.tel.replace(/\D/g, '').slice(1), ref = x.reference ? ' ' + x.reference : '';
   x.liens = {
@@ -460,18 +460,20 @@ function preparer(d) {
 /* ---------------------------------------------------------------------------------------------------------------
    Les pages
    --------------------------------------------------------------------------------------------------------------- */
-/* Le fondu de la vue du ciel dans la couverture : opacité de la photo, du haut vers le bas de l'image. Le haut reste
-   sombre sous les logos, le milieu est clair (c'est là que se pose le repère « Chez vous »), le bas se fond dans la nuit
-   sous le titre. Un seul masque, sans raccord visible avec le fond. */
-const FONDU_VUE = [[0, 0.40], [0.14, 0.44], [0.24, 0.50], [0.31, 0.68], [0.38, 0.90], [0.52, 0.93], [0.61, 0.84], [0.69, 0.54], [0.77, 0.26], [0.86, 0.08], [0.94, 0.02], [1, 0]];
-const REPERE_VUE = [0.5, 0.47];        // où l'adresse se place dans l'image (de 0 à 1 depuis le coin haut gauche)
+/* Le fondu de la vue du ciel dans la couverture : part de la photo qui reste visible, du haut vers le bas de l'image.
+   Le haut reste sombre sous les logos, le milieu est clair (c'est là que se pose le repère « Chez vous »), le bas se fond
+   dans la nuit sous le titre. La photo et le contour de la parcelle sont dessinés entiers, puis le fond de la couverture
+   revient par-dessus à travers ce masque : ils s'effacent ensemble, sans raccord. Un lecteur de PDF qui ignorerait le
+   masque montrerait la couverture de toujours. */
+const FONDU_VUE = [[0, 0.38], [0.14, 0.42], [0.24, 0.48], [0.30, 0.66], [0.36, 0.90], [0.50, 0.94], [0.57, 0.86], [0.625, 0.52], [0.675, 0.20], [0.74, 0.07], [0.84, 0.02], [1, 0]];
+export const REPERE_VUE = [0.5, 0.46];        // où l'adresse se place dans l'image (de 0 à 1 depuis le coin haut gauche)
 function masqueVue(n = 128) {
   const o = new Uint8Array(n);
   for (let i = 0; i < n; i++) {
     const t = i / (n - 1); let k = 1;
     while (k < FONDU_VUE.length - 1 && FONDU_VUE[k][0] < t) k++;
     const [t0, a0] = FONDU_VUE[k - 1], [t1, a1] = FONDU_VUE[k];
-    o[i] = Math.round(255 * (a0 + ((a1 - a0) * (t - t0)) / (t1 - t0 || 1)));
+    o[i] = Math.round(255 * (1 - (a0 + ((a1 - a0) * (t - t0)) / (t1 - t0 || 1))));      // clair = le fond revient
   }
   return o;
 }
@@ -493,8 +495,9 @@ function vueCouverture(D, x) {
     }
     D.p.ops.push('Q');
     // l'étiquette se pose au-dessus de la parcelle, sans cacher le toit ; hors de la zone claire, elle revient à l'adresse
-    if (n && sx / n > 70 && sx / n < LARGEUR - 70 && top > y0 + h * 0.36 && top < y0 + h * 0.74) { cx = sx / n; cy = top; haut = top + 5; }
+    if (n && sx / n > 70 && sx / n < LARGEUR - 70 && top > y0 + h * 0.40 && top < y0 + h * 0.70) { cx = sx / n; cy = top; haut = top + 5; }
   }
+  D.p.ops.push(`q /FonduVue gs 0 ${n2(y0)} ${n2(LARGEUR)} ${n2(h)} re W n ${n2(LARGEUR)} 0 0 ${n2(HAUTEUR)} 0 0 cm /Couverture Do Q`);
   if (haut == null) {
     D.disque(cx, cy, 7, { fond: 'nuit', gs: 'Ombre' });
     D.disque(cx, cy, 5.2, { fond: 'blanc' });
@@ -505,7 +508,7 @@ function vueCouverture(D, x) {
   D.polygone([[cx - 5.5, haut + 6], [cx + 5.5, haut + 6], [cx, haut]], { fond: 'blanc' });
   D.arrondi(cx - lt / 2, haut + 5, lt, 21, 10.5, { fond: 'blanc' });
   D.texte(t, cx, haut + 11.8, { police: 'demi', taille: 9.5, couleur: 'nuit', centre: true });
-  D.texte(fr(`Photo aérienne : ${v.source || 'IGN'}`), LARGEUR - MARGE, y0 + h * 0.345, { police: 'note', taille: 6.8, couleur: 'blanc', droite: true });
+  D.texte(fr(`Photo aérienne : ${v.source || 'IGN'}`), LARGEUR - MARGE, y0 + h * 0.40, { police: 'note', taille: 6.8, couleur: 'blanc', droite: true });
 }
 
 function couverture(D, x) {
@@ -1072,7 +1075,7 @@ function pageVisite(D, x) {
   const c = x.conseiller, lieu = x.autre ? 'sur place' : 'chez vous';
   const ecart = x.prix && x.haut > x.bas ? x.haut - x.bas : 0;
   D.page(); D.entete();
-  D.rubrique('La visite d’estimation', ecart ? `Où se place votre ${x.nomBien} dans cette fourchette ?` : 'Le prix juste se décide sur place');
+  D.rubrique('La visite d’estimation', ecart ? `Où se place votre ${x.nomBien} ?` : 'Le prix juste se décide sur place');
   if (ecart) {
     const hb = 146;
     D.arrondi(MARGE, D.y - hb, UTILE, hb, 16, { fond: 'nuit' });
@@ -1118,13 +1121,13 @@ function pageVisite(D, x) {
   D.bouton(`Appeler le ${c.tel}`, MARGE, D.y - 40, { l: lb, h: 40, taille: 11.5, lien: x.liens.tel });
   D.bouton('M’écrire sur WhatsApp', MARGE + lb + 12, D.y - 40, { l: lb, h: 40, taille: 11.5, contour: 'nuit', lien: x.liens.whatsapp });
   D.y -= 40 + 14;
-  D.note('La visite est offerte et sans engagement.' + (cr.length ? ` Créneaux libres dans mon agenda le ${dateLongue(x.date)} : je vous appelle pour confirmer celui que vous choisissez.` : ''));
+  D.note('La visite est offerte et sans engagement.' + (cr.length ? ` ${x.agendaRelie ? 'Créneaux libres dans mon agenda' : 'Créneaux proposés'} le ${dateLongue(x.date)} : je vous appelle pour confirmer celui que vous choisissez.` : ''));
   // les acheteurs qui cherchent ce bien en ce moment : seulement le vrai chiffre du fichier de l'agent, jamais zéro
   const a = x.contenu.acheteurs;
   if (a && a.nombre > 0 && a.texte) {
     const lt = UTILE - 118, h = Math.max(64, D.hauteur(a.texte, { largeur: lt, taille: 11, interligne: 16 }) + (a.releve ? 44 : 30));
-    if (D.y - h - 18 >= BAS) {
-      D.y -= 18;
+    if (D.y - h - 14 >= BAS - 8) {
+      D.y -= 14;
       D.arrondi(MARGE, D.y - h, UTILE, h, 14, { fond: 'voileCiel' });
       D.texte(String(a.nombre), MARGE + 46, D.y - h / 2 - 12, { police: 'gras', taille: 34, couleur: 'azur', centre: true, tnum: true });
       const y0 = D.y; D.y -= 14;
@@ -1150,16 +1153,7 @@ function pageFilms(D, x) {
   D.rubrique('Votre bien, en film', x.maison ? 'Voilà ce que devient une maison comme la vôtre' : x.appart ? 'Voilà ce que devient un appartement comme le vôtre' : 'Chaque bien que je vends a son film');
   D.paragraphe('Chaque bien que je vends a son film, tourné et monté par mon équipe. Touchez une image pour le regarder.', { largeur: 420 });
   D.y -= 16;
-  const n = films.length, gout = 14, w = (UTILE - gout * (n - 1)) / n, h = Math.min(250, (w * 16) / 9);
-  films.forEach((f, i) => {
-    const xi = MARGE + i * (w + gout), yi = D.y - h, hi = (w * f.h) / f.l;
-    D.p.ops.push(`q ${D.cheminArrondi(xi, yi, w, h, 14)} W n ${n2(w)} 0 0 ${n2(hi)} ${n2(xi)} ${n2(yi - (hi - h) / 2)} cm /${f.res} Do Q`);
-    D.lecture(xi + w / 2, yi + h / 2, 18);
-    D.couper(fr(f.legende), { police: 'demi', taille: 10 }, w - 6).slice(0, 2).forEach((l, k) => D.texte(l, xi + 2, yi - 17 - k * 13, { police: 'demi', taille: 10, couleur: 'nuit' }));
-    D.lien(xi, yi - 34, w, h + 34, f.lien);
-  });
-  D.y -= h + 52;
-  // deux façons de vendre, côte à côte (le tableau de l'accueil du site)
+  // deux façons de vendre, côte à côte (le tableau de l'accueil du site) : mesuré d'abord, les images prennent la place qui reste
   const lignes = [
     ['Les photos', 'Prises au téléphone.', 'Photos professionnelles, par Robin et Jason.'],
     ['Le film', 'Pas de film, pas de vue du ciel.', x.appart ? 'Un film de visite, tourné et monté.' : 'Un film de visite monté, et le drone.'],
@@ -1170,7 +1164,16 @@ function pageFilms(D, x) {
   const c0 = 82, c1 = (UTILE - c0) / 2 - 8, x1 = MARGE + c0, x2 = x1 + c1 + 4, c2 = UTILE - c0 - c1 - 4, st = { taille: 9.4, interligne: 13 };
   const hauteurs = lignes.map((l) => Math.max(D.couper(fr(l[1]), st, c1 - 16).length, D.couper(fr(l[2]), { ...st, police: 'demi' }, c2 - 28).length) * 13 + 13);
   const total = 30 + hauteurs.reduce((s, v) => s + v, 0) + 6;
-  if (D.y - total < BAS) return;
+  const n = films.length, gout = 14, w = (UTILE - gout * (n - 1)) / n, h = Math.max(170, Math.min(250, (w * 16) / 9, D.y - BAS - total - 58));
+  films.forEach((f, i) => {
+    const xi = MARGE + i * (w + gout), yi = D.y - h, hi = (w * f.h) / f.l;
+    D.p.ops.push(`q ${D.cheminArrondi(xi, yi, w, h, 14)} W n ${n2(w)} 0 0 ${n2(hi)} ${n2(xi)} ${n2(yi - (hi - h) / 2)} cm /${f.res} Do Q`);
+    D.lecture(xi + w / 2, yi + h / 2, 18);
+    D.couper(fr(f.legende), { police: 'demi', taille: 10 }, w - 6).slice(0, 2).forEach((l, k) => D.texte(l, xi + 2, yi - 17 - k * 13, { police: 'demi', taille: 10, couleur: 'nuit' }));
+    D.lien(xi, yi - 34, w, h + 34, f.lien);
+  });
+  D.y -= h + 52;
+  if (D.y - total < BAS - 6) return;
   D.arrondi(x2, D.y - total, c2, total, 14, { fond: 'voileCiel' });
   D.texte(fr('Une annonce classique'), x1, D.y - 19, { police: 'note', taille: 10, couleur: 'gris' });
   D.texte(fr('Votre bien avec moi'), x2 + 14, D.y - 19, { police: 'demi', taille: 10.5, couleur: 'nuit' });
@@ -1231,6 +1234,9 @@ function ecranEspace(D, x, x0, yHaut, w) {
     D.texte(nom, xi + 30, y - 13.4, { police: 'demi', taille: 7, couleur: 'nuit' });
     y -= 27;
   }
+  section('Vos photos et documents');
+  D.arrondi(xi, y - 24, wi, 24, 12, { fond: 'blanc', bord: 'filetFort', ep: 0.7 });
+  D.texte(fr('Ajouter des photos ou des documents'), xi + wi / 2, y - 14.4, { police: 'demi', taille: 6.8, couleur: 'nuit', centre: true });
   D.p.ops.push('Q');
   return h;
 }
@@ -1239,12 +1245,12 @@ function ecranEspace(D, x, x0, yHaut, w) {
 function pageSuivi(D, x) {
   D.page(); D.entete();
   D.rubrique('Votre vente, en direct', 'Vous suivez tout sur votre téléphone');
-  const wp = 176, yTop = D.y, xd = MARGE + wp + 38, ld = UTILE - wp - 38;
-  const hp = ecranEspace(D, x, MARGE + 4, yTop - 4, wp);
-  D.texte(fr('Votre espace en ligne, pendant les visites (exemple).'), MARGE + 4 + wp / 2, yTop - hp - 24, { police: 'note', taille: 8.2, couleur: 'gris', centre: true });
+  const wp = 196, yTop = D.y, xd = MARGE + wp + 40, ld = UTILE - wp - 40;
+  const hp = ecranEspace(D, x, MARGE + 2, yTop - 4, wp);
+  D.texte(fr('Votre espace en ligne, pendant les visites (exemple).'), MARGE + 2 + wp / 2, yTop - hp - 24, { police: 'note', taille: 8.2, couleur: 'gris', centre: true });
   D.y = yTop - 2;
-  D.paragraphe('Chaque visite, chaque compte rendu, chaque offre et chaque document arrivent dans votre espace. Vous n’avez pas à me relancer pour savoir où en est votre vente.', { x: xd, largeur: ld, interligne: 16, coule: false });
-  D.y -= 20;
+  D.paragraphe('Chaque visite, chaque compte rendu, chaque offre et chaque document arrivent dans votre espace. Vous n’avez pas à me relancer pour savoir où en est votre vente.', { x: xd, largeur: ld, taille: 11, interligne: 17, coule: false });
+  D.y -= 22;
   D.texte(fr('Ce que je vous promets, noir sur blanc'), xd, D.y - 10, { police: 'demi', taille: 11.5, couleur: 'nuit' });
   D.y -= 24;
   const commerce = x.sorte === 'commerce';
@@ -1256,15 +1262,15 @@ function pageSuivi(D, x) {
   ];
   for (const [quand, quoi] of promesses) {
     D.filet(D.y, { x1: xd, x2: xd + ld, couleur: 'filetFort' });
-    D.texte(fr(quand), xd, D.y - 26, { police: 'serif', taille: 19, couleur: 'azur' });
-    const y0 = D.y; D.y -= 34;
-    D.paragraphe(quoi, { x: xd, largeur: ld, taille: 10, interligne: 14.6, coule: false });
-    D.y = Math.min(D.y, y0 - 62) - 6;
+    D.texte(fr(quand), xd, D.y - 28, { police: 'serif', taille: 21, couleur: 'azur' });
+    const y0 = D.y; D.y -= 37;
+    D.paragraphe(quoi, { x: xd, largeur: ld, taille: 10.2, interligne: 15, coule: false });
+    D.y = Math.min(D.y, y0 - 68) - 6;
   }
   D.filet(D.y, { x1: xd, x2: xd + ld, couleur: 'filetFort' });
   D.y -= 12;
   D.note('Ces délais sont mesurés sur chaque dossier, du premier appel à la signature.', { x: xd, largeur: ld, coule: false });
-  D.y = Math.min(D.y, yTop - hp - 40) - 8;
+  D.y = Math.min(D.y, yTop - hp - 40) - 12;
   // la garantie : seulement la phrase exacte donnée par l'agent, écrite aussi dans le mandat
   const g = x.contenu.garantie;
   if (g && g.texte) {
@@ -1275,8 +1281,25 @@ function pageSuivi(D, x) {
       if (g.titre) { D.texte(fr(g.titre), MARGE + 26, D.y - 36, { police: 'serif', taille: 22, couleur: 'blanc' }); D.y -= 50; } else D.y -= 20;
       D.paragraphe(g.texte, { x: MARGE + 26, largeur: UTILE - 52, taille: 11.5, interligne: 17, couleur: 'nuitTexte', coule: false });
       D.y = y0 - h - 10;
+      return;
     }
   }
+  // sans garantie à écrire : ce que l'espace range, rubrique par rubrique (les mêmes que sur /mon-espace/)
+  const tuiles = [
+    ['Chaque visite', 'Le compte rendu, le soir même.'],
+    ['Chaque offre', 'Son montant et ses conditions. C’est vous qui décidez.'],
+    ['Chez le notaire', 'Chaque étape, du compromis à l’acte.'],
+    ['Vos documents', commerce ? 'Mandat, bilans, bail : tout au même endroit.' : 'Mandat, diagnostics, avis de valeur : tout au même endroit.'],
+  ];
+  const gout = 10, w = (UTILE - gout * 3) / 4, ht = Math.max(...tuiles.map((u) => D.couper(fr(u[1]), { taille: 8.8 }, w - 26).length)) * 12 + 48;
+  if (D.y - ht < BAS) return;
+  tuiles.forEach(([titre, texte], i) => {
+    const xi = MARGE + i * (w + gout);
+    D.arrondi(xi, D.y - ht, w, ht, 12, { fond: 'brume' });
+    D.texte(fr(titre), xi + 13, D.y - 26, { police: 'serif', taille: 15.5, couleur: 'nuit' });
+    D.couper(fr(texte), { taille: 8.8 }, w - 26).forEach((l, k) => D.texte(l, xi + 13, D.y - 43 - k * 12, { taille: 8.8, couleur: 'gris' }));
+  });
+  D.y -= ht + 10;
 }
 
 /* Le calendrier de la vente, calculé depuis la réponse du vendeur sur son délai. Trois mois entre le compromis et l'acte :
@@ -1285,20 +1308,23 @@ function calendrier(x) {
   const p = x.date.split('-').map(Number);
   const mois = (k, annee) => { const d = new Date(Date.UTC(p[0], p[1] - 1 + k, 1)); return MOIS[d.getUTCMonth()] + (annee ? ' ' + d.getUTCFullYear() : ''); };
   const usage = 'c’est le délai d’usage, le temps du prêt de l’acheteur et des formalités du notaire';
+  // un fonds de commerce se vend dans la discrétion : ni film ni annonce à l'adresse
+  const commerce = x.sorte === 'commerce', preparer = commerce ? 'préparer le dossier et rencontrer les acheteurs' : 'préparer la vente, filmer et faire visiter';
+  const lancement = commerce ? 'La mise en vente, dans la discrétion' : 'Photos, film et mise en vente';
   if (x.delai === '6mois') return {
     titre: 'Votre calendrier, en partant de votre date',
-    texte: `Vous souhaitez vendre dans les 6 mois : l’acte se signe donc chez le notaire en ${mois(6, true)} au plus tard. Entre le compromis et l’acte, il faut compter environ trois mois, ${usage}. Votre acheteur doit donc être trouvé en ${mois(3)} au plus tard. Cela laisse trois mois pour préparer la vente, filmer et faire visiter.`,
+    texte: `Vous souhaitez vendre dans les 6 mois : l’acte se signe donc chez le notaire en ${mois(6, true)} au plus tard. Entre le compromis et l’acte, il faut compter environ trois mois, ${usage}. Votre acheteur doit donc être trouvé en ${mois(3)} au plus tard. Cela laisse trois mois pour ${preparer}.`,
     jalons: [['Cette semaine', 'La visite d’estimation'], [`${majuscule(mois(3))} au plus tard`, 'Votre acheteur est trouvé, le compromis est signé'], [`${majuscule(mois(6, true))} au plus tard`, 'L’acte chez le notaire']],
   };
   if (x.delai === 'asap') return {
     titre: 'Votre calendrier, si nous commençons cette semaine',
     texte: `Vous souhaitez vendre dès que possible. La visite d’estimation peut se faire sous 48 heures, et votre avis de valeur écrit arrive 24 heures après. La mise en vente démarre dès votre accord. À partir du compromis, comptez environ trois mois jusqu’à l’acte, ${usage} : un compromis signé en ${mois(2)} donne un acte en ${mois(5)}.`,
-    jalons: [['Sous 48 heures', 'La visite d’estimation'], ['24 heures après', 'Votre avis de valeur écrit'], ['Dès votre accord', 'Photos, film et mise en vente'], ['Trois mois après le compromis', 'L’acte chez le notaire']],
+    jalons: [['Sous 48 heures', 'La visite d’estimation'], ['24 heures après', 'Votre avis de valeur écrit'], ['Dès votre accord', lancement], ['Trois mois après le compromis', 'L’acte chez le notaire']],
   };
   if (x.delai === 'plus6mois') return {
     titre: 'Votre calendrier : vous avez le temps, et c’est un atout',
     texte: `Vous pensez vendre dans plus de 6 mois. Une vente préparée à l’avance se présente mieux : la visite d’estimation vous dit dès maintenant ce qui vaut la peine d’être fait d’ici là, et ce qui ne changera rien au prix. Le moment venu, comptez environ trois mois entre le compromis et l’acte, ${usage}.`,
-    jalons: [['Maintenant', 'La visite et l’avis de valeur'], ['D’ici la mise en vente', 'Ce qui vaut la peine d’être préparé'], ['Le moment venu', 'Photos, film et annonce'], ['Trois mois après le compromis', 'L’acte chez le notaire']],
+    jalons: [['Maintenant', 'La visite et l’avis de valeur'], ['D’ici la mise en vente', 'Ce qui vaut la peine d’être préparé'], ['Le moment venu', commerce ? 'La mise en vente, dans la discrétion' : 'Photos, film et annonce'], ['Trois mois après le compromis', 'L’acte chez le notaire']],
   };
   return null;
 }
@@ -1406,22 +1432,25 @@ export async function ecrirePdf(G, donnees) {
     refsPolices.push(`/${P.res} ${F.ajouter(`<</Type/Font/Subtype/Type0/BaseFont/SHAWEZ+${P.nom}/Encoding/Identity-H/DescendantFonts[${cid} 0 R]/ToUnicode ${uni} 0 R>>`)} 0 R`);
   }
   // images et logos
-  const im = G.images, objets = [];
+  const im = G.images, objets = [], etats = [];
   const jpeg = (nom, m) => objets.push(`/${nom} ${F.ajouter(`/Type/XObject/Subtype/Image/Width ${m.l}/Height ${m.h}/ColorSpace/${m.composantes === 1 ? 'DeviceGray' : 'DeviceRGB'}/BitsPerComponent 8/Filter/DCTDecode`, m.octets)} 0 R`);
   jpeg('Couverture', im.couverture);
   jpeg('Portrait', im.portrait);
   for (const ph of x.photos) jpeg(ph.res, ph);
   for (const f of x.films) jpeg(f.res, f);
   if (x.vue) {
-    // la photo aérienne porte son fondu : un masque d'une colonne, étiré sur toute l'image
-    const masque = F.ajouter('/Type/XObject/Subtype/Image/Width 1/Height 128/ColorSpace/DeviceGray/BitsPerComponent 8/Interpolate true', masqueVue(128));
-    objets.push(`/Vue ${F.ajouter(`/Type/XObject/Subtype/Image/Width ${x.vue.l}/Height ${x.vue.h}/ColorSpace/${x.vue.composantes === 1 ? 'DeviceGray' : 'DeviceRGB'}/BitsPerComponent 8/Filter/DCTDecode/SMask ${masque} 0 R`, x.vue.octets)} 0 R`);
+    objets.push(`/Vue ${F.ajouter(`/Type/XObject/Subtype/Image/Width ${x.vue.l}/Height ${x.vue.h}/ColorSpace/${x.vue.composantes === 1 ? 'DeviceGray' : 'DeviceRGB'}/BitsPerComponent 8/Filter/DCTDecode`, x.vue.octets)} 0 R`);
+    // le fondu : un dégradé d'une colonne, étiré sur la photo, lu comme masque (clair = le fond de la couverture revient)
+    const hv = (LARGEUR * x.vue.h) / x.vue.l;
+    const degrade = F.ajouter('/Type/XObject/Subtype/Image/Width 1/Height 128/ColorSpace/DeviceGray/BitsPerComponent 8/Interpolate true', masqueVue(128));
+    const forme = F.ajouter(`/Type/XObject/Subtype/Form/BBox[0 0 ${n2(LARGEUR)} ${n2(HAUTEUR)}]/Group<</S/Transparency/CS/DeviceGray>>/Resources<</XObject<</M ${degrade} 0 R>>>>`, ascii(`q ${n2(LARGEUR)} 0 0 ${n2(hv)} 0 ${n2(HAUTEUR - hv)} cm /M Do Q`));
+    etats.push(`/FonduVue<</SMask<</Type/Mask/S/Luminosity/G ${forme} 0 R>>>>`);
   }
   const masque = F.ajouter(`/Type/XObject/Subtype/Image/Width ${im.gravelin.l}/Height ${im.gravelin.h}/ColorSpace/DeviceGray/BitsPerComponent 8/Filter/FlateDecode`, im.gravelin.octets);
   const aplat = (hexa) => F.ajouter(`/Type/XObject/Subtype/Image/Width 1/Height 1/ColorSpace/DeviceRGB/BitsPerComponent 8/SMask ${masque} 0 R`, new Uint8Array([parseInt(hexa.slice(0, 2), 16), parseInt(hexa.slice(2, 4), 16), parseInt(hexa.slice(4, 6), 16)]));
   objets.push(`/AgenceNuit ${aplat(COULEURS.nuit)} 0 R`, `/AgenceClair ${aplat(COULEURS.blanc)} 0 R`);
   objets.push(`/Logo ${F.ajouter(`/Type/XObject/Subtype/Form/BBox[0 0 ${n2(G.logo.l)} ${n2(G.logo.h)}]/Filter/FlateDecode`, G.logo.octets)} 0 R`);
-  const ressources = F.ajouter(`<</Font<<${refsPolices.join('')}>>/XObject<<${objets.join('')}>>/ExtGState<</Voile<</ca 0.62>>/Plein<</ca 1/CA 1>>/Halo<</CA 0.42>>/Teinte<</ca 0.16>>/Ombre<</ca 0.22>>>>>>`);
+  const ressources = F.ajouter(`<</Font<<${refsPolices.join('')}>>/XObject<<${objets.join('')}>>/ExtGState<</Voile<</ca 0.62>>/Plein<</ca 1/CA 1>>/Halo<</CA 0.42>>/Teinte<</ca 0.16>>/Ombre<</ca 0.22>>${etats.join('')}>>>>`);
   // pages
   const refsPages = [];
   const flux = await Promise.all(D.pages.map(async (p) => { const brut = ascii(p.ops.join('\n')); const z = await comprimer(brut); return z ? { o: z, z: true } : { o: brut, z: false }; }));

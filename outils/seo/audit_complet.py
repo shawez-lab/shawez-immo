@@ -26,7 +26,7 @@ SITE = 'https://shawez-immo.com'
 
 # Pages qui ne sont pas publiques (non indexables volontairement)
 PRIVEES = ('admin/', 'mon-espace/', 'de-claude/', 'outils/', 'posts-images/', 'annonces/', 'cahier', 'node_modules/', 'guides/')
-NOINDEX_VOULU = {'/merci/', '/biens-a-vendre/', '/404.html', '/estimation-en-ligne/'}
+NOINDEX_VOULU = {'/merci/', '/visite/', '/biens-a-vendre/', '/404.html', '/estimation-en-ligne/'}
 
 TITLE_MAX, DESC_MAX, MIN_MOTS, MIN_LIENS_ENTRANTS = 60, 160, 300, 3
 IMG_LOURDE = 300 * 1024          # octets

@@ -8,15 +8,22 @@ import { tmpdir } from 'node:os';
 import { inflateSync } from 'node:zlib';
 import { dirname, resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ouvrirGabarit, ecrirePdf, honoraires, fr, dimensionsJpeg } from '../../../functions/_lib/pdf-estimation.js';
+import { ouvrirGabarit, ecrirePdf, honoraires, fr, dimensionsJpeg, REPERE_VUE } from '../../../functions/_lib/pdf-estimation.js';
+import { vueDuCiel, cadre, adressePhoto, adresseParcelle, parcelleDe, parcelleCredible, largeurAuSol, mercator } from '../../../functions/_lib/vue-du-ciel.js';
+import { CONTENU_PDF, acheteursPour } from '../../../functions/_lib/pdf-contenu.js';
 import { creneauRappel, texteRappel, invitation } from '../../../functions/_lib/rappel-agenda.js';
 import { mime, pieces, base64 } from '../../../functions/_lib/mail.js';
 import { lire as lireFichier } from '../../../functions/_lib/fichiers.js';
 
 const racine = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const G = ouvrirGabarit(new Uint8Array(readFileSync(resolve(racine, 'assets/pdf/gabarit.bin'))));
-const exemple = (nom) => JSON.parse(readFileSync(resolve(racine, 'outils/pdf', nom), 'utf8'));
-const copie = (o) => JSON.parse(JSON.stringify(o));
+/* L'exemple, comme le lit l'outil en ligne de commande : la vue du ciel est chargée depuis ses deux fichiers. */
+const exemple = (nom) => {
+  const d = JSON.parse(readFileSync(resolve(racine, 'outils/pdf', nom), 'utf8'));
+  if (d.vue && d.vue.fichier) d.vue = { ...JSON.parse(readFileSync(resolve(racine, 'outils/pdf', d.vue.donnees), 'utf8')), octets: new Uint8Array(readFileSync(resolve(racine, 'outils/pdf', d.vue.fichier))) };
+  return d;
+};
+const copie = (o) => { const { vue, ...reste } = o; return { ...JSON.parse(JSON.stringify(reste)), ...(vue ? { vue } : {}) }; };
 
 /* ---------- lecture d'un PDF fabriqué par le gabarit ---------- */
 function pagesDe(octets) {
@@ -52,17 +59,17 @@ function pagesDe(octets) {
 const fabriquer = async (d) => { const r = await ecrirePdf(G, d); return { ...r, lues: pagesDe(r.octets) }; };
 
 /* ---------- le PDF ---------- */
-test('estimation avec fourchette : 7 pages, chaque chiffre vient des données, rien d\'inventé', async () => {
+test('estimation avec fourchette : 10 pages, chaque chiffre vient des données, rien d\'inventé', async () => {
   const d = exemple('exemple-estimation.json');
   const { octets, pages, lues } = await fabriquer(d);
   assert.equal(String.fromCharCode(...octets.subarray(0, 8)), '%PDF-1.7');
   assert.match(Buffer.from(octets.subarray(octets.length - 6)).toString('latin1'), /%%EOF\n$/);
-  assert.equal(pages, 7); assert.equal(lues.length, 7);
-  assert.ok(octets.length < 600 * 1024, `poids ${octets.length}`);
+  assert.equal(pages, 10); assert.equal(lues.length, 10);
+  assert.ok(octets.length < 700 * 1024, `poids ${octets.length}`);
   const tout = lues.map((p) => p.texte).join('\n');
   assert.doesNotMatch(tout, /\uFFFD/, 'aucun caractère perdu');     // un glyphe sans lettre connue donnerait ce signe
   // couverture : pour qui, quel bien, quelle référence
-  assert.match(lues[0].texte, /Mme Claire Exemple/); assert.match(lues[0].texte, /12 Rue de l’Exemple/); assert.match(lues[0].texte, /E-20261206-EX4MPL/);
+  assert.match(lues[0].texte, /Mme Claire Exemple/); assert.match(lues[0].texte, /30 Rue Bannelier/); assert.match(lues[0].texte, /E-20261206-EX4MPL/);
   assert.match(lues[0].texte, /Shawez Ali, agent immobilier/);
   // le bien, tel que décrit
   for (const t of ['74 m2', '3 pièces, dont 2 chambres', '2e étage, immeuble de 4 étages', 'À rafraîchir', 'Balcon, Cave, Place de parking', '215 000 €']) assert.ok(lues[1].texte.includes(t), `page bien : ${t}`);
@@ -79,12 +86,156 @@ test('estimation avec fourchette : 7 pages, chaque chiffre vient des données, r
     const net = p - honoraires(p).montant;
     assert.ok(prix.includes(net.toLocaleString('fr-FR').replace(/\s/g, ' ') + ' €'), `net vendeur de ${p}`);
   }
-  // la suite et l'agent : téléphone, avis Google donnés, liens vers l'espace
-  assert.match(lues[5].texte, /Je vous appelle/); assert.match(lues[6].texte, /07 67 57 92 28/); assert.match(lues[6].texte, /5,0\/5 sur 28 avis Google/);
-  assert.ok(lues[6].liens.includes('https://shawez-immo.com/mon-espace/')); assert.ok(lues[6].liens.includes('tel:+33767579228'));
+  // la suite et l'agent : téléphone, avis Google donnés
+  assert.match(lues[8].texte, /Je vous appelle/); assert.match(lues[9].texte, /07 67 57 92 28/); assert.match(lues[9].texte, /5,0\/5 sur 28 avis Google/);
+  assert.ok(lues[9].liens.includes('tel:+33767579228'));
   // vocabulaire de la maison
   assert.doesNotMatch(tout, /mandataire|gratuit|intelligence artificielle|\bIA\b/i);
   assert.match(tout, /offerte/i);
+});
+
+/* ---------- ce qui donne envie d'appeler ---------- */
+test('la visite : l\'écart de la fourchette en euros, les créneaux donnés, et le contact d\'un toucher sur chaque page', async () => {
+  const d = exemple('exemple-estimation.json');
+  const { lues } = await fabriquer(d);
+  const visite = lues[5], plat = visite.texte.replace(/\n/g, ' ');
+  assert.ok(visite.texte.includes('26 000 €'), 'l\'écart = haut de la fourchette moins le bas (198 000 − 172 000)');
+  assert.match(plat, /entre le bas et le haut de votre fourchette/); assert.match(plat, /Trois quarts d’heure chez vous suffisent/);
+  // les trois créneaux des données, chacun avec son lien : le créneau touché arrive déjà choisi sur la page /visite/
+  for (const k of d.creneaux) {
+    assert.ok(visite.texte.includes(k.jour.charAt(0).toUpperCase() + k.jour.slice(1)), k.jour); assert.ok(visite.texte.includes(k.heure), k.heure);
+    assert.ok(visite.liens.includes(`${d.liens.rdv}&h=${encodeURIComponent(k.debut)}`), `lien du créneau ${k.debut}`);
+  }
+  assert.match(plat, /Créneaux proposés le 6 décembre 2026/, 'sans agenda relié, le PDF ne dit pas « libres dans mon agenda »');
+  assert.match((await fabriquer({ ...copie(d), agenda: 'relie' })).lues[5].texte.replace(/\n/g, ' '), /Créneaux libres dans mon agenda le 6 décembre 2026/);
+  // sans créneau à proposer : un bouton vers la page, jamais de créneau inventé
+  const sans = (await fabriquer({ ...copie(d), creneaux: [] })).lues[5];
+  assert.match(sans.texte, /On fixe la visite \?/); assert.doesNotMatch(sans.texte, /Mes prochains créneaux|\d{1,2} h\b/); assert.ok(sans.liens.includes(d.liens.rdv));
+  // sur chaque page intérieure : appeler, écrire sur WhatsApp (message déjà écrit, avec la référence), choisir un créneau
+  const wa = `https://wa.me/33767579228?text=${encodeURIComponent('Bonjour Shawez, j\'ai reçu mon estimation E-20261206-EX4MPL et je souhaite fixer la visite.')}`;
+  lues.slice(1).forEach((p, i) => {
+    for (const l of ['tel:+33767579228', wa, d.liens.rdv]) assert.ok(p.liens.includes(l), `page ${i + 2} : ${l.slice(0, 40)}`);
+    assert.match(p.texte, /Choisir un créneau/); assert.match(p.texte, new RegExp(`page ${i + 2} sur 10`));
+  });
+  // sans lien donné (outil en ligne de commande) : la page /visite/ du site, en rendez-vous ordinaire
+  const { liens, ...sansLien } = copie(d);
+  assert.ok((await fabriquer(sansLien)).lues[9].liens.includes('https://shawez-immo.com/visite/'));
+});
+
+test('les films : trois films du même genre de bien, chacun ouvre son film, et le tableau des deux façons de vendre', async () => {
+  const d = exemple('exemple-estimation.json');
+  const films = (await fabriquer(d)).lues[6];
+  assert.match(films.texte.replace(/\n/g, ' '), /Voilà ce que devient un appartement comme le vôtre/);
+  assert.deepEqual(films.liens.filter((l) => l.endsWith('.mp4')), ['v18', 'v21', 'v35'].map((v) => `https://shawez-immo.com/${v}.mp4`));
+  for (const t of ['T3 avec balcon, cave et parking', 'Un loft sous la charpente', 'Une annonce classique', 'Votre bien avec moi', 'Robin et Jason']) assert.ok(films.texte.replace(/\n/g, ' ').includes(t), t);
+  // les films existent dans le dépôt, sous le nom que le PDF ouvre
+  for (const f of G.films) assert.ok(existsSync(resolve(racine, f.lien.slice(1))), `film ${f.lien}`);
+  const maison = (await fabriquer({ ...copie(d), bien: { ...d.bien, type: 'maison', terrain: 500 } })).lues[6];
+  assert.match(maison.texte.replace(/\n/g, ' '), /une maison comme la vôtre/); assert.ok(maison.liens.includes('https://shawez-immo.com/v2.mp4'));
+  assert.match(maison.texte.replace(/\n/g, ' '), /et le drone/);
+  const studio = (await fabriquer({ ...copie(d), bien: { ...d.bien, surface: 32, pieces: 1 } })).lues[6];
+  assert.ok(studio.liens.includes('https://shawez-immo.com/v3.mp4'), 'un petit appartement voit le film d\'un petit appartement');
+});
+
+test('le suivi et le calendrier : les délais promis, et des dates calculées depuis la réponse du vendeur', async () => {
+  const d = exemple('exemple-estimation.json');
+  const { lues } = await fabriquer(d);
+  const suivi = lues[7].texte.replace(/\n/g, ' ');
+  for (const t of ['Vous suivez tout sur votre téléphone', 'Dans le quart d’heure', 'Sous 48 heures', 'En 24 heures', 'Le soir même', 'ÉTAPE 7 SUR 10', 'Après chaque visite, un compte rendu le soir même, ici.', 'Visite du samedi 5 décembre', '(exemple)']) assert.ok(suivi.includes(t), t);
+  assert.doesNotMatch(suivi, /\d{3} \d{3} €/, 'aucun prix dans l\'écran d\'exemple');
+  // « dans les 6 mois », le 6 décembre 2026 : acte en juin 2027 au plus tard, acheteur trouvé en mars au plus tard
+  const six = lues[8].texte.replace(/\n/g, ' ');
+  assert.match(six, /Votre calendrier, en partant de votre date/); assert.match(six, /en juin 2027 au plus tard/); assert.match(six, /trouvé en mars au plus tard/); assert.match(six, /environ trois mois/);
+  const cas = async (delai_cle) => (await fabriquer({ ...copie(d), bien: { ...d.bien, delai_cle } })).lues[8].texte.replace(/\n/g, ' ');
+  const vite = await cas('asap');
+  assert.match(vite, /si nous commençons cette semaine/); assert.match(vite, /un compromis signé en février donne un acte en mai/);
+  assert.match(await cas('plus6mois'), /vous avez le temps, et c’est un atout/);
+  // sans réponse ou sans projet : pas de calendrier, le renvoi vers l'espace à la place
+  for (const k of ['', 'nsp', 'aucun']) { const s = await cas(k); assert.doesNotMatch(s, /Votre calendrier/); assert.match(s, /mon-espace/); }
+});
+
+test('la vue du ciel : la photo de l\'adresse en couverture, la parcelle au cadastre, et rien sans photo', async () => {
+  const d = exemple('exemple-estimation.json');
+  const avec = await fabriquer(d), brut = Buffer.from(avec.octets).toString('latin1');
+  assert.match(brut, /\/Vue \d+ 0 R/); assert.match(brut, /\/FonduVue<<\/SMask<<\/Type\/Mask\/S\/Luminosity/);
+  assert.match(avec.lues[0].texte, /Chez vous/); assert.match(avec.lues[0].texte, /Photo aérienne : IGN/);
+  assert.match(avec.lues[1].texte.replace(/\n/g, ' '), /Au cadastre\s+Section EW, parcelle 32, 1 100 m2/);
+  assert.match(avec.lues[1].texte.replace(/\n/g, ' '), /Photo aérienne de la couverture : IGN ; parcelle : cadastre \(DGFiP\)\. Licence Ouverte 2\.0\./);
+  const { vue, ...reste } = d;
+  const sans = await fabriquer(reste), brutSans = Buffer.from(sans.octets).toString('latin1');
+  assert.doesNotMatch(brutSans, /\/Vue \d+ 0 R|FonduVue/); assert.doesNotMatch(sans.lues[0].texte + sans.lues[1].texte, /Chez vous|Photo aérienne|Au cadastre/);
+  assert.equal(sans.pages, 10);
+  // une image illisible n'empêche pas le PDF
+  assert.equal((await fabriquer({ ...reste, vue: { octets: new Uint8Array([1, 2, 3]) } })).pages, 10);
+  // terrain décrit très différent du cadastre : dit dans le PDF, pour en parler
+  const maison = await fabriquer({ ...reste, vue, bien: { ...d.bien, type: 'maison', terrain: 700, etage: null } });
+  assert.match(maison.lues[1].texte.replace(/\n/g, ' '), /Sa surface diffère du terrain que vous m’avez décrit/);
+});
+
+test('la vue du ciel : cadre, adresses des deux services, parcelle crédible ou écartée, pannes sans effet', async () => {
+  const c = cadre(47.32475, 5.03405, { largeur: 200, ax: REPERE_VUE[0], ay: REPERE_VUE[1] });
+  assert.ok(c.l >= 480 && c.l <= 1000); assert.equal(c.h, Math.round(c.l * 0.474));
+  const [x, y] = mercator(47.32475, 5.03405);
+  assert.ok(Math.abs((x - c.minx) / (c.maxx - c.minx) - REPERE_VUE[0]) < 1e-9); assert.ok(Math.abs((c.maxy - y) / (c.maxy - c.miny) - REPERE_VUE[1]) < 1e-9, 'l\'adresse est posée au repère demandé');
+  assert.ok((c.maxx - c.minx) / c.l >= 0.30 - 1e-9, 'jamais plus fin que ce que l\'IGN publie');
+  assert.match(adressePhoto(c), /^https:\/\/data\.geopf\.fr\/wms-r\/wms\?SERVICE=WMS&VERSION=1\.3\.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY\.ORTHOPHOTOS&STYLES=normal&CRS=EPSG:3857&BBOX=[\d.,-]+&WIDTH=\d+&HEIGHT=\d+&FORMAT=image\/jpeg$/);
+  assert.match(decodeURIComponent(adresseParcelle(47.32475, 5.03405)), /^https:\/\/apicarto\.ign\.fr\/api\/cadastre\/parcelle\?geom=\{"type":"Point","coordinates":\[5\.03405,47\.32475\]\}$/);
+  assert.equal(largeurAuSol({ type: 'appartement' }), 200); assert.equal(largeurAuSol({ type: 'maison', terrain: 400 }), 150); assert.equal(largeurAuSol({ type: 'maison', terrain: 10000 }), 420);
+  // la parcelle : ses points en coordonnées de l'image
+  const e = 0.0001, carre = { features: [{ properties: { section: '0A', numero: '0042', contenance: 480, nom_com: 'Dijon' }, geometry: { type: 'MultiPolygon', coordinates: [[[[5.03405 - e, 47.32475 - e], [5.03405 + e, 47.32475 - e], [5.03405 + e, 47.32475 + e], [5.03405 - e, 47.32475 + e], [5.03405 - e, 47.32475 - e]]]] } }] };
+  const p = parcelleDe(carre, c);
+  assert.equal(p.section, 'A'); assert.equal(p.numero, '42'); assert.equal(p.contenance, 480);
+  assert.ok(p.anneaux[0].every(([u, v]) => u > 0.3 && u < 0.7 && v > 0.2 && v < 0.8), 'autour du repère');
+  assert.equal(parcelleDe({ features: [] }, c), null); assert.equal(parcelleDe(null, c), null);
+  assert.equal(parcelleCredible(p, { type: 'maison', terrain: 500 }), true);
+  assert.equal(parcelleCredible(p, { type: 'maison', terrain: 5000 }), false, 'terrain décrit dix fois plus grand : ce n\'est pas la bonne parcelle, ou pas la seule');
+  assert.equal(parcelleCredible({ ...p, etendue: [2, 0.4] }, {}), false, 'une parcelle plus grande que l\'image n\'est pas dessinée');
+  // lecture : la photo et la parcelle ensemble ; une panne de l'une ou de l'autre ne casse rien
+  const jpeg = readFileSync(resolve(racine, 'outils/pdf/exemple-photos/vue-du-ciel.jpg'));
+  const service = (photo, parcelle) => async (adresse) => {
+    if (adresse.includes('/photo')) { if (photo === 'panne') throw new Error('réseau'); return new Response(photo, { status: 200, headers: { 'content-type': photo === jpeg ? 'image/jpeg' : 'text/xml' } }); }
+    if (parcelle === 'panne') throw new Error('réseau');
+    return new Response(JSON.stringify(parcelle), { status: 200, headers: { 'content-type': 'application/json' } });
+  };
+  const o = { base: 'http://service.test/vue' };
+  const v = await vueDuCiel(47.32475, 5.03405, { type: 'appartement' }, { ...o, chercher: service(jpeg, carre) });
+  assert.equal(v.octets.length, jpeg.length); assert.equal(v.parcelle.numero, '42'); assert.equal(v.source, 'IGN');
+  assert.equal((await vueDuCiel(47.32475, 5.03405, {}, { ...o, chercher: service(jpeg, 'panne') })).parcelle, null, 'sans cadastre : la photo seule');
+  assert.equal(await vueDuCiel(47.32475, 5.03405, {}, { ...o, chercher: service('panne', carre) }), null, 'sans photo : pas de vue');
+  assert.equal(await vueDuCiel(47.32475, 5.03405, {}, { ...o, chercher: service('<ServiceException/>', carre) }), null, 'une erreur du service n\'est pas une image');
+  assert.equal(await vueDuCiel(NaN, 5, {}, o), null);
+});
+
+test('le contenu propre à Shawez : rien n\'est imprimé tant qu\'il ne l\'a pas donné, et jamais autre chose que ses mots', async () => {
+  const d = exemple('exemple-estimation.json');
+  assert.deepEqual(CONTENU_PDF.extraits.filter((e) => !e.prenom || !e.texte), [], 'un extrait d\'avis a un prénom et un texte');
+  for (const e of CONTENU_PDF.extraits) assert.ok(e.texte.trim().split(/\s+/).length <= 14, `extrait court : ${e.texte}`);
+  const vide = (await fabriquer({ ...copie(d), contenu: {} })).lues.map((p) => p.texte).join('\n');
+  assert.doesNotMatch(vide, /Ce que disent mes clients|Mon message pour vous|acheteurs? inscrits?|garanti/i);
+  const plein = await fabriquer({ ...copie(d), contenu: {
+    extraits: [{ prenom: 'Camille', texte: 'Phrase d’essai un.' }, { prenom: 'Jules', texte: 'Phrase d’essai deux.' }],
+    message_video: { lien: 'https://shawez-immo.com/message.mp4', duree: '40 secondes' },
+    garantie: { titre: 'Titre d’essai', texte: 'Texte d’essai de la garantie.' },
+    acheteurs: { nombre: 4, texte: 'acheteurs inscrits dans mon fichier cherchent en ce moment un appartement à Dijon.', releve: '2026-12-01' },
+  } });
+  const agent = plein.lues[9].texte.replace(/\n/g, ' ');
+  assert.match(agent, /Ce que disent mes clients/); assert.match(agent, /« Phrase d’essai un\. »/); assert.match(agent, /Camille, avis Google/); assert.match(agent, /Mon message pour vous, 40 secondes/);
+  assert.ok(plein.lues[9].liens.includes('https://shawez-immo.com/message.mp4')); assert.ok(plein.lues[9].liens.some((l) => l.startsWith('https://www.google.com/maps/')), 'le lien vers tous les avis');
+  assert.match(plein.lues[7].texte.replace(/\n/g, ' '), /Titre d’essai.*Texte d’essai de la garantie\./);
+  assert.match(plein.lues[5].texte.replace(/\n/g, ' '), /4 acheteurs inscrits dans mon fichier.*Relevé dans mon fichier d’acheteurs le 1er décembre 2026/);
+  // le nombre d'acheteurs : compté dans le fichier, jamais zéro, jamais un relevé ancien
+  const fichier = { acheteurs: { releve: '2026-12-01', recherches: [
+    { type: 'appartement', communes: ['dijon', 'talant'], budget: 200000 }, { type: 'appartement', communes: ['Dijon'], budget: 150000 },
+    { type: 'maison', communes: ['dijon'], budget: 400000 }, { type: 'appartement', communes: ['beaune'], budget: 300000 },
+  ] } };
+  const dijon = { type: 'appartement', commune: 'Dijon' };
+  assert.equal(acheteursPour(fichier, dijon, 172000, '2026-12-06').nombre, 1, 'même type, même commune, budget au moins égal au bas de la fourchette');
+  assert.match(acheteursPour(fichier, dijon, 172000, '2026-12-06').texte, /^acheteur inscrit dans mon fichier cherche en ce moment un appartement à Dijon/);
+  assert.equal(acheteursPour(fichier, dijon, 120000, '2026-12-06').nombre, 2);
+  assert.equal(acheteursPour(fichier, dijon, 500000, '2026-12-06'), null, 'aucun : rien n\'est imprimé');
+  assert.equal(acheteursPour(fichier, dijon, 172000, '2027-01-15'), null, 'relevé de plus de trois semaines : plus imprimé');
+  assert.equal(acheteursPour(fichier, { type: 'autre', commune: 'Dijon' }, 172000, '2026-12-06'), null);
+  assert.equal(acheteursPour(CONTENU_PDF, dijon, 172000, CONTENU_PDF.acheteurs && CONTENU_PDF.acheteurs.releve || '2026-12-06') === null || CONTENU_PDF.acheteurs.recherches.length > 0, true);
 });
 
 test('le même dossier donne le même fichier, à l\'octet près', async () => {
@@ -97,14 +248,14 @@ test('sans fourchette : pas de chiffre, la vraie raison, et la page du marché n
   const base = exemple('exemple-estimation.json');
   const cas = (estimation, marche = {}, ventes = []) => fabriquer({ ...copie(base), estimation, marche, ventes });
   const peu = await cas({ fourchette: false, raison: 'peu_de_ventes', comparables: 3, rayon: 2000, annees: [2023, 2024, 2025] }, { comparables: 3, rayon: 2000, annees: [2023, 2024, 2025] }, base.ventes.slice(0, 3));
-  assert.equal(peu.pages, 7);
+  assert.equal(peu.pages, 10);
   const prixPeu = peu.lues.find((p) => p.texte.includes('Pas de chiffre au hasard')).texte;
   assert.match(prixPeu.replace(/\n/g, ' '), /que 3 ventes comparables autour de votre adresse depuis 2023/);
   assert.doesNotMatch(prixPeu, /Net vendeur|Prix de marché/);
   assert.match(peu.lues.map((p) => p.texte).join('\n'), /Moins de cinq ventes comparables/);
 
   const alsace = await cas({ fourchette: false, raison: 'sans_dvf' });
-  assert.equal(alsace.pages, 5, 'ni page du marché ni page des ventes quand il n\'y a aucune vente');
+  assert.equal(alsace.pages, 8, 'ni page du marché ni page des ventes quand il n\'y a aucune vente');
   assert.match(alsace.lues[2].texte.replace(/\n/g, ' '), /l’État ne publie pas les prix des ventes/);
   assert.match(alsace.lues[2].texte, /Ce que je regarde pendant la visite/);
 
@@ -123,7 +274,8 @@ test('fonds de commerce, murs, immeuble, terrain : des mots justes pour chaque b
     bien: { type: 'autre', autre_type, type_libelle, adresse: '4 Rue de l\'Exemple 21000 Dijon', code_postal: '21000', commune: 'Dijon', surface: 85, lignes: [['Votre message', 'Restaurant de 40 couverts.']] },
   });
   const fonds = await autre('commerce', 'Fonds de commerce');
-  assert.equal(fonds.pages, 5);
+  assert.equal(fonds.pages, 7, 'ni marché, ni ventes, ni films pour un fonds de commerce');
+  assert.doesNotMatch(fonds.lues.flatMap((p) => p.liens).join(' '), /\.mp4/);
   const tout = fonds.lues.map((p) => p.texte).join('\n').replace(/\n/g, ' ');
   assert.match(tout, /Un fonds de commerce ne se calcule pas en ligne/); assert.match(tout, /Les trois derniers bilans/);
   assert.match(tout, /engagement de confidentialité/, 'un fonds se vend dans la discrétion');
@@ -140,7 +292,7 @@ test('avis de valeur : même gabarit, avec les photos, les biens en vente et les
   d.photos = d.photos.map((p) => ({ ...p, octets: new Uint8Array(readFileSync(resolve(racine, 'outils/pdf', p.fichier))) }));
   assert.ok(dimensionsJpeg(d.photos[0].octets).l > 100);
   const { pages, lues, octets } = await fabriquer(d);
-  assert.ok(pages >= 8 && pages <= 12, `pages ${pages}`);
+  assert.ok(pages >= 10 && pages <= 14, `pages ${pages}`);
   assert.ok(octets.length < 3 * 1024 * 1024);
   const tout = lues.map((p) => p.texte).join('\n');
   assert.match(lues[0].texte, /Avis de valeur/);

@@ -35,20 +35,20 @@ export function cadre(lat, lon, { largeur = 190, ratio = 0.474, ax = 0.5, ay = 0
   return { minx: x - lm * ax, maxx: x + lm * (1 - ax), miny: y - hm * (1 - ay), maxy: y + hm * ay, l, h: Math.round(l * ratio), ax, ay };
 }
 
-export function adressePhoto(c) {
+export function adressePhoto(c, base) {
   const n = (v) => v.toFixed(2);
-  return `${PHOTOS}?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=normal&CRS=EPSG:3857` +
+  return `${base ? base + '/photo' : PHOTOS}?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=normal&CRS=EPSG:3857` +
     `&BBOX=${n(c.minx)},${n(c.miny)},${n(c.maxx)},${n(c.maxy)}&WIDTH=${c.l}&HEIGHT=${c.h}&FORMAT=image/jpeg`;
 }
-export const adresseParcelle = (lat, lon) => `${CADASTRE}?geom=${encodeURIComponent(JSON.stringify({ type: 'Point', coordinates: [+lon.toFixed(6), +lat.toFixed(6)] }))}`;
+export const adresseParcelle = (lat, lon, base) => `${base ? base + '/parcelle' : CADASTRE}?geom=${encodeURIComponent(JSON.stringify({ type: 'Point', coordinates: [+lon.toFixed(6), +lat.toFixed(6)] }))}`;
 
 async function lire(adresse, attente, chercher) {
   const fin = typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(attente) : undefined;
   return chercher(adresse, { signal: fin, headers: { 'User-Agent': 'shawez-immo.com (estimation)' } });
 }
 
-async function photo(c, attente, chercher) {
-  const r = await lire(adressePhoto(c), attente, chercher);
+async function photo(c, attente, chercher, base) {
+  const r = await lire(adressePhoto(c, base), attente, chercher);
   if (!r.ok || !/image\/jpe?g/i.test(r.headers.get('content-type') || '')) return null;
   const o = new Uint8Array(await r.arrayBuffer());
   // un vrai JPEG, ni vide ni démesuré
@@ -84,8 +84,8 @@ export function parcelleDe(geojson, c) {
   };
 }
 
-async function parcelle(lat, lon, c, attente, chercher) {
-  const r = await lire(adresseParcelle(lat, lon), attente, chercher);
+async function parcelle(lat, lon, c, attente, chercher, base) {
+  const r = await lire(adresseParcelle(lat, lon, base), attente, chercher);
   if (!r.ok) return null;
   return parcelleDe(await r.json(), c);
 }
@@ -101,14 +101,15 @@ export function parcelleCredible(p, bien = {}) {
   return true;
 }
 
-/* { octets, l, h, point: [u, v], parcelle?, source, licence } ou null. « bien » : type et terrain décrits par le vendeur. */
+/* { octets, l, h, point: [u, v], parcelle?, source, licence } ou null. « bien » : type et terrain décrits par le vendeur.
+   o.base : adresse d'un service de remplacement (tests), qui répond sur <base>/photo et <base>/parcelle. */
 export async function vueDuCiel(lat, lon, bien = {}, o = {}) {
   if (!Number.isFinite(+lat) || !Number.isFinite(+lon) || Math.abs(+lat) > 72) return null;
   const chercher = o.chercher || fetch, attente = o.attente || 3500;
   const c = cadre(+lat, +lon, { largeur: o.largeur || largeurAuSol(bien), ratio: o.ratio || 0.474, ax: o.ax == null ? 0.5 : o.ax, ay: o.ay == null ? 0.5 : o.ay });
   const [octets, p] = await Promise.all([
-    photo(c, attente, chercher).catch(() => null),
-    parcelle(+lat, +lon, c, attente, chercher).catch(() => null),
+    photo(c, attente, chercher, o.base).catch(() => null),
+    parcelle(+lat, +lon, c, attente, chercher, o.base).catch(() => null),
   ]);
   if (!octets) return null;
   return { octets, l: c.l, h: c.h, point: [c.ax, c.ay], parcelle: parcelleCredible(p, bien) ? p : null, source: 'IGN', licence: 'Licence Ouverte 2.0' };

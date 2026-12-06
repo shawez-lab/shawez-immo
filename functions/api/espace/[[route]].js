@@ -12,6 +12,9 @@ import { rattacherDemande } from '../../_lib/attribution-reels.js';
                                             (PDF joint, ou lien), puis le PDF à l'agence. Rend le lien du PDF et l'état de
                                             l'e-mail. L'alerte à l'agence, elle, est partie avec POST /estimation
      GET  /api/espace/estimation/pdf?cle=…&reference=…   le PDF, pour celui qui vient de faire l'estimation
+     GET  /api/espace/estimation/visite?cle=…&reference=…   page /visite/ (lien « Choisir un créneau » du PDF) : prénom,
+                                            créneaux libres et visite déjà demandée ou fixée, sans connexion
+     POST /api/espace/estimation/visite     { cle, reference, creneau } → demande de visite sur ce créneau, pour ce dossier
      POST /api/espace/acces                 { email } → 1re étape de la connexion : « mot_de_passe » si l'espace en a un,
                                             sinon lien de connexion envoyé (même réponse pour une adresse inconnue)
      POST /api/espace/lien                  { email, vers? } → lien de connexion par e-mail (30 min, usage unique) ;
@@ -96,7 +99,9 @@ import {
 } from '../../_lib/suivi.js';
 import { envoyer, mailPossible, mailClients, peutEcrire, peutJoindre, origineImages, destinatairesAlerte, adresseDeTest, gabarit, paragraphe, bouton, esc, pieces as piecesJointes } from '../../_lib/mail.js';
 import { deposer, ranger, octetsDe, lire as lireFichier, supprimerFichier, fichiersDe, supprimerFichiersDe, TAILLE_MAX } from '../../_lib/fichiers.js';
-import { ouvrirGabarit, ecrirePdf } from '../../_lib/pdf-estimation.js';
+import { ouvrirGabarit, ecrirePdf, REPERE_VUE } from '../../_lib/pdf-estimation.js';
+import { vueDuCiel } from '../../_lib/vue-du-ciel.js';
+import { CONTENU_PDF, acheteursPour } from '../../_lib/pdf-contenu.js';
 import { creneauRappel, texteRappel, invitation } from '../../_lib/rappel-agenda.js';
 import { mesurer, tableau, delaiFr, PROMESSES, PERIODES } from '../../_lib/promesses.js';
 import { agendaOccupe, retirerOccupes, adresseIcsValide } from '../../_lib/agenda.js';
@@ -133,6 +138,8 @@ const ROUTES = {
   'POST /estimation/fourchette': estimationFourchette,
   'POST /estimation/suite': estimationSuite,
   'GET /estimation/pdf': estimationPdf,
+  'GET /estimation/visite': estimationVisiteLire,
+  'POST /estimation/visite': estimationVisiteDemander,
   'POST /acces': acces,
   'POST /lien': lienDemander,
   'POST /lien/ouvrir': lienOuvrir,
@@ -557,17 +564,54 @@ async function avisGoogle(env, request) {
     try {
       const r = await env.ASSETS.fetch(new URL('/avis.json', request.url));
       const j = r.ok ? await r.json() : null;
-      AVIS_GOOGLE = j && j.fiche && j.fiche.note && j.fiche.nombre ? { note: j.fiche.note, nombre: j.fiche.nombre, releve: j.fiche.releve_le || '' } : null;
+      AVIS_GOOGLE = j && j.fiche && j.fiche.note && j.fiche.nombre ? { note: j.fiche.note, nombre: j.fiche.nombre, releve: j.fiche.releve_le || '', lien: /^https:\/\//.test(j.fiche.lien_avis || '') ? j.fiche.lien_avis : '' } : null;
     } catch (e) { AVIS_GOOGLE = null; }
   }
   return AVIS_GOOGLE;
 }
 
-/* Les données du PDF d'une demande : ce que le vendeur a décrit, la fourchette calculée, les ventes comparables réelles. */
+/* La vue du ciel de l'adresse, pour la couverture du PDF : photo aérienne de l'IGN et parcelle du cadastre, lues au moment
+   de fabriquer le PDF (functions/_lib/vue-du-ciel.js). Sans coordonnées ou sans réponse à temps, la couverture reste celle
+   de toujours. VUE_DU_CIEL=0 la coupe ; une adresse http y met un service de remplacement (tests). */
+async function vueAdresse(env, rep) {
+  if (env.VUE_DU_CIEL === '0') return null;
+  const lat = +rep.lat, lon = +rep.lon;
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || (!lat && !lon)) return null;
+  return vueDuCiel(lat, lon, { type: rep.type, terrain: rep.terrain }, { ax: REPERE_VUE[0], ay: REPERE_VUE[1], base: /^https?:\/\//.test(env.VUE_DU_CIEL || '') ? env.VUE_DU_CIEL : undefined })
+    .catch((e) => { console.log('vue du ciel', e && e.message); return null; });
+}
+
+/* Trois créneaux de visite libres, à des moments différents de la journée quand c'est possible (matin, après-midi, fin de
+   journée), sur trois jours : ceux que le PDF propose d'un toucher. */
+async function creneauxPdf(env) {
+  try {
+    const { jours, agenda } = await creneauxLibres(await db(env), new Date());
+    const heure = (h) => paris(new Date(h.debut)).h, voulu = [(h) => heure(h) <= 11, (h) => heure(h) >= 14 && heure(h) <= 16, (h) => heure(h) >= 17];
+    const liste = [];
+    for (const j of jours) {
+      if (liste.length >= 3 || !j.heures || !j.heures.length) continue;
+      const h = j.heures.find(voulu[liste.length]) || j.heures[Math.min(j.heures.length - 1, liste.length * 2)];
+      liste.push({ debut: h.debut, jour: j.libelle, heure: h.h });
+    }
+    return { liste, agenda };
+  } catch (e) { console.log('créneaux du pdf', e && e.message); return { liste: [], agenda: 'non' }; }
+}
+const lienVisite = (request, dem) => new URL(dem.cle ? `/visite/?c=${encodeURIComponent(dem.cle)}&r=${encodeURIComponent(dem.reference)}` : '/visite/', request.url).toString();
+
+/* Les données du PDF d'une demande : ce que le vendeur a décrit, la fourchette calculée, les ventes comparables réelles,
+   et ce qui donne envie d'appeler (vue du ciel de l'adresse, créneaux libres, contenu propre à l'agent). */
 async function donneesPdf(env, request, dem, rep, c, res) {
   let comp = { ventes: [], marche: {}, assez: false };
-  if (rep.type !== 'autre') comp = await ventesComparables(env, request.url, rep, { n: 12 }).catch((e) => { console.log('ventes du pdf', e && e.message); return comp; });
+  const [ventes, vue, cre] = await Promise.all([
+    rep.type !== 'autre' ? ventesComparables(env, request.url, rep, { n: 12 }).catch((e) => { console.log('ventes du pdf', e && e.message); return comp; }) : comp,
+    vueAdresse(env, rep),
+    creneauxPdf(env),
+  ]);
+  comp = ventes;
+  const jour = paris(new Date(dem.cree_le)).date;
   return {
+    vue, creneaux: cre.liste, agenda: cre.agenda, liens: { rdv: lienVisite(request, dem) },
+    contenu: { ...CONTENU_PDF, acheteurs: res && res.fourchette ? acheteursPour(CONTENU_PDF, { type: rep.type, commune: dem.commune }, res.bas, jour) : null },
     genre: 'estimation', reference: dem.reference, date: paris(new Date(dem.cree_le)).date, fabrique_le: maintenant(),
     client: { civilite: c.civilite || '', prenom: c.prenom || '', nom: c.nom || '' },
     bien: {
@@ -577,7 +621,7 @@ async function donneesPdf(env, request, dem, rep, c, res) {
       terrain: rep.type === 'maison' ? rep.terrain ?? null : null, niveaux: rep.type === 'maison' ? rep.niveaux ?? null : null,
       epoque: rep.epoque && rep.epoque !== 'nsp' ? LIBELLES.epoque[rep.epoque].replace(' – ', ' à ') : '', etat: LIBELLES.etat[rep.etat] || '',
       atouts: Object.keys(ATOUTS_LIB).filter((k) => rep[k]).map((k) => ATOUTS_LIB[k]),
-      delai: rep.delai && rep.delai !== 'nsp' ? LIBELLES.delai[rep.delai] || '' : '', prix_ideal: rep.prix_ideal || null,
+      delai: rep.delai && rep.delai !== 'nsp' ? LIBELLES.delai[rep.delai] || '' : '', delai_cle: rep.delai || '', prix_ideal: rep.prix_ideal || null,
       lignes: rep.type === 'autre' && rep.message ? [['Votre message', rep.message]] : [],
     },
     estimation: res || {}, marche: comp.marche || {}, ventes: comp.ventes || [],
@@ -731,6 +775,49 @@ async function estimationPdf({ request, env }) {
   const { fichier } = await pdfRange(env, request, dem, { fabriquer: !!dem.suite && lireJson(dem.resultat).raison !== 'calcul' });
   if (!fichier) throw new Erreur(404, 'introuvable');
   return lireFichier(env, fichier);
+}
+
+/* Le créneau de visite, pour celui qui tient son estimation en main (« Choisir un créneau » du PDF et de l'e-mail) : la clé
+   de sa demande suffit, sans connexion. Elle n'ouvre rien d'autre que ce choix : ni le dossier, ni ses documents. */
+const VISITE_OUVERTE = ['recue', 'appele', 'visite'];
+async function estimationVisiteLire({ request, env }) {
+  const url = new URL(request.url);
+  await limiter(env, 'viscle:' + ip(request), 120, 3600);
+  const base = await db(env);
+  const dem = await demandeParCle(base, url.searchParams.get('cle'), String(url.searchParams.get('reference') || '').slice(0, 40));
+  const c = lireJson(dem.contact), v = (await visitesDe(base, [dem.id])).get(dem.id) || null;
+  const ouverte = VISITE_OUVERTE.includes(dem.statut) && !dem.en_attente;
+  const { jours, agenda } = ouverte ? await creneauxLibres(base, new Date()) : { jours: [], agenda: 'non' };
+  return json(200, {
+    prenom: c.prenom || '', commune: dem.commune || '', ouverte, duree: DUREE_VISITE, jours, agenda,
+    visite: v && v.etat !== 'annulee' ? { etat: v.etat, debut: v.debut || null, creneaux: lireCreneaux(v) } : null,
+  }, { 'Cache-Control': 'no-store' });
+}
+async function estimationVisiteDemander(ctx) {
+  const { request, env } = ctx;
+  const d = await corps(request, 2000);
+  await limiter(env, 'viscle:' + ip(request), 30, 3600);
+  const base = await db(env);
+  const dem = await demandeParCle(base, d.cle, typeof d.reference === 'string' ? d.reference.slice(0, 40) : '');
+  if (dem.en_attente || !VISITE_OUVERTE.includes(dem.statut)) throw new Erreur(409, 'visite_close');
+  const now = new Date(), creneau = typeof d.creneau === 'string' ? d.creneau : '';
+  const ancienne = (await visitesDe(base, [dem.id])).get(dem.id);
+  // une visite déjà fixée se déplace par téléphone ou depuis l'espace, pas d'un toucher sur un PDF qui a pu circuler
+  if (ancienne && ancienne.etat === 'fixee' && new Date(ancienne.debut).getTime() > now.getTime()) throw new Erreur(409, 'visite_fixee');
+  // le même créneau redemandé (double toucher, page rechargée) : rien de plus
+  if (ancienne && ancienne.etat === 'demandee' && lireCreneaux(ancienne).join() === creneau) return json(200, { creneau, rejoue: true });
+  const { jours } = await creneauxLibres(base, now);
+  if (!creneauValide(creneau, now) || !jours.some((j) => j.heures.some((h) => h.debut === creneau))) throw new Erreur(409, 'creneau_pris');
+  const t = maintenant(), liste = JSON.stringify([creneau]);
+  if (ancienne && ancienne.etat !== 'annulee') {
+    await base.prepare("UPDATE visites SET etat = 'demandee', creneaux = ?1, debut = NULL, message = '', demandee_le = ?2, fixee_le = NULL, rappel_le = NULL, maj_le = ?2 WHERE id = ?3").bind(liste, t, ancienne.id).run();
+  } else {
+    await base.prepare("INSERT INTO visites (demande_id, etat, creneaux, duree, message, demandee_le, cree_le) VALUES (?1, 'demandee', ?2, ?3, '', ?4, ?4)").bind(dem.id, liste, DUREE_VISITE, t).run();
+  }
+  await journal(base, dem.id, 'visite_demandee', 'client', { creneaux: [creneau], depuis: 'estimation' });
+  const contact = lireJson(dem.contact);
+  if (!adresseDeTest(contact.email)) ctx.waitUntil(alerteVisite(env, request, dem, contact, [creneau], '', false).catch((e) => console.log('alerte visite', e && e.message)));
+  return json(201, { creneau });
 }
 
 async function connexion({ request, env }) {
@@ -2362,6 +2449,7 @@ async function adminAvisPdf({ request, env }) {
   // jamais d'avis de valeur sans fourchette décidée par l'agent
   if (!c.prix_bas || !c.prix_haut) throw new Erreur(400, 'champs', { champ: 'prix_bas' });
   const { octets } = await ecrirePdf(await gabaritPdf(env, request), {
+    vue: await vueAdresse(env, q), liens: { rdv: lienVisite(request, {}) }, contenu: { ...CONTENU_PDF, acheteurs: null },
     genre: 'avis', reference: dem.reference, date: paris(new Date()).date, fabrique_le: maintenant(),
     client: dossier.donnees.client,
     bien: {
