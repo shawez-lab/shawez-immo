@@ -41,6 +41,32 @@ test('accueil : le premier écran garde les deux parcours, l’adresse en ligne 
   assert.match(estimer, /<form\b[^>]*\bid="ee-form"/);
 });
 
+test('estimation en ligne : une nouvelle adresse passe avant le brouillon gardé', () => {
+  const page = fs.readFileSync(new URL('../../../estimer/index.html', import.meta.url), 'utf8');
+  const script = fs.readFileSync(new URL('../../espace/estimer.js', import.meta.url), 'utf8');
+  for (const texte of [page, script]) {
+    // L'adresse reçue est lue et effacée avant la reprise du brouillon, qui ne la masque donc jamais.
+    const lecture = texte.indexOf("sessionStorage.getItem('se-adresse')");
+    const effacement = texte.indexOf('EE.mem.effacer(CLE_MEM)', lecture);
+    const reprise = texte.indexOf('if(!restaurer()){', lecture);
+    assert.ok(lecture > 0 && effacement > lecture && reprise > effacement);
+  }
+  const fonctions = script.match(/^  function motsAdresse\(t\)\{.*\}\n  function memeAdresse\(a,b\)\{.*\}$/m)?.[0];
+  assert.ok(fonctions, 'Comparaison des adresses introuvable');
+  assert.ok(page.includes(fonctions), 'La page /estimer/ ne porte pas la même comparaison que sa source');
+  const contexte = {}; vm.createContext(contexte); vm.runInContext(fonctions + ';this.memeAdresse=memeAdresse;', contexte);
+  const meme = contexte.memeAdresse;
+  // Même bien, écrit autrement : on reprend le brouillon.
+  assert.equal(meme('1 rue de l’exemple dijon', '1 Rue de l’Exemple 21000 Dijon'), true);
+  assert.equal(meme('  1 RUE DE L’EXEMPLE, Dijon ', '1 rue de l’exemple dijon'), true);
+  assert.equal(meme('3 allée des Érables Talant', '3 Allee des Erables 21240 Talant'), true);
+  // Autre bien, ou brouillon sans adresse : on repart d'une estimation neuve.
+  assert.equal(meme('2 rue de l’exemple dijon', '1 Rue de l’Exemple 21000 Dijon'), false);
+  assert.equal(meme('1 rue de l’exemple beaune', '1 Rue de l’Exemple 21000 Dijon'), false);
+  assert.equal(meme('1 rue de l’exemple dijon', ''), false);
+  assert.equal(meme('', '1 Rue de l’Exemple 21000 Dijon'), false);
+});
+
 function navigateur({complete=false, desktop=false, saveData=false, reduced=false}={}) {
   const frames=[], events={}, attrs={}, loads=[];
   const sources=['m','d'].map(kind=>({

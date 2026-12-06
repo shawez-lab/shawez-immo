@@ -391,11 +391,16 @@
   }
 
   appliquerType();
+  /* Adresse saisie sur l'accueil : passée par la mémoire de l'onglet (jamais dans l'URL), sinon ?adresse=….
+     Lue et effacée avant toute reprise : si elle diffère du brouillon gardé, on repart d'une estimation neuve. */
+  function motsAdresse(t){ return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[^a-z0-9]+/).filter(Boolean); }
+  function memeAdresse(a,b){ a=motsAdresse(a); b=motsAdresse(b); if(!a.length||!b.length)return false; var court=a.length<=b.length?a:b, long=court===a?b:a; return court.every(function(m){return long.indexOf(m)>=0;}); }
+  var venue=null; try{venue=sessionStorage.getItem('se-adresse');sessionStorage.removeItem('se-adresse');}catch(e){}
+  venue=(venue||new URLSearchParams(location.search).get('adresse')||'').trim();
+  if(venue){ var brouillon=EE.mem.lire(CLE_MEM); if(brouillon&&!memeAdresse(venue,brouillon.adresseSaisie||(brouillon.R||{}).adresse||''))EE.mem.effacer(CLE_MEM); }
   if(!restaurer()){
     pret=true; aller('adresse',false);
-    /* adresse saisie sur l'accueil : passée par la mémoire de l'onglet (jamais dans l'URL), sinon ?adresse=… : on pré-remplit */
-    var q=null; try{q=sessionStorage.getItem('se-adresse');sessionStorage.removeItem('se-adresse');}catch(e){}
-    q=q||new URLSearchParams(location.search).get('adresse'); if(q){inp.value=q;chercher(q);}
+    if(venue){inp.value=venue;chercher(venue);}
   }
 })();
 
