@@ -13,10 +13,9 @@
 <link rel="alternate" hreflang="x-default" href="https://shawez-immo.com/">
 <!--/illu-hreflang-->
 <link rel="alternate" type="application/rss+xml" href="/conseils/feed.xml">
-<meta name="theme-color" content="#26372C">
-<link rel="preload" href="/assets/fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/familjen-italic.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#0E1A4F">
+<link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="any">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -46,12 +45,12 @@
    ============================================================ */
 :root{
   color-scheme:light;
-  --ground:#F7F6F2;--stone:#ECE8E0;--stone-2:#E1DCD2;--surface:#FFFFFF;
-  --ink:#0F0E0C;--ink-2:#3A3630;--muted:#6B655C;--dim:#8A8378;
-  --line:rgba(22,22,26,.12);--line-strong:rgba(22,22,26,.30);
-  --accent:#B5891F;--accent-text:#8A6614;--accent-soft:rgba(181,137,31,.13);
-  --night:#0F0E0C;--night-2:#1A1815;--night-3:#26221D;--night-ink:#F3EFE6;--night-muted:#A9A297;--night-dim:#6F6A61;
-  --night-line:rgba(243,239,230,.14);--night-accent:#E3B341;
+  --ground:#F5F7FC;--stone:#E8EDF8;--stone-2:#DAE2F2;--surface:#FFFFFF;
+  --ink:#0E1A4F;--ink-2:#2C3766;--muted:#566089;--dim:#7882A6;
+  --line:rgba(14,26,79,.12);--line-strong:rgba(14,26,79,.30);
+  --accent:#2B6BE6;--accent-text:#1C54CA;--accent-soft:rgba(43,107,230,.13);
+  --night:#0E1A4F;--night-2:#16235F;--night-3:#212F73;--night-ink:#FFFFFF;--night-muted:#B3BFE8;--night-dim:#7F8CC2;
+  --night-line:rgba(255,255,255,.14);--night-accent:#8EC5FF;
   --font-display:'Familjen Grotesk','Familjen Repli',Arial,sans-serif;
   --font-text:'Schibsted Grotesk','Schibsted Repli',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;--s10:128px;
@@ -89,11 +88,11 @@ h1,h2,h3,h4{margin:0;}
 .q{font-family:var(--font-display);font-weight:340;font-variation-settings:"opsz" 96;font-style:italic;line-height:1.2;}
 
 /* ---------- MOMENTS SOMBRES ---------- */
-.tone-dark{--ground:var(--night);--stone:var(--night-2);--stone-2:var(--night-3);--surface:var(--night-2);--ink:var(--night-ink);--ink-2:#D9D3C7;--muted:var(--night-muted);--dim:var(--night-dim);--line:var(--night-line);--line-strong:rgba(243,239,230,.34);--accent:var(--night-accent);--accent-text:var(--night-accent);--accent-soft:rgba(227,179,65,.14);background:var(--night);color:var(--night-ink);position:relative;}
+.tone-dark{--ground:var(--night);--stone:var(--night-2);--stone-2:var(--night-3);--surface:var(--night-2);--ink:var(--night-ink);--ink-2:#DCE4FA;--muted:var(--night-muted);--dim:var(--night-dim);--line:var(--night-line);--line-strong:rgba(255,255,255,.34);--accent:var(--night-accent);--accent-text:var(--night-accent);--accent-soft:rgba(142,197,255,.14);background:var(--night);color:var(--night-ink);position:relative;}
 .tone-dark .display em{color:var(--night-accent);}
 .dim-in::before,.dim-out::after{content:"";position:absolute;left:0;right:0;height:96px;pointer-events:none;z-index:1;}
-.dim-in::before{top:-96px;background:linear-gradient(180deg,rgba(15,14,12,0) 0%,rgba(15,14,12,.55) 60%,var(--night) 100%);}
-.dim-out::after{bottom:-96px;background:linear-gradient(0deg,rgba(15,14,12,0) 0%,rgba(15,14,12,.55) 60%,var(--night) 100%);}
+.dim-in::before{top:-96px;background:linear-gradient(180deg,rgba(14,26,79,0) 0%,rgba(14,26,79,.55) 60%,var(--night) 100%);}
+.dim-out::after{bottom:-96px;background:linear-gradient(0deg,rgba(14,26,79,0) 0%,rgba(14,26,79,.55) 60%,var(--night) 100%);}
 
 /* ---------- PLACEHOLDERS (aperçu) ---------- */
 .ph{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;font-family:var(--font-text);font-size:.72rem;font-weight:600;letter-spacing:.04em;font-style:normal;color:var(--accent-text);border:1px dashed var(--accent);border-radius:var(--r-pill);padding:3px 9px;white-space:nowrap;background:var(--accent-soft);}
@@ -136,10 +135,10 @@ body.intro .fade{opacity:0;} body.intro.go .fade{opacity:1;transition:opacity 1s
 
 /* ---------- NAV ---------- */
 #nav{position:fixed;top:0;left:0;right:0;z-index:120;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;gap:var(--s4);padding:0 var(--gutter);color:var(--ink);transition:color var(--t-slow) var(--ease);border-bottom:1px solid transparent;}
-#nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(247,246,242,0);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);opacity:0;transition:opacity var(--t-slow) var(--ease),background var(--t-slow) var(--ease);}
+#nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(245,247,252,0);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);opacity:0;transition:opacity var(--t-slow) var(--ease),background var(--t-slow) var(--ease);}
 html[data-tone="dark"] #nav{color:var(--night-ink);}
-body.scrolled #nav::before{opacity:1;background:rgba(247,246,242,.8);}
-html[data-tone="dark"] body.scrolled #nav::before{background:rgba(15,14,12,.72);}
+body.scrolled #nav::before{opacity:1;background:rgba(245,247,252,.8);}
+html[data-tone="dark"] body.scrolled #nav::before{background:rgba(14,26,79,.72);}
 body.scrolled #nav{border-bottom-color:var(--line);}
 html[data-tone="dark"] body.scrolled #nav{border-bottom-color:var(--night-line);}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;font-weight:700;letter-spacing:-.01em;}
@@ -184,7 +183,7 @@ html[data-tone="dark"] #nav .brand .lg-ink{display:none;} html[data-tone="dark"]
 #hero{position:relative;overflow:hidden;padding-top:var(--nav-h);min-height:clamp(600px,90svh,940px);display:flex;}
 .hero-bg{position:absolute;inset:-6%;z-index:0;background:var(--night);}
 .hero-bg img{width:100%;height:100%;object-fit:cover;filter:blur(40px) saturate(1.1) brightness(.42);transform:scale(1.15);}
-.hero-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 30% 50%,rgba(15,14,12,.35),rgba(15,14,12,.85) 100%);}
+.hero-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 30% 50%,rgba(14,26,79,.35),rgba(14,26,79,.85) 100%);}
 .hero-in{position:relative;z-index:2;width:100%;max-width:var(--maxw);margin-inline:auto;padding:clamp(28px,4vw,56px) var(--gutter) clamp(40px,6vw,80px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:center;}
 .hero-txt{display:flex;flex-direction:column;gap:var(--s5);}
 .hero-txt .display{max-width:8.64em;}
@@ -192,17 +191,17 @@ html[data-tone="dark"] #nav .brand .lg-ink{display:none;} html[data-tone="dark"]
 .hero-txt .lede{color:var(--night-muted);max-width:29.28em;}
 .hero-assure{display:flex;gap:10px;align-items:center;font-size:.86rem;color:var(--night-muted);margin:0;}
 .hero-assure i{display:block;width:22px;height:1px;background:var(--night-accent);}
-.hero-vid{position:relative;justify-self:end;width:min(100%,400px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:var(--night-2);box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 0 1px rgba(243,239,230,.12);}
+.hero-vid{position:relative;justify-self:end;width:min(100%,400px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:var(--night-2);box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.12);}
 .hero-vid video,.hero-vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-.hero-vid figcaption{position:absolute;left:14px;right:14px;bottom:12px;z-index:2;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:rgba(243,239,230,.8);display:flex;justify-content:space-between;gap:8px;}
+.hero-vid figcaption{position:absolute;left:14px;right:14px;bottom:12px;z-index:2;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:rgba(255,255,255,.8);display:flex;justify-content:space-between;gap:8px;}
 .hero-vid figcaption i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--night-accent);margin-right:6px;vertical-align:middle;animation:blink 1.6s infinite;}
 @keyframes blink{50%{opacity:.25}}
-.hero-vid::after{content:"";position:absolute;inset:auto 0 0 0;height:36%;background:linear-gradient(0deg,rgba(15,14,12,.7),rgba(15,14,12,0));pointer-events:none;}
+.hero-vid::after{content:"";position:absolute;inset:auto 0 0 0;height:36%;background:linear-gradient(0deg,rgba(14,26,79,.7),rgba(14,26,79,0));pointer-events:none;}
 @media(max-width:900px){
   #hero{min-height:0;}
   .hero-in{grid-template-columns:1fr;gap:0;padding-top:0;padding-bottom:0;}
   .hero-vid{justify-self:stretch;width:100%;aspect-ratio:auto;border-radius:0;box-shadow:none;position:absolute;inset:0;z-index:0;}
-  .hero-vid::after{height:75%;background:linear-gradient(0deg,rgba(15,14,12,.96) 0%,rgba(15,14,12,.75) 45%,rgba(15,14,12,0) 100%);}
+  .hero-vid::after{height:75%;background:linear-gradient(0deg,rgba(14,26,79,.96) 0%,rgba(14,26,79,.75) 45%,rgba(14,26,79,0) 100%);}
   .hero-vid figcaption{display:none;}
   .hero-txt{position:relative;z-index:2;padding:min(42svh,380px) 0 var(--s7);gap:var(--s4);}
   .hide-m{display:none;}
@@ -231,7 +230,7 @@ html[data-tone="dark"] #nav .brand .lg-ink{display:none;} html[data-tone="dark"]
 .why-img{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--stone);}
 .why-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease);}
 .why-card:hover .why-img img{transform:scale(1.03);}
-.why-img .n{position:absolute;top:14px;left:14px;font-family:var(--font-display);font-size:.95rem;font-style:italic;color:var(--night-ink);background:rgba(15,14,12,.55);padding:4px 10px;border-radius:var(--r-pill);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}
+.why-img .n{position:absolute;top:14px;left:14px;font-family:var(--font-display);font-size:.95rem;font-style:italic;color:var(--night-ink);background:rgba(14,26,79,.55);padding:4px 10px;border-radius:var(--r-pill);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}
 .why-card h3{font-family:var(--font-display);font-weight:420;font-variation-settings:"opsz" 48;font-size:clamp(1.35rem,1.8vw,1.7rem);line-height:1.12;}
 .why-card p{margin:0;color:var(--ink-2);font-size:.98rem;}
 .why-card:nth-child(2){margin-top:clamp(0px,4vw,56px);}
@@ -243,15 +242,15 @@ html[data-tone="dark"] #nav .brand .lg-ink{display:none;} html[data-tone="dark"]
 .reel{flex:0 0 auto;width:clamp(230px,24vw,300px);scroll-snap-align:start;margin:0;position:relative;}
 .reel-v{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:var(--night-2);box-shadow:0 30px 60px -30px rgba(0,0,0,.7);}
 .reel-v video,.reel-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-.reel-v::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(0deg,rgba(15,14,12,.72),rgba(15,14,12,0));pointer-events:none;}
-.reel .snd{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid rgba(243,239,230,.35);background:rgba(15,14,12,.5);color:var(--night-ink);display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .25s,transform .25s;}
-.reel .snd:hover{background:rgba(15,14,12,.8);transform:scale(1.06);}
+.reel-v::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(0deg,rgba(14,26,79,.72),rgba(14,26,79,0));pointer-events:none;}
+.reel .snd{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(14,26,79,.5);color:var(--night-ink);display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .25s,transform .25s;}
+.reel .snd:hover{background:rgba(14,26,79,.8);transform:scale(1.06);}
 .reel .snd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
 .reel .snd .on{display:none;} .reel.unmuted .snd .on{display:block;} .reel.unmuted .snd .off{display:none;}
 .reel figcaption{position:absolute;left:16px;right:16px;bottom:16px;z-index:2;color:var(--night-ink);}
 .reel figcaption b{display:block;font-family:var(--font-display);font-weight:400;font-size:1.1rem;line-height:1.15;}
 .reel figcaption span{display:block;font-size:.76rem;color:var(--night-muted);margin-top:4px;letter-spacing:.04em;}
-.reel .tap{position:absolute;inset:0;z-index:2;display:none;place-items:center;background:rgba(15,14,12,.35);color:var(--night-ink);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;cursor:pointer;border:0;}
+.reel .tap{position:absolute;inset:0;z-index:2;display:none;place-items:center;background:rgba(14,26,79,.35);color:var(--night-ink);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;cursor:pointer;border:0;}
 body[data-autoplay="off"] .reel .tap{display:grid;}
 .reels-hint{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:.8rem;color:var(--night-muted);margin-top:4px;}
 .reels-hint .arrows{display:flex;gap:8px;}
@@ -264,7 +263,7 @@ body[data-autoplay="off"] .reel .tap{display:grid;}
 
 /* ---------- QUI JE SUIS ---------- */
 .who{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,88px);align-items:center;}
-.who-img{position:relative;aspect-ratio:1;overflow:hidden;background:#0F0E0C;}
+.who-img{position:relative;aspect-ratio:1;overflow:hidden;background:#0E1A4F;}
 .who-img img{width:100%;height:100%;object-fit:cover;}
 .who-img .cap{position:absolute;left:16px;bottom:14px;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--night-muted);}
 .who-txt{display:flex;flex-direction:column;gap:var(--s5);}
@@ -328,7 +327,7 @@ body[data-autoplay="off"] .reel .tap{display:grid;}
 .final-id span{font-size:.9rem;color:var(--night-muted);}
 .ways{display:grid;gap:10px;}
 .way{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);padding:18px 20px;border:1px solid var(--night-line);text-decoration:none;color:inherit;transition:border-color .3s,background .3s;}
-.way:hover{border-color:var(--night-accent);background:rgba(243,239,230,.04);}
+.way:hover{border-color:var(--night-accent);background:rgba(255,255,255,.04);}
 .way b{font-family:var(--font-display);font-weight:400;font-size:1.15rem;} .way span{font-size:.84rem;color:var(--night-muted);} .way .arw{font-size:1.2rem;}
 @media(max-width:900px){.final{grid-template-columns:1fr;}}
 
@@ -338,7 +337,7 @@ body[data-autoplay="off"] .reel .tap{display:grid;}
 .page-head.dark{padding-bottom:clamp(48px,6vw,80px);}
 .page-hero{position:relative;overflow:hidden;}
 .page-hero .pimg{position:absolute;inset:0;z-index:0;} .page-hero .pimg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:.42;}
-.page-hero .pimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,14,12,.92) 0%,rgba(15,14,12,.55) 60%,rgba(15,14,12,.35) 100%);}
+.page-hero .pimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,26,79,.92) 0%,rgba(14,26,79,.55) 60%,rgba(14,26,79,.35) 100%);}
 .page-hero .page-head{position:relative;z-index:1;}
 .blocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);}
 .block{border:1px solid var(--line);padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;gap:12px;background:var(--surface);}
@@ -458,7 +457,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,72px) 0 calc(28px
 @media(prefers-reduced-motion:reduce){.rv,.mask>span,.fade,.btn,.why-img img,.strip img{transition:none!important;animation:none!important;} .hero-vid figcaption i{animation:none;}}
 /* ---------- v5 : encoche (safe area) ---------- */
 html{background:var(--ground);}
-html.top-dark{background:#0F0E0C;}
+html.top-dark{background:#0E1A4F;}
 #nav{height:calc(var(--nav-h) + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px));}
 #menu{padding-top:calc(var(--s5) + env(safe-area-inset-top,0px));}
 .page-head{padding-top:calc(var(--nav-h) + env(safe-area-inset-top,0px) + clamp(48px,7vw,96px));}
@@ -469,20 +468,20 @@ html.top-dark{background:#0F0E0C;}
 #hero .hv{width:100%;height:100%;object-fit:cover;display:block;}
 #hero .hv-side{display:none;}
 #hero .hero-veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:
-  linear-gradient(180deg,#0F0E0C 0%,rgba(15,14,12,.55) calc(env(safe-area-inset-top,0px) + 70px),rgba(15,14,12,0) calc(env(safe-area-inset-top,0px) + 190px)),
-  linear-gradient(0deg,rgba(15,14,12,.94) 0%,rgba(15,14,12,.82) 30%,rgba(15,14,12,.35) 58%,rgba(15,14,12,0) 78%);}
+  linear-gradient(180deg,#0E1A4F 0%,rgba(14,26,79,.55) calc(env(safe-area-inset-top,0px) + 70px),rgba(14,26,79,0) calc(env(safe-area-inset-top,0px) + 190px)),
+  linear-gradient(0deg,rgba(14,26,79,.94) 0%,rgba(14,26,79,.82) 30%,rgba(14,26,79,.35) 58%,rgba(14,26,79,0) 78%);}
 #hero .hero-in{position:relative;z-index:2;display:flex;align-items:flex-end;min-height:100svh;max-width:var(--maxw);margin-inline:auto;padding:calc(var(--nav-h) + env(safe-area-inset-top,0px) + 32px) var(--gutter) calc(clamp(36px,6svh,72px) + env(safe-area-inset-bottom,0px));}
 #hero .hero-txt{max-width:780px;gap:var(--s5);}
-#hero .hero-txt .lede{color:#D9D3C7;}
-#hero .hero-assure{color:#C9C2B5;}
+#hero .hero-txt .lede{color:#DCE4FA;}
+#hero .hero-assure{color:#C3CDE8;}
 #hero h1{text-shadow:0 2px 30px rgba(0,0,0,.35);}
 @media(min-width:901px){
   #hero .hero-media{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;}
   #hero .hv-side{display:block;}
   #hero .hero-veil{background:
-    linear-gradient(180deg,rgba(15,14,12,.6) 0%,rgba(15,14,12,0) 22%),
-    linear-gradient(0deg,rgba(15,14,12,.9) 0%,rgba(15,14,12,.55) 34%,rgba(15,14,12,0) 62%),
-    linear-gradient(90deg,rgba(15,14,12,.72) 0%,rgba(15,14,12,.25) 55%,rgba(15,14,12,0) 100%);}
+    linear-gradient(180deg,rgba(14,26,79,.6) 0%,rgba(14,26,79,0) 22%),
+    linear-gradient(0deg,rgba(14,26,79,.9) 0%,rgba(14,26,79,.55) 34%,rgba(14,26,79,0) 62%),
+    linear-gradient(90deg,rgba(14,26,79,.72) 0%,rgba(14,26,79,.25) 55%,rgba(14,26,79,0) 100%);}
 }
 @media(max-width:900px){
   #hero .hero-txt{gap:16px;padding:0;}
@@ -551,7 +550,7 @@ label.pill:has(input:focus-visible){outline:2px solid var(--accent);outline-offs
   /* Pages avec photo d'en-tête : photo en bandeau, texte dessous */
   .page-hero .pimg{position:relative;height:min(46svh,380px);min-height:260px;}
   .page-hero .pimg img{opacity:1;}
-  .page-hero .pimg::after{background:linear-gradient(180deg,rgba(15,14,12,.7) 0%,rgba(15,14,12,0) 32%,rgba(15,14,12,0) 62%,var(--night) 100%);}
+  .page-hero .pimg::after{background:linear-gradient(180deg,rgba(14,26,79,.7) 0%,rgba(14,26,79,0) 32%,rgba(14,26,79,0) 62%,var(--night) 100%);}
   .page-hero .page-head{padding-top:4px;}
   .page-hero.dim-out::after{display:none;}
 
@@ -598,9 +597,9 @@ label.pill:has(input:focus-visible){outline:2px solid var(--accent);outline-offs
 /* ---------- v7 : cahier des charges v4.1 (équipe, film, estimation immédiate) ---------- */
 #hero .hero-media{grid-template-columns:1fr!important;}
 #hero .hv-side{display:none!important;}
-#hero .hero-veil{background:linear-gradient(180deg,rgba(15,14,12,.5) 0%,rgba(15,14,12,0) 18%,rgba(15,14,12,.1) 30%,rgba(15,14,12,.62) 48%,rgba(15,14,12,.9) 72%,rgba(15,14,12,.94) 100%)!important;}
+#hero .hero-veil{background:linear-gradient(180deg,rgba(14,26,79,.5) 0%,rgba(14,26,79,0) 18%,rgba(14,26,79,.1) 30%,rgba(14,26,79,.62) 48%,rgba(14,26,79,.9) 72%,rgba(14,26,79,.94) 100%)!important;}
 @media(min-width:900px){
-  #hero .hero-veil{background:linear-gradient(180deg,rgba(15,14,12,.5) 0%,rgba(15,14,12,0) 22%,rgba(15,14,12,0) 40%,rgba(15,14,12,.9) 100%),linear-gradient(90deg,rgba(15,14,12,.6) 0%,rgba(15,14,12,.18) 55%,rgba(15,14,12,0) 100%)!important;}
+  #hero .hero-veil{background:linear-gradient(180deg,rgba(14,26,79,.5) 0%,rgba(14,26,79,0) 22%,rgba(14,26,79,0) 40%,rgba(14,26,79,.9) 100%),linear-gradient(90deg,rgba(14,26,79,.6) 0%,rgba(14,26,79,.18) 55%,rgba(14,26,79,0) 100%)!important;}
 }
 #hero .hero-kicker{color:var(--night-accent);text-shadow:0 1px 12px rgba(0,0,0,.55);}
 #biens .biens-all{white-space:nowrap;}
@@ -621,16 +620,16 @@ label.pill:has(input:focus-visible){outline:2px solid var(--accent);outline-offs
 .biens-row::-webkit-scrollbar{display:none;}
 .biens-row::after{content:"";flex:0 0 1px;}
 .biens-row .reel{flex:0 0 clamp(236px,21vw,318px);scroll-snap-align:start;margin:0;transition:transform .6s var(--ease);}
-.biens-row .reel-v{border-radius:22px!important;box-shadow:0 26px 50px -24px rgba(0,0,0,.85),0 0 0 1px rgba(243,239,230,.08)!important;transform:translateZ(0);}
+.biens-row .reel-v{border-radius:22px!important;box-shadow:0 26px 50px -24px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08)!important;transform:translateZ(0);}
 .biens-row .reel-v video{transition:transform 1.2s var(--ease);}
 @media(hover:hover){.biens-row .reel:hover{transform:translateY(-6px);} .biens-row .reel:hover .reel-v video{transform:scale(1.035);}}
-.biens-row .reel-v::after{height:48%!important;background:linear-gradient(0deg,rgba(15,14,12,.82),rgba(15,14,12,0))!important;}
+.biens-row .reel-v::after{height:48%!important;background:linear-gradient(0deg,rgba(14,26,79,.82),rgba(14,26,79,0))!important;}
 .biens-row .reel figcaption{left:20px;right:20px;bottom:20px;}
 .biens-row .reel figcaption b{font-size:clamp(1.02rem,1.25vw,1.18rem);line-height:1.2;}
-.biens-row .reel figcaption span{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:999px;background:rgba(243,239,230,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--night-ink);font-size:.7rem;letter-spacing:.06em;}
+.biens-row .reel figcaption span{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--night-ink);font-size:.7rem;letter-spacing:.06em;}
 .biens-row .reel .snd{top:14px;right:14px;}
 #biens .biens-nav button{transition:border-color .25s,background .25s,opacity .25s;}
-#biens .biens-nav button:hover{background:rgba(243,239,230,.08);}
+#biens .biens-nav button:hover{background:rgba(255,255,255,.08);}
 #biens .biens-nav button[disabled]{opacity:.3;cursor:default;}
 @media(max-width:899px){#biens .biens-nav .arrows{display:none;} .biens-row .reel{flex-basis:72%;} .biens-row .reel-v{border-radius:18px!important;}}
 @media(min-width:600px) and (max-width:899px){.biens-row .reel{flex-basis:40%;}}
@@ -663,10 +662,10 @@ label.pill:has(input:focus-visible){outline:2px solid var(--accent);outline-offs
 .film-sec{padding-block:clamp(56px,8vw,112px);}
 .film-head{max-width:1200px;margin:0 auto clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:10px;}
 .film-head p.body{margin:0;color:var(--night-muted);}
-.film{position:relative;max-width:1200px;margin:0 auto;aspect-ratio:16/9;background:#0F0E0C;overflow:hidden;border-radius:4px;box-shadow:0 40px 90px -40px rgba(0,0,0,.8);}
-.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#0F0E0C;}
-.film .film-play{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:0;background:linear-gradient(0deg,rgba(15,14,12,.55),rgba(15,14,12,.1));color:var(--night-ink);cursor:pointer;font:inherit;}
-.film .film-play i{display:grid;place-items:center;width:clamp(64px,8vw,92px);height:clamp(64px,8vw,92px);border-radius:50%;background:rgba(243,239,230,.92);color:var(--night);font-style:normal;font-size:clamp(1.3rem,2vw,1.8rem);padding-left:6px;box-shadow:0 20px 50px rgba(0,0,0,.4);transition:transform .3s var(--ease);}
+.film{position:relative;max-width:1200px;margin:0 auto;aspect-ratio:16/9;background:#0E1A4F;overflow:hidden;border-radius:4px;box-shadow:0 40px 90px -40px rgba(0,0,0,.8);}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#0E1A4F;}
+.film .film-play{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:0;background:linear-gradient(0deg,rgba(14,26,79,.55),rgba(14,26,79,.1));color:var(--night-ink);cursor:pointer;font:inherit;}
+.film .film-play i{display:grid;place-items:center;width:clamp(64px,8vw,92px);height:clamp(64px,8vw,92px);border-radius:50%;background:rgba(255,255,255,.92);color:var(--night);font-style:normal;font-size:clamp(1.3rem,2vw,1.8rem);padding-left:6px;box-shadow:0 20px 50px rgba(0,0,0,.4);transition:transform .3s var(--ease);}
 .film .film-play:hover i{transform:scale(1.06);}
 .film .film-play span{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;text-shadow:0 1px 10px rgba(0,0,0,.6);}
 .film.playing .film-play{display:none;}
@@ -719,7 +718,7 @@ body.film-on #stickybar{transform:translateY(140%)!important;}
 /* ---------- /v7 ---------- */
 
 /* ---------- v8 : cahier des charges v5 « mobile premium » ---------- */
-:root{--ease:cubic-bezier(.16,1,.3,1);--moutarde:#B5891F;--moutarde-nuit:#E3B341;--gris-chaud:#A9A297;}
+:root{--ease:cubic-bezier(.16,1,.3,1);--moutarde:#2B6BE6;--moutarde-nuit:#8EC5FF;--gris-chaud:#B3BFE8;}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--moutarde-nuit)!important;outline-offset:3px;}
 html.lock,html.lock body{overflow:hidden;}
 .m-only{display:none!important;}
@@ -727,14 +726,14 @@ html.lock,html.lock body{overflow:hidden;}
 
 /* rideau d'ouverture (une fois par session, accueil seulement) */
 #curtain{display:none;}
-html.curtain-on #curtain{display:grid;position:fixed;inset:0;z-index:1000;background:#0F0E0C;place-items:center;transition:opacity .5s var(--ease);}
+html.curtain-on #curtain{display:grid;position:fixed;inset:0;z-index:1000;background:#0E1A4F;place-items:center;transition:opacity .5s var(--ease);}
 html.curtain-on #curtain.out{opacity:0;pointer-events:none;}
 html.curtain-on #curtain{animation:c-safe .5s linear 2.2s forwards;}
 @keyframes c-safe{to{opacity:0;visibility:hidden;}}
 #curtain .c-in{display:flex;flex-direction:column;align-items:center;gap:22px;}
 #curtain .c-mono{width:clamp(76px,22vw,120px);height:auto;overflow:visible;}
-#curtain .c-mono path{fill:#F3EFE6;fill-opacity:0;stroke:#F3EFE6;stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:c-draw .9s var(--ease) forwards,c-fill .2s linear .9s forwards;}
-#curtain .c-name{margin:0;font-family:var(--font-text);font-weight:600;font-size:13px;letter-spacing:.28em;color:#F3EFE6;padding-left:.28em;}
+#curtain .c-mono path{fill:#FFFFFF;fill-opacity:0;stroke:#FFFFFF;stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:c-draw .9s var(--ease) forwards,c-fill .2s linear .9s forwards;}
+#curtain .c-name{margin:0;font-family:var(--font-text);font-weight:600;font-size:13px;letter-spacing:.28em;color:#FFFFFF;padding-left:.28em;}
 #curtain .c-name span{opacity:0;animation:c-letter .4s var(--ease) forwards;animation-delay:calc(700ms + var(--i) * 30ms);}
 @keyframes c-draw{to{stroke-dashoffset:0;}}
 @keyframes c-fill{to{fill-opacity:1;}}
@@ -753,9 +752,9 @@ html.hero-wait #hero .hero-txt>*{opacity:0;visibility:hidden;transform:translate
 
 /* carrousels : points de pagination */
 .dots{display:none;justify-content:center;gap:6px;margin-top:18px;}
-.dots i{display:block;width:16px;height:2px;border-radius:2px;background:rgba(243,239,230,.28);transition:background .3s var(--ease);}
+.dots i{display:block;width:16px;height:2px;border-radius:2px;background:rgba(255,255,255,.28);transition:background .3s var(--ease);}
 .dots i.on{background:var(--moutarde-nuit);}
-#proof .dots i{background:rgba(15,14,12,.18);} #proof .dots i.on{background:var(--moutarde);}
+#proof .dots i{background:rgba(14,26,79,.18);} #proof .dots i.on{background:var(--moutarde);}
 
 /* boutons */
 .btn-outline{border:1px solid var(--ink);color:var(--ink);background:transparent;}
@@ -791,7 +790,7 @@ a.btn-text{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-w
 
 /* film : bouton lecture contour ivoire */
 .film{border-radius:16px;}
-.film .film-play i{background:transparent;border:1.5px solid rgba(243,239,230,.9);color:#F3EFE6;box-shadow:none;width:64px;height:64px;font-size:1.2rem;padding-left:4px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
+.film .film-play i{background:transparent;border:1.5px solid rgba(255,255,255,.9);color:#FFFFFF;box-shadow:none;width:64px;height:64px;font-size:1.2rem;padding-left:4px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
 
 /* bloc final */
 .final-id img{width:56px;height:56px;object-position:50% 20%;}
@@ -805,24 +804,24 @@ footer .lg-ivory,footer .gv-ivory{display:none;}
 
 /* pages internes */
 .est-band{padding:clamp(28px,4vw,48px) 0;margin-bottom:clamp(28px,4vw,48px);}
-.est-band .est-now{background:#F3EFE6;color:var(--ink);border-radius:16px;margin:0;}
-.est-band .est-now .label{color:#8A6614;}
-.est-band .est-now h2{color:#0F0E0C;} .est-band .est-now h2 em{color:#8A6614;}
-.est-band .est-now p{color:#3A3630;}
-.est-band .est-now .btn-primary{background:#0F0E0C;color:#F3EFE6;border-color:#0F0E0C;}
-.est-band .est-now .btn-primary:hover{background:#26221D;border-color:#26221D;}
+.est-band .est-now{background:#FFFFFF;color:var(--ink);border-radius:16px;margin:0;}
+.est-band .est-now .label{color:#1C54CA;}
+.est-band .est-now h2{color:#0E1A4F;} .est-band .est-now h2 em{color:#1C54CA;}
+.est-band .est-now p{color:#2C3766;}
+.est-band .est-now .btn-primary{background:#0E1A4F;color:#FFFFFF;border-color:#0E1A4F;}
+.est-band .est-now .btn-primary:hover{background:#212F73;border-color:#212F73;}
 .field>label,.field>.lab{font-size:14px;}
 .field input[type=text],.field input[type=tel],.field input[type=email],.field input[type=number],.field select{min-height:56px;border-radius:12px;}
 .field textarea{border-radius:12px;}
 .sim-range{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:4px 0 0;background:transparent;accent-color:var(--moutarde);cursor:pointer;}
 .sim-range::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:var(--line-strong);}
 .sim-range::-moz-range-track{height:4px;border-radius:4px;background:var(--line-strong);}
-.sim-range::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--moutarde);border:3px solid #F7F6F2;box-shadow:0 2px 8px rgba(15,14,12,.3);margin-top:-12px;}
-.sim-range::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--moutarde);border:3px solid #F7F6F2;}
+.sim-range::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--moutarde);border:3px solid #F5F7FC;box-shadow:0 2px 8px rgba(14,26,79,.3);margin-top:-12px;}
+.sim-range::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--moutarde);border:3px solid #F5F7FC;}
 .reel-filter{margin-bottom:22px;}
-.tone-dark .pill{color:var(--night-ink);border-color:rgba(243,239,230,.34);}
-.tone-dark .pill:hover{background:rgba(243,239,230,.08);}
-.tone-dark .pill[aria-pressed="true"]{background:#F3EFE6;color:#0F0E0C;border-color:#F3EFE6;}
+.tone-dark .pill{color:var(--night-ink);border-color:rgba(255,255,255,.34);}
+.tone-dark .pill:hover{background:rgba(255,255,255,.08);}
+.tone-dark .pill[aria-pressed="true"]{background:#FFFFFF;color:#0E1A4F;border-color:#FFFFFF;}
 .reels-grid .reel[hidden]{display:none;}
 .toc{border:1px solid var(--line);border-radius:12px;padding:0 18px;margin:0 0 28px;background:var(--surface);}
 .toc summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600;list-style:none;}
@@ -851,39 +850,39 @@ footer .lg-ivory,footer .gv-ivory{display:none;}
   /* en-tête */
   #nav{height:calc(64px + env(safe-area-inset-top,0px));transition:background .4s var(--ease),border-color .4s var(--ease);}
   #nav::before{transition:opacity .4s var(--ease),background .4s var(--ease);}
-  body.scrolled #nav::before,html[data-tone="dark"] body.scrolled #nav::before{background:rgba(15,14,12,.94)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:1;}
-  body.scrolled #nav{color:#F3EFE6;border-bottom-color:rgba(243,239,230,.1);}
+  body.scrolled #nav::before,html[data-tone="dark"] body.scrolled #nav::before{background:rgba(14,26,79,.94)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:1;}
+  body.scrolled #nav{color:#FFFFFF;border-bottom-color:rgba(255,255,255,.1);}
   body.scrolled #nav .brand .lg-ink{display:none;} body.scrolled #nav .brand .lg-ivory{display:block;}
   #nav .brand img{height:28px;width:auto;}
   #burger{height:42px;padding:0 18px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font-size:14px;font-weight:600;}
 
   /* héros */
   #hero,#hero .hero-in{min-height:100svh;}
-  #hero .hero-veil{background:linear-gradient(180deg,rgba(15,14,12,.35) 0%,rgba(15,14,12,0) 16%,rgba(15,14,12,.08) 22%,rgba(15,14,12,.55) 36%,rgba(15,14,12,.8) 55%,rgba(15,14,12,.94) 100%)!important;}
+  #hero .hero-veil{background:linear-gradient(180deg,rgba(14,26,79,.35) 0%,rgba(14,26,79,0) 16%,rgba(14,26,79,.08) 22%,rgba(14,26,79,.55) 36%,rgba(14,26,79,.8) 55%,rgba(14,26,79,.94) 100%)!important;}
   #hero .hero-in{display:flex;flex-direction:column;justify-content:flex-end;padding:calc(64px + env(safe-area-inset-top,0px) + 16px) 20px calc(24px + env(safe-area-inset-bottom,0px));}
   #hero .hero-txt{gap:14px;max-width:none;}
-  #hero .hero-kicker{font-family:var(--font-text);font-weight:600;font-size:12px;letter-spacing:.18em;color:#E3B341;text-shadow:0 1px 14px rgba(15,14,12,.9),0 0 2px rgba(15,14,12,.6);}
-  #hero h1{font-weight:340;font-size:clamp(40px,11.7vw,48px);line-height:1;letter-spacing:-.018em;color:#F3EFE6;max-width:6.912em;font-variation-settings:"opsz" 144;}
-  #hero h1 em{color:#E3B341;}
-  #hero .hero-tag{font-family:var(--font-display);font-style:italic;font-weight:360;font-size:19px;line-height:1.3;color:rgba(243,239,230,.85);margin:0;}
+  #hero .hero-kicker{font-family:var(--font-text);font-weight:600;font-size:12px;letter-spacing:.18em;color:#8EC5FF;text-shadow:0 1px 14px rgba(14,26,79,.9),0 0 2px rgba(14,26,79,.6);}
+  #hero h1{font-weight:340;font-size:clamp(40px,11.7vw,48px);line-height:1;letter-spacing:-.018em;color:#FFFFFF;max-width:6.912em;font-variation-settings:"opsz" 144;}
+  #hero h1 em{color:#8EC5FF;}
+  #hero .hero-tag{font-family:var(--font-display);font-style:italic;font-weight:360;font-size:19px;line-height:1.3;color:rgba(255,255,255,.85);margin:0;}
   #hero .btn-row{display:flex;flex-direction:column;gap:10px;}
   #hero .btn-row .btn{min-height:58px;border-radius:999px;font-size:17px;font-weight:600;}
-  #hero .btn-row .btn-primary{background:#F3EFE6;color:#0F0E0C;border-color:#F3EFE6;box-shadow:0 14px 36px -14px rgba(0,0,0,.7);}
-  #hero .btn-row .btn:not(.btn-primary){background:transparent;color:#F3EFE6;border:1px solid rgba(243,239,230,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
-  #hero .hero-assure{font-family:var(--font-text);font-weight:500;font-size:14px;color:rgba(243,239,230,.78);gap:10px;align-items:center;}
-  #hero .hero-assure i{flex:0 0 22px;width:22px;height:1px;background:#E3B341;margin:0;}
-  #hero .scroll-cue{display:block;position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 2px);width:1px;height:28px;margin-left:-.5px;background:rgba(243,239,230,.6);z-index:3;animation:cue 1.8s ease-in-out infinite;transition:opacity .4s;}
+  #hero .btn-row .btn-primary{background:#FFFFFF;color:#0E1A4F;border-color:#FFFFFF;box-shadow:0 14px 36px -14px rgba(0,0,0,.7);}
+  #hero .btn-row .btn:not(.btn-primary){background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
+  #hero .hero-assure{font-family:var(--font-text);font-weight:500;font-size:14px;color:rgba(255,255,255,.78);gap:10px;align-items:center;}
+  #hero .hero-assure i{flex:0 0 22px;width:22px;height:1px;background:#8EC5FF;margin:0;}
+  #hero .scroll-cue{display:block;position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 2px);width:1px;height:28px;margin-left:-.5px;background:rgba(255,255,255,.6);z-index:3;animation:cue 1.8s ease-in-out infinite;transition:opacity .4s;}
   body.scrolled #hero .scroll-cue,body.cue-off #hero .scroll-cue{opacity:0!important;animation:none;}
   @keyframes cue{0%,100%{opacity:.3;}50%{opacity:.9;}}
 
   /* menu plein écran */
-  #menu{background:#0F0E0C;padding:calc(16px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px));transform:translateY(12px);transition:opacity .32s var(--ease),transform .32s var(--ease),visibility 0s linear .32s;}
+  #menu{background:#0E1A4F;padding:calc(16px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px));transform:translateY(12px);transition:opacity .32s var(--ease),transform .32s var(--ease),visibility 0s linear .32s;}
   #menu.open{transform:none;transition:opacity .32s var(--ease),transform .32s var(--ease);}
   #menu .m-top{min-height:48px;margin-top:0;}
   #menu-close{min-height:44px;}
   #menu ul{margin-top:12px;}
-  #menu li a{flex-direction:column;align-items:flex-start;gap:2px;padding:12px 0;border-bottom:1px solid rgba(243,239,230,.12);font-family:var(--font-display);font-weight:340;font-size:34px;line-height:1.1;}
-  #menu li a small{font-family:var(--font-text);font-size:13px;color:#A9A297;font-weight:500;}
+  #menu li a{flex-direction:column;align-items:flex-start;gap:2px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12);font-family:var(--font-display);font-weight:340;font-size:34px;line-height:1.1;}
+  #menu li a small{font-family:var(--font-text);font-size:13px;color:#B3BFE8;font-weight:500;}
   #menu li a.ext::after{position:absolute;right:0;}
   #menu li{position:relative;}
   #menu .btn-primary{min-height:58px;margin-top:24px;}
@@ -893,16 +892,16 @@ footer .lg-ivory,footer .gv-ivory{display:none;}
   #biens{padding:40px 0 72px!important;}
   #biens .biens-head{padding-inline:20px!important;flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:22px;}
   #biens .biens-t{font-style:normal;font-family:var(--font-display);font-weight:340;font-size:32px;line-height:1.05;}
-  #biens .biens-sub{font-size:15px;line-height:1.5;color:#A9A297;max-width:20.74em;}
+  #biens .biens-sub{font-size:15px;line-height:1.5;color:#B3BFE8;max-width:20.74em;}
   #biens .biens-nav{display:none;}
   .biens-row{--edge:20px;gap:14px;padding:4px 20px 30px;scroll-padding-inline:20px;}
   .biens-row::after{flex:0 0 6px;}
   .biens-row .reel{flex:0 0 78vw!important;}
   .biens-row .reel-v{border-radius:20px!important;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)!important;}
   .biens-row .reel figcaption b{font-family:var(--font-display);font-weight:400;font-size:18px;}
-  .biens-row .reel figcaption span{font-size:12px;color:#A9A297;background:transparent;padding:0;margin-top:4px;-webkit-backdrop-filter:none;backdrop-filter:none;letter-spacing:.02em;}
+  .biens-row .reel figcaption span{font-size:12px;color:#B3BFE8;background:transparent;padding:0;margin-top:4px;-webkit-backdrop-filter:none;backdrop-filter:none;letter-spacing:.02em;}
   .biens-row .reel-v::after{height:40%!important;}
-  .reel .snd{width:40px;height:40px;border:1px solid rgba(243,239,230,.35);background:rgba(15,14,12,.5);}
+  .reel .snd{width:40px;height:40px;border:1px solid rgba(255,255,255,.35);background:rgba(14,26,79,.5);}
   .dots{display:flex;}
   #biens .dots{margin-top:0;}
 
@@ -921,28 +920,28 @@ footer .lg-ivory,footer .gv-ivory{display:none;}
   /* 3.3 qui je suis */
   #qui{padding-top:72px!important;}
   .who-lite{display:block;}
-  .who-lite .who-img{position:relative;margin:0;aspect-ratio:4/5;max-width:none;width:100%;border-radius:20px;overflow:hidden;background:#1A1815;}
+  .who-lite .who-img{position:relative;margin:0;aspect-ratio:4/5;max-width:none;width:100%;border-radius:20px;overflow:hidden;background:#16235F;}
   .who-lite .who-img img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;}
-  .who-lite .who-img::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(0deg,rgba(15,14,12,.9),rgba(15,14,12,0));}
-  .who-ov{position:absolute;left:20px;right:20px;bottom:20px;z-index:2;display:flex;flex-direction:column;gap:6px;color:#F3EFE6;}
+  .who-lite .who-img::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(0deg,rgba(14,26,79,.9),rgba(14,26,79,0));}
+  .who-ov{position:absolute;left:20px;right:20px;bottom:20px;z-index:2;display:flex;flex-direction:column;gap:6px;color:#FFFFFF;}
   .who-ov b{font-family:var(--font-display);font-weight:340;font-size:32px;line-height:1.05;}
-  .who-ov span{font-size:15px;line-height:1.5;color:rgba(243,239,230,.85);}
+  .who-ov span{font-size:15px;line-height:1.5;color:rgba(255,255,255,.85);}
   .who-lite .who-txt{margin-top:10px;}
 
   /* 3.4 équipe (fond anthracite) */
-  #equipe{background:#0F0E0C;color:#F3EFE6;padding:72px 20px!important;margin-top:72px;}
-  #equipe .label{color:#E3B341;}
-  #equipe .display{color:#F3EFE6;} #equipe .display em{color:#E3B341;}
-  #equipe .team-intro{margin-bottom:24px;} #equipe .team-intro p{font-size:16px;line-height:1.6;color:rgba(243,239,230,.85);}
+  #equipe{background:#0E1A4F;color:#FFFFFF;padding:72px 20px!important;margin-top:72px;}
+  #equipe .label{color:#8EC5FF;}
+  #equipe .display{color:#FFFFFF;} #equipe .display em{color:#8EC5FF;}
+  #equipe .team-intro{margin-bottom:24px;} #equipe .team-intro p{font-size:16px;line-height:1.6;color:rgba(255,255,255,.85);}
   #equipe .why{gap:14px;}
-  #equipe .why-card{flex:0 0 82vw;position:relative;margin:0!important;aspect-ratio:4/5;border-radius:20px;overflow:hidden;gap:0;background:#1A1815;}
+  #equipe .why-card{flex:0 0 82vw;position:relative;margin:0!important;aspect-ratio:4/5;border-radius:20px;overflow:hidden;gap:0;background:#16235F;}
   #equipe .why-img{position:absolute;inset:0;aspect-ratio:auto;max-height:none;}
-  #equipe .why-img::after{content:"";position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(0deg,rgba(15,14,12,.94) 10%,rgba(15,14,12,0));}
-  #equipe .why-card h3,#equipe .why-card p{position:relative;z-index:2;padding:0 20px;color:#F3EFE6;}
+  #equipe .why-img::after{content:"";position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(0deg,rgba(14,26,79,.94) 10%,rgba(14,26,79,0));}
+  #equipe .why-card h3,#equipe .why-card p{position:relative;z-index:2;padding:0 20px;color:#FFFFFF;}
   #equipe .why-card h3{margin-top:auto;font-size:22px;font-family:var(--font-display);font-weight:400;}
-  #equipe .why-card p{font-size:14px;line-height:1.5;color:rgba(243,239,230,.85);padding-bottom:20px;margin-top:6px;}
+  #equipe .why-card p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.85);padding-bottom:20px;margin-top:6px;}
   #equipe .why-card{display:flex;flex-direction:column;}
-  #equipe .btn{color:#F3EFE6;border-color:rgba(243,239,230,.34);width:100%;}
+  #equipe .btn{color:#FFFFFF;border-color:rgba(255,255,255,.34);width:100%;}
 
   /* 3.5 film */
   #home-film{padding:72px 0!important;margin-top:0;}
@@ -953,7 +952,7 @@ footer .lg-ivory,footer .gv-ivory{display:none;}
   /* 3.6 preuve (fond ivoire) */
   #proof{padding-block:72px 0!important;}
   .proof-grid.facts4{border:0;gap:12px;}
-  .proof-grid.facts4>div,.proof-grid.facts4>div:nth-child(n){flex:0 0 66vw;border:1px solid rgba(15,14,12,.12)!important;border-radius:16px;padding:20px!important;background:var(--surface);}
+  .proof-grid.facts4>div,.proof-grid.facts4>div:nth-child(n){flex:0 0 66vw;border:1px solid rgba(14,26,79,.12)!important;border-radius:16px;padding:20px!important;background:var(--surface);}
   .proof-grid.facts4 .fact b{font-size:28px;}
   .proof-grid.facts4 .fact span{font-size:14px;}
   #proof .dots{margin-top:14px;}
@@ -969,7 +968,7 @@ footer .lg-ivory,footer .gv-ivory{display:none;}
   #reels-home .reel figcaption span{display:none;}
   #reels-home .reel .snd{top:8px;right:8px;width:36px;height:36px;}
   #home-reels .reels-hint{display:none;}
-  #home-reels .reels-all{margin-top:22px;width:100%;color:#F3EFE6;border-color:rgba(243,239,230,.34);}
+  #home-reels .reels-all{margin-top:22px;width:100%;color:#FFFFFF;border-color:rgba(255,255,255,.34);}
 
   /* 3.8 conseils */
   #home-conseils .sec-head.row{flex-direction:column;align-items:flex-start;}
@@ -991,46 +990,46 @@ footer .lg-ivory,footer .gv-ivory{display:none;}
   .communes li span:last-child{display:block;text-align:left!important;font-size:12px!important;margin-top:2px;}
 
   /* 3.11 podcast (fond anthracite) */
-  #home-pod{background:#0F0E0C;color:#F3EFE6;padding:72px 20px!important;margin-top:72px;max-width:none;}
-  #home-pod .label{color:#E3B341;} #home-pod .display{color:#F3EFE6;}
-  #home-pod .pod{background:#1A1815;border-color:rgba(243,239,230,.14);border-radius:16px;color:#F3EFE6;}
-  #home-pod .pod .t{color:#F3EFE6;} #home-pod .pod .body{color:rgba(243,239,230,.85);}
-  #home-pod .eps a{color:#F3EFE6;}
-  #home-pod .pod .wave{display:flex!important;} #home-pod .pod .wave i{display:block;background:#E3B341;opacity:.8;}
-  #home-pod .btn{color:#F3EFE6;border-color:rgba(243,239,230,.34);width:100%;}
+  #home-pod{background:#0E1A4F;color:#FFFFFF;padding:72px 20px!important;margin-top:72px;max-width:none;}
+  #home-pod .label{color:#8EC5FF;} #home-pod .display{color:#FFFFFF;}
+  #home-pod .pod{background:#16235F;border-color:rgba(255,255,255,.14);border-radius:16px;color:#FFFFFF;}
+  #home-pod .pod .t{color:#FFFFFF;} #home-pod .pod .body{color:rgba(255,255,255,.85);}
+  #home-pod .eps a{color:#FFFFFF;}
+  #home-pod .pod .wave{display:flex!important;} #home-pod .pod .wave i{display:block;background:#8EC5FF;opacity:.8;}
+  #home-pod .btn{color:#FFFFFF;border-color:rgba(255,255,255,.34);width:100%;}
   #home-pod .btn-row{flex-direction:column;align-items:stretch;}
 
   /* 3.12 bloc final */
   #home-final .final h2{font-size:34px!important;}
-  #home-final .way{min-height:64px;padding:12px 18px;border-color:rgba(243,239,230,.14);border-radius:14px;}
+  #home-final .way{min-height:64px;padding:12px 18px;border-color:rgba(255,255,255,.14);border-radius:14px;}
   #home-final .sec{padding-block:72px!important;}
 
   /* 3.13 barre fixe */
   #stickybar{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));}
   #stickybar .btn{min-height:50px;border-radius:999px;}
-  #stickybar .btn-primary{background:#F3EFE6;color:#0F0E0C;border-color:#F3EFE6;}
-  #stickybar .ico{background:#0F0E0C;color:#F3EFE6;border-color:rgba(243,239,230,.2);}
+  #stickybar .btn-primary{background:#FFFFFF;color:#0E1A4F;border-color:#FFFFFF;}
+  #stickybar .ico{background:#0E1A4F;color:#FFFFFF;border-color:rgba(255,255,255,.2);}
 
   /* 3.14 pied de page sombre */
-  footer{background:#0F0E0C;color:#F3EFE6;border-top:0;padding:56px 0 calc(90px + env(safe-area-inset-bottom,0px))!important;}
+  footer{background:#0E1A4F;color:#FFFFFF;border-top:0;padding:56px 0 calc(90px + env(safe-area-inset-bottom,0px))!important;}
   footer .lg-ink,footer .gv-navy{display:none!important;} footer .lg-ivory,footer .gv-ivory{display:block!important;}
   footer .ft-logo{width:180px;}
   footer .ft{grid-template-columns:1fr!important;gap:32px;}
-  footer .ft-brand,footer .ft-brand .q{color:#F3EFE6;}
-  footer .ft-brand{color:rgba(243,239,230,.8);}
-  footer .ft .ft-h{color:#E3B341;}
-  footer a,footer .ft a{color:rgba(243,239,230,.88);}
-  footer .ft a:hover{color:#F3EFE6;}
+  footer .ft-brand,footer .ft-brand .q{color:#FFFFFF;}
+  footer .ft-brand{color:rgba(255,255,255,.8);}
+  footer .ft .ft-h{color:#8EC5FF;}
+  footer a,footer .ft a{color:rgba(255,255,255,.88);}
+  footer .ft a:hover{color:#FFFFFF;}
   footer .ft>div:not(.ft-brand) ul{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;}
   footer .ft>div:not(.ft-brand) a{display:inline-flex;min-height:44px;align-items:center;}
-  footer .ft-bot{border-top-color:rgba(243,239,230,.14);color:#A9A297;}
-  footer .ft-bot button{color:#A9A297;border-color:rgba(243,239,230,.2);min-height:44px;}
+  footer .ft-bot{border-top-color:rgba(255,255,255,.14);color:#B3BFE8;}
+  footer .ft-bot button{color:#B3BFE8;border-color:rgba(255,255,255,.2);min-height:44px;}
 
   /* §4 pages internes */
   .page-head .display.d-xl,.page-head h1.display{font-size:36px!important;line-height:1.05;}
   .page-head .lede{font-size:17px;}
   .page-hero .pimg img{opacity:.4!important;}
-  .page-hero .pimg::after{background:linear-gradient(180deg,rgba(15,14,12,.55) 0%,rgba(15,14,12,.2) 40%,rgba(15,14,12,.85) 85%,#0F0E0C 100%)!important;}
+  .page-hero .pimg::after{background:linear-gradient(180deg,rgba(14,26,79,.55) 0%,rgba(14,26,79,.2) 40%,rgba(14,26,79,.85) 85%,#0E1A4F 100%)!important;}
   .page-hero .pimg{position:absolute!important;inset:0;height:auto!important;min-height:0!important;}
   .page-hero .page-head{padding-top:calc(64px + env(safe-area-inset-top,0px) + 96px)!important;}
   .est-band .est-now{padding:22px 20px;grid-template-columns:1fr;}
@@ -1062,11 +1061,11 @@ footer .lg-ivory,footer .gv-ivory{display:none;}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://shawez-immo.com/#site", "url": "https://shawez-immo.com/", "name": "Shawez Ali — Agent immobilier à Dijon", "inLanguage": "fr-FR", "publisher": {"@id": "https://shawez-immo.com/#shawez"}}, {"@type": "Person", "@id": "https://shawez-immo.com/#shawez", "name": "Shawez Ali", "givenName": "Shawez", "familyName": "Ali", "jobTitle": "Agent immobilier", "description": "Agent immobilier à Dijon (agent commercial en immobilier rattaché à l'agence GRAVELIN IMMO, 30 rue Bannelier) : estimation offerte, vente d'appartements, de maisons, d'immeubles et de commerces à Dijon, en Côte-d'Or et en Bourgogne.", "url": "https://shawez-immo.com/", "image": "https://shawez-immo.com/assets/shawez-ali-portrait-veste-verte.webp", "email": "shawez@gravelin-immo.com", "telephone": "+33767579228", "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+33767579228", "availableLanguage": ["fr", "en", "hi", "ur", "pa", "fa", "el", "ar"], "hoursAvailable": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "19:00"}}, "worksFor": {"@id": "https://shawez-immo.com/#gravelin"}, "sameAs": ["https://www.instagram.com/shawez_immo", "https://www.linkedin.com/in/shawez-ali", "https://www.tiktok.com/@shawez_immo", "https://www.google.com/maps/search/?api=1&query=Shawez%20Ali&query_place_id=ChIJqQpGAKPcg6gRg_CLthoGaP8", "https://www.cylex-locale.fr/entreprises/shawez-ali-%E2%80%94-agent-immobilier-34684176.html"], "workLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "streetAddress": "30 rue Bannelier", "postalCode": "21000", "addressLocality": "Dijon", "addressCountry": "FR"}}, "knowsAbout": ["Estimation immobilière à Dijon", "Vente d'appartements et de maisons", "Immobilier d'entreprise et fonds de commerce", "Marché immobilier de Dijon et de la Côte-d'Or"], "areaServed": [{"@type": "City", "name": "Dijon"}, {"@type": "AdministrativeArea", "name": "Côte-d'Or"}, {"@type": "AdministrativeArea", "name": "Bourgogne"}], "knowsLanguage": ["fr", "en", "hi", "ur", "pa", "fa", "el", "ar"]}, {"@type": "RealEstateAgent", "@id": "https://shawez-immo.com/#gravelin", "name": "GRAVELIN IMMO", "url": "https://www.gravelin-immo.com/", "telephone": "+33345343531", "address": {"@type": "PostalAddress", "streetAddress": "30 rue Bannelier", "postalCode": "21000", "addressLocality": "Dijon", "addressCountry": "FR"}, "employee": {"@id": "https://shawez-immo.com/#shawez"}, "sameAs": ["https://www.gravelin-immo.com/", "https://www.instagram.com/gravelin_immo"], "geo": {"@type": "GeoCoordinates", "latitude": 47.32466, "longitude": 5.03758}}, {"@type": "RealEstateAgent", "@id": "https://shawez-immo.com/#agent", "name": "Shawez Ali", "url": "https://shawez-immo.com/", "image": ["https://shawez-immo.com/assets/shawez-ali-portrait-veste-verte.webp", "https://shawez-immo.com/assets/shawez-ali-portrait-sourire.webp"], "telephone": "+33767579228", "email": "shawez@gravelin-immo.com", "address": {"@type": "PostalAddress", "streetAddress": "30 rue Bannelier", "postalCode": "21000", "addressLocality": "Dijon", "addressRegion": "Côte-d'Or", "addressCountry": "FR"}, "hasMap": "https://www.google.com/maps/search/?api=1&query=Shawez%20Ali&query_place_id=ChIJqQpGAKPcg6gRg_CLthoGaP8", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "19:00"}], "areaServed": [{"@type": "City", "name": "Dijon"}, {"@type": "City", "name": "Talant"}, {"@type": "City", "name": "Fontaine-lès-Dijon"}, {"@type": "City", "name": "Chenôve"}, {"@type": "City", "name": "Quetigny"}, {"@type": "City", "name": "Longvic"}, {"@type": "City", "name": "Chevigny-Saint-Sauveur"}, {"@type": "City", "name": "Saint-Apollinaire"}, {"@type": "City", "name": "Marsannay-la-Côte"}, {"@type": "City", "name": "Plombières-lès-Dijon"}, {"@type": "City", "name": "Neuilly-Crimolois"}, {"@type": "City", "name": "Ahuy"}, {"@type": "City", "name": "Daix"}, {"@type": "City", "name": "Perrigny-lès-Dijon"}, {"@type": "City", "name": "Sennecey-lès-Dijon"}, {"@type": "City", "name": "Couchey"}, {"@type": "City", "name": "Fenay"}, {"@type": "City", "name": "Gevrey-Chambertin"}, {"@type": "City", "name": "Nuits-Saint-Georges"}, {"@type": "City", "name": "Beaune"}, {"@type": "City", "name": "Genlis"}, {"@type": "City", "name": "Auxonne"}, {"@type": "City", "name": "Is-sur-Tille"}, {"@type": "AdministrativeArea", "name": "Côte-d'Or"}, {"@type": "AdministrativeArea", "name": "Bourgogne"}], "founder": {"@id": "https://shawez-immo.com/#shawez"}, "parentOrganization": {"@id": "https://shawez-immo.com/#gravelin"}, "sameAs": ["https://www.instagram.com/shawez_immo", "https://www.linkedin.com/in/shawez-ali", "https://www.tiktok.com/@shawez_immo", "https://www.google.com/maps/search/?api=1&query=Shawez%20Ali&query_place_id=ChIJqQpGAKPcg6gRg_CLthoGaP8", "https://www.cylex-locale.fr/entreprises/shawez-ali-%E2%80%94-agent-immobilier-34684176.html"], "alternateName": "Shawez Ali Immobilier", "description": "Agent immobilier à Dijon, rattaché à l'agence GRAVELIN IMMO (30 rue Bannelier) : estimation offerte, vente d'appartements, de maisons, de châteaux et biens de prestige, d'immeubles, de terrains, de fonds de commerce et de murs commerciaux, mise en location sans gestion, à Dijon, en Côte-d'Or et en Bourgogne.", "logo": "https://shawez-immo.com/assets/logo-full-ink.webp", "geo": {"@type": "GeoCoordinates", "latitude": 47.32466, "longitude": 5.03758}, "openingHours": "Mo-Fr 09:00-19:00", "currenciesAccepted": "EUR", "knowsAbout": ["Estimation immobilière", "Vente d'appartements et de maisons", "Châteaux et biens de prestige en Bourgogne", "Fonds de commerce", "Murs commerciaux et immobilier professionnel", "Immeubles de rapport", "Terrains à bâtir", "Mise en location", "Marché immobilier de Dijon et de la Côte-d'Or", "Prix immobiliers DVF"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Estimation immobilière offerte", "url": "https://shawez-immo.com/estimation-immobiliere-dijon/", "description": "Visite et avis de valeur écrit, appuyé sur les ventes réelles (DVF), offert et sans engagement.", "provider": {"@id": "https://shawez-immo.com/#agent"}}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Vente d'appartements et de maisons", "url": "https://shawez-immo.com/vendre-bien-immobilier-dijon/", "description": "Photos, film, drone, diffusion et visites, jusqu'à la signature chez le notaire.", "provider": {"@id": "https://shawez-immo.com/#agent"}}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Vente de châteaux et de biens de prestige", "url": "https://shawez-immo.com/chateau-a-vendre-bourgogne/", "description": "Châteaux, propriétés et demeures de caractère en Côte-d'Or et en Bourgogne.", "provider": {"@id": "https://shawez-immo.com/#agent"}}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Cession de fonds de commerce", "url": "https://shawez-immo.com/vendre-commerce-dijon/", "description": "Restaurants, hôtels, boutiques : dossier sous accord de confidentialité.", "provider": {"@id": "https://shawez-immo.com/#agent"}}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Fonds de commerce à vendre", "url": "https://shawez-immo.com/fonds-de-commerce-a-vendre-dijon/", "description": "Accompagnement des repreneurs, de la visite à l'acte de cession.", "provider": {"@id": "https://shawez-immo.com/#agent"}}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Murs commerciaux, bureaux, locaux et immeubles", "url": "https://shawez-immo.com/immobilier-professionnel-dijon/", "description": "Vente et achat d'immobilier professionnel et d'immeubles de rapport.", "provider": {"@id": "https://shawez-immo.com/#agent"}}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Terrains à bâtir", "url": "https://shawez-immo.com/biens-a-vendre-dijon/", "description": "Terrains à bâtir à Dijon et en Côte-d'Or.", "provider": {"@id": "https://shawez-immo.com/#agent"}}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Mise en location sans gestion", "url": "https://shawez-immo.com/location-immobiliere-dijon/", "description": "Recherche du locataire, vérification du dossier, bail et état des lieux d'entrée ; pas de gestion locative.", "provider": {"@id": "https://shawez-immo.com/#agent"}}}], "mainEntityOfPage": {"@id": "https://shawez-immo.com/#page"}, "knowsLanguage": ["fr", "en", "hi", "ur", "pa", "fa", "el", "ar"]}, {"@type": "WebPage", "@id": "https://shawez-immo.com/#page", "url": "https://shawez-immo.com/", "name": "Agent immobilier à Dijon | Shawez Ali, GRAVELIN IMMO", "description": "Shawez Ali, agent immobilier à Dijon chez GRAVELIN IMMO. Du studio au château, le même service : photos, film, home staging virtuel. Estimation offerte.", "inLanguage": "fr-FR", "isPartOf": {"@id": "https://shawez-immo.com/#site"}, "about": {"@id": "https://shawez-immo.com/#agent"}, "dateModified": "2026-11-25"}, {"@type": "VideoObject", "name": "Shawez Ali, puis une longère en pierre filmée par l'équipe", "description": "Boucle d'ouverture de l'accueil : Shawez Ali, puis les vues d'un bien filmé en 4K par son équipe (drone, cour, pièces).", "thumbnailUrl": ["https://shawez-immo.com/hero-poster.webp?v=5"], "contentUrl": "https://shawez-immo.com/hero.mp4?v=5", "uploadDate": "2026-09-26", "duration": "PT22S", "inLanguage": "fr-FR", "author": {"@id": "https://shawez-immo.com/#shawez"}}, {"@type": "VideoObject", "@id": "https://shawez-immo.com/#film-equipe", "name": "Le film d'un bien : une longère en pierre, du drone aux intérieurs", "description": "Film de visite monté par l'équipe de Shawez Ali : vues au drone, extérieurs, pièces à vivre, chambres. Un exemple de la mise en valeur réalisée pour chaque bien.", "thumbnailUrl": ["https://shawez-immo.com/film-equipe-poster.webp?v=5"], "contentUrl": "https://shawez-immo.com/film-equipe.mp4", "uploadDate": "2026-09-25", "duration": "PT42S", "inLanguage": "fr-FR", "author": {"@id": "https://shawez-immo.com/#shawez"}}]}</script>
 <style id="sortie-css">
-#sortie{position:fixed;inset:0;z-index:400;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:calc(24px + env(safe-area-inset-top,0px)) 28px calc(24px + env(safe-area-inset-bottom,0px));background:#0F0E0C;color:#F3EFE6;text-align:center;opacity:0;transition:opacity .22s ease;}
+#sortie{position:fixed;inset:0;z-index:400;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:calc(24px + env(safe-area-inset-top,0px)) 28px calc(24px + env(safe-area-inset-bottom,0px));background:#0E1A4F;color:#FFFFFF;text-align:center;opacity:0;transition:opacity .22s ease;}
 #sortie.on{opacity:1;}
 #sortie img{width:64px;height:auto;animation:sortie-in .5s ease both;}
-#sortie p{margin:0;max-width:22em;font-family:var(--font-text,'Schibsted Grotesk',sans-serif);font-size:16px;line-height:1.5;color:rgba(243,239,230,.88);}
-#sortie p strong{display:block;margin-bottom:6px;font-family:var(--font-display,'Familjen Grotesk',sans-serif);font-weight:360;font-size:24px;line-height:1.2;color:#F3EFE6;}
+#sortie p{margin:0;max-width:22em;font-family:var(--font-text,'Schibsted Grotesk',sans-serif);font-size:16px;line-height:1.5;color:rgba(255,255,255,.88);}
+#sortie p strong{display:block;margin-bottom:6px;font-family:var(--font-display,'Familjen Grotesk',sans-serif);font-weight:360;font-size:24px;line-height:1.2;color:#FFFFFF;}
 @keyframes sortie-in{from{opacity:0;transform:scale(.92);}to{opacity:1;transform:none;}}
 @media(prefers-reduced-motion:reduce){#sortie,#sortie img{transition:none;animation:none;}}
 </style>
@@ -1103,7 +1102,7 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
 .nav-compte:hover{background:rgba(127,127,127,.18);}
 .nav-compte:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
 .nav-compte .nc-txt{display:none;}
-.nav-compte .nc-dot{display:none;position:absolute;top:-1px;right:-1px;width:11px;height:11px;border-radius:50%;background:#3FA66B;box-shadow:0 0 0 2px rgba(15,14,12,.35);}
+.nav-compte .nc-dot{display:none;position:absolute;top:-1px;right:-1px;width:11px;height:11px;border-radius:50%;background:#3FA66B;box-shadow:0 0 0 2px rgba(14,26,79,.35);}
 .nav-compte.is-in .nc-dot{display:block;}
 @media(min-width:760px){.nav-compte.is-in{width:auto;padding:0 16px 0 13px;}.nav-compte.is-in .nc-txt{display:inline;}.nav-compte.is-in .nc-dot{position:static;box-shadow:none;width:9px;height:9px;order:-1;}}
 @media(max-width:359px){.nav-compte{width:38px;height:38px;}}
@@ -1111,15 +1110,15 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
 </style>
 <style id="conversion-v1">
 /* Bouton principal : un seul style partout, le plus contrasté de la page (encre sur fond clair, ivoire sur fond sombre) */
-.btn-primary{font-weight:700;box-shadow:0 12px 28px -16px rgba(15,14,12,.6);}
+.btn-primary{font-weight:700;box-shadow:0 12px 28px -16px rgba(14,26,79,.6);}
 .btn-primary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
 /* Ce que vous avez avec Shawez */
 #atouts{padding-top:clamp(48px,7vw,104px);}
 .at-head{display:flex;flex-direction:column;gap:12px;margin-bottom:clamp(24px,3vw,40px);}
 .at-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);}
 .at-grid li{display:flex;flex-direction:column;gap:6px;padding:clamp(18px,2.2vw,30px);background:var(--surface);border:1px solid var(--line);border-radius:18px;transition:transform var(--t-base) var(--ease),box-shadow var(--t-base) var(--ease);}
-.at-grid li:hover{transform:translateY(-3px);box-shadow:0 22px 44px -28px rgba(15,14,12,.45);}
-.at-grid i{display:grid;place-items:center;width:52px;height:52px;margin-bottom:10px;border-radius:14px;background:#0F0E0C;color:#E3B341;}
+.at-grid li:hover{transform:translateY(-3px);box-shadow:0 22px 44px -28px rgba(14,26,79,.45);}
+.at-grid i{display:grid;place-items:center;width:52px;height:52px;margin-bottom:10px;border-radius:14px;background:#0E1A4F;color:#8EC5FF;}
 .at-grid svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
 .at-grid b{font-family:var(--font-display);font-weight:600;font-size:clamp(1.12rem,1.5vw,1.4rem);line-height:1.15;letter-spacing:-.02em;color:var(--ink);}
 .at-grid span{font-size:.94rem;line-height:1.4;color:var(--muted);}
@@ -1134,17 +1133,17 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,24px);}
 .cmp-col{border-radius:20px;padding:clamp(22px,3vw,40px);}
 .cmp-std{background:var(--stone);color:var(--ink-2);}
-.cmp-sw{background:#0F0E0C;color:#F3EFE6;box-shadow:0 30px 70px -40px rgba(15,14,12,.65);}
+.cmp-sw{background:#0E1A4F;color:#FFFFFF;box-shadow:0 30px 70px -40px rgba(14,26,79,.65);}
 .cmp h3{margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(1.3rem,2vw,1.75rem);line-height:1.15;letter-spacing:-.02em;}
 .cmp-sub{margin:6px 0 16px;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;}
-.cmp-std .cmp-sub{color:#5E5850;} .cmp-sw .cmp-sub{color:#E3B341;}
+.cmp-std .cmp-sub{color:#4B5680;} .cmp-sw .cmp-sub{color:#8EC5FF;}
 .cmp ul{list-style:none;margin:0;padding:0;}
 .cmp li{position:relative;padding:13px 0 13px 38px;border-top:1px solid var(--line);font-size:1rem;line-height:1.45;}
-.cmp-sw li{border-color:rgba(243,239,230,.14);}
+.cmp-sw li{border-color:rgba(255,255,255,.14);}
 .cmp li::before{content:"";position:absolute;left:0;top:12px;width:24px;height:24px;box-sizing:border-box;border-radius:50%;}
-.cmp-std li::before{border:1.5px solid #8A8378;background:linear-gradient(#8A8378,#8A8378) center/10px 1.5px no-repeat;}
-.cmp-sw li::before{background:#E3B341;}
-.cmp-sw li::after{content:"";position:absolute;left:7px;top:19px;width:10px;height:5px;border:solid #0F0E0C;border-width:0 0 2px 2px;transform:rotate(-45deg);}
+.cmp-std li::before{border:1.5px solid #7882A6;background:linear-gradient(#7882A6,#7882A6) center/10px 1.5px no-repeat;}
+.cmp-sw li::before{background:#8EC5FF;}
+.cmp-sw li::after{content:"";position:absolute;left:7px;top:19px;width:10px;height:5px;border:solid #0E1A4F;border-width:0 0 2px 2px;transform:rotate(-45deg);}
 .cmp-cta{margin-top:clamp(24px,3vw,40px);}
 .cmp-proof{margin:14px 0 0;font-size:.9rem;color:var(--ink-2);} .cmp-proof span{color:var(--accent-text);}
 @media(max-width:767px){
@@ -1162,13 +1161,13 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
   .cmp li{font-size:.97rem;}
 }
 /* Barre d'action collante (téléphone et tablette) : Estimer · Appeler · WhatsApp */
-#stickybar.sb3{left:12px;right:12px;gap:4px;padding:5px;background:#0F0E0C;border:1px solid rgba(243,239,230,.16);border-radius:999px;box-shadow:0 18px 40px -12px rgba(0,0,0,.55);}
+#stickybar.sb3{left:12px;right:12px;gap:4px;padding:5px;background:#0E1A4F;border:1px solid rgba(255,255,255,.16);border-radius:999px;box-shadow:0 18px 40px -12px rgba(0,0,0,.55);}
 @media(max-width:900px){#stickybar.sb3{display:flex;}}
-#stickybar.sb3 .btn{flex:1 1 0;min-width:0;min-height:48px;padding:0 6px;gap:6px;border:0;border-radius:999px;background:transparent;color:#F3EFE6;box-shadow:none;font-size:.95rem;font-weight:600;white-space:nowrap;}
-#stickybar.sb3 .btn:hover{background:rgba(243,239,230,.1);transform:none;}
-#stickybar.sb3 .btn-primary,#stickybar.sb3 .btn-primary:hover{flex:1.2 1 0;background:#F3EFE6;color:#0F0E0C;font-weight:700;}
+#stickybar.sb3 .btn{flex:1 1 0;min-width:0;min-height:48px;padding:0 6px;gap:6px;border:0;border-radius:999px;background:transparent;color:#FFFFFF;box-shadow:none;font-size:.95rem;font-weight:600;white-space:nowrap;}
+#stickybar.sb3 .btn:hover{background:rgba(255,255,255,.1);transform:none;}
+#stickybar.sb3 .btn-primary,#stickybar.sb3 .btn-primary:hover{flex:1.2 1 0;background:#FFFFFF;color:#0E1A4F;font-weight:700;}
 #stickybar.sb3 svg{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
-#stickybar.sb3 .btn:focus-visible{outline:2px solid #E3B341;outline-offset:2px;}
+#stickybar.sb3 .btn:focus-visible{outline:2px solid #8EC5FF;outline-offset:2px;}
 @media(min-width:768px) and (max-width:900px){footer{padding-bottom:110px;}}
 </style>
 <style id="nav-location">@media(min-width:760px){#nav .brand{flex-shrink:0;}}@media(max-width:1439px){.nav-links{gap:16px;}}@media(max-width:1380px){.nav-links{display:none;} #burger{display:inline-flex;align-items:center;gap:8px;} .nav-cta .btn-primary{display:none;}}</style>
@@ -1190,19 +1189,19 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
 .avis-head{margin:8px 0 24px;}
 .avis-score{display:flex;flex-direction:column;gap:6px;}
 .avis-note{display:flex;align-items:center;gap:14px;margin:0;}
-.avis-note .n{font-family:var(--font-display);font-weight:340;font-size:40px;line-height:1;font-variation-settings:"opsz" 144;color:var(--ink,#0F0E0C);}
-.avis-count{margin:0;font-size:14px;color:#5E5850;}
-.stars{color:#B5891F;letter-spacing:2px;font-size:18px;line-height:1;white-space:nowrap;}
-.stars .off{color:rgba(15,14,12,.18);}
+.avis-note .n{font-family:var(--font-display);font-weight:340;font-size:40px;line-height:1;font-variation-settings:"opsz" 144;color:var(--ink,#0E1A4F);}
+.avis-count{margin:0;font-size:14px;color:#4B5680;}
+.stars{color:#2B6BE6;letter-spacing:2px;font-size:18px;line-height:1;white-space:nowrap;}
+.stars .off{color:rgba(14,26,79,.18);}
 .avis-row{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2*20px)/3);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 12px;margin-bottom:8px;}
 .avis-row::-webkit-scrollbar{display:none;}
-.avis-row:focus-visible{outline:2px solid #E3B341;outline-offset:4px;border-radius:20px;}
-.avis-card{scroll-snap-align:start;display:flex;flex-direction:column;gap:14px;padding:24px;border-radius:20px;background:#F3EFE6;border:1px solid rgba(15,14,12,.08);min-height:100%;}
-.avis-txt{margin:0;flex:1;font-size:15px;line-height:1.6;color:#2B2824;}
-.avis-txt .more{white-space:nowrap;color:#8A6614;}
-.avis-card .avis-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;color:#5E5850;}
-.avis-card .who{font-weight:600;color:#0F0E0C;}
-.avis-card .src{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#5E5850;text-decoration:none;}
+.avis-row:focus-visible{outline:2px solid #8EC5FF;outline-offset:4px;border-radius:20px;}
+.avis-card{scroll-snap-align:start;display:flex;flex-direction:column;gap:14px;padding:24px;border-radius:20px;background:#FFFFFF;border:1px solid rgba(14,26,79,.08);min-height:100%;}
+.avis-txt{margin:0;flex:1;font-size:15px;line-height:1.6;color:#2C3766;}
+.avis-txt .more{white-space:nowrap;color:#1C54CA;}
+.avis-card .avis-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;color:#4B5680;}
+.avis-card .who{font-weight:600;color:#0E1A4F;}
+.avis-card .src{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#4B5680;text-decoration:none;}
 .avis-card .src:hover span{text-decoration:underline;}
 .avis-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;margin:28px 0;}
 .avis-vide{margin:0 0 20px;max-width:40em;}
@@ -1215,7 +1214,227 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
   .avis-btns .btn{width:100%;justify-content:center;}
 }
 </style>
-<link rel="stylesheet" href="/assets/shawez-accueil.css">
+<style id="accueil-v2">
+#hero.acc-hero{min-height:0;padding:0;display:block;background:var(--night);color:var(--night-ink);overflow:hidden;position:relative;}
+#hero.acc-hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(46% 62% at 76% 70%,rgba(142,197,255,.22),rgba(142,197,255,0) 72%);}
+.acc-hero-in{position:relative;max-width:var(--maxw);margin-inline:auto;padding:calc(var(--nav-h) + env(safe-area-inset-top,0px) + 28px) var(--gutter) 0;display:grid;grid-template-columns:minmax(0,1fr);}
+.acc-hero-txt{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding-bottom:8px;}
+#hero .acc-titre,.acc-titre{margin:0;max-width:none;text-shadow:none;letter-spacing:0;line-height:1;font-size:1rem!important;color:inherit;}
+.acc-titre>span{display:block;}
+.acc-titre-sur{font-family:var(--font-note);font-style:italic;font-weight:300;font-size:1.02rem;line-height:1.35;letter-spacing:0;color:var(--night-accent);margin-bottom:16px;}
+.acc-titre-serif{font-family:var(--font-serif);font-style:italic;font-weight:400;font-size:clamp(3.05rem,13.4vw,4.1rem);line-height:.98;letter-spacing:-.018em;}
+.acc-titre>.acc-titre-fort{display:inline-block;margin-top:.62em;padding:.5em .95em .52em;border-radius:999px;background:#fff;color:var(--night);font-family:var(--font-display);font-style:normal;font-weight:700;font-size:clamp(1.12rem,5.1vw,1.6rem);line-height:1;letter-spacing:.012em;text-transform:uppercase;white-space:nowrap;}
+.acc-hero-lede{display:none;margin:22px 0 0;max-width:33em;font-size:1.06rem;line-height:1.55;color:#DCE4FA;}
+.acc-adresse{width:100%;max-width:560px;margin:24px 0 0;}
+.acc-adresse label{display:block;margin:0 0 8px;font-size:.92rem;font-weight:600;color:inherit;}
+.acc-adresse-ligne{display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:18px;background:#fff;box-shadow:0 24px 60px -28px rgba(0,0,0,.55);}
+.acc-adresse input{flex:1 1 auto;min-width:0;height:54px;padding:0 16px;border:0;border-radius:12px;background:transparent;color:#0E1A4F;font:inherit;font-size:1.04rem;}
+.acc-adresse input::placeholder{color:#7882A6;opacity:1;}
+.acc-adresse input:focus-visible{outline:2px solid #1C54CA!important;outline-offset:-2px;}
+.acc-adresse button{flex:0 0 auto;height:54px;padding:0 24px;border:0;border-radius:12px;background:#0E1A4F;color:#fff;font:inherit;font-weight:600;font-size:1.02rem;cursor:pointer;white-space:nowrap;transition:background .18s;}
+.acc-adresse button:hover{background:#1C54CA;}
+.acc-adresse button:active{transform:scale(.985);}
+.acc-adresse-note{margin:12px 0 0;font-family:var(--font-note);font-style:italic;font-weight:300;font-size:.93rem;line-height:1.45;color:var(--night-muted);}
+.acc-hero-autre{margin:16px 0 0;font-size:.98rem;line-height:1.5;color:#DCE4FA;}
+.acc-hero-autre a{color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:var(--night-accent);text-underline-offset:5px;text-decoration-thickness:1.5px;white-space:nowrap;}
+.acc-hero-autre a:hover{color:var(--night-accent);}
+#hero .acc-hero-avis{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:14px 0 0;font-size:.86rem;line-height:1.45;letter-spacing:0;color:#DCE4FA;}
+.acc-hero-avis .stars{font-size:15px;letter-spacing:2px;}
+.acc-hero-avis a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:4px;}
+.acc-hero-avis a:hover{text-decoration-color:#fff;}
+.acc-hero-portrait{margin:18px auto 0;width:min(80vw,350px);align-self:end;}
+.acc-hero-portrait img{display:block;width:100%;height:auto;}
+@media(min-width:560px){
+  .acc-hero-lede{display:block;}
+  .acc-adresse-ligne{flex-direction:row;}
+  .acc-titre-serif{font-size:clamp(4rem,10.4vw,5.6rem);}
+  .acc-titre>.acc-titre-fort{font-size:clamp(1.5rem,3.9vw,2.1rem);}
+}
+@media(min-width:960px){
+  .acc-hero-in{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);column-gap:clamp(24px,4vw,72px);align-items:end;min-height:min(100svh,880px);padding-top:calc(var(--nav-h) + env(safe-area-inset-top,0px) + 12px);}
+  .acc-hero-txt{align-self:center;padding-block:36px 64px;}
+  .acc-titre-sur{font-size:1.12rem;margin-bottom:20px;}
+  .acc-titre-serif{font-size:clamp(4.6rem,7.4vw,7.1rem);}
+  .acc-titre>.acc-titre-fort{font-size:clamp(1.7rem,2.75vw,2.6rem);}
+  .acc-hero-lede{font-size:1.14rem;margin-top:26px;}
+  .acc-hero-portrait{margin:0;width:100%;max-width:560px;justify-self:end;}
+  .acc-hero-portrait img{max-height:min(calc(100svh - var(--nav-h) - 24px),800px);width:auto;max-width:100%;margin-left:auto;}
+}
+@media(prefers-reduced-motion:no-preference){
+  .acc-hero .acc-titre-serif{animation:acc-monte .7s cubic-bezier(.16,1,.3,1) both;}
+  .acc-hero .acc-titre-fort{animation:acc-pop .34s cubic-bezier(.2,1.4,.4,1) .42s both;}
+  .acc-hero-portrait img{animation:acc-fondu .9s ease-out .1s both;}
+}
+@keyframes acc-monte{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+@keyframes acc-pop{from{opacity:0;transform:scale(1.16);}to{opacity:1;transform:none;}}
+@keyframes acc-fondu{from{opacity:0;}to{opacity:1;}}
+.acc-faits{background:#fff;border-bottom:1px solid var(--line);}
+.acc-faits-liste{list-style:none;margin:0 auto;padding-block:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+.acc-faits-liste li{display:flex;flex-direction:column;gap:4px;padding:22px 18px 22px 0;}
+.acc-faits-liste li:nth-child(even){padding-left:18px;border-left:1px solid var(--line);}
+.acc-faits-liste li:nth-child(n+3){border-top:1px solid var(--line);}
+.acc-faits-liste b{font-size:1.04rem;line-height:1.25;color:var(--ink);}
+.acc-faits-liste span{font-size:.9rem;line-height:1.4;color:var(--muted);}
+@media(min-width:900px){
+  .acc-faits-liste{grid-template-columns:repeat(4,minmax(0,1fr));}
+  .acc-faits-liste li{padding:30px 28px;border-top:0!important;border-left:1px solid var(--line);}
+  .acc-faits-liste li:first-child{padding-left:0;border-left:0;}
+  .acc-faits-liste b{font-size:1.12rem;}
+}
+.acc-s{padding-block:clamp(56px,7.6vw,108px);}
+.acc-tete{max-width:60rem;margin:0 0 clamp(28px,4vw,52px);}
+.acc-chapo{margin:20px 0 0;max-width:36em;font-size:1.1rem;line-height:1.55;color:var(--ink-2);}
+.tone-dark .acc-chapo{color:#DCE4FA;}
+.acc-suite{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:clamp(24px,3.4vw,40px) 0 0;}
+.acc-source{font-family:var(--font-note);font-style:italic;font-weight:300;font-size:.95rem;line-height:1.5;color:var(--ink-2);}
+.acc-cmp{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;text-align:left;}
+.acc-cmp th,.acc-cmp td{padding:18px 22px;vertical-align:top;font-size:1rem;line-height:1.45;border-bottom:1px solid var(--line);}
+.acc-cmp thead td{border:0;width:11.5rem;}
+.acc-cmp thead th{font-size:1.02rem;font-weight:700;border-bottom:0;}
+.acc-cmp thead th:nth-child(2){color:var(--muted);font-weight:600;}
+.acc-cmp thead th:last-child{background:var(--ink);color:#fff;border-radius:16px 16px 0 0;}
+.acc-cmp tbody th{padding-left:0;font-weight:700;color:var(--ink);}
+.acc-cmp tbody td:nth-child(2){color:var(--muted);}
+.acc-cmp tbody td:last-child{background:#fff;color:var(--ink);font-weight:600;border-inline:1px solid var(--line);}
+.acc-cmp tbody tr:last-child th,.acc-cmp tbody tr:last-child td:nth-child(2){border-bottom:0;}
+.acc-cmp tbody tr:last-child td:last-child{border-radius:0 0 16px 16px;}
+.acc-cmp-cta{margin-top:clamp(26px,3.4vw,40px);}
+#comparer .cmp-proof{margin:18px 0 0;}
+@media(max-width:719px){
+  .acc-cmp,.acc-cmp tbody,.acc-cmp tr,.acc-cmp th,.acc-cmp td{display:block;width:auto;}
+  .acc-cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  .acc-cmp tbody tr{padding:18px 0;border-bottom:1px solid var(--line);}
+  .acc-cmp tbody tr:last-child{border-bottom:0;}
+  .acc-cmp tbody th,.acc-cmp tbody td{padding:0;border:0!important;background:none!important;border-radius:0!important;}
+  .acc-cmp tbody th{margin-bottom:10px;font-size:1.08rem;}
+  .acc-cmp tbody td{position:relative;padding-left:6.9rem;font-size:.97rem;}
+  .acc-cmp tbody td+td{margin-top:8px;}
+  .acc-cmp tbody td::before{position:absolute;left:0;top:0;white-space:nowrap;font-family:var(--font-note);font-style:italic;font-weight:300;font-size:.9rem;color:var(--ink-2);}
+  .acc-cmp tbody td:nth-child(2)::before{content:"Classique";}
+  .acc-cmp tbody td:last-child::before{content:"Avec Shawez";}
+  .acc-cmp-cta .btn{width:100%;justify-content:center;}
+}
+.acc-films{padding:clamp(56px,7.6vw,108px) 0 clamp(32px,4.4vw,56px);background:var(--night);color:var(--night-ink);}
+.acc-films .film{max-width:none;border-radius:18px;}
+.acc-films .film .film-play span{font-size:.98rem;font-weight:600;letter-spacing:0;text-transform:none;}
+.acc-films #biens{padding:clamp(36px,5vw,64px) 0 0;}
+.acc-films .biens-head{align-items:center;}
+#biens .biens-t{font-family:var(--font-note);font-style:italic;font-weight:300!important;font-size:1.08rem;line-height:1.4;letter-spacing:0;color:#DCE4FA;}
+.acc-equipe{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*var(--gutter));padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);}
+.acc-equipe::-webkit-scrollbar{display:none;}
+.acc-equipe article{flex:0 0 78%;scroll-snap-align:start;min-width:0;}
+.acc-equipe img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:16px;background:var(--stone);}
+.acc-equipe h3{margin:18px 0 8px;font-size:1.22rem;line-height:1.25;font-weight:700;}
+.acc-equipe p{margin:0;color:var(--ink-2);font-size:.98rem;line-height:1.55;}
+@media(min-width:720px){
+  .acc-equipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,40px);overflow:visible;margin-inline:0;padding-inline:0;}
+}
+.acc-rdv{padding-block:clamp(48px,7vw,96px);background:var(--stone);scroll-margin-top:var(--nav-h);}
+.acc-methode{display:grid;grid-template-columns:minmax(0,1fr);gap:0 clamp(28px,4vw,64px);}
+.acc-methode>div{padding:22px 0;border-top:1px solid var(--line);}
+.acc-methode h3{margin:0 0 8px;font-size:1.14rem;line-height:1.3;font-weight:700;}
+.acc-methode p{margin:0;color:var(--ink-2);font-size:.99rem;line-height:1.6;}
+@media(min-width:720px){.acc-methode{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(min-width:1100px){.acc-methode{grid-template-columns:repeat(3,minmax(0,1fr));}}
+.acc-secteur{padding-block:clamp(56px,7.6vw,108px) clamp(36px,5vw,64px);background:#fff;border-block:1px solid var(--line);}
+.acc-secteur #estimation-secteurs{width:100%;max-width:var(--maxw);margin:clamp(36px,5vw,64px) auto 0;padding:0 var(--gutter)!important;}
+.acc-secteur #estimation-secteurs::before{content:"";display:block;grid-column:1 / -1;border-top:1px solid var(--line);margin-bottom:clamp(28px,4vw,44px);}
+.acc-secteur #estimation-secteurs .label{display:none;}
+.acc-secteur #estimation-secteurs>h2{margin:0 0 14px!important;}
+.acc-secteur #estimation-secteurs>p{margin:0 0 12px;}
+.acc-secteur #estimation-secteurs>form{margin:6px 0 16px!important;}
+.acc-secteur .dq-section{margin-top:clamp(28px,4vw,44px);padding-block:0;border:0;}
+.acc-secteur .dq-section::before{content:"";display:block;border-top:1px solid var(--line);margin-bottom:clamp(24px,3.4vw,40px);}
+.acc-secteur .dq-section h2{max-width:none;margin:8px 0 12px;font-size:clamp(1.7rem,2.6vw,2.3rem);}
+.acc-secteur .dq-section p{margin:0 0 18px;}
+.acc-carte .map-wrap{border-radius:18px;}
+.acc-carte .map-wrap .legend{position:static;display:block;margin-top:10px;font-family:var(--font-note);font-style:italic;font-weight:300;font-size:.86rem;letter-spacing:0;text-transform:none;color:var(--muted);}
+.acc-carte .map-card{border-radius:12px;}
+@media(min-width:900px){
+  .acc-secteur #estimation-secteurs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(32px,5vw,80px);align-items:start;}
+  .acc-secteur #estimation-secteurs>h2,.acc-secteur #estimation-secteurs>p:nth-of-type(2){grid-column:1;}
+  .acc-secteur #estimation-secteurs>form{grid-column:2;grid-row:2 / span 2;align-self:end;margin:0 0 16px!important;}
+  .acc-secteur #estimation-secteurs>p:nth-of-type(n+3){grid-column:2;}
+}
+.acc-avis{padding-block:clamp(48px,6.4vw,88px);background:#fff;border-block:1px solid var(--line);}
+.acc-avis .acc-tete{margin-bottom:clamp(20px,2.6vw,32px);}
+.acc-avis .avis-count{font-size:.95rem;color:var(--ink-2);}
+.acc-avis .avis-count a{color:inherit;}
+.acc-portes{display:grid;gap:clamp(40px,6vw,80px);}
+.acc-porte{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(22px,4vw,64px);align-items:center;}
+.acc-porte img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:18px;}
+.acc-porte p{margin:18px 0 0;max-width:36em;color:var(--ink-2);line-height:1.6;}
+.acc-porte ul{list-style:none;margin:18px 0 26px;padding:0;border-top:1px solid var(--line);}
+.acc-porte li{padding:12px 0;border-bottom:1px solid var(--line);font-weight:600;}
+.acc-porte .btn-row{margin-top:24px;}
+.acc-porte-achat{padding:clamp(28px,4.4vw,56px);border-radius:22px;background:var(--stone);}
+@media(min-width:860px){.acc-porte:not(.acc-porte-achat){grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);}}
+.acc-lire{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(40px,6vw,88px);padding-top:0;}
+.acc-conseils{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);}
+.acc-conseils a{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;}
+.acc-conseils img{width:64px;height:80px;object-fit:cover;border-radius:10px;background:var(--stone);}
+.acc-conseils b{display:block;font-size:1.06rem;line-height:1.3;}
+.acc-conseils small{display:block;margin-top:4px;font-size:.9rem;line-height:1.4;color:var(--muted);}
+.acc-conseils a:hover b{text-decoration:underline;text-underline-offset:4px;}
+.acc-podcast{align-self:start;padding:clamp(26px,3.4vw,40px);border-radius:22px;background:#fff;border:1px solid var(--line);}
+.acc-podcast h3{margin:26px 0 6px;font-size:1.08rem;font-weight:700;}
+.acc-podcast p{margin:0;color:var(--ink-2);font-size:.96rem;line-height:1.55;}
+.acc-podcast ol{margin:10px 0 0;padding:0;list-style:none;}
+.acc-podcast li{padding:9px 0;border-top:1px solid var(--line);}
+.acc-podcast li a{color:var(--accent-text);font-weight:600;text-underline-offset:4px;}
+@media(min-width:960px){.acc-lire{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);}}
+.acc-final{padding-block:clamp(56px,7.6vw,108px);background:var(--night);color:var(--night-ink);}
+.acc-final-in{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(36px,6vw,88px);align-items:center;}
+.acc-titre-2 .acc-titre-serif{font-size:clamp(3rem,11.5vw,5.6rem);}
+.acc-final-lede{margin:22px 0 0;max-width:30em;font-size:1.08rem;line-height:1.55;color:#DCE4FA;}
+.acc-final-voies{display:grid;}
+.acc-final-voies .final-id{margin:0 0 18px;}
+.acc-final-voies>a{display:flex;flex-direction:column;gap:3px;padding:18px 0;border-top:1px solid var(--night-line);color:inherit;text-decoration:none;}
+.acc-final-voies>a:last-child{border-bottom:1px solid var(--night-line);}
+.acc-final-voies>a b{font-size:1.12rem;}
+.acc-final-voies>a span{font-size:.92rem;color:var(--night-muted);}
+.acc-final-voies>a:hover b{color:var(--night-accent);}
+@media(min-width:960px){.acc-final-in{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);}}
+</style>
+<style id="marque-v1">
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/instrument-serif-italic.woff2) format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/instrument-sans.woff2) format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/instrument-sans-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-style:italic;font-weight:300;font-display:swap;src:url(/assets/fonts/montserrat-300-italic.woff2) format('woff2')}
+@font-face{font-family:'Instrument Sans Repli';font-weight:400;src:local('Arial'),local('ArialMT'),local('Liberation Sans'),local('LiberationSans');size-adjust:102%;ascent-override:95.1%;descent-override:24.5%;line-gap-override:0%}
+@font-face{font-family:'Instrument Sans Repli';font-weight:600 700;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold'),local('LiberationSans-Bold');size-adjust:98%;ascent-override:99%;descent-override:25.5%;line-gap-override:0%}
+@font-face{font-family:'Instrument Serif Repli';font-style:italic;src:local('Times New Roman Italic'),local('TimesNewRomanPS-ItalicMT'),local('Liberation Serif Italic'),local('LiberationSerif-Italic');size-adjust:88.4%;ascent-override:112%;descent-override:35%;line-gap-override:0%}
+:root{--font-display:'Instrument Sans','Instrument Sans Repli',Arial,sans-serif;--font-text:'Instrument Sans','Instrument Sans Repli',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;--font-serif:'Instrument Serif','Instrument Serif Repli','Times New Roman',serif;--font-note:'Montserrat','Instrument Sans','Instrument Sans Repli',Arial,sans-serif;--nuit:#0E1A4F;--ciel:#8EC5FF;--azur:#1C54CA;--etoile:#F5B301}
+::selection{background:var(--ciel);color:var(--nuit)}
+h1,h2,.display,#hero h1,.final .display,.sec-head .display,.sec-m .display.d-l,.sec-m .display.d-xl,.article h2,.legal h2,.block h2,.step-t h2,.est-now h2,.q,.hero-tag{font-family:var(--font-serif)!important;font-style:italic;font-weight:400!important;letter-spacing:-.012em;font-synthesis:none}
+.ft-brand .q{font-size:1.5rem;line-height:1.15}
+.display{line-height:1.04;letter-spacing:-.014em}
+.d-xxl{font-size:clamp(2.9rem,7vw,6.4rem)}
+.d-xl{font-size:clamp(2.5rem,5.2vw,4.7rem)}
+.d-l{font-size:clamp(2.1rem,3.8vw,3.4rem);line-height:1.05}
+.d-m{font-size:clamp(1.6rem,2.5vw,2.2rem);line-height:1.1}
+.article h2,.legal h2,.block h2{font-size:clamp(1.65rem,2.6vw,2.15rem);line-height:1.12}
+.display em{display:block;font-family:var(--font-display);font-style:normal;font-weight:700!important;text-transform:uppercase;font-size:.46em;line-height:1.14;letter-spacing:.012em;margin-top:.3em;max-width:24em}
+h1 em,h2 em{font-synthesis:style}
+.label{font-family:var(--font-note);font-style:italic;font-weight:300;font-size:1.02rem;line-height:1.35;letter-spacing:0;text-transform:none;color:var(--ink-2)}
+.tone-dark .label{color:var(--night-accent)}
+body{font-family:var(--font-text)}
+h3,h4,.t{letter-spacing:-.012em}
+b,strong{font-weight:700}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline-color:var(--accent)!important}
+html[data-tone="dark"] #nav :focus-visible,#menu :focus-visible,#stickybar :focus-visible{outline-color:var(--ciel)!important}
+@media(max-width:767px){#equipe,#home-pod,footer{--ground:var(--night);--stone:var(--night-2);--stone-2:var(--night-3);--surface:var(--night-2);--ink:var(--night-ink);--ink-2:#DCE4FA;--muted:var(--night-muted);--dim:var(--night-dim);--line:var(--night-line);--line-strong:rgba(255,255,255,.34);--accent:var(--night-accent);--accent-text:var(--night-accent);--accent-soft:rgba(142,197,255,.14)}
+#equipe .btn.btn-primary,#home-pod .btn.btn-primary{color:var(--night);border-color:var(--night-ink)}
+}
+.stars{color:var(--etoile)}
+.cmp-proof>span[aria-hidden]{color:var(--etoile)}
+#map-home svg>path:first-of-type,#map-page svg>path:first-of-type{stroke:rgba(142,197,255,.32)}
+#map-home svg>path:nth-of-type(2),#map-page svg>path:nth-of-type(2){stroke:var(--azur)}
+#map-home svg text,#map-page svg text{font-family:var(--font-text)}
+#map-home svg>text,#map-page svg>text{fill:var(--muted)}
+.map-wrap .legend{color:var(--muted)}
+.rdvx .rdvx-h[aria-pressed="true"]{color:#fff}
+</style>
 </head>
 <body data-route="/">
 
@@ -1269,80 +1488,81 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
 
 <main id="main">
 <section class="route" data-route="/" id="r-home">
-
-  <section id="hero" class="tone-dark home-editorial" data-tone="dark" aria-labelledby="home-title">
-    <div class="home-editorial-copy">
-      <p class="home-editorial-place">Dijon · Côte de Nuits · Beaune</p>
-      <h1 id="home-title">Vendre ici.<br><em>Au juste prix.</em></h1>
-      <p class="home-editorial-lede">Je suis Shawez Ali, agent immobilier à Dijon. Je visite votre bien, je vous explique son prix à partir de ventes signées, puis mon équipe prépare les photos et le film qui le feront découvrir.</p>
-      <div class="home-editorial-actions">
-        <a class="home-editorial-primary" href="/estimation-immobiliere-dijon/?origine=%2F#formulaire">Demander mon avis de valeur <span aria-hidden="true">↗</span></a>
-        <a href="/estimer/">Voir une fourchette en ligne</a>
+  <section id="hero" class="tone-dark acc-hero" data-tone="dark" aria-labelledby="home-title">
+    <div class="acc-hero-in">
+      <div class="acc-hero-txt">
+        <h1 id="home-title" class="acc-titre">
+          <span class="acc-titre-sur">Shawez Ali, agent immobilier</span>
+          <span class="acc-titre-serif">Vendre à Dijon,</span>
+          <span class="acc-titre-fort">au juste prix</span>
+        </h1>
+        <p class="acc-hero-lede">Je visite votre bien, je vous explique son prix à partir des ventes signées près de chez vous, puis mon équipe prépare les photos et le film qui le feront découvrir.</p>
+        <form class="acc-adresse" action="/estimer/#ee-form" method="get" data-adresse>
+          <label for="acc-adresse-1">L’adresse de votre bien</label>
+          <div class="acc-adresse-ligne">
+            <input id="acc-adresse-1" name="adresse" type="text" autocomplete="street-address" enterkeyhint="go" placeholder="30 rue Bannelier, Dijon">
+            <button type="submit">Estimer mon bien</button>
+          </div>
+          <p class="acc-adresse-note">Une fourchette de prix en deux minutes, calculée sur les ventes signées. Offert et sans engagement.</p>
+        </form>
+        <p class="acc-hero-autre">Vous préférez que je passe voir votre bien&nbsp;? <a href="/estimation-immobiliere-dijon/?origine=%2F#formulaire">Demander mon avis de valeur</a></p>
+        <p class="hero-assure acc-hero-avis"><span class="stars" aria-hidden="true">★★★★★</span><a href="/avis/">5,0/5 sur 28 avis Google (relevé du 27 novembre 2026)</a></p>
       </div>
-      <p class="home-editorial-assure">Avis de valeur offert et sans engagement</p>
-    </div>
-    <figure class="home-editorial-image">
-      <img src="/assets/dijon-eglise-saint-michel.webp" width="720" height="900" alt="L’église Saint-Michel et les toits de Dijon" fetchpriority="high" decoding="async">
-      <figcaption>Dijon · Église Saint-Michel</figcaption>
-    </figure>
-  </section>
-  <section class="home-editorial-paths" aria-label="Deux façons d’estimer votre bien">
-    <div class="shell home-editorial-path-grid">
-      <article>
-        <h2>Un avis de valeur avec Shawez</h2>
-        <p>Une visite, des ventes comparables expliquées et un avis écrit après étude de votre bien.</p>
-        <a href="/estimation-immobiliere-dijon/?origine=%2F#formulaire">Demander un avis personnel <span aria-hidden="true">↗</span></a>
-      </article>
-      <article>
-        <h2>Une première fourchette en ligne</h2>
-        <p>Un repère indicatif pour votre maison ou appartement, selon les ventes comparables disponibles.</p>
-        <a href="/estimer/">Ouvrir l’estimation en ligne <span aria-hidden="true">↗</span></a>
-      </article>
+      <figure class="acc-hero-portrait">
+        <img src="/assets/shawez-ali-costume-rose-detoure-760.webp" srcset="/assets/shawez-ali-costume-rose-detoure-520.webp 520w, /assets/shawez-ali-costume-rose-detoure-760.webp 760w, /assets/shawez-ali-costume-rose-detoure-1000.webp 1000w" sizes="(max-width:559px) 62vw, (max-width:959px) 350px, (max-width:1280px) 40vw, 520px" width="760" height="1189" alt="Shawez Ali, agent immobilier à Dijon, en costume rose, bras croisés" fetchpriority="high" decoding="async">
+      </figure>
     </div>
   </section>
 
-  <!-- estimation-secteurs --><section class="shell sec-m" id="estimation-secteurs" aria-labelledby="estimation-secteurs-titre" style="padding-block:clamp(32px,5vw,64px);">
-<p class="label">Votre estimation, avec Shawez</p>
-<h2 class="display d-l" id="estimation-secteurs-titre" style="margin:14px 0 18px;">Où se trouve <em>votre bien ?</em></h2>
-<p style="max-width:58ch;">Dijon, sa métropole, le nord du département, la Côte de Nuits ou Beaune : indiquez votre commune pour demander une estimation offerte et sans engagement.</p>
-<form action="/estimation-immobiliere-dijon/#formulaire" method="get" style="display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:20px 0;">
-<div class="field" style="flex:1 1 230px;max-width:420px;margin:0;"><label for="estimation-commune">La commune de votre bien</label><select id="estimation-commune" name="commune"><option value="">Choisir une commune</option><option value="Ahuy">Ahuy</option><option value="Aiserey">Aiserey</option><option value="Arc-sur-Tille">Arc-sur-Tille</option><option value="Arnay-le-Duc">Arnay-le-Duc</option><option value="Asnières-lès-Dijon">Asnières-lès-Dijon</option><option value="Auxonne">Auxonne</option><option value="Beaune">Beaune</option><option value="Beire-le-Châtel">Beire-le-Châtel</option><option value="Belleneuve">Belleneuve</option><option value="Bligny-lès-Beaune">Bligny-lès-Beaune</option><option value="Bligny-sur-Ouche">Bligny-sur-Ouche</option><option value="Brazey-en-Plaine">Brazey-en-Plaine</option><option value="Châtillon-sur-Seine">Châtillon-sur-Seine</option><option value="Chenôve">Chenôve</option><option value="Chevigny-Saint-Sauveur">Chevigny-Saint-Sauveur</option><option value="Collonges-lès-Premières">Collonges-lès-Premières</option><option value="Corcelles-les-Monts">Corcelles-les-Monts</option><option value="Corgoloin">Corgoloin</option><option value="Couchey">Couchey</option><option value="Couternon">Couternon</option><option value="Daix">Daix</option><option value="Dijon">Dijon</option><option value="Esbarres">Esbarres</option><option value="Fénay">Fénay</option><option value="Fleurey-sur-Ouche">Fleurey-sur-Ouche</option><option value="Fontaine-Française">Fontaine-Française</option><option value="Fontaine-lès-Dijon">Fontaine-lès-Dijon</option><option value="Genlis">Genlis</option><option value="Gevrey-Chambertin">Gevrey-Chambertin</option><option value="Is-sur-Tille">Is-sur-Tille</option><option value="Labergement-lès-Seurre">Labergement-lès-Seurre</option><option value="Ladoix-Serrigny">Ladoix-Serrigny</option><option value="Lamarche-sur-Saône">Lamarche-sur-Saône</option><option value="Longchamp">Longchamp</option><option value="Longeault-Pluvault">Longeault-Pluvault</option><option value="Longecourt-en-Plaine">Longecourt-en-Plaine</option><option value="Longvic">Longvic</option><option value="Losne">Losne</option><option value="Magny-sur-Tille">Magny-sur-Tille</option><option value="Marcilly-sur-Tille">Marcilly-sur-Tille</option><option value="Marsannay-la-Côte">Marsannay-la-Côte</option><option value="Messigny-et-Vantoux">Messigny-et-Vantoux</option><option value="Meursault">Meursault</option><option value="Mirebeau-sur-Bèze">Mirebeau-sur-Bèze</option><option value="Montbard">Montbard</option><option value="Neuilly-Crimolois">Neuilly-Crimolois</option><option value="Nolay">Nolay</option><option value="Nuits-Saint-Georges">Nuits-Saint-Georges</option><option value="Perrigny-lès-Dijon">Perrigny-lès-Dijon</option><option value="Perrigny-sur-l&#x27;Ognon">Perrigny-sur-l&#x27;Ognon</option><option value="Plombières-lès-Dijon">Plombières-lès-Dijon</option><option value="Pontailler-sur-Saône">Pontailler-sur-Saône</option><option value="Pouilly-en-Auxois">Pouilly-en-Auxois</option><option value="Quetigny">Quetigny</option><option value="Remilly-sur-Tille">Remilly-sur-Tille</option><option value="Ruffey-lès-Echirey">Ruffey-lès-Echirey</option><option value="Saint-Apollinaire">Saint-Apollinaire</option><option value="Saint-Jean-de-Losne">Saint-Jean-de-Losne</option><option value="Saint-Julien">Saint-Julien</option><option value="Saint-Usage">Saint-Usage</option><option value="Sainte-Marie-la-Blanche">Sainte-Marie-la-Blanche</option><option value="Saulieu">Saulieu</option><option value="Savigny-le-Sec">Savigny-le-Sec</option><option value="Savigny-lès-Beaune">Savigny-lès-Beaune</option><option value="Selongey">Selongey</option><option value="Semur-en-Auxois">Semur-en-Auxois</option><option value="Sennecey-lès-Dijon">Sennecey-lès-Dijon</option><option value="Seurre">Seurre</option><option value="Talant">Talant</option><option value="Tart">Tart</option><option value="Thorey-en-Plaine">Thorey-en-Plaine</option><option value="Til-Châtel">Til-Châtel</option><option value="Varois-et-Chaignot">Varois-et-Chaignot</option><option value="Velars-sur-Ouche">Velars-sur-Ouche</option><option value="Venarey-les-Laumes">Venarey-les-Laumes</option><option value="Villers-les-Pots">Villers-les-Pots</option><option value="Vitteaux">Vitteaux</option></select></div>
-<input type="hidden" name="origine" value="/">
-<button type="submit" class="btn btn-primary">Demander mon estimation <span aria-hidden="true">→</span></button>
-</form>
-<p style="font-size:.92rem;max-width:64ch;">Votre commune n'est pas dans la liste ? Vous pouvez la préciser dans le formulaire. Pour les secteurs plus éloignés, nous convenons ensemble des modalités d'accompagnement.</p>
-<p><a class="link" href="/prix-immobilier-cote-d-or/">Consulter les prix et les ventes par commune</a> · <a class="link" href="/secteurs-dijon-nuits-saint-georges-beaune/">Voir mes secteurs d'intervention</a></p>
-</section><!-- /estimation-secteurs -->
-<!-- dijon-quartiers-accueil --><section class="shell dq dq-section"><p class="dq-kicker">Le marché réel, près de chez vous</p><h2>À Dijon, votre quartier fait la différence.</h2><p>Prix médians, ventes signées et évolution : consultez les repères DVF de votre quartier avant de demander votre estimation offerte.</p><a class="dq-button" href="/estimation-immobiliere-dijon/#quartiers">Voir les prix par quartier à Dijon →</a></section><!-- /dijon-quartiers-accueil -->
-<!-- CE QUE VOUS AVEZ AVEC SHAWEZ : 6 services réels (cf. règles : aucun chiffre inventé) -->
-  <div class="shell" id="atouts">
-    <div class="at-head">
-      <p class="label">Inclus pour votre bien</p>
-      <h2 class="display d-l">Ce que vous avez <em>avec Shawez.</em></h2>
-    </div>
-    <ul class="at-grid">
-      <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></i><b>Film de votre bien</b><span>Tourné par Robin et Jason.</span></li>
-      <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.5"/></svg></i><b>Photos pro</b><span>Chaque pièce sous son meilleur jour.</span></li>
-      <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/><path d="m7 7 2 2m8-2-2 2m-8 8 2-2m8 2-2-2"/></svg></i><b>Drone</b><span>Les vues du ciel, pour les maisons.</span></li>
-      <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5m6-5v5m-4 4 4 2.5-4 2.5z"/></svg></i><b>Montage pro</b><span>Une équipe de montage dédiée.</span></li>
-      <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19A10 10 0 0 1 5 5"/></svg></i><b>Diffusion sur 8&nbsp;plateformes</b><span>Portails et réseaux sociaux.</span></li>
-      <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i><b>Un seul interlocuteur</b><span>Du premier appel aux clés.</span></li>
+  <!-- CE QUE VOUS AVEZ AVEC SHAWEZ : des faits, sans chiffre d'agence (cf. règles : aucun chiffre inventé) -->
+  <div class="acc-faits">
+    <ul class="shell acc-faits-liste">
+      <li><b>Dijon, Côte de Nuits, Beaune</b><span>la métropole et le reste de la Côte-d’Or</span></li>
+      <li><b>Un prix expliqué</b><span>à partir des ventes signées dans votre secteur</span></li>
+      <li><b>Film, photos, drone</b><span>tournés par Robin et Jason, montés par l’équipe</span></li>
+      <li><b>Un seul interlocuteur</b><span>du premier appel à la remise des clés</span></li>
     </ul>
-    <p class="at-pf-t">Votre bien est publié sur&nbsp;:</p>
-    <ul class="at-pf" aria-label="Les 8 plateformes de diffusion"><li>Leboncoin</li><li>SeLoger</li><li>Bien'ici</li><li>Figaro Immobilier<sup>*</sup></li><li>Instagram</li><li>TikTok</li><li>YouTube</li><li>LinkedIn</li></ul>
-    <p class="at-note"><sup>*</sup> Figaro Immobilier&nbsp;: pour les biens d'exception.</p>
-    <div class="btn-row at-cta"><a class="btn btn-primary btn-lg" href="#rdv" data-scroll="rdv">Prendre rendez-vous <span class="arw">→</span></a><a class="btn-text at-tel" href="tel:+33767579228">ou appeler le 07&nbsp;67&nbsp;57&nbsp;92&nbsp;28</a></div>
   </div>
 
-  <!-- RENDEZ-VOUS EN 2 CLICS (créneaux libres : assets/rdv.js, /api/espace/creneaux et /api/espace/rdv) -->
-  <div class="sec shell sec-m" id="rdv" style="scroll-margin-top:80px;padding-block:clamp(40px,6vw,80px);"><div data-rdv data-depuis="accueil"></div></div>
-
-  <!-- 3.1 BIENS D'EXCEPTION -->
-  <div id="biens" class="tone-dark" data-tone="dark">
-    <div class="biens-head shell">
-      <div><p class="biens-t">Votre bien, filmé comme un bien d'exception.</p><p class="biens-sub">Un film soigné, pour attirer plus d'acheteurs. Château, loft ou appartement&nbsp;: chaque bien a le sien.</p></div>
-      <div class="biens-nav"><a class="biens-all" href="/videos-immobilier-dijon/">Toutes les vidéos <span class="arw">→</span></a><div class="arrows"><button type="button" data-reels-prev data-target="#biens-row" aria-label="Vidéos précédentes">←</button><button type="button" data-reels-next data-target="#biens-row" aria-label="Vidéos suivantes">→</button></div></div>
+  <!-- COMPARATIF : ce qu'on voit souvent / ce que vous avez (sans nommer personne) -->
+  <div class="shell acc-s" id="comparer">
+    <div class="acc-tete">
+      <h2 class="display d-xl">Le même bien, <em>deux façons de le vendre.</em></h2>
     </div>
+    <table class="acc-cmp">
+      <thead>
+        <tr><td></td><th scope="col">Une annonce classique</th><th scope="col">Votre bien avec Shawez</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Les photos</th><td>Prises au téléphone</td><td>Photos professionnelles par Robin et Jason</td></tr>
+        <tr><th scope="row">Le film</th><td>Pas de film, pas de vue du ciel</td><td>Un film de visite monté, et le drone pour les maisons</td></tr>
+        <tr><th scope="row">Les portails</th><td>Une annonce sur un portail</td><td>Leboncoin, SeLoger, Bien'ici, Figaro Immobilier pour les biens d'exception</td></tr>
+        <tr><th scope="row">Les réseaux</th><td>Personne pour la faire voir</td><td>Instagram, TikTok, YouTube, LinkedIn&nbsp;: un community manager et une agence marketing le font voir</td></tr>
+        <tr><th scope="row">Le prix</th><td>Fixé sans les ventes du quartier</td><td>Fondé sur les ventes réellement signées (données DVF)</td></tr>
+        <tr><th scope="row">Le suivi</th><td>Vous relancez vous-même pour avoir des nouvelles</td><td>Un seul interlocuteur, du premier appel aux clés</td></tr>
+      </tbody>
+    </table>
+    <div class="btn-row acc-cmp-cta"><a class="btn btn-primary btn-lg" href="/estimer/">Estimer mon bien</a><a class="btn btn-lg" href="#rdv" data-scroll="rdv">Prendre rendez-vous</a></div>
+    <p class="cmp-proof acc-source"><span aria-hidden="true">★</span> 5,0/5 sur 28 avis Google (relevé du 27 novembre 2026) · Estimation offerte et sans engagement</p>
+  </div>
+
+  <!-- LE FILM, PUIS LES BIENS FILMÉS -->
+  <div class="tone-dark acc-films" data-tone="dark" id="films">
+    <div class="shell">
+      <div class="acc-tete">
+        <h2 class="display d-xl">Voici comment votre bien <em>sera présenté.</em></h2>
+        <p class="acc-chapo">Une longère en pierre, filmée et montée par l'équipe&nbsp;: vues au drone, cour, puis chaque pièce. Votre bien a droit au même soin.</p>
+      </div>
+      <figure class="film" id="film">
+        <video preload="none" playsinline data-poster="/film-equipe-poster.webp?v=5" data-poster-m="/film-equipe-poster-960.webp" width="1920" height="1080" aria-label="Film de visite d'une longère en pierre"><source src="/film-equipe.mp4" type="video/mp4"></video>
+        <button type="button" class="film-play"><i aria-hidden="true">▶</i><span>Lire le film · 42 s, avec le son</span></button>
+      </figure>
+    </div>
+    <div id="biens">
+      <div class="biens-head shell">
+        <div><p class="biens-t">Château, loft ou appartement&nbsp;: chaque bien a le sien.</p></div>
+        <div class="biens-nav"><a class="biens-all" href="/videos-immobilier-dijon/">Toutes les vidéos</a><div class="arrows"><button type="button" data-reels-prev data-target="#biens-row" aria-label="Vidéos précédentes">←</button><button type="button" data-reels-next data-target="#biens-row" aria-label="Vidéos suivantes">→</button></div></div>
+      </div>
     <div class="biens-row" id="biens-row">
       <figure class="reel bien" data-src="/v38.mp4"><div class="reel-v"><video muted playsinline loop preload="metadata" data-poster="/v38-poster.webp?v=5" width="640" height="1136" aria-label="Un château du XIXe siècle et son parc"></video><button type="button" class="tap">Lire la vidéo</button></div><button type="button" class="snd" aria-label="Activer le son : Un château du XIXe siècle et son parc" aria-pressed="false"><svg viewBox="0 0 24 24" class="off"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg><svg viewBox="0 0 24 24" class="on"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg></button><figcaption><b>Un château du XIXe siècle et son parc</b></figcaption></figure>
       <figure class="reel bien" data-src="/v35.mp4"><div class="reel-v"><video muted playsinline loop preload="metadata" data-poster="/v35-poster.webp?v=5" width="640" height="1136" aria-label="Un loft sous la charpente"></video><button type="button" class="tap">Lire la vidéo</button></div><button type="button" class="snd" aria-label="Activer le son : Un loft sous la charpente" aria-pressed="false"><svg viewBox="0 0 24 24" class="off"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg><svg viewBox="0 0 24 24" class="on"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg></button><figcaption><b>Un loft sous la charpente</b></figcaption></figure>
@@ -1359,261 +1579,187 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
       <figure class="reel bien d-only" data-src="/v18.mp4"><div class="reel-v"><video muted playsinline loop preload="none" data-poster="/v18-poster.webp?v=5" width="640" height="1136" aria-label="T3 avec balcon, cave et parking"></video><button type="button" class="tap">Lire la vidéo</button></div><button type="button" class="snd" aria-label="Activer le son : T3 avec balcon, cave et parking" aria-pressed="false"><svg viewBox="0 0 24 24" class="off"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg><svg viewBox="0 0 24 24" class="on"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg></button><figcaption><b>T3 avec balcon, cave et parking</b></figcaption></figure>
     </div>
     <div class="dots" data-dots="#biens-row" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
-  </div>
-
-  <!-- 3.2 SIMULATEUR -->
-  <div class="shell sec-m" id="home-sim">
-    <div class="cat rv">
-      <div>
-        <p class="label">Acheteur ?</p>
-        <h2 class="display d-l">Sachez ce que vous pouvez <em>acheter, avant de visiter.</em></h2>
-        <p class="body">Revenus, apport, durée&nbsp;: votre prix d'achat possible s'affiche tout de suite.</p>
-      </div>
-      <a class="btn btn-outline" href="/simulateur-pret-immobilier-dijon/">Calculer mon budget <span class="arw">→</span></a>
-    </div>
-  </div>
-
-  <!-- 3.3 QUI JE SUIS -->
-  <div class="sec shell sec-m" id="qui">
-    <div class="who-lite">
-      <figure class="who-img rv"><img src="/assets/shawez-ali-portrait-costume-rose.webp" srcset="/assets/shawez-ali-portrait-costume-rose-800.webp 800w, /assets/shawez-ali-portrait-costume-rose.webp 1280w" sizes="(max-width:767px) 100vw, 440px" alt="Portrait de Shawez Ali, agent immobilier à Dijon, en costume rose, bras croisés" width="1280" height="1600" loading="lazy" decoding="async">
-        <figcaption class="who-ov"><b>Shawez Ali</b><span>Votre seul interlocuteur, du premier appel jusqu'aux clés. Agent immobilier à Dijon, chez GRAVELIN IMMO.</span></figcaption></figure>
-      <div class="who-txt">
-        <p class="label rv d-only">Votre interlocuteur</p>
-        <div class="body rv d-only"><p>Vous n'avez qu'une personne à appeler, du premier rendez-vous à la remise des clés. Derrière moi, toute une équipe met votre bien en valeur. Agent immobilier à Dijon, chez GRAVELIN IMMO.</p></div>
-        <div class="rv"><a class="btn-text" href="/shawez-ali-agent-immobilier-dijon/">Qui vous accompagne <span class="arw">→</span></a></div>
-      </div>
     </div>
   </div>
 
   <!-- UNE ÉQUIPE DERRIÈRE CHAQUE BIEN -->
-  <div class="sec shell sec-m" id="equipe">
-    <div class="sec-head">
-      <p class="label rv">Ce que ça change pour vous</p>
-      <h2 class="display d-xl rv">Un seul numéro. <em>Toute une équipe.</em></h2>
+  <div class="shell acc-s" id="mon-equipe">
+    <div class="acc-tete">
+      <h2 class="display d-xl">Un seul numéro, <em>toute une équipe.</em></h2>
+      <p class="acc-chapo">Du studio au château, du bureau de tabac au plateau de bureaux, chaque bien a droit au même service. Vous n'avez qu'un numéro à retenir&nbsp;: le mien.</p>
     </div>
-    <div class="team-intro rv"><p class="m-only">Du studio au château, chaque bien a droit au même service. Photo, vidéo et drone avec Robin et Jason, montage, community manager, agence marketing&nbsp;: votre bien est montré à plus d'acheteurs. Vous n'avez qu'un numéro à retenir&nbsp;: le mien.</p><p class="d-only">Du studio au château, du bureau de tabac au plateau de bureaux, chaque bien a droit au même service. Une annonce seule ne suffit pas pour vendre au meilleur prix. Pour votre bien, Robin et Jason s'occupent de la photo, de la vidéo et du drone&nbsp;; une équipe de montage, un community manager et une agence marketing le font voir aux bons acheteurs. Vous n'avez qu'un numéro à retenir&nbsp;: le mien.</p></div>
-    <div class="why swipe" id="equipe-row">
-      <article class="why-card rv">
-        <div class="why-img r34"><img fetchpriority="low" src="/assets/equipe-01-shawez-videaste-cuisine-pierre.webp" srcset="/assets/equipe-01-shawez-videaste-cuisine-pierre-800.webp 800w, /assets/equipe-01-shawez-videaste-cuisine-pierre.webp 1200w" sizes="(max-width:767px) 82vw, 30vw" alt="Shawez Ali, en costume rose, règle un objectif à côté du vidéaste dans la cuisine en pierre d'une maison de caractère" width="1200" height="1600" loading="lazy" decoding="async"></div>
+    <div class="acc-equipe">
+      <article>
+        <img src="/assets/equipe-01-shawez-videaste-cuisine-pierre.webp" srcset="/assets/equipe-01-shawez-videaste-cuisine-pierre-800.webp 800w, /assets/equipe-01-shawez-videaste-cuisine-pierre.webp 1200w" sizes="(max-width:767px) 82vw, 30vw" alt="Shawez Ali, en costume rose, règle un objectif à côté du vidéaste dans la cuisine en pierre d'une maison de caractère" width="1200" height="1600" loading="lazy" decoding="async">
         <h3>Un film qui donne envie</h3>
         <p>Robin et Jason filment votre bien comme une production&nbsp;: film de visite monté, photos professionnelles, drone pour les maisons.</p>
       </article>
-      <article class="why-card rv">
-        <div class="why-img r34"><img fetchpriority="low" src="/assets/equipe-03-shawez-videaste-appartement-trepied.webp" srcset="/assets/equipe-03-shawez-videaste-appartement-trepied-800.webp 800w, /assets/equipe-03-shawez-videaste-appartement-trepied.webp 1200w" sizes="(max-width:767px) 82vw, 30vw" alt="Shawez Ali, en chemise bleue, et le vidéaste installent le trépied et le stabilisateur dans un appartement lumineux" width="1200" height="1600" loading="lazy" decoding="async"></div>
+      <article>
+        <img src="/assets/equipe-03-shawez-videaste-appartement-trepied.webp" srcset="/assets/equipe-03-shawez-videaste-appartement-trepied-800.webp 800w, /assets/equipe-03-shawez-videaste-appartement-trepied.webp 1200w" sizes="(max-width:767px) 82vw, 30vw" alt="Shawez Ali, en chemise bleue, et le vidéaste installent le trépied et le stabilisateur dans un appartement lumineux" width="1200" height="1600" loading="lazy" decoding="async">
         <h3>Des acheteurs qui se projettent</h3>
         <p>Plans 2D et 3D, visite virtuelle, home staging virtuel&nbsp;: l'acheteur s'imagine chez vous avant même de visiter.</p>
       </article>
-      <article class="why-card rv">
-        <div class="why-img r34"><img fetchpriority="low" src="/assets/equipe-05-videaste-tournage-exterieur.webp" srcset="/assets/equipe-05-videaste-tournage-exterieur-600.webp 600w, /assets/equipe-05-videaste-tournage-exterieur.webp 900w" sizes="(max-width:767px) 82vw, 30vw" alt="Le vidéaste filme Shawez Ali au stabilisateur, en extérieur, dans un jardin" width="900" height="1600" loading="lazy" decoding="async"></div>
+      <article>
+        <img src="/assets/equipe-05-videaste-tournage-exterieur.webp" srcset="/assets/equipe-05-videaste-tournage-exterieur-600.webp 600w, /assets/equipe-05-videaste-tournage-exterieur.webp 900w" sizes="(max-width:767px) 82vw, 30vw" alt="Le vidéaste filme Shawez Ali au stabilisateur, en extérieur, dans un jardin" width="900" height="1600" loading="lazy" decoding="async">
         <h3>Votre bien vu par les bons acheteurs</h3>
         <p>Leboncoin, SeLoger, Bien'ici, Le Figaro Immobilier pour les biens d'exception, Instagram, TikTok, YouTube, LinkedIn, publicité ciblée. L'équipe s'occupe de tout, vous n'avez rien à gérer.</p>
       </article>
     </div>
-    <div class="dots" data-dots="#equipe-row" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-    <div class="btn-row rv" style="margin-top:clamp(28px,4vw,56px);"><a class="btn" href="/vendre-bien-immobilier-dijon/">Voir comment je vends votre bien <span class="arw">→</span></a></div>
+    <p class="acc-suite"><a class="btn" href="/vendre-bien-immobilier-dijon/">Voir comment je vends votre bien</a><a class="btn-text" href="/shawez-ali-agent-immobilier-dijon/">Qui vous accompagne</a></p>
   </div>
 
-  <!-- COMPARATIF : ce qu'on voit souvent / ce que vous avez (sans nommer personne) -->
-  <div class="sec shell sec-m" id="compare">
-    <div class="sec-head">
-      <p class="label rv">Comparez</p>
-      <h2 class="display d-xl rv">Le même bien. <em>Deux façons de le vendre.</em></h2>
-    </div>
-    <div class="cmp rv">
-      <div class="cmp-col cmp-std">
-        <h3>Une annonce classique</h3>
-        <p class="cmp-sub">Ce qu'on voit souvent</p>
-        <ul>
-          <li>Des photos prises au téléphone</li>
-          <li>Pas de film, pas de vue du ciel</li>
-          <li>Une annonce sur un portail</li>
-          <li>Personne pour la faire voir sur les réseaux</li>
-          <li>Un prix fixé sans les ventes du quartier</li>
-          <li>Vous relancez vous-même pour avoir des nouvelles</li>
-        </ul>
-      </div>
-      <div class="cmp-col cmp-sw">
-        <h3>Votre bien avec Shawez</h3>
-        <p class="cmp-sub">Ce qui est prévu pour vous</p>
-        <ul>
-          <li>Photos professionnelles par Robin et Jason</li>
-          <li>Un film de visite monté, et le drone pour les maisons</li>
-          <li>Leboncoin, SeLoger, Bien'ici, Figaro Immobilier pour les biens d'exception</li>
-          <li>Instagram, TikTok, YouTube, LinkedIn&nbsp;: un community manager et une agence marketing le font voir</li>
-          <li>Un prix fondé sur les ventes réellement signées (données DVF)</li>
-          <li>Un seul interlocuteur, du premier appel aux clés</li>
-        </ul>
-      </div>
-    </div>
-    <div class="btn-row rv cmp-cta"><a class="btn btn-primary btn-lg" href="/estimer/">Voir une fourchette en ligne <span class="arw">→</span></a><a class="btn btn-lg" href="#rdv" data-scroll="rdv">Prendre rendez-vous</a></div>
-    <p class="cmp-proof rv"><span aria-hidden="true">★</span> 5,0/5 sur 28 avis Google (relevé du 27 novembre 2026) · Estimation offerte et sans engagement</p>
-  </div>
-
-  <!-- LE FILM -->
-  <div class="tone-dark film-sec sec-m" data-tone="dark" id="home-film">
+  <!-- CE QUE LES AUTRES DISENT -->
+  <div class="acc-avis" id="avis">
     <div class="shell">
-      <div class="film-head">
-        <p class="label rv">Le film</p>
-        <h2 class="display d-l rv">Voici comment votre bien <em>sera présenté.</em></h2>
-        <p class="body rv">Une longère en pierre, filmée et montée par l'équipe&nbsp;: vues au drone, cour, puis chaque pièce. Votre bien a droit au même soin.</p>
-      </div>
-      <figure class="film rv" id="film">
-        <video preload="none" playsinline data-poster="/film-equipe-poster.webp?v=5" data-poster-m="/film-equipe-poster-960.webp" width="1920" height="1080" aria-label="Film de visite d'une longère en pierre"><source src="/film-equipe.mp4" type="video/mp4"></video>
-        <button type="button" class="film-play" aria-label="Lire le film avec le son"><i aria-hidden="true">▶</i><span>Lire le film · 42 s, avec le son</span></button>
-      </figure>
-    </div>
-  </div>
-
-  <!-- 3.6 BANDE DE PREUVE : des faits, sans chiffre d'agence -->
-  <div id="proof" class="shell sec-m">
-    <div class="proof-grid facts4 swipe" id="proof-row">
-      <div><p class="fact"><b>Dijon</b><span>la métropole, la Côte de Nuits et Beaune</span></p></div>
-      <div><p class="fact"><b>Une équipe</b><span>photo, vidéo et drone pour votre bien</span></p></div>
-      <div><p class="fact"><b>5,0/5</b><span>28 avis Google (relevé du 27 novembre 2026)</span></p></div>
-      <div><p class="fact"><a href="/estimation-immobiliere-dijon/?origine=%2F#formulaire"><b>Offert</b><span>l’avis de valeur chez vous, sans engagement</span></a></p></div>
-    </div>
-    <div class="dots" data-dots="#proof-row" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
-  </div>
-
-  <!-- MUR DE VIDÉOS -->
-  <div class="tone-dark sec-m" data-tone="dark" id="home-reels" style="padding-block:clamp(48px,7vw,96px);">
-    <div class="shell">
-      <div class="sec-head row"><div><p class="label rv">Ce que voient les acheteurs</p><h2 class="display d-l rv" style="margin-top:14px;">Le vôtre aussi <em>aura son film.</em></h2></div><a class="btn rv" href="/videos-immobilier-dijon/">Toutes les vidéos <span class="arw">→</span></a></div>
-      <div class="reels" id="reels-home"></div>
-      <a class="btn m-only reels-all" href="/videos-immobilier-dijon/">Voir toutes les vidéos <span class="arw">→</span></a>
-      <div class="m-only reels-est"><a class="btn btn-primary btn-lg" href="/estimer/">Voir une fourchette en ligne <span class="arw">→</span></a></div>
-      <div class="reels-hint"><span>Les vidéos se lancent toutes seules ; touchez le haut-parleur pour le son.</span><div class="arrows"><button type="button" data-reels-prev data-target="#reels-home" aria-label="Vidéos précédentes">←</button><button type="button" data-reels-next data-target="#reels-home" aria-label="Vidéos suivantes">→</button></div></div>
-    </div>
-  </div>
-
-  <!-- COMMENT JE TRAVAILLE -->
-  <div class="shell texte" id="home-texte">
-    <div class="sec-head"><p class="label rv">Ma méthode</p><h2 class="display d-l rv" style="margin-top:14px;">Vendre à Dijon&nbsp;: <em>ce que vous obtenez.</em></h2></div>
-    <div class="body texte-cols rv">
-      <p>Un prix juste dès le départ. Votre <a class="link" href="/estimation-immobiliere-dijon/">estimation immobilière à Dijon</a> se fait chez vous&nbsp;: état, étage, exposition, travaux, puis comparaison avec les ventes réellement signées dans votre secteur. Vous recevez un avis de valeur argumenté, à discuter point par point.</p>
-      <p>Je travaille en mandat exclusif. Votre bien garde un seul prix affiché, une présentation cohérente et un seul responsable pour les photos, le film, la diffusion et le suivi.</p>
-      <p>Un dossier prêt avant la première offre. En copropriété, je réunis dès le début le règlement, les procès-verbaux d'assemblée générale et le détail des charges. L'acheteur n'attend pas le syndic, et vous ne perdez pas de temps.</p>
-      <p>Un bien à rénover se vend aussi. Diagnostic de performance énergétique, devis quand il y en a, idées d'aménagement en home staging virtuel&nbsp;: l'acheteur voit ce qu'il achète et ce qu'il pourra en faire.</p>
-      <p>Vous êtes tenu au courant. Visites, retours des acheteurs, offres&nbsp;: vous savez où en est votre vente, sans avoir à relancer.</p>
-      <p>Une seule personne du début à la fin. Maison, appartement ou immeuble&nbsp;: vous parlez à la même personne du premier appel à la remise des clés. Et si vous achetez, je vous accompagne de la visite jusqu'au notaire.</p>
-    </div>
-  </div>
-
-  <!-- AGENT IMMOBILIER À DIJON : qui, quoi, où (texte de référence pour les moteurs et pour les visiteurs) -->
-  <div class="shell" id="home-qui">
-    <div class="sec-head"><p class="label rv">Agent immobilier à Dijon</p><h2 class="display d-l rv" style="margin-top:14px;">Qui je suis, <em>ce que je vends, où.</em></h2></div>
-    <div class="hq-grid">
-      <div class="hq-txt body rv">
-        <p>Je suis Shawez Ali, agent immobilier à l'agence GRAVELIN IMMO, 30 rue Bannelier, au centre de Dijon. J'estime, je vends et je mets en location : appartements, maisons, châteaux et biens de prestige, immeubles, terrains, fonds de commerce et murs commerciaux. Vous avez un seul interlocuteur, de l'estimation à la signature chez le notaire. <a class="link" href="/agent-immobilier-dijon/">Mon métier d'agent immobilier à Dijon</a>.</p>
-        <p>Je travaille à Dijon et dans ses quartiers, dans la métropole (<a class="link" href="/prix-immobilier-talant/">Talant</a>, <a class="link" href="/immobilier-fontaine-les-dijon/">Fontaine-lès-Dijon</a>, <a class="link" href="/prix-immobilier-chenove/">Chenôve</a>, <a class="link" href="/prix-immobilier-quetigny/">Quetigny</a>, <a class="link" href="/prix-immobilier-longvic/">Longvic</a>, <a class="link" href="/prix-immobilier-chevigny-saint-sauveur/">Chevigny-Saint-Sauveur</a>, <a class="link" href="/prix-immobilier-saint-apollinaire/">Saint-Apollinaire</a>, <a class="link" href="/prix-immobilier-marsannay-la-cote/">Marsannay-la-Côte</a>), sur la Côte de Nuits (<a class="link" href="/prix-immobilier-gevrey-chambertin/">Gevrey-Chambertin</a>, <a class="link" href="/immobilier-nuits-saint-georges/">Nuits-Saint-Georges</a>), à <a class="link" href="/agent-immobilier-beaune/">Beaune</a> et dans le reste de la <a class="link" href="/prix-immobilier-cote-d-or/">Côte-d'Or</a>. Pour une demeure de caractère, partout en Bourgogne.</p>
-        <p>Ne me croyez pas sur parole : regardez <a class="link" href="/videos-immobilier-dijon/">les films des biens</a>, <a class="link" href="/biens-a-vendre-dijon/">les biens en vente</a> et <a class="link" href="/avis/">les avis Google</a> de mes clients.</p>
-      </div>
-      <ul class="hq-list rv" aria-label="Ce que je vends"><li><a href="/vendre-bien-immobilier-dijon/"><b>Appartements et maisons</b><small>Vendre à Dijon et dans la métropole</small><i aria-hidden="true">→</i></a></li><li><a href="/chateau-a-vendre-bourgogne/"><b>Châteaux et biens de prestige</b><small>Demeures de caractère en Côte-d'Or et en Bourgogne</small><i aria-hidden="true">→</i></a></li><li><a href="/fonds-de-commerce-a-vendre-dijon/"><b>Fonds de commerce</b><small>Restaurants, hôtels, boutiques à reprendre</small><i aria-hidden="true">→</i></a></li><li><a href="/vendre-commerce-dijon/"><b>Céder votre commerce</b><small>En toute discrétion, sous accord de confidentialité</small><i aria-hidden="true">→</i></a></li><li><a href="/immobilier-professionnel-dijon/"><b>Murs commerciaux, bureaux, immeubles</b><small>Pour vendre, investir ou installer votre activité</small><i aria-hidden="true">→</i></a></li><li><a href="/biens-a-vendre-dijon/"><b>Terrains et biens à vendre</b><small>Toutes les annonces, mises à jour chaque matin</small><i aria-hidden="true">→</i></a></li><li><a href="/location-immobiliere-dijon/"><b>Mise en location, sans gestion</b><small>Locataire, bail et état des lieux, puis vous gardez la main</small><i aria-hidden="true">→</i></a></li><li><a href="/prix-immobilier-dijon/"><b>Prix immobilier à Dijon</b><small>Les prix au m² des ventes réelles, secteur par secteur</small><i aria-hidden="true">→</i></a></li></ul>
-    </div>
-  </div>
-
-  <!-- CATALOGUE DE L'AGENCE -->
-  <div class="shell d-only" id="home-cat" style="padding-block:clamp(56px,8vw,112px);">
-    <div class="cat rv">
-      <div>
-        <p class="label">Les biens à vendre</p>
-        <h2 class="display d-l" style="margin:12px 0 10px;">Vous cherchez à acheter&nbsp;? <em>Voyez les biens en vente.</em></h2>
-        <p class="body" style="margin:0;">Chaque bien en photos et, quand elle existe, en vidéo, avec son prix et sa demande de visite. Mis à jour chaque matin.</p>
-      </div>
-      <a class="btn btn-primary btn-lg" href="/biens-a-vendre-dijon/">Voir les biens à vendre</a>
-    </div>
-  </div>
-
-  <!-- COMMERCES -->
-  <div class="shell d-only" id="home-com" style="padding-bottom:clamp(72px,10vw,136px);">
-    <div class="com">
-      <div class="com-img frame rv"><span class="c"></span><img fetchpriority="low" src="/assets/ph-chateau.webp" alt="Shawez Ali en discussion devant une demeure de caractère" width="1440" height="962" loading="lazy" decoding="async"></div>
-      <div class="rv">
-        <p class="label">Commerces et biens de caractère</p>
-        <h2 class="display d-l" style="margin:14px 0 18px;">Cédez votre commerce <em>en toute discrétion.</em></h2>
-        <div class="body"><p>Fonds de commerce, murs, locaux, hôtellerie-restauration, immeubles&nbsp;: vos chiffres restent confidentiels et votre dossier rassure les repreneurs. Je sais lire un bail et un bilan.</p></div>
-        <ul>
-          <li>Accord de confidentialité avant tout chiffre</li>
-          <li>Dossier de cession complet : bail, comptes, inventaire</li>
-          <li>Coordination avec votre expert-comptable et le notaire</li>
-        </ul>
-        <div class="btn-row" style="margin-top:24px;"><a class="btn" href="/vendre-commerce-dijon/">Parler de mon commerce <span class="arw">→</span></a></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- CONSEILS -->
-  <div class="sec shell sec-m" id="home-conseils" style="padding-top:0;">
-    <div class="sec-head row"><div><p class="label rv">Conseils aux vendeurs</p><h2 class="display d-l rv" style="margin-top:14px;">Vendez mieux, <em>évitez les pièges.</em></h2></div><a class="btn rv" href="/conseils-vendeurs/">Tous les conseils <span class="arw">→</span></a></div>
-    <ul class="tips tips-cards rv"><li><a href="/conseils-vendeurs/choisir-agent-immobilier-dijon/"><img src="/assets/shawez-ali-conseil-vendeur-dijon.webp" alt="" width="512" height="640" loading="lazy" decoding="async"><span><em>Guide</em><b>Choisir un agent immobilier à Dijon</b><small>Ce qu'il faut vérifier avant de signer un mandat.</small></span><span class="arw" aria-hidden="true">→</span></a></li><li><a href="/conseils-vendeurs/prix-affiche-prix-signe-dijon/"><img src="/assets/shawez-ali-quartiers-dijon.webp" alt="" width="512" height="640" loading="lazy" decoding="async"><span><em>Prix</em><b>Prix affiché, prix signé</b><small>L'écart entre les annonces et les ventes, quartier par quartier.</small></span><span class="arw" aria-hidden="true">→</span></a></li><li><a href="/conseils-vendeurs/premiere-photo-annonce-immobiliere/"><img src="/assets/shawez-ali-conseil-photo-annonce.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><span><em>Annonce</em><b>La première photo décide en deux secondes</b><small>Pourquoi la mise en valeur commence avant l'annonce.</small></span><span class="arw" aria-hidden="true">→</span></a></li><li class="d-only"><a href="/conseils-vendeurs/trois-premieres-semaines-vente/"><img src="/assets/shawez-ali-explique-prix-m2-dijon.webp" alt="" width="512" height="640" loading="lazy" decoding="async"><span><em>Vente</em><b>Les trois premières semaines</b><small>Le moment où le prix de départ se joue.</small></span><span class="arw" aria-hidden="true">→</span></a></li><li class="d-only"><a href="/conseils-vendeurs/vendre-un-commerce-dijon/"><img src="/assets/shawez-ali-fleuriste-commerce-dijon.webp" alt="" width="440" height="550" loading="lazy" decoding="async"><span><em>Commerce</em><b>Vendre un commerce à Dijon</b><small>Ce que je regarde en premier dans un dossier de cession.</small></span><span class="arw" aria-hidden="true">→</span></a></li></ul>
-  </div>
-
-  <!-- TERRITOIRE -->
-  <div class="sec shell sec-m" id="home-terr" style="padding-top:0;">
-    <div class="sec-head">
-      <p class="label rv">Votre secteur</p>
-      <h2 class="display d-xl rv">Dijon, la Côte, Beaune&nbsp;: <em>je connais votre marché.</em></h2>
-    </div>
-    <div class="terr">
-      <div class="map-wrap rv" id="map-home"></div>
-      <div class="rv">
-        <p class="body">Votre prix s'appuie sur les ventes signées dans votre secteur, pas sur une moyenne. Touchez une commune pour voir ce que j'y ai fait.</p>
-        <ul class="terr-list communes" style="margin-top:22px;">
-          <li><span>Dijon — centre historique, Montchapet, République, Grésilles, Drapeau-Maladière, Montmuzard</span><span>estimations, ventes, films</span></li>
-          <li><span>Talant, Fontaine-lès-Dijon, Chenôve, Saint-Apollinaire, Neuilly-Crimolois</span><span>maisons vendues et estimées</span></li>
-          <li><span>Nuits-Saint-Georges, Beaune</span><span>la Côte</span></li>
-        </ul>
-        <div class="btn-row" style="margin-top:24px;"><a class="btn" href="/secteurs-dijon-nuits-saint-georges-beaune/">Voir mon secteur en détail <span class="arw">→</span></a></div>
-      </div>
-    </div>
-    <div class="strip rv">
-      <figure><img fetchpriority="low" src="/assets/chateau-xixe-parc-topiaires.webp" alt="Château du XIXe siècle et son parc" width="720" height="900" loading="lazy" decoding="async"><figcaption>Château</figcaption></figure>
-      <figure><img fetchpriority="low" src="/assets/maison-pierre-volets-rouges-beaune.webp" alt="Maison en pierre aux volets rouges, près de Beaune" width="720" height="900" loading="lazy" decoding="async"><figcaption>Près de Beaune</figcaption></figure>
-      <figure><img fetchpriority="low" src="/assets/loft-charpente-cuisine.webp" alt="Loft sous une charpente métallique et bois" width="720" height="900" loading="lazy" decoding="async"><figcaption>Loft</figcaption></figure>
-      <figure><img fetchpriority="low" src="/assets/st-bali.webp" alt="Appartement à la décoration balinaise" width="720" height="1280" loading="lazy" decoding="async"><figcaption>Atypique</figcaption></figure>
-    </div>
-  </div>
-
-  <!-- 3.10 CE QUE LES AUTRES DISENT -->
-  <div class="sec shell sec-m" id="home-avis" style="padding-top:0;">
-    <div class="sec-head"><p class="label rv">Avis Google</p><h2 class="display d-l rv">Ne me croyez pas sur parole&nbsp;: <em>lisez les avis.</em></h2></div>
-    <!-- avis:accueil -->
+      <div class="acc-tete"><h2 class="display d-l">Ne me croyez pas sur parole&nbsp;: <em>lisez les avis.</em></h2></div>
+      <!-- avis:accueil -->
     <div class="avis-head rv">
     <div class="avis-score"><p class="avis-note"><span class="n">5,0</span><span class="stars" role="img" aria-label="5,0 sur 5">★★★★★<span class="off"></span></span></p><p class="avis-count"><strong>Ma fiche Google : 5,0/5 sur 28 avis</strong> (<a href="https://www.google.com/maps/search/?api=1&amp;query=Shawez%20Ali&amp;query_place_id=ChIJqQpGAKPcg6gRg_CLthoGaP8" target="_blank" rel="noopener">relevé du 27 novembre 2026</a>)</p><p class="avis-count">L'agence Gravelin Immo est notée 4,8/5 sur 137 avis Google (<a href="https://www.google.com/maps/search/?api=1&amp;query=Gravelin%20Immo%2030%20rue%20Bannelier%20Dijon" target="_blank" rel="noopener">relevé du 8 octobre 2026</a>)</p></div>
     </div>
     <p class="avis-vide body">Les avis se lisent sur la fiche Google, tels que leurs auteurs les ont écrits.</p>
     <div class="btn-row avis-btns"><a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Shawez%20Ali&amp;query_place_id=ChIJqQpGAKPcg6gRg_CLthoGaP8" target="_blank" rel="noopener">Voir tous les avis sur Google <span class="arw">→</span></a><a class="btn" href="https://search.google.com/local/writereview?placeid=ChIJqQpGAKPcg6gRg_CLthoGaP8" target="_blank" rel="noopener">Laisser un avis</a><a class="btn-text" href="/avis/">Comment les avis sont affichés <span class="arw">→</span></a></div>
     <!-- /avis:accueil -->
+    </div>
   </div>
 
-  <!-- 3.11 PODCAST -->
-  <div class="shell sec-m" id="home-pod" style="padding-bottom:clamp(72px,10vw,136px);">
-    <div class="sec-head row"><div><p class="label rv">Podcast</p><h2 class="display d-l rv" style="margin-top:14px;">L'immobilier à Dijon, <em>sans jargon.</em></h2></div><a class="btn rv d-only" href="/podcast/">Écouter <span class="arw">→</span></a></div>
-    <div class="pods">
-      <div class="pod rv"><div class="wave" aria-hidden="true"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:35%"></i><i style="height:65%"></i><i style="height:100%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:30%"></i><i style="height:60%"></i><i style="height:45%"></i></div><h3 class="t">Podcast de l'Immobilier</h3><p class="body">Des entrepreneurs et des professionnels de Dijon racontent ce qui marche, pour décider en connaissance de cause.</p>
-        <ol class="eps"><li><a class="ext" href="https://youtu.be/ST0X9UkCzLQ" target="_blank" rel="noopener">Il a transformé le vin en business à Dijon</a></li><li><a class="ext" href="https://youtu.be/dbbxjKiFMx8" target="_blank" rel="noopener">Il était là depuis le début, puis il s'est lancé</a></li></ol></div>
-      <div class="pod rv"><div class="wave" aria-hidden="true"><i style="height:60%"></i><i style="height:35%"></i><i style="height:85%"></i><i style="height:50%"></i><i style="height:95%"></i><i style="height:40%"></i><i style="height:70%"></i><i style="height:30%"></i><i style="height:65%"></i><i style="height:100%"></i><i style="height:45%"></i><i style="height:55%"></i></div><h3 class="t">J'aime Dijon</h3><p class="body">Un épisode avec la page J'aime Dijon, sur les gens et les lieux de la ville.</p>
-        <ol class="eps"><li><a class="ext" href="https://www.instagram.com/p/DaA3arws7Th/" target="_blank" rel="noopener">L'épisode avec J'aime Dijon</a></li></ol></div>
+  <!-- RENDEZ-VOUS EN 2 CLICS (créneaux libres : assets/rdv.js, /api/espace/creneaux et /api/espace/rdv) -->
+  <div class="acc-rdv" id="rdv"><div class="shell"><div data-rdv data-depuis="accueil"></div></div></div>
+
+  <!-- MA MÉTHODE (texte de référence, inchangé) -->
+  <div class="shell acc-s" id="methode">
+    <div class="acc-tete">
+      <h2 class="display d-l">Vendre à Dijon&nbsp;: <em>ce que vous obtenez.</em></h2>
     </div>
-    <div class="btn-row rv" style="margin-top:28px;"><a class="btn ext" href="https://youtu.be/ST0X9UkCzLQ" target="_blank" rel="noopener">Écouter sur YouTube</a><a class="btn-text" href="/podcast/">Tous les épisodes <span class="arw">→</span></a></div>
+    <div class="acc-methode">
+      <div><h3>Un prix juste dès le départ.</h3><p>Votre <a class="link" href="/estimation-immobiliere-dijon/">estimation immobilière à Dijon</a> se fait chez vous&nbsp;: état, étage, exposition, travaux, puis comparaison avec les ventes réellement signées dans votre secteur. Vous recevez un avis de valeur argumenté, à discuter point par point.</p></div>
+      <div><h3>Je travaille en mandat exclusif.</h3><p>Votre bien garde un seul prix affiché, une présentation cohérente et un seul responsable pour les photos, le film, la diffusion et le suivi.</p></div>
+      <div><h3>Un dossier prêt avant la première offre.</h3><p>En copropriété, je réunis dès le début le règlement, les procès-verbaux d'assemblée générale et le détail des charges. L'acheteur n'attend pas le syndic, et vous ne perdez pas de temps.</p></div>
+      <div><h3>Un bien à rénover se vend aussi.</h3><p>Diagnostic de performance énergétique, devis quand il y en a, idées d'aménagement en home staging virtuel&nbsp;: l'acheteur voit ce qu'il achète et ce qu'il pourra en faire.</p></div>
+      <div><h3>Vous êtes tenu au courant.</h3><p>Visites, retours des acheteurs, offres&nbsp;: vous savez où en est votre vente, sans avoir à relancer.</p></div>
+      <div><h3>Une seule personne du début à la fin.</h3><p>Maison, appartement ou immeuble&nbsp;: vous parlez à la même personne du premier appel à la remise des clés. Et si vous achetez, je vous accompagne de la visite jusqu'au notaire.</p></div>
+    </div>
+  </div>
+
+  <!-- VOTRE SECTEUR : la carte, la commune, le quartier -->
+  <div class="acc-secteur" id="secteur">
+    <div class="shell">
+      <div class="acc-tete">
+        <h2 class="display d-xl">Dijon, la Côte, Beaune&nbsp;: <em>je connais votre marché.</em></h2>
+      </div>
+      <div class="terr acc-carte">
+        <div class="map-wrap" id="map-home"></div>
+        <div>
+          <p class="body">Votre prix s'appuie sur les ventes signées dans votre secteur, pas sur une moyenne. Touchez une commune pour voir ce que j'y ai fait.</p>
+          <ul class="terr-list communes" style="margin-top:22px;">
+            <li><span>Dijon — centre historique, Montchapet, République, Grésilles, Drapeau-Maladière, Montmuzard</span><span>estimations, ventes, films</span></li>
+            <li><span>Talant, Fontaine-lès-Dijon, Chenôve, Saint-Apollinaire, Neuilly-Crimolois</span><span>maisons vendues et estimées</span></li>
+            <li><span>Nuits-Saint-Georges, Beaune</span><span>la Côte</span></li>
+          </ul>
+          <div class="btn-row" style="margin-top:24px;"><a class="btn" href="/secteurs-dijon-nuits-saint-georges-beaune/">Voir mon secteur en détail</a></div>
+        </div>
+      </div>
+    </div>
+    <!-- estimation-secteurs --><section class="shell sec-m" id="estimation-secteurs" aria-labelledby="estimation-secteurs-titre" style="padding-block:clamp(32px,5vw,64px);">
+<p class="label">Votre estimation, avec Shawez</p>
+<h2 class="display d-l" id="estimation-secteurs-titre" style="margin:14px 0 18px;">Où se trouve <em>votre bien ?</em></h2>
+<p style="max-width:58ch;">Dijon, sa métropole, le nord du département, la Côte de Nuits ou Beaune : indiquez votre commune pour demander une estimation offerte et sans engagement.</p>
+<form action="/estimation-immobiliere-dijon/#formulaire" method="get" style="display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:20px 0;">
+<div class="field" style="flex:1 1 230px;max-width:420px;margin:0;"><label for="estimation-commune">La commune de votre bien</label><select id="estimation-commune" name="commune"><option value="">Choisir une commune</option><option value="Ahuy">Ahuy</option><option value="Aiserey">Aiserey</option><option value="Arc-sur-Tille">Arc-sur-Tille</option><option value="Arnay-le-Duc">Arnay-le-Duc</option><option value="Asnières-lès-Dijon">Asnières-lès-Dijon</option><option value="Auxonne">Auxonne</option><option value="Beaune">Beaune</option><option value="Beire-le-Châtel">Beire-le-Châtel</option><option value="Belleneuve">Belleneuve</option><option value="Bligny-lès-Beaune">Bligny-lès-Beaune</option><option value="Bligny-sur-Ouche">Bligny-sur-Ouche</option><option value="Brazey-en-Plaine">Brazey-en-Plaine</option><option value="Châtillon-sur-Seine">Châtillon-sur-Seine</option><option value="Chenôve">Chenôve</option><option value="Chevigny-Saint-Sauveur">Chevigny-Saint-Sauveur</option><option value="Collonges-lès-Premières">Collonges-lès-Premières</option><option value="Corcelles-les-Monts">Corcelles-les-Monts</option><option value="Corgoloin">Corgoloin</option><option value="Couchey">Couchey</option><option value="Couternon">Couternon</option><option value="Daix">Daix</option><option value="Dijon">Dijon</option><option value="Esbarres">Esbarres</option><option value="Fénay">Fénay</option><option value="Fleurey-sur-Ouche">Fleurey-sur-Ouche</option><option value="Fontaine-Française">Fontaine-Française</option><option value="Fontaine-lès-Dijon">Fontaine-lès-Dijon</option><option value="Genlis">Genlis</option><option value="Gevrey-Chambertin">Gevrey-Chambertin</option><option value="Is-sur-Tille">Is-sur-Tille</option><option value="Labergement-lès-Seurre">Labergement-lès-Seurre</option><option value="Ladoix-Serrigny">Ladoix-Serrigny</option><option value="Lamarche-sur-Saône">Lamarche-sur-Saône</option><option value="Longchamp">Longchamp</option><option value="Longeault-Pluvault">Longeault-Pluvault</option><option value="Longecourt-en-Plaine">Longecourt-en-Plaine</option><option value="Longvic">Longvic</option><option value="Losne">Losne</option><option value="Magny-sur-Tille">Magny-sur-Tille</option><option value="Marcilly-sur-Tille">Marcilly-sur-Tille</option><option value="Marsannay-la-Côte">Marsannay-la-Côte</option><option value="Messigny-et-Vantoux">Messigny-et-Vantoux</option><option value="Meursault">Meursault</option><option value="Mirebeau-sur-Bèze">Mirebeau-sur-Bèze</option><option value="Montbard">Montbard</option><option value="Neuilly-Crimolois">Neuilly-Crimolois</option><option value="Nolay">Nolay</option><option value="Nuits-Saint-Georges">Nuits-Saint-Georges</option><option value="Perrigny-lès-Dijon">Perrigny-lès-Dijon</option><option value="Perrigny-sur-l&#x27;Ognon">Perrigny-sur-l&#x27;Ognon</option><option value="Plombières-lès-Dijon">Plombières-lès-Dijon</option><option value="Pontailler-sur-Saône">Pontailler-sur-Saône</option><option value="Pouilly-en-Auxois">Pouilly-en-Auxois</option><option value="Quetigny">Quetigny</option><option value="Remilly-sur-Tille">Remilly-sur-Tille</option><option value="Ruffey-lès-Echirey">Ruffey-lès-Echirey</option><option value="Saint-Apollinaire">Saint-Apollinaire</option><option value="Saint-Jean-de-Losne">Saint-Jean-de-Losne</option><option value="Saint-Julien">Saint-Julien</option><option value="Saint-Usage">Saint-Usage</option><option value="Sainte-Marie-la-Blanche">Sainte-Marie-la-Blanche</option><option value="Saulieu">Saulieu</option><option value="Savigny-le-Sec">Savigny-le-Sec</option><option value="Savigny-lès-Beaune">Savigny-lès-Beaune</option><option value="Selongey">Selongey</option><option value="Semur-en-Auxois">Semur-en-Auxois</option><option value="Sennecey-lès-Dijon">Sennecey-lès-Dijon</option><option value="Seurre">Seurre</option><option value="Talant">Talant</option><option value="Tart">Tart</option><option value="Thorey-en-Plaine">Thorey-en-Plaine</option><option value="Til-Châtel">Til-Châtel</option><option value="Varois-et-Chaignot">Varois-et-Chaignot</option><option value="Velars-sur-Ouche">Velars-sur-Ouche</option><option value="Venarey-les-Laumes">Venarey-les-Laumes</option><option value="Villers-les-Pots">Villers-les-Pots</option><option value="Vitteaux">Vitteaux</option></select></div>
+<input type="hidden" name="origine" value="/">
+<button type="submit" class="btn btn-primary">Demander mon estimation <span aria-hidden="true">→</span></button>
+</form>
+<p style="font-size:.92rem;max-width:64ch;">Votre commune n'est pas dans la liste ? Vous pouvez la préciser dans le formulaire. Pour les secteurs plus éloignés, nous convenons ensemble des modalités d'accompagnement.</p>
+<p><a class="link" href="/prix-immobilier-cote-d-or/">Consulter les prix et les ventes par commune</a> · <a class="link" href="/secteurs-dijon-nuits-saint-georges-beaune/">Voir mes secteurs d'intervention</a></p>
+</section><!-- /estimation-secteurs -->
+<!-- dijon-quartiers-accueil --><section class="shell dq dq-section"><p class="dq-kicker">Le marché réel, près de chez vous</p><h2>À Dijon, votre quartier fait la différence.</h2><p>Prix médians, ventes signées et évolution : consultez les repères DVF de votre quartier avant de demander votre estimation offerte.</p><a class="dq-button" href="/estimation-immobiliere-dijon/#quartiers">Voir les prix par quartier à Dijon →</a></section><!-- /dijon-quartiers-accueil -->
+  </div>
+
+  <!-- AGENT IMMOBILIER À DIJON : qui, quoi, où (texte de référence pour les moteurs et pour les visiteurs) -->
+  <div class="shell acc-s" id="qui-je-suis">
+    <div class="acc-tete">
+      <h2 class="display d-l">Qui je suis, <em>ce que je vends, où.</em></h2>
+    </div>
+    <div class="hq-grid">
+      <div class="hq-txt body">
+        <p>Je suis Shawez Ali, agent immobilier à l'agence GRAVELIN IMMO, 30 rue Bannelier, au centre de Dijon. J'estime, je vends et je mets en location : appartements, maisons, châteaux et biens de prestige, immeubles, terrains, fonds de commerce et murs commerciaux. Vous avez un seul interlocuteur, de l'estimation à la signature chez le notaire. <a class="link" href="/agent-immobilier-dijon/">Mon métier d'agent immobilier à Dijon</a>.</p>
+        <p>Je travaille à Dijon et dans ses quartiers, dans la métropole (<a class="link" href="/prix-immobilier-talant/">Talant</a>, <a class="link" href="/immobilier-fontaine-les-dijon/">Fontaine-lès-Dijon</a>, <a class="link" href="/prix-immobilier-chenove/">Chenôve</a>, <a class="link" href="/prix-immobilier-quetigny/">Quetigny</a>, <a class="link" href="/prix-immobilier-longvic/">Longvic</a>, <a class="link" href="/prix-immobilier-chevigny-saint-sauveur/">Chevigny-Saint-Sauveur</a>, <a class="link" href="/prix-immobilier-saint-apollinaire/">Saint-Apollinaire</a>, <a class="link" href="/prix-immobilier-marsannay-la-cote/">Marsannay-la-Côte</a>), sur la Côte de Nuits (<a class="link" href="/prix-immobilier-gevrey-chambertin/">Gevrey-Chambertin</a>, <a class="link" href="/immobilier-nuits-saint-georges/">Nuits-Saint-Georges</a>), à <a class="link" href="/agent-immobilier-beaune/">Beaune</a> et dans le reste de la <a class="link" href="/prix-immobilier-cote-d-or/">Côte-d'Or</a>. Pour une demeure de caractère, partout en Bourgogne.</p>
+        <p>Ne me croyez pas sur parole : regardez <a class="link" href="/videos-immobilier-dijon/">les films des biens</a>, <a class="link" href="/biens-a-vendre-dijon/">les biens en vente</a> et <a class="link" href="/avis/">les avis Google</a> de mes clients.</p>
+      </div>
+      <ul class="hq-list" aria-label="Ce que je vends"><li><a href="/vendre-bien-immobilier-dijon/"><b>Appartements et maisons</b><small>Vendre à Dijon et dans la métropole</small><i aria-hidden="true">→</i></a></li><li><a href="/chateau-a-vendre-bourgogne/"><b>Châteaux et biens de prestige</b><small>Demeures de caractère en Côte-d'Or et en Bourgogne</small><i aria-hidden="true">→</i></a></li><li><a href="/fonds-de-commerce-a-vendre-dijon/"><b>Fonds de commerce</b><small>Restaurants, hôtels, boutiques à reprendre</small><i aria-hidden="true">→</i></a></li><li><a href="/vendre-commerce-dijon/"><b>Céder votre commerce</b><small>En toute discrétion, sous accord de confidentialité</small><i aria-hidden="true">→</i></a></li><li><a href="/immobilier-professionnel-dijon/"><b>Murs commerciaux, bureaux, immeubles</b><small>Pour vendre, investir ou installer votre activité</small><i aria-hidden="true">→</i></a></li><li><a href="/biens-a-vendre-dijon/"><b>Terrains et biens à vendre</b><small>Toutes les annonces, mises à jour chaque matin</small><i aria-hidden="true">→</i></a></li><li><a href="/location-immobiliere-dijon/"><b>Mise en location, sans gestion</b><small>Locataire, bail et état des lieux, puis vous gardez la main</small><i aria-hidden="true">→</i></a></li><li><a href="/prix-immobilier-dijon/"><b>Prix immobilier à Dijon</b><small>Les prix au m² des ventes réelles, secteur par secteur</small><i aria-hidden="true">→</i></a></li></ul>
+    </div>
+  </div>
+
+  <!-- ACHETER, CÉDER UN COMMERCE -->
+  <div class="shell acc-s acc-portes">
+    <div class="acc-porte" id="commerce">
+      <img src="/assets/ph-chateau.webp" alt="Shawez Ali en discussion devant une demeure de caractère" width="1440" height="962" loading="lazy" decoding="async">
+      <div>
+        <h2 class="display d-m">Cédez votre commerce <em>en toute discrétion.</em></h2>
+        <p>Fonds de commerce, murs, locaux, hôtellerie-restauration, immeubles&nbsp;: vos chiffres restent confidentiels et votre dossier rassure les repreneurs. Je sais lire un bail et un bilan.</p>
+        <ul>
+          <li>Accord de confidentialité avant tout chiffre</li>
+          <li>Dossier de cession complet : bail, comptes, inventaire</li>
+          <li>Coordination avec votre expert-comptable et le notaire</li>
+        </ul>
+        <a class="btn" href="/vendre-commerce-dijon/">Parler de mon commerce</a>
+      </div>
+    </div>
+    <div class="acc-porte acc-porte-achat" id="acheter">
+      <div>
+        <h2 class="display d-m">Vous achetez&nbsp;? <em>Sachez ce que vous pouvez acheter, avant de visiter.</em></h2>
+        <p>Revenus, apport, durée&nbsp;: votre prix d'achat possible s'affiche tout de suite. Puis voyez les biens en vente, en photos et, quand elle existe, en vidéo, avec leur prix et leur demande de visite. Mis à jour chaque matin.</p>
+        <p class="btn-row"><a class="btn" href="/simulateur-pret-immobilier-dijon/">Calculer mon budget</a><a class="btn" href="/biens-a-vendre-dijon/">Voir les biens à vendre</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONSEILS ET PODCAST -->
+  <div class="shell acc-s acc-lire" id="conseils">
+    <div>
+      <div class="acc-tete"><h2 class="display d-l">Vendez mieux, <em>évitez les pièges.</em></h2></div>
+      <ul class="acc-conseils">
+        <li><a href="/conseils-vendeurs/choisir-agent-immobilier-dijon/"><img src="/assets/shawez-ali-conseil-vendeur-dijon.webp" alt="" width="512" height="640" loading="lazy" decoding="async"><span><b>Choisir un agent immobilier à Dijon</b><small>Ce qu'il faut vérifier avant de signer un mandat.</small></span></a></li>
+        <li><a href="/conseils-vendeurs/prix-affiche-prix-signe-dijon/"><img src="/assets/shawez-ali-quartiers-dijon.webp" alt="" width="512" height="640" loading="lazy" decoding="async"><span><b>Prix affiché, prix signé</b><small>L'écart entre les annonces et les ventes, quartier par quartier.</small></span></a></li>
+        <li><a href="/conseils-vendeurs/premiere-photo-annonce-immobiliere/"><img src="/assets/shawez-ali-conseil-photo-annonce.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><span><b>La première photo décide en deux secondes</b><small>Pourquoi la mise en valeur commence avant l'annonce.</small></span></a></li>
+        <li><a href="/conseils-vendeurs/trois-premieres-semaines-vente/"><img src="/assets/shawez-ali-explique-prix-m2-dijon.webp" alt="" width="512" height="640" loading="lazy" decoding="async"><span><b>Les trois premières semaines</b><small>Le moment où le prix de départ se joue.</small></span></a></li>
+        <li><a href="/conseils-vendeurs/vendre-un-commerce-dijon/"><img src="/assets/shawez-ali-fleuriste-commerce-dijon.webp" alt="" width="440" height="550" loading="lazy" decoding="async"><span><b>Vendre un commerce à Dijon</b><small>Ce que je regarde en premier dans un dossier de cession.</small></span></a></li>
+      </ul>
+      <p class="acc-suite"><a class="btn" href="/conseils-vendeurs/">Tous les conseils</a></p>
+    </div>
+    <aside class="acc-podcast" id="podcast" aria-labelledby="podcast-titre">
+      <h2 class="display d-m" id="podcast-titre">L'immobilier à Dijon, <em>sans jargon.</em></h2>
+      <h3>Podcast de l'Immobilier</h3>
+      <p>Des entrepreneurs et des professionnels de Dijon racontent ce qui marche, pour décider en connaissance de cause.</p>
+      <ol><li><a class="ext" href="https://youtu.be/ST0X9UkCzLQ" target="_blank" rel="noopener">Il a transformé le vin en business à Dijon</a></li><li><a class="ext" href="https://youtu.be/dbbxjKiFMx8" target="_blank" rel="noopener">Il était là depuis le début, puis il s'est lancé</a></li></ol>
+      <h3>J'aime Dijon</h3>
+      <p>Un épisode avec la page J'aime Dijon, sur les gens et les lieux de la ville.</p>
+      <ol><li><a class="ext" href="https://www.instagram.com/p/DaA3arws7Th/" target="_blank" rel="noopener">L'épisode avec J'aime Dijon</a></li></ol>
+      <p class="acc-suite"><a class="btn ext" href="https://youtu.be/ST0X9UkCzLQ" target="_blank" rel="noopener">Écouter sur YouTube</a><a class="btn-text" href="/podcast/">Tous les épisodes</a></p>
+    </aside>
   </div>
 
   <!-- BANDEAU FINAL -->
-  <div class="tone-dark dim-in" data-tone="dark" id="home-final">
-    <div class="sec shell">
-      <div class="final">
-        <div>
-          <p class="label rv">Un bien à vendre ?</p>
-          <h2 class="display d-xxl rv" style="margin-top:14px;">Combien vaut <em>votre bien&nbsp;?</em></h2>
-          <p class="lede rv" style="color:var(--night-muted);margin-top:18px;">Offert et sans engagement.<br>Vous parlez directement à celui qui vendra votre bien.</p>
-          <div class="final-id rv"><img src="/assets/shawez-ali-portrait-costume-rose-800.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"><span>Shawez Ali · GRAVELIN IMMO</span></div>
-        </div>
-        <div class="ways rv">
-          <a class="way" href="/estimer/"><div><b>Connaître le prix de mon bien</b><br><span>Votre fourchette en ligne en 2 minutes</span></div><span class="arw">→</span></a>
-          <a class="way" href="tel:+33767579228"><div><b>Appeler</b><br><span>07 67 57 92 28</span></div><span class="arw">→</span></a>
-          <a class="way" href="https://wa.me/33767579228?text=Bonjour%20Shawez%2C%20je%20souhaite%20une%20estimation%20pour%20mon%20bien." target="_blank" rel="noopener"><div><b>WhatsApp</b><br><span>Écrivez-moi, je vous réponds au plus vite</span></div><span class="arw">→</span></a>
-        </div>
+  <div class="tone-dark acc-final" data-tone="dark" id="votre-prix">
+    <div class="shell acc-final-in">
+      <div>
+        <h2 class="acc-titre acc-titre-2">
+          <span class="acc-titre-serif">Combien vaut</span>
+          <span class="acc-titre-fort">votre bien&nbsp;?</span>
+        </h2>
+        <p class="acc-final-lede">Offert et sans engagement. Vous parlez directement à celui qui vendra votre bien.</p>
+        <form class="acc-adresse" action="/estimer/#ee-form" method="get" data-adresse>
+          <label for="acc-adresse-2">L’adresse de votre bien</label>
+          <div class="acc-adresse-ligne">
+            <input id="acc-adresse-2" name="adresse" type="text" autocomplete="street-address" enterkeyhint="go" placeholder="30 rue Bannelier, Dijon">
+            <button type="submit">Estimer mon bien</button>
+          </div>
+        </form>
+      </div>
+      <div class="acc-final-voies">
+        <div class="final-id"><img src="/assets/shawez-ali-portrait-costume-rose-800.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"><span>Shawez Ali, agent immobilier chez GRAVELIN IMMO</span></div>
+        <a href="/estimation-immobiliere-dijon/?origine=%2F#formulaire"><b>Demander mon avis de valeur</b><span>Je passe voir votre bien, puis je vous remets un avis écrit</span></a>
+        <a href="tel:+33767579228"><b>Appeler</b><span>07 67 57 92 28</span></a>
+        <a href="https://wa.me/33767579228?text=Bonjour%20Shawez%2C%20je%20souhaite%20une%20estimation%20pour%20mon%20bien." target="_blank" rel="noopener"><b>WhatsApp</b><span>Écrivez-moi, je vous réponds au plus vite</span></a>
       </div>
     </div>
   </div>
@@ -1958,6 +2104,18 @@ if(PATHS){
   show(parseHash().charAt(0)==='/'?parseHash():'/',false);
 }
 updateTone();
+})();
+</script>
+<script id="accueil-js">
+/* Adresse saisie sur l'accueil : transmise à /estimer/ par la mémoire de l'onglet, jamais dans l'URL.
+   Sans mémoire disponible, le formulaire s'envoie normalement (?adresse=, que /estimer/ sait lire). */
+(function(){
+  var fs=document.querySelectorAll('form[data-adresse]');
+  for(var i=0;i<fs.length;i++){ fs[i].addEventListener('submit',function(e){
+    var v=(this.elements.adresse.value||'').replace(/\s+/g,' ').trim();
+    try{ if(v){sessionStorage.setItem('se-adresse',v);}else{sessionStorage.removeItem('se-adresse');} }catch(err){ if(v)return; }
+    e.preventDefault(); location.href='/estimer/#ee-form';
+  }); }
 })();
 </script>
 <script id="sortie-js">

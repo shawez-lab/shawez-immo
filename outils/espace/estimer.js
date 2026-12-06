@@ -393,8 +393,9 @@
   appliquerType();
   if(!restaurer()){
     pret=true; aller('adresse',false);
-    /* adresse passée dans l'URL (?adresse=…) : on pré-remplit */
-    var q=new URLSearchParams(location.search).get('adresse'); if(q){inp.value=q;chercher(q);}
+    /* adresse saisie sur l'accueil : passée par la mémoire de l'onglet (jamais dans l'URL), sinon ?adresse=… : on pré-remplit */
+    var q=null; try{q=sessionStorage.getItem('se-adresse');sessionStorage.removeItem('se-adresse');}catch(e){}
+    q=q||new URLSearchParams(location.search).get('adresse'); if(q){inp.value=q;chercher(q);}
   }
 })();
 

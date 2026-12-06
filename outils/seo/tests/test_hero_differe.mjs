@@ -12,14 +12,33 @@ test('accueil : le premier écran rend une image prioritaire et aucun lecteur vi
   assert.doesNotMatch(hero, /<(?:video|source|iframe)\b/i);
   const image = hero.match(/<img\b[^>]*>/i)?.[0];
   assert.ok(image, 'Le premier écran ne contient pas d’image');
-  assert.match(image, /\bsrc="\/assets\/dijon-eglise-saint-michel\.webp"/);
+  assert.match(image, /\bsrc="\/assets\/shawez-ali-costume-rose-detoure-760\.webp"/);
   assert.match(image, /\bwidth="[1-9]\d*"/);
   assert.match(image, /\bheight="[1-9]\d*"/);
   assert.match(image, /\balt="[^"]+"/);
   assert.match(image, /\bfetchpriority="high"/);
   assert.doesNotMatch(image, /\bloading="lazy"/);
+});
+
+test('accueil : le premier écran garde les deux parcours, l’adresse en ligne et l’avis de valeur', () => {
+  const hero = accueil.match(/<section\b(?=[^>]*\bid="hero")[^>]*>([\s\S]*?)<\/section>/i)?.[1];
+  const titre = hero.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  assert.match(titre, /agent immobilier/);
+  assert.match(titre, /Dijon/);
+  // Parcours en ligne : l'adresse part vers /estimer/, qui sait aussi lire ?adresse= sans JavaScript.
+  const formulaire = hero.match(/<form\b[^>]*>[\s\S]*?<\/form>/i)?.[0];
+  assert.ok(formulaire, 'Le premier écran ne contient pas le champ d’adresse');
+  assert.match(formulaire, /<form\b[^>]*\baction="\/estimer\/#ee-form"[^>]*\bmethod="get"/);
+  assert.match(formulaire, /<label for="([^"]+)">[^<]+<\/label>[\s\S]*<input\b[^>]*\bid="\1"[^>]*\bname="adresse"/);
+  assert.match(formulaire, /<button type="submit">Estimer mon bien<\/button>/);
+  // Parcours humain : la demande d'avis de valeur garde son adresse et sa provenance.
   assert.match(hero, /href="\/estimation-immobiliere-dijon\/\?origine=%2F#formulaire">Demander mon avis de valeur\b/);
-  assert.match(hero, /href="\/estimer\/">Voir une fourchette en ligne\b/);
+  // L'adresse saisie ne passe pas dans l'URL quand le navigateur a une mémoire d'onglet.
+  assert.match(accueil, /sessionStorage\.setItem\('se-adresse'/);
+  const estimer = fs.readFileSync(new URL('../../../estimer/index.html', import.meta.url), 'utf8');
+  assert.match(estimer, /sessionStorage\.getItem\('se-adresse'\)/);
+  assert.match(estimer, /sessionStorage\.removeItem\('se-adresse'\)/);
+  assert.match(estimer, /<form\b[^>]*\bid="ee-form"/);
 });
 
 function navigateur({complete=false, desktop=false, saveData=false, reduced=false}={}) {
