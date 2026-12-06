@@ -5,8 +5,14 @@ Même couverture, mêmes pages, mêmes polices, mêmes couleurs, au point près.
 
 | Genre | Qui le fabrique | Quand | Pages |
 |---|---|---|---|
-| `estimation` | le site, tout seul | à chaque estimation faite sur shawez-immo.com | 7 (5 quand aucune vente n'est publiée ou pour un bien qui ne se calcule pas) |
-| `avis` | l'outil ci-dessous | après la visite, avec les photos, les biens en vente et les trois prix | 9 à 12 |
+| `estimation` | le site, tout seul | à chaque estimation faite sur shawez-immo.com | 10 (8 quand aucune vente n'est publiée, 7 pour un fonds de commerce) |
+| `avis` | l'outil ci-dessous | après la visite, avec les photos, les biens en vente et les trois prix | 10 à 14 |
+
+Les pages de l'estimation, dans l'ordre : la couverture (la photo aérienne de l'adresse, sa parcelle entourée), le bien
+(avec sa parcelle au cadastre), le marché, les ventes, le prix, **la visite** (l'écart de la fourchette en euros, les
+prochains créneaux, les acheteurs inscrits), **les films** de biens du même genre, **le suivi** (l'espace du vendeur
+sur un téléphone, les délais promis), la suite (avec le calendrier calculé depuis son délai), l'agent (les avis de sa
+fiche Google). Chaque page intérieure a le même pied : téléphone, WhatsApp et créneau, d'un toucher.
 
 ## Fabriquer un PDF à la main
 
@@ -46,16 +52,41 @@ Rien à installer : ni navigateur, ni module. Deux modèles de données à copie
   "prix": { "presentation": 198000, "marche": 185000, "plancher": 172000 },     // avis de valeur ; sinon tirés de la fourchette
   "forces": ["…"], "reserves": ["…"], "justification": "…", "strategie": [{ "titre": "…", "texte": "…" }],
   "photos": [{ "fichier": "exemple-photos/photo-1.jpg", "legende": "Le séjour" }],
-  "avis_google": { "note": 5.0, "nombre": 28, "releve": "2026-11-27" }
+  "avis_google": { "note": 5.0, "nombre": 28, "releve": "2026-11-27", "lien": "https://…" },
+
+  // ce qui donne envie d'appeler ; chaque rubrique absente ne laisse aucun vide
+  "vue": { "fichier": "exemple-photos/vue-du-ciel.jpg", "donnees": "exemple-photos/vue-du-ciel.json" },   // ou { "lat": …, "lon": … }
+  "creneaux": [{ "debut": "2026-12-08T09:00:00.000Z", "jour": "mardi 8 décembre", "heure": "10 h" }],      // 3 au plus
+  "agenda": "relie",                                   // seulement si les créneaux sortent de son agenda
+  "liens": { "rdv": "https://shawez-immo.com/visite/?c=<clé>&r=<référence>" },
+  "contenu": { … }                                     // functions/_lib/pdf-contenu.js ; l'outil le charge tout seul
 }
 ```
+
+`bien.delai_cle` (`asap`, `6mois`, `plus6mois`…) est la réponse du vendeur à « quand voulez-vous vendre ? » : le
+calendrier de la page « la suite » en sort. `node outils/pdf/vue.mjs <lat> <lon> <type> <terrain> <dossier>` écrit la
+photo aérienne et la parcelle d'une adresse en fichiers, pour un PDF fait à la main.
 
 ## Les règles du gabarit
 
 - Rien n'est inventé : chaque chiffre vient des données. Sans fourchette, la page du prix dit pourquoi, et aucun prix n'est écrit.
 - Net vendeur : prix moins les honoraires du barème publié sur `/honoraires/` (`honoraires()` dans le gabarit ; un test compare les deux).
 - Un avis de valeur cite au moins 5 biens vendus et 4 biens en vente, chacun avec sa source.
-- Preuve sociale : la note de la fiche Google de Shawez, telle que `avis.json` la donne, avec la date du relevé. Rien d'autre.
+- Preuve sociale : la note de la fiche Google de Shawez, telle que `avis.json` la donne, avec la date du relevé, et les
+  extraits d'avis rangés dans `functions/_lib/pdf-contenu.js` : ses vrais avis, mot pour mot, quatorze mots au plus,
+  un seul extrait par avis, le prénom seulement. Rien d'autre.
+- Ce qui n'appartient qu'à Shawez est dans `functions/_lib/pdf-contenu.js` et nulle part ailleurs : les extraits d'avis,
+  le lien de son message vidéo, la phrase de sa garantie, les recherches d'acheteurs de son fichier (des critères, jamais
+  un nom). **Une rubrique vide ne s'imprime pas.** La garantie ne s'écrit qu'avec sa phrase exacte, validée par l'agence
+  et inscrite au mandat. Le nombre d'acheteurs ne s'imprime que si le relevé a moins de 21 jours, et seulement ceux dont
+  le genre de bien, le secteur et le budget correspondent à l'estimation.
+- La photo aérienne vient de l'IGN, la parcelle du cadastre (services publics, sans clé, Licence Ouverte 2.0), crédit
+  imprimé. Une parcelle qui ne colle pas avec le terrain déclaré n'est pas tracée. Sans réponse en 3,5 s : l'ancienne
+  couverture, et le PDF part quand même.
+- Les créneaux imprimés sont ceux de `/api/espace/creneaux` au moment de la fabrication ; « libres dans mon agenda »
+  ne s'écrit que si son agenda est relié. Chaque créneau ouvre `/visite/` : le vendeur confirme sans rien ressaisir.
+- Les films montrés sont ceux de la galerie de l'accueil (`FILMS_DU_BIEN` : trois par genre de bien). Jamais écrit
+  qu'il filme lui-même : c'est son équipe.
 - Vocabulaire : « agent immobilier », « offert ». Aucun nom d'outil.
 - Un fonds de commerce se vend dans la discrétion : ni film ni annonce à l'adresse dans son PDF.
 - Le même dossier donne le même fichier, à l'octet près (`fabrique_le` fixe la date inscrite dans le fichier).
@@ -64,16 +95,19 @@ Rien à installer : ni navigateur, ni module. Deux modèles de données à copie
 
 - Le texte et la mise en page : `functions/_lib/pdf-estimation.js`. Regarder chaque page après un changement :
   `node outils/pdf/estimation.mjs outils/pdf/exemple-estimation.json /tmp/e.pdf && pdftoppm -png -r 60 /tmp/e.pdf /tmp/e`.
-- Les polices, le logo, le portrait, la couverture : `python3 outils/pdf/preparer.py` refait `assets/pdf/gabarit.bin`
-  (polices de la marque réduites aux lettres utiles, logo vectoriel, images) et le logo des e-mails (`assets/pdf/logo-courriel.png`).
+- Les polices, le logo, le portrait, la couverture, les images des films : `python3 outils/pdf/preparer.py` refait
+  `assets/pdf/gabarit.bin` (polices de la marque réduites aux lettres utiles, logo vectoriel, images) et le logo des
+  e-mails (`assets/pdf/logo-courriel.png`).
+- Les extraits d'avis, la vidéo, la garantie, les acheteurs : `functions/_lib/pdf-contenu.js` (mode d'emploi en tête).
 - Les tests : `cd outils/tests-espace && npm run test:node` (`estimation-pdf.test.mjs` relit le texte de chaque page,
   `estimation-suite.test.mjs` suit une estimation du formulaire jusqu'aux e-mails).
 
 ## Ce que le site fait à chaque estimation (shawez-immo.com)
 
 1. L'alerte part tout de suite à l'agence, avec une invitation d'agenda « Rappeler … » qui dit tout du dossier. Elle n'attend rien.
-2. Dès que le résultat s'affiche, la page lance l'estimation complète (`POST /api/espace/estimation/suite`) : le PDF est
-   fabriqué et rangé dans le dossier (rôle `estimation`). Le vendeur l'ouvre depuis la page de résultat et depuis son espace.
+2. Dès que le résultat s'affiche, la page lance l'estimation complète (`POST /api/espace/estimation/suite`) : le site lit
+   en même temps les ventes, la photo aérienne de l'adresse et les trois prochains créneaux, puis le PDF est fabriqué et
+   rangé dans le dossier (rôle `estimation`). Le vendeur l'ouvre depuis la page de résultat et depuis son espace.
 3. Le vendeur le reçoit par e-mail, quand le site peut lui écrire. Sinon le courrier prêt est gardé au journal du dossier
    (`suite_estimation`, champ `courrier`) pour partir de la boîte de l'agence.
 4. L'agence reçoit le PDF dans un second message, sous le même sujet que l'alerte.
@@ -87,8 +121,18 @@ Le PDF part en pièce jointe quand le service d'envoi sait la porter (`peutJoind
 le Worker `shawez-mailer` à jour, qui se redéploie depuis `outils/mailer/`). Sinon l'e-mail donne un lien vers le PDF :
 jamais un « PDF joint » annoncé sans le PDF.
 
-Chaque PDF pèse environ 340 ko, rangés dans la base du site tant qu'aucun espace de fichiers n'y est relié
-(`functions/_lib/fichiers.js`, plafond de 400 Mo pour tous les fichiers) : de la place pour un millier d'estimations.
+Chaque PDF pèse environ 530 ko avec la photo aérienne, rangés dans la base du site tant qu'aucun espace de fichiers n'y
+est relié (`functions/_lib/fichiers.js`, plafond de 400 Mo pour tous les fichiers) : de la place pour 700 estimations
+environ. Au-delà, relier un espace de fichiers (liaison `FICHIERS`).
+
+## Le créneau de visite, depuis le PDF ou l'e-mail
+
+`/visite/?c=<clé>&r=<référence>` (et `&h=<créneau>` depuis un créneau imprimé) : le vendeur est reconnu par la clé de sa
+demande, sans compte ni mot de passe, choisit son créneau et confirme. `GET /api/espace/estimation/visite` dit bonjour et
+donne les créneaux, `POST` enregistre la demande de visite (journal `visite_demandee`, alerte à l'agence). Une clé
+inconnue retombe sur le rendez-vous ordinaire en deux clics. L'e-mail de l'estimation porte le même lien.
+
+Réglage du site : `VUE_DU_CIEL` (`0` : pas de photo aérienne ; une adresse `http…` : un autre service, pour les tests).
 
 ## L'avis de valeur de l'espace agence
 
