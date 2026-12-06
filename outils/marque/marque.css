@@ -1,0 +1,81 @@
+/* Marque Shawez Ali : polices et détails posés par-dessus le style du site.
+   Charte validée par Shawez le 02/12/2026, la même que sur ses vidéos :
+   Instrument Serif italique (ligne élégante des titres), Instrument Sans gras en capitales (mots forts),
+   Montserrat léger italique (sous-titres et sources). Couleurs : nuit, ciel, blanc.
+   Les couleurs de l'ancienne charte sont converties par outils/marque.py ; ce fichier ne fait que le reste. */
+
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/instrument-serif-italic.woff2) format('woff2');}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/instrument-sans.woff2) format('woff2');}
+@font-face{font-family:'Instrument Sans';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/instrument-sans-400-italic.woff2) format('woff2');}
+@font-face{font-family:'Montserrat';font-style:italic;font-weight:300;font-display:swap;src:url(/assets/fonts/montserrat-300-italic.woff2) format('woff2');}
+/* Replis calibrés sur Arial et Times New Roman (Liberation sous Linux) : pas de saut au chargement. */
+@font-face{font-family:'Instrument Sans Repli';font-weight:400;src:local('Arial'),local('ArialMT'),local('Liberation Sans'),local('LiberationSans');size-adjust:102%;ascent-override:95.1%;descent-override:24.5%;line-gap-override:0%;}
+@font-face{font-family:'Instrument Sans Repli';font-weight:600 700;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold'),local('LiberationSans-Bold');size-adjust:98%;ascent-override:99%;descent-override:25.5%;line-gap-override:0%;}
+@font-face{font-family:'Instrument Serif Repli';font-style:italic;src:local('Times New Roman Italic'),local('TimesNewRomanPS-ItalicMT'),local('Liberation Serif Italic'),local('LiberationSerif-Italic');size-adjust:88.4%;ascent-override:112%;descent-override:35%;line-gap-override:0%;}
+
+:root{
+  --font-display:'Instrument Sans','Instrument Sans Repli',Arial,sans-serif;
+  --font-text:'Instrument Sans','Instrument Sans Repli',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+  --font-serif:'Instrument Serif','Instrument Serif Repli','Times New Roman',serif;
+  --font-note:'Montserrat','Instrument Sans','Instrument Sans Repli',Arial,sans-serif;
+  --nuit:#0E1A4F;--ciel:#8EC5FF;--azur:#1C54CA;--etoile:#F5B301;
+}
+::selection{background:var(--ciel);color:var(--nuit);}
+
+/* ---------- Titres : la ligne élégante ---------- */
+h1,h2,.display,#hero h1,.final .display,.sec-head .display,.sec-m .display.d-l,.sec-m .display.d-xl,
+.article h2,.legal h2,.block h2,.step-t h2,.est-now h2,.q,.hero-tag{
+  font-family:var(--font-serif)!important;font-style:italic;font-weight:400!important;letter-spacing:-.012em;font-synthesis:none;
+}
+.ft-brand .q{font-size:1.5rem;line-height:1.15;}
+.display{line-height:1.04;letter-spacing:-.014em;}
+.d-xxl{font-size:clamp(2.9rem,7vw,6.4rem);}
+.d-xl{font-size:clamp(2.5rem,5.2vw,4.7rem);}
+.d-l{font-size:clamp(2.1rem,3.8vw,3.4rem);line-height:1.05;}
+.d-m{font-size:clamp(1.6rem,2.5vw,2.2rem);line-height:1.1;}
+.article h2,.legal h2,.block h2{font-size:clamp(1.65rem,2.6vw,2.15rem);line-height:1.12;}
+
+/* ---------- Titres : les mots forts, en capitales grasses ---------- */
+.display em{
+  display:block;font-family:var(--font-display);font-style:normal;font-weight:700!important;text-transform:uppercase;
+  font-size:.46em;line-height:1.14;letter-spacing:.012em;margin-top:.3em;max-width:24em;
+}
+h1 em,h2 em{font-synthesis:style;}
+
+/* ---------- Sous-titres et sources : Montserrat léger italique, en minuscules ---------- */
+.label{font-family:var(--font-note);font-style:italic;font-weight:300;font-size:1.02rem;line-height:1.35;letter-spacing:0;text-transform:none;color:var(--ink-2);}
+.tone-dark .label{color:var(--night-accent);}
+
+/* ---------- Texte courant et petits titres ---------- */
+body{font-family:var(--font-text);}
+h3,h4,.t{letter-spacing:-.012em;}
+b,strong{font-weight:700;}
+
+/* ---------- Repères au clavier : azur sur clair, ciel sur nuit ---------- */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline-color:var(--accent)!important;}
+html[data-tone="dark"] #nav :focus-visible,#menu :focus-visible,#stickybar :focus-visible{outline-color:var(--ciel)!important;}
+
+/* ---------- Blocs à fond nuit sur téléphone seulement (équipe, podcast, pied de page) :
+   mêmes couleurs de texte que les autres moments sombres, pour que cartes, liens et légendes restent lisibles ---------- */
+@media(max-width:767px){
+  #equipe,#home-pod,footer{
+    --ground:var(--night);--stone:var(--night-2);--stone-2:var(--night-3);--surface:var(--night-2);--ink:var(--night-ink);--ink-2:#DCE4FA;
+    --muted:var(--night-muted);--dim:var(--night-dim);--line:var(--night-line);--line-strong:rgba(255,255,255,.34);
+    --accent:var(--night-accent);--accent-text:var(--night-accent);--accent-soft:rgba(142,197,255,.14);
+  }
+  #equipe .btn.btn-primary,#home-pod .btn.btn-primary{color:var(--night);border-color:var(--night-ink);}
+}
+
+/* ---------- Étoiles des avis : elles restent dorées ---------- */
+.stars{color:var(--etoile);}
+.cmp-proof>span[aria-hidden]{color:var(--etoile);}
+
+/* ---------- Carte du secteur (dessinée par le script de la page) ---------- */
+#map-home svg>path:first-of-type,#map-page svg>path:first-of-type{stroke:rgba(142,197,255,.32);}
+#map-home svg>path:nth-of-type(2),#map-page svg>path:nth-of-type(2){stroke:var(--azur);}
+#map-home svg text,#map-page svg text{font-family:var(--font-text);}
+#map-home svg>text,#map-page svg>text{fill:var(--muted);}
+.map-wrap .legend{color:var(--muted);}
+
+/* ---------- Rendez-vous : l'heure choisie ---------- */
+.rdvx .rdvx-h[aria-pressed="true"]{color:#fff;}

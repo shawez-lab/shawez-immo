@@ -64,12 +64,15 @@
 
   /* ---------- 1. adresse ---------- */
   var inp=$('#ee-adresse'), ul=$('#ee-sugg'), picked=$('#ee-picked'), items=[], sel=-1, tmr=null, seqReq=0, rechercheKo=false;
-  var SOURCES=['https://api-adresse.data.gouv.fr/search/','https://data.geopf.fr/geocodage/search'];
+  /* Service de géocodage de l'IGN d'abord : l'ancienne adresse de l'API (api-adresse.data.gouv.fr) a été retirée début 2026
+     et ne sert plus que de secours. Chaque essai est limité à 4 secondes, pour qu'un service muet ne bloque pas le second. */
+  var SOURCES=['https://data.geopf.fr/geocodage/search','https://api-adresse.data.gouv.fr/search/'];
   function chercher(q){
     var n=++seqReq;
     var qs='?q='+encodeURIComponent(q)+'&limit=6&autocomplete=1&lat=47.32&lon=5.04';
     function essai(k){
-      return fetch(SOURCES[k]+qs).then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){ if(k+1<SOURCES.length)return essai(k+1); throw 0; });
+      var c=window.AbortController?new AbortController():null, t=c?setTimeout(function(){c.abort();},4000):0;
+      return fetch(SOURCES[k]+qs,c?{signal:c.signal}:{}).then(function(r){clearTimeout(t);if(!r.ok)throw 0;return r.json();}).catch(function(){ clearTimeout(t); if(k+1<SOURCES.length)return essai(k+1); throw 0; });
     }
     essai(0).then(function(d){ if(n!==seqReq)return; rechercheKo=false; items=(d.features||[]).map(function(f){var p=f.properties;return {label:p.label,name:p.name,city:p.city,postcode:p.postcode,citycode:p.citycode,context:p.context,type:p.type,lon:f.geometry.coordinates[0],lat:f.geometry.coordinates[1]};}); afficher(); })
       .catch(function(){ if(n!==seqReq)return; rechercheKo=true; items=[]; afficher(); });
@@ -391,10 +394,25 @@
   }
 
   appliquerType();
-  if(!restaurer()){
-    pret=true; aller('adresse',false);
-    /* adresse passée dans l'URL (?adresse=…) : on pré-remplit */
-    var q=new URLSearchParams(location.search).get('adresse'); if(q){inp.value=q;chercher(q);}
+  /* Adresse saisie sur l'accueil : passée par la mémoire de l'onglet (jamais dans l'URL), sinon ?adresse=….
+     Lue et effacée avant toute reprise : le brouillon gardé n'est repris que pour la même adresse, mot pour mot
+     (casse, accents, ponctuation et code postal mis à part : « 12 » et « 12 bis » sont deux biens). Sinon, estimation neuve. */
+  function motsAdresse(t){ return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[^a-z0-9]+/).filter(function(m){return m&&!/^\d{5}$/.test(m);}).join(' '); }
+  function memeAdresse(a,b){ a=motsAdresse(a); b=motsAdresse(b); return !!a&&a===b; }
+  var venue=null, choix=null;
+  try{venue=sessionStorage.getItem('se-adresse');sessionStorage.removeItem('se-adresse');}catch(e){}
+  try{var brut=sessionStorage.getItem('se-adresse-choix');sessionStorage.removeItem('se-adresse-choix');choix=brut?JSON.parse(brut):null;}catch(e){choix=null;}
+  venue=(venue||new URLSearchParams(location.search).get('adresse')||'').trim();
+  /* Adresse choisie dans la liste de l'accueil : reprise telle quelle, si elle est complète et que c'est bien celle transmise. */
+  if(!choix||typeof choix!=='object'||choix.label!==venue||typeof choix.lat!=='number'||typeof choix.lon!=='number'||!isFinite(choix.lat)||!isFinite(choix.lon))choix=null;
+  if(venue){ var brouillon=EE.mem.lire(CLE_MEM); if(brouillon&&!memeAdresse(venue,brouillon.adresseSaisie||(brouillon.R||{}).adresse||''))EE.mem.effacer(CLE_MEM); }
+  var repris=restaurer();
+  if(!repris){ pret=true; aller('adresse',false); }
+  if(choix&&cur==='adresse'&&!(EE.mem.lire(CLE_MEM)||{}).fini){
+    // déjà choisie sur l'accueil : on ne la redemande pas, on passe à la question suivante (une commune seule reste à préciser)
+    choisir(choix);
+    if(choix.type!=='municipality')aller('type',false);
   }
+  else if(!repris&&venue){inp.value=venue;chercher(venue);}
 })();
 
