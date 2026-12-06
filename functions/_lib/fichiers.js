@@ -43,7 +43,13 @@ export async function deposer(env, request, { demandeId, compteId, role, par, pd
   const annonce = Number(request.headers.get('Content-Length') || 0);
   if (annonce > TAILLE_MAX) throw new Erreur(413, 'taille');
   const octets = new Uint8Array(await request.arrayBuffer());
-  if (!octets.length) throw new Erreur(400, 'champs', { champ: 'fichier' });
+  return ranger(env, octets, { demandeId, compteId, role, par, pdfSeul, libelle, nom: request.headers.get('X-Fichier-Nom') });
+}
+
+/* Enregistre des octets comme fichier d'une demande : ceux d'un dépôt, ou un document fabriqué par le site
+   (l'estimation en PDF). Mêmes contrôles dans les deux cas : taille, type lu dans les premiers octets, nombre par demande. */
+export async function ranger(env, octets, { demandeId, compteId, role, par, pdfSeul = false, libelle = null, nom = '' }) {
+  if (!octets || !octets.length) throw new Erreur(400, 'champs', { champ: 'fichier' });
   if (octets.length > TAILLE_MAX) throw new Erreur(413, 'taille');
   const type = typeReel(octets);
   if (!type || !TYPES[type]) throw new Erreur(415, 'type_fichier');
@@ -55,7 +61,7 @@ export async function deposer(env, request, { demandeId, compteId, role, par, pd
 
   const f = {
     id: crypto.randomUUID().replace(/-/g, ''), demande_id: demandeId, compte_id: compteId, role,
-    nom: nomPropre(request.headers.get('X-Fichier-Nom'), TYPES[type]), type, taille: octets.length,
+    nom: nomPropre(nom, TYPES[type]), type, taille: octets.length,
     blocs: 0, stockage: env.FICHIERS ? 'r2' : 'd1', depose_par: par, cree_le: maintenant(), libelle: libelle || null,
   };
   if (env.FICHIERS) {
@@ -80,18 +86,42 @@ export async function deposer(env, request, { demandeId, compteId, role, par, pd
   return f;
 }
 
+/* Les octets d'un fichier rangé (pour le joindre à un e-mail). */
+export async function octetsDe(env, f) {
+  if (f.stockage === 'r2') {
+    const o = env.FICHIERS && (await env.FICHIERS.get(`espace/${f.id}`));
+    return o ? new Uint8Array(await o.arrayBuffer()) : null;
+  }
+  const base = await db(env);
+  const tout = new Uint8Array(f.taille);
+  let pos = 0;
+  for (let i = 0; i < f.blocs; i++) {
+    const r = await base.prepare('SELECT data FROM fichiers_blocs WHERE fichier_id = ?1 AND n = ?2').bind(f.id, i).first();
+    if (!r) return null;
+    const bloc = r.data instanceof ArrayBuffer ? new Uint8Array(r.data) : Uint8Array.from(r.data);
+    tout.set(bloc.subarray(0, Math.min(bloc.length, f.taille - pos)), pos);
+    pos += bloc.length;
+  }
+  return tout;
+}
+
 /* Réponse HTTP qui rend le fichier (les droits sont vérifiés par l'appelant). */
 export async function lire(env, f) {
   const image = f.type.startsWith('image/') && f.type !== 'image/heic' && f.type !== 'image/heif';
+  // L'estimation en PDF est fabriquée par le site (aucun dépôt ne peut prendre ce rôle) : elle s'ouvre dans le navigateur,
+  // y compris dans celui d'Instagram ou de Facebook, qui ne sait pas télécharger. Tout autre PDF se télécharge, isolé.
+  const duSite = f.role === 'estimation' && f.depose_par === 'agence' && f.type === 'application/pdf';
   const entetes = {
     'Content-Type': f.type,
     'Content-Length': String(f.taille),
-    'Content-Disposition': `${image ? 'inline' : 'attachment'}; filename="${f.nom.replace(/[^\x20-\x7E]/g, '_')}"; filename*=UTF-8''${encodeURIComponent(f.nom)}`,
+    'Content-Disposition': `${image || duSite ? 'inline' : 'attachment'}; filename="${f.nom.replace(/[^\x20-\x7E]/g, '_')}"; filename*=UTF-8''${encodeURIComponent(f.nom)}`,
     'Cache-Control': 'private, max-age=300',
     'X-Content-Type-Options': 'nosniff',
     'X-Robots-Tag': 'noindex',
-    'Content-Security-Policy': "default-src 'none'; sandbox",
+    'Referrer-Policy': 'no-referrer',
   };
+  // l'isolement empêcherait la visionneuse PDF du navigateur de s'ouvrir : il reste sur tout ce qui vient d'un dépôt
+  if (!duSite) entetes['Content-Security-Policy'] = "default-src 'none'; sandbox";
   if (f.stockage === 'r2') {
     const o = env.FICHIERS && (await env.FICHIERS.get(`espace/${f.id}`));
     if (!o) throw new Erreur(404, 'introuvable');

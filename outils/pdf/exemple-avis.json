@@ -1,0 +1,288 @@
+{
+  "genre": "avis",
+  "reference": "A-20261206-EX4MPL",
+  "date": "2026-12-06",
+  "client": {
+    "civilite": "M. et Mme",
+    "prenom": "",
+    "nom": "Exemple"
+  },
+  "bien": {
+    "type": "maison",
+    "adresse": "8 Rue du Modèle 21800 Chevigny-Saint-Sauveur",
+    "code_postal": "21800",
+    "commune": "Chevigny-Saint-Sauveur",
+    "surface": 128,
+    "pieces": 6,
+    "chambres": 4,
+    "terrain": 742,
+    "niveaux": 2,
+    "epoque": "Entre 1975 et 2000",
+    "etat": "Bon état",
+    "atouts": [
+      "Garage",
+      "Terrasse",
+      "Piscine"
+    ],
+    "lignes": [
+      [
+        "Parcelles cadastrales",
+        "AB 112 (512 m²) et AB 113 (230 m²), soit 742 m²"
+      ],
+      [
+        "Rez-de-chaussée",
+        "Entrée, séjour de 38 m², cuisine équipée, une chambre, salle d'eau, WC"
+      ],
+      [
+        "Étage",
+        "Trois chambres, salle de bain, WC, dressing"
+      ],
+      [
+        "Chauffage",
+        "Gaz, chaudière de 2019"
+      ],
+      [
+        "DPE et GES",
+        "D (198 kWh/m²/an) et D (41 kg CO2/m²/an), diagnostic du 14/03/2026"
+      ],
+      [
+        "Taxe foncière",
+        "1 480 € en 2026"
+      ]
+    ],
+    "notes": "Maison bien tenue, lumineuse côté jardin. La cuisine a été refaite en 2021. Les menuiseries de l'étage sont d'origine et la salle de bain est à moderniser. Le jardin est plat, sans vis-à-vis, avec une piscine de 8 x 4 m."
+  },
+  "forces": [
+    "Quartier pavillonnaire calme, à 400 m de l'école",
+    "Terrain plat de 742 m² sans vis-à-vis",
+    "Cuisine refaite en 2021, chaudière de 2019",
+    "Piscine et terrasse exposées sud"
+  ],
+  "reserves": [
+    "Menuiseries de l'étage d'origine",
+    "Salle de bain à moderniser",
+    "DPE en D : des acheteurs chiffreront l'isolation"
+  ],
+  "marche": {
+    "comparables": 22,
+    "rayon": 900,
+    "m2_median": 2710,
+    "m2_bas": 2480,
+    "m2_haut": 2890,
+    "annees": [
+      2023,
+      2024,
+      2025
+    ],
+    "donnees_du": "2025-12-30",
+    "points": [
+      2210,
+      2330,
+      2390,
+      2440,
+      2480,
+      2510,
+      2560,
+      2600,
+      2650,
+      2690,
+      2700,
+      2720,
+      2750,
+      2780,
+      2800,
+      2840,
+      2890,
+      2900,
+      2950,
+      3010,
+      3080,
+      3190
+    ],
+    "par_annee": [
+      {
+        "annee": 2023,
+        "ventes": 7,
+        "m2_median": 2650
+      },
+      {
+        "annee": 2024,
+        "ventes": 8,
+        "m2_median": 2700
+      },
+      {
+        "annee": 2025,
+        "ventes": 7,
+        "m2_median": 2760
+      }
+    ],
+    "texte": "À Chevigny-Saint-Sauveur, les maisons de 110 à 150 m² se sont vendues autour de 2 700 € le m² sur les trois dernières années. Les biens affichés au bon prix partent en moins de trois mois ; au-dessus de 2 900 € le m², les annonces restent."
+  },
+  "estimation": {
+    "fourchette": true,
+    "bas": 335000,
+    "haut": 371000,
+    "prix_m2": 2760,
+    "m2_quartier": 2710,
+    "comparables": 22,
+    "rayon": 900
+  },
+  "ventes": [
+    {
+      "mois": "2025-10",
+      "voie": "Rue du Modèle",
+      "commune": "Chevigny-Saint-Sauveur",
+      "surface": 124,
+      "pieces": 6,
+      "terrain": 690,
+      "prix": 342000,
+      "prix_m2": 2758,
+      "source": "DVF"
+    },
+    {
+      "mois": "2025-06",
+      "voie": "Allée de l'Essai",
+      "commune": "Chevigny-Saint-Sauveur",
+      "surface": 135,
+      "pieces": 6,
+      "terrain": 810,
+      "prix": 371000,
+      "prix_m2": 2748,
+      "source": "DVF"
+    },
+    {
+      "mois": "2025-03",
+      "voie": "Rue de la Maquette",
+      "commune": "Chevigny-Saint-Sauveur",
+      "surface": 118,
+      "pieces": 5,
+      "terrain": 560,
+      "prix": 312000,
+      "prix_m2": 2644,
+      "source": "DVF"
+    },
+    {
+      "mois": "2024-11",
+      "voie": "Rue des Épreuves",
+      "commune": "Chevigny-Saint-Sauveur",
+      "surface": 142,
+      "pieces": 7,
+      "terrain": 905,
+      "prix": 398000,
+      "prix_m2": 2803,
+      "source": "DVF"
+    },
+    {
+      "mois": "2024-07",
+      "voie": "Impasse du Spécimen",
+      "commune": "Chevigny-Saint-Sauveur",
+      "surface": 121,
+      "pieces": 5,
+      "terrain": 640,
+      "prix": 329000,
+      "prix_m2": 2719,
+      "source": "DVF"
+    },
+    {
+      "mois": "2024-02",
+      "voie": "Rue du Gabarit",
+      "commune": "Chevigny-Saint-Sauveur",
+      "surface": 130,
+      "pieces": 6,
+      "terrain": 720,
+      "prix": 349500,
+      "prix_m2": 2688,
+      "source": "DVF"
+    }
+  ],
+  "en_vente": [
+    {
+      "libelle": "Maison 6 pièces, rue de l'Exemple",
+      "commune": "Chevigny-Saint-Sauveur",
+      "surface": 132,
+      "pieces": 6,
+      "terrain": 700,
+      "prix": 379000,
+      "source": "Annonce du 02/12/2026"
+    },
+    {
+      "libelle": "Maison 5 pièces avec piscine",
+      "commune": "Chevigny-Saint-Sauveur",
+      "surface": 120,
+      "pieces": 5,
+      "terrain": 650,
+      "prix": 365000,
+      "source": "Annonce du 28/11/2026"
+    },
+    {
+      "libelle": "Maison 7 pièces, sous-sol",
+      "commune": "Chevigny-Saint-Sauveur",
+      "surface": 145,
+      "pieces": 7,
+      "terrain": 880,
+      "prix": 405000,
+      "source": "Annonce du 20/11/2026"
+    },
+    {
+      "libelle": "Maison 6 pièces à rafraîchir",
+      "commune": "Chevigny-Saint-Sauveur",
+      "surface": 126,
+      "pieces": 6,
+      "terrain": 610,
+      "prix": 339000,
+      "source": "Annonce du 15/11/2026"
+    }
+  ],
+  "prix": {
+    "presentation": 369000,
+    "marche": 355000,
+    "plancher": 340000
+  },
+  "justification": "Le prix de marché se cale sur les ventes de la rue et de l'allée voisine, entre 2 700 et 2 800 € le m². La piscine et la cuisine refaite placent votre maison dans le haut de cette fourchette ; les menuiseries et la salle de bain l'empêchent d'aller au-delà. À 369 000 €, elle se présente sous les deux maisons concurrentes affichées plus cher, ce qui lui donne les premières visites.",
+  "strategie": [
+    {
+      "titre": "Le prix juste, dès le départ",
+      "texte": "Un prix d'affichage fondé sur les ventes réelles du secteur et sur la visite. Les trois premières semaines décident : c'est là qu'une annonce est la plus regardée."
+    },
+    {
+      "titre": "Un film, pas une simple annonce",
+      "texte": "Film de visite, photos professionnelles et vues du ciel par Robin et Jason, puis diffusion sur les grands portails et les réseaux : les acheteurs arrivent en ayant déjà vu le bien."
+    },
+    {
+      "titre": "Vous savez où en est votre vente",
+      "texte": "Un seul interlocuteur du premier appel à la signature, un compte rendu après chaque visite, et votre espace en ligne pour suivre chaque étape."
+    }
+  ],
+  "photos": [
+    {
+      "fichier": "exemple-photos/photo-1.jpg",
+      "legende": "La façade et la terrasse"
+    },
+    {
+      "fichier": "exemple-photos/photo-2.jpg",
+      "legende": "La cuisine"
+    },
+    {
+      "fichier": "exemple-photos/photo-3.jpg",
+      "legende": "Le dressing"
+    },
+    {
+      "fichier": "exemple-photos/photo-4.jpg",
+      "legende": "Le séjour"
+    },
+    {
+      "fichier": "exemple-photos/photo-5.jpg",
+      "legende": "Le terrain vu du ciel"
+    },
+    {
+      "fichier": "exemple-photos/photo-6.jpg",
+      "legende": "La seconde cuisine"
+    }
+  ],
+  "avis_google": {
+    "note": 5.0,
+    "nombre": 28,
+    "releve": "2026-11-27"
+  },
+  "fabrique_le": "2026-12-06T15:00:00Z"
+}

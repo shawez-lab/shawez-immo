@@ -76,12 +76,15 @@
     DOSSIERS[d.id]=d;
     var titre=(TYPES[d.type]||'Bien')+(d.surface?' · '+d.surface+' m²':'')+(d.pieces?' · '+d.pieces+' p.':'');
     var avis=(d.fichiers||[]).filter(function(f){return f.role==='avis';}), autres=(d.fichiers||[]).filter(function(f){return f.role!=='avis'&&f.depose_par!=='agence';});
-    var docs=(d.fichiers||[]).filter(function(f){return f.role!=='avis'&&f.depose_par==='agence';});
+    // l'estimation complète (PDF fait par le site à la demande en ligne) a son bouton, juste sous la fourchette
+    var estim=(d.fichiers||[]).filter(function(f){return f.role==='estimation';});
+    var docs=(d.fichiers||[]).filter(function(f){return f.role!=='avis'&&f.role!=='estimation'&&f.depose_par==='agence';});
     return '<article class="ee-card" data-id="'+d.id+'">'+
       '<div><h3>'+EE.esc(titre)+'</h3><p class="meta">'+EE.esc(d.adresse||d.commune||'')+'</p></div>'+
       (d.prix_bas?'<div><p class="fp">'+EE.euros(d.prix_bas)+' – '+EE.euros(d.prix_haut)+'</p><p class="meta">Environ '+EE.euros(d.prix_m2)+'/m² · '+d.comparables+' ventes comparables'+(d.rayon?' à moins de '+EE.rayon(d.rayon):'')+(d.donnees_du?' · données à jour de '+EE.mois(d.donnees_du):'')+' · indicatif, à confirmer par une visite</p></div>'
         :d.origine==='agence'?'<div data-test="dossier-agence"><p class="fp fp-txt">Votre dossier</p><p class="meta">'+EE.esc(C.conseiller)+' le suit avec vous, étape par étape. Tout ce qui concerne votre vente arrive ici.</p></div>'
         :'<div><p class="fp fp-txt">Étude personnalisée</p><p class="meta">'+EE.esc(C.conseiller)+' étudie votre bien lui-même et vous rappelle.</p></div>')+
+      (estim.length?'<div class="ee-avis" data-test="estimation-pdf"><a class="btn" href="'+lienFichier(estim[estim.length-1])+'" target="_blank" rel="noopener">Ouvrir mon estimation complète (PDF) <span class="arw">→</span></a></div>':'')+
       suivi(d)+
       '<div class="ee-rdv" data-rdv="'+d.id+'" hidden></div>'+
       (avis.length?'<div class="ee-avis">'+avis.map(function(f){return '<a class="btn btn-primary" href="'+lienFichier(f)+'" download="'+EE.esc(f.nom)+'">Télécharger mon avis de valeur (PDF) <span class="arw">↓</span></a>';}).join('')+'</div>'

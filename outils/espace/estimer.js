@@ -297,10 +297,54 @@
     form.hidden=true;
     $('#ee-res-box').innerHTML=EE.resultat(etat.resultat,etat.reference,etat.adresse);
     var res=$('#ee-result'); res.hidden=false;
+    pdf(etat);
     apres(etat);
     rdv(etat);
     EE.pictogramme();
     if(defiler){ window.scrollTo({top:res.getBoundingClientRect().top+window.scrollY-90,behavior:'smooth'}); res.focus({preventScroll:true}); }
+  }
+  /* L'estimation complète en PDF. Dès que le résultat s'affiche, la page la demande au serveur, qui la fabrique, la range
+     dans le dossier et la joint à ses e-mails (quelques secondes). Elle est proposée juste sous la fourchette et gardée
+     avec le résultat : un rechargement la retrouve sans rien redemander. Sans PDF (ancienne demande, incident), la ligne
+     disparaît et le reste de l'écran ne change pas. */
+  function lienPdf(etat){ return EE.CONF.api+'/estimation/pdf?cle='+encodeURIComponent(CLE)+'&reference='+encodeURIComponent(etat.reference); }
+  function garder(etat){ var m=EE.mem.lire(CLE_MEM); if(m&&m.fini){ m.fini.pdf=etat.pdf; m.fini.espace=etat.espace; m.fini.resultat=etat.resultat; EE.mem.ecrire(CLE_MEM,m); } }
+  function pdf(etat,essai){
+    var box=$('#ee-res-box'), z=$('#ee-pdf');
+    if(!z){ z=document.createElement('div'); z.id='ee-pdf'; z.className='ee-pdf'; z.setAttribute('data-test','pdf'); box.insertBefore(z,$('.btn-row',box)); }
+    if(etat.pdf){
+      z.hidden=false; z.classList.remove('attente');
+      z.innerHTML='<i aria-hidden="true">PDF</i>'+
+        '<p><b>Votre estimation complète est prête</b>'+((etat.resultat||{}).fourchette
+          ?'Les ventes signées autour de chez vous, les trois prix à connaître et ce qu\'il vous reste une fois les honoraires déduits.'
+          :'Ce que vous avez décrit, ce qui se regarde sur place et la suite, étape par étape.')+'</p>'+
+        '<a class="btn btn-ghost" data-test="pdf-lien" href="'+EE.esc(lienPdf(etat))+'" target="_blank" rel="noopener">Ouvrir le PDF <span class="arw">→</span></a>';
+      return;
+    }
+    if(etat.pdf===false||!etat.reference){ z.hidden=true; return; }
+    z.hidden=false; z.classList.add('attente');
+    z.innerHTML='<i aria-hidden="true">PDF</i><p role="status"><b>Votre estimation complète se prépare</b>Quelques secondes, le temps de la mettre en page.</p>';
+    EE.api('/estimation/suite',{body:{cle:CLE,reference:etat.reference},delai:30000}).then(function(d){
+      if(!document.body.contains(z))return;      // l'écran a été redessiné entre-temps : la nouvelle ligne fait sa propre demande
+      var ok=d&&d._status===200;
+      if(ok&&d.pdf){
+        etat.pdf={nom:d.pdf.nom,taille:d.pdf.taille};
+        var parti=d.mail==='envoye'&&(etat.espace||{}).lien!=='envoye';
+        if(parti){ etat.espace=etat.espace||{}; etat.espace.lien='envoye'; }
+        // la fourchette calculée entre-temps (second appel perdu en route) remplace « je vous rappelle »
+        var mieux=d.resultat&&d.resultat.fourchette&&!(etat.resultat||{}).fourchette;
+        if(mieux)etat.resultat=d.resultat;
+        garder(etat);
+        if(mieux){ montrer(etat,false); return; }
+        pdf(etat); if(parti)apres(etat);
+        return;
+      }
+      // encore en fabrication, ou réseau coupé un instant : on revient la chercher, deux fois au plus
+      var attendre=ok?(d.etat==='a_faire'||d.etat==='en_cours'):(!d||!d._status||d._status>=500);
+      if(attendre&&(essai||0)<2){ setTimeout(function(){ if(document.body.contains(z))pdf(etat,(essai||0)+1); },4000); return; }
+      if(ok&&!d.etat){ etat.pdf=false; garder(etat); }
+      z.hidden=true;
+    });
   }
   /* La visite d'estimation, proposée dès le résultat (si l'espace est ouvert : sinon elle se choisit dans l'espace). */
   function rdv(etat){

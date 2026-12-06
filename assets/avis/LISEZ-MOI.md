@@ -1,6 +1,8 @@
 # assets/avis/ — fabrication de l'avis de valeur en PDF
 
-Chargé seulement dans `/admin/`, au clic sur « Enregistrer et créer le PDF ». Rien ici n'est chargé par les pages publiques.
+Depuis décembre 2026, l'avis de valeur de `/admin/` sort du gabarit unique du site (`functions/_lib/pdf-estimation.js`, le même
+que l'estimation en ligne) : ce dossier n'y est plus chargé. Il reste pour le module du site de l'agence
+(`outils/espace-estimation-gravelin/`) et pour les tests, qui relisent les PDF avec `pdf-lib`. Rien ici n'est chargé par les pages publiques.
 
 | Fichier | Rôle | Origine et licence |
 |---|---|---|

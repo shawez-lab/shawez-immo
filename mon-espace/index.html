@@ -1273,7 +1273,7 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
 .ee-row>summary .st.recue{background:var(--accent-soft);color:var(--accent-text);}
 .ee-row>summary .st.avis{background:rgba(47,122,79,.12);color:#215A39;}
 .ee-row[open]>summary{border-bottom:1px solid var(--line);}
-.ee-row .in{padding:16px;display:grid;gap:18px;}
+.ee-row .in{padding:16px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr);}
 @media(min-width:900px){.ee-row .in{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);}}
 .ee-row .acts{display:flex;flex-wrap:wrap;gap:8px;}
 .ee-row .acts .btn{min-height:44px;}
@@ -1293,6 +1293,15 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
 .ee-q-s{font-size:1.4rem;}
 .ee-price-txt{font-size:clamp(2rem,6vw,3rem);}
 .ee-ref{margin-top:0;border-top:0;}
+/* l'estimation complète en PDF, dans la carte du résultat, juste au-dessus des boutons */
+.ee-pdf{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:22px;padding:16px 18px;border:1px solid var(--night-line);border-radius:12px;background:rgba(255,255,255,.06);}
+.ee-pdf[hidden]{display:none;}
+.ee-pdf i{flex:0 0 auto;display:grid;place-items:center;width:42px;height:52px;border-radius:5px;background:#FFFFFF;color:#0E1A4F;font-style:normal;font-size:.68rem;font-weight:700;letter-spacing:.04em;}
+.ee-pdf p{flex:1 1 180px;min-width:0;margin:0;font-size:.92rem;line-height:1.45;color:#DCE4FA;}
+.ee-pdf p b{display:block;margin-bottom:2px;font-size:1.02rem;color:#FFFFFF;}
+.ee-res .ee-pdf .btn{flex:0 0 auto;width:auto;min-height:48px;}
+.ee-pdf.attente i{opacity:.5;}
+@media(max-width:559px){.ee-res .ee-pdf .btn{width:100%;}}
 .ee-card .fp-txt{font-size:1.3rem;}
 .ee-nav-col{flex-direction:column;align-items:stretch;}
 .ee-nav-col .btn{width:100%;white-space:normal;text-align:center;}
@@ -2507,12 +2516,15 @@ var EE=(function(){
     DOSSIERS[d.id]=d;
     var titre=(TYPES[d.type]||'Bien')+(d.surface?' · '+d.surface+' m²':'')+(d.pieces?' · '+d.pieces+' p.':'');
     var avis=(d.fichiers||[]).filter(function(f){return f.role==='avis';}), autres=(d.fichiers||[]).filter(function(f){return f.role!=='avis'&&f.depose_par!=='agence';});
-    var docs=(d.fichiers||[]).filter(function(f){return f.role!=='avis'&&f.depose_par==='agence';});
+    // l'estimation complète (PDF fait par le site à la demande en ligne) a son bouton, juste sous la fourchette
+    var estim=(d.fichiers||[]).filter(function(f){return f.role==='estimation';});
+    var docs=(d.fichiers||[]).filter(function(f){return f.role!=='avis'&&f.role!=='estimation'&&f.depose_par==='agence';});
     return '<article class="ee-card" data-id="'+d.id+'">'+
       '<div><h3>'+EE.esc(titre)+'</h3><p class="meta">'+EE.esc(d.adresse||d.commune||'')+'</p></div>'+
       (d.prix_bas?'<div><p class="fp">'+EE.euros(d.prix_bas)+' – '+EE.euros(d.prix_haut)+'</p><p class="meta">Environ '+EE.euros(d.prix_m2)+'/m² · '+d.comparables+' ventes comparables'+(d.rayon?' à moins de '+EE.rayon(d.rayon):'')+(d.donnees_du?' · données à jour de '+EE.mois(d.donnees_du):'')+' · indicatif, à confirmer par une visite</p></div>'
         :d.origine==='agence'?'<div data-test="dossier-agence"><p class="fp fp-txt">Votre dossier</p><p class="meta">'+EE.esc(C.conseiller)+' le suit avec vous, étape par étape. Tout ce qui concerne votre vente arrive ici.</p></div>'
         :'<div><p class="fp fp-txt">Étude personnalisée</p><p class="meta">'+EE.esc(C.conseiller)+' étudie votre bien lui-même et vous rappelle.</p></div>')+
+      (estim.length?'<div class="ee-avis" data-test="estimation-pdf"><a class="btn" href="'+lienFichier(estim[estim.length-1])+'" target="_blank" rel="noopener">Ouvrir mon estimation complète (PDF) <span class="arw">→</span></a></div>':'')+
       suivi(d)+
       '<div class="ee-rdv" data-rdv="'+d.id+'" hidden></div>'+
       (avis.length?'<div class="ee-avis">'+avis.map(function(f){return '<a class="btn btn-primary" href="'+lienFichier(f)+'" download="'+EE.esc(f.nom)+'">Télécharger mon avis de valeur (PDF) <span class="arw">↓</span></a>';}).join('')+'</div>'
