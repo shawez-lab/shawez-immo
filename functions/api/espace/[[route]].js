@@ -7,10 +7,10 @@ import { rattacherDemande } from '../../_lib/attribution-reels.js';
      GET  /api/espace/sante                 état : base, données DVF, e-mail
      POST /api/espace/estimation            parcours /estimer/ : enregistre la demande, crée le compte (sans mot de passe),
                                             renvoie la fourchette tout de suite
-     POST /api/espace/estimation/suite      { cle, reference } → l'estimation complète en PDF de cette demande (lien pour la
-                                            télécharger) et l'état de l'e-mail au client. Le PDF, l'e-mail au client et l'alerte
-                                            à l'agence (PDF joint, rappel pour l'agenda) partent d'eux-mêmes après l'estimation ;
-                                            cette route les attend, ou les reprend s'ils se sont perdus
+     POST /api/espace/estimation/suite      { cle, reference } → l'estimation complète de cette demande : la page la lance dès
+                                            que le résultat s'affiche. Le PDF est fabriqué et rangé, l'e-mail part au client
+                                            (PDF joint, ou lien), puis le PDF à l'agence. Rend le lien du PDF et l'état de
+                                            l'e-mail. L'alerte à l'agence, elle, est partie avec POST /estimation
      GET  /api/espace/estimation/pdf?cle=…&reference=…   le PDF, pour celui qui vient de faire l'estimation
      POST /api/espace/acces                 { email } → 1re étape de la connexion : « mot_de_passe » si l'espace en a un,
                                             sinon lien de connexion envoyé (même réponse pour une adresse inconnue)
@@ -427,7 +427,7 @@ async function estimation(ctx) {
   }
 
   // Hors Côte-d'Or, la fourchette se calcule dans un second appel (POST /estimation/fourchette) : la demande est
-  // toujours enregistrée d'abord, même si la lecture des ventes de la commune échoue ensuite.
+  // toujours enregistrée et l'agence prévenue d'abord, même si la lecture des ventes de la commune échoue ensuite.
   const res = await estimer(env, request.url, rep, { distant: false });
   // Estimation complète (PDF, e-mails, rappel d'agenda) : sur shawez-immo.com, pour toute demande qui n'a pas l'air d'un robot.
   const complete = lieu === 'shawez' && !suspect;
@@ -690,9 +690,9 @@ const demandeParCle = async (base, cle, ref) => {
   return dem;
 };
 
-/* La page de résultat vient chercher le PDF et l'état de l'e-mail : on attend la suite lancée par l'estimation
-   (quelques secondes au plus), ou on la reprend si elle s'est perdue (fourchette hors Côte-d'Or comprise, quand le
-   second appel de la page n'est jamais arrivé : la réponse rend alors aussi le résultat, que la page affiche). */
+/* La page de résultat demande l'estimation complète : la suite se fait ici (PDF, e-mail au client, PDF à l'agence), ou
+   on attend celle qu'une autre requête a déjà prise en charge. Fourchette hors Côte-d'Or jamais calculée (second appel
+   de la page perdu) : elle se calcule ici, et la réponse rend aussi le résultat, que la page affiche. */
 async function estimationSuite(ctx) {
   const { request, env } = ctx;
   const d = await corps(request);
