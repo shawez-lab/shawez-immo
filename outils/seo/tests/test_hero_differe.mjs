@@ -60,7 +60,12 @@ test('estimation en ligne : une nouvelle adresse passe avant le brouillon gardé
   assert.equal(meme('1 rue de l’exemple dijon', '1 Rue de l’Exemple 21000 Dijon'), true);
   assert.equal(meme('  1 RUE DE L’EXEMPLE, Dijon ', '1 rue de l’exemple dijon'), true);
   assert.equal(meme('3 allée des Érables Talant', '3 Allee des Erables 21240 Talant'), true);
+  assert.equal(meme('12 bis rue des fleurs dijon', '12 Bis Rue des Fleurs 21000 Dijon'), true);
   // Autre bien, ou brouillon sans adresse : on repart d'une estimation neuve.
+  // « 12 » et « 12 bis » sont deux biens ; dans le doute, l'adresse que le visiteur vient d'écrire l'emporte.
+  assert.equal(meme('12 rue des fleurs dijon', '12 bis Rue des Fleurs 21000 Dijon'), false);
+  assert.equal(meme('12 bis rue des fleurs dijon', '12 Rue des Fleurs 21000 Dijon'), false);
+  assert.equal(meme('12 rue des fleurs', '12 Rue des Fleurs 21000 Dijon'), false);
   assert.equal(meme('2 rue de l’exemple dijon', '1 Rue de l’Exemple 21000 Dijon'), false);
   assert.equal(meme('1 rue de l’exemple beaune', '1 Rue de l’Exemple 21000 Dijon'), false);
   assert.equal(meme('1 rue de l’exemple dijon', ''), false);
