@@ -22173,6 +22173,44 @@
    "instagram": true,
    "uuid": "-2289701489279547653",
    "note": "Fabriqué le 05/12 19h35. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire) ; t4-deux-balcons sans mot-clé. Nouvelle coupe 0-17 s : drone, allée, entrée avec Shawez, escalier d'honneur. Musique Keep Going (Instrumental) (182 s)."
+  },
+  {
+   "id": "TR-0612-loft-sauna-meilleur-sauna",
+   "date": "2026-12-10",
+   "heure": "11:00",
+   "ref": "483",
+   "cle": "loft-sauna",
+   "forme": "meilleur",
+   "source": "videotheque",
+   "mot": "LOFT",
+   "style": "chiffre_choc",
+   "legende": "178 500 € et un sauna privé dans un loft de 42 m² en plein cœur historique de Dijon. Tu entres ?\n\nCommente LOFT et je t'",
+   "media": "https://c5884dd9.shawez-immo.pages.dev/trial/2026-12-06/styles/loft-sauna-meilleur.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "-6502677791329398811",
+   "debut": 22,
+   "fin": 26.5,
+   "note": "Fabriqué le 06/12 07h35 : ouverture sur le sauna (22-26,5 s) puis toute la visite, 39,2 s. Musique Overdrive (Instrumental), 137 s. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire) ; t4-deux-balcons sans mot."
+  },
+  {
+   "id": "TR-0612-studio-bali-meilleur-balneo",
+   "date": "2026-12-10",
+   "heure": "20:00",
+   "ref": "461BALI",
+   "cle": "studio-bali",
+   "forme": "meilleur",
+   "source": "videotheque",
+   "mot": "BALI",
+   "style": "chiffre_choc",
+   "legende": "129 000 € pour un studio inspiration Bali avec sa baignoire balnéo, rénové par architecte à deux pas du parc Darcy. Tu p",
+   "media": "https://c5884dd9.shawez-immo.pages.dev/trial/2026-12-06/styles/studio-bali-meilleur.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "2714423615692951186",
+   "debut": 37,
+   "fin": 40,
+   "note": "Fabriqué le 06/12 07h35 : ouverture baignoire balnéo puis Shawez dans le miroir (37-40 s), puis toute la visite, 43 s. Musique Masterpiece (LAVLO), 53 s."
   }
  ]
 }
