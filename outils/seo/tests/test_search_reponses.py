@@ -26,7 +26,8 @@ class SearchReponses(unittest.TestCase):
                 if ancre in s:
                     self.assertEqual(bloc.start(), s.index(ancre) + len(ancre))
                 elif chemin in ('/prix-immobilier-dijon/', '/vendre-bien-immobilier-dijon/'):
-                    self.assertEqual(bloc.start(), s.index(fin_estimation) + len(fin_estimation))
+                    # La construction pose un saut de ligne après le bloc d'estimation : rien d'autre entre les deux.
+                    self.assertEqual(s[s.index(fin_estimation) + len(fin_estimation):bloc.start()].strip(), '')
                 else:
                     self.assertLess(bloc.start(), s.index('</h1>') + 20)
                 self.assertEqual(bloc[1].count('class="search-reponse"'), len(items))

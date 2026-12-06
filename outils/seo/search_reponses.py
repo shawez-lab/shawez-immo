@@ -98,7 +98,9 @@ def bloc_reponses(s, chemin, root):
         # Sur ces pages, la réponse éditoriale suit le choix du parcours vendeur.
         fin_estimation = '<!-- /acquisition-estimation -->'
         if fin_estimation in s:
-            return s.replace(fin_estimation, fin_estimation + contenu, 1)
+            # Le bloc d'estimation se termine par un saut de ligne : la réponse se pose après lui,
+            # pour que cette étape redonne exactement la page déjà construite.
+            return re.sub(re.escape(fin_estimation) + r'\n?', lambda m: m[0] + contenu, s, count=1)
         s, count = re.subn(r'(<p\b[^>]*class="lede"[^>]*>.*?</p>)', lambda m: m[1] + contenu, s, count=1, flags=re.S)
         if count:
             return s
