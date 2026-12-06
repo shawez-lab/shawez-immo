@@ -281,9 +281,10 @@
   "rdv": "https://shawez-immo.com/visite/?c=exemple-0000-0000-0000&r=E-20261206-EX4MPL"
  },
  "contenu": {
-  "extraits": [],
-  "message_video": null,
-  "garantie": null,
-  "acheteurs": null
+  "acheteurs": {
+   "nombre": 3,
+   "releve": "2026-12-06",
+   "texte": "acheteurs inscrits dans mon fichier cherchent en ce moment un appartement dans votre secteur, avec un budget compatible avec votre fourchette."
+  }
  }
 }

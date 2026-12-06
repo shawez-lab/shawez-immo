@@ -1021,7 +1021,7 @@ function pageAgent(D, x) {
     D.texte(tf, xt + 36, yf + 11.4, { police: 'demi', taille: 10, couleur: 'nuit' });
     D.lien(xt, yf, lf, 30, film.lien);
   }
-  D.y -= hc + 26;
+  D.y -= hc + 22;
 
   const commerce = x.sorte === 'commerce';
   const points = [
@@ -1031,11 +1031,17 @@ function pageAgent(D, x) {
     'Après chaque visite, vous avez un compte rendu le soir même dans votre espace en ligne.',
   ];
   if (!blocAvis(D, x)) { D.puces(points, MARGE, UTILE - 40, { coche: true, interligne: 16, couleur: 'nuit' }); D.y -= 14; }
+  const legal = `${x.avis ? 'Cet avis de valeur est' : 'Cette estimation est'} une indication établie le ${dateLongue(x.date)} à partir des informations communiquées${x.avis ? ', de la visite' : ''} et des ventes publiées. ` +
+    `${x.avis ? 'Il' : 'Elle'} ne constitue pas une expertise immobilière et n’engage pas sur un prix de vente. ` +
+    'Shawez Ali, agent commercial en immobilier immatriculé au RSAC de Dijon sous le n° 843 345 380, agit pour le compte de GRAVELIN IMMO, SAS au capital de 800 €, RCS Dijon 822 940 789, 30 rue Bannelier, 21000 Dijon, ' +
+    'titulaire de la carte professionnelle « Transaction sur immeubles et fonds de commerce » n° CPI 2102 2016 000 014 831 délivrée par la CCI de Côte-d’Or.';
+  const hl = D.hauteur(legal, { police: 'texte', taille: 7.6, interligne: 11, largeur: UTILE });
   if (!x.avis) {
     const tb = fr('Choisir un créneau'), lb = D.mesure(tb, { police: 'demi', taille: 10.5 }) + 36, lt = UTILE - 48 - lb - 22;
     const texte = `Offerte et sans engagement, trois quarts d’heure ${x.autre ? 'sur place' : 'chez vous'}, au moment qui vous arrange. Appelez-moi au ${c.tel}, ou choisissez votre créneau en ligne.`;
     const hv = D.hauteur(texte, { largeur: lt, taille: 10, interligne: 15 }) + 64;
-    D.place(hv + 10);
+    // le bloc de la visite et la mention légale restent ensemble : jamais une dernière page pour la mention seule
+    if (D.y - hv - 12 - hl < 54) { D.page(); D.entete(); }
     D.arrondi(MARGE, D.y - hv, UTILE, hv, 14, { fond: 'brume' });
     D.texte(fr('On fixe la visite ?'), MARGE + 24, D.y - 36, { police: 'serif', taille: 23, couleur: 'nuit' });
     const xb = MARGE + UTILE - 24 - lb, yb = D.y - hv / 2 - 17;
@@ -1045,15 +1051,11 @@ function pageAgent(D, x) {
     const y0 = D.y; D.y -= 46;
     D.paragraphe(texte, { x: MARGE + 24, largeur: lt, taille: 10, interligne: 15, coule: false });
     D.y = y0;
-    D.y -= hv + 16;
+    D.y -= hv + 12;
   }
-  const legal = `${x.avis ? 'Cet avis de valeur est' : 'Cette estimation est'} une indication établie le ${dateLongue(x.date)} à partir des informations communiquées${x.avis ? ', de la visite' : ''} et des ventes publiées. ` +
-    `${x.avis ? 'Il' : 'Elle'} ne constitue pas une expertise immobilière et n’engage pas sur un prix de vente. ` +
-    'Shawez Ali, agent commercial en immobilier immatriculé au RSAC de Dijon sous le n° 843 345 380, agit pour le compte de GRAVELIN IMMO, SAS au capital de 800 €, RCS Dijon 822 940 789, 30 rue Bannelier, 21000 Dijon, ' +
-    'titulaire de la carte professionnelle « Transaction sur immeubles et fonds de commerce » n° CPI 2102 2016 000 014 831 délivrée par la CCI de Côte-d’Or.';
-  const hl = D.hauteur(legal, { police: 'texte', taille: 7.6, interligne: 11, largeur: UTILE });
-  if (D.y - hl < BAS) { D.page(); D.entete(); }
-  D.y = Math.min(D.y, BAS + hl + 4);
+  // la mention tient avec sa page : elle peut descendre jusqu'au filet du pied de page plutôt que d'ouvrir une page pour elle seule
+  if (D.y - hl < 54) { D.page(); D.entete(); }
+  D.y = Math.max(54 + hl, Math.min(D.y, BAS + hl + 4));
   D.paragraphe(legal, { taille: 7.6, interligne: 11, couleur: 'grisClair', coule: false });
 }
 
@@ -1352,7 +1354,7 @@ function blocCalendrier(D, x) {
   return true;
 }
 
-/* Les avis de clients, mot pour mot : des extraits courts de la fiche Google de l'agent, donnés par lui. */
+/* Les avis de sa fiche Google, mot pour mot : des extraits courts, donnés par l'agent (functions/_lib/pdf-contenu.js). */
 function blocAvis(D, x) {
   const g = x.avisGoogle, liste = (x.contenu.extraits || []).filter((e) => e && e.texte && e.prenom).slice(0, 3);
   if (!liste.length) return false;
@@ -1360,7 +1362,7 @@ function blocAvis(D, x) {
   const lignes = liste.map((e) => D.couper(fr(`« ${e.texte} »`), st, w - 32));
   const h = Math.max(...lignes.map((l) => l.length)) * 17 + 62;
   D.place(h + 40);
-  D.texte(fr('Ce que disent mes clients'), MARGE, D.y - 10, { police: 'demi', taille: 11.5, couleur: 'nuit' });
+  D.texte(fr('Ce qu’on lit sur ma fiche Google'), MARGE, D.y - 10, { police: 'demi', taille: 11.5, couleur: 'nuit' });
   if (g && g.lien) D.texte(fr(`Lire les ${g.nombre} avis sur Google`), MARGE + UTILE, D.y - 10, { police: 'demi', taille: 9.4, couleur: 'azur', droite: true, lien: g.lien });
   D.y -= 24;
   liste.forEach((e, i) => {
@@ -1370,7 +1372,7 @@ function blocAvis(D, x) {
     lignes[i].forEach((l, k) => D.texte(l, xi + 16, D.y - 44 - k * 17, { ...st, couleur: 'nuit' }));
     D.texte(fr(`${e.prenom}, avis Google`), xi + 16, D.y - h + 15, { taille: 8.8, couleur: 'gris' });
   });
-  D.y -= h + 22;
+  D.y -= h + 16;
   return true;
 }
 

@@ -14,6 +14,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ouvrirGabarit, ecrirePdf } from '../../functions/_lib/pdf-estimation.js';
 import { vueDuCiel } from '../../functions/_lib/vue-du-ciel.js';
+import { CONTENU_PDF } from '../../functions/_lib/pdf-contenu.js';
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const [entree, sortie] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
@@ -45,6 +46,8 @@ if (donnees.vue && donnees.vue.fichier) {
   donnees.vue = await vueDuCiel(donnees.vue.lat, donnees.vue.lon, donnees.bien || {}, { ay: 0.47, attente: 15000 }).catch(() => null);
   if (!donnees.vue) console.error('Vue du ciel introuvable : la couverture reste sans photo aérienne.');
 }
+// le contenu propre à Shawez (avis de sa fiche Google, message filmé, garantie) : le même que sur le site, sauf mention contraire
+donnees.contenu = { ...CONTENU_PDF, acheteurs: null, ...(donnees.contenu || {}) };
 const gabarit = ouvrirGabarit(new Uint8Array(await readFile(resolve(ici, '../../assets/pdf/gabarit.bin'))));
 const t0 = performance.now();
 const { octets, pages } = await ecrirePdf(gabarit, donnees);

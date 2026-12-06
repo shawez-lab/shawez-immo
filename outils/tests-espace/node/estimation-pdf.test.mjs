@@ -211,7 +211,7 @@ test('le contenu propre à Shawez : rien n\'est imprimé tant qu\'il ne l\'a pas
   assert.deepEqual(CONTENU_PDF.extraits.filter((e) => !e.prenom || !e.texte), [], 'un extrait d\'avis a un prénom et un texte');
   for (const e of CONTENU_PDF.extraits) assert.ok(e.texte.trim().split(/\s+/).length <= 14, `extrait court : ${e.texte}`);
   const vide = (await fabriquer({ ...copie(d), contenu: {} })).lues.map((p) => p.texte).join('\n');
-  assert.doesNotMatch(vide, /Ce que disent mes clients|Mon message pour vous|acheteurs? inscrits?|garanti/i);
+  assert.doesNotMatch(vide, /Ce qu’on lit sur ma fiche Google|Mon message pour vous|acheteurs? inscrits?|garanti/i);
   const plein = await fabriquer({ ...copie(d), contenu: {
     extraits: [{ prenom: 'Camille', texte: 'Phrase d’essai un.' }, { prenom: 'Jules', texte: 'Phrase d’essai deux.' }],
     message_video: { lien: 'https://shawez-immo.com/message.mp4', duree: '40 secondes' },
@@ -219,23 +219,39 @@ test('le contenu propre à Shawez : rien n\'est imprimé tant qu\'il ne l\'a pas
     acheteurs: { nombre: 4, texte: 'acheteurs inscrits dans mon fichier cherchent en ce moment un appartement à Dijon.', releve: '2026-12-01' },
   } });
   const agent = plein.lues[9].texte.replace(/\n/g, ' ');
-  assert.match(agent, /Ce que disent mes clients/); assert.match(agent, /« Phrase d’essai un\. »/); assert.match(agent, /Camille, avis Google/); assert.match(agent, /Mon message pour vous, 40 secondes/);
+  assert.match(agent, /Ce qu’on lit sur ma fiche Google/); assert.match(agent, /« Phrase d’essai un\. »/); assert.match(agent, /Camille, avis Google/); assert.match(agent, /Mon message pour vous, 40 secondes/);
   assert.ok(plein.lues[9].liens.includes('https://shawez-immo.com/message.mp4')); assert.ok(plein.lues[9].liens.some((l) => l.startsWith('https://www.google.com/maps/')), 'le lien vers tous les avis');
   assert.match(plein.lues[7].texte.replace(/\n/g, ' '), /Titre d’essai.*Texte d’essai de la garantie\./);
   assert.match(plein.lues[5].texte.replace(/\n/g, ' '), /4 acheteurs inscrits dans mon fichier.*Relevé dans mon fichier d’acheteurs le 1er décembre 2026/);
+  // avec le vrai contenu (les avis de sa fiche), le document garde ses dix pages : la mention légale ne part jamais seule sur une onzième
+  for (const bien of [d.bien, { ...d.bien, type: 'maison', terrain: 500, etage: null }]) assert.equal((await fabriquer({ ...copie(d), bien, contenu: { ...CONTENU_PDF, acheteurs: d.contenu.acheteurs } })).pages, 10);
   // le nombre d'acheteurs : compté dans le fichier, jamais zéro, jamais un relevé ancien
   const fichier = { acheteurs: { releve: '2026-12-01', recherches: [
     { type: 'appartement', communes: ['dijon', 'talant'], budget: 200000 }, { type: 'appartement', communes: ['Dijon'], budget: 150000 },
     { type: 'maison', communes: ['dijon'], budget: 400000 }, { type: 'appartement', communes: ['beaune'], budget: 300000 },
+    { type: 'appartement', communes: ['dijon'], budget: 185000, surface_min: 90 }, { type: 'appartement', communes: ['dijon'], budget: 900000 },
+    { type: 'maison', autour: [47.322, 5.0415, 20], budget: 230000, chambres_min: 3 },
   ] } };
-  const dijon = { type: 'appartement', commune: 'Dijon' };
-  assert.equal(acheteursPour(fichier, dijon, 172000, '2026-12-06').nombre, 1, 'même type, même commune, budget au moins égal au bas de la fourchette');
-  assert.match(acheteursPour(fichier, dijon, 172000, '2026-12-06').texte, /^acheteur inscrit dans mon fichier cherche en ce moment un appartement à Dijon/);
-  assert.equal(acheteursPour(fichier, dijon, 120000, '2026-12-06').nombre, 2);
-  assert.equal(acheteursPour(fichier, dijon, 500000, '2026-12-06'), null, 'aucun : rien n\'est imprimé');
-  assert.equal(acheteursPour(fichier, dijon, 172000, '2027-01-15'), null, 'relevé de plus de trois semaines : plus imprimé');
-  assert.equal(acheteursPour(fichier, { type: 'autre', commune: 'Dijon' }, 172000, '2026-12-06'), null);
-  assert.equal(acheteursPour(CONTENU_PDF, dijon, 172000, CONTENU_PDF.acheteurs && CONTENU_PDF.acheteurs.releve || '2026-12-06') === null || CONTENU_PDF.acheteurs.recherches.length > 0, true);
+  const dijon = { type: 'appartement', commune: 'Dijon', surface: 74, chambres: 2 };
+  assert.equal(acheteursPour(fichier, dijon, 172000, 198000, '2026-12-06').nombre, 1, 'même type, même commune, surface suffisante, budget entre le bas de la fourchette et une fois et demie le haut');
+  assert.match(acheteursPour(fichier, dijon, 172000, 198000, '2026-12-06').texte, /^acheteur inscrit dans mon fichier cherche en ce moment un appartement dans votre secteur/);
+  assert.equal(acheteursPour(fichier, { ...dijon, surface: 95 }, 172000, 198000, '2026-12-06').nombre, 2, 'assez grand pour celui qui veut 90 m²');
+  assert.equal(acheteursPour(fichier, dijon, 120000, 140000, '2026-12-06').nombre, 2, 'budgets de 150 000 et 200 000 € ; 900 000 € cherche autre chose');
+  assert.equal(acheteursPour(fichier, dijon, 600000, 640000, '2026-12-06').nombre, 1);
+  assert.equal(acheteursPour(fichier, dijon, 960000, 990000, '2026-12-06'), null, 'aucun : rien n\'est imprimé');
+  assert.equal(acheteursPour(fichier, dijon, 172000, 198000, '2027-01-15'), null, 'relevé de plus de trois semaines : plus imprimé');
+  assert.equal(acheteursPour(fichier, { type: 'autre', commune: 'Dijon' }, 172000, 198000, '2026-12-06'), null);
+  // « 20 km autour de Dijon » : compté pour une maison de Quetigny, pas pour une maison de Beaune
+  const maison = { type: 'maison', surface: 110, chambres: 4 };
+  assert.equal(acheteursPour(fichier, { ...maison, commune: 'Quetigny', lat: 47.3155, lon: 5.1087 }, 210000, 240000, '2026-12-06').nombre, 1);
+  assert.equal(acheteursPour(fichier, { ...maison, commune: 'Beaune', lat: 47.0241, lon: 4.8389 }, 210000, 240000, '2026-12-06'), null);
+  assert.equal(acheteursPour(fichier, { ...maison, chambres: 2, commune: 'Quetigny', lat: 47.3155, lon: 5.1087 }, 210000, 240000, '2026-12-06'), null, 'deux chambres quand il en faut trois');
+  // le vrai fichier : des recherches complètes, sans rien qui désigne une personne
+  for (const r of CONTENU_PDF.acheteurs.recherches) {
+    assert.ok(['maison', 'appartement'].includes(r.type) && r.budget > 0 && (Array.isArray(r.communes) || Array.isArray(r.autour)), JSON.stringify(r));
+    assert.deepEqual(Object.keys(r).filter((k) => !['type', 'communes', 'autour', 'budget', 'surface_min', 'chambres_min'].includes(k)), []);
+  }
+  assert.match(CONTENU_PDF.acheteurs.releve, /^\d{4}-\d{2}-\d{2}$/);
 });
 
 test('le même dossier donne le même fichier, à l\'octet près', async () => {

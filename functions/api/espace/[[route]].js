@@ -611,7 +611,7 @@ async function donneesPdf(env, request, dem, rep, c, res) {
   const jour = paris(new Date(dem.cree_le)).date;
   return {
     vue, creneaux: cre.liste, agenda: cre.agenda, liens: { rdv: lienVisite(request, dem) },
-    contenu: { ...CONTENU_PDF, acheteurs: res && res.fourchette ? acheteursPour(CONTENU_PDF, { type: rep.type, commune: dem.commune }, res.bas, jour) : null },
+    contenu: { ...CONTENU_PDF, acheteurs: res && res.fourchette ? acheteursPour(CONTENU_PDF, { type: rep.type, commune: dem.commune, surface: rep.surface, chambres: rep.chambres, lat: rep.lat, lon: rep.lon }, res.bas, res.haut, jour) : null },
     genre: 'estimation', reference: dem.reference, date: paris(new Date(dem.cree_le)).date, fabrique_le: maintenant(),
     client: { civilite: c.civilite || '', prenom: c.prenom || '', nom: c.nom || '' },
     bien: {
