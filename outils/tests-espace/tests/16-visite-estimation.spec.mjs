@@ -17,6 +17,9 @@ test('depuis le PDF : le vendeur choisit son créneau sans rien retaper, et le r
   const ailleurs = await browser.newContext({ ...info.project.use, storageState: undefined });
   const p = await ailleurs.newPage();
   await p.route(/tracker\.metricool\.com/, (r) => r.abort());
+  // l'adresse de la page porte la clé du dossier : aucune mesure d'audience ne doit la recevoir
+  const mesures = [], origine = new URL(page.url()).origin;
+  p.on('request', (r) => { if (!r.url().startsWith(origine + '/') && !/^(data|blob|about):/.test(r.url())) mesures.push(r.url()); });
   await p.goto(`/visite/?c=${cle}&r=${ref}`);
   await expect(p.locator('h1')).toContainText('Votre prix précis');
   const rdv = p.locator('#rdv');
@@ -51,6 +54,7 @@ test('depuis le PDF : le vendeur choisit son créneau sans rien retaper, et le r
   // un créneau du PDF qui n'est plus libre : la page le dit et propose les autres
   await p.goto(`/visite/?c=${cle}&r=${ref}&h=${encodeURIComponent(debut)}`);
   await expect(rdv.locator('.rdvx-err')).toContainText('n\'est plus libre');
+  expect(mesures, 'avec la clé dans l\'adresse, la page n\'appelle aucun autre site').toEqual([]);
   await ailleurs.close();
 });
 

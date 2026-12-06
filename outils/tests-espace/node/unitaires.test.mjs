@@ -3,6 +3,8 @@
    Lancer depuis outils/tests-espace/ :  node --test node/   (ou npm run test:node) */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
 import {
   email, motDePasse, telephone, texte, hacher, verifierMdp, verifierLeurre, verifierOrigine, estAdmin, admins, jeton, sha256, reglerHachage, Erreur,
 } from '../../../functions/_lib/base.js';
@@ -90,4 +92,33 @@ test('pages privées : politique stricte à nonce, aucun service tiers, jamais d
   assert.equal(ENTETES['Cache-Control'], 'no-store');
   assert.equal(ENTETES['Referrer-Policy'], 'no-referrer');
   assert.equal(ENTETES['X-Frame-Options'], 'DENY');
+});
+
+test('/visite/ : son adresse porte la clé du dossier, aucune mesure d\'audience ne la reçoit', () => {
+  const racine = new URL('../../../', import.meta.url);
+  const page = readFileSync(new URL('visite/index.html', racine), 'utf8');
+  // Metricool lit l'adresse entière de la page : la balise n'est posée que si l'adresse n'a aucun paramètre
+  const balises = page.match(/<script>[^<]*tracker\.metricool\.com[^<]*<\/script>/g) || [];
+  assert.equal(balises.length, 1);
+  assert.ok(balises[0].startsWith('<script>if(!location.search){'), 'balise chargée seulement sans paramètre');
+  // mesure des annonces : absente de la page ; et le script s'arrête de lui-même s'il est chargé avec la clé d'un dossier
+  assert.ok(!page.includes('oai-mesure.js'));
+  const source = readFileSync(new URL('assets/oai-mesure.js', racine), 'utf8');
+  const charge = (chemin, recherche) => {
+    const inseres = [];
+    const window = {
+      location: { pathname: chemin, search: recherche, hostname: 'shawez-immo.com', href: 'https://shawez-immo.com' + chemin + recherche },
+      localStorage: { getItem: (k) => (k === 'oai_mesure' ? 'oui' : null), setItem() {} }, sessionStorage: { getItem: () => null, setItem() {} },
+    };
+    const document = {
+      cookie: '', documentElement: { style: { removeProperty() {} }, classList: { remove() {} } },
+      createElement: () => ({}), getElementsByTagName: () => [{ parentNode: { insertBefore: (j) => inseres.push(j.src) } }],
+    };
+    vm.runInNewContext(source, { window, document, URLSearchParams, URL });
+    return inseres;
+  };
+  assert.equal(charge('/merci/', '').length, 1, 'visiteur qui a accepté, page publique : la mesure est chargée');
+  assert.deepEqual(charge('/visite/', '?c=cle-0000-0000-0000-0000&r=E-20261206-ABCDEF'), [], 'jamais avec la clé d\'un dossier');
+  assert.deepEqual(charge('/visite/', '?c=cle-0000-0000-0000-0000&r=E-20261206-ABCDEF&h=2026-12-08T09%3A00%3A00.000Z'), []);
+  assert.deepEqual(charge('/mon-espace/', ''), []);
 });

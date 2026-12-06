@@ -132,6 +132,10 @@ demande, sans compte ni mot de passe, choisit son créneau et confirme. `GET /ap
 donne les créneaux, `POST` enregistre la demande de visite (journal `visite_demandee`, alerte à l'agence). Une clé
 inconnue retombe sur le rendez-vous ordinaire en deux clics. L'e-mail de l'estimation porte le même lien.
 
+L'adresse de cette page porte la clé du dossier : aucune mesure d'audience ne la reçoit. La balise Metricool n'y est
+posée que sans paramètre, la mesure des annonces n'y est jamais (`outils/build.py` : `SANS_PARAM`, `SANS_ANNONCES`), et
+la page n'appelle aucun autre site (tests `16-visite-estimation` et `node/unitaires.test.mjs`).
+
 Réglage du site : `VUE_DU_CIEL` (`0` : pas de photo aérienne ; une adresse `http…` : un autre service, pour les tests).
 
 ## L'avis de valeur de l'espace agence

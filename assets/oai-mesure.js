@@ -3,7 +3,8 @@
    - Visiteur venu d'une annonce (?oppref=… ou utm_source=chatgpt|openai) : bandeau Accepter / Refuser, proposé
      pendant toute la visite (onglet) tant qu'il n'a pas choisi. Choix gardé dans localStorage « oai_mesure » (oui / non).
    - « oui » : le SDK OpenAI est chargé sur les pages publiques (pour mesurer une demande faite plus tard dans la visite).
-   - Jamais sur /admin/ ni /mon-espace/, jamais quand l'adresse de la page porte ?adresse= ou ?lien= (données personnelles).
+   - Jamais sur /admin/ ni /mon-espace/, jamais quand l'adresse de la page porte ?adresse= ou ?lien= (données personnelles),
+     ni sur /visite/ quand elle porte la clé d'un dossier (?c=).
    - window.oaiLead(ref) : à appeler APRÈS la réponse OK du serveur ; envoie « lead_created » une fois par demande,
      seulement si l'accord est donné et le SDK chargé. Aucune donnée du formulaire n'est transmise.
    - window.oaiRetirer() : retire l'accord (page /cookies/) et efface les cookies __oppref et __obref.
@@ -16,7 +17,8 @@
   function lire(s, k) { try { return w[s].getItem(k); } catch (e) { return null; } }
   function ecrire(s, k, v) { try { w[s].setItem(k, v); } catch (e) {} }
   var q; try { q = new URLSearchParams(loc.search); } catch (e) { q = { has: function () { return false; }, get: function () { return null; } }; }
-  var prive = /^\/(admin|mon-espace)(\/|$)/.test(loc.pathname) || q.has('adresse') || q.has('lien');
+  var prive = /^\/(admin|mon-espace)(\/|$)/.test(loc.pathname) || q.has('adresse') || q.has('lien')
+    || (/^\/visite(\/|$)/.test(loc.pathname) && (q.has('c') || q.has('r')));
 
   var charge = false, faites = {};
   function charger() {
