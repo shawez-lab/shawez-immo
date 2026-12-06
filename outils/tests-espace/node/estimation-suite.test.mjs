@@ -91,6 +91,10 @@ test('le vendeur reçoit son estimation avec le PDF joint, écrite simplement', 
   assert.doesNotMatch(corps, /[()]/, 'aucune parenthèse dans le texte');
   assert.doesNotMatch(m.text + m.html, /mandataire|gratuit|\bIA\b|intelligence artificielle/i);
   assert.match(m.html, /Ouvrir mon espace/); assert.match(m.html, /Tout le détail est dans le PDF joint/);
+  // le créneau de la visite, d'un toucher : le lien de la page /visite/ de ce dossier, dans le texte et en bouton
+  const visite = `${site.base}/visite/?c=${cle}&r=${ref}`;
+  assert.ok(m.text.includes(`Pour choisir tout de suite le moment de la visite :\n${visite}\n`), 'le lien du créneau');
+  assert.ok(m.html.includes(`href="${visite.replace(/&/g, '&amp;')}"`)); assert.match(m.html, /Choisir mon créneau de visite/);
 });
 
 test('l\'agence reçoit l\'alerte tout de suite, avec le rappel d\'agenda qui dit tout du dossier, puis le PDF dans le même fil', async () => {
@@ -264,7 +268,8 @@ test('quand le site ne peut écrire qu\'à l\'agence : le PDF est fait, et le co
   for (const t of ['Bonjour Lina,', 'Tout le détail est dans le PDF joint', 'Je vous appelle pour en parler.', `Référence ${e.reference}`]) assert.ok(d.courrier.texte.includes(t), t);
   assert.doesNotMatch(d.courrier.texte, /mon-espace/, 'pas de renvoi vers l\'espace : sans e-mail du site, le vendeur n\'y recevrait pas son lien');
   assert.ok(d.courrier.texte.endsWith('Shawez\n07 67 57 92 28'), 'signature nue, comme un mail écrit de sa boîte');
-  assert.doesNotMatch(d.courrier.texte, /lien=|[()]|https?:/, 'ni lien ni parenthèse : le PDF part en pièce jointe');
+  assert.doesNotMatch(d.courrier.texte, /lien=|[()]/, 'ni lien de connexion ni parenthèse');
+  assert.deepEqual(d.courrier.texte.match(/https?:\S+/g), [`${ferme.base}/visite/?c=${k}&r=${e.reference}`], 'un seul lien : celui du créneau de visite (le PDF part en pièce jointe)');
   // l'autre texte, pour le cas où la pièce ne peut pas être jointe : la même lettre, avec le lien vers le PDF
   assert.ok(d.courrier.texte_lien.includes(`Elle s'ouvre ici :\n${ferme.base}/api/espace/estimation/pdf?cle=${k}&reference=${e.reference}\n`));
   assert.doesNotMatch(d.courrier.texte_lien, /PDF joint/);

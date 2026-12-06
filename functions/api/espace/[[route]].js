@@ -691,9 +691,10 @@ async function suiteEstimation(ctx, demandeId, { calculer = false } = {}) {
     const jointes = joint ? piecesJointes([{ nom: fichier.nom, octets }]) : [];
     const pdf = fichier && dem.cle ? new URL(`/api/espace/estimation/pdf?cle=${encodeURIComponent(dem.cle)}&reference=${encodeURIComponent(dem.reference)}`, request.url).toString() : null;
     mail = 'indisponible';
+    const visite = dem.cle && VISITE_OUVERTE.includes(dem.statut) ? lienVisite(request, dem) : null;
     const compte = dem.compte_id ? await base.prepare('SELECT * FROM comptes WHERE id = ?1').bind(dem.compte_id).first() : null;
     if (compte && c.email && peutEcrire(env, c.email)) {
-      const parti = await mailResultat(env, request, compte, dem.reference, rep, c, res, dem.source, { pieces: jointes, pdf }).catch((e) => { console.log('mail client', e && e.message); return false; });
+      const parti = await mailResultat(env, request, compte, dem.reference, rep, c, res, dem.source, { pieces: jointes, pdf, visite }).catch((e) => { console.log('mail client', e && e.message); return false; });
       if (parti === true) mail = 'envoye';
     }
     // le PDF à l'agence, dans le fil de l'alerte partie avec la demande (même sujet) : Shawez l'a sous la main, et c'est
@@ -702,8 +703,8 @@ async function suiteEstimation(ctx, demandeId, { calculer = false } = {}) {
     if (mail === 'indisponible' && compte && c.email) {
       // le courrier du client, prêt à partir de la boîte de l'agence : « texte » accompagne le PDF en pièce jointe,
       // « texte_lien » le remplace quand la pièce ne peut pas être jointe
-      const avecPiece = await mailResultat(env, request, compte, dem.reference, rep, c, res, dem.source, { pieces: fichier ? [{}] : [], relais: true }).catch(() => null);
-      const avecLien = fichier && pdf ? await mailResultat(env, request, compte, dem.reference, rep, c, res, dem.source, { pdf, relais: true }).catch(() => null) : null;
+      const avecPiece = await mailResultat(env, request, compte, dem.reference, rep, c, res, dem.source, { pieces: fichier ? [{}] : [], relais: true, visite }).catch(() => null);
+      const avecLien = fichier && pdf ? await mailResultat(env, request, compte, dem.reference, rep, c, res, dem.source, { pdf, relais: true, visite }).catch(() => null) : null;
       if (avecPiece) courrier = { ...avecPiece, ...(avecLien ? { texte_lien: avecLien.texte } : {}), pdf: fichier ? fichier.nom : null };
     }
   }
@@ -1760,7 +1761,7 @@ async function noterAlerte(env, bilan) {
 }
 
 /* E-mail immédiat au client : sa fourchette, les ventes utilisées, la suite, le lien vers son espace. */
-async function mailResultat(env, request, compte, ref, rep, c, res, lieu, { pieces = [], pdf = null, relais = false } = {}) {
+async function mailResultat(env, request, compte, ref, rep, c, res, lieu, { pieces = [], pdf = null, relais = false, visite = null } = {}) {
   const lien = relais ? '' : await lienConnexion(env, request, compte.id);
   const espace = `${new URL(request.url).origin}/mon-espace/`;
   const bien = rep.type === 'maison' ? 'votre maison' : rep.type === 'appartement' ? 'votre appartement' : 'votre bien';
@@ -1789,9 +1790,11 @@ async function mailResultat(env, request, compte, ref, rep, c, res, lieu, { piec
   const enTexte = (l) => (parLien && l === joint ? `${l} ${res.fourchette ? 'Elle' : 'Il'} s'ouvre ici :\n${pdf}` : l);
   const ouverture = res.fourchette ? `Voici la première estimation de ${bien}, ${rep.adresse}.` : `J'ai bien reçu votre demande pour ${bien}, ${rep.adresse}.`;
   const prix = res.fourchette ? `${euros(res.bas)} – ${euros(res.haut)}` : '';
-  const suite = res.fourchette
+  const suiteSeule = res.fourchette
     ? 'Je vous appelle pour en parler. Si vous le souhaitez, je passe voir le bien, c\'est offert et sans engagement, puis je vous remets un avis de valeur détaillé, par écrit.'
     : 'Si vous le souhaitez, je passe voir le bien, c\'est offert et sans engagement, puis je vous remets un avis de valeur détaillé, par écrit.';
+  // le créneau de la visite se choisit d'un toucher, sans rien retaper (page /visite/ du dossier)
+  const suite = visite ? `${suiteSeule}\n\nPour choisir tout de suite le moment de la visite :\n${visite}` : suiteSeule;
   // Le même texte, sans lien vers l'espace (sans e-mail du site, le client n'y recevrait pas son lien de connexion) :
   // gardé au journal quand le site ne peut pas écrire à cette adresse, pour qu'il parte tel quel depuis la boîte de
   // l'agence (aucune phrase à réécrire, aucun chiffre à recopier).
@@ -1810,8 +1813,8 @@ async function mailResultat(env, request, compte, ref, rep, c, res, lieu, { piec
     html: gabarit(res.fourchette ? 'Votre estimation' : 'Votre demande est bien arrivée',
       paragraphe(`Bonjour ${esc(c.prenom)},<br>${esc(ouverture)}`)
       + (prix ? `<tr><td style="padding:4px 24px 0;font-size:28px;line-height:1.2;font-weight:bold;">${esc(prix)}</td></tr>` + paragraphe(`Soit environ ${esc(euros(res.prix_m2))} le m².`) : '')
-      + lignes.map((l) => paragraphe(l === joint ? `<b>${esc(l)}</b>` : esc(l)) + (parLien && l === joint ? `<tr><td style="padding:0 24px 8px;">${bouton(pdf, 'Ouvrir mon estimation complète', true, lieu)}</td></tr>` : '')).join('') + paragraphe(esc(suite))
-      + `<tr><td style="padding:0 24px 8px;">${bouton(lien, 'Ouvrir mon espace', true, lieu)}${bouton('tel:+33767579228', 'Appeler Shawez', false, lieu)}</td></tr>`
+      + lignes.map((l) => paragraphe(l === joint ? `<b>${esc(l)}</b>` : esc(l)) + (parLien && l === joint ? `<tr><td style="padding:0 24px 8px;">${bouton(pdf, 'Ouvrir mon estimation complète', true, lieu)}</td></tr>` : '')).join('') + paragraphe(esc(suiteSeule))
+      + `<tr><td style="padding:0 24px 8px;">${visite ? bouton(visite, 'Choisir mon créneau de visite', true, lieu) : ''}${bouton(lien, 'Ouvrir mon espace', !visite, lieu)}${bouton('tel:+33767579228', 'Appeler Shawez', false, lieu)}</td></tr>`
       + paragraphe(`<span style="font-size:14px;color:#6B655C;">Le bouton « Ouvrir mon espace » est valable 30 minutes. Passé ce délai, demandez un nouveau lien sur <a href="${esc(espace)}" style="color:inherit;">la page Mon espace</a>. Référence ${esc(ref)}.</span><br><br>${SIGNATURE_HTML}`), lieu),
   });
 }
