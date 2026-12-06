@@ -187,10 +187,15 @@ const COLONNES_SP = [
   ['demandes', 'raison', 'TEXT'],       // « Pas maintenant » ou « Perdu » : la raison notée par l'agence
   ['demandes', 'statut_le', 'TEXT'],    // date du dernier changement de statut
   ['fichiers', 'libelle', 'TEXT'],      // nature d'un document déposé par l'agence (mandat, diagnostics, compromis…)
+
+  // estimation complète : PDF, e-mail au client, alerte à l'agence et rappel d'agenda (voir suiteEstimation)
+  ['demandes', 'suite', 'TEXT'],                              // absente (ancien parcours, site de l'agence) | a_faire | en_cours | faite
+  ['demandes', 'suite_le', 'TEXT'],                           // dernier changement d'état
+  ['demandes', 'suite_essais', 'INTEGER NOT NULL DEFAULT 0'], // nombre de prises en charge (reprise après un incident)
 ];
 /* 1 : étape 2 (journal, visites, avis de valeur). 2 : étape 3 (comptes rendus de visite, offres, notaire, e-mails
    gardés pour le matin, nature des documents). */
-const VERSION_SP = '5';   // 3 : mesures_biens (vues, clics « Visiter », vidéo, par bien et par jour, sans cookie) ; 4 : socle_ombre (décisions du site et du socle AIMMO, côte à côte, sans donnée personnelle)
+const VERSION_SP = '6';   // 3 : mesures_biens (vues, clics « Visiter », vidéo, par bien et par jour, sans cookie) ; 4 : socle_ombre (décisions du site et du socle AIMMO, côte à côte, sans donnée personnelle) ; 6 : suite d'une estimation (PDF, e-mails, rappel d'agenda)
 
 /* Les 10 statuts d'un dossier, dans l'ordre (jamais plus), et les deux sorties : « Pas maintenant » (relance programmée)
    et « Perdu » (raison notée). Les clés des cinq premiers statuts sont celles de la première version. */
