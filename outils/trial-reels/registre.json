@@ -20363,7 +20363,15 @@
    "legende": "1 600 000 € pour un château de 520 m² au cœur d'un domaine de 15 hectares, avec vue sur la Côte de Beaune. Tu passes la ",
    "media": "https://47feab5d.shawez-immo.pages.dev/trial/2026-11-29/styles/chateau-visite-fort.mp4",
    "statut": "publie",
-   "instagram": false
+   "instagram": false,
+   "diffusions": {
+    "threads": {
+     "uuid": "-797839705416513400",
+     "url": "",
+     "date": "2026-12-06",
+     "heure": "12:20"
+    }
+   }
   },
   {
    "id": "TR-2911-chateau-visite-meilleur",
@@ -20441,6 +20449,12 @@
      "url": "https://www.threads.com/@shawez_immo/post/DgkKICoxJkj",
      "date": "2026-12-05",
      "heure": "12:20"
+    },
+    "linkedin": {
+     "uuid": "8432562297327733113",
+     "url": "",
+     "date": "2026-12-06",
+     "heure": "12:50"
     }
    },
    "url": "https://www.instagram.com/reel/DgdGNNNHR1p/",
@@ -20561,6 +20575,12 @@
      "url": "https://linkedin.com/feed/update/urn:li:ugcPost:7534947419961278464",
      "date": "2026-12-05",
      "heure": "12:50"
+    },
+    "pinterest": {
+     "uuid": "-8703727835173271770",
+     "url": "",
+     "date": "2026-12-06",
+     "heure": "18:20"
     }
    },
    "reseaux": {
@@ -20956,7 +20976,15 @@
    "legende": "200 000 € pour un T3 de 61 m² avec terrasse, jardin privatif et garage à Chevigny-Saint-Sauveur. Tu t'y vois ?",
    "media": "https://a848af79.shawez-immo.pages.dev/trial/2026-11-29/styles/chevigny-200000-fort.mp4",
    "statut": "publie",
-   "instagram": false
+   "instagram": false,
+   "diffusions": {
+    "bluesky": {
+     "uuid": "5898418971472906767",
+     "url": "",
+     "date": "2026-12-06",
+     "heure": "17:40"
+    }
+   }
   },
   {
    "id": "TR-2911-chevigny-200000-meilleur",
