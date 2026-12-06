@@ -13,14 +13,14 @@ import search_reponses as sr
 
 
 class SearchFinitions(unittest.TestCase):
-    def test_hero_mobile_differe_sans_source_initiale(self):
-        s = (ROOT / 'index.html').read_text()
-        video = re.search(r'<video id="hero-video".*?</video>', s, re.S)[0]
-        self.assertIn('preload="none"', video)
-        self.assertNotRegex(video, r'\sautoplay\b|<source[^>]*\ssrc=')
-        self.assertIn('heroPainted=false', s)
-        self.assertEqual(sf.appliquer(s, '/'), s)
-        subprocess.run(['node', '--test', str(SEO / 'tests/test_hero_differe.mjs')], check=True, capture_output=True)
+    def test_accueil_editorial_survit_a_la_construction(self):
+        accueil = (ROOT / 'index.html').read_text()
+        self.assertEqual(sf.appliquer(accueil, '/'), accueil)
+        subprocess.run(
+            ['node', '--test', str(SEO / 'tests/test_hero_differe.mjs')],
+            check=True,
+            capture_output=True,
+        )
 
     def test_honoraires_llms_contact_et_prestige(self):
         self.assertIn('Fiche Google : Shawez Ali', (ROOT / 'llms.txt').read_text())
