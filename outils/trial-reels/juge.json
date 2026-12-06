@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-05T06:51",
+ "maj": "2026-12-06T06:50",
  "regles": {
   "fenetre": "Trial Reels publiés depuis 14 jours, jugés 24 h après publication",
   "gagnant": "au moins 3 fois la médiane du réseau (plancher 30 vues sur Instagram), ou au moins 2 réactions",
@@ -9,20 +9,20 @@
   "quota_du_jour": "au moins 80 % des versions du jour dans un style gagnant, au plus 20 % dans un style à tester, zéro dans un style interdit ; cadence et budget selon CONSIGNE-VIDEO.md et le plafond explicite max_par_jour"
  },
  "seuils": {
-  "mediane_vues": 152,
-  "gagnant_des": 456,
-  "perdant_sous": 76.0,
-  "versions_jugees": 30,
-  "versions_en_cours": 4,
-  "versions_donnees_insuffisantes": 1,
+  "mediane_vues": 123,
+  "gagnant_des": 369,
+  "perdant_sous": 61.5,
+  "versions_jugees": 17,
+  "versions_en_cours": 3,
+  "versions_donnees_insuffisantes": 2,
   "par_reseau": {
    "instagram": {
-    "mediane_vues": 152,
-    "gagnant_des": 456,
-    "perdant_sous": 76.0,
-    "versions_mures_mesurees": 21,
+    "mediane_vues": 123,
+    "gagnant_des": 369,
+    "perdant_sous": 61.5,
+    "versions_mures_mesurees": 17,
     "baseline_valide": true,
-    "versions_mesurees": 25
+    "versions_mesurees": 19
    },
    "tiktok": {
     "mediane_vues": null,
@@ -49,12 +49,12 @@
     "versions_mesurees": 0
    },
    "threads": {
-    "mediane_vues": 2.0,
-    "gagnant_des": 300,
-    "perdant_sous": 20,
-    "versions_mures_mesurees": 10,
-    "baseline_valide": true,
-    "versions_mesurees": 10
+    "mediane_vues": null,
+    "gagnant_des": null,
+    "perdant_sous": null,
+    "versions_mures_mesurees": 2,
+    "baseline_valide": false,
+    "versions_mesurees": 3
    },
    "linkedin": {
     "mediane_vues": null,
@@ -62,7 +62,7 @@
     "perdant_sous": null,
     "versions_mures_mesurees": 2,
     "baseline_valide": false,
-    "versions_mesurees": 2
+    "versions_mesurees": 3
    },
    "pinterest": {
     "mediane_vues": null,
@@ -91,11 +91,11 @@
   }
  },
  "styles_gagnants": [
-  "defi_1pourcent"
+  "chiffre_choc"
  ],
  "styles_a_tester": [
-  "chiffre_choc",
   "lieu_exception",
+  "defi_1pourcent",
   "question",
   "detail_surprenant",
   "business"
@@ -132,14 +132,14 @@
  "styles": {
   "chiffre_choc": {
    "definition": "le prix ou un chiffre fort dès le premier mot (« 2 500 000 € derrière cette porte », « 18 pièces, 520 m², un étang »)",
-   "statut": "neutre",
-   "versions_jugees": 18,
-   "gagnants": 3,
-   "perdants": 5,
-   "mediane_vues": 202.5,
+   "statut": "gagnant",
+   "versions_jugees": 11,
+   "gagnants": 4,
+   "perdants": 1,
+   "mediane_vues": 238,
    "meilleure": {
     "id": "TR-2911-beaune-course-fort",
-    "vues": 5071
+    "vues": 5390
    }
   },
   "lieu_exception": {
@@ -157,38 +157,29 @@
   "revelation": {
    "definition": "une porte, un placard ou une pièce cachée qu'on ouvre (« Tu pensais que c'était un placard ? », « Derrière cette porte… »)",
    "statut": "interdit",
-   "versions_jugees": 1,
+   "versions_jugees": 0,
    "gagnants": 0,
-   "perdants": 1,
+   "perdants": 0,
    "mediane_vues": null,
-   "meilleure": {
-    "id": "TR-2111-525-v3",
-    "vues": 4
-   }
+   "meilleure": null
   },
   "defi_1pourcent": {
    "definition": "défi pause avec la statistique « Seul 1 % y arrive » ou « 99 % ratent ce moment »",
-   "statut": "gagnant",
-   "versions_jugees": 2,
-   "gagnants": 1,
-   "perdants": 1,
-   "mediane_vues": 1299,
-   "meilleure": {
-    "id": "TR-2011-438-v1d",
-    "vues": 1299
-   }
+   "statut": "a_tester",
+   "versions_jugees": 0,
+   "gagnants": 0,
+   "perdants": 0,
+   "mediane_vues": null,
+   "meilleure": null
   },
   "question": {
    "definition": "l'accroche est une question posée au spectateur (« Tu choisis quoi ? », « Un week-end ici, tu dis oui ? »)",
    "statut": "a_tester",
-   "versions_jugees": 1,
+   "versions_jugees": 0,
    "gagnants": 0,
-   "perdants": 1,
+   "perdants": 0,
    "mediane_vues": null,
-   "meilleure": {
-    "id": "TR-2111-507-v2",
-    "vues": 2
-   }
+   "meilleure": null
   },
   "detail_surprenant": {
    "definition": "un équipement inattendu (« Une baignoire balnéo dans 19 m², oui c'est possible »)",
@@ -238,106 +229,50 @@
   "autre": {
    "definition": "rien de ce qui précède",
    "statut": "neutre",
-   "versions_jugees": 7,
+   "versions_jugees": 5,
    "gagnants": 0,
-   "perdants": 4,
+   "perdants": 2,
    "mediane_vues": 120,
    "meilleure": {
     "id": "TR-2911-studio-marrakech-originale",
-    "vues": 176
+    "vues": 178
    }
   }
  },
  "biens": {
-  "415": {
-   "versions_jugees": 2,
-   "gagnants": 0,
-   "messages_prives": null,
-   "mediane_vues": 392,
-   "statut": "actif"
-  },
   "438": {
    "versions_jugees": 3,
-   "gagnants": 2,
+   "gagnants": 1,
    "messages_prives": null,
-   "mediane_vues": 1251,
+   "mediane_vues": 341,
    "statut": "fort"
   },
   "461": {
-   "versions_jugees": 2,
-   "gagnants": 0,
+   "versions_jugees": 3,
+   "gagnants": 1,
    "messages_prives": null,
-   "mediane_vues": 207.0,
-   "statut": "actif"
+   "mediane_vues": 238,
+   "statut": "fort"
   },
   "461BALI": {
    "versions_jugees": 2,
    "gagnants": 0,
    "messages_prives": null,
-   "mediane_vues": 123,
-   "statut": "actif"
-  },
-  "481": {
-   "versions_jugees": 1,
-   "gagnants": 0,
-   "messages_prives": null,
-   "mediane_vues": 133,
+   "mediane_vues": 119.5,
    "statut": "actif"
   },
   "483": {
    "versions_jugees": 2,
    "gagnants": 0,
    "messages_prives": null,
-   "mediane_vues": 247.0,
-   "statut": "actif"
-  },
-  "494": {
-   "versions_jugees": 1,
-   "gagnants": 0,
-   "messages_prives": null,
-   "mediane_vues": 375,
-   "statut": "actif"
-  },
-  "501": {
-   "versions_jugees": 1,
-   "gagnants": 0,
-   "messages_prives": null,
-   "mediane_vues": 167,
-   "statut": "actif"
-  },
-  "507": {
-   "versions_jugees": 2,
-   "gagnants": 0,
-   "messages_prives": 1,
-   "mediane_vues": null,
-   "statut": "actif"
-  },
-  "509": {
-   "versions_jugees": 2,
-   "gagnants": 0,
-   "messages_prives": null,
-   "mediane_vues": null,
-   "statut": "actif"
-  },
-  "520": {
-   "versions_jugees": 1,
-   "gagnants": 0,
-   "messages_prives": 27,
-   "mediane_vues": 116,
-   "statut": "actif"
-  },
-  "525": {
-   "versions_jugees": 3,
-   "gagnants": 0,
-   "messages_prives": null,
-   "mediane_vues": null,
+   "mediane_vues": 112.0,
    "statut": "actif"
   },
   "527": {
-   "versions_jugees": 3,
+   "versions_jugees": 2,
    "gagnants": 2,
    "messages_prives": null,
-   "mediane_vues": 536,
+   "mediane_vues": 2140.5,
    "statut": "fort"
   },
   "estimation": {
@@ -348,20 +283,7 @@
    "statut": "actif"
   }
  },
- "gagnants_recents": [
-  {
-   "id": "TR-0112-527-x",
-   "ref": "527",
-   "style": "chiffre_choc",
-   "vues": 536,
-   "vues_total": 536,
-   "gagnant_sur": [
-    "instagram"
-   ],
-   "url": "https://www.instagram.com/reel/DgZ4NUVlPMH/",
-   "date": "2026-12-01"
-  }
- ],
+ "gagnants_recents": [],
  "consigne_monteur": "Sur 7 jours, beaune-course fort mène de loin sur Instagram (3 666 vues, 11 partages, 52,7 % de sortie avant 3 s, 6,6 s regardées) devant chateau-visite originale (1 251 vues, 3 partages) et studio-marrakech fort (327 vues, 1 partage) ; les formes fort et originale de loft-sauna et studio-bali et meilleur de chateau-visite restent à 103-123 vues avec 75 à 91 % de sortie, et les trois chiffres ne tiennent pas (75,2 % de sortie, 3,9 s, 0,24 partage pour 100 vues), donc 4 Reels d'essai par jour, pas 8. Sur Instagram, dès le premier créneau libre (la file est pleine jusqu'au 10/12), sors d'abord beaune-course originale puis beaune-course meilleur (assets/biens/527/video-hd.mp4), jamais encore sorties, puis chevigny-200000 originale avec --garder-son programmée pour de vrai (celle du 03/12 est restée en brouillon), puis studio-marrakech fort avec une autre musique ; sur TikTok et YouTube, beaune-course fort puis beaune-course originale et chateau-visite originale. Mis de côté : tout nouveau duel (une douzaine déjà en file jusqu'au 09/12, aucun encore mesuré), loft-sauna et studio-bali sur Instagram, chateau-visite meilleur, chateau-3-pieces-paris et neuilly-cuisine-cachee (fichier seulement sur le Mac, éteint) ; aucun bien en pause, aucune interdiction touchée.",
  "consigne_codex": "Ne livre plus aucun Trial Reel dans un style de styles_interdits : il sera refusé. Livre d'abord des variantes des gagnants_recents (même accroche, autre musique, autres premiers plans).",
  "max_par_jour": 4,
