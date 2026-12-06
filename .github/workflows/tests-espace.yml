@@ -16,6 +16,10 @@ on:
         description: Envoyer une alerte d'essai dans la boîte de Shawez (oui / non)
         required: false
         default: 'non'
+      filtre:
+        description: Ne lancer que les tests en ligne dont le titre contient ce texte (vide = tous)
+        required: false
+        default: ''
   push:
     branches: [espace-estimation, systeme-parfait, main]
     paths:
@@ -79,6 +83,7 @@ jobs:
       EE_APERCU: '1'
       EE_BASE: ${{ inputs.base || (github.ref_name == 'main' && 'https://shawez-immo.com' || format('https://{0}.shawez-immo.pages.dev', github.ref_name)) }}
       EE_ESSAI_ALERTE: ${{ inputs.essai_alerte == 'oui' && '1' || '' }}
+      EE_FILTRE: ${{ inputs.filtre }}
     steps:
       - uses: actions/checkout@v5
 
@@ -105,7 +110,9 @@ jobs:
           exit 1
 
       - name: Tests sur le site en ligne (iPhone 13 et ordinateur)
-        run: npx playwright test --config=apercu.config.mjs
+        run: |
+          if [ -n "$EE_FILTRE" ]; then npx playwright test --config=apercu.config.mjs -g "$EE_FILTRE";
+          else npx playwright test --config=apercu.config.mjs; fi
 
       - name: Lighthouse mobile sur /estimer/ (seuil 90)
         if: always()
