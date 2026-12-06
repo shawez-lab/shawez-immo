@@ -14,6 +14,8 @@
    les pages publiques. Le script ne charge rien sans accord : bandeau montré seulement aux visiteurs venus d'une annonce
    ChatGPT (?oppref= ou utm_source=chatgpt|openai), SDK chargé seulement après « Accepter ». Jamais sur les pages
    privées (retiré ici, et le script lui-même s'arrête sur /admin/, /mon-espace/, ?adresse= et ?lien=).
+6. Couche de marque, en tout dernier (outils/marque.py) : couleurs et polices validées par Shawez le 02/12/2026.
+   Une page ajoutée ou régénérée avec l'ancienne charte la reçoit ici, sans autre geste.
 """
 import datetime as dt, glob, html, json, os, re, subprocess, sys
 from zoneinfo import ZoneInfo
@@ -262,3 +264,9 @@ if __name__ == '__main__':
     cible = dater_sitemap(source, ROOT)
     if cible != source:
         p.write_text(cible, encoding='utf-8')
+
+    # 6. Couche de marque : toujours en dernier, après tout ce qui écrit ou régénère des pages.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import marque
+    refaits = []
+    print('marque :', marque.tout(ROOT, refaits), 'fichiers mis à jour', ', '.join(refaits[:12]))

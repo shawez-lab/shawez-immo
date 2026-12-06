@@ -25,14 +25,14 @@ PARCOURS_VENDEUR = {
     ),
 }
 STYLE = '''<style id="acquisition-estimation-style">
-.acq-est{display:grid;gap:12px;margin:22px 0;padding:clamp(16px,2.3vw,26px);border:1px solid var(--line-strong,#d8d1c4);border-radius:var(--r-m,12px);background:var(--surface,#faf8f3);color:var(--ink,#29251e);text-align:left;max-width:760px;box-sizing:border-box}
+.acq-est{display:grid;gap:12px;margin:22px 0;padding:clamp(16px,2.3vw,26px);border:1px solid var(--line-strong,#CBD5EE);border-radius:var(--r-m,12px);background:var(--surface,#FFFFFF);color:var(--ink,#0E1A4F);text-align:left;max-width:760px;box-sizing:border-box}
 .acq-est.acq-est-main{margin:24px auto;width:calc(100% - 2 * var(--gutter,24px))}
 .acq-est .acq-est-title{font-family:inherit;font-size:clamp(1.1rem,1.6vw,1.35rem);line-height:1.3;font-weight:700;margin:0;color:inherit;letter-spacing:normal}
 .acq-est .acq-est-copy{font-size:.96rem;line-height:1.5;margin:0;color:inherit;max-width:60ch}
 .acq-est .acq-est-actions{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;margin:0}
 .acq-est .acq-est-actions .btn{white-space:normal;text-align:center;line-height:1.35;min-height:48px;font-size:.96rem;padding:12px 20px}
 .acq-est .acq-est-call{color:inherit;font-size:.92rem;text-underline-offset:3px}
-.acq-est a:focus-visible{outline:3px solid var(--accent,#b5891f);outline-offset:4px}
+.acq-est a:focus-visible{outline:3px solid var(--accent,#2B6BE6);outline-offset:4px}
 @media(max-width:480px){.acq-est .acq-est-actions{align-items:stretch;flex-direction:column}.acq-est .acq-est-call{text-align:center;padding:5px}}
 </style>'''
 
