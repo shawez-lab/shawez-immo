@@ -97,7 +97,7 @@ function browser(search = '') {
   const ctx = { location: { search, pathname: '/estimation-immobiliere-dijon/' }, URLSearchParams,
     document: { createElement: () => ({ set textContent(v) { this.innerHTML = v.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); } }) },
     store: { del: noop }, sessionStorage: { getItem: () => null, setItem: noop, removeItem: noop },
-    $: selector => node(selector), $: selector => selector === '.step' ? [1, 2, 3, 4].map(n => node(`step-${n}`)) : [], window: {}, setTimeout: noop,
+    $: selector => node(selector), $$: selector => selector === '.step' ? [1, 2, 3, 4].map(n => node(`step-${n}`)) : [], window: {}, setTimeout: noop,
   };
   vm.runInNewContext(source.replace(/\}\)\(\);\s*$/, 'globalThis.result = {payload, validate, buildRecap, state, attribution};})();'), ctx);
   return { ...ctx.result, nodes };
