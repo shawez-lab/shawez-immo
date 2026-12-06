@@ -332,8 +332,23 @@ def gravelin(css, commun):
     print('Module pour le site de l\'agence : outils/espace-estimation-gravelin/ refait.')
 
 
+def personnaliser_estimer(contenu):
+    """Applique les blocs dédiés au simulateur personnel de Shawez."""
+    blocs = lire(os.path.join(SRC, 'estimer-personnel.html'))
+    intro, suite = blocs.split('<!-- /intro-estimer -->', 1)
+    debut = contenu.index('  <div class="page-head shell">')
+    formulaire = contenu.index('  <div class="shell">\n    <form class="form ee-wrap"', debut)
+    fin = contenu.rindex('</section>')
+    return contenu[:debut] + intro + contenu[formulaire:fin] + suite.lstrip('\n') + contenu[fin:]
+
+
 def page(nom, conf, gabarit, css, commun):
     s = gabarit
+    if nom != 'estimer':
+        s = s.replace(' data-static data-tone="dark"', ' data-static', 1)
+        s = re.sub(r'<style id="parcours-estimation-v1">.*?</style>\n?', '', s, flags=re.S)
+    # Ces feuilles concernent uniquement les données de quartier du gabarit.
+    s = re.sub(r'<link rel="stylesheet" href="/assets/(?:dijon-quartiers|search-reponses)\.css">\n?', '', s)
     titre = html.escape(conf['titre'], quote=False)
     desc = html.escape(conf['description'])
     dossier = conf.get('dossier', nom)
@@ -369,6 +384,8 @@ def page(nom, conf, gabarit, css, commun):
                        else m.group(0).replace('<script>', '<script>if(!location.search){', 1).replace('</script>', '}</script>', 1), s)
     s = re.sub(r'<body data-route="[^"]*"', f'<body data-route="{conf["route"]}"', s, count=1)
     main = lire(os.path.join(SRC, f'{nom}.html'))
+    if nom == 'estimer':
+        main = personnaliser_estimer(main)
     s = re.sub(r'<main id="main">.*?</main>', lambda m: f'<main id="main">\n{main}</main>', s, count=1, flags=re.S)
     js = lire(os.path.join(SRC, f'{nom}.js'))
     s = re.sub(r'<script id="espace-js">.*?</script>\n?', '', s, flags=re.S)

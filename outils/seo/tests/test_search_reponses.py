@@ -21,7 +21,14 @@ class SearchReponses(unittest.TestCase):
                 s = (ROOT / chemin.strip('/') / 'index.html').read_text()
                 bloc = re.search(r'<!-- search-reponses -->(.*?)<!-- /search-reponses -->', s, re.S)
                 self.assertIsNotNone(bloc)
-                self.assertLess(bloc.start(), s.index('</h1>') + 20)
+                ancre = '<!-- search-reponses-anchor -->'
+                fin_estimation = '<!-- /acquisition-estimation -->'
+                if ancre in s:
+                    self.assertEqual(bloc.start(), s.index(ancre) + len(ancre))
+                elif chemin in ('/prix-immobilier-dijon/', '/vendre-bien-immobilier-dijon/'):
+                    self.assertEqual(bloc.start(), s.index(fin_estimation) + len(fin_estimation))
+                else:
+                    self.assertLess(bloc.start(), s.index('</h1>') + 20)
                 self.assertEqual(bloc[1].count('class="search-reponse"'), len(items))
                 for question, reponse in items:
                     self.assertIn(sr.NOM, reponse)
@@ -69,3 +76,4 @@ class SearchReponses(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+

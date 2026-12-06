@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-static>
+<html lang="fr" data-static data-tone="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1104,6 +1104,56 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
 #menu .m-alt+.m-alt{margin-top:10px;}
 </style>
 <style id="nav-location">@media(min-width:760px){#nav .brand{flex-shrink:0;}}@media(max-width:1439px){.nav-links{gap:16px;}}@media(max-width:1380px){.nav-links{display:none;} #burger{display:inline-flex;align-items:center;gap:8px;} .nav-cta .btn-primary{display:none;}}</style>
+<style id="parcours-estimation-v1">
+.estimation-intro {
+  background: #283a2e;
+  color: #fffaf0;
+  padding: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 30px) 0 clamp(28px, 5vw, 58px);
+  margin-bottom: clamp(28px, 5vw, 66px);
+}
+.estimation-intro .label, .estimation-intro h1 em { color: #e7d5a9; }
+.estimation-intro h1 {
+  color: #fffaf0;
+  margin: 12px 0 0;
+  max-width: 22ch;
+  font-size: clamp(2.25rem, 5.5vw, 5rem);
+  line-height: 1.04;
+}
+.estimation-intro .lede {
+  color: #f3ebdc;
+  max-width: 58ch;
+  margin: 14px 0 0;
+}
+.estimation-intro .estimation-meta {
+  color: #f3ebdc;
+  max-width: 68ch;
+  margin: 12px 0 0;
+  font-size: .91rem;
+}
+.estimation-intro .estimation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 18px;
+}
+.estimation-intro .estimation-actions .btn-primary {
+  color: #202b22;
+  border-color: #d5c08b;
+  background: #d5c08b;
+}
+.estimation-intro .estimation-actions .btn-primary:hover { background: #f2dfac; }
+.estimation-intro .estimation-actions .link { color: #fffaf0; }
+.estimation-intro .estimation-actions a:focus-visible {
+  outline: 2px solid #fffaf0;
+  outline-offset: 4px;
+}
+#ee-form { scroll-margin-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 14px); }
+@media (max-width: 575px) {
+  .estimation-intro h1 { font-size: clamp(2rem, 8vw, 2.9rem); }
+  .estimation-intro .estimation-actions { align-items: start; flex-direction: column; }
+}
+</style>
 <style id="espace-v1">
 /* ---------- ESPACE ESTIMATION (estimer, mon-espace, admin) — mêmes jetons que le site ---------- */
 .ee{padding-bottom:clamp(72px,10vw,136px);}
@@ -1634,12 +1684,17 @@ button.ee-stat-alerte[aria-pressed="true"] b{color:inherit;}
 
 <main id="main">
 <section class="route ee" data-route="/estimer" id="r-estimer">
-  <div class="page-head shell">
-    <p class="label">Estimation offerte · 2 minutes</p>
-    <h1 class="display d-xl" style="margin-top:14px;">Combien vaut votre bien <em>aujourd'hui ?</em></h1>
-    <p class="lede">6 étapes, 2 minutes : votre fourchette de prix s'affiche tout de suite, calculée sur les ventes signées autour de chez vous. Ensuite, si vous le voulez, une estimation précise chez vous, offerte et sans engagement.</p>
-    <p>La fourchette en ligne utilise les ventes DVF autour de l’adresse. Elle ne voit pas directement l’état, la lumière, la vue, les travaux ni les charges de copropriété. Pour préciser votre prix, demandez une visite et un avis de valeur écrit à Shawez Ali, agent immobilier chez GRAVELIN IMMO à Dijon : ils sont offerts et sans engagement.</p>
-    <p class="ee-remise">Vos coordonnées vous sont demandées à la dernière étape : la fourchette s'affiche alors aussitôt à l'écran, et elle reste rangée dans un espace personnel ouvert avec votre e-mail, sans mot de passe à créer.</p>
+  <div class="estimation-intro" data-tone="dark">
+    <div class="shell">
+      <p class="label">Simulateur immobilier offert</p>
+      <h1 class="display d-xl">Une fourchette de prix <em>à partir des ventes signées</em></h1>
+      <p class="lede">Pour une maison ou un appartement, renseignez les caractéristiques du bien pour obtenir un repère indicatif si les ventes comparables sont suffisantes.</p>
+      <div class="estimation-actions">
+        <a class="btn btn-primary" href="#ee-form">Lancer le simulateur <span class="arw" aria-hidden="true">→</span></a>
+        <a class="link" href="/estimation-immobiliere-dijon/?origine=%2Festimer%2F#formulaire">Demander un avis de valeur à Shawez</a>
+      </div>
+      <p class="estimation-meta">Le questionnaire prend environ deux minutes. Vos coordonnées sont demandées à la dernière étape. Vous retrouvez le résultat dans un espace accessible avec votre e-mail.</p>
+    </div>
   </div>
   <div class="shell">
     <form class="form ee-wrap" id="ee-form" novalidate autocomplete="on">
@@ -1815,6 +1870,10 @@ button.ee-stat-alerte[aria-pressed="true"] b{color:inherit;}
       </div>
     </div>
   </div>
+  <section class="shell" aria-label="Comment lire le résultat" style="margin-bottom:clamp(30px,6vw,80px);">
+    <h2>Ce qui fait varier votre prix</h2>
+    <p>La fourchette en ligne utilise les ventes DVF autour de l’adresse. L’état, la lumière, la vue, les travaux et les charges de copropriété peuvent modifier le prix. Vous pouvez demander à Shawez Ali, chez GRAVELIN IMMO, une visite à Dijon et en Côte-d’Or et un avis de valeur écrit, offert et sans engagement.</p>
+  </section>
 </section>
 </main>
 <footer>
@@ -2125,6 +2184,15 @@ buildMap($('#map-home')); buildMap($('#map-page'));
   var sess={get:function(k){try{return sessionStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{sessionStorage.setItem(k,v);}catch(e){}},del:function(k){try{sessionStorage.removeItem(k);}catch(e){}}};
   store.del('est-draft'); /* anciens brouillons persistants : effacés */
   try{ var d=sess.get('est-draft'); if(d){state=JSON.parse(d)||{};} }catch(e){state={};}
+  // Seule la commune peut être préremplie. Aucun nom, contact ou adresse précise n'est lu dans l'URL.
+  var params=new URLSearchParams(location.search), attribution={};
+  function cheminPublic(v){return typeof v==='string'&&v.length<=240&&/^\/(?:[a-z0-9-]+\/)*$/.test(v)&&!/^\/(?:admin|mon-espace|api)(?:\/|$)/.test(v)?v:'';}
+  function campagne(v){return typeof v==='string'&&/^[a-zA-Z0-9_-]{1,80}$/.test(v)&&!/[0-9]{9,}/.test(v)?v:'';}
+  var communeParam=params.get('commune')||'';
+  if(communeParam.length<=100&&/^[\p{L}][\p{L}\p{M} '\u2019-]*$/u.test(communeParam)){state.commune=communeParam;}
+  var origine=cheminPublic(params.get('origine'));
+  if(origine)attribution.origine=origine;
+  ['utm_source','utm_medium','utm_campaign'].forEach(function(k){var v=campagne(params.get(k));if(v)attribution[k]=v;});
   var fields={commune:'#f-commune',surface:'#f-surface',pieces:'#f-pieces',message:'#f-msg',prenom:'#f-prenom',nom:'#f-nom',tel:'#f-tel',email:'#f-email'};
   Object.keys(fields).forEach(function(k){ var el=$(fields[k]); if(state[k])el.value=state[k]; el.addEventListener('input',function(){state[k]=el.value;save();var f=el.closest('.field');if(f)f.classList.remove('err');}); });
   ['type','delai','agence','creneau'].forEach(function(k){ var g=$('#f-'+k); if(!g)return;
@@ -2137,10 +2205,9 @@ buildMap($('#map-home')); buildMap($('#map-page'));
   function goStep(n){ steps.forEach(function(s){s.hidden=(parseInt(s.getAttribute('data-step'),10)!==n);}); prog.forEach(function(p,i){p.classList.toggle('done',i<n);}); cur=n;
     var h=steps[n-1].querySelector('h2'); form.scrollIntoView({behavior:PERF==='accessible'?'auto':'smooth',block:'start'}); if(h){h.setAttribute('tabindex','-1');setTimeout(function(){h.focus({preventScroll:true});},350);} }
   function validate(n){ var ok=true;
-    if(n===1){ ok=err('#f-type .pill',!state.type)&&ok; ok=err('#f-commune',!(state.commune||'').trim())&&ok; ok=err('#f-pieces',!state.pieces)&&ok;
+    if(n===1){ ok=err('#f-type .pill',!state.type)&&ok; ok=err('#f-commune',!(state.commune||'').trim())&&ok;
       /* surface facultative, mais pas négative, nulle ni farfelue : 5 à 2 000 m², ou vide */
       var sf=$('#f-surface'), sv=String(state.surface||'').trim().replace(',','.'); ok=err('#f-surface',(sf&&sf.validity&&sf.validity.badInput)||(sv!==''&&!(+sv>=5&&+sv<=2000)))&&ok; }
-    if(n===2){ ok=err('#f-delai .pill',!state.delai)&&ok; ok=err('#f-agence .pill',!state.agence)&&ok; }
     if(n===3){ ok=err('#f-prenom',!(state.prenom||'').trim())&&ok; ok=err('#f-nom',!(state.nom||'').trim())&&ok;
       var tel=(state.tel||'').replace(/\s/g,''); ok=err('#f-tel',tel!==''&&!/^(?:\+33|0033|0)[1-9](?:[.\-]?\d{2}){4}$/.test(tel))&&ok;
       var em=(state.email||'').trim(); ok=err('#f-email',!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))&&ok;
@@ -2148,7 +2215,22 @@ buildMap($('#map-home')); buildMap($('#map-page'));
     return ok; }
   $$('[data-next]',form).forEach(function(b){b.addEventListener('click',function(){ if(validate(cur))goStep(cur+1); });});
   $$('[data-prev]',form).forEach(function(b){b.addEventListener('click',function(){ goStep(Math.max(1,cur-1)); });});
-  form.addEventListener('submit',function(e){ e.preventDefault(); if(!validate(3))return; buildRecap(); goStep(4); if(window.SHAWEZ_LEAD_ENDPOINT){probeLead();} });
+  var envoiEnCours=false, demandeConfirmee=false;
+  var boutonEnvoi=form.querySelector('button[type="submit"]');
+  var boutonRetour=steps[3].querySelector('[data-prev]');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(cur!==3||envoiEnCours||demandeConfirmee||!validate(3))return;
+    buildRecap();
+    goStep(4);
+    if(!window.SHAWEZ_LEAD_ENDPOINT)return;
+    envoiEnCours=true;
+    boutonEnvoi.disabled=boutonRetour.disabled=true;
+    probeLead().finally(function(){
+      envoiEnCours=false;
+      boutonEnvoi.disabled=boutonRetour.disabled=demandeConfirmee;
+    });
+  });
   /* ---- envoi vers le point de collecte (prêt à connecter) ----
      window.SHAWEZ_LEAD_ENDPOINT = 'https://…/lead' ; contrat de champs : voir docs/integration.
      États affichés honnêtement : envoi… / reçue (202 + référence) / échec (repli WhatsApp ou e-mail). */
@@ -2157,21 +2239,49 @@ buildMap($('#map-home')); buildMap($('#map-page'));
   function probeLead(){
     $('#send-row').hidden=true; $('#send-note').hidden=true; setState('','Préparation de l\'envoi…');
     var ctrl=('AbortController' in window)?new AbortController():null; var t=setTimeout(function(){if(ctrl)ctrl.abort();},5000);
-    fetch(window.SHAWEZ_LEAD_ENDPOINT,{method:'GET',cache:'no-store',signal:ctrl?ctrl.signal:undefined}).then(function(r){ clearTimeout(t); return r.ok?r.json():{}; }).catch(function(){ clearTimeout(t); return {}; })
-    .then(function(j){ if(j&&j.ready===true){ sendLead(); } else { var st=$('#est-state'); st.className='state'; st.innerHTML=''; $('#send-row').hidden=false; $('#send-note').hidden=false; } });
+    return fetch(window.SHAWEZ_LEAD_ENDPOINT,{method:'GET',cache:'no-store',signal:ctrl?ctrl.signal:undefined})
+    .then(function(r){ return r.ok?r.json():{}; })
+    .catch(function(){ return {}; })
+    .finally(function(){ clearTimeout(t); })
+    .then(function(j){
+      if(j&&j.ready===true)return sendLead();
+      var st=$('#est-state');
+      st.className='state'; st.innerHTML='';
+      $('#send-row').hidden=false; $('#send-note').hidden=false;
+    });
   }
   function surfaceOk(v){ v=Number(String(v||'').trim().replace(',','.')); return v>=5&&v<=2000?v:null; }
-  function payload(){ return {type:state.type||'',commune:state.commune||'',surface:surfaceOk(state.surface),pieces:state.pieces||'',delai:state.delai||'',deja_en_agence:state.agence==='Oui',message:state.message||'',prenom:state.prenom||'',nom:state.nom||'',email:(state.email||'').trim(),telephone:(state.tel||'').replace(/\s/g,''),creneau:state.creneau||'',consent_notice:!!$('#f-consent').checked,consent_newsletter:!!$('#f-news').checked,website:($('#f-website')||{}).value||'',source:'shawez-immo.com',page:location.href.split('?')[0],ts:new Date().toISOString(),schema:'lead.v1'}; }
+  function payload(){ return {type:state.type||'',commune:state.commune||'',surface:surfaceOk(state.surface),pieces:state.pieces||'',delai:state.delai||'',deja_en_agence:state.agence==='Oui'?true:state.agence==='Non'?false:null,message:state.message||'',prenom:state.prenom||'',nom:state.nom||'',email:(state.email||'').trim(),telephone:(state.tel||'').replace(/\s/g,''),creneau:state.creneau||'',consent_notice:!!$('#f-consent').checked,consent_newsletter:!!$('#f-news').checked,website:($('#f-website')||{}).value||'',source:'shawez-immo.com',attribution:attribution,page:location.pathname,ts:new Date().toISOString(),schema:'lead.v1'}; }
   function sendLead(){
     setState('','Envoi de votre demande…'); $('#send-row').hidden=true; $('#send-note').hidden=true;
     var ctrl=('AbortController' in window)?new AbortController():null; var t=setTimeout(function(){if(ctrl)ctrl.abort();},12000);
-    fetch(window.SHAWEZ_LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload()),signal:ctrl?ctrl.signal:undefined}).then(function(r){ clearTimeout(t); if(r.status===202||r.status===201||r.status===200){ return r.json().catch(function(){return {};}).then(function(j){ sess.del('est-draft'); try{if(window.oaiLead)window.oaiLead(j.reference);}catch(x){} setState('ok','<b>Demande reçue.</b> '+(j.reference?'Référence : '+j.reference+'. ':'')+'Shawez la lit lui-même et vous répond par e-mail'+(state.tel?' ou par téléphone':'')+'. L\'estimation elle-même vous sera envoyée après l\'étude du bien.'); }); } throw new Error('http '+r.status); })
-    .catch(function(){ clearTimeout(t); setState('ko','<b>La transmission automatique n\'a pas abouti.</b> Votre demande n\'a pas été enregistrée. Vous pouvez l\'envoyer directement par WhatsApp ou par e-mail : tout est déjà prêt ci-dessous.'); $('#send-row').hidden=false; $('#send-note').hidden=false; });
+    return fetch(window.SHAWEZ_LEAD_ENDPOINT,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(payload()),signal:ctrl?ctrl.signal:undefined
+    }).then(function(r){
+      if(r.status!==202)throw new Error('http '+r.status);
+      return r.json();
+    }).then(function(j){
+      if(!j||typeof j.reference!=='string'||!/^E-[0-9]{8}-[A-F0-9]{6}$/.test(j.reference)){
+        throw new Error('reference_absente');
+      }
+      demandeConfirmee=true;
+      sess.del('est-draft');
+      try{if(window.oaiLead)window.oaiLead(j.reference);}catch(x){}
+      setState('ok','<b>Demande reçue.</b> Référence : '+echapper(j.reference)+
+        '. Shawez la lit lui-même et vous répond par e-mail'+(state.tel?' ou par téléphone':'')+
+        '. Vous recevrez l’estimation après l’étude du bien.');
+    }).catch(function(){
+      setState('ko','<b>La réception n’a pas pu être confirmée.</b> Si vous choisissez WhatsApp ou l’e-mail, précisez que vous avez déjà tenté le formulaire.');
+      $('#send-row').hidden=false;
+      $('#send-note').hidden=false;
+    }).finally(function(){ clearTimeout(t); });
   }
-  function line(k,v){return v?'<div><span>'+k+'</span><span>'+v+'</span></div>':'';}
+  function echapper(v){var el=document.createElement('span');el.textContent=String(v==null?'':v);return el.innerHTML;}
+  function line(k,v){return v?'<div><span>'+echapper(k)+'</span><span>'+echapper(v)+'</span></div>':'';}
   function buildRecap(){
     var bien=[state.type,state.commune,state.surface?state.surface+' m²':'',state.pieces].filter(Boolean).join(' · ');
-    $('#recap').innerHTML=line('Bien',bien)+line('Projet',[state.delai,state.agence==='Oui'?'déjà en agence (second avis)':'pas en agence'].filter(Boolean).join(' · '))+line('Précisions',state.message)+line('Vous',[state.prenom,state.nom].filter(Boolean).join(' '))+line('Téléphone',state.tel)+line('E-mail',state.email)+line('Rappel',state.creneau);
+    $('#recap').innerHTML=line('Bien',bien)+line('Projet',[state.delai,state.agence==='Oui'?'déjà en agence (second avis)':state.agence==='Non'?'pas en agence':''].filter(Boolean).join(' · '))+line('Précisions',state.message)+line('Vous',[state.prenom,state.nom].filter(Boolean).join(' '))+line('Téléphone',state.tel)+line('E-mail',state.email)+line('Rappel',state.creneau);
     var txt="Bonjour Shawez, je souhaite une estimation.\nBien : "+bien+"\nProjet : "+(state.delai||'')+(state.agence==='Oui'?' — déjà en agence, je souhaite un second avis':'')+"\n"+(state.message?"Précisions : "+state.message+"\n":"")+"Nom : "+(state.prenom||'')+" "+(state.nom||'')+"\nE-mail : "+(state.email||'')+(state.tel?"\nTéléphone : "+state.tel:"")+(state.creneau?"\nAppel souhaité : "+state.creneau:"")+($('#f-news').checked?"\nJ'accepte de recevoir vos conseils par e-mail.":"");
     $('#send-wa').href='https://wa.me/33767579228?text='+encodeURIComponent(txt);
     $('#send-mail').href='mailto:shawez@gravelin-immo.com?subject='+encodeURIComponent("Demande d'estimation — "+(state.commune||''))+'&body='+encodeURIComponent(txt);
@@ -2220,6 +2330,8 @@ window.EECompte=function(){var on=/(?:^|;\s*)se_ok=1/.test(document.cookie||'');
 window.EECompte();window.addEventListener('pageshow',window.EECompte);
 </script>
 <script src="/assets/oai-mesure.js" defer></script>
+<script src="/assets/chat/chat.js" defer></script>
+<script src="/assets/estimation-provenance.js" defer></script>
 <script id="espace-js">
 /* Espace estimation : outils communs (estimer, mon-espace, admin).
    Le même module sert les deux sites ; ce qui change d'un site à l'autre est dans EE_CONF (défini avant ce script
@@ -2869,8 +2981,7 @@ var EE=(function(){
     var q=new URLSearchParams(location.search).get('adresse'); if(q){inp.value=q;chercher(q);}
   }
 })();
+
 </script>
-<script src="/assets/chat/chat.js" defer></script>
 </body>
 </html>
-
