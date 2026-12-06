@@ -1,0 +1,31 @@
+name: Vue du ciel de l'exemple
+
+# Outil de mise au point (branche de travail seulement) : lit la photo aérienne et la parcelle de l'adresse d'exemple
+# auprès de l'IGN et les range dans le dépôt, pour le PDF d'exemple et pour les tests. Données publiques, sans clé.
+on:
+  push:
+    branches: ['claude/estimation-qui-donne-envie']
+    paths: ['outils/pdf/vue.mjs', 'functions/_lib/vue-du-ciel.js', '.github/workflows/vue-exemple.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  vue:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Photo aérienne et parcelle (appartement, puis maison)
+        run: |
+          node outils/pdf/vue.mjs 47.32475 5.03405 appartement 0 outils/pdf/exemple-photos
+          node outils/pdf/vue.mjs 47.34760 5.00620 maison 600 outils/pdf/exemple-photos/maison || true
+      - name: Ranger dans la branche
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add outils/pdf/exemple-photos
+          git diff --cached --quiet || { git commit -m "Exemple : vue du ciel lue auprès de l'IGN"; git push; }
