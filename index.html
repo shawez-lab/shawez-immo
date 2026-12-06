@@ -1216,6 +1216,7 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
 </style>
 <style id="accueil-v2">
 #hero.acc-hero{min-height:0;padding:0;display:block;background:var(--night);color:var(--night-ink);overflow:hidden;position:relative;}
+@supports(overflow:clip){#hero.acc-hero{overflow:visible;overflow-x:clip;}}
 #hero.acc-hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(46% 62% at 76% 70%,rgba(142,197,255,.22),rgba(142,197,255,0) 72%);}
 .acc-hero-in{position:relative;max-width:var(--maxw);margin-inline:auto;padding:calc(var(--nav-h) + env(safe-area-inset-top,0px) + 28px) var(--gutter) 0;display:grid;grid-template-columns:minmax(0,1fr);}
 .acc-hero-txt{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding-bottom:8px;}
@@ -1227,13 +1228,21 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
 .acc-hero-lede{display:none;margin:22px 0 0;max-width:33em;font-size:1.06rem;line-height:1.55;color:#DCE4FA;}
 .acc-adresse{width:100%;max-width:560px;margin:24px 0 0;}
 .acc-adresse label{display:block;margin:0 0 8px;font-size:.92rem;font-weight:600;color:inherit;}
-.acc-adresse-ligne{display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:18px;background:#fff;box-shadow:0 24px 60px -28px rgba(0,0,0,.55);}
+.acc-adresse-ligne{position:relative;display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:18px;background:#fff;box-shadow:0 24px 60px -28px rgba(0,0,0,.55);}
 .acc-adresse input{flex:1 1 auto;min-width:0;height:54px;padding:0 16px;border:0;border-radius:12px;background:transparent;color:#0E1A4F;font:inherit;font-size:1.04rem;}
 .acc-adresse input::placeholder{color:#7882A6;opacity:1;}
 .acc-adresse input:focus-visible{outline:2px solid #1C54CA!important;outline-offset:-2px;}
 .acc-adresse button{flex:0 0 auto;height:54px;padding:0 24px;border:0;border-radius:12px;background:#0E1A4F;color:#fff;font:inherit;font-weight:600;font-size:1.02rem;cursor:pointer;white-space:nowrap;transition:background .18s;}
 .acc-adresse button:hover{background:#1C54CA;}
 .acc-adresse button:active{transform:scale(.985);}
+.acc-sugg{position:absolute;z-index:6;left:0;right:0;top:60px;margin:0;padding:6px;list-style:none;border-top:1px solid #DAE2F2;border-radius:0 0 18px 18px;background:#fff;color:#0E1A4F;box-shadow:0 30px 60px -24px rgba(4,10,40,.7);max-height:330px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;text-align:left;}
+.acc-sugg[hidden]{display:none;}
+.acc-sugg li{display:flex;flex-direction:column;gap:1px;padding:9px 12px;border-radius:10px;cursor:pointer;}
+.acc-sugg li b{font-weight:600;font-size:1rem;line-height:1.3;}
+.acc-sugg li span{font-size:.86rem;line-height:1.3;color:#566089;}
+.acc-sugg li[aria-selected="true"]{background:#EDF1F9;}
+.acc-sugg li:active{background:#DCE6FF;}
+@media(max-width:959px){html.acc-saisie #stickybar,html.acc-saisie .sec-ouvrir{opacity:0!important;pointer-events:none!important;}}
 .acc-adresse-note{margin:12px 0 0;font-family:var(--font-note);font-style:italic;font-weight:300;font-size:.93rem;line-height:1.45;color:var(--night-muted);}
 .acc-hero-autre{margin:16px 0 0;font-size:.98rem;line-height:1.5;color:#DCE4FA;}
 .acc-hero-autre a{color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:var(--night-accent);text-underline-offset:5px;text-decoration-thickness:1.5px;white-space:nowrap;}
@@ -1247,6 +1256,7 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
 @media(min-width:560px){
   .acc-hero-lede{display:block;}
   .acc-adresse-ligne{flex-direction:row;}
+  .acc-sugg{top:calc(100% + 8px);border-top:0;border-radius:16px;box-shadow:0 30px 60px -24px rgba(4,10,40,.7),0 0 0 1px rgba(14,26,79,.08);max-height:330px;}
   .acc-titre-serif{font-size:clamp(4rem,10.4vw,5.6rem);}
   .acc-titre>.acc-titre-fort{font-size:clamp(1.5rem,3.9vw,2.1rem);}
 }
@@ -1500,8 +1510,9 @@ html[data-tone="dark"] #nav :focus-visible,#menu :focus-visible,#stickybar :focu
         <form class="acc-adresse" action="/estimer/#ee-form" method="get" data-adresse>
           <label for="acc-adresse-1">L’adresse de votre bien</label>
           <div class="acc-adresse-ligne">
-            <input id="acc-adresse-1" name="adresse" type="text" autocomplete="street-address" enterkeyhint="go" placeholder="30 rue Bannelier, Dijon">
+            <input id="acc-adresse-1" name="adresse" type="text" autocomplete="street-address" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="30 rue Bannelier, Dijon" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acc-sugg-1">
             <button type="submit">Estimer mon bien</button>
+            <ul class="acc-sugg" id="acc-sugg-1" role="listbox" aria-label="Adresses proposées" hidden></ul>
           </div>
           <p class="acc-adresse-note">Une fourchette de prix en deux minutes, calculée sur les ventes signées. Offert et sans engagement.</p>
         </form>
@@ -1750,8 +1761,9 @@ html[data-tone="dark"] #nav :focus-visible,#menu :focus-visible,#stickybar :focu
         <form class="acc-adresse" action="/estimer/#ee-form" method="get" data-adresse>
           <label for="acc-adresse-2">L’adresse de votre bien</label>
           <div class="acc-adresse-ligne">
-            <input id="acc-adresse-2" name="adresse" type="text" autocomplete="street-address" enterkeyhint="go" placeholder="30 rue Bannelier, Dijon">
+            <input id="acc-adresse-2" name="adresse" type="text" autocomplete="street-address" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="30 rue Bannelier, Dijon" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acc-sugg-2">
             <button type="submit">Estimer mon bien</button>
+            <ul class="acc-sugg" id="acc-sugg-2" role="listbox" aria-label="Adresses proposées" hidden></ul>
           </div>
         </form>
       </div>
@@ -2107,15 +2119,123 @@ updateTone();
 })();
 </script>
 <script id="accueil-js">
-/* Adresse saisie sur l'accueil : transmise à /estimer/ par la mémoire de l'onglet, jamais dans l'URL.
-   Sans mémoire disponible, le formulaire s'envoie normalement (?adresse=, que /estimer/ sait lire). */
+/* Adresse du bien sur l'accueil : les adresses sont proposées pendant la frappe (Base Adresse Nationale, service de
+   géocodage de l'IGN). L'adresse retenue part vers /estimer/ par la mémoire de l'onglet, jamais dans l'URL.
+   Sans mémoire disponible ou sans JavaScript, le formulaire s'envoie normalement (?adresse=, que /estimer/ sait lire). */
 (function(){
+  var SOURCES=['https://data.geopf.fr/geocodage/search','https://api-adresse.data.gouv.fr/search/'];
+  var ESC={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}, relie=false;
+  function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return ESC[c];});}
+  function propre(t){return String(t||'').replace(/\s+/g,' ').trim();}
+  function mots(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').split(/[^a-z0-9]+/).filter(function(m){return m&&!/^\d{5}$/.test(m);}).join(' ');}
+  function partir(texte,choix){
+    try{
+      if(texte)sessionStorage.setItem('se-adresse',texte); else sessionStorage.removeItem('se-adresse');
+      if(choix)sessionStorage.setItem('se-adresse-choix',JSON.stringify(choix)); else sessionStorage.removeItem('se-adresse-choix');
+    }catch(e){return false;}
+    location.href='/estimer/#ee-form'; return true;
+  }
+  function brancher(form){
+    var inp=form.elements.adresse, ul=form.querySelector('.acc-sugg');
+    if(!inp||!ul||!window.fetch)return;
+    var items=[], pour='', sel=-1, tmr=null, seq=0, ctl=null;
+    function fermer(){ul.hidden=true;sel=-1;inp.setAttribute('aria-expanded','false');inp.removeAttribute('aria-activedescendant');}
+    function marquer(k,suivre){
+      sel=k;
+      for(var i=0;i<ul.children.length;i++)ul.children[i].setAttribute('aria-selected',String(i===k));
+      inp.setAttribute('aria-activedescendant',ul.children[k].id);
+      if(suivre&&ul.children[k].scrollIntoView)ul.children[k].scrollIntoView({block:'nearest'});
+    }
+    /* Sur téléphone, le clavier prend la moitié de l'écran : on remonte la page juste ce qu'il faut pour que la liste
+       tienne au-dessus, sans cacher le libellé sous la barre du haut ; s'il manque encore de la place, la liste défile. */
+    function degager(){
+      var vv=window.visualViewport, boite=form.closest?form.closest('#hero'):null; ul.style.maxHeight='';
+      var r=ul.getBoundingClientRect();
+      // navigateur ancien : le premier écran coupe ce qui dépasse, la liste s'arrête donc à son bord et défile
+      if(boite&&window.getComputedStyle&&getComputedStyle(boite).overflowY!=='visible'){
+        var bord=boite.getBoundingClientRect().bottom-8;
+        if(r.bottom>bord){ul.style.maxHeight=Math.max(bord-r.top,148)+'px';r=ul.getBoundingClientRect();}
+      }
+      if(!vv)return;
+      var haut=vv.offsetTop||0, bas=haut+vv.height, manque=r.bottom+10-bas;
+      if(manque<=0)return;
+      var nav=document.getElementById('nav'), plancher=Math.max(haut,nav?nav.getBoundingClientRect().bottom:0)+10;
+      var dy=Math.max(0,Math.min(manque,form.getBoundingClientRect().top-plancher));
+      if(dy>2){try{window.scrollBy({top:dy,left:0,behavior:'smooth'});}catch(e){window.scrollBy(0,dy);}}
+      var place=bas-(r.top-dy)-10;
+      if(place<r.height)ul.style.maxHeight=Math.max(place,148)+'px';
+    }
+    function afficher(){
+      if(!items.length||document.activeElement!==inp){fermer();return;}
+      ul.innerHTML=items.map(function(it,k){
+        var lieu=propre((it.postcode||'')+' '+(it.city||'')), ctx=String(it.context||'').split(', '), dep=ctx.length>1?ctx[1]:'';
+        if(dep&&dep!==it.city)lieu+=(lieu?', ':'')+dep;
+        return '<li role="option" id="'+ul.id+'-'+k+'" aria-selected="false" data-k="'+k+'"><b>'+esc(it.name||it.label)+'</b><span>'+esc(lieu)+'</span></li>';
+      }).join('');
+      sel=-1; inp.removeAttribute('aria-activedescendant'); ul.hidden=false; ul.scrollTop=0; inp.setAttribute('aria-expanded','true');
+      degager();
+    }
+    function chercher(q){
+      var n=++seq; if(ctl)ctl.abort();
+      var qs='?q='+encodeURIComponent(q)+'&limit=5&autocomplete=1&lat=47.32&lon=5.04';
+      function essai(k){
+        var c=ctl=window.AbortController?new AbortController():null, t=c?setTimeout(function(){c.abort();},4000):0;
+        return fetch(SOURCES[k]+qs,c?{signal:c.signal}:{}).then(function(r){clearTimeout(t);if(!r.ok)throw 0;return r.json();},function(e){clearTimeout(t);throw e;})
+          .catch(function(e){ if(n===seq&&k+1<SOURCES.length)return essai(k+1); throw e; });
+      }
+      essai(0).then(function(d){
+        if(n!==seq)return;
+        items=((d&&d.features)||[]).map(function(f){var p=f.properties||{},g=(f.geometry||{}).coordinates||[];return {label:p.label,name:p.name,city:p.city,postcode:p.postcode,citycode:p.citycode,context:p.context,type:p.type,lon:g[0],lat:g[1]};})
+          .filter(function(it){return it.label&&typeof it.lat==='number'&&typeof it.lon==='number'&&isFinite(it.lat)&&isFinite(it.lon);});
+        pour=q; afficher();
+      }).catch(function(){ if(n!==seq)return; items=[]; pour=''; fermer(); });
+    }
+    function choisir(it){ inp.value=it.label; fermer(); if(!partir(it.label,it))form.submit(); }
+    inp.addEventListener('input',function(){
+      clearTimeout(tmr); var q=propre(inp.value);
+      if(q.length<3){seq++; if(ctl)ctl.abort(); items=[]; pour=''; fermer(); return;}
+      tmr=setTimeout(function(){chercher(q);},160);
+    });
+    inp.addEventListener('focus',function(){
+      document.documentElement.classList.add('acc-saisie');
+      if(!relie){relie=true; var l=document.createElement('link'); l.rel='preconnect'; l.href='https://data.geopf.fr'; l.crossOrigin='anonymous'; document.head.appendChild(l);}
+      var q=propre(inp.value);
+      if(q.length>=3){ if(items.length&&pour===q)afficher(); else chercher(q); }
+    });
+    inp.addEventListener('keydown',function(e){
+      var k=e.key;
+      if(k==='ArrowDown'||k==='ArrowUp'){
+        if(ul.hidden||!items.length)return;
+        e.preventDefault(); marquer(k==='ArrowDown'?(sel<items.length-1?sel+1:0):(sel>0?sel-1:items.length-1),true);
+      }
+      else if(k==='Enter'){ if(!ul.hidden&&sel>=0){e.preventDefault();choisir(items[sel]);} }
+      else if(k==='Escape'){ if(!ul.hidden){e.preventDefault();fermer();} }
+    });
+    ul.addEventListener('mousedown',function(e){e.preventDefault();});
+    ul.addEventListener('mousemove',function(e){
+      var li=e.target.closest?e.target.closest('li'):null, k=li?+li.getAttribute('data-k'):-1;
+      if(k>=0&&k!==sel&&ul.children[k])marquer(k,false);
+    });
+    ul.addEventListener('click',function(e){
+      var li=e.target.closest?e.target.closest('li'):null, it=li?items[+li.getAttribute('data-k')]:null;
+      if(it)choisir(it);
+    });
+    inp.addEventListener('blur',function(){setTimeout(function(){fermer();document.documentElement.classList.remove('acc-saisie');},160);});
+    if(window.visualViewport)window.visualViewport.addEventListener('resize',function(){ if(!ul.hidden)degager(); });
+    /* Bouton ou touche Entrée sans avoir choisi : on prend la proposition quand il n'y en a qu'une, ou quand l'une d'elles
+       est exactement ce qui est écrit. Sinon le texte part tel quel, et /estimer/ propose la liste. */
+    form.addEventListener('submit',function(e){
+      var v=propre(inp.value), choix=null;
+      if(v&&pour===v&&items.length){
+        if(items.length===1)choix=items[0];
+        else for(var i=0;i<items.length;i++){ if(mots(items[i].label)===mots(v)){choix=items[i];break;} }
+      }
+      if(partir(choix?choix.label:v,choix)){e.preventDefault();return;}
+      if(!v){e.preventDefault();location.href='/estimer/#ee-form';}
+    });
+  }
   var fs=document.querySelectorAll('form[data-adresse]');
-  for(var i=0;i<fs.length;i++){ fs[i].addEventListener('submit',function(e){
-    var v=(this.elements.adresse.value||'').replace(/\s+/g,' ').trim();
-    try{ if(v){sessionStorage.setItem('se-adresse',v);}else{sessionStorage.removeItem('se-adresse');} }catch(err){ if(v)return; }
-    e.preventDefault(); location.href='/estimer/#ee-form';
-  }); }
+  for(var i=0;i<fs.length;i++)brancher(fs[i]);
 })();
 </script>
 <script id="sortie-js">
