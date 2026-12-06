@@ -4,6 +4,23 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 
 const source = fs.readFileSync(new URL('../hero_pick.js', import.meta.url), 'utf8');
+const accueil = fs.readFileSync(new URL('../../../index.html', import.meta.url), 'utf8');
+
+test('accueil : le premier écran rend une image prioritaire et aucun lecteur vidéo', () => {
+  const hero = accueil.match(/<section\b(?=[^>]*\bid="hero")[^>]*>([\s\S]*?)<\/section>/i)?.[1];
+  assert.ok(hero, 'La section principale est absente du HTML initial');
+  assert.doesNotMatch(hero, /<(?:video|source|iframe)\b/i);
+  const image = hero.match(/<img\b[^>]*>/i)?.[0];
+  assert.ok(image, 'Le premier écran ne contient pas d’image');
+  assert.match(image, /\bsrc="\/assets\/dijon-eglise-saint-michel\.webp"/);
+  assert.match(image, /\bwidth="[1-9]\d*"/);
+  assert.match(image, /\bheight="[1-9]\d*"/);
+  assert.match(image, /\balt="[^"]+"/);
+  assert.match(image, /\bfetchpriority="high"/);
+  assert.doesNotMatch(image, /\bloading="lazy"/);
+  assert.match(hero, /href="\/estimation-immobiliere-dijon\/\?origine=%2F#formulaire">Demander mon avis de valeur\b/);
+  assert.match(hero, /href="\/estimer\/">Voir une fourchette en ligne\b/);
+});
 
 function navigateur({complete=false, desktop=false, saveData=false, reduced=false}={}) {
   const frames=[], events={}, attrs={}, loads=[];

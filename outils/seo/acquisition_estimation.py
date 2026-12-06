@@ -12,6 +12,18 @@ from urllib.parse import urlencode, urlsplit
 MARQUE = '<!-- acquisition-estimation -->'
 FIN = '<!-- /acquisition-estimation -->'
 STYLE_ID = 'acquisition-estimation-style'
+PRIX_DIJON = '/prix-immobilier-dijon/'
+VENTE_DIJON = '/vendre-bien-immobilier-dijon/'
+PARCOURS_VENDEUR = {
+    PRIX_DIJON: (
+        'Vous voulez connaître le prix de votre bien ?',
+        'Je compare les ventes proches et j’examine ce qui distingue votre logement. Vous recevez un avis écrit, offert et sans engagement.',
+    ),
+    VENTE_DIJON: (
+        'Commençons par le prix de votre bien.',
+        'Parlons de votre projet. Après la visite, vous recevez mon avis de valeur écrit, offert et sans engagement.',
+    ),
+}
 STYLE = '''<style id="acquisition-estimation-style">
 .acq-est{display:grid;gap:12px;margin:22px 0;padding:clamp(16px,2.3vw,26px);border:1px solid var(--line-strong,#d8d1c4);border-radius:var(--r-m,12px);background:var(--surface,#faf8f3);color:var(--ink,#29251e);text-align:left;max-width:760px;box-sizing:border-box}
 .acq-est.acq-est-main{margin:24px auto;width:calc(100% - 2 * var(--gutter,24px))}
@@ -115,19 +127,29 @@ def appliquer(s, chemin, root=None):
     corps = s[main.end():fin_main]
     intro = re.search(r'<p\b[^>]*class\s*=\s*[\"\'][^\"\']*\blede\b[^\"\']*[\"\'][^>]*>.*?</p>', corps, re.I | re.S)
     position = main.end() + intro.end() if intro else main.end()
-    nom = commune(s, chemin)
+    # La page vendeur couvre aussi la métropole et Beaune.
+    nom = '' if chemin == VENTE_DIJON else commune(s, chemin)
     titre = 'Votre bien à ' + nom + ' : parlons de sa valeur.' if nom else 'Vous avez un bien à faire estimer ?'
+    copie = 'Une estimation offerte et sans engagement, étudiée personnellement par Shawez Ali.'
+    texte_cta = 'Demander mon estimation à Shawez'
+    simulateur = ''
+    if chemin in PARCOURS_VENDEUR:
+        titre, copie = PARCOURS_VENDEUR[chemin]
+        texte_cta = 'Demander mon avis de valeur'
+        simulateur = '<a class="acq-est-call" href="/estimer/">Voir une fourchette en ligne</a>'
     params = {'commune': nom, 'origine': chemin} if nom else {'origine': chemin}
     href = '/estimation-immobiliere-dijon/?' + urlencode(params) + '#formulaire'
     classe = 'acq-est' + ('' if intro else ' acq-est-main')
     bloc = ('\n' + MARQUE + f'<aside class="{classe}" aria-label="Votre estimation avec Shawez">'
             f'<p class="acq-est-title">{html.escape(titre)}</p>'
-            '<p class="acq-est-copy">Une estimation offerte et sans engagement, étudiée personnellement par Shawez Ali.</p>'
+            f'<p class="acq-est-copy">{html.escape(copie)}</p>'
             '<div class="acq-est-actions">'
-            f'<a class="btn btn-primary" href="{html.escape(href, quote=True)}">Demander mon estimation à Shawez <span aria-hidden="true">→</span></a>'
+            f'<a class="btn btn-primary" href="{html.escape(href, quote=True)}">{texte_cta} <span aria-hidden="true">→</span></a>'
+            + simulateur +
             '<a class="acq-est-call" href="tel:+33767579228">Appeler le 07 67 57 92 28</a>'
             '</div></aside>' + FIN + '\n')
     s = s[:position] + bloc + s[position:]
     if f'id="{STYLE_ID}"' not in s:
         s = s.replace('</head>', STYLE + '\n</head>', 1)
     return s
+

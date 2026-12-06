@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-static>
+<html lang="fr" data-static data-tone="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1106,7 +1106,57 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
 </style>
 <style id="nav-location">@media(min-width:760px){#nav .brand{flex-shrink:0;}}@media(max-width:1439px){.nav-links{gap:16px;}}@media(max-width:1380px){.nav-links{display:none;} #burger{display:inline-flex;align-items:center;gap:8px;} .nav-cta .btn-primary{display:none;}}</style>
 <link rel="stylesheet" href="/assets/dijon-quartiers.css">
-<link rel="stylesheet" href="/assets/search-reponses.css"></head>
+<link rel="stylesheet" href="/assets/search-reponses.css"><style id="parcours-estimation-v1">
+.estimation-intro {
+  background: #283a2e;
+  color: #fffaf0;
+  padding: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 30px) 0 clamp(28px, 5vw, 58px);
+  margin-bottom: clamp(28px, 5vw, 66px);
+}
+.estimation-intro .label, .estimation-intro h1 em { color: #e7d5a9; }
+.estimation-intro h1 {
+  color: #fffaf0;
+  margin: 12px 0 0;
+  max-width: 22ch;
+  font-size: clamp(2.25rem, 5.5vw, 5rem);
+  line-height: 1.04;
+}
+.estimation-intro .lede {
+  color: #f3ebdc;
+  max-width: 58ch;
+  margin: 14px 0 0;
+}
+.estimation-intro .estimation-meta {
+  color: #f3ebdc;
+  max-width: 68ch;
+  margin: 12px 0 0;
+  font-size: .91rem;
+}
+.estimation-intro .estimation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 18px;
+}
+.estimation-intro .estimation-actions .btn-primary {
+  color: #202b22;
+  border-color: #d5c08b;
+  background: #d5c08b;
+}
+.estimation-intro .estimation-actions .btn-primary:hover { background: #f2dfac; }
+.estimation-intro .estimation-actions .link { color: #fffaf0; }
+.estimation-intro .estimation-actions a:focus-visible {
+  outline: 2px solid #fffaf0;
+  outline-offset: 4px;
+}
+#ee-form { scroll-margin-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 14px); }
+@media (max-width: 575px) {
+  .estimation-intro h1 { font-size: clamp(2rem, 8vw, 2.9rem); }
+  .estimation-intro .estimation-actions { align-items: start; flex-direction: column; }
+}
+</style>
+</head>
 <body data-route="/estimation">
 <header id="nav">
   <a class="brand" href="/" aria-label="Shawez Ali — accueil"><img class="lg-ink" src="/assets/logo-horiz-ink.webp" alt="Shawez Ali" width="1259" height="176" decoding="async"><img class="lg-ivory" src="/assets/logo-horiz-ivory.webp" alt="" width="1259" height="176" decoding="async" aria-hidden="true"></a>
@@ -1158,18 +1208,18 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
 
 <main id="main">
 <section class="route" data-route="/estimation" id="r-estimation">
-  <div class="page-head shell">
-    <p class="label">Estimation offerte</p>
-    <h1 class="display d-xl" style="margin-top:14px;max-width:16ch;">Estimation immobilière à Dijon et en Côte-d’Or&nbsp;: <em>combien vaut votre bien&nbsp;?</em></h1><!-- search-reponses --><div class="search-reponses"><div class="search-reponse"><p class="label">Estimation immobilière à Dijon</p><p>À Dijon, la médiane des ventes simples DVF de 2025 est de 2 750 €/m², appartements et maisons réunis ; les deux types séparés donnent 2 680 €/m² sur 2488 ventes d’appartements et 3 259 €/m² sur 381 ventes de maisons. Shawez Ali, agent immobilier chez GRAVELIN IMMO à Dijon, part de ces ventes et visite votre bien pour vous remettre un avis de valeur écrit, offert et sans engagement.</p></div><div class="search-reponse"><p class="label">Estimation d’une maison à Dijon</p><p>L’estimation d’une maison à Dijon est offerte et sans engagement. Shawez Ali, agent immobilier chez GRAVELIN IMMO à Dijon, visite la maison, examine le terrain, les travaux et le DPE puis remet un avis de valeur écrit ; le repère DVF communal de 2025 est de 3 259 €/m² sur 381 ventes de maisons.</p></div><div class="search-reponse"><p class="label">Combien vaut mon appartement à Dijon ?</p><p>Le repère communal est de 2 680 €/m² sur 2488 ventes d’appartements en 2025, et le prix de votre appartement dépend de son état, de l’étage, de la lumière et de la copropriété. Shawez Ali, agent immobilier chez GRAVELIN IMMO à Dijon, compare les ventes proches et les caractéristiques du logement dans un avis de valeur écrit offert.</p></div><div class="search-reponse"><p class="label">Une estimation immobilière en ligne est-elle fiable ?</p><p>Une estimation en ligne donne une fourchette indicative à partir des ventes DVF autour de l’adresse. Elle ne voit pas directement l’état, la lumière, la vue, les travaux ni les charges de copropriété ; une visite permet de préciser l’avis de valeur. Shawez Ali, agent immobilier chez GRAVELIN IMMO à Dijon, propose cette visite offerte et sans engagement.</p></div></div><!-- /search-reponses --><p class="lede">Une fourchette en ligne en 2 minutes, ou une estimation sur place, offerte et sans engagement. Dans les deux cas, votre prix s'appuie sur les ventes réellement signées autour de chez vous.</p>
-  </div>
-  <div class="est-band tone-dark" data-tone="dark"><div class="shell">
-    <div class="est-now" id="estimation-immediate">
-      <div><p class="label">Estimation par Shawez</p><h2>Un avis de valeur <em>pour votre bien.</em></h2><p>Indiquez la commune, le type de bien et vos coordonnées. Shawez vous répond personnellement pour étudier votre bien et préparer une estimation offerte, sans engagement.</p></div>
-      <a class="btn btn-primary btn-lg" href="#formulaire">Demander mon estimation offerte <span class="arw">→</span></a>
+  <div class="estimation-intro" id="estimation-immediate" data-tone="dark">
+    <div class="shell">
+      <p class="label">Avis de valeur offert et sans engagement</p>
+      <h1 class="display d-xl">Estimation immobilière à Dijon <em>et en Côte-d’Or</em></h1>
+      <p class="lede">Shawez visite votre bien, compare les ventes signées et vous remet un avis de valeur écrit.</p>
+      <div class="estimation-actions">
+        <a class="btn btn-primary" href="#formulaire">Demander mon avis de valeur <span class="arw" aria-hidden="true">→</span></a>
+        <a class="link" href="/estimer/">Voir une fourchette en ligne</a>
+      </div>
+      <p class="estimation-meta">Indiquez la commune, le type de bien et vos coordonnées. Shawez vous répond par e-mail ou par téléphone. Aucun compte à créer.</p>
     </div>
-  </div></div>
-  <div class="shell"><p class="est-or">Vous préférez commencer en ligne&nbsp;? <a class="link" href="/estimer/">Obtenir une première fourchette indicative →</a></p><p class="est-remise">Pas de compte à créer&nbsp;: votre demande arrive directement à Shawez, qui vous répond par e-mail ou par téléphone, puis vous envoie votre avis de valeur par e-mail après l'étude de votre bien.</p></div>
-  <!-- dijon-quartiers-pilier --><section class="shell dq dq-section" id="prix-reels" aria-labelledby="dvf-t"><p class="dq-kicker">Dijon · DVF 2025</p><h2 id="dvf-t">Ce qui s’est réellement vendu à Dijon.</h2><div class="dq-stats"><p><strong>2 750 €/m²</strong><span>Prix médian au m² · 2025</span></p><p><strong>2 869</strong><span>Ventes simples · 2025</span></p><p><strong>137 900 €</strong><span>Prix de vente médian · 2025</span></p></div><div class="dq-scroll" role="region" aria-label="Prix et évolution par type de logement" tabindex="0"><table><caption>Médianes DVF en euros par m². Évolution 2024–2025, à type de logement séparé.</caption><thead><tr><th scope="col">Logement</th><th scope="col">Ventes 2025</th><th scope="col">Médiane 2024</th><th scope="col">Médiane 2025</th><th scope="col">Évolution</th></tr></thead><tbody><tr><th scope="row">Appartements</th><td>2 488</td><td>2 553 €/m²</td><td>2 680 €/m²</td><td>+5,0 %</td></tr><tr><th scope="row">Maisons</th><td>381</td><td>3 262 €/m²</td><td>3 259 €/m²</td><td>-0,1 %</td></tr></tbody></table></div><p class="dq-note">Une évolution de médiane compare deux ensembles de ventes différents. Elle ne mesure pas la variation du prix du même bien. Moins de cinq ventes dans une période : aucune médiane ni évolution publiée.</p><div id="quartiers"><p class="dq-kicker">Votre quartier, ses ventes, son évolution</p><h2>Une estimation immobilière ancrée dans chaque quartier de Dijon.</h2><div class="dq-grid"><article class="dq-card"><h3>Fontaine d&#x27;Ouche - Faubourg Raines - Larrey - Motte Giron</h3><p class="dq-price">2 084 €/m²</p><p>274 ventes simples en 2025 · appartements et maisons réunis</p><a href="/estimation-immobiliere-dijon/fontaine-d-ouche-faubourg-raines-larrey-motte-giron/">Voir les ventes et l’évolution <span aria-hidden="true">→</span></a></article><article class="dq-card"><h3>Centre-Ville</h3><p class="dq-price">2 967 €/m²</p><p>592 ventes simples en 2025 · appartements et maisons réunis</p><a href="/estimation-immobiliere-dijon/centre-ville/">Voir les ventes et l’évolution <span aria-hidden="true">→</span></a></article><article class="dq-card"><h3>Grésilles</h3><p class="dq-price">2 246 €/m²</p><p>50 ventes simples en 2025 · appartements et maisons réunis</p><a href="/estimation-immobiliere-dijon/gresilles/">Voir les ventes et l’évolution <span aria-hidden="true">→</span></a></article><article class="dq-card"><h3>Montchapet</h3><p class="dq-price">2 831 €/m²</p><p>565 ventes simples en 2025 · appartements et maisons réunis</p><a href="/estimation-immobiliere-dijon/montchapet/">Voir les ventes et l’évolution <span aria-hidden="true">→</span></a></article><article class="dq-card"><h3>Université</h3><p class="dq-price">2 687 €/m²</p><p>288 ventes simples en 2025 · appartements et maisons réunis</p><a href="/estimation-immobiliere-dijon/universite/">Voir les ventes et l’évolution <span aria-hidden="true">→</span></a></article><article class="dq-card"><h3>Maladière - Drapeau - Clemenceau</h3><p class="dq-price">2 688 €/m²</p><p>271 ventes simples en 2025 · appartements et maisons réunis</p><a href="/estimation-immobiliere-dijon/maladiere-drapeau-clemenceau/">Voir les ventes et l’évolution <span aria-hidden="true">→</span></a></article><article class="dq-card"><h3>Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne</h3><p class="dq-price">2 588 €/m²</p><p>270 ventes simples en 2025 · appartements et maisons réunis</p><a href="/estimation-immobiliere-dijon/bourroches-port-du-canal-valendons-montagne-sainte-anne/">Voir les ventes et l’évolution <span aria-hidden="true">→</span></a></article><article class="dq-card"><h3>Varennes - Toison d&#x27;Or - Joffre</h3><p class="dq-price">2 965 €/m²</p><p>246 ventes simples en 2025 · appartements et maisons réunis</p><a href="/estimation-immobiliere-dijon/varennes-toison-d-or-joffre/">Voir les ventes et l’évolution <span aria-hidden="true">→</span></a></article><article class="dq-card"><h3>Chevreul - Parc</h3><p class="dq-price">2 704 €/m²</p><p>313 ventes simples en 2025 · appartements et maisons réunis</p><a href="/estimation-immobiliere-dijon/chevreul-parc/">Voir les ventes et l’évolution <span aria-hidden="true">→</span></a></article></div></div><p><a class="dq-button" href="/estimer/">Demander mon estimation offerte →</a></p><div class="dq-method"><p>Source : <a href="https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees">Demandes de valeurs foncières géolocalisées, DGFiP / Etalab</a>, Licence Ouverte 2.0. Millésimes 2023–2025 ; dernière vente du département : 2025-12-30. Données préparées le 2026-12-05.</p><ul><li>Ventes simples : un appartement ou une maison par mutation, avec dépendances éventuelles, sans local d’activité. Surface bâtie de 9 à 1 000 m² et prix au m² de 300 à 12 000 €, selon le filtre du jeu local.</li><li>Le prix médian partage les ventes en deux groupes de même taille. Le prix au m² médian est la médiane des prix au m² de chaque vente, pas le prix total divisé par la surface totale. Les maisons sont rapportées à leur surface bâtie, sans le terrain.</li><li>Rattachement spatial aux <a href="https://api-carto.dijon.fr/arcgis/rest/services/OPENDATA/opendata/FeatureServer/66">neuf conseils de quartier de Dijon Métropole</a>, contours collectés le 2026-11-18. Seules les ventes dont la commune DVF est Dijon et le quartier non ambigu sont rattachées. Aucun quartier déduit d’un rayon ou du nom d’une rue.</li><li>La base DVF est publiée avec retard. Ces chiffres décrivent la période indiquée, pas les prix d’aujourd’hui. L’état, l’étage, le DPE et les travaux ne sont pas détaillés ici : une visite reste nécessaire pour estimer votre logement.</li></ul></div></section><!-- /dijon-quartiers-pilier -->
+  </div>
   <div class="shell est-wrap" id="formulaire" style="scroll-margin-top:100px;padding-bottom:clamp(72px,10vw,136px);">
     <style id="est-form-v2">.step-n{margin:0 0 4px;}.est-remise{margin:calc(-1*clamp(10px,1.6vw,18px)) 0 clamp(20px,3vw,32px);max-width:68ch;color:var(--muted);font-size:.95rem;line-height:1.55;}.notice p{margin:0;}.notice-plus{margin-top:8px;}.notice-plus summary{cursor:pointer;color:var(--accent-text);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;width:max-content;list-style:none;}.notice-plus summary::-webkit-details-marker{display:none;}.notice-plus summary::after{content:" +";}.notice-plus[open] summary::after{content:" −";}.notice-plus[open] p{margin-top:8px;}.notice-plus summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}</style>
     <form class="form" id="est-form" novalidate>
@@ -1224,7 +1274,7 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
         <div class="field" style="gap:0;"><span class="msg" id="f-consent-msg">Cochez la case pour envoyer votre demande.</span></div>
         <label class="consent"><input type="checkbox" id="f-news"><span>Facultatif : j'accepte de recevoir par e-mail des conseils sur le marché immobilier de Dijon. Désinscription à tout moment.</span></label>
         <div class="notice"><p>Vos données servent uniquement à étudier votre bien et à vous répondre. Aucune revente, aucun démarchage.</p><details class="notice-plus"><summary>En savoir plus</summary><p><b>Notice d'information.</b> Responsable : Shawez Ali, agent commercial en immobilier exerçant pour GRAVELIN IMMO (30 rue Bannelier, 21000 Dijon). Finalité : étudier votre bien, établir et vous transmettre une estimation, vous répondre (mesures précontractuelles). Destinataires : Shawez Ali et GRAVELIN IMMO ; dans la version connectée, le prestataire d'estimation et l'outil de relation client de l'agence, nommés dans la <a class="link" href="/politique-de-confidentialite/">politique de confidentialité</a>. Conservation : trois ans après le dernier contact sans suite. Droits : accès, rectification, effacement, opposition, limitation, portabilité, à shawez@gravelin-immo.com ; réclamation possible auprès de la CNIL. Aucune revente, aucun démarchage à partir de ces données.</p></details></div>
-        <div class="form-nav"><button type="button" class="btn" data-prev>← Retour</button><button type="submit" class="btn btn-primary btn-lg">Envoyer ma demande d'estimation <span class="arw">→</span></button></div>
+        <div class="form-nav"><button type="button" class="btn" data-prev>← Retour</button><button type="submit" class="btn btn-primary btn-lg">Envoyer ma demande d’avis de valeur <span class="arw">→</span></button></div>
       </div>
       <div class="step" data-step="4" hidden>
         <div class="step-t"><p class="label step-n">Envoi de la demande</p><h2>Dernière étape : l'envoi.</h2><p>Vérifiez le récapitulatif, puis envoyez votre demande à Shawez par le canal de votre choix. Il vous répond personnellement.</p></div>
@@ -1263,10 +1313,12 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
       <div class="card"><p class="label">Vous achetez aussi ?</p><h3 class="t" style="font-size:1.3rem;">Combien pouvez-vous emprunter ?</h3><p class="small" style="margin:0;">Revenus, crédits en cours, apport, durée : le simulateur calcule votre budget d'achat en direct.</p><a class="link" href="/simulateur-pret-immobilier-dijon/">Calculer mon budget →</a></div>
     </aside>
   </div>
+  <!-- dijon-quartiers-pilier --><section class="shell dq dq-section" id="prix-reels" aria-labelledby="dvf-t"><p class="dq-kicker">Dijon · DVF 2025</p><h2 id="dvf-t">Ce qui s’est réellement vendu à Dijon.</h2><div class="dq-stats"><p><strong>2 750 €/m²</strong><span>Prix médian au m² · 2025</span></p><p><strong>2 869</strong><span>Ventes simples · 2025</span></p><p><strong>137 900 €</strong><span>Prix de vente médian · 2025</span></p></div><div class="dq-scroll" role="region" aria-label="Prix et évolution par type de logement" tabindex="0"><table><caption>Médianes DVF en euros par m². Évolution 2024–2025, à type de logement séparé.</caption><thead><tr><th scope="col">Logement</th><th scope="col">Ventes 2025</th><th scope="col">Médiane 2024</th><th scope="col">Médiane 2025</th><th scope="col">Évolution</th></tr></thead><tbody><tr><th scope="row">Appartements</th><td>2 488</td><td>2 553 €/m²</td><td>2 680 €/m²</td><td>+5,0 %</td></tr><tr><th scope="row">Maisons</th><td>381</td><td>3 262 €/m²</td><td>3 259 €/m²</td><td>-0,1 %</td></tr></tbody></table></div><p class="dq-note">Une évolution de médiane compare deux ensembles de ventes différents. Elle ne mesure pas la variation du prix du même bien. Moins de cinq ventes dans une période : aucune médiane ni évolution publiée.</p><div id="quartiers"><p class="dq-kicker">Votre quartier, ses ventes, son évolution</p><h2>Une estimation immobilière ancrée dans chaque quartier de Dijon.</h2><div class="dq-grid"><article class="dq-card"><h3>Fontaine d&#x27;Ouche - Faubourg Raines - Larrey - Motte Giron</h3><p class="dq-price">2 084 €/m²</p><p>274 ventes simples en 2025 · appartements et maisons réunis</p><a href="/estimation-immobiliere-dijon/fontaine-d-ouche-faubourg-raines-larrey-motte-giron/">Voir les ventes et l’évolution <span aria-hidden="true">→</span></a></article><article class="dq-card"><h3>Centre-Ville</h3><p class="dq-price">2 967 €/m²</p><p>592 ventes simples en 2025 · appartements et maisons réunis</p><a href="/estimation-immobiliere-dijon/centre-ville/">Voir les ventes et l’évolution <span aria-hidden="true">→</span></a></article><article class="dq-card"><h3>Grésilles</h3><p class="dq-price">2 246 €/m²</p><p>50 ventes simples en 2025 · appartements et maisons réunis</p><a href="/estimation-immobiliere-dijon/gresilles/">Voir les ventes et l’évolution <span aria-hidden="true">→</span></a></article><article class="dq-card"><h3>Montchapet</h3><p class="dq-price">2 831 €/m²</p><p>565 ventes simples en 2025 · appartements et maisons réunis</p><a href="/estimation-immobiliere-dijon/montchapet/">Voir les ventes et l’évolution <span aria-hidden="true">→</span></a></article><article class="dq-card"><h3>Université</h3><p class="dq-price">2 687 €/m²</p><p>288 ventes simples en 2025 · appartements et maisons réunis</p><a href="/estimation-immobiliere-dijon/universite/">Voir les ventes et l’évolution <span aria-hidden="true">→</span></a></article><article class="dq-card"><h3>Maladière - Drapeau - Clemenceau</h3><p class="dq-price">2 688 €/m²</p><p>271 ventes simples en 2025 · appartements et maisons réunis</p><a href="/estimation-immobiliere-dijon/maladiere-drapeau-clemenceau/">Voir les ventes et l’évolution <span aria-hidden="true">→</span></a></article><article class="dq-card"><h3>Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne</h3><p class="dq-price">2 588 €/m²</p><p>270 ventes simples en 2025 · appartements et maisons réunis</p><a href="/estimation-immobiliere-dijon/bourroches-port-du-canal-valendons-montagne-sainte-anne/">Voir les ventes et l’évolution <span aria-hidden="true">→</span></a></article><article class="dq-card"><h3>Varennes - Toison d&#x27;Or - Joffre</h3><p class="dq-price">2 965 €/m²</p><p>246 ventes simples en 2025 · appartements et maisons réunis</p><a href="/estimation-immobiliere-dijon/varennes-toison-d-or-joffre/">Voir les ventes et l’évolution <span aria-hidden="true">→</span></a></article><article class="dq-card"><h3>Chevreul - Parc</h3><p class="dq-price">2 704 €/m²</p><p>313 ventes simples en 2025 · appartements et maisons réunis</p><a href="/estimation-immobiliere-dijon/chevreul-parc/">Voir les ventes et l’évolution <span aria-hidden="true">→</span></a></article></div></div><p><a class="dq-button" href="#formulaire">Demander mon avis de valeur →</a></p><div class="dq-method"><p>Source : <a href="https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees">Demandes de valeurs foncières géolocalisées, DGFiP / Etalab</a>, Licence Ouverte 2.0. Millésimes 2023–2025 ; dernière vente du département : 2025-12-30. Données préparées le 2026-12-05.</p><ul><li>Ventes simples : un appartement ou une maison par mutation, avec dépendances éventuelles, sans local d’activité. Surface bâtie de 9 à 1 000 m² et prix au m² de 300 à 12 000 €, selon le filtre du jeu local.</li><li>Le prix médian partage les ventes en deux groupes de même taille. Le prix au m² médian est la médiane des prix au m² de chaque vente, pas le prix total divisé par la surface totale. Les maisons sont rapportées à leur surface bâtie, sans le terrain.</li><li>Rattachement spatial aux <a href="https://api-carto.dijon.fr/arcgis/rest/services/OPENDATA/opendata/FeatureServer/66">neuf conseils de quartier de Dijon Métropole</a>, contours collectés le 2026-11-18. Seules les ventes dont la commune DVF est Dijon et le quartier non ambigu sont rattachées. Aucun quartier déduit d’un rayon ou du nom d’une rue.</li><li>La base DVF est publiée avec retard. Ces chiffres décrivent la période indiquée, pas les prix d’aujourd’hui. L’état, l’étage, le DPE et les travaux ne sont pas détaillés ici : une visite reste nécessaire pour estimer votre logement.</li></ul></div></section><!-- /dijon-quartiers-pilier -->
+  <div class="shell"><!-- search-reponses-anchor --><!-- search-reponses --><div class="search-reponses"><div class="search-reponse"><p class="label">Estimation immobilière à Dijon</p><p>À Dijon, la médiane des ventes simples DVF de 2025 est de 2 750 €/m², appartements et maisons réunis ; les deux types séparés donnent 2 680 €/m² sur 2488 ventes d’appartements et 3 259 €/m² sur 381 ventes de maisons. Shawez Ali, agent immobilier chez GRAVELIN IMMO à Dijon, part de ces ventes et visite votre bien pour vous remettre un avis de valeur écrit, offert et sans engagement.</p></div><div class="search-reponse"><p class="label">Estimation d’une maison à Dijon</p><p>L’estimation d’une maison à Dijon est offerte et sans engagement. Shawez Ali, agent immobilier chez GRAVELIN IMMO à Dijon, visite la maison, examine le terrain, les travaux et le DPE puis remet un avis de valeur écrit ; le repère DVF communal de 2025 est de 3 259 €/m² sur 381 ventes de maisons.</p></div><div class="search-reponse"><p class="label">Combien vaut mon appartement à Dijon ?</p><p>Le repère communal est de 2 680 €/m² sur 2488 ventes d’appartements en 2025, et le prix de votre appartement dépend de son état, de l’étage, de la lumière et de la copropriété. Shawez Ali, agent immobilier chez GRAVELIN IMMO à Dijon, compare les ventes proches et les caractéristiques du logement dans un avis de valeur écrit offert.</p></div><div class="search-reponse"><p class="label">Une estimation immobilière en ligne est-elle fiable ?</p><p>Une estimation en ligne donne une fourchette indicative à partir des ventes DVF autour de l’adresse. Elle ne voit pas directement l’état, la lumière, la vue, les travaux ni les charges de copropriété ; une visite permet de préciser l’avis de valeur. Shawez Ali, agent immobilier chez GRAVELIN IMMO à Dijon, propose cette visite offerte et sans engagement.</p></div></div><!-- /search-reponses --></div>
   <section class="shell" aria-labelledby="estimation-secteurs-titre" style="padding-block:32px;">
     <p class="label">Votre secteur</p><h2 id="estimation-secteurs-titre">Un bien à Dijon ou ailleurs en Côte-d’Or&nbsp;?</h2>
     <p>Précisez sa commune dans votre demande. Les ventes du secteur donnent un premier repère&nbsp;; l’état, le terrain, la copropriété et les travaux permettent ensuite d’étudier votre bien.</p>
-    <div class="btn-row"><a class="link" href="/prix-immobilier-cote-d-or/">Consulter les prix par commune →</a><a class="link" href="/secteurs-dijon-nuits-saint-georges-beaune/">Voir les secteurs d’intervention →</a><a class="link" href="#formulaire">Demander mon estimation →</a></div>
+    <div class="btn-row"><a class="link" href="/prix-immobilier-cote-d-or/">Consulter les prix par commune →</a><a class="link" href="/secteurs-dijon-nuits-saint-georges-beaune/">Voir les secteurs d’intervention →</a><a class="link" href="#formulaire">Demander mon avis de valeur →</a></div>
   </section>
   <div class="shell texte" id="estimation-texte" style="padding-block:clamp(72px,10vw,136px);">
     <div class="sec-head"><p class="label rv">L'estimation, en détail</p><h2 class="display d-l rv" style="margin-top:14px;">Ce que vous apporte <em>votre avis de valeur.</em></h2></div>
@@ -1281,7 +1333,7 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
       <p>Vous recevez un avis de valeur écrit, avec les références qui l'appuient. Ce n'est pas une expertise judiciaire&nbsp;: c'est l'avis argumenté d'un professionnel du marché local, qui vous sert à fixer votre prix de mise en vente. Pour une succession ou une donation, il peut servir de base de discussion avec le notaire.</p>
       <p>L'estimation est offerte et ne vous engage à rien. Si vous décidez ensuite de vendre, nous parlerons du mandat exclusif. Sinon, l'avis de valeur vous reste, et vous pourrez me demander de le mettre à jour quand votre projet se précisera. Je suis agent commercial de l'agence GRAVELIN IMMO, et c'est moi qui fais votre estimation, du premier échange jusqu'au dossier.</p>
     </div>
-    <div class="btn-row rv" style="margin-top:32px;"><a class="btn btn-primary" href="/estimer/">Connaître le prix de mon bien <span class="arw">→</span></a><a class="btn" href="/contact/#rdv">Prendre rendez-vous</a></div>
+    <div class="btn-row rv" style="margin-top:32px;"><a class="btn btn-primary" href="/estimer/">Voir une fourchette en ligne <span class="arw">→</span></a><a class="btn" href="/contact/#rdv">Prendre rendez-vous</a></div>
   </div>
 </section>
 <!-- maillage --><nav class="shell maillage" aria-label="Pages liées" style="padding-block:clamp(32px,5vw,64px);"><p class="label">Pages liées</p><ul style="list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px;"><li><a class="link" href="/agent-immobilier-dijon/">Agent immobilier à Dijon</a></li><li><a class="link" href="/prix-immobilier-dijon/">Prix immobilier à Dijon</a></li><li><a class="link" href="/vendre-bien-immobilier-dijon/">Vendre un bien à Dijon</a></li><li><a class="link" href="/chateau-a-vendre-bourgogne/">Châteaux et biens de prestige</a></li><li><a class="link" href="/estimation-loyer-dijon/">Estimer le loyer</a></li></ul></nav><!-- /maillage -->
@@ -1625,25 +1677,67 @@ buildMap($('#map-home')); buildMap($('#map-page'));
     return ok; }
   $$('[data-next]',form).forEach(function(b){b.addEventListener('click',function(){ if(validate(cur))goStep(cur+1); });});
   $$('[data-prev]',form).forEach(function(b){b.addEventListener('click',function(){ goStep(Math.max(1,cur-1)); });});
-  form.addEventListener('submit',function(e){ e.preventDefault(); if(!validate(3))return; buildRecap(); goStep(4); if(window.SHAWEZ_LEAD_ENDPOINT){probeLead();} });
+  var envoiEnCours=false, demandeConfirmee=false;
+  var boutonEnvoi=form.querySelector('button[type="submit"]');
+  var boutonRetour=steps[3].querySelector('[data-prev]');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(cur!==3||envoiEnCours||demandeConfirmee||!validate(3))return;
+    buildRecap();
+    goStep(4);
+    if(!window.SHAWEZ_LEAD_ENDPOINT)return;
+    envoiEnCours=true;
+    boutonEnvoi.disabled=boutonRetour.disabled=true;
+    probeLead().finally(function(){
+      envoiEnCours=false;
+      boutonEnvoi.disabled=boutonRetour.disabled=demandeConfirmee;
+    });
+  });
   /* ---- envoi vers le point de collecte (prêt à connecter) ----
      window.SHAWEZ_LEAD_ENDPOINT = 'https://…/lead' ; contrat de champs : voir docs/integration.
-     États affichés honnêtement : envoi… / reçue (202 + référence) / échec (repli WhatsApp ou e-mail). */
+     États affichés honnêtement : envoi… / reçue (201 ou 202 + référence) / échec (repli WhatsApp ou e-mail). */
   function setState(cls,html){ var st=$('#est-state'); st.className='state show '+cls; st.innerHTML=html; }
   /* le Worker est-il là et configuré ? (GET sans aucune donnée) ; sinon, envoi par WhatsApp ou e-mail comme avant */
   function probeLead(){
     $('#send-row').hidden=true; $('#send-note').hidden=true; setState('','Préparation de l\'envoi…');
     var ctrl=('AbortController' in window)?new AbortController():null; var t=setTimeout(function(){if(ctrl)ctrl.abort();},5000);
-    fetch(window.SHAWEZ_LEAD_ENDPOINT,{method:'GET',cache:'no-store',signal:ctrl?ctrl.signal:undefined}).then(function(r){ clearTimeout(t); return r.ok?r.json():{}; }).catch(function(){ clearTimeout(t); return {}; })
-    .then(function(j){ if(j&&j.ready===true){ sendLead(); } else { var st=$('#est-state'); st.className='state'; st.innerHTML=''; $('#send-row').hidden=false; $('#send-note').hidden=false; } });
+    return fetch(window.SHAWEZ_LEAD_ENDPOINT,{method:'GET',cache:'no-store',signal:ctrl?ctrl.signal:undefined})
+    .then(function(r){ return r.ok?r.json():{}; })
+    .catch(function(){ return {}; })
+    .finally(function(){ clearTimeout(t); })
+    .then(function(j){
+      if(j&&j.ready===true)return sendLead();
+      var st=$('#est-state');
+      st.className='state'; st.innerHTML='';
+      $('#send-row').hidden=false; $('#send-note').hidden=false;
+    });
   }
   function surfaceOk(v){ v=Number(String(v||'').trim().replace(',','.')); return v>=5&&v<=2000?v:null; }
   function payload(){ return {type:state.type||'',commune:state.commune||'',surface:surfaceOk(state.surface),pieces:state.pieces||'',delai:state.delai||'',deja_en_agence:state.agence==='Oui'?true:state.agence==='Non'?false:null,message:state.message||'',prenom:state.prenom||'',nom:state.nom||'',email:(state.email||'').trim(),telephone:(state.tel||'').replace(/\s/g,''),creneau:state.creneau||'',consent_notice:!!$('#f-consent').checked,consent_newsletter:!!$('#f-news').checked,website:($('#f-website')||{}).value||'',source:'shawez-immo.com',attribution:attribution,page:location.pathname,ts:new Date().toISOString(),schema:'lead.v1'}; }
   function sendLead(){
     setState('','Envoi de votre demande…'); $('#send-row').hidden=true; $('#send-note').hidden=true;
     var ctrl=('AbortController' in window)?new AbortController():null; var t=setTimeout(function(){if(ctrl)ctrl.abort();},12000);
-    fetch(window.SHAWEZ_LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload()),signal:ctrl?ctrl.signal:undefined}).then(function(r){ clearTimeout(t); if(r.status===202||r.status===201||r.status===200){ return r.json().catch(function(){return {};}).then(function(j){ sess.del('est-draft'); try{if(window.oaiLead)window.oaiLead(j.reference);}catch(x){} setState('ok','<b>Demande reçue.</b> '+(j.reference?'Référence : '+echapper(j.reference)+'. ':'')+'Shawez la lit lui-même et vous répond par e-mail'+(state.tel?' ou par téléphone':'')+'. L\'estimation elle-même vous sera envoyée après l\'étude du bien.'); }); } throw new Error('http '+r.status); })
-    .catch(function(){ clearTimeout(t); setState('ko','<b>La transmission automatique n\'a pas abouti.</b> La confirmation de réception n\'est pas arrivée. Vous pouvez transmettre votre demande par WhatsApp ou par e-mail : tout est déjà prêt ci-dessous.'); $('#send-row').hidden=false; $('#send-note').hidden=false; });
+    return fetch(window.SHAWEZ_LEAD_ENDPOINT,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(payload()),signal:ctrl?ctrl.signal:undefined
+    }).then(function(r){
+      if(r.status!==201&&r.status!==202)throw new Error('http '+r.status);
+      return r.json();
+    }).then(function(j){
+      if(!j||typeof j.reference!=='string'||!/^E-[0-9]{8}-[A-F0-9]{6}$/.test(j.reference)){
+        throw new Error('reference_absente');
+      }
+      demandeConfirmee=true;
+      sess.del('est-draft');
+      try{if(window.oaiLead)window.oaiLead(j.reference);}catch(x){}
+      setState('ok','<b>Demande reçue.</b> Référence : '+echapper(j.reference)+
+        '. Shawez la lit lui-même et vous répond par e-mail'+(state.tel?' ou par téléphone':'')+
+        '. Vous recevrez l’estimation après l’étude du bien.');
+    }).catch(function(){
+      setState('ko','<b>La réception n’a pas pu être confirmée.</b> Si vous choisissez WhatsApp ou l’e-mail, précisez que vous avez déjà tenté le formulaire.');
+      $('#send-row').hidden=false;
+      $('#send-note').hidden=false;
+    }).finally(function(){ clearTimeout(t); });
   }
   function echapper(v){var el=document.createElement('span');el.textContent=String(v==null?'':v);return el.innerHTML;}
   function line(k,v){return v?'<div><span>'+echapper(k)+'</span><span>'+echapper(v)+'</span></div>':'';}

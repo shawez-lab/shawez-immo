@@ -91,6 +91,17 @@ def bloc_reponses(s, chemin, root):
     ) + '</div><!-- /search-reponses -->'
     if '/assets/search-reponses.css' not in s:
         s = s.replace('</head>', '<link rel="stylesheet" href="/assets/search-reponses.css"></head>', 1)
+    ancre = '<!-- search-reponses-anchor -->'
+    if ancre in s:
+        return s.replace(ancre, ancre + contenu, 1)
+    if chemin in ('/prix-immobilier-dijon/', '/vendre-bien-immobilier-dijon/'):
+        # Sur ces pages, la réponse éditoriale suit le choix du parcours vendeur.
+        fin_estimation = '<!-- /acquisition-estimation -->'
+        if fin_estimation in s:
+            return s.replace(fin_estimation, fin_estimation + contenu, 1)
+        s, count = re.subn(r'(<p\b[^>]*class="lede"[^>]*>.*?</p>)', lambda m: m[1] + contenu, s, count=1, flags=re.S)
+        if count:
+            return s
     return re.sub(r'(<h1\b[^>]*>.*?</h1>)', lambda m: m[1] + contenu, s, count=1, flags=re.S)
 
 
@@ -256,3 +267,4 @@ def tout(root):
             p.write_text(t)
             n += 1
     return n
+

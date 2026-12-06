@@ -13,6 +13,7 @@ import re
 import statistics
 import unicodedata
 from pathlib import Path
+from urllib.parse import urlencode
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE = 'https://shawez-immo.com'
@@ -176,10 +177,17 @@ def methode(meta):
             '<li>La base DVF est publiée avec retard. Ces chiffres décrivent la période indiquée, pas les prix d’aujourd’hui. L’état, l’étage, le DPE et les travaux ne sont pas détaillés ici : une visite reste nécessaire pour estimer votre logement.</li></ul></div>')
 
 
-def cta():
+def lien_avis(origine):
+    """Lien HTML prérempli pour une page de marché située à Dijon."""
+    params = urlencode({'commune': 'Dijon', 'origine': origine})
+    return e(f'{PILIER}?{params}#formulaire')
+
+
+def cta(origine):
     return (f'<section class="dq-cta" aria-labelledby="dq-estimation"><div><p class="dq-kicker">Votre bien mérite son propre avis de valeur</p><h2 id="dq-estimation">Passons du quartier à votre logement.</h2>'
             '<p>Je suis Shawez Ali, agent immobilier à Dijon chez GRAVELIN IMMO. Nous regardons les ventes comparables, l’état du bien et votre projet pour établir un prix argumenté.</p>'
-            '<a class="dq-button" href="/estimer/">Demander mon estimation offerte →</a><p>Offerte et sans engagement · <a href="tel:+33767579228">07 67 57 92 28</a></p></div>'
+            f'<a class="dq-button" href="{lien_avis(origine)}">Demander mon avis de valeur →</a>'
+            '<p>Offert et sans engagement · <a href="/estimer/">Voir une fourchette en ligne</a> · <a href="tel:+33767579228">07 67 57 92 28</a></p></div>'
             f'<img src="{PHOTO}" width="190" height="225" alt="Shawez Ali, agent immobilier à Dijon" loading="lazy"></section>')
 
 
@@ -218,11 +226,11 @@ def page(q, quartiers, meta, an, root=ROOT):
 <main id="main" class="dq-shell"><ol class="dq-crumb" aria-label="Fil d’Ariane"><li><a href="/">Accueil</a> /</li><li><a href="{PILIER}">Estimation Dijon</a> /</li><li aria-current="page">{e(nom)}</li></ol>
 <section class="dq-hero"><p class="dq-kicker">Dijon · Ventes signées · DVF {an}</p><h1>Estimation immobilière<br>{e(nom)}<br>à Dijon.</h1>
 {passage(q, an)}
-<div class="dq-actions"><a class="dq-button" href="/estimer/">Obtenir mon estimation offerte →</a><a href="#ventes">Voir les ventes DVF</a></div>{bilan(q['ventes'], an)}<p class="dq-note">Appartements et maisons réunis. Un repère de marché, à préciser selon votre bien. Dernière vente du jeu départemental : {meta['derniere_vente']}.</p></section>
+<div class="dq-actions"><a class="dq-button" href="{lien_avis(url(q))}">Demander mon avis de valeur →</a><a href="#ventes">Voir les ventes DVF</a></div>{bilan(q['ventes'], an)}<p class="dq-note">Appartements et maisons réunis. Un repère de marché, à préciser selon votre bien. Dernière vente du jeu départemental : {meta['derniere_vente']}.</p></section>
 <section class="dq-section" id="evolution"><p class="dq-kicker">Comparer ce qui est comparable</p><h2>Appartements et maisons : deux lectures du quartier.</h2>{tableau(q['ventes'], an)}</section>
 <section class="dq-section" id="ventes"><p class="dq-kicker">Les ventes derrière les chiffres</p><h2>Des transactions signées, pas des prix d’annonce.</h2><div class="dq-scroll" role="region" aria-label="Exemples de ventes DVF" tabindex="0"><table><caption>Huit dernières ventes disponibles au plus, anonymisées et sans adresse. Prix signés tels que publiés dans DVF ; le détail des honoraires n’est pas connu.</caption><thead><tr><th scope="col">Mois</th><th scope="col">Type</th><th scope="col">Surface bâtie</th><th scope="col">Prix signé</th><th scope="col">Prix au m²</th></tr></thead><tbody>{lignes}</tbody></table></div></section>
 <section class="dq-section" id="methode"><p class="dq-kicker">Sources et périmètre</p><h2>Des chiffres que vous pouvez vérifier.</h2><p>Source : DVF, ventes simples géolocalisées rattachées au conseil de quartier officiel. Dernière vente du jeu départemental : {meta['derniere_vente']}. <a href="{PILIER}#prix-reels">Méthode complète, filtres, source et limites</a>. Ces ventes ne sont pas un relevé des prix d’annonce.</p></section>
-{cta()}<section class="dq-section"><h2>Vos questions sur l’estimation.</h2>{''.join(f'<h3>{e(a)}</h3><p>{e(b)}</p>' for a, b in faq)}</section>
+{cta(url(q))}<section class="dq-section"><h2>Vos questions sur l’estimation.</h2>{''.join(f'<h3>{e(a)}</h3><p>{e(b)}</p>' for a, b in faq)}</section>
 <section class="dq-section"><p class="dq-kicker">Dijon, quartier par quartier</p><h2>Regardez aussi les autres quartiers.</h2><a href="{PILIER}#quartiers">Toute l’estimation immobilière à Dijon</a>{autres(quartiers, q['slug'])}</section></main>
 <footer class="dq-shell dq-footer"><p>Shawez Ali · Agent immobilier · GRAVELIN IMMO · Dijon</p><nav aria-label="Pied de page"><a href="/honoraires/">Honoraires</a><a href="/mentions-legales/">Mentions légales</a><a href="/politique-de-confidentialite/">Confidentialité</a><a href="/plan-du-site/">Plan du site</a></nav></footer></body></html>
 '''
@@ -268,7 +276,8 @@ def mailler(root, quartiers, an):
             continue
         q = par_slug.get(cible)
         lien = f'<a href="{url(q)}">Les ventes DVF de {e(q["nom"])}</a> · ' if q else ''
-        contenu = f'<nav class="shell dq dq-section" aria-label="Prix et estimation à Dijon"><h2>Du conseil aux ventes réelles.</h2><p>{lien}<a href="{PILIER}#quartiers">Prix et évolution dans tous les quartiers de Dijon</a></p><a class="dq-button" href="/estimer/">Demander mon estimation offerte</a></nav>'
+        avis = lien_avis(f'/conseils-vendeurs/{article}/')
+        contenu = f'<nav class="shell dq dq-section" aria-label="Prix et estimation à Dijon"><h2>Du conseil aux ventes réelles.</h2><p>{lien}<a href="{PILIER}#quartiers">Prix et évolution dans tous les quartiers de Dijon</a></p><a class="dq-button" href="{avis}">Demander mon avis de valeur</a></nav>'
         ecrire(path, bloc(css(path.read_text()), 'dijon-quartiers-article', contenu))
     from search_quartiers import secteurs
     secteurs(root, quartiers, an)
@@ -341,7 +350,7 @@ def construire(root=ROOT):
         s = re.sub(r'(<details><summary>' + re.escape(question) + r'.*?</summary><div class="a"><p>).*?(</p>)', lambda m: m[1] + e(reponse) + m[2], s, count=1, flags=re.S)
     contenu = (f'<section class="shell dq dq-section" id="prix-reels" aria-labelledby="dvf-t"><p class="dq-kicker">Dijon · DVF {an}</p><h2 id="dvf-t">Ce qui s’est réellement vendu à Dijon.</h2>'
                + bilan(ville, an) + tableau(ville, an) + f'<div id="quartiers"><p class="dq-kicker">Votre quartier, ses ventes, son évolution</p><h2>Une estimation immobilière ancrée dans chaque quartier de Dijon.</h2>'
-               + cartes(quartiers, an) + '</div><p><a class="dq-button" href="/estimer/">Demander mon estimation offerte →</a></p>'
+               + cartes(quartiers, an) + '</div><p><a class="dq-button" href="#formulaire">Demander mon avis de valeur →</a></p>'
                + methode(meta) + '</section>')
     if '<!-- dijon-quartiers-pilier -->' in s:
         s = bloc(s, 'dijon-quartiers-pilier', contenu)
@@ -381,3 +390,4 @@ if __name__ == '__main__':
     args = ap.parse_args()
     m = construire(args.racine)
     print(f'{len(m["quartiers"])} quartiers · {m["donnees"]["ventes_dijon"]} ventes Dijon · référence {m["annee_reference"]}')
+
