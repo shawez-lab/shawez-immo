@@ -70,6 +70,27 @@ test('partout en France : Lyon, fourchette calculée sur les ventes de la commun
   await supprimer(page);
 });
 
+/* Estimation complète (06/12/2026) : dès que la fourchette s'affiche, le site en ligne fabrique le PDF (seconde requête,
+   /estimation/suite) et le range dans le dossier. On vérifie ici ce que les tests locaux ne peuvent pas dire : que la
+   fabrication tient dans le temps de calcul accordé par l'hébergeur. Adresse d'essai : aucun e-mail, aucune alerte. */
+test('estimation complète : le PDF est fabriqué en ligne et s\'ouvre', async ({ page }) => {
+  const debut = Date.now();
+  const { reponse } = await estimationComplete(page, { adresse: '30 rue Bannelier Dijon' }, { prenom: 'Essai', nom: 'Automatique' });
+  expect(reponse.statut).toBe(201);
+  expect(reponse.corps.resultat.fourchette).toBe(true);
+  const lien = page.locator('[data-test="pdf-lien"]');
+  await expect(lien, 'le lien « Ouvrir le PDF » sous le résultat').toBeVisible();
+  const r = await page.request.get(await lien.getAttribute('href'));
+  expect(r.status(), 'le PDF se télécharge').toBe(200);
+  expect(r.headers()['content-type']).toContain('application/pdf');
+  const corps = await r.body();
+  expect(corps.subarray(0, 5).toString('latin1')).toBe('%PDF-');
+  expect(corps.length, 'un PDF complet, polices et images comprises').toBeGreaterThan(150000);
+  console.log(`PDF en ligne : ${corps.length} octets, ${Math.round((Date.now() - debut) / 100) / 10} s après le début du parcours`);
+  await page.screenshot({ path: `captures/apercu-${test.info().project.name}-pdf.png`, fullPage: true });
+  await supprimer(page);
+});
+
 /* Étape 2 du système parfait, côté vendeur, sur la vraie base : créneaux de visite proposés après le résultat, frise des
    10 étapes dans l'espace. L'adresse d'essai (@test.invalid) ne déclenche aucune alerte ; le compte est supprimé à la fin
    (son journal et sa demande de visite partent avec lui). L'admin et le PDF sont vérifiés par la série locale. */

@@ -1,9 +1,12 @@
 /* Un site local pour les tests node : wrangler pages dev sur une base D1 locale neuve (dossier temporaire), et une
    fausse boîte d'envoi qui reçoit les e-mails à la place du service d'envoi. Rien ne touche la production.
-   Ports : EE_NODE_PORT (défaut 8893) pour le site, +1 pour la boîte. */
+   Ports : EE_NODE_PORT (défaut 8893) pour le site, +1 pour la boîte.
+   La vue du ciel (photo aérienne et parcelle de la couverture du PDF) est coupée : aucun réseau extérieur. Avec
+   variables.VUE_DU_CIEL = 'locale', la boîte répond à la place de l'IGN (photo d'exemple du dépôt, parcelle carrée autour
+   du point demandé). */
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,6 +20,16 @@ export async function demarrer({ port = Number(process.env.EE_NODE_PORT || 8893)
   const boite = [];
   const portBoite = port + 1;
   const srvBoite = createServer((req, res) => {
+    if (req.method === 'GET' && req.url.startsWith('/vue/photo')) {
+      res.writeHead(200, { 'Content-Type': 'image/jpeg' }); res.end(readFileSync(join(racine, 'outils/pdf/exemple-photos/vue-du-ciel.jpg'))); return;
+    }
+    if (req.method === 'GET' && req.url.startsWith('/vue/parcelle')) {
+      const [lon, lat] = JSON.parse(new URL(req.url, 'http://x').searchParams.get('geom')).coordinates, e = 0.00012;
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ type: 'FeatureCollection', features: [{ type: 'Feature', properties: { section: 'EW', numero: '0032', contenance: 1100, nom_com: 'Dijon' },
+        geometry: { type: 'MultiPolygon', coordinates: [[[[lon - e, lat - e], [lon + e, lat - e], [lon + e, lat + e], [lon - e, lat + e], [lon - e, lat - e]]]] } }] }));
+      return;
+    }
     let brut = '';
     req.on('data', (c) => { brut += c; });
     req.on('end', () => {
@@ -27,8 +40,9 @@ export async function demarrer({ port = Number(process.env.EE_NODE_PORT || 8893)
   await new Promise((ok) => srvBoite.listen(portBoite, '127.0.0.1', ok));
   const vars = {
     RESEND_API_KEY: 'local', RESEND_API_URL: `http://127.0.0.1:${portBoite}/emails`, ADMIN_EMAILS: 'shawez@gravelin-immo.com',
-    NOTIFY_EMAILS: 'shawez@gravelin-immo.com', PBKDF2_ITER: '10000', ...variables,
+    NOTIFY_EMAILS: 'shawez@gravelin-immo.com', PBKDF2_ITER: '10000', VUE_DU_CIEL: '0', ...variables,
   };
+  if (vars.VUE_DU_CIEL === 'locale') vars.VUE_DU_CIEL = `http://127.0.0.1:${portBoite}/vue`;
   const args = ['pages', 'dev', '.', '--port', String(port), '--ip', '127.0.0.1', '--compatibility-date=2025-09-01',
     '--d1', 'DB=f2650d3e-5a22-4532-873b-c1c69fab920f', '--persist-to', etat, '--log-level', 'error', '--inspector-port', String(port + 1100)];
   for (const [k, v] of Object.entries(vars)) args.push('--binding', `${k}=${v}`);

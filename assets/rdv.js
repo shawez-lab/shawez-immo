@@ -4,7 +4,10 @@
    (statut « Nouvelle », visite demandée sur ce créneau) avec l'alerte à Shawez. Aucun cookie, aucune donnée gardée
    dans le navigateur. Point de montage : <div data-rdv data-depuis="accueil"></div>.
    Fiche d'un bien à vendre : <div data-rdv data-depuis="bien" data-bien="<réf>" data-bien-titre="…"></div> → visite de ce
-   bien (pas d'adresse à demander), notée « Visite d'un bien à vendre » dans /admin/. */
+   bien (pas d'adresse à demander), notée « Visite d'un bien à vendre » dans /admin/.
+   Page /visite/ (lien « Choisir un créneau » du PDF d'estimation) : <div data-rdv data-dossier></div> avec ?c=<clé>&r=<référence>
+   (&h=<créneau touché dans le PDF>). Le vendeur est déjà connu : il choisit son créneau et confirme, rien à retaper ; la
+   visite est demandée sur son dossier. Sans clé valable, la page redevient le rendez-vous en 2 clics ordinaire. */
 (function () {
   'use strict';
   var TEL = '+33767579228', TEL_AFF = '07 67 57 92 28';
@@ -60,7 +63,15 @@
     var depuis = racine.getAttribute('data-depuis') || 'site';
     var bien = racine.getAttribute('data-bien') || '', bienTitre = racine.getAttribute('data-bien-titre') || '';
     var titre = racine.getAttribute('data-titre') || (bien ? 'Visitez ce bien <em>en 2 clics.</em>' : 'Prenez rendez-vous <em>en 2 clics.</em>');
-    var wa = bien ? 'https://wa.me/33767579228?text=' + encodeURIComponent('Bonjour Shawez, je souhaite visiter le bien réf. ' + bien + (bienTitre ? ' (' + bienTitre + ')' : '') + '.') : WA;
+    var dossier = null;
+    if (racine.hasAttribute('data-dossier')) {
+      try {
+        var q = new URLSearchParams(location.search), qc = q.get('c') || '', qr = q.get('r') || '';
+        if (/^[A-Za-z0-9-]{16,64}$/.test(qc) && qr && qr.length <= 40) dossier = { cle: qc, ref: qr, h: q.get('h') || '', prenom: '', visite: null, ouverte: true };
+      } catch (e) { /* vieux navigateur : rendez-vous ordinaire */ }
+    }
+    var wa = bien ? 'https://wa.me/33767579228?text=' + encodeURIComponent('Bonjour Shawez, je souhaite visiter le bien réf. ' + bien + (bienTitre ? ' (' + bienTitre + ')' : '') + '.')
+      : dossier ? 'https://wa.me/33767579228?text=' + encodeURIComponent('Bonjour Shawez, j\'ai reçu mon estimation ' + dossier.ref + ' et je souhaite fixer la visite.') : WA;
     var jours = null, agenda = 'non', jour = 0, choisi = null, envoi = false, fini = null, t0 = Date.now(), cle = uuid(), erreur = '';
     var champs = { prenom: '', telephone: '', adresse: '' };
     var id = 'rdvx-' + Math.random().toString(36).slice(2, 8);
@@ -75,7 +86,19 @@
         racine.innerHTML = h; var ok = racine.querySelector('.rdvx-ok'); if (ok && focus) { ok.setAttribute('tabindex', '-1'); ok.focus({ preventScroll: true }); try { ok.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { ok.scrollIntoView(); } }
         return;
       }
-      h += '<p class="rdvx-sub">' + (bien ? 'Shawez vous fait visiter ce bien. ' : 'Shawez passe voir votre bien : 45 minutes, offert et sans engagement. ') +
+      if (dossier && jours) {
+        var vd = dossier.visite;
+        if (vd && vd.etat === 'fixee' && vd.debut && new Date(vd.debut).getTime() > Date.now()) {
+          h += '<div class="rdvx-ok" role="status" data-test="rdv-fixee"><b>Votre visite est fixée : ' + esc(quand(vd.debut)) + '.</b><span>Pour la déplacer, appelez Shawez ou écrivez-lui : il vous répond lui-même.</span></div>' + alt();
+          racine.innerHTML = h; return;
+        }
+        if (!dossier.ouverte) {
+          h += '<p class="rdvx-sub"><b>Votre dossier a déjà avancé.</b> Pour un rendez-vous, appelez Shawez ou écrivez-lui : il vous répond lui-même.</p>' + alt();
+          racine.innerHTML = h; return;
+        }
+        if (vd && vd.etat === 'demandee' && vd.creneaux && vd.creneaux.length === 1) h += '<p class="rdvx-sub" data-test="rdv-demande"><b>Créneau déjà demandé : ' + esc(quand(vd.creneaux[0])) + '.</b> Shawez vous appelle pour le confirmer. Vous pouvez en choisir un autre ci-dessous.</p>';
+      }
+      h += '<p class="rdvx-sub">' + (dossier && dossier.prenom ? 'Bonjour ' + esc(dossier.prenom) + '. ' : '') + (bien ? 'Shawez vous fait visiter ce bien. ' : 'Shawez passe voir votre bien : 45 minutes, offert et sans engagement. ') +
         (agenda === 'relie' ? 'Les créneaux ci-dessous sont libres dans son agenda.' : 'Choisissez un créneau, il vous appelle pour le confirmer.') + '</p>';
       if (!jours) { h += '<div class="rdvx-load" role="status" aria-label="Chargement des créneaux"></div>'; racine.innerHTML = h; return; }
       if (!jours.length) { h += '<p class="rdvx-sub"><b>Aucun créneau en ligne pour le moment.</b> Appelez Shawez ou écrivez-lui : il vous propose une date.</p>' + alt(); racine.innerHTML = h; return; }
@@ -86,7 +109,14 @@
       h += '<div class="rdvx-hours" role="group" aria-label="Heure, ' + esc(j.libelle) + '">' + j.heures.map(function (x) {
         return '<button type="button" class="rdvx-h" data-h="' + esc(x.debut) + '" aria-pressed="' + (choisi === x.debut) + '">' + esc(x.h) + '</button>';
       }).join('') + '</div>';
-      if (choisi) {
+      if (choisi && dossier) {
+        h += '<form class="rdvx-form" novalidate>' +
+          '<p class="rdvx-choisi" id="' + id + '-c">Rendez-vous ' + esc(quand(choisi)) + '</p>' +
+          (erreur ? '<p class="rdvx-err" role="alert">' + esc(erreur) + '</p>' : '') +
+          '<div class="rdvx-go"><button type="submit" class="btn btn-primary btn-lg" data-test="rdv-confirmer"' + (envoi ? ' disabled' : '') + '>' + (envoi ? 'Envoi…' : 'Confirmer ce rendez-vous') + ' <span class="arw" aria-hidden="true">→</span></button></div>' +
+          '<p class="rdvx-note">Shawez vous appelle pour confirmer, au numéro donné avec votre estimation.</p>' +
+          '</form>';
+      } else if (choisi) {
         h += '<form class="rdvx-form" novalidate>' +
           '<p class="rdvx-choisi" id="' + id + '-c">' + (bien ? 'Visite ' : 'Rendez-vous ') + esc(quand(choisi)) + '</p>' +
           '<div class="rdvx-grid"><div><label for="' + id + '-p">Prénom</label><input type="text" id="' + id + '-p" name="prenom" autocomplete="given-name" required maxlength="80" value="' + esc(champs.prenom) + '"></div>' +
@@ -104,8 +134,20 @@
       if (focus) { var f = racine.querySelector(focus); if (f) f.focus({ preventScroll: focus.indexOf('-p') < 0 }); }
     }
     function charger() {
-      api('/creneaux').then(function (d) {
+      var appel = dossier ? api('/estimation/visite?cle=' + encodeURIComponent(dossier.cle) + '&reference=' + encodeURIComponent(dossier.ref)) : api('/creneaux');
+      appel.then(function (d) {
+        // lien incomplet ou dossier introuvable : le rendez-vous en 2 clics ordinaire
+        if (dossier && d._status !== 200) { dossier = null; charger(); return; }
         if (d._status !== 200 || !d.jours) { jours = []; } else { jours = d.jours; agenda = d.agenda || 'non'; }
+        if (dossier) {
+          dossier.prenom = d.prenom || ''; dossier.visite = d.visite || null; dossier.ouverte = d.ouverte !== false;
+          // le créneau touché dans le PDF est déjà choisi, s'il est encore libre
+          if (dossier.h) {
+            jours.forEach(function (j, k) { j.heures.forEach(function (x) { if (x.debut === dossier.h) { jour = k; choisi = x.debut; } }); });
+            if (!choisi && jours.length && dossier.ouverte) erreur = 'Ce créneau n\'est plus libre : choisissez-en un autre.';
+            dossier.h = '';
+          }
+        }
         dessiner();
       });
     }
@@ -118,12 +160,26 @@
       if (b.hasAttribute('data-h')) {
         lire(); erreur = '';
         var c = b.getAttribute('data-h'); choisi = choisi === c ? null : c;
-        dessiner(choisi ? '#' + id + '-p' : '[data-h="' + c + '"]');
+        dessiner(choisi ? (dossier ? '[data-test="rdv-confirmer"]' : '#' + id + '-p') : '[data-h="' + c + '"]');
         if (choisi) { var f = racine.querySelector('.rdvx-form'); if (f && f.scrollIntoView) f.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
       }
     });
     racine.addEventListener('submit', function (e) {
       e.preventDefault(); if (envoi || !choisi) return;
+      if (dossier) {
+        envoi = true; erreur = ''; dessiner();
+        api('/estimation/visite', { cle: dossier.cle, reference: dossier.ref, creneau: choisi }).then(function (d) {
+          envoi = false;
+          if (d._status === 201 || d._status === 200) { fini = { quand: quand(choisi), reference: dossier.ref }; dessiner(true); return; }
+          if (d.error === 'creneau_pris') { erreur = 'Ce créneau vient d\'être pris : choisissez-en un autre.'; choisi = null; jours = null; dessiner(); charger(); return; }
+          if (d.error === 'visite_fixee') erreur = 'Votre visite est déjà fixée. Pour la déplacer, appelez Shawez au ' + TEL_AFF + '.';
+          else if (d.error === 'visite_close') erreur = 'Votre dossier a déjà avancé. Appelez Shawez au ' + TEL_AFF + '.';
+          else if (d._status === 429) erreur = 'Trop d\'essais d\'un coup. Appelez Shawez au ' + TEL_AFF + '.';
+          else erreur = 'L\'envoi n\'a pas marché. Appelez Shawez au ' + TEL_AFF + ' ou écrivez-lui sur WhatsApp.';
+          dessiner();
+        });
+        return;
+      }
       lire();
       var p = racine.querySelector('[name="prenom"]'), t = racine.querySelector('[name="telephone"]'), a = racine.querySelector('[name="adresse"]');
       var chiffres = champs.telephone.replace(/\D/g, '');

@@ -1,257 +1,290 @@
 {
-  "genre": "estimation",
-  "reference": "E-20261206-EX4MPL",
-  "date": "2026-12-06",
-  "client": {
-    "civilite": "Mme",
-    "prenom": "Claire",
-    "nom": "Exemple"
-  },
-  "bien": {
-    "type": "appartement",
-    "adresse": "12 Rue de l'Exemple 21000 Dijon",
-    "code_postal": "21000",
-    "commune": "Dijon",
-    "surface": 74,
-    "pieces": 3,
-    "chambres": 2,
-    "etage": 2,
-    "etages_immeuble": 4,
-    "epoque": "Entre 1948 et 1974",
-    "etat": "À rafraîchir",
-    "atouts": [
-      "Balcon",
-      "Cave",
-      "Place de parking"
-    ],
-    "delai": "Dans les 3 mois",
-    "prix_ideal": 215000
-  },
-  "estimation": {
-    "fourchette": true,
-    "bas": 172000,
-    "haut": 198000,
-    "prix_m2": 2498,
-    "m2_quartier": 2603,
-    "comparables": 40,
-    "rayon": 450,
-    "ajustements": [
-      {
-        "libelle": "État général",
-        "pct": -5
-      },
-      {
-        "libelle": "Époque de construction",
-        "pct": -3
-      },
-      {
-        "libelle": "Balcon",
-        "pct": 2
-      },
-      {
-        "libelle": "Place de parking",
-        "pct": 2
-      }
-    ]
-  },
-  "marche": {
-    "comparables": 40,
-    "rayon": 450,
-    "m2_median": 2603,
-    "m2_bas": 2290,
-    "m2_haut": 2910,
-    "annees": [
-      2023,
-      2024,
-      2025
-    ],
-    "donnees_du": "2025-12-30",
-    "points": [
-      1820,
-      1950,
-      2040,
-      2110,
-      2150,
-      2190,
-      2230,
-      2260,
-      2290,
-      2310,
-      2340,
-      2380,
-      2410,
-      2450,
-      2480,
-      2520,
-      2550,
-      2580,
-      2600,
-      2606,
-      2640,
-      2670,
-      2700,
-      2730,
-      2760,
-      2790,
-      2820,
-      2850,
-      2880,
-      2910,
-      2930,
-      2960,
-      3010,
-      3050,
-      3110,
-      3180,
-      3240,
-      3330,
-      3460,
-      3620
-    ],
-    "par_annee": [
-      {
-        "annee": 2023,
-        "ventes": 12,
-        "m2_median": 2540
-      },
-      {
-        "annee": 2024,
-        "ventes": 15,
-        "m2_median": 2610
-      },
-      {
-        "annee": 2025,
-        "ventes": 13,
-        "m2_median": 2650
-      }
-    ]
-  },
-  "ventes": [
-    {
-      "mois": "2025-11",
-      "voie": "Rue de l'Exemple",
-      "commune": "Dijon",
-      "surface": 71,
-      "pieces": 3,
-      "prix": 189000,
-      "prix_m2": 2662,
-      "distance": 60
-    },
-    {
-      "mois": "2025-09",
-      "voie": "Rue du Modèle",
-      "commune": "Dijon",
-      "surface": 78,
-      "pieces": 4,
-      "prix": 205000,
-      "prix_m2": 2628,
-      "distance": 140
-    },
-    {
-      "mois": "2025-06",
-      "voie": "Avenue de l'Essai",
-      "commune": "Dijon",
-      "surface": 69,
-      "pieces": 3,
-      "prix": 172500,
-      "prix_m2": 2500,
-      "distance": 210
-    },
-    {
-      "mois": "2025-04",
-      "voie": "Rue de l'Exemple",
-      "commune": "Dijon",
-      "surface": 80,
-      "pieces": 4,
-      "prix": 221000,
-      "prix_m2": 2763,
-      "distance": 90
-    },
-    {
-      "mois": "2025-02",
-      "voie": "Boulevard de la Démonstration",
-      "commune": "Dijon",
-      "surface": 66,
-      "pieces": 3,
-      "prix": 158000,
-      "prix_m2": 2394,
-      "distance": 320
-    },
-    {
-      "mois": "2024-12",
-      "voie": "Rue du Modèle",
-      "commune": "Dijon",
-      "surface": 75,
-      "pieces": 3,
-      "prix": 198000,
-      "prix_m2": 2640,
-      "distance": 180
-    },
-    {
-      "mois": "2024-10",
-      "voie": "Impasse du Spécimen",
-      "commune": "Dijon",
-      "surface": 72,
-      "pieces": 3,
-      "prix": 176000,
-      "prix_m2": 2444,
-      "distance": 260
-    },
-    {
-      "mois": "2024-07",
-      "voie": "Rue des Épreuves",
-      "commune": "Dijon",
-      "surface": 84,
-      "pieces": 4,
-      "prix": 236000,
-      "prix_m2": 2810,
-      "distance": 390
-    },
-    {
-      "mois": "2024-05",
-      "voie": "Avenue de l'Essai",
-      "commune": "Dijon",
-      "surface": 63,
-      "pieces": 2,
-      "prix": 149000,
-      "prix_m2": 2365,
-      "distance": 230
-    },
-    {
-      "mois": "2024-03",
-      "voie": "Rue de la Maquette",
-      "commune": "Dijon",
-      "surface": 77,
-      "pieces": 3,
-      "prix": 207500,
-      "prix_m2": 2695,
-      "distance": 410
-    },
-    {
-      "mois": "2023-11",
-      "voie": "Rue de l'Exemple",
-      "commune": "Dijon",
-      "surface": 70,
-      "pieces": 3,
-      "prix": 181000,
-      "prix_m2": 2586,
-      "distance": 40
-    },
-    {
-      "mois": "2023-09",
-      "voie": "Place du Gabarit",
-      "commune": "Dijon",
-      "surface": 88,
-      "pieces": 4,
-      "prix": 248000,
-      "prix_m2": 2818,
-      "distance": 440
-    }
+ "genre": "estimation",
+ "reference": "E-20261206-EX4MPL",
+ "date": "2026-12-06",
+ "client": {
+  "civilite": "Mme",
+  "prenom": "Claire",
+  "nom": "Exemple"
+ },
+ "bien": {
+  "type": "appartement",
+  "adresse": "30 Rue Bannelier 21000 Dijon",
+  "code_postal": "21000",
+  "commune": "Dijon",
+  "surface": 74,
+  "pieces": 3,
+  "chambres": 2,
+  "etage": 2,
+  "etages_immeuble": 4,
+  "epoque": "Entre 1948 et 1974",
+  "etat": "À rafraîchir",
+  "atouts": [
+   "Balcon",
+   "Cave",
+   "Place de parking"
   ],
-  "avis_google": {
-    "note": 5.0,
-    "nombre": 28,
-    "releve": "2026-11-27"
+  "delai": "Dans les 6 mois",
+  "prix_ideal": 215000,
+  "delai_cle": "6mois"
+ },
+ "estimation": {
+  "fourchette": true,
+  "bas": 172000,
+  "haut": 198000,
+  "prix_m2": 2498,
+  "m2_quartier": 2603,
+  "comparables": 40,
+  "rayon": 450,
+  "ajustements": [
+   {
+    "libelle": "État général",
+    "pct": -5
+   },
+   {
+    "libelle": "Époque de construction",
+    "pct": -3
+   },
+   {
+    "libelle": "Balcon",
+    "pct": 2
+   },
+   {
+    "libelle": "Place de parking",
+    "pct": 2
+   }
+  ]
+ },
+ "marche": {
+  "comparables": 40,
+  "rayon": 450,
+  "m2_median": 2603,
+  "m2_bas": 2290,
+  "m2_haut": 2910,
+  "annees": [
+   2023,
+   2024,
+   2025
+  ],
+  "donnees_du": "2025-12-30",
+  "points": [
+   1820,
+   1950,
+   2040,
+   2110,
+   2150,
+   2190,
+   2230,
+   2260,
+   2290,
+   2310,
+   2340,
+   2380,
+   2410,
+   2450,
+   2480,
+   2520,
+   2550,
+   2580,
+   2600,
+   2606,
+   2640,
+   2670,
+   2700,
+   2730,
+   2760,
+   2790,
+   2820,
+   2850,
+   2880,
+   2910,
+   2930,
+   2960,
+   3010,
+   3050,
+   3110,
+   3180,
+   3240,
+   3330,
+   3460,
+   3620
+  ],
+  "par_annee": [
+   {
+    "annee": 2023,
+    "ventes": 12,
+    "m2_median": 2540
+   },
+   {
+    "annee": 2024,
+    "ventes": 15,
+    "m2_median": 2610
+   },
+   {
+    "annee": 2025,
+    "ventes": 13,
+    "m2_median": 2650
+   }
+  ]
+ },
+ "ventes": [
+  {
+   "mois": "2025-11",
+   "voie": "Rue de l'Exemple",
+   "commune": "Dijon",
+   "surface": 71,
+   "pieces": 3,
+   "prix": 189000,
+   "prix_m2": 2662,
+   "distance": 60
   },
-  "fabrique_le": "2026-12-06T15:00:00Z"
+  {
+   "mois": "2025-09",
+   "voie": "Rue du Modèle",
+   "commune": "Dijon",
+   "surface": 78,
+   "pieces": 4,
+   "prix": 205000,
+   "prix_m2": 2628,
+   "distance": 140
+  },
+  {
+   "mois": "2025-06",
+   "voie": "Avenue de l'Essai",
+   "commune": "Dijon",
+   "surface": 69,
+   "pieces": 3,
+   "prix": 172500,
+   "prix_m2": 2500,
+   "distance": 210
+  },
+  {
+   "mois": "2025-04",
+   "voie": "Rue de l'Exemple",
+   "commune": "Dijon",
+   "surface": 80,
+   "pieces": 4,
+   "prix": 221000,
+   "prix_m2": 2763,
+   "distance": 90
+  },
+  {
+   "mois": "2025-02",
+   "voie": "Boulevard de la Démonstration",
+   "commune": "Dijon",
+   "surface": 66,
+   "pieces": 3,
+   "prix": 158000,
+   "prix_m2": 2394,
+   "distance": 320
+  },
+  {
+   "mois": "2024-12",
+   "voie": "Rue du Modèle",
+   "commune": "Dijon",
+   "surface": 75,
+   "pieces": 3,
+   "prix": 198000,
+   "prix_m2": 2640,
+   "distance": 180
+  },
+  {
+   "mois": "2024-10",
+   "voie": "Impasse du Spécimen",
+   "commune": "Dijon",
+   "surface": 72,
+   "pieces": 3,
+   "prix": 176000,
+   "prix_m2": 2444,
+   "distance": 260
+  },
+  {
+   "mois": "2024-07",
+   "voie": "Rue des Épreuves",
+   "commune": "Dijon",
+   "surface": 84,
+   "pieces": 4,
+   "prix": 236000,
+   "prix_m2": 2810,
+   "distance": 390
+  },
+  {
+   "mois": "2024-05",
+   "voie": "Avenue de l'Essai",
+   "commune": "Dijon",
+   "surface": 63,
+   "pieces": 2,
+   "prix": 149000,
+   "prix_m2": 2365,
+   "distance": 230
+  },
+  {
+   "mois": "2024-03",
+   "voie": "Rue de la Maquette",
+   "commune": "Dijon",
+   "surface": 77,
+   "pieces": 3,
+   "prix": 207500,
+   "prix_m2": 2695,
+   "distance": 410
+  },
+  {
+   "mois": "2023-11",
+   "voie": "Rue de l'Exemple",
+   "commune": "Dijon",
+   "surface": 70,
+   "pieces": 3,
+   "prix": 181000,
+   "prix_m2": 2586,
+   "distance": 40
+  },
+  {
+   "mois": "2023-09",
+   "voie": "Place du Gabarit",
+   "commune": "Dijon",
+   "surface": 88,
+   "pieces": 4,
+   "prix": 248000,
+   "prix_m2": 2818,
+   "distance": 440
+  }
+ ],
+ "avis_google": {
+  "note": 5.0,
+  "nombre": 28,
+  "releve": "2026-11-27",
+  "lien": "https://www.google.com/maps/search/?api=1&query=Shawez%20Ali&query_place_id=ChIJqQpGAKPcg6gRg_CLthoGaP8"
+ },
+ "fabrique_le": "2026-12-06T15:00:00Z",
+ "vue": {
+  "fichier": "exemple-photos/vue-du-ciel.jpg",
+  "donnees": "exemple-photos/vue-du-ciel.json"
+ },
+ "creneaux": [
+  {
+   "debut": "2026-12-08T09:00:00.000Z",
+   "jour": "mardi 8 décembre",
+   "heure": "10 h"
+  },
+  {
+   "debut": "2026-12-09T13:00:00.000Z",
+   "jour": "mercredi 9 décembre",
+   "heure": "14 h"
+  },
+  {
+   "debut": "2026-12-10T17:00:00.000Z",
+   "jour": "jeudi 10 décembre",
+   "heure": "18 h"
+  }
+ ],
+ "liens": {
+  "rdv": "https://shawez-immo.com/visite/?c=exemple-0000-0000-0000&r=E-20261206-EX4MPL"
+ },
+ "contenu": {
+  "acheteurs": {
+   "nombre": 3,
+   "releve": "2026-12-06",
+   "texte": "acheteurs inscrits dans mon fichier cherchent en ce moment un appartement dans votre secteur, avec un budget compatible avec votre fourchette."
+  }
+ }
 }

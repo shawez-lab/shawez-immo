@@ -10,10 +10,12 @@
    aucun cookie, aucun localStorage ni sessionStorage (journal : de-claude/metricool-test.md).
    Pages privées (/admin/, /mon-espace/) : AUCUNE balise (le lien de connexion ?lien= ne doit jamais partir chez Metricool).
    /estimer/ : balise chargée seulement si l'adresse n'a pas de paramètre (?adresse= = donnée personnelle).
+   /visite/ : de même (?c= et ?r= ouvrent le dossier du vendeur : ils ne partent jamais chez Metricool).
 4. Mesure des annonces ChatGPT (pixel OpenAI Ads) : <script src="/assets/oai-mesure.js" defer> avant </body> de toutes
    les pages publiques. Le script ne charge rien sans accord : bandeau montré seulement aux visiteurs venus d'une annonce
    ChatGPT (?oppref= ou utm_source=chatgpt|openai), SDK chargé seulement après « Accepter ». Jamais sur les pages
-   privées (retiré ici, et le script lui-même s'arrête sur /admin/, /mon-espace/, ?adresse= et ?lien=).
+   privées (retiré ici, et le script lui-même s'arrête sur /admin/, /mon-espace/, ?adresse= et ?lien=), ni sur /visite/
+   (son adresse porte la clé du dossier du vendeur ; le script s'y arrête aussi de lui-même).
 6. Couche de marque, en tout dernier (outils/marque.py) : couleurs et polices validées par Shawez le 02/12/2026.
    Une page ajoutée ou régénérée avec l'ancienne charte la reçoit ici, sans autre geste.
 """
@@ -39,7 +41,8 @@ CHAT = '<script src="/assets/chat/chat.js" defer></script>'
 PROVENANCE = '<script src="/assets/estimation-provenance.js" defer></script>'
 
 PRIVEES = ('admin/', 'mon-espace/')
-SANS_PARAM = ('estimer/',)
+SANS_PARAM = ('estimer/', 'visite/')
+SANS_ANNONCES = PRIVEES + ('visite/',)      # pas de mesure des annonces : pages privées, et page dont l'adresse porte une clé
 METRICOOL_SANS_PARAM = METRICOOL.replace('<script>', '<script>if(!location.search){', 1).replace('</script>', '}</script>', 1)
 
 def P(*a): return os.path.join(ROOT, *a)
@@ -147,7 +150,7 @@ def patch(s, f=''):
         i = s.rfind('</body>')
         if i >= 0:      # un fragment sans </body> n'est pas une page : on n'y touche pas
             s = s[:i] + (METRICOOL_SANS_PARAM if f.startswith(SANS_PARAM) else METRICOOL) + '\n' + s[i:]
-    if f.startswith(PRIVEES):
+    if f.startswith(SANS_ANNONCES):
         s = s.replace(OAI + '\n', '').replace(OAI, '')
     elif OAI not in s:
         i = s.rfind('</body>')
@@ -165,7 +168,7 @@ def patch(s, f=''):
 
 def patch_provenance(s, f=''):
     """Conserve l'origine de campagne jusqu'au formulaire personnel d'estimation."""
-    if f.startswith(PRIVEES + ('estimer/', 'merci/')):
+    if f.startswith(PRIVEES + ('estimer/', 'merci/', 'visite/')):
         return s.replace(PROVENANCE + '\n', '').replace(PROVENANCE, '')
     if PROVENANCE not in s and re.search(r'''(?:href|action)=["']/estimation-immobiliere-dijon/''', s):
         i = s.rfind('</body>')

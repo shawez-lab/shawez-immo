@@ -5,11 +5,16 @@
      (--forcer : fabriquer un avis de valeur même s'il lui manque des comparables ou un prix)
 
    « donnees.json » : voir outils/pdf/LISEZ-MOI.md et les deux exemples (exemple-estimation.json, exemple-avis.json).
-   Les photos d'un avis de valeur sont des fichiers JPEG, donnés par leur chemin : "photos": [{ "fichier": "salon.jpg", "legende": "Le séjour" }]. */
+   Les photos d'un avis de valeur sont des fichiers JPEG, donnés par leur chemin : "photos": [{ "fichier": "salon.jpg", "legende": "Le séjour" }].
+   La vue du ciel de la couverture se donne de deux façons : "vue": { "lat": 47.32, "lon": 5.03 } (lue auprès de l'IGN au
+   moment de fabriquer le PDF), ou "vue": { "fichier": "vue-du-ciel.jpg", "donnees": "vue-du-ciel.json" } (les deux fichiers
+   écrits par outils/pdf/vue.mjs). */
 import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ouvrirGabarit, ecrirePdf } from '../../functions/_lib/pdf-estimation.js';
+import { ouvrirGabarit, ecrirePdf, REPERE_VUE } from '../../functions/_lib/pdf-estimation.js';
+import { vueDuCiel } from '../../functions/_lib/vue-du-ciel.js';
+import { CONTENU_PDF } from '../../functions/_lib/pdf-contenu.js';
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const [entree, sortie] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
@@ -34,6 +39,15 @@ if (donnees.genre === 'avis') {
 }
 const dossier = dirname(resolve(entree));
 donnees.photos = await Promise.all((donnees.photos || []).map(async (p) => ({ ...p, octets: new Uint8Array(await readFile(resolve(dossier, p.fichier))) })));
+if (donnees.vue && donnees.vue.fichier) {
+  const meta = donnees.vue.donnees ? JSON.parse(await readFile(resolve(dossier, donnees.vue.donnees), 'utf8')) : {};
+  donnees.vue = { ...meta, octets: new Uint8Array(await readFile(resolve(dossier, donnees.vue.fichier))) };
+} else if (donnees.vue && donnees.vue.lat && donnees.vue.lon) {
+  donnees.vue = await vueDuCiel(donnees.vue.lat, donnees.vue.lon, donnees.bien || {}, { ax: REPERE_VUE[0], ay: REPERE_VUE[1], attente: 15000 }).catch(() => null);
+  if (!donnees.vue) console.error('Vue du ciel introuvable : la couverture reste sans photo aérienne.');
+}
+// le contenu propre à Shawez (avis de sa fiche Google, message filmé, garantie) : le même que sur le site, sauf mention contraire
+donnees.contenu = { ...CONTENU_PDF, acheteurs: null, ...(donnees.contenu || {}) };
 const gabarit = ouvrirGabarit(new Uint8Array(await readFile(resolve(ici, '../../assets/pdf/gabarit.bin'))));
 const t0 = performance.now();
 const { octets, pages } = await ecrirePdf(gabarit, donnees);
