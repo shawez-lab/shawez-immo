@@ -10,8 +10,9 @@ une fois, et rangé dans un seul fichier que le site lit d'un trait.
   - logo GRAVELIN IMMO (assets/logo-gravelin-navy.webp) : sa transparence, colorée à la demande ;
   - couverture : fond nuit, halo ciel et portrait détouré de Shawez (une seule image, sans raccord) ;
   - portrait serré pour la page « Votre agent immobilier ».
+  - vignettes des films de biens (page « Votre bien, en film ») : une image par film, au format 9:16.
 
-À relancer quand une police, un logo ou le portrait change :  python3 outils/pdf/preparer.py
+À relancer quand une police, un logo, le portrait ou un film change :  python3 outils/pdf/preparer.py
 Dépendances : fontTools (avec brotli pour lire le woff2) et Pillow. Le résultat est versionné : le site n'a rien à installer.
 """
 import io
@@ -42,6 +43,20 @@ POLICES = [
     ('gras', 'instrument-sans.woff2', 700, 'InstrumentSans-Bold'),
     ('serif', 'instrument-serif-italic.woff2', None, 'InstrumentSerif-Italic'),
     ('note', 'montserrat-300-italic.woff2', None, 'Montserrat-LightItalic'),
+]
+
+
+# Les films montrés dans le PDF : ceux de la galerie de l'accueil, avec la même légende (jamais d'adresse ni de nom).
+# identifiant (le film est /<identifiant>.mp4), image source, part du haut à écarter (texte incrusté), légende.
+FILMS = [
+    ('v2', 'v2-poster.webp', 0, 'Maison contemporaine'),
+    ('v34', 'v34-poster.webp', 0, 'Maison en pierre avec piscine, près de Beaune'),
+    ('v7', 'v7-poster.webp', 0, 'Une maison de caractère, en pierre'),
+    ('v18', 'outils/pdf/sources/film-v18.jpg', 0.30, 'T3 avec balcon, cave et parking'),
+    ('v21', 'v21-poster.webp', 0, 'Appartement ancien, centre historique'),
+    ('v35', 'v35-poster.webp', 0, 'Un loft sous la charpente'),
+    ('v3', 'outils/pdf/sources/film-v3.jpg', 0, '42 m² esprit Bali, à Dijon'),
+    ('v38', 'v38-poster.webp', 0, 'Un château du XIXe siècle et son parc'),
 ]
 
 
@@ -246,10 +261,22 @@ def portrait():
     return Image.open(os.path.join(RACINE, 'assets', 'shawez-ali-costume-rose-detoure-1000.webp')).convert('RGBA')
 
 
-def jpeg(im, qualite):
+def jpeg(im, qualite, fin=True):
     t = io.BytesIO()
-    im.convert('RGB').save(t, 'JPEG', quality=qualite, subsampling=0, optimize=True, progressive=False)
+    im.convert('RGB').save(t, 'JPEG', quality=qualite, subsampling=0 if fin else 2, optimize=True, progressive=False)
     return t.getvalue()
+
+
+def vignette(source, haut, l=330, h=587):
+    """Image d'un film, recadrée en 9:16 ; « haut » = part du haut de l'image à écarter."""
+    im = Image.open(os.path.join(RACINE, source)).convert('RGB')
+    y0 = int(im.height * haut)
+    hh = im.height - y0
+    ll = int(hh * l / h)
+    if ll > im.width:
+        ll, hh = im.width, int(im.width * h / l)
+    x0 = (im.width - ll) // 2
+    return jpeg(im.crop((x0, y0, x0 + ll, y0 + hh)).resize((l, h), Image.LANCZOS), 76, fin=False), l, h
 
 
 def couverture():
@@ -328,6 +355,13 @@ def main():
     octets, l, h = gravelin()
     entete['images']['gravelin'] = {'l': l, 'h': h, 'bloc': ranger(octets), 'filtre': 'FlateDecode', 'masque': True}
     print('logo agence %d x %d, %.1f ko' % (l, h, len(octets) / 1024))
+
+    entete['films'] = []
+    for ident, source, haut, legende in FILMS:
+        octets, l, h = vignette(source, haut)
+        entete['images']['film_' + ident] = {'l': l, 'h': h, 'bloc': ranger(octets), 'filtre': 'DCTDecode'}
+        entete['films'].append({'id': ident, 'image': 'film_' + ident, 'legende': legende, 'lien': '/%s.mp4' % ident})
+    print('films : %d vignettes, %.0f ko' % (len(FILMS), sum(entete['images']['film_' + f[0]]['bloc'][1] for f in FILMS) / 1024))
 
     j = json.dumps(entete, separators=(',', ':'), ensure_ascii=True).encode('ascii')
     os.makedirs(os.path.dirname(SORTIE), exist_ok=True)

@@ -45,7 +45,7 @@ export function ouvrirGabarit(tampon) {
   }
   const images = {};
   for (const [cle, m] of Object.entries(entete.images)) images[cle] = { ...m, octets: bloc(m.bloc) };
-  return { polices, images, logo: { ...entete.logo, octets: bloc(entete.logo.bloc) } };
+  return { polices, images, films: entete.films || [], logo: { ...entete.logo, octets: bloc(entete.logo.bloc) } };
 }
 
 /* ---------------------------------------------------------------------------------------------------------------
@@ -276,19 +276,42 @@ class Document {
     return `${a(x + r)} ${a(y)} m ${a(x + w - r)} ${a(y)} l ${a(x + w - r + k)} ${a(y)} ${a(x + w)} ${a(y + r - k)} ${a(x + w)} ${a(y + r)} c ${a(x + w)} ${a(y + h - r)} l ${a(x + w)} ${a(y + h - r + k)} ${a(x + w - r + k)} ${a(y + h)} ${a(x + w - r)} ${a(y + h)} c ${a(x + r)} ${a(y + h)} l ${a(x + r - k)} ${a(y + h)} ${a(x)} ${a(y + h - r + k)} ${a(x)} ${a(y + h - r)} c ${a(x)} ${a(y + r)} l ${a(x)} ${a(y + r - k)} ${a(x + r - k)} ${a(y)} ${a(x + r)} ${a(y)} c h`;
   }
   arrondi(x, y, w, h, r, o = {}) {
-    this.p.ops.push((o.fond ? rgb(o.fond) + ' rg ' : '') + (o.bord ? `${rgb(o.bord)} RG ${n2(o.ep || 0.7)} w ` : '') + this.cheminArrondi(x, y, w, h, r) + (o.fond && o.bord ? ' B' : o.fond ? ' f' : ' S'));
+    this.p.ops.push((o.gs ? `/${o.gs} gs ` : '') + (o.fond ? rgb(o.fond) + ' rg ' : '') + (o.bord ? `${rgb(o.bord)} RG ${n2(o.ep || 0.7)} w ` : '') + this.cheminArrondi(x, y, w, h, r) + (o.fond && o.bord ? ' B' : o.fond ? ' f' : ' S') + (o.gs ? ' /Plein gs' : ''));
   }
   trait(x1, y1, x2, y2, o = {}) { this.p.ops.push(`${rgb(o.couleur || 'filet')} RG ${n2(o.ep || 0.7)} w ${o.pointille ? '[2 2.4] 0 d ' : ''}${n2(x1)} ${n2(y1)} m ${n2(x2)} ${n2(y2)} l S${o.pointille ? ' [] 0 d' : ''}`); }
   filet(y, o = {}) { this.trait(o.x1 == null ? MARGE : o.x1, y, o.x2 == null ? MARGE + UTILE : o.x2, y, o); }
   disque(cx, cy, r, o = {}) {
     const k = r * 0.5523, a = n2;
-    this.p.ops.push((o.opacite ? '/Voile gs ' : '') + (o.fond ? rgb(o.fond) + ' rg ' : '') + (o.bord ? `${rgb(o.bord)} RG ${n2(o.ep || 0.8)} w ` : '') +
-      `${a(cx + r)} ${a(cy)} m ${a(cx + r)} ${a(cy + k)} ${a(cx + k)} ${a(cy + r)} ${a(cx)} ${a(cy + r)} c ${a(cx - k)} ${a(cy + r)} ${a(cx - r)} ${a(cy + k)} ${a(cx - r)} ${a(cy)} c ${a(cx - r)} ${a(cy - k)} ${a(cx - k)} ${a(cy - r)} ${a(cx)} ${a(cy - r)} c ${a(cx + k)} ${a(cy - r)} ${a(cx + r)} ${a(cy - k)} ${a(cx + r)} ${a(cy)} c h ${o.fond && o.bord ? 'B' : o.fond ? 'f' : 'S'}` + (o.opacite ? ' /Plein gs' : ''));
+    const gs = o.gs || (o.opacite ? 'Voile' : '');
+    this.p.ops.push((gs ? `/${gs} gs ` : '') + (o.fond ? rgb(o.fond) + ' rg ' : '') + (o.bord ? `${rgb(o.bord)} RG ${n2(o.ep || 0.8)} w ` : '') +
+      `${a(cx + r)} ${a(cy)} m ${a(cx + r)} ${a(cy + k)} ${a(cx + k)} ${a(cy + r)} ${a(cx)} ${a(cy + r)} c ${a(cx - k)} ${a(cy + r)} ${a(cx - r)} ${a(cy + k)} ${a(cx - r)} ${a(cy)} c ${a(cx - r)} ${a(cy - k)} ${a(cx - k)} ${a(cy - r)} ${a(cx)} ${a(cy - r)} c ${a(cx + k)} ${a(cy - r)} ${a(cx + r)} ${a(cy - k)} ${a(cx + r)} ${a(cy)} c h ${o.fond && o.bord ? 'B' : o.fond ? 'f' : 'S'}` + (gs ? ' /Plein gs' : ''));
   }
   etoile(cx, cy, r, couleur = 'etoile') {
     let s = '';
     for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + (i * Math.PI) / 5, q = i % 2 ? r * 0.42 : r; s += `${n2(cx + q * Math.cos(a))} ${n2(cy + q * Math.sin(a))} ${i ? 'l' : 'm'} `; }
     this.p.ops.push(`${rgb(couleur)} rg ${s}h f`);
+  }
+  /* Contour fermé passant par des points [x, y]. gs : état graphique nommé (transparence), remis à « Plein » ensuite. */
+  polygone(points, o = {}) {
+    if (points.length < 3) return;
+    let s = '';
+    points.forEach((q, i) => { s += `${n2(q[0])} ${n2(q[1])} ${i ? 'l' : 'm'} `; });
+    this.p.ops.push((o.gs ? `/${o.gs} gs ` : '') + (o.fond ? rgb(o.fond) + ' rg ' : '') + (o.bord ? `${rgb(o.bord)} RG ${n2(o.ep || 0.8)} w 1 j ` : '') + s + 'h ' + (o.fond && o.bord ? 'B' : o.fond ? 'f' : 'S') + (o.bord ? ' 0 j' : '') + (o.gs ? ' /Plein gs' : ''));
+  }
+  /* Bouton de lecture : disque clair, triangle nuit. */
+  lecture(cx, cy, r) {
+    this.disque(cx, cy, r + 2.5, { fond: 'nuit', gs: 'Ombre' });
+    this.disque(cx, cy, r, { fond: 'blanc' });
+    const t = r * 0.44;
+    this.polygone([[cx - t * 0.72, cy + t], [cx - t * 0.72, cy - t], [cx + t * 1.1, cy]], { fond: 'nuit' });
+  }
+  /* Pastille cliquable : texte centré dans un arrondi. Rend sa largeur. */
+  bouton(s, x, y, o = {}) {
+    const taille = o.taille || 10.5, h = o.h || 34, t = fr(s), l = o.l || this.mesure(t, { police: 'demi', taille }) + (o.marge == null ? 36 : o.marge * 2);
+    this.arrondi(x, y, l, h, h / 2, o.contour ? { fond: o.fond || 'blanc', bord: o.contour, ep: 1 } : { fond: o.fond || 'nuit' });
+    this.texte(t, x + l / 2, y + h / 2 - taille * 0.34, { police: 'demi', taille, couleur: o.couleur || (o.contour ? 'nuit' : 'blanc'), centre: true });
+    if (o.lien) this.lien(x, y, l, h, o.lien);
+    return l;
   }
   coche(x, y, t, couleur = 'azur') { this.p.ops.push(`${rgb(couleur)} RG ${n2(t * 0.16)} w 1 J 1 j ${n2(x)} ${n2(y + t * 0.5)} m ${n2(x + t * 0.36)} ${n2(y + t * 0.14)} l ${n2(x + t)} ${n2(y + t * 0.86)} l S 0 J 0 j`); }
   image(nom, x, y, w, h, o = {}) {
@@ -405,6 +428,17 @@ function preparer(d) {
     strategie: d.strategie || [], photos: d.photos || [],
     conseiller: { nom: 'Shawez Ali', role: 'Agent immobilier', tel: '07 67 57 92 28', email: 'shawez@gravelin-immo.com', agence: 'GRAVELIN IMMO', adresse: '30 rue Bannelier, 21000 Dijon', site: 'shawez-immo.com', ...(d.conseiller || {}) },
     avisGoogle: d.avis_google || null,
+    // ce qui donne envie d'appeler : la vue du ciel de l'adresse, les créneaux libres, la réponse sur le délai de vente,
+    // et ce que seul l'agent peut fournir (avis de clients, message filmé, garantie, acheteurs en recherche)
+    vue: d.vue && d.vue.octets ? d.vue : null,
+    creneaux: Array.isArray(d.creneaux) ? d.creneaux.filter((k) => k && k.debut && k.jour && k.heure).slice(0, 3) : [],
+    delai: String(b.delai_cle || ''), contenu: d.contenu || {},
+  };
+  const tel = x.conseiller.tel.replace(/\D/g, '').slice(1), ref = x.reference ? ' ' + x.reference : '';
+  x.liens = {
+    tel: 'tel:+33' + tel,
+    whatsapp: `https://wa.me/33${tel}?text=${encodeURIComponent(x.avis ? `Bonjour Shawez, j'ai reçu mon avis de valeur${ref} et je souhaite en parler.` : `Bonjour Shawez, j'ai reçu mon estimation${ref} et je souhaite fixer la visite.`)}`,
+    rdv: (d.liens && d.liens.rdv) || `https://${x.conseiller.site}/visite/`,
   };
   x.nomClient = [x.client.civilite, x.client.prenom, x.client.nom].filter(Boolean).join(' ');
   x.resume = [b.surface ? b.surface + NB + 'm²' : '', b.pieces ? pluriel(b.pieces, 'pièce', 'pièces') : ''].filter(Boolean).join(', ');
@@ -426,9 +460,58 @@ function preparer(d) {
 /* ---------------------------------------------------------------------------------------------------------------
    Les pages
    --------------------------------------------------------------------------------------------------------------- */
+/* Le fondu de la vue du ciel dans la couverture : opacité de la photo, du haut vers le bas de l'image. Le haut reste
+   sombre sous les logos, le milieu est clair (c'est là que se pose le repère « Chez vous »), le bas se fond dans la nuit
+   sous le titre. Un seul masque, sans raccord visible avec le fond. */
+const FONDU_VUE = [[0, 0.40], [0.14, 0.44], [0.24, 0.50], [0.31, 0.68], [0.38, 0.90], [0.52, 0.93], [0.61, 0.84], [0.69, 0.54], [0.77, 0.26], [0.86, 0.08], [0.94, 0.02], [1, 0]];
+const REPERE_VUE = [0.5, 0.47];        // où l'adresse se place dans l'image (de 0 à 1 depuis le coin haut gauche)
+function masqueVue(n = 128) {
+  const o = new Uint8Array(n);
+  for (let i = 0; i < n; i++) {
+    const t = i / (n - 1); let k = 1;
+    while (k < FONDU_VUE.length - 1 && FONDU_VUE[k][0] < t) k++;
+    const [t0, a0] = FONDU_VUE[k - 1], [t1, a1] = FONDU_VUE[k];
+    o[i] = Math.round(255 * (a0 + ((a1 - a0) * (t - t0)) / (t1 - t0 || 1)));
+  }
+  return o;
+}
+function vueCouverture(D, x) {
+  const v = x.vue, h = (LARGEUR * v.h) / v.l, y0 = HAUTEUR - h;
+  D.p.ops.push(`q ${n2(LARGEUR)} 0 0 ${n2(h)} 0 ${n2(y0)} cm /Vue Do Q`);
+  const px = (u) => u * LARGEUR, py = (w) => y0 + (1 - w) * h;
+  const point = Array.isArray(v.point) ? v.point : REPERE_VUE;
+  let cx = px(point[0]), cy = py(point[1]), haut = null;
+  if (v.parcelle && Array.isArray(v.parcelle.anneaux)) {
+    D.p.ops.push(`q 0 ${n2(y0)} ${n2(LARGEUR)} ${n2(h)} re W n`);
+    let sx = 0, sy = 0, n = 0, top = -Infinity;
+    for (const a of v.parcelle.anneaux) {
+      const pts = a.map((q) => [px(q[0]), py(q[1])]);
+      D.polygone(pts, { fond: 'blanc', gs: 'Teinte' });
+      D.polygone(pts, { bord: 'ciel', ep: 5.5, gs: 'Halo' });
+      D.polygone(pts, { bord: 'blanc', ep: 1.5 });
+      for (const q of pts) { sx += q[0]; sy += q[1]; n++; top = Math.max(top, q[1]); }
+    }
+    D.p.ops.push('Q');
+    // l'étiquette se pose au-dessus de la parcelle, sans cacher le toit ; hors de la zone claire, elle revient à l'adresse
+    if (n && sx / n > 70 && sx / n < LARGEUR - 70 && top > y0 + h * 0.36 && top < y0 + h * 0.74) { cx = sx / n; cy = top; haut = top + 5; }
+  }
+  if (haut == null) {
+    D.disque(cx, cy, 7, { fond: 'nuit', gs: 'Ombre' });
+    D.disque(cx, cy, 5.2, { fond: 'blanc' });
+    D.disque(cx, cy, 2.5, { fond: 'azur' });
+    haut = cy + 12;
+  }
+  const t = fr('Chez vous'), lt = D.mesure(t, { police: 'demi', taille: 9.5 }) + 24;
+  D.polygone([[cx - 5.5, haut + 6], [cx + 5.5, haut + 6], [cx, haut]], { fond: 'blanc' });
+  D.arrondi(cx - lt / 2, haut + 5, lt, 21, 10.5, { fond: 'blanc' });
+  D.texte(t, cx, haut + 11.8, { police: 'demi', taille: 9.5, couleur: 'nuit', centre: true });
+  D.texte(fr(`Photo aérienne : ${v.source || 'IGN'}`), LARGEUR - MARGE, y0 + h * 0.345, { police: 'note', taille: 6.8, couleur: 'blanc', droite: true });
+}
+
 function couverture(D, x) {
   D.page('image');
   D.image('Couverture', 0, 0, LARGEUR, HAUTEUR);
+  if (x.vue) vueCouverture(D, x);
   const hl = D.logo(MARGE, HAUTEUR - 52 - 22, 158, 'blanc');
   D.agence(MARGE + UTILE - 104, HAUTEUR - 52 - 22 - 2, 104, true);
   void hl;
@@ -487,6 +570,8 @@ function pageBien(D, x) {
   add('Époque de construction', b.epoque);
   add('État général', b.etat);
   add(x.avis ? 'Équipements' : 'Atouts déclarés', (b.atouts || []).join(', '));
+  const cad = x.vue && x.vue.parcelle && x.vue.parcelle.section && x.vue.parcelle.numero ? x.vue.parcelle : null;
+  if (cad) add('Au cadastre', `Section ${cad.section}, parcelle ${cad.numero}${cad.contenance ? `, ${nombre(cad.contenance)} m²` : ''}`);
   for (const l of b.lignes || []) if (Array.isArray(l)) add(l[0], l[1]);
   if (!x.avis) { add('Votre projet de vente', b.delai); add('Le prix que vous avez en tête', b.prix_ideal ? euros(b.prix_ideal) : ''); }
   D.filet(D.y, { couleur: 'nuit', ep: 0.9 });
@@ -496,6 +581,14 @@ function pageBien(D, x) {
     D.texte(fr(k), MARGE, D.y - 19, { couleur: 'gris' });
     lv.forEach((t, i) => D.texte(t, MARGE + 190, D.y - 19 - i * 15, { police: 'demi', couleur: 'nuit' }));
     D.y -= h; D.filet(D.y);
+  }
+  if (x.vue) {
+    D.y -= 10;
+    const ecartTerrain = cad && cad.contenance && x.maison && b.terrain > 0 && Math.abs(cad.contenance - b.terrain) / b.terrain > 0.1;
+    D.note((cad ? 'Parcelle repérée à votre adresse sur le plan cadastral. ' : '') +
+      (ecartTerrain ? 'Sa surface diffère du terrain que vous m’avez décrit : votre propriété tient peut-être sur plusieurs parcelles, on le regarde ensemble. ' : cad ? 'Je vérifie ses limites avec vous sur place. ' : '') +
+      `Photo aérienne de la couverture : ${x.vue.source || 'IGN'}${cad ? ' ; parcelle : cadastre (DGFiP)' : ''}. ${x.vue.licence || 'Licence Ouverte 2.0'}.`);
+    D.y += 6;
   }
   D.y -= 26;
   if (x.notes) {
@@ -880,6 +973,7 @@ function pageSuite(D, x) {
     D.y = y0 - h - 6;
   });
   D.y -= 10;
+  if (blocCalendrier(D, x)) return;
   const t = `Cette estimation, vos documents et l’avancement de votre dossier vous attendent dans votre espace, sur ${x.conseiller.site}/mon-espace.`;
   const h = D.hauteur(t, { largeur: UTILE - 44, interligne: 16 }) + 30;
   D.place(h + 4);
@@ -915,6 +1009,15 @@ function pageAgent(D, x) {
   D.texte(c.email, xt, yc, { taille: 10.5, couleur: 'nuitTexte', lien: 'mailto:' + c.email });
   yc -= 16;
   D.texte(fr(`${c.agence}, ${c.adresse}`), xt, yc, { taille: 10.5, couleur: 'nuitTexte' });
+  // le message filmé de l'agent, quand il existe : un bouton de lecture dans la carte
+  const film = x.contenu.message_video;
+  if (film && film.lien) {
+    const tf = fr(`Mon message pour vous${film.duree ? `, ${film.duree}` : ''}`), lf = D.mesure(tf, { police: 'demi', taille: 10 }) + 52, yf = D.y - hc + 18;
+    D.arrondi(xt, yf, lf, 30, 15, { fond: 'blanc' });
+    D.polygone([[xt + 16, yf + 21], [xt + 16, yf + 9], [xt + 26, yf + 15]], { fond: 'nuit' });
+    D.texte(tf, xt + 36, yf + 11.4, { police: 'demi', taille: 10, couleur: 'nuit' });
+    D.lien(xt, yf, lf, 30, film.lien);
+  }
   D.y -= hc + 26;
 
   const commerce = x.sorte === 'commerce';
@@ -924,11 +1027,10 @@ function pageAgent(D, x) {
     commerce ? 'Vos chiffres ne partent qu’après un engagement de confidentialité signé par l’acheteur.' : 'Votre bien est filmé, photographié et vu du ciel par Robin et Jason, mon équipe.',
     'Après chaque visite, vous avez un compte rendu le soir même dans votre espace en ligne.',
   ];
-  D.puces(points, MARGE, UTILE - 40, { coche: true, interligne: 16, couleur: 'nuit' });
-  D.y -= 14;
+  if (!blocAvis(D, x)) { D.puces(points, MARGE, UTILE - 40, { coche: true, interligne: 16, couleur: 'nuit' }); D.y -= 14; }
   if (!x.avis) {
     const tb = fr('Choisir un créneau'), lb = D.mesure(tb, { police: 'demi', taille: 10.5 }) + 36, lt = UTILE - 48 - lb - 22;
-    const texte = `Offerte et sans engagement, trois quarts d’heure ${x.autre ? 'sur place' : 'chez vous'}, au moment qui vous arrange. Appelez-moi au ${c.tel}, ou choisissez un créneau dans votre espace.`;
+    const texte = `Offerte et sans engagement, trois quarts d’heure ${x.autre ? 'sur place' : 'chez vous'}, au moment qui vous arrange. Appelez-moi au ${c.tel}, ou choisissez votre créneau en ligne.`;
     const hv = D.hauteur(texte, { largeur: lt, taille: 10, interligne: 15 }) + 64;
     D.place(hv + 10);
     D.arrondi(MARGE, D.y - hv, UTILE, hv, 14, { fond: 'brume' });
@@ -936,7 +1038,7 @@ function pageAgent(D, x) {
     const xb = MARGE + UTILE - 24 - lb, yb = D.y - hv / 2 - 17;
     D.arrondi(xb, yb, lb, 34, 17, { fond: 'nuit' });
     D.texte(tb, xb + lb / 2, yb + 12.6, { police: 'demi', taille: 10.5, couleur: 'blanc', centre: true });
-    D.lien(xb, yb, lb, 34, `https://${c.site}/mon-espace/`);
+    D.lien(xb, yb, lb, 34, x.liens.rdv);
     const y0 = D.y; D.y -= 46;
     D.paragraphe(texte, { x: MARGE + 24, largeur: lt, taille: 10, interligne: 15, coule: false });
     D.y = y0;
@@ -953,6 +1055,300 @@ function pageAgent(D, x) {
 }
 
 /* ---------------------------------------------------------------------------------------------------------------
+   Les pages qui donnent envie d'appeler : la visite, les films, le suivi
+   --------------------------------------------------------------------------------------------------------------- */
+const REGARDE = (x) => (x.autre ? (AUTRES[x.sorte] || AUTRES.autre).visite : [
+  'La lumière, la vue et le plan, pièce par pièce.',
+  'L’état réel du bien et les travaux à prévoir.',
+  x.maison ? 'Le terrain, la toiture, la façade et les dépendances.' : 'L’immeuble, ses parties communes, les charges et les travaux votés.',
+  'Les documents utiles à la vente, des diagnostics à la taxe foncière.',
+  'Ce qui se vend autour de chez vous en ce moment, et à quel prix.',
+]);
+const avecCreneau = (lien, debut) => lien + (lien.includes('?') ? '&' : '?') + 'h=' + encodeURIComponent(debut);
+
+/* Juste après le prix : l'écart de la fourchette en euros, ce que la visite regarde, et de quoi la fixer d'un toucher. */
+function pageVisite(D, x) {
+  if (x.avis) return;
+  const c = x.conseiller, lieu = x.autre ? 'sur place' : 'chez vous';
+  const ecart = x.prix && x.haut > x.bas ? x.haut - x.bas : 0;
+  D.page(); D.entete();
+  D.rubrique('La visite d’estimation', ecart ? `Où se place votre ${x.nomBien} dans cette fourchette ?` : 'Le prix juste se décide sur place');
+  if (ecart) {
+    const hb = 146;
+    D.arrondi(MARGE, D.y - hb, UTILE, hb, 16, { fond: 'nuit' });
+    const le = D.texte(euros(ecart), MARGE + 26, D.y - 62, { police: 'gras', taille: 46, couleur: 'blanc', tnum: true });
+    D.texte(fr('d’écart'), MARGE + 26 + le + 12, D.y - 62, { police: 'serif', taille: 31, couleur: 'ciel' });
+    D.texte(fr('entre le bas et le haut de votre fourchette.'), MARGE + 26, D.y - 86, { taille: 12, couleur: 'nuitTexte' });
+    D.trait(MARGE + 26, D.y - 103, MARGE + UTILE - 26, D.y - 103, { couleur: 'nuitFilet', ep: 0.8 });
+    D.texte(fr(`Trois quarts d’heure ${lieu} suffisent pour savoir où vous êtes.`), MARGE + 26, D.y - 126, { police: 'demi', taille: 12.5, couleur: 'blanc' });
+    D.y -= hb + 28;
+  } else {
+    D.paragraphe(`Un chiffre sérieux demande de voir le bien. La visite est offerte et sans engagement : trois quarts d’heure ${lieu}, et votre avis de valeur écrit arrive dans les 24 heures.`, { largeur: 430, interligne: 16 });
+    D.y -= 22;
+  }
+  // à gauche, ce que la visite regarde ; à droite, les créneaux libres
+  const lg = 250, xd = MARGE + lg + 28, ld = UTILE - lg - 28, yTop = D.y, cr = x.creneaux;
+  D.texte(fr(ecart ? 'Ce que je regarde, et qui déplace le prix' : 'Ce que je regarde avec vous'), MARGE, D.y - 10, { police: 'demi', taille: 11.5, couleur: 'nuit' });
+  D.y -= 28;
+  D.puces(REGARDE(x), MARGE, lg, { coche: true, interligne: 15.5, coule: false });
+  const yGauche = D.y;
+  const hc = cr.length ? 62 + cr.length * 42 + 40 : 152;
+  D.arrondi(xd, yTop - hc, ld, hc, 16, { fond: 'brume' });
+  D.texte(fr(cr.length ? 'Mes prochains créneaux' : 'On fixe la visite ?'), xd + 20, yTop - 34, { police: 'serif', taille: 20, couleur: 'nuit' });
+  if (cr.length) {
+    D.texte(fr('Touchez celui qui vous arrange.'), xd + 20, yTop - 51, { taille: 9.4, couleur: 'gris' });
+    let yc = yTop - 62;
+    for (const k of cr) {
+      yc -= 42;
+      D.arrondi(xd + 14, yc, ld - 28, 35, 17.5, { fond: 'blanc', bord: 'filetFort', ep: 0.9 });
+      D.texte(fr(majuscule(k.jour)), xd + 32, yc + 12.6, { police: 'demi', taille: 10.5, couleur: 'nuit' });
+      D.texte(fr(k.heure), xd + ld - 32, yc + 12.6, { police: 'demi', taille: 10.5, couleur: 'azur', droite: true, tnum: true });
+      D.lien(xd + 14, yc, ld - 28, 35, avecCreneau(x.liens.rdv, k.debut));
+    }
+    D.texte(fr('Un autre moment ?'), xd + 20, yTop - hc + 17, { taille: 9.2, couleur: 'gris' });
+    D.texte(fr('Voir tous les créneaux'), xd + ld - 20, yTop - hc + 17, { police: 'demi', taille: 9.2, couleur: 'azur', droite: true, lien: x.liens.rdv });
+  } else {
+    D.y = yTop - 46;
+    D.paragraphe(`Offerte et sans engagement, au moment qui vous arrange. Vous choisissez le créneau, je vous appelle pour le confirmer.`, { x: xd + 20, largeur: ld - 40, taille: 9.6, interligne: 14.2, coule: false });
+    D.bouton('Choisir un créneau', xd + 20, yTop - hc + 18, { lien: x.liens.rdv });
+  }
+  D.y = Math.min(yGauche, yTop - hc) - 20;
+  // appeler ou écrire, d'un toucher
+  const lb = (UTILE - 12) / 2;
+  D.bouton(`Appeler le ${c.tel}`, MARGE, D.y - 40, { l: lb, h: 40, taille: 11.5, lien: x.liens.tel });
+  D.bouton('M’écrire sur WhatsApp', MARGE + lb + 12, D.y - 40, { l: lb, h: 40, taille: 11.5, contour: 'nuit', lien: x.liens.whatsapp });
+  D.y -= 40 + 14;
+  D.note('La visite est offerte et sans engagement.' + (cr.length ? ` Créneaux libres dans mon agenda le ${dateLongue(x.date)} : je vous appelle pour confirmer celui que vous choisissez.` : ''));
+  // les acheteurs qui cherchent ce bien en ce moment : seulement le vrai chiffre du fichier de l'agent, jamais zéro
+  const a = x.contenu.acheteurs;
+  if (a && a.nombre > 0 && a.texte) {
+    const lt = UTILE - 118, h = Math.max(64, D.hauteur(a.texte, { largeur: lt, taille: 11, interligne: 16 }) + (a.releve ? 44 : 30));
+    if (D.y - h - 18 >= BAS) {
+      D.y -= 18;
+      D.arrondi(MARGE, D.y - h, UTILE, h, 14, { fond: 'voileCiel' });
+      D.texte(String(a.nombre), MARGE + 46, D.y - h / 2 - 12, { police: 'gras', taille: 34, couleur: 'azur', centre: true, tnum: true });
+      const y0 = D.y; D.y -= 14;
+      D.paragraphe(a.texte, { x: MARGE + 96, largeur: lt, taille: 11, interligne: 16, couleur: 'nuit', coule: false });
+      if (a.releve) D.texte(fr(`Relevé dans mon fichier d’acheteurs le ${dateLongue(a.releve)}.`), MARGE + 96, D.y - 10, { police: 'note', taille: 8.4, couleur: 'gris' });
+      D.y = y0 - h;
+    }
+  }
+}
+
+/* Les films de biens du même genre : une image par film, qui ouvre le film d'un toucher. */
+const FILMS_DU_BIEN = { maison: ['v2', 'v34', 'v7'], appartement: ['v18', 'v21', 'v35'], studio: ['v3', 'v21', 'v35'], autre: ['v38', 'v2', 'v35'] };
+function filmsPour(G, x) {
+  if (x.sorte === 'commerce') return [];      // un fonds se vend dans la discrétion : ni film ni annonce à l'adresse
+  const genre = x.maison ? 'maison' : x.appart ? (x.bien.surface > 0 && x.bien.surface <= 45 ? 'studio' : 'appartement') : 'autre';
+  return FILMS_DU_BIEN[genre].map((id) => (G.films || []).find((f) => f.id === id)).filter((f) => f && G.images[f.image])
+    .map((f) => ({ ...f, ...G.images[f.image], res: 'Film' + f.id.replace(/\W/g, ''), lien: `https://${x.conseiller.site}${f.lien}` }));
+}
+function pageFilms(D, x) {
+  const films = x.films || [];
+  if (films.length < 2) return;
+  D.page(); D.entete();
+  D.rubrique('Votre bien, en film', x.maison ? 'Voilà ce que devient une maison comme la vôtre' : x.appart ? 'Voilà ce que devient un appartement comme le vôtre' : 'Chaque bien que je vends a son film');
+  D.paragraphe('Chaque bien que je vends a son film, tourné et monté par mon équipe. Touchez une image pour le regarder.', { largeur: 420 });
+  D.y -= 16;
+  const n = films.length, gout = 14, w = (UTILE - gout * (n - 1)) / n, h = Math.min(250, (w * 16) / 9);
+  films.forEach((f, i) => {
+    const xi = MARGE + i * (w + gout), yi = D.y - h, hi = (w * f.h) / f.l;
+    D.p.ops.push(`q ${D.cheminArrondi(xi, yi, w, h, 14)} W n ${n2(w)} 0 0 ${n2(hi)} ${n2(xi)} ${n2(yi - (hi - h) / 2)} cm /${f.res} Do Q`);
+    D.lecture(xi + w / 2, yi + h / 2, 18);
+    D.couper(fr(f.legende), { police: 'demi', taille: 10 }, w - 6).slice(0, 2).forEach((l, k) => D.texte(l, xi + 2, yi - 17 - k * 13, { police: 'demi', taille: 10, couleur: 'nuit' }));
+    D.lien(xi, yi - 34, w, h + 34, f.lien);
+  });
+  D.y -= h + 52;
+  // deux façons de vendre, côte à côte (le tableau de l'accueil du site)
+  const lignes = [
+    ['Les photos', 'Prises au téléphone.', 'Photos professionnelles, par Robin et Jason.'],
+    ['Le film', 'Pas de film, pas de vue du ciel.', x.appart ? 'Un film de visite, tourné et monté.' : 'Un film de visite monté, et le drone.'],
+    ['La diffusion', 'Une annonce sur un portail.', 'Leboncoin, SeLoger, Bien’ici, et mes réseaux : Instagram, TikTok, YouTube, LinkedIn.'],
+    ['Le prix', 'Fixé sans les ventes du quartier.', 'Fondé sur les ventes réellement signées.'],
+    ['Le suivi', 'Vous relancez pour avoir des nouvelles.', 'Un compte rendu le soir même, après chaque visite.'],
+  ];
+  const c0 = 82, c1 = (UTILE - c0) / 2 - 8, x1 = MARGE + c0, x2 = x1 + c1 + 4, c2 = UTILE - c0 - c1 - 4, st = { taille: 9.4, interligne: 13 };
+  const hauteurs = lignes.map((l) => Math.max(D.couper(fr(l[1]), st, c1 - 16).length, D.couper(fr(l[2]), { ...st, police: 'demi' }, c2 - 28).length) * 13 + 13);
+  const total = 30 + hauteurs.reduce((s, v) => s + v, 0) + 6;
+  if (D.y - total < BAS) return;
+  D.arrondi(x2, D.y - total, c2, total, 14, { fond: 'voileCiel' });
+  D.texte(fr('Une annonce classique'), x1, D.y - 19, { police: 'note', taille: 10, couleur: 'gris' });
+  D.texte(fr('Votre bien avec moi'), x2 + 14, D.y - 19, { police: 'demi', taille: 10.5, couleur: 'nuit' });
+  D.y -= 30;
+  lignes.forEach((l, i) => {
+    const hl = hauteurs[i];
+    D.trait(MARGE, D.y, x2 - 4, D.y, {}); D.trait(x2 + 14, D.y, x2 + c2 - 14, D.y, { couleur: 'filetFort' });
+    D.texte(fr(l[0]), MARGE, D.y - 17, { police: 'demi', taille: 9.4, couleur: 'nuit' });
+    D.couper(fr(l[1]), st, c1 - 16).forEach((s, k) => D.texte(s, x1, D.y - 17 - k * 13, { taille: 9.4, couleur: 'gris' }));
+    D.couper(fr(l[2]), { ...st, police: 'demi' }, c2 - 28).forEach((s, k) => D.texte(s, x2 + 14, D.y - 17 - k * 13, { police: 'demi', taille: 9.4, couleur: 'nuit' }));
+    D.y -= hl;
+  });
+  D.y -= 6;
+}
+
+/* L'espace du vendeur, tel qu'il s'affiche sur un téléphone pendant les visites : mêmes mots et même ordre que la page
+   /mon-espace/ (étape, prochaine étape, comptes rendus, documents). Les comptes rendus sont un exemple. */
+function ecranEspace(D, x, x0, yHaut, w) {
+  const h = w * 2.04, r = 26, m = 6, y0 = yHaut - h;
+  D.arrondi(x0 + 3, y0 - 5, w, h, r, { fond: 'nuit', gs: 'Ombre' });
+  D.arrondi(x0, y0, w, h, r, { fond: 'nuit' });
+  const xe = x0 + m, ye = y0 + m, we = w - 2 * m, he = h - 2 * m, xi = xe + 13, wi = we - 26;
+  D.arrondi(xe, ye, we, he, r - m, { fond: 'blanc' });
+  D.arrondi(x0 + w / 2 - 24, yHaut - m - 15, 48, 10, 5, { fond: 'nuit' });
+  D.p.ops.push(`q ${D.cheminArrondi(xe, ye, we, he, r - m)} W n`);
+  let y = yHaut - m - 40;
+  D.texte('ÉTAPE 7 SUR 10', xi, y, { police: 'demi', taille: 5.6, couleur: 'azur', esp: 0.5 });
+  y -= 17; D.texte('Visites', xi, y, { taille: 13.5, couleur: 'nuit' });
+  y -= 12;
+  const pas = wi / 10;
+  for (let i = 0; i < 10; i++) D.arrondi(xi + i * pas, y, pas - 2.6, 2.8, 1.4, { fond: i < 6 ? 'azurVif' : i === 6 ? 'nuit' : 'voile' });
+  y -= 13;
+  const carte = (titre, texte, o = {}) => {
+    const lignes = texte ? D.couper(fr(texte), { taille: 6.9 }, wi - 20) : [], hc = 14 + (titre ? 11 : 0) + lignes.length * 9.6;
+    D.arrondi(xi, y - hc, wi, hc, 7, { fond: o.fond || 'brume', bord: 'filet', ep: 0.6 });
+    let yy = y - 13.5;
+    if (titre) { D.texte(fr(titre), xi + 10, yy, { police: 'demi', taille: 7, couleur: 'nuit' }); yy -= 11; }
+    lignes.forEach((l, k) => D.texte(l, xi + 10, yy - k * 9.6, { taille: 6.9, couleur: 'texte' }));
+    y -= hc + 7;
+  };
+  const section = (titre, n) => {
+    y -= 7; D.trait(xi, y + 9, xi + wi, y + 9, { ep: 0.5 });
+    const l = D.texte(fr(titre), xi, y - 4, { police: 'demi', taille: 7.4, couleur: 'nuit' });
+    if (n) D.texte(String(n), xi + l + 5, y - 4, { police: 'demi', taille: 6.6, couleur: 'azur' });
+    y -= 14;
+  };
+  carte('Prochaine étape :', 'Après chaque visite, un compte rendu le soir même, ici.');
+  // deux visites d'exemple, datées des jours qui précèdent le document
+  const jour = (recul) => { const p = x.date.split('-').map(Number), d = new Date(Date.UTC(p[0], p[1] - 1, p[2] - recul)); if (d.getUTCDay() === 0) d.setUTCDate(d.getUTCDate() - 1); return `${['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'][d.getUTCDay()]} ${d.getUTCDate() === 1 ? '1er' : d.getUTCDate()} ${MOIS[d.getUTCMonth()]}`; };
+  section('Comptes rendus de visite', 2);
+  carte(`Visite du ${jour(1)}`, 'Couple avec deux enfants, déjà propriétaire. Ils ont aimé le séjour et la lumière. Ils reviennent samedi avec leurs parents.', { fond: 'blanc' });
+  carte(`Visite du ${jour(3)}`, 'Investisseur. Visite rapide : il compare avec deux autres biens et répond lundi.', { fond: 'blanc' });
+  section('Documents de votre vente');
+  for (const nom of ['Mandat', 'Diagnostics']) {
+    D.arrondi(xi, y - 22, wi, 22, 7, { fond: 'blanc', bord: 'filet', ep: 0.6 });
+    D.arrondi(xi + 6, y - 17, 18, 12, 3, { fond: 'voile' });
+    D.texte('PDF', xi + 15, y - 13.2, { police: 'demi', taille: 4.6, couleur: 'gris', centre: true });
+    D.texte(nom, xi + 30, y - 13.4, { police: 'demi', taille: 7, couleur: 'nuit' });
+    y -= 27;
+  }
+  D.p.ops.push('Q');
+  return h;
+}
+
+/* Ce que le vendeur suit lui-même, et les délais promis par écrit. */
+function pageSuivi(D, x) {
+  D.page(); D.entete();
+  D.rubrique('Votre vente, en direct', 'Vous suivez tout sur votre téléphone');
+  const wp = 176, yTop = D.y, xd = MARGE + wp + 38, ld = UTILE - wp - 38;
+  const hp = ecranEspace(D, x, MARGE + 4, yTop - 4, wp);
+  D.texte(fr('Votre espace en ligne, pendant les visites (exemple).'), MARGE + 4 + wp / 2, yTop - hp - 24, { police: 'note', taille: 8.2, couleur: 'gris', centre: true });
+  D.y = yTop - 2;
+  D.paragraphe('Chaque visite, chaque compte rendu, chaque offre et chaque document arrivent dans votre espace. Vous n’avez pas à me relancer pour savoir où en est votre vente.', { x: xd, largeur: ld, interligne: 16, coule: false });
+  D.y -= 20;
+  D.texte(fr('Ce que je vous promets, noir sur blanc'), xd, D.y - 10, { police: 'demi', taille: 11.5, couleur: 'nuit' });
+  D.y -= 24;
+  const commerce = x.sorte === 'commerce';
+  const promesses = [
+    ['Dans le quart d’heure', 'Je vous rappelle après votre demande, en journée. Sinon le lendemain à 9 h.'],
+    ['Sous 48 heures', `La visite d’estimation, ${x.autre ? 'sur place' : 'chez vous'}, si vous le souhaitez.`],
+    ['En 24 heures', 'Votre avis de valeur écrit, après la visite.'],
+    ['Le soir même', commerce ? 'Le compte rendu de chaque visite, dans votre espace.' : 'Le compte rendu de chaque visite d’acheteur, dans votre espace.'],
+  ];
+  for (const [quand, quoi] of promesses) {
+    D.filet(D.y, { x1: xd, x2: xd + ld, couleur: 'filetFort' });
+    D.texte(fr(quand), xd, D.y - 26, { police: 'serif', taille: 19, couleur: 'azur' });
+    const y0 = D.y; D.y -= 34;
+    D.paragraphe(quoi, { x: xd, largeur: ld, taille: 10, interligne: 14.6, coule: false });
+    D.y = Math.min(D.y, y0 - 62) - 6;
+  }
+  D.filet(D.y, { x1: xd, x2: xd + ld, couleur: 'filetFort' });
+  D.y -= 12;
+  D.note('Ces délais sont mesurés sur chaque dossier, du premier appel à la signature.', { x: xd, largeur: ld, coule: false });
+  D.y = Math.min(D.y, yTop - hp - 40) - 8;
+  // la garantie : seulement la phrase exacte donnée par l'agent, écrite aussi dans le mandat
+  const g = x.contenu.garantie;
+  if (g && g.texte) {
+    const h = D.hauteur(g.texte, { largeur: UTILE - 52, taille: 11.5, interligne: 17 }) + (g.titre ? 60 : 36);
+    if (D.y - h >= BAS) {
+      D.arrondi(MARGE, D.y - h, UTILE, h, 16, { fond: 'nuit' });
+      const y0 = D.y;
+      if (g.titre) { D.texte(fr(g.titre), MARGE + 26, D.y - 36, { police: 'serif', taille: 22, couleur: 'blanc' }); D.y -= 50; } else D.y -= 20;
+      D.paragraphe(g.texte, { x: MARGE + 26, largeur: UTILE - 52, taille: 11.5, interligne: 17, couleur: 'nuitTexte', coule: false });
+      D.y = y0 - h - 10;
+    }
+  }
+}
+
+/* Le calendrier de la vente, calculé depuis la réponse du vendeur sur son délai. Trois mois entre le compromis et l'acte :
+   c'est le délai d'usage (prêt de l'acheteur, formalités du notaire). Sans réponse ou sans projet, pas de calendrier. */
+function calendrier(x) {
+  const p = x.date.split('-').map(Number);
+  const mois = (k, annee) => { const d = new Date(Date.UTC(p[0], p[1] - 1 + k, 1)); return MOIS[d.getUTCMonth()] + (annee ? ' ' + d.getUTCFullYear() : ''); };
+  const usage = 'c’est le délai d’usage, le temps du prêt de l’acheteur et des formalités du notaire';
+  if (x.delai === '6mois') return {
+    titre: 'Votre calendrier, en partant de votre date',
+    texte: `Vous souhaitez vendre dans les 6 mois : l’acte se signe donc chez le notaire en ${mois(6, true)} au plus tard. Entre le compromis et l’acte, il faut compter environ trois mois, ${usage}. Votre acheteur doit donc être trouvé en ${mois(3)} au plus tard. Cela laisse trois mois pour préparer la vente, filmer et faire visiter.`,
+    jalons: [['Cette semaine', 'La visite d’estimation'], [`${majuscule(mois(3))} au plus tard`, 'Votre acheteur est trouvé, le compromis est signé'], [`${majuscule(mois(6, true))} au plus tard`, 'L’acte chez le notaire']],
+  };
+  if (x.delai === 'asap') return {
+    titre: 'Votre calendrier, si nous commençons cette semaine',
+    texte: `Vous souhaitez vendre dès que possible. La visite d’estimation peut se faire sous 48 heures, et votre avis de valeur écrit arrive 24 heures après. La mise en vente démarre dès votre accord. À partir du compromis, comptez environ trois mois jusqu’à l’acte, ${usage} : un compromis signé en ${mois(2)} donne un acte en ${mois(5)}.`,
+    jalons: [['Sous 48 heures', 'La visite d’estimation'], ['24 heures après', 'Votre avis de valeur écrit'], ['Dès votre accord', 'Photos, film et mise en vente'], ['Trois mois après le compromis', 'L’acte chez le notaire']],
+  };
+  if (x.delai === 'plus6mois') return {
+    titre: 'Votre calendrier : vous avez le temps, et c’est un atout',
+    texte: `Vous pensez vendre dans plus de 6 mois. Une vente préparée à l’avance se présente mieux : la visite d’estimation vous dit dès maintenant ce qui vaut la peine d’être fait d’ici là, et ce qui ne changera rien au prix. Le moment venu, comptez environ trois mois entre le compromis et l’acte, ${usage}.`,
+    jalons: [['Maintenant', 'La visite et l’avis de valeur'], ['D’ici la mise en vente', 'Ce qui vaut la peine d’être préparé'], ['Le moment venu', 'Photos, film et annonce'], ['Trois mois après le compromis', 'L’acte chez le notaire']],
+  };
+  return null;
+}
+function blocCalendrier(D, x) {
+  const cal = calendrier(x);
+  if (!cal) return false;
+  const n = cal.jalons.length, w = UTILE / n;
+  const hTexte = D.hauteur(cal.texte, { largeur: UTILE - 44, taille: 10, interligne: 15 });
+  const hJalons = Math.max(...cal.jalons.map((j) => D.couper(fr(j[1]), { taille: 8.8 }, w - 16).length)) * 11.6 + 40;
+  const h = 46 + hTexte + 16 + hJalons + 12;
+  if (D.y - h < BAS - 14) return false;
+  D.arrondi(MARGE, D.y - h, UTILE, h, 14, { fond: 'brume' });
+  D.texte(fr(cal.titre), MARGE + 22, D.y - 30, { police: 'serif', taille: 18, couleur: 'nuit' });
+  const y0 = D.y; D.y -= 44;
+  D.paragraphe(cal.texte, { x: MARGE + 22, largeur: UTILE - 44, taille: 10, interligne: 15, coule: false });
+  const yl = D.y - 22;
+  D.trait(MARGE + w / 2, yl, MARGE + UTILE - w / 2, yl, { couleur: 'filetFort', ep: 1.2 });
+  cal.jalons.forEach(([quand, quoi], i) => {
+    const cx = MARGE + w * (i + 0.5), dernier = i === n - 1;
+    D.disque(cx, yl, 5, dernier ? { fond: 'nuit' } : { fond: 'blanc', bord: 'azur', ep: 1.4 });
+    D.texte(fr(quand), cx, yl - 18, { police: 'demi', taille: 9, couleur: dernier ? 'nuit' : 'azur', centre: true });
+    D.couper(fr(quoi), { taille: 8.8 }, w - 16).forEach((l, k) => D.texte(l, cx, yl - 30 - k * 11.6, { taille: 8.8, couleur: 'gris', centre: true }));
+  });
+  D.y = y0 - h - 10;
+  return true;
+}
+
+/* Les avis de clients, mot pour mot : des extraits courts de la fiche Google de l'agent, donnés par lui. */
+function blocAvis(D, x) {
+  const g = x.avisGoogle, liste = (x.contenu.extraits || []).filter((e) => e && e.texte && e.prenom).slice(0, 3);
+  if (!liste.length) return false;
+  const n = liste.length, gout = 12, w = (UTILE - gout * (n - 1)) / n, st = { police: 'serif', taille: 13.5 };
+  const lignes = liste.map((e) => D.couper(fr(`« ${e.texte} »`), st, w - 32));
+  const h = Math.max(...lignes.map((l) => l.length)) * 17 + 62;
+  D.place(h + 40);
+  D.texte(fr('Ce que disent mes clients'), MARGE, D.y - 10, { police: 'demi', taille: 11.5, couleur: 'nuit' });
+  if (g && g.lien) D.texte(fr(`Lire les ${g.nombre} avis sur Google`), MARGE + UTILE, D.y - 10, { police: 'demi', taille: 9.4, couleur: 'azur', droite: true, lien: g.lien });
+  D.y -= 24;
+  liste.forEach((e, i) => {
+    const xi = MARGE + i * (w + gout);
+    D.arrondi(xi, D.y - h, w, h, 14, { fond: 'brume' });
+    for (let k = 0; k < 5; k++) D.etoile(xi + 21 + k * 11.5, D.y - 20, 4.6);
+    lignes[i].forEach((l, k) => D.texte(l, xi + 16, D.y - 44 - k * 17, { ...st, couleur: 'nuit' }));
+    D.texte(fr(`${e.prenom}, avis Google`), xi + 16, D.y - h + 15, { taille: 8.8, couleur: 'gris' });
+  });
+  D.y -= h + 22;
+  return true;
+}
+
+/* ---------------------------------------------------------------------------------------------------------------
    Assemblage du fichier
    --------------------------------------------------------------------------------------------------------------- */
 export async function ecrirePdf(G, donnees) {
@@ -965,6 +1361,13 @@ export async function ecrirePdf(G, donnees) {
     return dim ? { ...ph, octets: o, l: dim.l, h: dim.h, composantes: dim.composantes, res: 'Photo' + (i + 1) } : null;
   }).filter(Boolean).slice(0, 18);
 
+  // la vue du ciel de l'adresse : un JPEG, incorporé tel quel
+  if (x.vue) {
+    const o = x.vue.octets instanceof Uint8Array ? x.vue.octets : new Uint8Array(x.vue.octets), dim = dimensionsJpeg(o);
+    x.vue = dim && dim.l >= 300 && dim.h >= 120 ? { ...x.vue, octets: o, l: dim.l, h: dim.h, composantes: dim.composantes } : null;
+  }
+  x.films = filmsPour(G, x);
+
   couverture(D, x);
   pageBien(D, x);
   pagesPhotos(D, x);
@@ -972,6 +1375,9 @@ export async function ecrirePdf(G, donnees) {
   pageMarche(D, x);
   pageVentes(D, x);
   pagePrix(D, x);
+  pageVisite(D, x);
+  pageFilms(D, x);
+  pageSuivi(D, x);
   pageSuite(D, x);
   pageAgent(D, x);
 
@@ -981,8 +1387,11 @@ export async function ecrirePdf(G, donnees) {
     if (p.fond === 'image') return;
     D.p = p;
     D.filet(46);
-    D.texte(fr(`${x.conseiller.nom}, agent immobilier, ${x.conseiller.tel}`), MARGE, 30, { taille: 8.2, couleur: 'grisClair' });
-    D.texte(fr(`${x.titre}${x.reference ? ' ' + x.reference : ''}, page ${i + 1} sur ${total}`), MARGE + UTILE, 30, { taille: 8.2, couleur: 'grisClair', droite: true, tnum: true });
+    // sur chaque page : appeler, écrire ou choisir un créneau, d'un toucher
+    let xf = MARGE + D.texte(fr(x.conseiller.nom), MARGE, 28.4, { police: 'demi', taille: 8.2, couleur: 'gris' }) + 10;
+    for (const [libelle, lien] of [[x.conseiller.tel, x.liens.tel], ['WhatsApp', x.liens.whatsapp], [x.avis ? 'Prendre rendez-vous' : 'Choisir un créneau', x.liens.rdv]])
+      xf += D.bouton(libelle, xf, 22.4, { h: 17, taille: 8, marge: 9, fond: 'voileCiel', couleur: 'azur', lien }) + 5;
+    D.texte(fr(`${x.reference ? x.reference + ', ' : ''}page ${i + 1} sur ${total}`), MARGE + UTILE, 28.4, { taille: 8.2, couleur: 'grisClair', droite: true, tnum: true });
   });
 
   const F = new Fichier();
@@ -1002,11 +1411,17 @@ export async function ecrirePdf(G, donnees) {
   jpeg('Couverture', im.couverture);
   jpeg('Portrait', im.portrait);
   for (const ph of x.photos) jpeg(ph.res, ph);
+  for (const f of x.films) jpeg(f.res, f);
+  if (x.vue) {
+    // la photo aérienne porte son fondu : un masque d'une colonne, étiré sur toute l'image
+    const masque = F.ajouter('/Type/XObject/Subtype/Image/Width 1/Height 128/ColorSpace/DeviceGray/BitsPerComponent 8/Interpolate true', masqueVue(128));
+    objets.push(`/Vue ${F.ajouter(`/Type/XObject/Subtype/Image/Width ${x.vue.l}/Height ${x.vue.h}/ColorSpace/${x.vue.composantes === 1 ? 'DeviceGray' : 'DeviceRGB'}/BitsPerComponent 8/Filter/DCTDecode/SMask ${masque} 0 R`, x.vue.octets)} 0 R`);
+  }
   const masque = F.ajouter(`/Type/XObject/Subtype/Image/Width ${im.gravelin.l}/Height ${im.gravelin.h}/ColorSpace/DeviceGray/BitsPerComponent 8/Filter/FlateDecode`, im.gravelin.octets);
   const aplat = (hexa) => F.ajouter(`/Type/XObject/Subtype/Image/Width 1/Height 1/ColorSpace/DeviceRGB/BitsPerComponent 8/SMask ${masque} 0 R`, new Uint8Array([parseInt(hexa.slice(0, 2), 16), parseInt(hexa.slice(2, 4), 16), parseInt(hexa.slice(4, 6), 16)]));
   objets.push(`/AgenceNuit ${aplat(COULEURS.nuit)} 0 R`, `/AgenceClair ${aplat(COULEURS.blanc)} 0 R`);
   objets.push(`/Logo ${F.ajouter(`/Type/XObject/Subtype/Form/BBox[0 0 ${n2(G.logo.l)} ${n2(G.logo.h)}]/Filter/FlateDecode`, G.logo.octets)} 0 R`);
-  const ressources = F.ajouter(`<</Font<<${refsPolices.join('')}>>/XObject<<${objets.join('')}>>/ExtGState<</Voile<</ca 0.62>>/Plein<</ca 1>>>>>>`);
+  const ressources = F.ajouter(`<</Font<<${refsPolices.join('')}>>/XObject<<${objets.join('')}>>/ExtGState<</Voile<</ca 0.62>>/Plein<</ca 1/CA 1>>/Halo<</CA 0.42>>/Teinte<</ca 0.16>>/Ombre<</ca 0.22>>>>>>`);
   // pages
   const refsPages = [];
   const flux = await Promise.all(D.pages.map(async (p) => { const brut = ascii(p.ops.join('\n')); const z = await comprimer(brut); return z ? { o: z, z: true } : { o: brut, z: false }; }));
