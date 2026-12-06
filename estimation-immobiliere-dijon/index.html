@@ -1695,7 +1695,7 @@ buildMap($('#map-home')); buildMap($('#map-page'));
   });
   /* ---- envoi vers le point de collecte (prêt à connecter) ----
      window.SHAWEZ_LEAD_ENDPOINT = 'https://…/lead' ; contrat de champs : voir docs/integration.
-     États affichés honnêtement : envoi… / reçue (202 + référence) / échec (repli WhatsApp ou e-mail). */
+     États affichés honnêtement : envoi… / reçue (201 ou 202 + référence) / échec (repli WhatsApp ou e-mail). */
   function setState(cls,html){ var st=$('#est-state'); st.className='state show '+cls; st.innerHTML=html; }
   /* le Worker est-il là et configuré ? (GET sans aucune donnée) ; sinon, envoi par WhatsApp ou e-mail comme avant */
   function probeLead(){
@@ -1721,7 +1721,7 @@ buildMap($('#map-home')); buildMap($('#map-page'));
       method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify(payload()),signal:ctrl?ctrl.signal:undefined
     }).then(function(r){
-      if(r.status!==202)throw new Error('http '+r.status);
+      if(r.status!==201&&r.status!==202)throw new Error('http '+r.status);
       return r.json();
     }).then(function(j){
       if(!j||typeof j.reference!=='string'||!/^E-[0-9]{8}-[A-F0-9]{6}$/.test(j.reference)){
