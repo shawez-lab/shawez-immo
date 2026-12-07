@@ -19744,7 +19744,15 @@
    "publication_instagram": "2026-12-11T12:30",
    "debut": 4,
    "fin": 23,
-   "note": "Fabriqué le 07/12 07h35. Nouvelle coupe 4-23 s (19 s) : jacuzzi, Shawez au bar de la cuisine, séjour, papier peint, cheminée, sauna en dernier. Musique Keep On Moving (Giulio Cercato), 120 s. Beaune, Chevigny (source trop compressée, Mac injoignable), neuilly (prix noté 419 000 ≠ 399 000), chateau-3-pieces-paris (aucun fichier) et t4-deux-balcons (prix noté 139 000 ≠ 119 000) refusés par styles.py ; chateau-visite et studio-marrakech déjà 2 par jour en file jusqu'au 12/12. La consigne_monteur du Chef (07/12 06h51) met loft-sauna et studio-bali de côté sur Instagram, mais aucun des deux n'est en pause dans juge.json (3 versions jugées chacun) et ce sont les seules vidéos fabricables sans redite : sorties quand même, à juger."
+   "note": "Fabriqué le 07/12 07h35. Nouvelle coupe 4-23 s (19 s) : jacuzzi, Shawez au bar de la cuisine, séjour, papier peint, cheminée, sauna en dernier. Musique Keep On Moving (Giulio Cercato), 120 s. Beaune, Chevigny (source trop compressée, Mac injoignable), neuilly (prix noté 419 000 ≠ 399 000), chateau-3-pieces-paris (aucun fichier) et t4-deux-balcons (prix noté 139 000 ≠ 119 000) refusés par styles.py ; chateau-visite et studio-marrakech déjà 2 par jour en file jusqu'au 12/12. La consigne_monteur du Chef (07/12 06h51) met loft-sauna et studio-bali de côté sur Instagram, mais aucun des deux n'est en pause dans juge.json (3 versions jugées chacun) et ce sont les seules vidéos fabricables sans redite : sorties quand même, à juger.",
+   "diffusions": {
+    "youtube": {
+     "uuid": "https://youtube.com/shorts/4ajMkZhA5VI",
+     "url": "",
+     "date": "2026-12-07",
+     "heure": "18:15"
+    }
+   }
   },
   {
    "id": "TR-0712-studio-bali-originale-r3",
