@@ -2,1795 +2,6 @@
  "_lisezmoi": "Un Trial Reel par entrée, heure de Paris. Le Monteur ajoute chaque Trial Reel qu'il programme (id, date, heure, ref, mot, style de juge.json, accroche, légende, source, uuid Metricool, statut publie). Le Juge ajoute l'adresse du reel, les vues et le verdict. Rien n'est supprimé avant 30 jours.",
  "versions": [
   {
-   "id": "TR-0611-438-v1",
-   "date": "2026-11-06",
-   "heure": "11:00",
-   "ref": "438",
-   "mot": "CHÂTEAU",
-   "style": "revelation",
-   "accroche": "Ce parc topiaire cache un château du XVIIIe",
-   "legende": "Un parc taillé selon l’art topiaire, un étang, et au milieu une demeure du XVIIIe à 15 minutes de Beaune 🏰\n\nCommente CHÂ",
-   "source": "monteur",
-   "uuid": "-4093981384065266582",
-   "statut": "publie",
-   "media": "https://fbfa525a.shawez-immo.pages.dev/trial/2026-11-06/chateau-438-v1.mp4",
-   "instagram": true,
-   "diffusions": {
-    "threads": {
-     "uuid": "-5562523538858228796",
-     "url": "https://www.threads.com/@shawez_immo/post/DfZ1-vfKEEa",
-     "date": "2026-11-06",
-     "heure": "15:40"
-    },
-    "youtube": {
-     "uuid": "5847196405102759745",
-     "url": "https://www.youtube.com/shorts/cekJjNTKVis",
-     "date": "2026-11-06",
-     "heure": "16:30"
-    },
-    "pinterest": {
-     "uuid": "-1701882842411348738",
-     "url": "https://www.pinterest.es/pin/1143844005392867928",
-     "date": "2026-11-07",
-     "heure": "08:10"
-    },
-    "bluesky": {
-     "uuid": "425372496759572918",
-     "url": "https://bsky.app/profile/shawez.bsky.social/post/3mzpdqswdqg2n",
-     "date": "2026-11-07",
-     "heure": "08:10"
-    },
-    "tiktok": {
-     "uuid": "8162818572206620895",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7705394404302818582",
-     "date": "2026-11-07",
-     "heure": "12:45"
-    },
-    "linkedin": {
-     "uuid": "-1512101293911749393",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "08:00"
-    },
-    "gmb": {
-     "uuid": "-1572832849274648232",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "13:05"
-    },
-    "facebook": {
-     "uuid": "-337696060297688372",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "09:00"
-    }
-   },
-   "url": "https://www.instagram.com/reel/DfZWV19Et_q/",
-   "vues": 158,
-   "duree_moy": 2.69,
-   "partages": 0,
-   "enregistrements": 0,
-   "commentaires": 0,
-   "mesure_le": "2026-11-20T06:52",
-   "reseaux": {
-    "threads": {
-     "vues": 19,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "perdant"
-    },
-    "tiktok": {
-     "vues": 12,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    },
-    "youtube": {
-     "vues": 16,
-     "duree_moy": 4.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "moyen"
-    }
-   },
-   "verdicts": {
-    "instagram": "gagnant",
-    "tiktok": "perdant",
-    "youtube": "moyen",
-    "threads": "perdant"
-   },
-   "vues_total": 205,
-   "verdict": "gagnant"
-  },
-  {
-   "id": "TR-0611-438-v2",
-   "date": "2026-11-06",
-   "heure": "07:35",
-   "ref": "438",
-   "mot": "CHÂTEAU",
-   "style": "question",
-   "accroche": "Tu cuisines pour combien dans ce château ?",
-   "legende": "Une cuisine équipée, une salle à manger et 7 chambres à remplir, dans un château parfaitement entretenu depuis vingt ans",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://fbfa525a.shawez-immo.pages.dev/trial/2026-11-06/chateau-438-v2.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "-2089267044650954778",
-     "url": "https://www.threads.com/@shawez_immo/post/DfZMw2lJlRO",
-     "date": "2026-11-06",
-     "heure": "09:40"
-    },
-    "pinterest": {
-     "uuid": "-1827702640439704472",
-     "url": "https://www.pinterest.es/pin/1143844005392789606",
-     "date": "2026-11-06",
-     "heure": "09:40"
-    },
-    "bluesky": {
-     "uuid": "587658056051541351",
-     "url": "https://bsky.app/profile/shawez.bsky.social/post/3mzmycwfqlw22",
-     "date": "2026-11-06",
-     "heure": "09:40"
-    },
-    "youtube": {
-     "uuid": "6670647078869421755",
-     "url": "https://www.youtube.com/shorts/6wflgDzkg3o",
-     "date": "2026-11-06",
-     "heure": "10:30"
-    },
-    "tiktok": {
-     "uuid": "3676224832541314471",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7705000155883556099",
-     "date": "2026-11-06",
-     "heure": "11:15"
-    },
-    "linkedin": {
-     "uuid": "8267509263992245153",
-     "url": "https://linkedin.com/feed/update/urn:li:ugcPost:7524503180001492992",
-     "date": "2026-11-06",
-     "heure": "17:05"
-    },
-    "facebook": {
-     "uuid": "-9082752821190442397",
-     "url": "https://facebook.com/reel/1692381525584844",
-     "date": "2026-11-07",
-     "heure": "09:00"
-    },
-    "gmb": {
-     "uuid": "-6563570943717588182",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "13:05"
-    }
-   },
-   "reseaux": {
-    "tiktok": {
-     "vues": 784,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 6,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "gagnant"
-    },
-    "linkedin": {
-     "vues": 4,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "perdant"
-    },
-    "facebook": {
-     "vues": 4,
-     "duree_moy": 1.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    },
-    "youtube": {
-     "vues": 236,
-     "duree_moy": 3.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "gagnant"
-    }
-   },
-   "verdicts": {
-    "instagram": "moyen",
-    "tiktok": "gagnant",
-    "youtube": "gagnant",
-    "facebook": "perdant",
-    "linkedin": "perdant"
-   },
-   "vues_total": 1028,
-   "verdict": "gagnant",
-   "vues": 0
-  },
-  {
-   "id": "TR-0611-438-v3",
-   "date": "2026-11-06",
-   "heure": "07:35",
-   "ref": "438",
-   "mot": "CHÂTEAU",
-   "style": "question",
-   "accroche": "Tu vivrais au milieu de 15 hectares ?",
-   "legende": "15 hectares dont 10 de bois, la faune tout autour et une vue dégagée sur la Côte de Beaune 🌳\n\nCommente CHÂTEAU et je t’e",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://fbfa525a.shawez-immo.pages.dev/trial/2026-11-06/chateau-438-v3.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "-8131479268474470121",
-     "url": "https://www.threads.com/@shawez_immo/post/DfZag7kNeUD",
-     "date": "2026-11-06",
-     "heure": "11:40"
-    },
-    "pinterest": {
-     "uuid": "6847252884849641811",
-     "url": "https://www.pinterest.es/pin/1143844005392795648",
-     "date": "2026-11-06",
-     "heure": "11:40"
-    },
-    "bluesky": {
-     "uuid": "-5072267390302140965",
-     "url": "https://bsky.app/profile/shawez.bsky.social/post/3mzn6zsf4kl2z",
-     "date": "2026-11-06",
-     "heure": "11:40"
-    },
-    "youtube": {
-     "uuid": "4885081689192091180",
-     "url": "https://www.youtube.com/shorts/WD7zczFTufU",
-     "date": "2026-11-06",
-     "heure": "12:30"
-    },
-    "tiktok": {
-     "uuid": "1029401009169646985",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7705046552594697494",
-     "date": "2026-11-06",
-     "heure": "14:15"
-    },
-    "linkedin": {
-     "uuid": "-7881992726663249712",
-     "url": "https://linkedin.com/feed/update/urn:li:ugcPost:7524796740839854080",
-     "date": "2026-11-07",
-     "heure": "12:35"
-    }
-   },
-   "reseaux": {
-    "tiktok": {
-     "vues": 12,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 3,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "gagnant"
-    },
-    "threads": {
-     "vues": 11,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "perdant"
-    },
-    "linkedin": {
-     "vues": 15,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 2,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    },
-    "youtube": {
-     "vues": 711,
-     "duree_moy": 4.0,
-     "partages": 0,
-     "enregistrements": 3,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "gagnant"
-    }
-   },
-   "verdicts": {
-    "instagram": "moyen",
-    "tiktok": "gagnant",
-    "youtube": "gagnant",
-    "threads": "perdant",
-    "linkedin": "gagnant"
-   },
-   "vues_total": 749,
-   "verdict": "gagnant",
-   "vues": 0
-  },
-  {
-   "id": "TR-0611-438-v4",
-   "date": "2026-11-06",
-   "heure": "07:35",
-   "ref": "438",
-   "mot": "CHÂTEAU",
-   "style": "detail_surprenant",
-   "accroche": "Un vestibule majestueux dans 520 m² de château",
-   "legende": "Un vestibule d’entrée majestueux, puis trois salons de réception et 7 chambres, à 15 minutes de Beaune ✨\n\nCommente CHÂTE",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://fbfa525a.shawez-immo.pages.dev/trial/2026-11-06/chateau-438-v4.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "-2943562501715508162",
-     "url": "https://www.threads.com/@shawez_immo/post/DfZofT_B_wn",
-     "date": "2026-11-06",
-     "heure": "13:40"
-    },
-    "pinterest": {
-     "uuid": "1216232757129724800",
-     "url": "https://www.pinterest.es/pin/1143844005392801882",
-     "date": "2026-11-06",
-     "heure": "13:40"
-    },
-    "bluesky": {
-     "uuid": "7181435972428253031",
-     "url": "https://bsky.app/profile/shawez.bsky.social/post/3mznfqkklh72g",
-     "date": "2026-11-06",
-     "heure": "13:40"
-    },
-    "youtube": {
-     "uuid": "-3418019995768631673",
-     "url": "https://www.youtube.com/shorts/jVxufRIY1b4",
-     "date": "2026-11-06",
-     "heure": "14:30"
-    },
-    "tiktok": {
-     "uuid": "-3236335984389697690",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7705347977338162455",
-     "date": "2026-11-07",
-     "heure": "09:45"
-    },
-    "linkedin": {
-     "uuid": "5262927364827203382",
-     "url": "https://linkedin.com/feed/update/urn:li:ugcPost:7524887375882215424",
-     "date": "2026-11-07",
-     "heure": "18:35"
-    }
-   },
-   "reseaux": {
-    "threads": {
-     "vues": 1,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "perdant"
-    },
-    "tiktok": {
-     "vues": 21,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    },
-    "linkedin": {
-     "vues": 5,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    },
-    "youtube": {
-     "vues": 13,
-     "duree_moy": 2.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "moyen"
-    }
-   },
-   "verdicts": {
-    "instagram": "moyen",
-    "tiktok": "perdant",
-    "youtube": "moyen",
-    "threads": "perdant",
-    "linkedin": "perdant"
-   },
-   "vues_total": 39,
-   "verdict": "moyen",
-   "vues": 0
-  },
-  {
-   "id": "TR-0611-415-v1",
-   "date": "2026-11-06",
-   "heure": "12:30",
-   "ref": "415",
-   "mot": "DUPLEX",
-   "style": "revelation",
-   "accroche": "Monte l’escalier : cette chambre cache sa salle de bains",
-   "legende": "Au dernier étage, la chambre du haut a sa propre salle de bains. En bas, 49 m² de pièce de vie avec cheminée 🛁\n\nCommente",
-   "source": "monteur",
-   "uuid": "5618689101416120601",
-   "statut": "publie",
-   "media": "https://fbfa525a.shawez-immo.pages.dev/trial/2026-11-06/duplex-dijon-415-v1.mp4",
-   "instagram": true,
-   "diffusions": {
-    "threads": {
-     "uuid": "-6395383366759200385",
-     "url": "https://www.threads.com/@shawez_immo/post/DfZ5ddYpIMb",
-     "date": "2026-11-06",
-     "heure": "16:10"
-    },
-    "youtube": {
-     "uuid": "9212268925676306965",
-     "url": "https://www.youtube.com/shorts/UnDD0Z1ZEYM",
-     "date": "2026-11-06",
-     "heure": "17:00"
-    },
-    "pinterest": {
-     "uuid": "525964625657021649",
-     "url": "https://www.pinterest.es/pin/1143844005392869527",
-     "date": "2026-11-07",
-     "heure": "08:40"
-    },
-    "bluesky": {
-     "uuid": "-5675548632253707589",
-     "url": "https://bsky.app/profile/shawez.bsky.social/post/3mzpfghmgfr2z",
-     "date": "2026-11-07",
-     "heure": "08:40"
-    },
-    "tiktok": {
-     "uuid": "6029303472546594969",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7705406290373168406",
-     "date": "2026-11-07",
-     "heure": "13:30"
-    }
-   },
-   "url": "https://www.instagram.com/reel/DfZgXGjiXWz/",
-   "vues": 162,
-   "duree_moy": 3.54,
-   "partages": 0,
-   "enregistrements": 0,
-   "commentaires": 0,
-   "mesure_le": "2026-11-20T06:52",
-   "reseaux": {
-    "threads": {
-     "vues": 1,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "perdant"
-    },
-    "tiktok": {
-     "vues": 110,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 2,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    },
-    "youtube": {
-     "vues": 7,
-     "duree_moy": 3.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "perdant"
-    }
-   },
-   "verdicts": {
-    "instagram": "gagnant",
-    "tiktok": "gagnant",
-    "youtube": "perdant",
-    "threads": "perdant"
-   },
-   "vues_total": 280,
-   "verdict": "gagnant"
-  },
-  {
-   "id": "TR-0611-415-v2",
-   "date": "2026-11-06",
-   "heure": "07:35",
-   "ref": "415",
-   "mot": "DUPLEX",
-   "style": "question",
-   "accroche": "Une vraie cheminée en plein Dijon, tu craques ?",
-   "legende": "Une cheminée qui fonctionne, dans un duplex de 92 m² au sol au cœur de Dijon. Tu allumes le premier feu ? 🔥\n\nCommente DU",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://fbfa525a.shawez-immo.pages.dev/trial/2026-11-06/duplex-dijon-415-v2.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "5687334710380415630",
-     "url": "https://www.threads.com/@shawez_immo/post/DfZQNHSzPcP",
-     "date": "2026-11-06",
-     "heure": "10:10"
-    },
-    "pinterest": {
-     "uuid": "8932094459570572291",
-     "url": "https://www.pinterest.es/pin/1143844005392790892",
-     "date": "2026-11-06",
-     "heure": "10:10"
-    },
-    "bluesky": {
-     "uuid": "4928654101189316413",
-     "url": "https://bsky.app/profile/shawez.bsky.social/post/3mzmzyq5qvi2k",
-     "date": "2026-11-06",
-     "heure": "10:10"
-    },
-    "youtube": {
-     "uuid": "8559343947857281845",
-     "url": "https://www.youtube.com/shorts/YDblo1U_o9k",
-     "date": "2026-11-06",
-     "heure": "11:00"
-    },
-    "tiktok": {
-     "uuid": "5641266978465728621",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7705012725147094294",
-     "date": "2026-11-06",
-     "heure": "12:00"
-    },
-    "linkedin": {
-     "uuid": "6989349964093933641",
-     "url": "https://linkedin.com/feed/update/urn:li:ugcPost:7524525036242837505",
-     "date": "2026-11-06",
-     "heure": "18:35"
-    },
-    "facebook": {
-     "uuid": "-7422979059807402443",
-     "url": "https://facebook.com/reel/1103552849125700",
-     "date": "2026-11-07",
-     "heure": "13:05"
-    }
-   },
-   "reseaux": {
-    "tiktok": {
-     "vues": 754,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "gagnant"
-    },
-    "facebook": {
-     "vues": 6,
-     "duree_moy": 1.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    },
-    "youtube": {
-     "vues": 151,
-     "duree_moy": 2.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "gagnant"
-    }
-   },
-   "verdicts": {
-    "instagram": "moyen",
-    "tiktok": "gagnant",
-    "youtube": "gagnant",
-    "facebook": "moyen"
-   },
-   "vues_total": 911,
-   "verdict": "gagnant",
-   "vues": 0
-  },
-  {
-   "id": "TR-0611-415-v3",
-   "date": "2026-11-06",
-   "heure": "07:35",
-   "ref": "415",
-   "mot": "DUPLEX",
-   "style": "question",
-   "accroche": "Tu ferais quoi de 49 m² de vie ?",
-   "legende": "Une pièce de vie de 49 m² avec cuisine américaine équipée, sous les toits de Dijon. Salon, bureau, table de 10 ? 🏙️\n\nCom",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://fbfa525a.shawez-immo.pages.dev/trial/2026-11-06/duplex-dijon-415-v3.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "2715005878213363612",
-     "url": "https://www.threads.com/@shawez_immo/post/DfZd8u2BjS1",
-     "date": "2026-11-06",
-     "heure": "12:10"
-    },
-    "pinterest": {
-     "uuid": "2681015480152181379",
-     "url": "https://www.pinterest.es/pin/1143844005392797062",
-     "date": "2026-11-06",
-     "heure": "12:10"
-    },
-    "bluesky": {
-     "uuid": "7592329187453521494",
-     "url": "https://bsky.app/profile/shawez.bsky.social/post/3mznaph3vpw2n",
-     "date": "2026-11-06",
-     "heure": "12:10"
-    },
-    "youtube": {
-     "uuid": "1149320145118643050",
-     "url": "https://www.youtube.com/shorts/TGEy9saxMUk",
-     "date": "2026-11-06",
-     "heure": "13:00"
-    },
-    "tiktok": {
-     "uuid": "-7359378387790443805",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7705059372845518102",
-     "date": "2026-11-06",
-     "heure": "15:00"
-    },
-    "linkedin": {
-     "uuid": "521048197805329871",
-     "url": "https://linkedin.com/feed/update/urn:li:ugcPost:7524819445324746752",
-     "date": "2026-11-07",
-     "heure": "14:05"
-    }
-   },
-   "reseaux": {
-    "tiktok": {
-     "vues": 29,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "perdant"
-    },
-    "threads": {
-     "vues": 2,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "perdant"
-    },
-    "linkedin": {
-     "vues": 3,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    },
-    "youtube": {
-     "vues": 104,
-     "duree_moy": 2.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "gagnant"
-    }
-   },
-   "verdicts": {
-    "instagram": "moyen",
-    "tiktok": "perdant",
-    "youtube": "gagnant",
-    "threads": "perdant",
-    "linkedin": "perdant"
-   },
-   "vues_total": 137,
-   "verdict": "gagnant",
-   "vues": 0
-  },
-  {
-   "id": "TR-0611-415-v4",
-   "date": "2026-11-06",
-   "heure": "07:35",
-   "ref": "415",
-   "mot": "DUPLEX",
-   "style": "chiffre_choc",
-   "accroche": "69 m² Carrez, 92 m² au sol",
-   "legende": "220 000 € pour un duplex de 3 pièces au 2e et dernier étage, avec 2 chambres et une cheminée 📐\n\nCommente DUPLEX et je t’",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://fbfa525a.shawez-immo.pages.dev/trial/2026-11-06/duplex-dijon-415-v4.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "4978553840583197174",
-     "url": "https://www.threads.com/@shawez_immo/post/DfZrruuSHiS",
-     "date": "2026-11-06",
-     "heure": "14:10"
-    },
-    "pinterest": {
-     "uuid": "-669725289747364807",
-     "url": "https://www.pinterest.es/pin/1143844005392804056",
-     "date": "2026-11-06",
-     "heure": "14:10"
-    },
-    "bluesky": {
-     "uuid": "-3352418642144246293",
-     "url": "https://bsky.app/profile/shawez.bsky.social/post/3mznhg24vmb2v",
-     "date": "2026-11-06",
-     "heure": "14:10"
-    },
-    "youtube": {
-     "uuid": "-3250305985248214331",
-     "url": "",
-     "date": "2026-11-06",
-     "heure": "15:00"
-    },
-    "tiktok": {
-     "uuid": "5595696110836993213",
-     "url": "",
-     "date": "2026-11-07",
-     "heure": "10:30"
-    }
-   }
-  },
-  {
-   "id": "TR-0611-520-v1",
-   "date": "2026-11-06",
-   "heure": "15:00",
-   "ref": "520",
-   "mot": "CHEVIGNY",
-   "style": "question",
-   "accroche": "Un jardin à toi sans quitter l’appartement ?",
-   "legende": "Rez-de-chaussée, terrasse et jardin privatif orienté ouest, dans une résidence sécurisée de 2013 à Chevigny-Saint-Sauveu",
-   "source": "monteur",
-   "uuid": "-8051905267000655792",
-   "statut": "publie",
-   "media": "https://fbfa525a.shawez-immo.pages.dev/trial/2026-11-06/appartement-chevigny-520-v1.mp4",
-   "instagram": true,
-   "diffusions": {
-    "threads": {
-     "uuid": "5741083978154393730",
-     "url": "https://www.threads.com/@shawez_immo/post/DfZ8yxlhLvJ",
-     "date": "2026-11-06",
-     "heure": "16:40"
-    },
-    "pinterest": {
-     "uuid": "2053124650513025122",
-     "url": "https://www.pinterest.es/pin/1143844005392870697",
-     "date": "2026-11-07",
-     "heure": "09:10"
-    },
-    "bluesky": {
-     "uuid": "-5713385564657335814",
-     "url": "https://bsky.app/profile/shawez.bsky.social/post/3mzph45bdye2d",
-     "date": "2026-11-07",
-     "heure": "09:10"
-    },
-    "tiktok": {
-     "uuid": "5450803641348932623",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7705417644450516246",
-     "date": "2026-11-07",
-     "heure": "14:15"
-    },
-    "youtube": {
-     "uuid": "8288956766784998592",
-     "url": "https://www.youtube.com/shorts/JWGGmd1zGWI",
-     "date": "2026-11-06",
-     "heure": "17:30"
-    }
-   },
-   "url": "https://www.instagram.com/reel/DfZx5KaAHxA/",
-   "vues": 108,
-   "duree_moy": 1.98,
-   "partages": 0,
-   "enregistrements": 0,
-   "commentaires": 0,
-   "mesure_le": "2026-11-20T06:52",
-   "reseaux": {
-    "threads": {
-     "vues": 1,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "perdant"
-    },
-    "tiktok": {
-     "vues": 18,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    },
-    "youtube": {
-     "vues": 10,
-     "duree_moy": 5.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "moyen"
-    }
-   },
-   "verdicts": {
-    "instagram": "gagnant",
-    "tiktok": "perdant",
-    "youtube": "moyen",
-    "threads": "perdant"
-   },
-   "vues_total": 137,
-   "verdict": "gagnant"
-  },
-  {
-   "id": "TR-0611-520-v2",
-   "date": "2026-11-06",
-   "heure": "07:35",
-   "ref": "520",
-   "mot": "CHEVIGNY",
-   "style": "revelation",
-   "accroche": "Tu pensais voir un appartement ? Regarde dehors",
-   "legende": "Une terrasse prolongée par un jardin privatif orienté ouest, pour profiter du soleil du soir ☀️\n\nCommente CHEVIGNY et je",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://fbfa525a.shawez-immo.pages.dev/trial/2026-11-06/appartement-chevigny-520-v2.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "-2108914570838456845",
-     "url": "https://www.threads.com/@shawez_immo/post/DfZTo60JwYg",
-     "date": "2026-11-06",
-     "heure": "10:40"
-    },
-    "pinterest": {
-     "uuid": "-1014748901562170923",
-     "url": "https://www.pinterest.es/pin/1143844005392792452",
-     "date": "2026-11-06",
-     "heure": "10:40"
-    },
-    "bluesky": {
-     "uuid": "2501411612984559972",
-     "url": "https://bsky.app/profile/shawez.bsky.social/post/3mzn3ofaeui2d",
-     "date": "2026-11-06",
-     "heure": "10:40"
-    },
-    "youtube": {
-     "uuid": "-7414996636278111255",
-     "url": "https://www.youtube.com/shorts/-0kD8GJvY4I",
-     "date": "2026-11-06",
-     "heure": "11:30"
-    },
-    "tiktok": {
-     "uuid": "7321526836739785669",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7705023349688126742",
-     "date": "2026-11-06",
-     "heure": "12:45"
-    },
-    "linkedin": {
-     "uuid": "1431673625405965350",
-     "url": "https://linkedin.com/feed/update/urn:li:ugcPost:7524727996017147904",
-     "date": "2026-11-07",
-     "heure": "08:00"
-    },
-    "facebook": {
-     "uuid": "-4522088623098805672",
-     "url": "https://facebook.com/reel/1515153223756434",
-     "date": "2026-11-07",
-     "heure": "15:05"
-    }
-   },
-   "reseaux": {
-    "tiktok": {
-     "vues": 21,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 2,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "gagnant"
-    },
-    "facebook": {
-     "vues": 7,
-     "duree_moy": 1.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    },
-    "linkedin": {
-     "vues": 15,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    },
-    "youtube": {
-     "vues": 77,
-     "duree_moy": 4.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "gagnant"
-    }
-   },
-   "verdicts": {
-    "instagram": "moyen",
-    "tiktok": "gagnant",
-    "youtube": "gagnant",
-    "facebook": "moyen",
-    "linkedin": "perdant"
-   },
-   "vues_total": 118,
-   "verdict": "gagnant",
-   "vues": 0
-  },
-  {
-   "id": "TR-0611-520-v3",
-   "date": "2026-11-06",
-   "heure": "07:35",
-   "ref": "520",
-   "mot": "CHEVIGNY",
-   "style": "revelation",
-   "accroche": "Regarde bien ce que cache ce séjour",
-   "legende": "Une pièce de vie lumineuse de plus de 25 m² avec cuisine ouverte, qui donne sur une terrasse et un jardin privatif 🔑\n\nCo",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://fbfa525a.shawez-immo.pages.dev/trial/2026-11-06/appartement-chevigny-520-v3.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "-3414579936197656187",
-     "url": "https://www.threads.com/@shawez_immo/post/DfZhYfqBZ5i",
-     "date": "2026-11-06",
-     "heure": "12:40"
-    },
-    "pinterest": {
-     "uuid": "5796800800852100059",
-     "url": "https://www.pinterest.es/pin/1143844005392798517",
-     "date": "2026-11-06",
-     "heure": "12:40"
-    },
-    "bluesky": {
-     "uuid": "1827746411881647409",
-     "url": "https://bsky.app/profile/shawez.bsky.social/post/3mzncf5b43r2v",
-     "date": "2026-11-06",
-     "heure": "12:40"
-    },
-    "youtube": {
-     "uuid": "-5611573055792856499",
-     "url": "https://www.youtube.com/shorts/pm7rNw5qU4o",
-     "date": "2026-11-06",
-     "heure": "13:30"
-    },
-    "tiktok": {
-     "uuid": "6766102537176566442",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7705069742796688662",
-     "date": "2026-11-06",
-     "heure": "15:45"
-    },
-    "linkedin": {
-     "uuid": "6067807247283866925",
-     "url": "https://linkedin.com/feed/update/urn:li:ugcPost:7524842050689802240",
-     "date": "2026-11-07",
-     "heure": "15:35"
-    }
-   },
-   "reseaux": {
-    "tiktok": {
-     "vues": 10,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "perdant"
-    },
-    "linkedin": {
-     "vues": 6,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    },
-    "youtube": {
-     "vues": 46,
-     "duree_moy": 2.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "moyen"
-    }
-   },
-   "verdicts": {
-    "instagram": "moyen",
-    "tiktok": "perdant",
-    "youtube": "moyen",
-    "linkedin": "perdant"
-   },
-   "vues_total": 62,
-   "verdict": "moyen",
-   "vues": 0
-  },
-  {
-   "id": "TR-0611-520-v4",
-   "date": "2026-11-06",
-   "heure": "07:35",
-   "ref": "520",
-   "mot": "CHEVIGNY",
-   "style": "question",
-   "accroche": "Tu signes pour 2 chambres et un jardin ?",
-   "legende": "Un T3 de 61,49 m² avec terrasse, jardin privatif et garage, affiché 200 000 € à Chevigny-Saint-Sauveur 🏡\n\nCommente CHEVI",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://fbfa525a.shawez-immo.pages.dev/trial/2026-11-06/appartement-chevigny-520-v4.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "4116719570747673861",
-     "url": "https://www.threads.com/@shawez_immo/post/DfZvHYvy7yp",
-     "date": "2026-11-06",
-     "heure": "14:40"
-    },
-    "pinterest": {
-     "uuid": "3272248266415358932",
-     "url": "https://www.pinterest.es/pin/1143844005392806113",
-     "date": "2026-11-06",
-     "heure": "14:40"
-    },
-    "bluesky": {
-     "uuid": "3867249403997605630",
-     "url": "https://bsky.app/profile/shawez.bsky.social/post/3mznj3ofoia2z",
-     "date": "2026-11-06",
-     "heure": "14:40"
-    },
-    "youtube": {
-     "uuid": "-8042283128412877282",
-     "url": "https://www.youtube.com/shorts/OXupZeSYZ1o",
-     "date": "2026-11-06",
-     "heure": "15:30"
-    },
-    "tiktok": {
-     "uuid": "5369488828773450180",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7705371214910459158",
-     "date": "2026-11-07",
-     "heure": "11:15"
-    }
-   },
-   "reseaux": {
-    "threads": {
-     "vues": 1,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "perdant"
-    },
-    "tiktok": {
-     "vues": 14,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    },
-    "youtube": {
-     "vues": 3,
-     "duree_moy": 5.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "perdant"
-    }
-   },
-   "verdicts": {
-    "instagram": "moyen",
-    "tiktok": "perdant",
-    "youtube": "perdant",
-    "threads": "perdant"
-   },
-   "vues_total": 17,
-   "verdict": "moyen",
-   "vues": 0
-  },
-  {
-   "id": "TR-0611-501-v1",
-   "date": "2026-11-06",
-   "heure": "17:00",
-   "ref": "501",
-   "mot": "LUMIÈRE",
-   "style": "revelation",
-   "accroche": "Derrière cette porte, un T3 plein de lumière",
-   "legende": "Au premier étage d’une copropriété avec gardien, un T3 lumineux de 53,62 m² avec 2 chambres et une cave 🌞\n\nCommente LUMI",
-   "source": "monteur",
-   "uuid": "4049209493826391763",
-   "statut": "publie",
-   "media": "https://fbfa525a.shawez-immo.pages.dev/trial/2026-11-06/appartement-t3-501-v1.mp4",
-   "instagram": true,
-   "diffusions": {
-    "threads": {
-     "uuid": "-8010717383261336761",
-     "url": "https://www.threads.com/@shawez_immo/post/DfaAOwMte7J",
-     "date": "2026-11-06",
-     "heure": "17:10"
-    },
-    "pinterest": {
-     "uuid": "5150555384487757765",
-     "url": "https://www.pinterest.es/pin/1143844005392872048",
-     "date": "2026-11-07",
-     "heure": "09:40"
-    },
-    "bluesky": {
-     "uuid": "-5259512410791653392",
-     "url": "https://bsky.app/profile/shawez.bsky.social/post/3mzpirrqpsk2s",
-     "date": "2026-11-07",
-     "heure": "09:40"
-    },
-    "tiktok": {
-     "uuid": "-7352892528717511663",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7705430100061244694",
-     "date": "2026-11-07",
-     "heure": "15:00"
-    },
-    "youtube": {
-     "uuid": "-6480199235427482770",
-     "url": "https://www.youtube.com/shorts/n6mRB3stq3U",
-     "date": "2026-11-06",
-     "heure": "18:00"
-    }
-   },
-   "url": "https://www.instagram.com/reel/DfZ_xQXAUu9/",
-   "vues": 169,
-   "duree_moy": 3.42,
-   "partages": 0,
-   "enregistrements": 0,
-   "commentaires": 0,
-   "mesure_le": "2026-11-20T06:52",
-   "reseaux": {
-    "threads": {
-     "vues": 26,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "moyen"
-    },
-    "tiktok": {
-     "vues": 127,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    },
-    "youtube": {
-     "vues": 11,
-     "duree_moy": 4.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "moyen"
-    }
-   },
-   "verdicts": {
-    "instagram": "gagnant",
-    "tiktok": "moyen",
-    "youtube": "moyen",
-    "threads": "moyen"
-   },
-   "vues_total": 333,
-   "verdict": "gagnant"
-  },
-  {
-   "id": "TR-0611-501-v2",
-   "date": "2026-11-06",
-   "heure": "07:35",
-   "ref": "501",
-   "mot": "LUMIÈRE",
-   "style": "question",
-   "accroche": "Ton premier achat à Dijon, ce serait ici ?",
-   "legende": "Un T3 de 53,62 m² avec 2 chambres et une cuisine équipée, affiché 139 000 €. Tu te lances ? 🔑\n\nCommente LUMIÈRE et je t’",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://fbfa525a.shawez-immo.pages.dev/trial/2026-11-06/appartement-t3-501-v2.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "301663707150303239",
-     "url": "https://www.threads.com/@shawez_immo/post/DfZXFAXhPTh",
-     "date": "2026-11-06",
-     "heure": "11:10"
-    },
-    "pinterest": {
-     "uuid": "1336000216249225149",
-     "url": "https://www.pinterest.es/pin/1143844005392794115",
-     "date": "2026-11-06",
-     "heure": "11:10"
-    },
-    "bluesky": {
-     "uuid": "-495731240266085503",
-     "url": "https://bsky.app/profile/shawez.bsky.social/post/3mzn5e4kf2w2v",
-     "date": "2026-11-06",
-     "heure": "11:10"
-    },
-    "youtube": {
-     "uuid": "3538245844823851412",
-     "url": "https://www.youtube.com/shorts/U4IDF215EWw",
-     "date": "2026-11-06",
-     "heure": "12:00"
-    },
-    "tiktok": {
-     "uuid": "4137648910416498625",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7705035103935712534",
-     "date": "2026-11-06",
-     "heure": "13:30"
-    },
-    "linkedin": {
-     "uuid": "3930920713014234434",
-     "url": "https://linkedin.com/feed/update/urn:li:ugcPost:7524750261253353472",
-     "date": "2026-11-07",
-     "heure": "09:30"
-    },
-    "facebook": {
-     "uuid": "7334849482514320314",
-     "url": "https://facebook.com/reel/887603497713559",
-     "date": "2026-11-07",
-     "heure": "17:05"
-    }
-   },
-   "reseaux": {
-    "tiktok": {
-     "vues": 27,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "perdant"
-    },
-    "facebook": {
-     "vues": 9,
-     "duree_moy": 3.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    },
-    "linkedin": {
-     "vues": 14,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    },
-    "youtube": {
-     "vues": 533,
-     "duree_moy": 2.0,
-     "partages": 0,
-     "enregistrements": 2,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "gagnant"
-    }
-   },
-   "verdicts": {
-    "instagram": "moyen",
-    "tiktok": "perdant",
-    "youtube": "gagnant",
-    "facebook": "moyen",
-    "linkedin": "perdant"
-   },
-   "vues_total": 583,
-   "verdict": "gagnant",
-   "vues": 0
-  },
-  {
-   "id": "TR-0611-501-v3",
-   "date": "2026-11-06",
-   "heure": "07:35",
-   "ref": "501",
-   "mot": "LUMIÈRE",
-   "style": "question",
-   "accroche": "Il te manque quoi dans ce T3 avec cave ?",
-   "legende": "Une cave privative en sous-sol et un parking collectif en plus des deux chambres. Franchement, rien ne manque 🏢\n\nComment",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://fbfa525a.shawez-immo.pages.dev/trial/2026-11-06/appartement-t3-501-v3.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "9086107976222460699",
-     "url": "https://www.threads.com/@shawez_immo/post/DfZkz-AgDnx",
-     "date": "2026-11-06",
-     "heure": "13:10"
-    },
-    "pinterest": {
-     "uuid": "3736339385947671220",
-     "url": "https://www.pinterest.es/pin/1143844005392800095",
-     "date": "2026-11-06",
-     "heure": "13:10"
-    },
-    "bluesky": {
-     "uuid": "4913322808298785835",
-     "url": "https://bsky.app/profile/shawez.bsky.social/post/3mzne3deweq2e",
-     "date": "2026-11-06",
-     "heure": "13:10"
-    },
-    "youtube": {
-     "uuid": "782587188702955290",
-     "url": "https://www.youtube.com/shorts/E2ytjPSKLF0",
-     "date": "2026-11-06",
-     "heure": "14:00"
-    },
-    "tiktok": {
-     "uuid": "3883042199734404229",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7705336888458071318",
-     "date": "2026-11-07",
-     "heure": "09:00"
-    },
-    "linkedin": {
-     "uuid": "1186602164670973331",
-     "url": "https://linkedin.com/feed/update/urn:li:ugcPost:7524865157492232192",
-     "date": "2026-11-07",
-     "heure": "17:05"
-    }
-   },
-   "reseaux": {
-    "tiktok": {
-     "vues": 23,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    },
-    "linkedin": {
-     "vues": 4,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    },
-    "youtube": {
-     "vues": 9,
-     "duree_moy": 6.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "moyen"
-    }
-   },
-   "verdicts": {
-    "instagram": "moyen",
-    "tiktok": "perdant",
-    "youtube": "moyen",
-    "linkedin": "perdant"
-   },
-   "vues_total": 35,
-   "vues": 0,
-   "verdict": "moyen"
-  },
-  {
-   "id": "TR-0611-501-v4",
-   "date": "2026-11-06",
-   "heure": "07:35",
-   "ref": "501",
-   "mot": "LUMIÈRE",
-   "style": "revelation",
-   "accroche": "Regarde bien cette cuisine déjà meublée",
-   "legende": "Une cuisine séparée, entièrement meublée et équipée, et un salon confortable baigné de lumière 🍳\n\nCommente LUMIÈRE et je",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://fbfa525a.shawez-immo.pages.dev/trial/2026-11-06/appartement-t3-501-v4.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "6306368979886163016",
-     "url": "https://www.threads.com/@shawez_immo/post/DfZyjBGBZf_",
-     "date": "2026-11-06",
-     "heure": "15:10"
-    },
-    "bluesky": {
-     "uuid": "-4160132130297393406",
-     "url": "https://bsky.app/profile/shawez.bsky.social/post/3mznkrfthot2e",
-     "date": "2026-11-06",
-     "heure": "15:10"
-    },
-    "youtube": {
-     "uuid": "-8684413617484182903",
-     "url": "https://www.youtube.com/shorts/zXVfBGkwpfU",
-     "date": "2026-11-06",
-     "heure": "16:00"
-    },
-    "pinterest": {
-     "uuid": "6685331488195954085",
-     "url": "https://www.pinterest.es/pin/1143844005392828883",
-     "date": "2026-11-06",
-     "heure": "20:10"
-    },
-    "tiktok": {
-     "uuid": "6080589980609562449",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7705383604200705302",
-     "date": "2026-11-07",
-     "heure": "12:00"
-    }
-   },
-   "reseaux": {
-    "threads": {
-     "vues": 2,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "perdant"
-    },
-    "tiktok": {
-     "vues": 22,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    },
-    "youtube": {
-     "vues": 11,
-     "duree_moy": 4.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "moyen"
-    }
-   },
-   "verdicts": {
-    "instagram": "moyen",
-    "tiktok": "perdant",
-    "youtube": "moyen",
-    "threads": "perdant"
-   },
-   "vues_total": 35,
-   "verdict": "moyen",
-   "vues": 0
-  },
-  {
-   "id": "TR-0611-494-v1",
-   "date": "2026-11-06",
-   "heure": "21:30",
-   "ref": "494",
-   "mot": "BISTRO",
-   "style": "revelation",
-   "accroche": "Derrière cette façade, une salle de bal",
-   "legende": "Un ancien bistro de Bragny-sur-Saône qui cache encore sa salle de bal d’origine, sur environ 340 m² 🎶\n\nCommente BISTRO e",
-   "source": "monteur",
-   "uuid": "-4288053492365832933",
-   "statut": "publie",
-   "media": "https://aba9644e.shawez-immo.pages.dev/trial/2026-11-06/bistro-494-v1.mp4",
-   "instagram": true,
-   "diffusions": {
-    "threads": {
-     "uuid": "1818595353766742108",
-     "url": "https://www.threads.com/@shawez_immo/post/DfcNB9AoO0M",
-     "date": "2026-11-07",
-     "heure": "13:40"
-    },
-    "youtube": {
-     "uuid": "-305552245694249672",
-     "url": "https://www.youtube.com/shorts/ETgjRhMB9rM",
-     "date": "2026-11-07",
-     "heure": "14:00"
-    },
-    "pinterest": {
-     "uuid": "-8870995283862139972",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "09:40"
-    },
-    "bluesky": {
-     "uuid": "1724545051562493676",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "09:40"
-    }
-   },
-   "url": "https://www.instagram.com/reel/DfaeHegmTl7/",
-   "vues": 245,
-   "duree_moy": 3.69,
-   "partages": 0,
-   "enregistrements": 0,
-   "commentaires": 0,
-   "mesure_le": "2026-11-20T06:52",
-   "verdicts": {
-    "instagram": "gagnant",
-    "youtube": "perdant",
-    "threads": "perdant"
-   },
-   "vues_total": 253,
-   "verdict": "gagnant",
-   "reseaux": {
-    "threads": {
-     "vues": 1,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    },
-    "youtube": {
-     "vues": 7,
-     "duree_moy": 4.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    }
-   }
-  },
-  {
-   "id": "TR-0611-494-v2",
-   "date": "2026-11-06",
-   "heure": "19:35",
-   "ref": "494",
-   "mot": "BISTRO",
-   "style": "question",
-   "accroche": "Tu en fais quoi de cet ancien bistro ?",
-   "legende": "Chambres d’hôtes, grande maison de famille ou projet touristique : cet ancien bistro attend son idée 💡\n\nCommente BISTRO ",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://aba9644e.shawez-immo.pages.dev/trial/2026-11-06/bistro-494-v2.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "-5669661613793851999",
-     "url": "https://www.threads.com/@shawez_immo/post/DfaVbk8x7BP",
-     "date": "2026-11-06",
-     "heure": "20:15"
-    },
-    "youtube": {
-     "uuid": "-6479762424459671001",
-     "url": "https://www.youtube.com/shorts/vfkFV-lo2Rw",
-     "date": "2026-11-06",
-     "heure": "20:15"
-    },
-    "pinterest": {
-     "uuid": "-601286449779291144",
-     "url": "https://www.pinterest.es/pin/1143844005392873564",
-     "date": "2026-11-07",
-     "heure": "10:10"
-    },
-    "bluesky": {
-     "uuid": "-1828406217147265510",
-     "url": "https://bsky.app/profile/shawez.bsky.social/post/3mzpkhigapl2g",
-     "date": "2026-11-07",
-     "heure": "10:10"
-    },
-    "tiktok": {
-     "uuid": "-3135229673092133919",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7705359857737583894",
-     "date": "2026-11-07",
-     "heure": "10:30"
-    },
-    "linkedin": {
-     "uuid": "2210218681403329403",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "11:05"
-    },
-    "facebook": {
-     "uuid": "1319204589535970160",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "13:05"
-    }
-   },
-   "reseaux": {
-    "threads": {
-     "vues": 1,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "perdant"
-    },
-    "tiktok": {
-     "vues": 27,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    },
-    "youtube": {
-     "vues": 9,
-     "duree_moy": 2.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "moyen"
-    }
-   },
-   "verdicts": {
-    "instagram": "moyen",
-    "tiktok": "perdant",
-    "youtube": "moyen",
-    "threads": "perdant"
-   },
-   "vues_total": 37,
-   "verdict": "moyen",
-   "vues": 0
-  },
-  {
-   "id": "TR-0611-494-v3",
-   "date": "2026-11-06",
-   "heure": "19:35",
-   "ref": "494",
-   "mot": "BISTRO",
-   "style": "chiffre_choc",
-   "accroche": "Tu signes pour 340 m² à 120 000 € ?",
-   "legende": "120 000 € pour un ensemble d’environ 340 m² avec dépendances, garage et 543 m² de terrain 🔑\n\nCommente BISTRO et je t’env",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://aba9644e.shawez-immo.pages.dev/trial/2026-11-06/bistro-494-v3.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "-5666179037244996879",
-     "url": "https://www.threads.com/@shawez_immo/post/DfbxjemuDvK",
-     "date": "2026-11-07",
-     "heure": "09:40"
-    },
-    "pinterest": {
-     "uuid": "4671102201944165037",
-     "url": "https://www.pinterest.es/pin/1143844005392880219",
-     "date": "2026-11-07",
-     "heure": "12:10"
-    },
-    "bluesky": {
-     "uuid": "-6226238920988998976",
-     "url": "https://bsky.app/profile/shawez.bsky.social/post/3mzpr65c46v2s",
-     "date": "2026-11-07",
-     "heure": "12:10"
-    },
-    "youtube": {
-     "uuid": "5566794281055110419",
-     "url": "https://www.youtube.com/shorts/K5Mj5wZFy2Q",
-     "date": "2026-11-07",
-     "heure": "10:00"
-    },
-    "tiktok": {
-     "uuid": "-8470290912906690310",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "12:00"
-    }
-   },
-   "reseaux": {
-    "youtube": {
-     "vues": 222,
-     "duree_moy": 4.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    }
-   },
-   "verdicts": {
-    "instagram": "moyen",
-    "youtube": "gagnant"
-   },
-   "vues_total": 222,
-   "vues": 0,
-   "verdict": "gagnant"
-  },
-  {
-   "id": "TR-0611-494-v4",
-   "date": "2026-11-06",
-   "heure": "19:35",
-   "ref": "494",
-   "mot": "BISTRO",
-   "style": "revelation",
-   "accroche": "Tu pensais voir une grange ? Pousse la porte",
-   "legende": "Trois niveaux d’habitation, une ancienne salle de bal et des dépendances : un bien rare, chargé d’histoire 🏚️\n\nCommente ",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://aba9644e.shawez-immo.pages.dev/trial/2026-11-06/bistro-494-v4.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "943802898408099800",
-     "url": "https://www.threads.com/@shawez_immo/post/Dfb_S0cxtAi",
-     "date": "2026-11-07",
-     "heure": "11:40"
-    },
-    "pinterest": {
-     "uuid": "2706167908448750435",
-     "url": "https://www.pinterest.es/pin/1143844005392887432",
-     "date": "2026-11-07",
-     "heure": "14:10"
-    },
-    "bluesky": {
-     "uuid": "-5707354803484671246",
-     "url": "https://bsky.app/profile/shawez.bsky.social/post/3mzpxuq7cxz2s",
-     "date": "2026-11-07",
-     "heure": "14:10"
-    },
-    "youtube": {
-     "uuid": "-8757939230068946747",
-     "url": "https://www.youtube.com/shorts/WcwZvZPuT1I",
-     "date": "2026-11-07",
-     "heure": "12:00"
-    }
-   },
-   "reseaux": {
-    "threads": {
-     "vues": 1,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    },
-    "youtube": {
-     "vues": 137,
-     "duree_moy": 2.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    }
-   },
-   "verdicts": {
-    "instagram": "moyen",
-    "youtube": "gagnant",
-    "threads": "perdant"
-   },
-   "vues_total": 138,
-   "vues": 0,
-   "verdict": "gagnant"
-  },
-  {
    "id": "TR-0611-481-v1",
    "date": "2026-11-07",
    "heure": "08:30",
@@ -1863,223 +74,6 @@
     "threads": "perdant"
    },
    "vues_total": 124,
-   "verdict": "gagnant"
-  },
-  {
-   "id": "TR-0611-481-v2",
-   "date": "2026-11-06",
-   "heure": "19:35",
-   "ref": "481",
-   "mot": "ETUDIANT",
-   "style": "revelation",
-   "accroche": "Derrière cette porte, un T2 de 28,66 m²",
-   "legende": "Une entrée, une pièce principale avec kitchenette, une chambre séparée et une salle d’eau 🚪\n\nCommente ETUDIANT et je t’e",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://aba9644e.shawez-immo.pages.dev/trial/2026-11-06/t2-etudiant-481-v2.mp4",
-   "instagram": false,
-   "diffusions": {
-    "youtube": {
-     "uuid": "7045979349329526891",
-     "url": "https://www.youtube.com/shorts/wPNPZkyCD4A",
-     "date": "2026-11-06",
-     "heure": "20:45"
-    },
-    "threads": {
-     "uuid": "-4628240000873314828",
-     "url": "https://www.threads.com/@shawez_immo/post/DfbnQPUKLrp",
-     "date": "2026-11-07",
-     "heure": "08:10"
-    },
-    "pinterest": {
-     "uuid": "-8512628558779758319",
-     "url": "https://www.pinterest.es/pin/1143844005392875335",
-     "date": "2026-11-07",
-     "heure": "10:40"
-    },
-    "bluesky": {
-     "uuid": "-5469848409728922942",
-     "url": "https://bsky.app/profile/shawez.bsky.social/post/3mzpm56e56w2z",
-     "date": "2026-11-07",
-     "heure": "10:40"
-    },
-    "tiktok": {
-     "uuid": "6669886189113135066",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7705440841870888214",
-     "date": "2026-11-07",
-     "heure": "15:45"
-    },
-    "linkedin": {
-     "uuid": "-5828689902082965115",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "12:35"
-    },
-    "facebook": {
-     "uuid": "3129639473149133369",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "15:05"
-    }
-   },
-   "reseaux": {
-    "tiktok": {
-     "vues": 151,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 5,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    },
-    "youtube": {
-     "vues": 6,
-     "duree_moy": 8.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-20T06:52",
-     "verdict": "perdant"
-    }
-   },
-   "verdicts": {
-    "instagram": "moyen",
-    "tiktok": "gagnant",
-    "youtube": "perdant"
-   },
-   "vues_total": 157,
-   "vues": 0,
-   "verdict": "gagnant"
-  },
-  {
-   "id": "TR-0611-481-v3",
-   "date": "2026-11-06",
-   "heure": "19:35",
-   "ref": "481",
-   "mot": "ETUDIANT",
-   "style": "question",
-   "accroche": "Salle de sport en bas, tu dis oui ?",
-   "legende": "Salle de sport, salle de détente, Wi-Fi et accueil inclus dans la résidence. Il ne manque que toi 🏋️\n\nCommente ETUDIANT ",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://aba9644e.shawez-immo.pages.dev/trial/2026-11-06/t2-etudiant-481-v3.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "437842329989891397",
-     "url": "https://www.threads.com/@shawez_immo/post/Dfb0_nKgwe7",
-     "date": "2026-11-07",
-     "heure": "10:10"
-    },
-    "pinterest": {
-     "uuid": "-4522176886705337162",
-     "url": "https://www.pinterest.es/pin/1143844005392882093",
-     "date": "2026-11-07",
-     "heure": "12:40"
-    },
-    "bluesky": {
-     "uuid": "9016330576275196621",
-     "url": "https://bsky.app/profile/shawez.bsky.social/post/3mzpstrrzmq2v",
-     "date": "2026-11-07",
-     "heure": "12:40"
-    },
-    "youtube": {
-     "uuid": "-7455666563997218823",
-     "url": "https://www.youtube.com/shorts/ZkxHizu3_QE",
-     "date": "2026-11-07",
-     "heure": "10:30"
-    },
-    "tiktok": {
-     "uuid": "-745843919276193436",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "12:45"
-    }
-   },
-   "reseaux": {
-    "youtube": {
-     "vues": 79,
-     "duree_moy": 1.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    }
-   },
-   "verdicts": {
-    "instagram": "moyen",
-    "youtube": "gagnant"
-   },
-   "vues_total": 79,
-   "vues": 0,
-   "verdict": "gagnant"
-  },
-  {
-   "id": "TR-0611-481-v4",
-   "date": "2026-11-06",
-   "heure": "19:35",
-   "ref": "481",
-   "mot": "ETUDIANT",
-   "style": "detail_surprenant",
-   "accroche": "Une vraie chambre séparée, oui c'est possible",
-   "legende": "Pas un studio : une vraie chambre séparée, avec la pièce principale et la kitchenette à côté 🛏️\n\nCommente ETUDIANT et je",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://aba9644e.shawez-immo.pages.dev/trial/2026-11-06/t2-etudiant-481-v4.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "-5866159863234475254",
-     "url": "https://www.threads.com/@shawez_immo/post/DfcCuiJIo3g",
-     "date": "2026-11-07",
-     "heure": "12:10"
-    },
-    "pinterest": {
-     "uuid": "-6347312672268138974",
-     "url": "https://www.pinterest.es/pin/1143844005392889662",
-     "date": "2026-11-07",
-     "heure": "14:40"
-    },
-    "bluesky": {
-     "uuid": "2095157321558804422",
-     "url": "https://bsky.app/profile/shawez.bsky.social/post/3mzpzkf7kkm2z",
-     "date": "2026-11-07",
-     "heure": "14:40"
-    },
-    "youtube": {
-     "uuid": "2084366527150178485",
-     "url": "https://www.youtube.com/shorts/R1o-DEoUSeU",
-     "date": "2026-11-07",
-     "heure": "12:30"
-    }
-   },
-   "reseaux": {
-    "threads": {
-     "vues": 1,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    },
-    "youtube": {
-     "vues": 121,
-     "duree_moy": 2.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    }
-   },
-   "verdicts": {
-    "instagram": "moyen",
-    "youtube": "gagnant",
-    "threads": "perdant"
-   },
-   "vues_total": 122,
-   "vues": 0,
    "verdict": "gagnant"
   },
   {
@@ -2158,213 +152,6 @@
    "verdict": "gagnant"
   },
   {
-   "id": "TR-0611-446-v2",
-   "date": "2026-11-06",
-   "heure": "19:35",
-   "ref": "446",
-   "mot": "MONTCHAPET",
-   "style": "question",
-   "accroche": "Premier achat à Dijon, tu visites ?",
-   "legende": "Un T2 de 45,20 m² en rez-de-chaussée d’une petite copropriété, prêt à habiter 🏠\n\nCommente MONTCHAPET et je t’envoie la v",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://aba9644e.shawez-immo.pages.dev/trial/2026-11-06/t2-montchapet-446-v2.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "412556480383175449",
-     "url": "https://www.threads.com/@shawez_immo/post/Dfbqrz6hv2k",
-     "date": "2026-11-07",
-     "heure": "08:40"
-    },
-    "pinterest": {
-     "uuid": "-8275056026305737508",
-     "url": "https://www.pinterest.es/pin/1143844005392876875",
-     "date": "2026-11-07",
-     "heure": "11:10"
-    },
-    "bluesky": {
-     "uuid": "3034182304787089232",
-     "url": "https://bsky.app/profile/shawez.bsky.social/post/3mzpnsfop6e2z",
-     "date": "2026-11-07",
-     "heure": "11:10"
-    },
-    "youtube": {
-     "uuid": "5063405472506530113",
-     "url": "https://www.youtube.com/shorts/tn5o3XNtkuI",
-     "date": "2026-11-07",
-     "heure": "09:00"
-    },
-    "linkedin": {
-     "uuid": "1645807636251034421",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "14:05"
-    },
-    "tiktok": {
-     "uuid": "-627008203189960263",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "10:30"
-    },
-    "facebook": {
-     "uuid": "-1341160015395929370",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "17:05"
-    }
-   },
-   "reseaux": {
-    "youtube": {
-     "vues": 86,
-     "duree_moy": 1.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    }
-   },
-   "verdicts": {
-    "instagram": "moyen",
-    "youtube": "gagnant"
-   },
-   "vues_total": 86,
-   "vues": 0,
-   "verdict": "gagnant"
-  },
-  {
-   "id": "TR-0611-446-v3",
-   "date": "2026-11-06",
-   "heure": "19:35",
-   "ref": "446",
-   "mot": "MONTCHAPET",
-   "style": "revelation",
-   "accroche": "Regarde derrière la porte de la chambre",
-   "legende": "Une belle chambre séparée de 14 m² en parquet chêne, et une salle d’eau avec douche juste à côté 🪵\n\nCommente MONTCHAPET ",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://aba9644e.shawez-immo.pages.dev/trial/2026-11-06/t2-montchapet-446-v3.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "8925375425255392191",
-     "url": "https://www.threads.com/@shawez_immo/post/Dfb4bNvAEOQ",
-     "date": "2026-11-07",
-     "heure": "10:40"
-    },
-    "pinterest": {
-     "uuid": "-1000982092700102905",
-     "url": "https://www.pinterest.es/pin/1143844005392883671",
-     "date": "2026-11-07",
-     "heure": "13:10"
-    },
-    "bluesky": {
-     "uuid": "5048464032364448379",
-     "url": "https://bsky.app/profile/shawez.bsky.social/post/3mzpujfwjwh2g",
-     "date": "2026-11-07",
-     "heure": "13:10"
-    },
-    "youtube": {
-     "uuid": "4365755724501632957",
-     "url": "https://www.youtube.com/shorts/SCalS4pSXWU",
-     "date": "2026-11-07",
-     "heure": "11:00"
-    },
-    "tiktok": {
-     "uuid": "-813043771157429295",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "13:30"
-    }
-   },
-   "reseaux": {
-    "youtube": {
-     "vues": 94,
-     "duree_moy": 2.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    }
-   },
-   "verdicts": {
-    "instagram": "moyen",
-    "youtube": "gagnant"
-   },
-   "vues_total": 94,
-   "vues": 0,
-   "verdict": "gagnant"
-  },
-  {
-   "id": "TR-0611-446-v4",
-   "date": "2026-11-06",
-   "heure": "19:35",
-   "ref": "446",
-   "mot": "MONTCHAPET",
-   "style": "question",
-   "accroche": "Rien à refaire, tu emménages quand ?",
-   "legende": "Double vitrage, chaudière à condensation, fibre, et une cave accessible depuis le logement. Tu poses tes cartons 📦\n\nComm",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://aba9644e.shawez-immo.pages.dev/trial/2026-11-06/t2-montchapet-446-v4.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "-6842821205218671206",
-     "url": "https://www.threads.com/@shawez_immo/post/DfcGKQrlyev",
-     "date": "2026-11-07",
-     "heure": "12:40"
-    },
-    "pinterest": {
-     "uuid": "2465119357346204611",
-     "url": "https://www.pinterest.es/pin/1143844005392916308",
-     "date": "2026-11-07",
-     "heure": "20:10"
-    },
-    "bluesky": {
-     "uuid": "5350670186431006923",
-     "url": "https://bsky.app/profile/shawez.bsky.social/post/3mzq37u2mfw2d",
-     "date": "2026-11-07",
-     "heure": "15:10"
-    },
-    "youtube": {
-     "uuid": "7108037125533157758",
-     "url": "https://www.youtube.com/shorts/vRRbtVuCrm0",
-     "date": "2026-11-07",
-     "heure": "13:00"
-    }
-   },
-   "reseaux": {
-    "threads": {
-     "vues": 1,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    },
-    "youtube": {
-     "vues": 91,
-     "duree_moy": 2.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    }
-   },
-   "verdicts": {
-    "instagram": "moyen",
-    "youtube": "gagnant",
-    "threads": "perdant"
-   },
-   "vues_total": 92,
-   "vues": 0,
-   "verdict": "gagnant"
-  },
-  {
    "id": "TR-0611-507-v1",
    "date": "2026-11-07",
    "heure": "15:00",
@@ -2416,416 +203,6 @@
    },
    "vues_total": 117,
    "verdict": "gagnant"
-  },
-  {
-   "id": "TR-0611-507-v2",
-   "date": "2026-11-06",
-   "heure": "19:35",
-   "ref": "507",
-   "mot": "POTENTIEL",
-   "style": "question",
-   "accroche": "Deux belles cheminées, tu allumes laquelle ?",
-   "legende": "Deux belles cheminées en bon état, un parquet et des volumes d’ancien, au premier étage à Dijon 🔥\n\nCommente POTENTIEL et",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://aba9644e.shawez-immo.pages.dev/trial/2026-11-06/t2-potentiel-507-v2.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "4608468211055477763",
-     "url": "https://www.threads.com/@shawez_immo/post/DfbuHq2T6pp",
-     "date": "2026-11-07",
-     "heure": "09:10"
-    },
-    "pinterest": {
-     "uuid": "5988195485546008303",
-     "url": "https://www.pinterest.es/pin/1143844005392878569",
-     "date": "2026-11-07",
-     "heure": "11:40"
-    },
-    "bluesky": {
-     "uuid": "-8395378002080805523",
-     "url": "https://bsky.app/profile/shawez.bsky.social/post/3mzppiia5yd2v",
-     "date": "2026-11-07",
-     "heure": "11:40"
-    },
-    "youtube": {
-     "uuid": "7105844892042218866",
-     "url": "https://www.youtube.com/shorts/JAuEJEMnw1Q",
-     "date": "2026-11-07",
-     "heure": "09:30"
-    },
-    "tiktok": {
-     "uuid": "6133969831806061408",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "11:15"
-    },
-    "linkedin": {
-     "uuid": "712590588625505020",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "15:35"
-    },
-    "facebook": {
-     "uuid": "-1021070570767103022",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "13:05"
-    }
-   },
-   "reseaux": {
-    "threads": {
-     "vues": 4,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    },
-    "youtube": {
-     "vues": 733,
-     "duree_moy": 2.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    }
-   },
-   "verdicts": {
-    "instagram": "moyen",
-    "youtube": "gagnant",
-    "threads": "perdant"
-   },
-   "vues_total": 737,
-   "vues": 0,
-   "verdict": "gagnant"
-  },
-  {
-   "id": "TR-0611-507-v3",
-   "date": "2026-11-06",
-   "heure": "19:35",
-   "ref": "507",
-   "mot": "POTENTIEL",
-   "style": "question",
-   "accroche": "Tu oses rafraîchir ce T2 de 44 m² ?",
-   "legende": "44,30 m² Carrez, un rafraîchissement global à prévoir, et tout le charme de l’ancien à garder 🎨\n\nCommente POTENTIEL et j",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://aba9644e.shawez-immo.pages.dev/trial/2026-11-06/t2-potentiel-507-v3.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "5004160393918629901",
-     "url": "https://www.threads.com/@shawez_immo/post/Dfb73LWBL5v",
-     "date": "2026-11-07",
-     "heure": "11:10"
-    },
-    "pinterest": {
-     "uuid": "-2333847087612018091",
-     "url": "https://www.pinterest.es/pin/1143844005392885570",
-     "date": "2026-11-07",
-     "heure": "13:40"
-    },
-    "bluesky": {
-     "uuid": "4712916529893688826",
-     "url": "https://bsky.app/profile/shawez.bsky.social/post/3mzpw73xldh2s",
-     "date": "2026-11-07",
-     "heure": "13:40"
-    },
-    "youtube": {
-     "uuid": "-1112176224210039421",
-     "url": "https://www.youtube.com/shorts/4cHbibB54Pw",
-     "date": "2026-11-07",
-     "heure": "11:30"
-    },
-    "tiktok": {
-     "uuid": "-7685404973805383997",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "11:15"
-    }
-   },
-   "reseaux": {
-    "youtube": {
-     "vues": 59,
-     "duree_moy": 1.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    }
-   },
-   "verdicts": {
-    "instagram": "moyen",
-    "youtube": "moyen"
-   },
-   "vues_total": 59,
-   "vues": 0,
-   "verdict": "moyen"
-  },
-  {
-   "id": "TR-0611-507-v4",
-   "date": "2026-11-06",
-   "heure": "19:35",
-   "ref": "507",
-   "mot": "POTENTIEL",
-   "style": "question",
-   "accroche": "Une chambre de 20 m², tu y mets quoi ?",
-   "legende": "Une grande chambre de 20 m² avec parquet, un séjour de 15 m² et une cave voûtée, dans une copropriété ancienne 🛋️\n\nComme",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://aba9644e.shawez-immo.pages.dev/trial/2026-11-06/t2-potentiel-507-v4.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "-5185538598912242276",
-     "url": "https://www.threads.com/@shawez_immo/post/DfcJmITCu0I",
-     "date": "2026-11-07",
-     "heure": "13:10"
-    },
-    "youtube": {
-     "uuid": "1908931663354938083",
-     "url": "https://www.youtube.com/shorts/YujEIIZwu2A",
-     "date": "2026-11-07",
-     "heure": "13:30"
-    },
-    "pinterest": {
-     "uuid": "8678263421972136204",
-     "url": "https://www.pinterest.es/pin/1143844005392961060",
-     "date": "2026-11-08",
-     "heure": "09:10"
-    },
-    "bluesky": {
-     "uuid": "5173278792225868364",
-     "url": "https://bsky.app/profile/shawez.bsky.social/post/3mzrxkz4bz62k",
-     "date": "2026-11-08",
-     "heure": "09:10"
-    }
-   },
-   "reseaux": {
-    "youtube": {
-     "vues": 217,
-     "duree_moy": 2.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    }
-   },
-   "verdicts": {
-    "instagram": "moyen",
-    "youtube": "gagnant"
-   },
-   "vues_total": 217,
-   "vues": 0,
-   "verdict": "gagnant"
-  },
-  {
-   "id": "TR-0611-527-x",
-   "date": "2026-11-06",
-   "heure": "12:00",
-   "ref": "527",
-   "mot": "BEAUNE",
-   "style": "chiffre_choc",
-   "legende": "2 500 000 € derrière cette porte.\n\nUn hôtel particulier du XVIIe siècle en plein cœur historique de Beaune. 360 m², une ",
-   "source": "autre",
-   "uuid": "3516926426847398146",
-   "url": "https://www.instagram.com/reel/DfZdgxdGb4I/",
-   "statut": "publie",
-   "vues": 4,
-   "duree_moy": 7.77,
-   "partages": 0,
-   "enregistrements": 0,
-   "commentaires": 0,
-   "mesure_le": "2026-11-20T06:52",
-   "verdicts": {
-    "instagram": "moyen",
-    "tiktok": "gagnant",
-    "youtube": "perdant",
-    "facebook": "moyen",
-    "threads": "perdant",
-    "linkedin": "perdant"
-   },
-   "vues_total": 314,
-   "verdict": "gagnant",
-   "diffusions": {
-    "threads": {
-     "uuid": "8456522665124645094",
-     "url": "https://www.threads.com/@shawez_immo/post/DfcQdj2hl2y",
-     "date": "2026-11-07",
-     "heure": "14:10"
-    },
-    "linkedin": {
-     "uuid": "-6736485362030328276",
-     "url": "https://linkedin.com/feed/update/urn:li:ugcPost:7525090408532520960",
-     "date": "2026-11-08",
-     "heure": "08:00"
-    },
-    "pinterest": {
-     "uuid": "-8041158289278087533",
-     "url": "https://www.pinterest.es/pin/1143844005392958309",
-     "date": "2026-11-08",
-     "heure": "08:10"
-    },
-    "bluesky": {
-     "uuid": "6775425091150628496",
-     "url": "https://bsky.app/profile/shawez.bsky.social/post/3mzru7qx3xc2n",
-     "date": "2026-11-08",
-     "heure": "08:10"
-    },
-    "tiktok": {
-     "uuid": "-6802683234020735563",
-     "url": "https://www.tiktok.com/@shawez_immo/video/7705708156076313878",
-     "date": "2026-11-08",
-     "heure": "09:00"
-    },
-    "youtube": {
-     "uuid": "-8009437764103942743",
-     "url": "https://www.youtube.com/shorts/5RIhxrGVvvU",
-     "date": "2026-11-07",
-     "heure": "14:30"
-    },
-    "facebook": {
-     "uuid": "235441059028551569",
-     "url": "https://facebook.com/reel/2930371340677929",
-     "date": "2026-11-08",
-     "heure": "09:00"
-    }
-   },
-   "reseaux": {
-    "threads": {
-     "vues": 5,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    },
-    "tiktok": {
-     "vues": 283,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 5,
-     "commentaires": 0,
-     "mesure_le": "2026-11-22T06:55"
-    },
-    "facebook": {
-     "vues": 10,
-     "duree_moy": 3.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-22T06:55"
-    },
-    "linkedin": {
-     "vues": 12,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-22T06:55"
-    },
-    "youtube": {
-     "vues": 3,
-     "duree_moy": 2.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    }
-   }
-  },
-  {
-   "id": "TR-0611-525-x",
-   "date": "2026-11-06",
-   "heure": "18:30",
-   "ref": "525",
-   "mot": "NEUILLY",
-   "style": "revelation",
-   "legende": "Une simple porte ? Regarde ce qu'il y a derrière.\n\nMaison construite en 2018, 149 m² habitables sur un terrain de 429 m²",
-   "source": "autre",
-   "uuid": "9085951140124050073",
-   "url": "https://www.instagram.com/reel/DfaJ0f_knvp/",
-   "statut": "publie",
-   "vues": 0,
-   "duree_moy": 0.0,
-   "partages": 0,
-   "enregistrements": 0,
-   "commentaires": 0,
-   "mesure_le": "2026-11-07T06:54",
-   "verdicts": {
-    "instagram": "moyen",
-    "youtube": "perdant",
-    "threads": "perdant"
-   },
-   "vues_total": 9,
-   "verdict": "moyen",
-   "diffusions": {
-    "threads": {
-     "uuid": "-3878647195722497049",
-     "url": "https://www.threads.com/@shawez_immo/post/DfcT5S_t8_i",
-     "date": "2026-11-07",
-     "heure": "14:40"
-    },
-    "linkedin": {
-     "uuid": "-101253011290961874",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "09:30"
-    },
-    "pinterest": {
-     "uuid": "2412020468457754242",
-     "url": "https://www.pinterest.es/pin/1143844005392959797",
-     "date": "2026-11-08",
-     "heure": "08:40"
-    },
-    "bluesky": {
-     "uuid": "-8297627712887305063",
-     "url": "https://bsky.app/profile/shawez.bsky.social/post/3mzrvvf5ryy2t",
-     "date": "2026-11-08",
-     "heure": "08:40"
-    },
-    "tiktok": {
-     "uuid": "-6780953886346163143",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "09:45"
-    },
-    "youtube": {
-     "uuid": "5065421589417249522",
-     "url": "https://www.youtube.com/shorts/lxw2-q96TzU",
-     "date": "2026-11-07",
-     "heure": "15:30"
-    },
-    "facebook": {
-     "uuid": "-8078742991757753988",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "11:05"
-    }
-   },
-   "reseaux": {
-    "threads": {
-     "vues": 4,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    },
-    "youtube": {
-     "vues": 5,
-     "duree_moy": 9.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59"
-    }
-   }
   },
   {
    "id": "TR-1011-525-x",
@@ -20326,17 +17703,17 @@
     }
    },
    "url": "https://www.instagram.com/reel/Dgcc8wQCc9C/",
-   "vues": 1259,
-   "duree_moy": 5.43,
+   "vues": 1260,
+   "duree_moy": 5.427,
    "partages": 3,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-06T06:50",
+   "mesure_le": "2026-12-07T06:51",
    "verdicts": {
     "instagram": "gagnant",
     "linkedin": "donnees_insuffisantes"
    },
-   "vues_total": 1270,
+   "vues_total": 1271,
    "verdict": "gagnant",
    "reseaux": {
     "linkedin": {
@@ -20344,8 +17721,8 @@
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-12-06T06:50",
+     "commentaires": 20261203115000,
+     "mesure_le": "2026-12-07T06:51",
      "verdict": "donnees_insuffisantes"
     }
    }
@@ -20367,7 +17744,7 @@
    "diffusions": {
     "threads": {
      "uuid": "-797839705416513400",
-     "url": "",
+     "url": "https://www.threads.com/@shawez_immo/post/Dgmu62Kp6zl",
      "date": "2026-12-06",
      "heure": "12:20"
     }
@@ -20452,7 +17829,7 @@
     },
     "linkedin": {
      "uuid": "8432562297327733113",
-     "url": "",
+     "url": "https://linkedin.com/feed/update/urn:li:ugcPost:7535309798620344320",
      "date": "2026-12-06",
      "heure": "12:50"
     }
@@ -20463,10 +17840,10 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-06T06:50",
+   "mesure_le": "2026-12-07T06:51",
    "verdicts": {
     "instagram": "moyen",
-    "threads": "en_cours"
+    "threads": "donnees_insuffisantes"
    },
    "vues_total": 178,
    "verdict": "moyen",
@@ -20476,9 +17853,9 @@
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-12-06T06:50",
-     "verdict": "en_cours"
+     "commentaires": 20261205112054,
+     "mesure_le": "2026-12-07T06:51",
+     "verdict": "donnees_insuffisantes"
     }
    }
   },
@@ -20578,7 +17955,7 @@
     },
     "pinterest": {
      "uuid": "-8703727835173271770",
-     "url": "",
+     "url": "https://www.pinterest.es/pin/1143844005395288405",
      "date": "2026-12-06",
      "heure": "18:20"
     }
@@ -20589,16 +17966,16 @@
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-12-06T06:50",
-     "verdict": "en_cours"
+     "commentaires": 20261205115000,
+     "mesure_le": "2026-12-07T06:51",
+     "verdict": "donnees_insuffisantes"
     }
    },
    "verdicts": {
-    "linkedin": "en_cours"
+    "linkedin": "donnees_insuffisantes"
    },
    "vues_total": 5,
-   "verdict": "en_cours"
+   "verdict": "donnees_insuffisantes"
   },
   {
    "id": "TR-2911-loft-sauna-fort",
@@ -20636,7 +18013,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-06T06:50",
+   "mesure_le": "2026-12-07T06:51",
    "verdicts": {
     "instagram": "moyen"
    },
@@ -20713,8 +18090,8 @@
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-12-06T06:50",
+     "commentaires": 20261202112057,
+     "mesure_le": "2026-12-07T06:51",
      "verdict": "donnees_insuffisantes"
     }
    },
@@ -20761,7 +18138,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-06T06:50",
+   "mesure_le": "2026-12-07T06:51",
    "verdicts": {
     "instagram": "moyen"
    },
@@ -20856,12 +18233,12 @@
    "source_fichier": "~/TrialReels-Studio/inputs/Dew_FiqtKYj.mp4 (VP9 4,9 Mb/s)",
    "reseaux": {
     "tiktok": {
-     "vues": 1609,
+     "vues": 1673,
      "duree_moy": 0.0,
      "partages": 4,
      "enregistrements": 13,
      "commentaires": 1,
-     "mesure_le": "2026-12-06T06:50",
+     "mesure_le": "2026-12-07T06:51",
      "verdict": "donnees_insuffisantes"
     },
     "threads": {
@@ -20869,8 +18246,8 @@
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-12-06T06:50",
+     "commentaires": 20261129212330,
+     "mesure_le": "2026-12-07T06:51",
      "verdict": "donnees_insuffisantes"
     }
    },
@@ -20879,15 +18256,15 @@
     "tiktok": "donnees_insuffisantes",
     "threads": "donnees_insuffisantes"
    },
-   "vues_total": 5390,
-   "vues": 3744,
+   "vues_total": 5484,
+   "vues": 3774,
    "verdict": "gagnant",
    "url": "https://www.instagram.com/reel/DgfBwfdgc1D/",
-   "duree_moy": 6.716,
+   "duree_moy": 6.734,
    "partages": 11,
-   "enregistrements": 5,
+   "enregistrements": 4,
    "commentaires": 0,
-   "mesure_le": "2026-12-06T06:50"
+   "mesure_le": "2026-12-07T06:51"
   },
   {
    "id": "TR-2911-beaune-course-duel",
@@ -20950,10 +18327,10 @@
     "linkedin": {
      "vues": 5,
      "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-12-06T06:50",
+     "partages": 1,
+     "enregistrements": 0,
+     "commentaires": 20261202115000,
+     "mesure_le": "2026-12-07T06:51",
      "verdict": "donnees_insuffisantes"
     }
    },
@@ -20980,7 +18357,7 @@
    "diffusions": {
     "bluesky": {
      "uuid": "5898418971472906767",
-     "url": "",
+     "url": "https://bsky.app/profile/shawez.bsky.social/post/3n3zb4umi2h2c",
      "date": "2026-12-06",
      "heure": "17:40"
     }
@@ -21032,16 +18409,16 @@
     }
    },
    "url": "https://www.instagram.com/reel/DghcjciCApG/",
-   "vues": 341,
-   "duree_moy": 3.642,
+   "vues": 343,
+   "duree_moy": 3.628,
    "partages": 0,
    "enregistrements": 1,
    "commentaires": 0,
-   "mesure_le": "2026-12-06T06:50",
+   "mesure_le": "2026-12-07T06:51",
    "verdicts": {
     "instagram": "moyen"
    },
-   "vues_total": 341,
+   "vues_total": 343,
    "verdict": "moyen"
   },
   {
@@ -21069,16 +18446,16 @@
     }
    },
    "url": "https://www.instagram.com/reel/DghmjFEgpQW/",
-   "vues": 526,
-   "duree_moy": 5.703,
+   "vues": 528,
+   "duree_moy": 5.687,
    "partages": 1,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-06T06:50",
+   "mesure_le": "2026-12-07T06:51",
    "verdicts": {
     "instagram": "gagnant"
    },
-   "vues_total": 526,
+   "vues_total": 528,
    "verdict": "gagnant"
   },
   {
@@ -21188,7 +18565,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-06T06:50",
+   "mesure_le": "2026-12-07T06:51",
    "verdicts": {
     "instagram": "moyen"
    },
@@ -21232,7 +18609,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-06T06:50",
+   "mesure_le": "2026-12-07T06:51",
    "verdicts": {
     "instagram": "moyen"
    },
@@ -21270,7 +18647,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-06T06:50",
+   "mesure_le": "2026-12-07T06:51",
    "verdicts": {
     "instagram": "moyen"
    },
@@ -21365,12 +18742,12 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-06T06:50",
+   "mesure_le": "2026-12-07T06:51",
    "verdicts": {
-    "instagram": "en_cours"
+    "instagram": "moyen"
    },
    "vues_total": 117,
-   "verdict": "en_cours"
+   "verdict": "moyen"
   },
   {
    "id": "TR-3011-studio-bali-meilleur",
@@ -21399,7 +18776,18 @@
      "musique": "Tropic Fuse (bibliothèque YouTube)"
     }
    },
-   "url": "https://www.instagram.com/reel/Dgk0imECdn3/"
+   "url": "https://www.instagram.com/reel/Dgk0imECdn3/",
+   "vues": 1,
+   "duree_moy": 0.577,
+   "partages": 0,
+   "enregistrements": 0,
+   "commentaires": 0,
+   "mesure_le": "2026-12-07T06:51",
+   "verdicts": {
+    "instagram": "perdant"
+   },
+   "vues_total": 1,
+   "verdict": "perdant"
   },
   {
    "id": "TR-3011-loft-sauna-duel",
@@ -21450,17 +18838,17 @@
    "publication": "2026-12-05T20:00",
    "musique": "Feeling Good - Neon Avenue (1681984019700492)",
    "url": "https://www.instagram.com/reel/Dgk_E1sFdOq/",
-   "vues": 113,
-   "duree_moy": 2.464,
+   "vues": 115,
+   "duree_moy": 2.436,
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-06T06:50",
+   "mesure_le": "2026-12-07T06:51",
    "verdicts": {
-    "instagram": "en_cours"
+    "instagram": "moyen"
    },
-   "vues_total": 113,
-   "verdict": "en_cours"
+   "vues_total": 115,
+   "verdict": "moyen"
   },
   {
    "id": "TR-0112-studio-marrakech-duel",
@@ -21479,7 +18867,19 @@
    "uuid": "-4006631019985222182",
    "autre": "t4-deux-balcons",
    "publication": "2026-12-06T12:30",
-   "musique": "Perfect Day - LAVLO (881565988138068)"
+   "musique": "Perfect Day - LAVLO (881565988138068)",
+   "url": "https://www.instagram.com/reel/DgmwHzLAlxr/",
+   "vues": 220,
+   "duree_moy": 3.785,
+   "partages": 0,
+   "enregistrements": 0,
+   "commentaires": 0,
+   "mesure_le": "2026-12-07T06:51",
+   "verdicts": {
+    "instagram": "en_cours"
+   },
+   "vues_total": 220,
+   "verdict": "en_cours"
   },
   {
    "id": "TR-0112-loft-sauna-duel",
@@ -21500,7 +18900,19 @@
    "publication": "2026-12-06T17:00",
    "musique": "Catch The Spirit (Instrumental) - Global Genius (617195401283615)",
    "debut": 5,
-   "debut2": 10
+   "debut2": 10,
+   "url": "https://www.instagram.com/reel/DgnPdoqiU_k/",
+   "vues": 116,
+   "duree_moy": 2.774,
+   "partages": 0,
+   "enregistrements": 0,
+   "commentaires": 0,
+   "mesure_le": "2026-12-07T06:51",
+   "verdicts": {
+    "instagram": "en_cours"
+   },
+   "vues_total": 116,
+   "verdict": "en_cours"
   },
   {
    "id": "TR-0112-studio-bali-duel",
@@ -21521,7 +18933,19 @@
    "publication": "2026-12-06T20:00",
    "musique": "Living Loud (Instrumental) - Ella Joy Meir (939668751945301)",
    "debut": 5,
-   "debut2": 2
+   "debut2": 2,
+   "url": "https://www.instagram.com/reel/DgnkAecE53X/",
+   "vues": 116,
+   "duree_moy": 2.74,
+   "partages": 0,
+   "enregistrements": 0,
+   "commentaires": 0,
+   "mesure_le": "2026-12-07T06:51",
+   "verdicts": {
+    "instagram": "en_cours"
+   },
+   "vues_total": 116,
+   "verdict": "en_cours"
   },
   {
    "id": "TR-0112-estimation-x",
@@ -21540,7 +18964,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-06T06:50",
+   "mesure_le": "2026-12-07T06:51",
    "verdicts": {
     "instagram": "moyen"
    },
@@ -21612,11 +19036,11 @@
    "url": "https://www.instagram.com/reel/DgZ4NUVlPMH/",
    "statut": "publie",
    "vues": 537,
-   "duree_moy": 12.358,
+   "duree_moy": 13.812,
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-06T06:50",
+   "mesure_le": "2026-12-07T06:51",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -21744,7 +19168,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-06T06:50",
+   "mesure_le": "2026-12-07T06:51",
    "verdicts": {
     "instagram": "perdant"
    },
@@ -21907,7 +19331,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-06T06:50",
+   "mesure_le": "2026-12-07T06:51",
    "verdicts": {
     "instagram": "perdant"
    },
@@ -21929,7 +19353,19 @@
    "statut": "publie",
    "instagram": true,
    "uuid": "6982948768188482236",
-   "note": "Fabriqué le 03/12 07h35, duel avec loft-sauna (château 10-30 s, loft 4-24 s), musique Pop The Top"
+   "note": "Fabriqué le 03/12 07h35, duel avec loft-sauna (château 10-30 s, loft 4-24 s), musique Pop The Top",
+   "url": "https://www.instagram.com/reel/DgnBttNAglq/",
+   "vues": 244,
+   "duree_moy": 3.194,
+   "partages": 0,
+   "enregistrements": 0,
+   "commentaires": 0,
+   "mesure_le": "2026-12-07T06:51",
+   "verdicts": {
+    "instagram": "en_cours"
+   },
+   "vues_total": 244,
+   "verdict": "en_cours"
   },
   {
    "id": "TR-0312-studio-marrakech-duel",
