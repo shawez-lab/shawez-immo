@@ -3,7 +3,13 @@
  "annonces": {
   "519": {
    "ref": "519",
-   "mandat": {"numero": "519", "type": "mandat simple de vente", "signe": "2026-10-15", "signature": "Yousign", "drive": "1VcuUE8rvZQfKcTFZ_vBCx0Lij0jtaM_L"},
+   "mandat": {
+    "numero": "519",
+    "type": "mandat simple de vente",
+    "signe": "2026-10-15",
+    "signature": "Yousign",
+    "drive": "1VcuUE8rvZQfKcTFZ_vBCx0Lij0jtaM_L"
+   },
    "type": "Appartement",
    "commune": "Dijon",
    "cp": "21000",
@@ -13,10 +19,97 @@
    "status": "en vente",
    "first_seen": "2026-10-15",
    "status_changed": "2026-10-15",
-   "atouts": ["Deux balcons", "Lumineux", "2e étage", "Cave", "Grenier"],
-   "caracteristiques": {"nbetage": "2", "nbchambres": "2", "balcon": "OUI", "cave": "OUI", "copropriete": "OUI", "honoraires_vendeur": "OUI"},
+   "atouts": [
+    "Deux balcons",
+    "Lumineux",
+    "2e étage",
+    "Cave",
+    "Grenier"
+   ],
+   "caracteristiques": {
+    "nbetage": "2",
+    "nbchambres": "2",
+    "balcon": "OUI",
+    "cave": "OUI",
+    "copropriete": "OUI",
+    "honoraires_vendeur": "OUI"
+   },
    "description_expurgee": "Appartement de 4 pièces au 2e étage d'une résidence du quartier des Bourroches, à 10 minutes du centre de Dijon. Il comprend une pièce de vie, deux chambres, une pièce supplémentaire, une cuisine, une salle d'eau, un WC séparé et une entrée avec penderie. Lumineux, il profite de deux balcons. Une cave et un grenier complètent le bien.",
-   "photos": {"fichiers": []}
+   "photos": {
+    "fichiers": []
+   }
+  },
+  "CHATEAU": {
+   "ref": "CHATEAU",
+   "mandat": {
+    "numero": "537",
+    "type": "délégation de mandat simple de vente",
+    "signe": "2026-11-23",
+    "signature": "Modelo",
+    "drive": ""
+   },
+   "type": "Bureaux",
+   "commune": "Dijon",
+   "cp": "21000",
+   "secteur": "centre-ville, secteur des rues du Château et du Temple",
+   "prix": 336420,
+   "surface": 178,
+   "status": "en vente",
+   "first_seen": "2026-12-07",
+   "status_changed": "2026-12-07",
+   "honoraires_texte": "Prix de vente : 336 420 € honoraires inclus, soit 320 400 € hors honoraires. Honoraires de 16 020 € (5 % TTC du prix hors honoraires) à la charge de l'acquéreur. Taxe foncière : environ 5 000 € par an.",
+   "atouts": [
+    "Centre-ville",
+    "Ascenseur sans marche",
+    "1er étage",
+    "Entrée indépendante",
+    "Disponible immédiatement"
+   ],
+   "caracteristiques": {
+    "nbetage": "1",
+    "ascenseur": "OUI",
+    "prix_honoraires_inclus": "OUI"
+   },
+   "description_expurgee": "Installez votre activité au cœur de Dijon, dans le secteur des rues du Château et du Temple.\n\nCôté rue du Château, ce plateau professionnel de 178 m² se trouve au premier étage d'un immeuble avec ascenseur accessible sans marche. Il dispose de sa propre entrée et d'un accès aux sanitaires. L'ancienne trémie a été rebouchée.\n\nSes grandes fenêtres et ses volumes se prêtent à plusieurs organisations : bureaux individuels, espace de travail partagé, salle de réunion ou accueil de clientèle.\n\nDes travaux sont à prévoir pour adapter les locaux à votre activité. Le lot a été retiré du chauffage collectif : le chauffage est à installer. Travaux, chauffage et compteurs sont à la charge de l'acquéreur. Restauration exclue.\n\nDisponible immédiatement. Ce plateau est aussi proposé à la location, et un second plateau est disponible dans l'immeuble.",
+   "photos": {
+    "fichiers": []
+   }
+  },
+  "TEMPLE": {
+   "ref": "TEMPLE",
+   "mandat": {
+    "numero": "537",
+    "type": "délégation de mandat simple de vente",
+    "signe": "2026-11-23",
+    "signature": "Modelo",
+    "drive": ""
+   },
+   "type": "Bureaux",
+   "commune": "Dijon",
+   "cp": "21000",
+   "secteur": "centre-ville, secteur des rues du Château et du Temple",
+   "prix": 463050,
+   "surface": 245,
+   "status": "en vente",
+   "first_seen": "2026-12-07",
+   "status_changed": "2026-12-07",
+   "honoraires_texte": "Prix de vente : 463 050 € honoraires inclus, soit 441 000 € hors honoraires. Honoraires de 22 050 € (5 % TTC du prix hors honoraires) à la charge de l'acquéreur. Taxe foncière : environ 7 000 € par an.",
+   "atouts": [
+    "Centre-ville",
+    "Ascenseur sans marche",
+    "Divisible",
+    "Entrée indépendante",
+    "Disponible immédiatement"
+   ],
+   "caracteristiques": {
+    "nbetage": "1",
+    "ascenseur": "OUI",
+    "prix_honoraires_inclus": "OUI"
+   },
+   "description_expurgee": "Installez votre activité au cœur de Dijon, dans le secteur des rues du Château et du Temple.\n\nCôté rue du Temple, ce plateau professionnel de 245 m² se trouve au premier étage d'un immeuble avec ascenseur accessible sans marche. Il dispose de sa propre entrée et d'un accès aux sanitaires.\n\nLa surface est divisible en deux espaces d'environ 170 m² et 75 m². Ses longues rangées de fenêtres et son grand espace ouvert se prêtent à plusieurs organisations : bureaux individuels, espace de travail partagé, salle de réunion ou accueil de clientèle.\n\nDes travaux sont à prévoir pour adapter les locaux à votre activité. Le lot a été retiré du chauffage collectif : le chauffage est à installer. Travaux, chauffage et compteurs sont à la charge de l'acquéreur. Restauration exclue.\n\nDisponible immédiatement. Ce plateau est aussi proposé à la location, et un second plateau est disponible dans l'immeuble.",
+   "photos": {
+    "fichiers": []
+   }
   }
  }
 }

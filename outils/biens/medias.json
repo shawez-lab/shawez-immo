@@ -559,6 +559,23 @@
     "photos_hd": []
    }
   },
+  "CHATEAU": {
+   "drive": {
+    "dossier": "1QtDRfHU_B2E9pgKGYptghnl1uep5nYTW",
+    "maj": "2026-12-07",
+    "photos_drive": 7,
+    "photos_hd": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "seules": true
+   }
+  },
   "Combottes": {
    "drive": {
     "dossier": "19TSqI8hIbfHS3TTZzSA5lxgCjijc6Tc7",
@@ -596,6 +613,22 @@
     "photos_hd": []
    },
    "video_de": "415"
+  },
+  "TEMPLE": {
+   "drive": {
+    "dossier": "1QtDRfHU_B2E9pgKGYptghnl1uep5nYTW",
+    "maj": "2026-12-07",
+    "photos_drive": 6,
+    "photos_hd": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "seules": true
+   }
   }
  }
 }
