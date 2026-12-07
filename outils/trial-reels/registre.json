@@ -19609,6 +19609,14 @@
      "url": "",
      "date": "2026-12-07",
      "heure": "12:50"
+    },
+    "youtube": {
+     "uuid": "https://youtube.com/shorts/4bM6CHA5__k",
+     "url": "",
+     "date": "2026-12-07",
+     "heure": "19:45",
+     "via": "chrome",
+     "musique": "Journeyman (bibliothèque YouTube)"
     }
    }
   },
@@ -19627,7 +19635,17 @@
    "statut": "publie",
    "instagram": true,
    "uuid": "2967333530350930745",
-   "note": "Fabriqué le 05/12 19h35. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire) ; t4-deux-balcons sans mot-clé. Nouvelle coupe 0-16 s : arrivée par la cour, kitchenette, lit, écran, baignoire balnéo. Musique The Best Day (130 s)."
+   "note": "Fabriqué le 05/12 19h35. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire) ; t4-deux-balcons sans mot-clé. Nouvelle coupe 0-16 s : arrivée par la cour, kitchenette, lit, écran, baignoire balnéo. Musique The Best Day (130 s).",
+   "diffusions": {
+    "youtube": {
+     "uuid": "https://youtube.com/shorts/LQ2wBuHSKpM",
+     "url": "",
+     "date": "2026-12-07",
+     "heure": "19:00",
+     "via": "chrome",
+     "musique": "Statement (bibliothèque YouTube)"
+    }
+   }
   },
   {
    "id": "TR-0512-chateau-visite-fort-drone",
