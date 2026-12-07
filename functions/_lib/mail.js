@@ -103,27 +103,36 @@ export function mime({ from, to, subject, text, html, replyTo, pieces: jointes =
 }
 
 /* Envoie un e-mail. Renvoie true si un service l'a accepté ; sinon false, et « detail » dit pourquoi (journal, santé). */
-export async function envoyer(env, m, detail = {}) {
+export async function envoyer(env, m, detail = {}, cleUnique = '') {
   const from = env.MAIL_FROM || 'estimation@shawez-immo.com';
   const jointes = pieces(m.pieces);
   const agenda = m.agenda || null;
   const msg = { ...m, from, subject: String(m.subject || '').replace(/[\r\n]+/g, ' '), pieces: jointes, agenda };
   if (adresseDeTest(m.to)) { detail.raison = 'adresse_de_test'; return false; }
+  // Pour un envoi qui a une clé métier, un résultat inconnu impose une vérification avant tout nouvel essai.
+  const sansConfirmation = () => { detail.raison = 'transport_non_confirme'; return false; };
   if (env.RESEND_API_KEY) {
     try {
       const corps = { from: `${NOM_EXPEDITEUR} <${from}>`, to: [m.to], subject: msg.subject, text: m.text, html: m.html, reply_to: m.replyTo || env.REPLY_TO || 'shawez@gravelin-immo.com' };
       const attaches = jointes.map((p) => ({ filename: p.nom, content: p.b64, content_type: p.type }));
       if (agenda) attaches.push({ filename: 'invitation.ics', content: b64(agenda).replace(/\r\n/g, ''), content_type: 'text/calendar; charset=utf-8; method=REQUEST' });
       if (attaches.length) corps.attachments = attaches;
+      const headers = { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' };
+      if (cleUnique) headers['Idempotency-Key'] = cleUnique;
       const r = await fetch(env.RESEND_API_URL || 'https://api.resend.com/emails', {
         method: 'POST',
-        headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify(corps),
       });
       if (r.ok) { detail.voie = 'resend'; return true; }
       detail.resend = `${r.status} ${(await r.text()).slice(0, 300)}`;
       console.log('resend', detail.resend);
-    } catch (e) { detail.resend = String(e && e.message); console.log('resend', detail.resend); }
+      if (cleUnique && (r.status === 408 || r.status === 409 || r.status >= 500)) return sansConfirmation();
+    } catch (e) {
+      detail.resend = String(e && e.message);
+      console.log('resend', detail.resend);
+      if (cleUnique) return sansConfirmation();
+    }
   }
   if (env.EMAIL) {
     try {
@@ -132,11 +141,16 @@ export async function envoyer(env, m, detail = {}) {
       await env.EMAIL.send({ to: m.to, from: { email: from, name: NOM_EXPEDITEUR }, subject: msg.subject, text: m.text, html: m.html, replyTo: m.replyTo });
       detail.voie = 'email'; return true;
     } catch (e1) {
+      if (cleUnique && !jointes.length && !agenda) return sansConfirmation();
       try {
         const { EmailMessage } = await import('cloudflare:email');
         await env.EMAIL.send(new EmailMessage(from, m.to, mime(msg)));
         detail.voie = 'email'; return true;
-      } catch (e2) { detail.email = `${e1 && e1.message} / ${e2 && e2.message}`; console.log('email', detail.email); }
+      } catch (e2) {
+        detail.email = `${e1 && e1.message} / ${e2 && e2.message}`;
+        console.log('email', detail.email);
+        if (cleUnique) return sansConfirmation();
+      }
     }
   }
   if (env.MAILER) {
