@@ -52,7 +52,7 @@ function database({ cached = true, decision = 'attente', confirmed = false, repl
 
 test('lead-tri guards, entirely offline', { concurrency: false }, async t => {
   const dir = await mkdtemp(join(tmpdir(), 'lead-tri-offline-'));
-  for (const rel of ['functions/api/lead-tri.js', 'functions/_lib/modele.js', 'functions/_lib/exclusions-privees.js']) {
+  for (const rel of ['functions/api/lead-tri.js', 'functions/_lib/modele.js', 'functions/_lib/exclusions-privees.js', 'functions/_lib/base.js']) {
     await mkdir(dirname(join(dir, rel)), { recursive: true });
     await copyFile(join(source, rel), join(dir, rel));
   }

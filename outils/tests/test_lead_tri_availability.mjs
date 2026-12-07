@@ -11,7 +11,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const source = process.env.LEAD_TRI_SOURCE_ROOT || join(here, '..', '..');
 const temp = await mkdtemp(join(tmpdir(), 'lead-tri-availability-'));
-for (const rel of ['functions/api/lead-tri.js', 'functions/_lib/modele.js', 'functions/_lib/exclusions-privees.js']) {
+for (const rel of ['functions/api/lead-tri.js', 'functions/_lib/modele.js', 'functions/_lib/exclusions-privees.js', 'functions/_lib/base.js']) {
   const target = join(temp, rel);
   await mkdir(dirname(target), { recursive: true });
   let code = await readFile(join(resolve(source), rel), 'utf8');
