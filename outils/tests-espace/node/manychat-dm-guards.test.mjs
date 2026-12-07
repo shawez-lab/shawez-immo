@@ -159,6 +159,38 @@ test('vrai compteur zéro : réponse générique tracée sans bien inventé', as
   assert.equal(f.sql.prepare('SELECT COUNT(*) n FROM dm_instagram').get().n, 1);
   assert.equal(f.modelCalls, 0);
 });
+
+test('deux traitements simultanés du même commentaire ne donnent qu’une sortie', async t => {
+  const f = fixture(t);
+  const resultats = await Promise.all([f.call(), f.call()]);
+  assert.deepEqual(resultats.map(r => r.body.envoyer).sort(), ['non', 'oui']);
+  assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM dm_fil WHERE sens='out'").get().n, 1);
+});
+
+test('un même message ne déclenche pas deux relais vers Shawez', async t => {
+  const f = fixture(t);
+  f.seedResponses(2);
+  const data = {source: 'dm', post: 'dm', comment: 'Je recherche un appartement'};
+  const resultats = await Promise.all([f.call(data), f.call(data)]);
+  assert.deepEqual(resultats.map(r => r.body.envoyer).sort(), ['non', 'oui']);
+  assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM dm_fil WHERE sens='out'").get().n, 3);
+});
+
+test('deux messages directs distincts gardent une réponse chacun', async t => {
+  const f = fixture(t);
+  const data = {source: 'dm', post: 'dm', comment: 'Je recherche un appartement'};
+  const premier = await f.call(data);
+  const second = await f.call({...data, event_id: 'fixture-event-distinct'});
+  assert.equal(premier.body.envoyer, 'oui');
+  assert.equal(second.body.envoyer, 'oui');
+});
+
+test('une réservation de sortie indisponible ne donne pas d’ordre d’envoi', async t => {
+  const f = fixture(t);
+  f.fault = x => x.query.startsWith('INSERT OR IGNORE INTO dm_sorties') ? unavailable() : null;
+  blocked(await f.call(), 'reservation_sortie');
+  assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM dm_fil WHERE sens='out'").get().n, 0);
+});
 test('STOP réel reste prioritaire et mémorisé', async t => {
   const f = fixture(t);
   assert.equal((await f.call({comment: 'STOP'})).body.raison, 'stop');
