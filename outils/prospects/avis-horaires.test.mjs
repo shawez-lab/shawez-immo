@@ -40,3 +40,47 @@ test('un traitement franchissant 20 h libère la demande sans appeler le transpo
   f.sql.prepare('UPDATE veille_drive_controles SET controle_le=?').run(reprise.toISOString());
   assert.equal((await traiterAvis(f.env,{now:reprise,transport:f.transport})).envoyes,1);
 });
+
+test('avis de Shawez : une confirmation perdue ne déclenche pas un second transport', async t => {
+ const now = new Date('2026-07-13T10:00:00Z');
+ const f = await fixture(now);
+ const appels = [];
+ let replis = 0;
+ f.env.RESEND_API_URL = 'https://mail.example.invalid/emails';
+ f.env.EMAIL = {async send() { replis++; }};
+ t.mock.method(globalThis, 'fetch', async (url, options) => {
+  assert.equal(String(url), f.env.RESEND_API_URL);
+  appels.push(new Headers(options.headers));
+  throw new Error('confirmation de transport perdue');
+ });
+ assert.equal((await traiterAvis(f.env, {now})).envoyes, 0);
+ assert.equal(f.sql.prepare('SELECT etat FROM google_avis').get().etat, 'a_verifier');
+ await traiterAvis(f.env, {now});
+ assert.equal(replis, 0);
+ assert.equal(appels.length, 1);
+ assert.equal(appels[0].get('Idempotency-Key'), 'google-avis:test:initial');
+});
+
+test('avis de Shawez : première demande et relance ont des clés distinctes', async t => {
+ const now = new Date('2026-07-13T10:00:00Z');
+ const cles = [];
+ t.mock.method(globalThis, 'fetch', async (_url, options) => {
+  cles.push(new Headers(options.headers).get('Idempotency-Key'));
+  return Response.json({id: 'synthetique'});
+ });
+ for (const relance of [false, true]) {
+  const f = await fixture(now, relance);
+  assert.equal((await traiterAvis(f.env, {now})).envoyes, 1);
+ }
+ assert.deepEqual(cles, ['google-avis:test:initial', 'google-avis:test:relance']);
+});
+
+test('avis de Shawez : un refus explicite conserve le transport de secours', async t => {
+ const now = new Date('2026-07-13T10:00:00Z');
+ const f = await fixture(now);
+ let replis = 0;
+ f.env.EMAIL = {async send() { replis++; }};
+ t.mock.method(globalThis, 'fetch', async () => Response.json({error: 'rejet synthetique'}, {status: 422}));
+ assert.equal((await traiterAvis(f.env, {now})).envoyes, 1);
+ assert.equal(replis, 1);
+});
