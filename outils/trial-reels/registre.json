@@ -19693,6 +19693,44 @@
    "uuid": "5051791668729106218",
    "publication_instagram": "2026-12-12T18:30",
    "note": "Fabriqué le 06/12 19h35. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire, ordinateur injoignable depuis ce passage) ; t4-deux-balcons sans mot-clé ; loft-sauna, studio-bali, nouveaux duels et chateau-visite meilleur mis de côté par le Chef d'orchestre ; château sans nouvelle coupe possible. Une seule version de niveau. Ouverture : Shawez sert le thé (28-33 s), puis toute la visite (40,5 s). Musique Cookin (Jumbo), 151 s. Programmé le 12/12 18h30 (11/12 a déjà Marrakech et château)."
+  },
+  {
+   "id": "TR-0712-loft-sauna-fort-bar",
+   "date": "2026-12-07",
+   "heure": "07:35",
+   "ref": "483",
+   "cle": "loft-sauna",
+   "forme": "fort",
+   "source": "videotheque",
+   "mot": "LOFT",
+   "style": "chiffre_choc",
+   "legende": "178 500 € pour un loft de 42 m² aux pierres apparentes, avec sauna et jacuzzi balnéo rien qu'à toi, en plein cœur histor",
+   "media": "https://197d3472.shawez-immo.pages.dev/trial/2026-12-07/styles/loft-sauna-fort.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "4177698613756380384",
+   "publication_instagram": "2026-12-11T12:30",
+   "debut": 4,
+   "fin": 23,
+   "note": "Fabriqué le 07/12 07h35. Nouvelle coupe 4-23 s (19 s) : jacuzzi, Shawez au bar de la cuisine, séjour, papier peint, cheminée, sauna en dernier. Musique Keep On Moving (Giulio Cercato), 120 s. Beaune, Chevigny (source trop compressée, Mac injoignable), neuilly (prix noté 419 000 ≠ 399 000), chateau-3-pieces-paris (aucun fichier) et t4-deux-balcons (prix noté 139 000 ≠ 119 000) refusés par styles.py ; chateau-visite et studio-marrakech déjà 2 par jour en file jusqu'au 12/12. La consigne_monteur du Chef (07/12 06h51) met loft-sauna et studio-bali de côté sur Instagram, mais aucun des deux n'est en pause dans juge.json (3 versions jugées chacun) et ce sont les seules vidéos fabricables sans redite : sorties quand même, à juger."
+  },
+  {
+   "id": "TR-0712-studio-bali-originale-r3",
+   "date": "2026-12-07",
+   "heure": "07:35",
+   "ref": "461BALI",
+   "cle": "studio-bali",
+   "forme": "originale",
+   "source": "videotheque",
+   "mot": "BALI",
+   "style": "chiffre_choc",
+   "legende": "129 000 € pour 19 m² rénovés à neuf par architecte, au calme d'une cour intérieure à deux pas du parc Darcy.",
+   "media": "https://197d3472.shawez-immo.pages.dev/trial/2026-12-07/styles/studio-bali-originale.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "-2361614016927940582",
+   "publication_instagram": "2026-12-11T20:00",
+   "note": "Fabriqué le 07/12 07h35. Vidéo entière (40 s), Shawez dans le miroir à 6-8 s et à la fin. Musique Steady Motion (Neon Avenue), 62 s. Beaune, Chevigny (source trop compressée, Mac injoignable), neuilly (prix noté 419 000 ≠ 399 000), chateau-3-pieces-paris (aucun fichier) et t4-deux-balcons (prix noté 139 000 ≠ 119 000) refusés par styles.py ; chateau-visite et studio-marrakech déjà 2 par jour en file jusqu'au 12/12. La consigne_monteur du Chef (07/12 06h51) met loft-sauna et studio-bali de côté sur Instagram, mais aucun des deux n'est en pause dans juge.json (3 versions jugées chacun) et ce sont les seules vidéos fabricables sans redite : sorties quand même, à juger."
   }
  ]
 }
