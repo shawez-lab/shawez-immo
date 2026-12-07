@@ -19602,7 +19602,15 @@
    "instagram": true,
    "uuid": "-5098927075256088784",
    "publication_instagram": "2026-12-11T11:00",
-   "note": "Fabriqué le 04/12 10h30. Originale refaite avec une autre musique, comme demandé par le Chef d'orchestre : Bright (Giulio Cercato), 60 s pour 30 s de vidéo."
+   "note": "Fabriqué le 04/12 10h30. Originale refaite avec une autre musique, comme demandé par le Chef d'orchestre : Bright (Giulio Cercato), 60 s pour 30 s de vidéo.",
+   "diffusions": {
+    "linkedin": {
+     "uuid": "293411660872632380",
+     "url": "",
+     "date": "2026-12-07",
+     "heure": "12:50"
+    }
+   }
   },
   {
    "id": "TR-0512-studio-marrakech-fort-entree",
@@ -19655,7 +19663,15 @@
    "uuid": "-6502677791329398811",
    "debut": 22,
    "fin": 26.5,
-   "note": "Fabriqué le 06/12 07h35 : ouverture sur le sauna (22-26,5 s) puis toute la visite, 39,2 s. Musique Overdrive (Instrumental), 137 s. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire) ; t4-deux-balcons sans mot."
+   "note": "Fabriqué le 06/12 07h35 : ouverture sur le sauna (22-26,5 s) puis toute la visite, 39,2 s. Musique Overdrive (Instrumental), 137 s. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire) ; t4-deux-balcons sans mot.",
+   "diffusions": {
+    "threads": {
+     "uuid": "-4923573447635286824",
+     "url": "",
+     "date": "2026-12-07",
+     "heure": "12:20"
+    }
+   }
   },
   {
    "id": "TR-0612-studio-bali-meilleur-balneo",
@@ -19674,7 +19690,15 @@
    "uuid": "2714423615692951186",
    "debut": 37,
    "fin": 40,
-   "note": "Fabriqué le 06/12 07h35 : ouverture baignoire balnéo puis Shawez dans le miroir (37-40 s), puis toute la visite, 43 s. Musique Masterpiece (LAVLO), 53 s."
+   "note": "Fabriqué le 06/12 07h35 : ouverture baignoire balnéo puis Shawez dans le miroir (37-40 s), puis toute la visite, 43 s. Musique Masterpiece (LAVLO), 53 s.",
+   "diffusions": {
+    "pinterest": {
+     "uuid": "-8284895326468618348",
+     "url": "",
+     "date": "2026-12-07",
+     "heure": "18:20"
+    }
+   }
   },
   {
    "id": "TR-0612-studio-marrakech-meilleur-the",
@@ -19692,7 +19716,15 @@
    "instagram": true,
    "uuid": "5051791668729106218",
    "publication_instagram": "2026-12-12T18:30",
-   "note": "Fabriqué le 06/12 19h35. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire, ordinateur injoignable depuis ce passage) ; t4-deux-balcons sans mot-clé ; loft-sauna, studio-bali, nouveaux duels et chateau-visite meilleur mis de côté par le Chef d'orchestre ; château sans nouvelle coupe possible. Une seule version de niveau. Ouverture : Shawez sert le thé (28-33 s), puis toute la visite (40,5 s). Musique Cookin (Jumbo), 151 s. Programmé le 12/12 18h30 (11/12 a déjà Marrakech et château)."
+   "note": "Fabriqué le 06/12 19h35. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire, ordinateur injoignable depuis ce passage) ; t4-deux-balcons sans mot-clé ; loft-sauna, studio-bali, nouveaux duels et chateau-visite meilleur mis de côté par le Chef d'orchestre ; château sans nouvelle coupe possible. Une seule version de niveau. Ouverture : Shawez sert le thé (28-33 s), puis toute la visite (40,5 s). Musique Cookin (Jumbo), 151 s. Programmé le 12/12 18h30 (11/12 a déjà Marrakech et château).",
+   "diffusions": {
+    "bluesky": {
+     "uuid": "5830744523999887924",
+     "url": "",
+     "date": "2026-12-07",
+     "heure": "17:40"
+    }
+   }
   },
   {
    "id": "TR-0712-loft-sauna-fort-bar",
