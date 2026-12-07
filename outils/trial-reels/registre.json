@@ -19789,6 +19789,44 @@
    "uuid": "-2361614016927940582",
    "publication_instagram": "2026-12-11T20:00",
    "note": "Fabriqué le 07/12 07h35. Vidéo entière (40 s), Shawez dans le miroir à 6-8 s et à la fin. Musique Steady Motion (Neon Avenue), 62 s. Beaune, Chevigny (source trop compressée, Mac injoignable), neuilly (prix noté 419 000 ≠ 399 000), chateau-3-pieces-paris (aucun fichier) et t4-deux-balcons (prix noté 139 000 ≠ 119 000) refusés par styles.py ; chateau-visite et studio-marrakech déjà 2 par jour en file jusqu'au 12/12. La consigne_monteur du Chef (07/12 06h51) met loft-sauna et studio-bali de côté sur Instagram, mais aucun des deux n'est en pause dans juge.json (3 versions jugées chacun) et ce sont les seules vidéos fabricables sans redite : sorties quand même, à juger."
+  },
+  {
+   "id": "TR-0712-loft-sauna-originale-soir",
+   "date": "2026-12-07",
+   "heure": "19:35",
+   "ref": "483",
+   "cle": "loft-sauna",
+   "forme": "originale",
+   "source": "videotheque",
+   "mot": "LOFT",
+   "style": "chiffre_choc",
+   "legende": "178 500 € : un loft de 42 m² aux pierres apparentes avec son propre sauna, en plein cœur historique de Dijon. Tu poses t",
+   "media": "https://185d318d.shawez-immo.pages.dev/trial/2026-12-07/styles/loft-sauna-originale-soir.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "-6354918597472861822",
+   "publication_instagram": "2026-12-12T12:30",
+   "note": "Fabriqué le 07/12 19h35. Vidéo entière (34,7 s), Shawez au bar de la cuisine dès la première image. Musique Get Up Funk (bbox), 161 s. Beaune, Chevigny (source trop compressée, Mac injoignable), neuilly (prix noté ≠ prix du jour), chateau-3-pieces-paris (aucun fichier) et t4-deux-balcons (prix noté ≠ prix du jour) non fabricables ; chateau-visite et studio-marrakech déjà en file le 12/12 : loft-sauna et studio-bali, les moins récemment sortis, prennent les 2 créneaux libres du 12/12."
+  },
+  {
+   "id": "TR-0712-studio-bali-fort-soir",
+   "date": "2026-12-07",
+   "heure": "19:35",
+   "ref": "461BALI",
+   "cle": "studio-bali",
+   "forme": "fort",
+   "source": "videotheque",
+   "mot": "BALI",
+   "style": "chiffre_choc",
+   "legende": "129 000 € : 19 m² inspiration Bali rénovés à neuf par architecte, avec baignoire balnéothérapie et rétroprojecteur intég",
+   "media": "https://185d318d.shawez-immo.pages.dev/trial/2026-12-07/styles/studio-bali-fort-soir.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "4336488246997500718",
+   "publication_instagram": "2026-12-12T20:00",
+   "debut": 5,
+   "fin": 24,
+   "note": "Fabriqué le 07/12 19h35. Nouvelle coupe 5-24 s (19 s) : Shawez dans le miroir rond en ouverture, chambre sombre, coin repas, claustra, baignoire balnéo en dernier. Musique Lost In Paradise (Giulio Cercato), 131 s. Beaune, Chevigny (source trop compressée, Mac injoignable), neuilly (prix noté ≠ prix du jour), chateau-3-pieces-paris (aucun fichier) et t4-deux-balcons (prix noté ≠ prix du jour) non fabricables ; chateau-visite et studio-marrakech déjà en file le 12/12 : loft-sauna et studio-bali, les moins récemment sortis, prennent les 2 créneaux libres du 12/12."
   }
  ]
 }
