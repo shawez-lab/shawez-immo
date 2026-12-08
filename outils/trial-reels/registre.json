@@ -15935,7 +15935,15 @@
    "legende": "1 600 000 € pour un château de 520 m² au cœur d'un domaine de 15 hectares, avec vue sur la Côte de Beaune. Tu passes la ",
    "media": "https://47feab5d.shawez-immo.pages.dev/trial/2026-11-29/styles/chateau-visite-meilleur.mp4",
    "statut": "publie",
-   "instagram": false
+   "instagram": false,
+   "diffusions": {
+    "pinterest": {
+     "uuid": "-5289029952701446965",
+     "url": "",
+     "date": "2026-12-08",
+     "heure": "18:20"
+    }
+   }
   },
   {
    "id": "TR-2911-chateau-visite-duel",
@@ -16215,7 +16223,15 @@
    "legende": "Un loft de 42 m² avec sauna, jacuzzi balnéo et cheminée d'ambiance, en plein cœur historique de Dijon, à 178 500 €. Tu p",
    "media": "https://e42ab3ac.shawez-immo.pages.dev/trial/2026-11-29/styles/loft-sauna-meilleur.mp4",
    "statut": "publie",
-   "instagram": false
+   "instagram": false,
+   "diffusions": {
+    "bluesky": {
+     "uuid": "-377625914696971259",
+     "url": "",
+     "date": "2026-12-08",
+     "heure": "17:40"
+    }
+   }
   },
   {
    "id": "TR-2911-loft-sauna-duel",
@@ -16558,7 +16574,15 @@
    "legende": "200 000 € pour un T3 de 61 m² avec terrasse, jardin privatif et garage à Chevigny-Saint-Sauveur. Tu t'y vois ?",
    "media": "https://a848af79.shawez-immo.pages.dev/trial/2026-11-29/styles/chevigny-200000-meilleur.mp4",
    "statut": "publie",
-   "instagram": false
+   "instagram": false,
+   "diffusions": {
+    "threads": {
+     "uuid": "-6409094418282229826",
+     "url": "",
+     "date": "2026-12-08",
+     "heure": "12:20"
+    }
+   }
   },
   {
    "id": "TR-3011-chateau-visite-fort",
