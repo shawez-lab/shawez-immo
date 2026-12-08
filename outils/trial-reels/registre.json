@@ -18183,6 +18183,46 @@
      "musique": "Journeyman (bibliothèque YouTube)"
     }
    }
+  },
+  {
+   "id": "TR-0812-studio-marrakech-meilleur-ecran",
+   "date": "2026-12-08",
+   "heure": "19:35",
+   "ref": "461",
+   "cle": "studio-marrakech",
+   "forme": "meilleur",
+   "source": "videotheque",
+   "mot": "MARRAKECH",
+   "style": "chiffre_choc",
+   "legende": "129 000 € pour un studio de 20 m² à Dijon, avec cuisine équipée et terrasse. Tu le vois comment, toi ?",
+   "media": "https://bbfd4053.shawez-immo.pages.dev/trial/2026-12-08/styles/studio-marrakech-meilleur-ecran.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "2966801454836566260",
+   "publication_instagram": "2026-12-13T15:00",
+   "debut": 9,
+   "fin": 12.5,
+   "note": "Fabriqué le 08/12 19h35 : ouverture sur Shawez qui danse devant l'écran et la kitchenette (9-12,5 s), puis toute la visite, 39 s. Musique Shining Sun (Giulio Cercato), 126 s. Musique choisie : morceau plus long que la vidéo (durationMs relu). Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire) ; neuilly-cuisine-cachee et t4-deux-balcons refusés (prix changé) ; chateau-3-pieces-paris sans fichier. Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier. Légende limitée aux éléments de l'annonce."
+  },
+  {
+   "id": "TR-0812-studio-bali-meilleur-miroir",
+   "date": "2026-12-08",
+   "heure": "19:35",
+   "ref": "461BALI",
+   "cle": "studio-bali",
+   "forme": "meilleur",
+   "source": "videotheque",
+   "mot": "BALI",
+   "style": "chiffre_choc",
+   "legende": "129 000 € : 20 m² à Dijon avec terrasse, et la visite commence dans le miroir. Tu entres ?",
+   "media": "https://bbfd4053.shawez-immo.pages.dev/trial/2026-12-08/styles/studio-bali-meilleur-miroir.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "-200812700444704171",
+   "publication_instagram": "2026-12-13T20:00",
+   "debut": 5.5,
+   "fin": 8.5,
+   "note": "Fabriqué le 08/12 19h35 : ouverture sur Shawez qui se filme dans le miroir rond (5,5-8,5 s), puis toute la visite, 43 s. Une première coupe 8-12 s (chambre sombre, sans Shawez à l'ouverture) a été écartée. Musique I Feel The Sun (Giulio Cercato), 172 s. Musique choisie : morceau plus long que la vidéo (durationMs relu). Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire) ; neuilly-cuisine-cachee et t4-deux-balcons refusés (prix changé) ; chateau-3-pieces-paris sans fichier. Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier. Légende limitée aux éléments de l'annonce."
   }
  ]
 }
