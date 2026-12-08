@@ -18057,6 +18057,46 @@
    "debut": 5,
    "fin": 24,
    "note": "Fabriqué le 07/12 19h35. Nouvelle coupe 5-24 s (19 s) : Shawez dans le miroir rond en ouverture, chambre sombre, coin repas, claustra, baignoire balnéo en dernier. Musique Lost In Paradise (Giulio Cercato), 131 s. Beaune, Chevigny (source trop compressée, Mac injoignable), neuilly (prix noté ≠ prix du jour), chateau-3-pieces-paris (aucun fichier) et t4-deux-balcons (prix noté ≠ prix du jour) non fabricables ; chateau-visite et studio-marrakech déjà en file le 12/12 : loft-sauna et studio-bali, les moins récemment sortis, prennent les 2 créneaux libres du 12/12."
+  },
+  {
+   "id": "TR-0812-loft-sauna-meilleur-jacuzzi",
+   "date": "2026-12-08",
+   "heure": "07:35",
+   "ref": "483",
+   "cle": "loft-sauna",
+   "forme": "meilleur",
+   "source": "videotheque",
+   "mot": "LOFT",
+   "style": "detail_surprenant",
+   "legende": "Un jacuzzi balnéo et un sauna rien qu'à toi, dans 42 m² aux pierres apparentes en plein cœur historique de Dijon : 178 5",
+   "media": "https://5a974520.shawez-immo.pages.dev/trial/2026-12-08/styles/loft-sauna-meilleur-jacuzzi.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "8801373501996288481",
+   "publication_instagram": "2026-12-13T12:30",
+   "debut": 24,
+   "fin": 28,
+   "note": "Fabriqué le 08/12 07h35 : ouverture sur le jacuzzi balnéo (24-28 s) puis toute la visite avec Shawez, 38,7 s. Musique Good Vibes (Giulio Cercato), 127 s. Beaune, Chevigny, neuilly, chateau-3-pieces-paris et t4-deux-balcons toujours non fabricables (mêmes refus que les passages précédents) ; loft-sauna et chateau-visite, les moins récemment sortis (12/12 12h30 et 15h00), prennent les créneaux du 13/12, les jours d'avant étant pleins (4/jour). Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier."
+  },
+  {
+   "id": "TR-0812-chateau-visite-meilleur-porte",
+   "date": "2026-12-08",
+   "heure": "07:35",
+   "ref": "438",
+   "cle": "chateau-visite",
+   "forme": "meilleur",
+   "source": "videotheque",
+   "mot": "CHÂTEAU",
+   "style": "chiffre_choc",
+   "legende": "1 600 000 € : la grande porte s'ouvre sur un château du XVIIIe, ses boiseries, ses moulures et sa vue dégagée sur la Côt",
+   "media": "https://5a974520.shawez-immo.pages.dev/trial/2026-12-08/styles/chateau-visite-meilleur-porte.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "-1082566096604673853",
+   "publication_instagram": "2026-12-13T18:30",
+   "debut": 13,
+   "fin": 16.5,
+   "note": "Fabriqué le 08/12 07h35 : ouverture sur Shawez qui ouvre la grande porte (13-16,5 s) puis toute la visite, 33,5 s. Musique The Good Life (Giulio Cercato), 104 s. Beaune, Chevigny, neuilly, chateau-3-pieces-paris et t4-deux-balcons toujours non fabricables (mêmes refus que les passages précédents) ; loft-sauna et chateau-visite, les moins récemment sortis (12/12 12h30 et 15h00), prennent les créneaux du 13/12, les jours d'avant étant pleins (4/jour). Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier."
   }
  ]
 }
