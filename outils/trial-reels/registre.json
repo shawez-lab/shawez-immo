@@ -18100,7 +18100,25 @@
    "publication_instagram": "2026-12-13T12:30",
    "debut": 24,
    "fin": 28,
-   "note": "Fabriqué le 08/12 07h35 : ouverture sur le jacuzzi balnéo (24-28 s) puis toute la visite avec Shawez, 38,7 s. Musique Good Vibes (Giulio Cercato), 127 s. Beaune, Chevigny, neuilly, chateau-3-pieces-paris et t4-deux-balcons toujours non fabricables (mêmes refus que les passages précédents) ; loft-sauna et chateau-visite, les moins récemment sortis (12/12 12h30 et 15h00), prennent les créneaux du 13/12, les jours d'avant étant pleins (4/jour). Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier."
+   "note": "Fabriqué le 08/12 07h35 : ouverture sur le jacuzzi balnéo (24-28 s) puis toute la visite avec Shawez, 38,7 s. Musique Good Vibes (Giulio Cercato), 127 s. Beaune, Chevigny, neuilly, chateau-3-pieces-paris et t4-deux-balcons toujours non fabricables (mêmes refus que les passages précédents) ; loft-sauna et chateau-visite, les moins récemment sortis (12/12 12h30 et 15h00), prennent les créneaux du 13/12, les jours d'avant étant pleins (4/jour). Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier.",
+   "diffusions": {
+    "tiktok": {
+     "uuid": "tiktokstudio-programme-08/12-18h40-son-the-cure-Olivia-Rodrigo",
+     "url": "",
+     "date": "2026-12-08",
+     "heure": "18:40",
+     "via": "chrome",
+     "musique": "the cure - Olivia Rodrigo (TikTok)"
+    },
+    "youtube": {
+     "uuid": "https://youtube.com/shorts/VizjEzpfSjo",
+     "url": "",
+     "date": "2026-12-08",
+     "heure": "19:15",
+     "via": "chrome",
+     "musique": "Lost Lounge (bibliothèque YouTube)"
+    }
+   }
   },
   {
    "id": "TR-0812-chateau-visite-meilleur-porte",
@@ -18120,7 +18138,25 @@
    "publication_instagram": "2026-12-13T18:30",
    "debut": 13,
    "fin": 16.5,
-   "note": "Fabriqué le 08/12 07h35 : ouverture sur Shawez qui ouvre la grande porte (13-16,5 s) puis toute la visite, 33,5 s. Musique The Good Life (Giulio Cercato), 104 s. Beaune, Chevigny, neuilly, chateau-3-pieces-paris et t4-deux-balcons toujours non fabricables (mêmes refus que les passages précédents) ; loft-sauna et chateau-visite, les moins récemment sortis (12/12 12h30 et 15h00), prennent les créneaux du 13/12, les jours d'avant étant pleins (4/jour). Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier."
+   "note": "Fabriqué le 08/12 07h35 : ouverture sur Shawez qui ouvre la grande porte (13-16,5 s) puis toute la visite, 33,5 s. Musique The Good Life (Giulio Cercato), 104 s. Beaune, Chevigny, neuilly, chateau-3-pieces-paris et t4-deux-balcons toujours non fabricables (mêmes refus que les passages précédents) ; loft-sauna et chateau-visite, les moins récemment sortis (12/12 12h30 et 15h00), prennent les créneaux du 13/12, les jours d'avant étant pleins (4/jour). Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier.",
+   "diffusions": {
+    "tiktok": {
+     "uuid": "tiktokstudio-programme-08/12-12h00-son-Flower-In-A-Hurricane",
+     "url": "",
+     "date": "2026-12-08",
+     "heure": "12:00",
+     "via": "chrome",
+     "musique": "Flower In A Hurricane - Justice, Tame Impala, SZA (TikTok)"
+    },
+    "youtube": {
+     "uuid": "https://youtube.com/shorts/HRNDhdPmS8A",
+     "url": "",
+     "date": "2026-12-08",
+     "heure": "18:15",
+     "via": "chrome",
+     "musique": "Journeyman (bibliothèque YouTube)"
+    }
+   }
   }
  ]
 }
