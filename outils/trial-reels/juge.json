@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-07T06:51",
+ "maj": "2026-12-08T06:50",
  "regles": {
   "fenetre": "Trial Reels publiés depuis 14 jours, jugés 24 h après publication",
   "gagnant": "au moins 3 fois la médiane du réseau (plancher 30 vues sur Instagram), ou au moins 2 réactions",
@@ -12,17 +12,17 @@
   "mediane_vues": 117,
   "gagnant_des": 351,
   "perdant_sous": 58.5,
-  "versions_jugees": 17,
+  "versions_jugees": 23,
   "versions_en_cours": 4,
-  "versions_donnees_insuffisantes": 3,
+  "versions_donnees_insuffisantes": 1,
   "par_reseau": {
    "instagram": {
     "mediane_vues": 117,
     "gagnant_des": 351,
     "perdant_sous": 58.5,
-    "versions_mures_mesurees": 17,
+    "versions_mures_mesurees": 21,
     "baseline_valide": true,
-    "versions_mesurees": 21
+    "versions_mesurees": 25
    },
    "tiktok": {
     "mediane_vues": null,
@@ -57,12 +57,12 @@
     "versions_mesurees": 3
    },
    "linkedin": {
-    "mediane_vues": null,
-    "gagnant_des": null,
-    "perdant_sous": null,
-    "versions_mures_mesurees": 3,
-    "baseline_valide": false,
-    "versions_mesurees": 3
+    "mediane_vues": 5.0,
+    "gagnant_des": 300,
+    "perdant_sous": 20,
+    "versions_mures_mesurees": 4,
+    "baseline_valide": true,
+    "versions_mesurees": 4
    },
    "pinterest": {
     "mediane_vues": null,
@@ -133,21 +133,21 @@
   "chiffre_choc": {
    "definition": "le prix ou un chiffre fort dès le premier mot (« 2 500 000 € derrière cette porte », « 18 pièces, 520 m², un étang »)",
    "statut": "gagnant",
-   "versions_jugees": 11,
+   "versions_jugees": 16,
    "gagnants": 4,
-   "perdants": 1,
+   "perdants": 2,
    "mediane_vues": 123,
    "meilleure": {
     "id": "TR-2911-beaune-course-fort",
-    "vues": 5484
+    "vues": 5548
    }
   },
   "lieu_exception": {
    "definition": "le bien d'exception annoncé d'emblée, en une phrase courte (« Château du XVIIIe à 15 min de Beaune », « Marrakech, en plein centre de Dijon »)",
-   "statut": "a_tester",
-   "versions_jugees": 1,
+   "statut": "neutre",
+   "versions_jugees": 2,
    "gagnants": 0,
-   "perdants": 0,
+   "perdants": 1,
    "mediane_vues": 113,
    "meilleure": {
     "id": "TR-2911-loft-sauna-fort",
@@ -235,37 +235,44 @@
    "mediane_vues": 117,
    "meilleure": {
     "id": "TR-2911-studio-marrakech-originale",
-    "vues": 178
+    "vues": 181
    }
   }
  },
  "biens": {
   "438": {
-   "versions_jugees": 4,
+   "versions_jugees": 5,
    "gagnants": 1,
    "messages_prives": null,
-   "mediane_vues": 229.0,
+   "mediane_vues": 283,
    "statut": "fort"
   },
   "461": {
-   "versions_jugees": 2,
+   "versions_jugees": 3,
    "gagnants": 1,
    "messages_prives": null,
-   "mediane_vues": 352.5,
+   "mediane_vues": 240,
    "statut": "fort"
   },
   "461BALI": {
-   "versions_jugees": 3,
+   "versions_jugees": 4,
    "gagnants": 0,
    "messages_prives": null,
-   "mediane_vues": 116,
+   "mediane_vues": 116.5,
    "statut": "actif"
   },
   "483": {
-   "versions_jugees": 3,
+   "versions_jugees": 5,
    "gagnants": 0,
    "messages_prives": null,
-   "mediane_vues": 113,
+   "mediane_vues": 114.5,
+   "statut": "actif"
+  },
+  "520": {
+   "versions_jugees": 1,
+   "gagnants": 0,
+   "messages_prives": 27,
+   "mediane_vues": null,
    "statut": "actif"
   },
   "527": {
@@ -288,7 +295,7 @@
  "consigne_codex": "Ne livre plus aucun Trial Reel dans un style de styles_interdits : il sera refusé. Livre d'abord des variantes des gagnants_recents (même accroche, autre musique, autres premiers plans).",
  "max_par_jour": 4,
  "qualite_donnees": {
-  "instagram_sans_preuve_exclus": 119,
+  "instagram_sans_preuve_exclus": 96,
   "mesures_ignorees_sans_vues": 0,
   "leads_fournis": true,
   "saves_tiktok_youtube_utilises": false

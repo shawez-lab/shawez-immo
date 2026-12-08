@@ -2,209 +2,6 @@
  "_lisezmoi": "Un Trial Reel par entrée, heure de Paris. Le Monteur ajoute chaque Trial Reel qu'il programme (id, date, heure, ref, mot, style de juge.json, accroche, légende, source, uuid Metricool, statut publie). Le Juge ajoute l'adresse du reel, les vues et le verdict. Rien n'est supprimé avant 30 jours.",
  "versions": [
   {
-   "id": "TR-0611-481-v1",
-   "date": "2026-11-07",
-   "heure": "08:30",
-   "ref": "481",
-   "mot": "ETUDIANT",
-   "style": "question",
-   "accroche": "Ton premier appart, tu le prends ici ?",
-   "legende": "Un T2 de 28,66 m² avec chambre séparée, dans une résidence étudiante à Dijon, affiché 66 900 € 🎓\n\nCommente ETUDIANT et j",
-   "source": "monteur",
-   "uuid": "8765120653569769501",
-   "statut": "publie",
-   "media": "https://aba9644e.shawez-immo.pages.dev/trial/2026-11-06/t2-etudiant-481-v1.mp4",
-   "instagram": true,
-   "diffusions": {
-    "threads": {
-     "uuid": "2570956944287418177",
-     "url": "https://www.threads.com/@shawez_immo/post/DfcXVMcBXoM",
-     "date": "2026-11-07",
-     "heure": "15:10"
-    },
-    "pinterest": {
-     "uuid": "3677619252562972219",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "10:10"
-    },
-    "bluesky": {
-     "uuid": "-3259683105962307667",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "10:10"
-    },
-    "youtube": {
-     "uuid": "-2779116220982540876",
-     "url": "https://www.youtube.com/shorts/FQ8cHo1CKhM",
-     "date": "2026-11-07",
-     "heure": "16:00"
-    }
-   },
-   "url": "https://www.instagram.com/reel/DfbplAxnEWh/",
-   "vues": 112,
-   "duree_moy": 2.59,
-   "partages": 0,
-   "enregistrements": 0,
-   "commentaires": 0,
-   "mesure_le": "2026-11-21T06:59",
-   "reseaux": {
-    "threads": {
-     "vues": 7,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59",
-     "verdict": "perdant"
-    },
-    "youtube": {
-     "vues": 5,
-     "duree_moy": 9.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59",
-     "verdict": "perdant"
-    }
-   },
-   "verdicts": {
-    "instagram": "gagnant",
-    "youtube": "perdant",
-    "threads": "perdant"
-   },
-   "vues_total": 124,
-   "verdict": "gagnant"
-  },
-  {
-   "id": "TR-0611-446-v1",
-   "date": "2026-11-07",
-   "heure": "11:00",
-   "ref": "446",
-   "mot": "MONTCHAPET",
-   "style": "revelation",
-   "accroche": "Ouvre cette porte : 26 m² de séjour",
-   "legende": "Derrière l’entrée, un séjour d’environ 26 m² avec cuisine ouverte équipée, dans un T2 entièrement rénové ✨\n\nCommente MON",
-   "source": "monteur",
-   "uuid": "6014964485082333546",
-   "statut": "publie",
-   "media": "https://aba9644e.shawez-immo.pages.dev/trial/2026-11-06/t2-montchapet-446-v1.mp4",
-   "instagram": true,
-   "diffusions": {
-    "threads": {
-     "uuid": "2785847569744807343",
-     "url": "https://www.threads.com/@shawez_immo/post/Dfcaw-1hh3H",
-     "date": "2026-11-07",
-     "heure": "15:40"
-    },
-    "pinterest": {
-     "uuid": "-839992476151690062",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "10:40"
-    },
-    "bluesky": {
-     "uuid": "-7411230736850400191",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "10:40"
-    },
-    "youtube": {
-     "uuid": "-7024947528756409486",
-     "url": "https://www.youtube.com/shorts/Lp2yQk7B-p4",
-     "date": "2026-11-07",
-     "heure": "16:30"
-    }
-   },
-   "url": "https://www.instagram.com/reel/Dfb7HYyAOqY/",
-   "vues": 110,
-   "duree_moy": 2.53,
-   "partages": 0,
-   "enregistrements": 0,
-   "commentaires": 0,
-   "mesure_le": "2026-11-21T06:59",
-   "reseaux": {
-    "threads": {
-     "vues": 2,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59",
-     "verdict": "perdant"
-    },
-    "youtube": {
-     "vues": 9,
-     "duree_moy": 4.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59",
-     "verdict": "perdant"
-    }
-   },
-   "verdicts": {
-    "instagram": "gagnant",
-    "youtube": "perdant",
-    "threads": "perdant"
-   },
-   "vues_total": 121,
-   "verdict": "gagnant"
-  },
-  {
-   "id": "TR-0611-507-v1",
-   "date": "2026-11-07",
-   "heure": "15:00",
-   "ref": "507",
-   "mot": "POTENTIEL",
-   "style": "revelation",
-   "accroche": "Une cave voûtée cachée sous cet appartement",
-   "legende": "Un T2 au charme de l’ancien, et en dessous une grande cave voûtée de plus de 15 m² 🧱\n\nCommente POTENTIEL et je t’envoie ",
-   "source": "monteur",
-   "uuid": "-5337373199860674682",
-   "statut": "publie",
-   "media": "https://aba9644e.shawez-immo.pages.dev/trial/2026-11-06/t2-potentiel-507-v1.mp4",
-   "instagram": true,
-   "diffusions": {
-    "threads": {
-     "uuid": "6303638074563708331",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "12:10"
-    },
-    "youtube": {
-     "uuid": "8779352408179164671",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "12:30"
-    },
-    "pinterest": {
-     "uuid": "7195215235222554898",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "12:10"
-    },
-    "bluesky": {
-     "uuid": "1269339981817203938",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "12:10"
-    }
-   },
-   "url": "https://www.instagram.com/reel/DfcWvJriXzk/",
-   "vues": 117,
-   "duree_moy": 2.38,
-   "partages": 0,
-   "enregistrements": 0,
-   "commentaires": 0,
-   "mesure_le": "2026-11-21T06:59",
-   "verdicts": {
-    "instagram": "gagnant"
-   },
-   "vues_total": 117,
-   "verdict": "gagnant"
-  },
-  {
    "id": "TR-1011-525-x",
    "date": "2026-11-10",
    "heure": "12:00",
@@ -216,483 +13,6 @@
    "uuid": "-722381562014970611",
    "url": "",
    "statut": "brouillon_juge"
-  },
-  {
-   "id": "TR-0711-509-v1",
-   "date": "2026-11-07",
-   "heure": "17:00",
-   "ref": "509",
-   "mot": "COUCHEY",
-   "style": "revelation",
-   "accroche": "Derrière cette porte, une cave voûtée",
-   "legende": "Deux maisons rénovées dans un village viticole de la côte des vins, et sous chacune, une cave voûtée 🍷\n\nCommente COUCHEY",
-   "source": "monteur",
-   "uuid": "-3998756191429244701",
-   "statut": "publie",
-   "media": "https://db31d2b4.shawez-immo.pages.dev/trial/2026-11-07/deux-maisons-couchey-509-v1.mp4",
-   "instagram": true,
-   "diffusions": {
-    "threads": {
-     "uuid": "-3422797103580364549",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "12:40"
-    },
-    "youtube": {
-     "uuid": "1536039884719211260",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "13:00"
-    },
-    "pinterest": {
-     "uuid": "1824435358266117098",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "12:40"
-    },
-    "bluesky": {
-     "uuid": "2106639759250442165",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "12:40"
-    }
-   },
-   "url": "https://www.instagram.com/reel/DfckjIsl2dZ/",
-   "vues": 111,
-   "duree_moy": 1.8,
-   "partages": 0,
-   "enregistrements": 0,
-   "commentaires": 0,
-   "mesure_le": "2026-11-21T06:59",
-   "verdicts": {
-    "instagram": "gagnant"
-   },
-   "vues_total": 111,
-   "verdict": "gagnant"
-  },
-  {
-   "id": "TR-0711-509-v2",
-   "date": "2026-11-07",
-   "heure": "07:35",
-   "ref": "509",
-   "mot": "COUCHEY",
-   "style": "question",
-   "accroche": "Deux maisons pour une, tu habites laquelle ?",
-   "legende": "Deux maisons vendues ensemble, l’une en face de l’autre dans une petite impasse au calme, 141 m² en tout 🏡\n\nCommente COU",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://db31d2b4.shawez-immo.pages.dev/trial/2026-11-07/deux-maisons-couchey-509-v2.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "-935757844841804333",
-     "url": "https://www.threads.com/@shawez_immo/post/DfceQPeKs8t",
-     "date": "2026-11-07",
-     "heure": "16:10"
-    },
-    "linkedin": {
-     "uuid": "-4097345283417748795",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "17:05"
-    },
-    "pinterest": {
-     "uuid": "-2133058522406105213",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "11:10"
-    },
-    "bluesky": {
-     "uuid": "4180426609060039201",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "11:10"
-    },
-    "tiktok": {
-     "uuid": "8153887932124057329",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "14:15"
-    },
-    "youtube": {
-     "uuid": "3143558312703181991",
-     "url": "https://www.youtube.com/shorts/sDrMmY9qlVk",
-     "date": "2026-11-07",
-     "heure": "17:00"
-    }
-   },
-   "reseaux": {
-    "youtube": {
-     "vues": 4,
-     "duree_moy": 2.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59",
-     "verdict": "perdant"
-    }
-   },
-   "verdicts": {
-    "instagram": "perdant",
-    "youtube": "perdant"
-   },
-   "vues_total": 4,
-   "vues": 0,
-   "verdict": "perdant"
-  },
-  {
-   "id": "TR-0711-509-v3",
-   "date": "2026-11-07",
-   "heure": "07:35",
-   "ref": "509",
-   "mot": "COUCHEY",
-   "style": "revelation",
-   "accroche": "Cette façade cache des poutres partout",
-   "legende": "Une façade toute simple, et derrière, une grande chambre sous une charpente apparente avec sa salle d’eau 🪵\n\nCommente CO",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://db31d2b4.shawez-immo.pages.dev/trial/2026-11-07/deux-maisons-couchey-509-v3.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "-6441054261335405274",
-     "url": "https://www.threads.com/@shawez_immo/post/DfeMDKAsWiS",
-     "date": "2026-11-08",
-     "heure": "08:10"
-    },
-    "pinterest": {
-     "uuid": "-4362733021076960178",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "13:10"
-    },
-    "bluesky": {
-     "uuid": "-4548609404376101337",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "13:10"
-    },
-    "youtube": {
-     "uuid": "8088336306334158475",
-     "url": "https://www.youtube.com/shorts/ZkKz5RbWIj4",
-     "date": "2026-11-07",
-     "heure": "20:45"
-    },
-    "tiktok": {
-     "uuid": "-9097525067424183052",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "12:00"
-    }
-   },
-   "reseaux": {
-    "threads": {
-     "vues": 8,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-22T06:55"
-    },
-    "youtube": {
-     "vues": 6,
-     "duree_moy": 1.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59",
-     "verdict": "perdant"
-    }
-   },
-   "verdicts": {
-    "instagram": "perdant",
-    "youtube": "perdant",
-    "threads": "perdant"
-   },
-   "vues_total": 14,
-   "vues": 0,
-   "verdict": "perdant"
-  },
-  {
-   "id": "TR-0711-509-v4",
-   "date": "2026-11-07",
-   "heure": "07:35",
-   "ref": "509",
-   "mot": "COUCHEY",
-   "style": "question",
-   "accroche": "Ta famille dans l’une, tes amis dans l’autre ?",
-   "legende": "Une maison pour toi, une autre juste en face pour recevoir : deux maisons rénovées vendues en une seule 🔑\n\nCommente COUC",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://db31d2b4.shawez-immo.pages.dev/trial/2026-11-07/deux-maisons-couchey-509-v4.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "-1854925403177268188",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "10:10"
-    },
-    "bluesky": {
-     "uuid": "7351392273116449850",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "15:10"
-    },
-    "youtube": {
-     "uuid": "8377501910418475664",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "10:30"
-    },
-    "pinterest": {
-     "uuid": "-3615035781174179152",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "20:10"
-    }
-   }
-  },
-  {
-   "id": "TR-0711-Combottes-v1",
-   "date": "2026-11-07",
-   "heure": "21:30",
-   "ref": "Combottes",
-   "mot": "BEZE",
-   "style": "revelation",
-   "accroche": "Le secret de ce salon : sa piscine",
-   "legende": "Un séjour lumineux, et juste derrière, une piscine de 8 m sur 4 avec son toboggan 🏊\n\nCommente BEZE et je t’envoie la vis",
-   "source": "monteur",
-   "uuid": "6801926780442331749",
-   "statut": "publie",
-   "media": "https://db31d2b4.shawez-immo.pages.dev/trial/2026-11-07/maison-1850-beze-Combottes-v1.mp4",
-   "instagram": true,
-   "diffusions": {
-    "threads": {
-     "uuid": "-6547860241807749809",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "14:40"
-    },
-    "youtube": {
-     "uuid": "-5162102739075710752",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "15:30"
-    },
-    "pinterest": {
-     "uuid": "-4222579323319267339",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "13:10"
-    },
-    "bluesky": {
-     "uuid": "-8304368828064578232",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "13:10"
-    }
-   },
-   "url": "https://www.instagram.com/reel/DfdC3x-F4NN/",
-   "vues": 112,
-   "duree_moy": 1.94,
-   "partages": 0,
-   "enregistrements": 0,
-   "commentaires": 0,
-   "mesure_le": "2026-11-21T06:59",
-   "verdicts": {
-    "instagram": "gagnant"
-   },
-   "vues_total": 112,
-   "verdict": "gagnant"
-  },
-  {
-   "id": "TR-0711-Combottes-v2",
-   "date": "2026-11-07",
-   "heure": "07:35",
-   "ref": "Combottes",
-   "mot": "BEZE",
-   "style": "question",
-   "accroche": "Une maison de 1850 avec piscine, tu plonges ?",
-   "legende": "Une maison de caractère des années 1850, quatre chambres, et une piscine pour l’été ☀️\n\nCommente BEZE et je t’envoie la ",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://db31d2b4.shawez-immo.pages.dev/trial/2026-11-07/maison-1850-beze-Combottes-v2.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "4943337929062895424",
-     "url": "https://www.threads.com/@shawez_immo/post/DfchotThDRW",
-     "date": "2026-11-07",
-     "heure": "16:40"
-    },
-    "pinterest": {
-     "uuid": "1638908307483214461",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "11:40"
-    },
-    "bluesky": {
-     "uuid": "-5877119591624127948",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "11:40"
-    },
-    "tiktok": {
-     "uuid": "1875748473965200090",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "15:00"
-    },
-    "youtube": {
-     "uuid": "7155685733944544806",
-     "url": "https://www.youtube.com/shorts/6r007n06WmI",
-     "date": "2026-11-07",
-     "heure": "17:30"
-    },
-    "linkedin": {
-     "uuid": "-6135482999602002321",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "18:35"
-    }
-   },
-   "reseaux": {
-    "youtube": {
-     "vues": 8,
-     "duree_moy": 1.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59",
-     "verdict": "perdant"
-    }
-   },
-   "verdicts": {
-    "instagram": "perdant",
-    "youtube": "perdant"
-   },
-   "vues_total": 8,
-   "vues": 0,
-   "verdict": "perdant"
-  },
-  {
-   "id": "TR-0711-Combottes-v3",
-   "date": "2026-11-07",
-   "heure": "07:35",
-   "ref": "Combottes",
-   "mot": "BEZE",
-   "style": "question",
-   "accroche": "Quatre chambres et un bureau, tu t’installes ?",
-   "legende": "132 m², quatre chambres dont une au rez-de-chaussée avec salle d’eau, et un bureau pour travailler au calme 💻\n\nCommente ",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://db31d2b4.shawez-immo.pages.dev/trial/2026-11-07/maison-1850-beze-Combottes-v3.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "-7315368354605871585",
-     "url": "https://www.threads.com/@shawez_immo/post/DfePe7uzuu1",
-     "date": "2026-11-08",
-     "heure": "08:40"
-    },
-    "pinterest": {
-     "uuid": "-1463515679547503814",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "13:40"
-    },
-    "bluesky": {
-     "uuid": "-1363661393612290892",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "13:40"
-    },
-    "youtube": {
-     "uuid": "5739553469292626210",
-     "url": "https://www.youtube.com/shorts/PLs82BTGnF8",
-     "date": "2026-11-08",
-     "heure": "09:00"
-    },
-    "tiktok": {
-     "uuid": "-1767710918414548526",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "12:45"
-    }
-   },
-   "reseaux": {
-    "threads": {
-     "vues": 2,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-22T06:55"
-    },
-    "youtube": {
-     "vues": 174,
-     "duree_moy": 2.0,
-     "partages": 0,
-     "enregistrements": 1,
-     "commentaires": 0,
-     "mesure_le": "2026-11-22T06:55"
-    }
-   },
-   "verdicts": {
-    "instagram": "perdant",
-    "youtube": "moyen",
-    "threads": "perdant"
-   },
-   "vues_total": 176,
-   "vues": 0,
-   "verdict": "moyen"
-  },
-  {
-   "id": "TR-0711-Combottes-v4",
-   "date": "2026-11-07",
-   "heure": "07:35",
-   "ref": "Combottes",
-   "mot": "BEZE",
-   "style": "question",
-   "accroche": "Des dépendances et du terrain, tu imagines quoi ?",
-   "legende": "Une maison de 1850 au village, sa piscine, des dépendances et un terrain de parking privé juste en face 🌳\n\nCommente BEZE",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://db31d2b4.shawez-immo.pages.dev/trial/2026-11-07/maison-1850-beze-Combottes-v4.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "-8135005641072492486",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "10:40"
-    },
-    "youtube": {
-     "uuid": "596394141945054764",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "11:00"
-    },
-    "pinterest": {
-     "uuid": "8489184298619781747",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "10:10"
-    },
-    "bluesky": {
-     "uuid": "7781758469814960302",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "10:10"
-    }
-   }
   },
   {
    "id": "TR-0711-461-v1",
@@ -742,374 +62,6 @@
    "verdict": "gagnant"
   },
   {
-   "id": "TR-0711-461-v2",
-   "date": "2026-11-07",
-   "heure": "07:35",
-   "ref": "461",
-   "mot": "MARRAKECH",
-   "style": "question",
-   "accroche": "Un rétroprojecteur chez toi, tu regardes quoi ?",
-   "legende": "Un rétroprojecteur intégré, une kitchenette sur mesure et des rangements partout, dans 19,15 m² rénovés par architecte 🎬",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://db31d2b4.shawez-immo.pages.dev/trial/2026-11-07/studio-marrakech-461-v2.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "-1531284736331396835",
-     "url": "https://www.threads.com/@shawez_immo/post/DfclE7IhbM5",
-     "date": "2026-11-07",
-     "heure": "17:10"
-    },
-    "pinterest": {
-     "uuid": "754430607772172946",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "12:10"
-    },
-    "bluesky": {
-     "uuid": "5451238330158106658",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "12:10"
-    },
-    "tiktok": {
-     "uuid": "-2970972381295722228",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "15:45"
-    },
-    "youtube": {
-     "uuid": "7036606792232095472",
-     "url": "https://www.youtube.com/shorts/QG1BsITLHdY",
-     "date": "2026-11-07",
-     "heure": "18:00"
-    },
-    "linkedin": {
-     "uuid": "-1118574714538015706",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "09:30"
-    }
-   },
-   "reseaux": {
-    "youtube": {
-     "vues": 6,
-     "duree_moy": 1.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59",
-     "verdict": "perdant"
-    }
-   },
-   "verdicts": {
-    "instagram": "perdant",
-    "youtube": "perdant"
-   },
-   "vues_total": 6,
-   "vues": 0,
-   "verdict": "perdant"
-  },
-  {
-   "id": "TR-0711-461-v3",
-   "date": "2026-11-07",
-   "heure": "07:35",
-   "ref": "461",
-   "mot": "MARRAKECH",
-   "style": "revelation",
-   "accroche": "Au fond de cette cour, un secret à Dijon",
-   "legende": "Au calme d’une cour intérieure, à deux pas du parc Darcy, un studio entièrement rénové à neuf 🌿\n\nCommente MARRAKECH et j",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://db31d2b4.shawez-immo.pages.dev/trial/2026-11-07/studio-marrakech-461-v3.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "-6267833522564084702",
-     "url": "https://www.threads.com/@shawez_immo/post/DfeS6qHh6CG",
-     "date": "2026-11-08",
-     "heure": "09:10"
-    },
-    "pinterest": {
-     "uuid": "-6413991964432511153",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "14:10"
-    },
-    "bluesky": {
-     "uuid": "1372066138294338710",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "14:10"
-    },
-    "youtube": {
-     "uuid": "8272513703241469849",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "09:30"
-    },
-    "tiktok": {
-     "uuid": "-4520210271478133023",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "13:30"
-    }
-   },
-   "reseaux": {
-    "threads": {
-     "vues": 5,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-22T06:55"
-    }
-   },
-   "verdicts": {
-    "instagram": "perdant",
-    "threads": "perdant"
-   },
-   "vues_total": 5,
-   "vues": 0,
-   "verdict": "perdant"
-  },
-  {
-   "id": "TR-0711-461-v4",
-   "date": "2026-11-07",
-   "heure": "07:35",
-   "ref": "461",
-   "mot": "MARRAKECH",
-   "style": "chiffre_choc",
-   "accroche": "129 000 € pour Marrakech à Dijon",
-   "legende": "129 000 € pour un studio inspiration Marrakech, clé en main, avec balnéo et rétroprojecteur 🧡\n\nCommente MARRAKECH et je ",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://db31d2b4.shawez-immo.pages.dev/trial/2026-11-07/studio-marrakech-461-v4.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "-3218345540900076584",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "11:10"
-    },
-    "youtube": {
-     "uuid": "-2065605081790460041",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "11:30"
-    },
-    "pinterest": {
-     "uuid": "1667319920230351293",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "10:40"
-    },
-    "bluesky": {
-     "uuid": "5737386249349908171",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "10:40"
-    }
-   }
-  },
-  {
-   "id": "TR-0711-527-v1",
-   "date": "2026-11-07",
-   "heure": "07:35",
-   "ref": "527",
-   "mot": "BEAUNE",
-   "style": "revelation",
-   "accroche": "Passe cette porte cochère, un hôtel particulier",
-   "legende": "Derrière la porte cochère, une cour intérieure autour de laquelle s’organise tout un hôtel particulier du XVIIe siècle 🏛",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://db31d2b4.shawez-immo.pages.dev/trial/2026-11-07/hotel-particulier-beaune-527-v1.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "4790072418902559433",
-     "url": "https://www.threads.com/@shawez_immo/post/Dfc6RJMu8KJ",
-     "date": "2026-11-07",
-     "heure": "20:15"
-    },
-    "pinterest": {
-     "uuid": "4298269939874942178",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "12:40"
-    },
-    "bluesky": {
-     "uuid": "-8918851215439019547",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "12:40"
-    },
-    "youtube": {
-     "uuid": "8092222124792498730",
-     "url": "https://www.youtube.com/shorts/q5xY4PfyXbI",
-     "date": "2026-11-07",
-     "heure": "20:15"
-    },
-    "linkedin": {
-     "uuid": "6290346784171050309",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "14:05"
-    },
-    "tiktok": {
-     "uuid": "4658134112252348058",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "09:45"
-    }
-   },
-   "reseaux": {
-    "threads": {
-     "vues": 4,
-     "duree_moy": 0.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59",
-     "verdict": "perdant"
-    },
-    "youtube": {
-     "vues": 14,
-     "duree_moy": 5.0,
-     "partages": 0,
-     "enregistrements": 0,
-     "commentaires": 0,
-     "mesure_le": "2026-11-21T06:59",
-     "verdict": "perdant"
-    }
-   },
-   "verdicts": {
-    "instagram": "perdant",
-    "youtube": "perdant",
-    "threads": "perdant"
-   },
-   "vues_total": 18,
-   "vues": 0,
-   "verdict": "perdant"
-  },
-  {
-   "id": "TR-0711-527-v2",
-   "date": "2026-11-07",
-   "heure": "07:35",
-   "ref": "527",
-   "mot": "BEAUNE",
-   "style": "question",
-   "accroche": "Trois appartements, un local, tu en fais quoi ?",
-   "legende": "Trois appartements indépendants et un local professionnel, en monopropriété, au cœur historique de Beaune. Affiché 2 500",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://db31d2b4.shawez-immo.pages.dev/trial/2026-11-07/hotel-particulier-beaune-527-v2.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "4897408977310794328",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "09:40"
-    },
-    "pinterest": {
-     "uuid": "-5238154396960143047",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "14:40"
-    },
-    "bluesky": {
-     "uuid": "-2903896876649657736",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "14:40"
-    },
-    "youtube": {
-     "uuid": "7131020775598082335",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "10:00"
-    }
-   }
-  },
-  {
-   "id": "TR-0711-527-v3",
-   "date": "2026-11-07",
-   "heure": "07:35",
-   "ref": "527",
-   "mot": "BEAUNE",
-   "style": "revelation",
-   "accroche": "Un jardin caché en plein Beaune",
-   "legende": "En plein centre de Beaune, tu pousses une porte et tu tombes sur des espaces de jardin et une terrasse 🌿\n\nCommente BEAUN",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://db31d2b4.shawez-immo.pages.dev/trial/2026-11-07/hotel-particulier-beaune-527-v3.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "-7935349258841472077",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "11:40"
-    },
-    "youtube": {
-     "uuid": "6852545358536524919",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "12:00"
-    },
-    "pinterest": {
-     "uuid": "-7496031278032338248",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "11:40"
-    },
-    "bluesky": {
-     "uuid": "-8438616291584029897",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "11:40"
-    }
-   }
-  },
-  {
-   "id": "TR-0711-527-v4",
-   "date": "2026-11-07",
-   "heure": "07:35",
-   "ref": "527",
-   "mot": "BEAUNE",
-   "style": "lieu_exception",
-   "accroche": "Un hôtel particulier du XVIIe au cœur de Beaune",
-   "legende": "La pierre, les poutres et une cave voûtée d’environ 60 m², dans la capitale des grands vins de Bourgogne 🍷\n\nCommente BEA",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://db31d2b4.shawez-immo.pages.dev/trial/2026-11-07/hotel-particulier-beaune-527-v4.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "-5756336874854134245",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "13:10"
-    },
-    "youtube": {
-     "uuid": "-4665868341865789715",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "13:30"
-    }
-   }
-  },
-  {
    "id": "TR-0711-438-v1",
    "date": "2026-11-08",
    "heure": "11:00",
@@ -1145,135 +97,6 @@
    }
   },
   {
-   "id": "TR-0711-438-v2",
-   "date": "2026-11-07",
-   "heure": "19:35",
-   "ref": "438",
-   "mot": "CHÂTEAU",
-   "style": "question",
-   "accroche": "Tu te réveilles face à la Côte de Beaune ?",
-   "legende": "Le château domine la campagne bourguignonne avec une vue dégagée sur la Côte de Beaune. Ton café du matin, tu le prends ",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://fa129e69.shawez-immo.pages.dev/trial/2026-11-07/chateau-438-v2.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "3730418545816718397",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "15:10"
-    },
-    "youtube": {
-     "uuid": "-7961106443819463365",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "16:00"
-    },
-    "linkedin": {
-     "uuid": "2491459176091174292",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "12:35"
-    },
-    "pinterest": {
-     "uuid": "-8926766033847169988",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "08:10"
-    },
-    "bluesky": {
-     "uuid": "-370175098619868067",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "08:10"
-    },
-    "tiktok": {
-     "uuid": "-4075666634369119572",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "09:00"
-    }
-   }
-  },
-  {
-   "id": "TR-0711-438-v3",
-   "date": "2026-11-07",
-   "heure": "19:35",
-   "ref": "438",
-   "mot": "CHÂTEAU",
-   "style": "revelation",
-   "accroche": "Ouvre la grande porte : regarde cet escalier",
-   "legende": "Derrière l’entrée, un escalier d’honneur et des éléments d’époque conservés, dans une demeure parfaitement entretenue de",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://fa129e69.shawez-immo.pages.dev/trial/2026-11-07/chateau-438-v3.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "-6487298564486903935",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "17:10"
-    },
-    "youtube": {
-     "uuid": "-9150340336788025795",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "18:00"
-    },
-    "pinterest": {
-     "uuid": "-1352493663344508221",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "09:10"
-    },
-    "bluesky": {
-     "uuid": "1501233491241026051",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "09:10"
-    }
-   }
-  },
-  {
-   "id": "TR-0711-438-v4",
-   "date": "2026-11-07",
-   "heure": "19:35",
-   "ref": "438",
-   "mot": "CHÂTEAU",
-   "style": "chiffre_choc",
-   "accroche": "1 600 000 €, 520 m² et un étang",
-   "legende": "18 pièces, 7 chambres, un parc topiaire et un étang, à 15 minutes de Beaune 🏰\n\nCommente CHÂTEAU et je t’envoie la visite",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://fa129e69.shawez-immo.pages.dev/trial/2026-11-07/chateau-438-v4.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "4769966863502950891",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "16:40"
-    },
-    "pinterest": {
-     "uuid": "7311565655826252989",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "11:10"
-    },
-    "bluesky": {
-     "uuid": "-3361939054213315144",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "11:10"
-    }
-   }
-  },
-  {
    "id": "TR-0711-415-v1",
    "date": "2026-11-08",
    "heure": "15:00",
@@ -1287,83 +110,6 @@
    "statut": "brouillon_juge",
    "media": "https://fa129e69.shawez-immo.pages.dev/trial/2026-11-07/duplex-dijon-415-v1.mp4",
    "instagram": true
-  },
-  {
-   "id": "TR-0711-415-v2",
-   "date": "2026-11-07",
-   "heure": "19:35",
-   "ref": "415",
-   "mot": "DUPLEX",
-   "style": "question",
-   "accroche": "Feu de cheminée ou soirée en ville ?",
-   "legende": "Pourquoi choisir ? Ici tu as une cheminée fonctionnelle, et le cœur de Dijon au pied de l’immeuble 🔥\n\nCommente DUPLEX et",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://fa129e69.shawez-immo.pages.dev/trial/2026-11-07/duplex-dijon-415-v2.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "7106189961556872516",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "15:40",
-     "brouillon_juge": true
-    },
-    "youtube": {
-     "uuid": "-8322181132620971363",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "16:30",
-     "brouillon_juge": true
-    }
-   }
-  },
-  {
-   "id": "TR-0711-415-v3",
-   "date": "2026-11-07",
-   "heure": "19:35",
-   "ref": "415",
-   "mot": "DUPLEX",
-   "style": "question",
-   "accroche": "Qui prend la chambre avec sa salle de bains ?",
-   "legende": "Une chambre avec placards en bas, et à l’étage une belle chambre avec sa salle de bains privative. Tu dors où ? 🛏️\n\nComm",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://fa129e69.shawez-immo.pages.dev/trial/2026-11-07/duplex-dijon-415-v3.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "-2980276596922170553",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "20:15",
-     "brouillon_juge": true
-    },
-    "youtube": {
-     "uuid": "3600497773337856627",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "20:15",
-     "brouillon_juge": true
-    }
-   }
-  },
-  {
-   "id": "TR-0711-415-v4",
-   "date": "2026-11-07",
-   "heure": "19:35",
-   "ref": "415",
-   "mot": "DUPLEX",
-   "style": "revelation",
-   "accroche": "Regarde bien la vue du dernier étage",
-   "legende": "Au 2e et dernier étage, les toits de Dijon par la fenêtre et une cuisine américaine équipée dans 49 m² de vie 🌇\n\nComment",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://fa129e69.shawez-immo.pages.dev/trial/2026-11-07/duplex-dijon-415-v4.mp4",
-   "instagram": false
   },
   {
    "id": "TR-0711-520-v1",
@@ -1381,152 +127,6 @@
    "instagram": true
   },
   {
-   "id": "TR-0711-520-v2",
-   "date": "2026-11-07",
-   "heure": "19:35",
-   "ref": "520",
-   "mot": "CHEVIGNY",
-   "style": "chiffre_choc",
-   "accroche": "200 000 €, jardin et garage : tu signes ?",
-   "legende": "Un T3 de 61,49 m², 2 chambres, terrasse, jardin privatif et grand garage fermé en sous-sol à Chevigny-Saint-Sauveur 🔑\n\nC",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://fa129e69.shawez-immo.pages.dev/trial/2026-11-07/appartement-chevigny-520-v2.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "2801296962429733633",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "16:10",
-     "brouillon_juge": true
-    },
-    "youtube": {
-     "uuid": "3556369931710581333",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "17:00",
-     "brouillon_juge": true
-    }
-   }
-  },
-  {
-   "id": "TR-0711-520-v3",
-   "date": "2026-11-07",
-   "heure": "19:35",
-   "ref": "520",
-   "mot": "CHEVIGNY",
-   "style": "question",
-   "accroche": "Apéro au soleil couchant, ça te parle ?",
-   "legende": "Terrasse et jardin orientés ouest : ici, le soleil du soir est pour toi, sans quitter ton appartement 🌅\n\nCommente CHEVIG",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://fa129e69.shawez-immo.pages.dev/trial/2026-11-07/appartement-chevigny-520-v3.mp4",
-   "instagram": false,
-   "diffusions": {
-    "youtube": {
-     "uuid": "7436499041994754897",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "20:45",
-     "brouillon_juge": true
-    }
-   }
-  },
-  {
-   "id": "TR-0711-520-v4",
-   "date": "2026-11-07",
-   "heure": "19:35",
-   "ref": "520",
-   "mot": "CHEVIGNY",
-   "style": "revelation",
-   "accroche": "Attends de voir la terrasse",
-   "legende": "Une pièce de vie de plus de 25 m² avec cuisine ouverte, puis la terrasse qui file vers un jardin privatif ☀️\n\nCommente C",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://fa129e69.shawez-immo.pages.dev/trial/2026-11-07/appartement-chevigny-520-v4.mp4",
-   "instagram": false
-  },
-  {
-   "id": "TR-0711-501-v1",
-   "date": "2026-11-07",
-   "heure": "19:35",
-   "ref": "501",
-   "mot": "LUMIÈRE",
-   "style": "chiffre_choc",
-   "accroche": "139 000 € pour un T3, tu visites ?",
-   "legende": "53,62 m², 2 chambres, une cuisine séparée meublée et équipée, une cave et un parking, au premier étage avec gardien à Di",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://fa129e69.shawez-immo.pages.dev/trial/2026-11-07/appartement-t3-501-v1.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "-6527007899527263979",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "16:40",
-     "brouillon_juge": true
-    },
-    "youtube": {
-     "uuid": "8375880145973628806",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "17:30",
-     "brouillon_juge": true
-    }
-   }
-  },
-  {
-   "id": "TR-0711-501-v2",
-   "date": "2026-11-07",
-   "heure": "19:35",
-   "ref": "501",
-   "mot": "LUMIÈRE",
-   "style": "revelation",
-   "accroche": "Regarde bien la lumière de ce T3",
-   "legende": "Deux chambres confortables et un salon baigné de lumière, dans un T3 de 53,62 m² en copropriété avec gardien 🌞\n\nCommente",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://fa129e69.shawez-immo.pages.dev/trial/2026-11-07/appartement-t3-501-v2.mp4",
-   "instagram": false
-  },
-  {
-   "id": "TR-0711-501-v3",
-   "date": "2026-11-07",
-   "heure": "19:35",
-   "ref": "501",
-   "mot": "LUMIÈRE",
-   "style": "question",
-   "accroche": "Tu poses tes cartons dans ce T3 ?",
-   "legende": "Une cuisine déjà entièrement meublée et équipée, une cave privative et un parking libre : il ne manque que toi 📦\n\nCommen",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://fa129e69.shawez-immo.pages.dev/trial/2026-11-07/appartement-t3-501-v3.mp4",
-   "instagram": false
-  },
-  {
-   "id": "TR-0711-501-v4",
-   "date": "2026-11-07",
-   "heure": "19:35",
-   "ref": "501",
-   "mot": "LUMIÈRE",
-   "style": "revelation",
-   "accroche": "Ce T3 cache une cave et un parking",
-   "legende": "Une cave privative en sous-sol, un parking collectif en placement libre, et au premier étage un salon confortable 🍃\n\nCom",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://fa129e69.shawez-immo.pages.dev/trial/2026-11-07/appartement-t3-501-v4.mp4",
-   "instagram": false
-  },
-  {
    "id": "TR-0711-494-v1",
    "date": "2026-11-08",
    "heure": "20:00",
@@ -1540,434 +140,6 @@
    "statut": "publie",
    "media": "https://9be29283.shawez-immo.pages.dev/trial/2026-11-07/bistro-494-v1.mp4",
    "instagram": true
-  },
-  {
-   "id": "TR-0711-494-v2",
-   "date": "2026-11-07",
-   "heure": "20:40",
-   "ref": "494",
-   "mot": "BISTRO",
-   "style": "question",
-   "accroche": "Une salle de bal à toi, tu en fais quoi ?",
-   "legende": "Activité événementielle, restauration, chambres d’hôtes ou grande maison de famille : avec ses volumes, cet ancien bistr",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://9be29283.shawez-immo.pages.dev/trial/2026-11-07/bistro-494-v2.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "-360288442290585561",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "08:40"
-    }
-   }
-  },
-  {
-   "id": "TR-0711-494-v3",
-   "date": "2026-11-07",
-   "heure": "20:40",
-   "ref": "494",
-   "mot": "BISTRO",
-   "style": "question",
-   "accroche": "Tu y mets quoi sur 543 m² de terrain ?",
-   "legende": "543 m² de terrain, des dépendances et un garage d’environ 96 m², autour d’un ancien bistro affiché 120 000 € 🌿\n\nCommente",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://9be29283.shawez-immo.pages.dev/trial/2026-11-07/bistro-494-v3.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "-2025341768773056420",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "10:10"
-    }
-   }
-  },
-  {
-   "id": "TR-0711-494-v4",
-   "date": "2026-11-07",
-   "heure": "20:40",
-   "ref": "494",
-   "mot": "BISTRO",
-   "style": "revelation",
-   "accroche": "Derrière la porte de cet ancien bistro",
-   "legende": "Un bâtiment d’habitation sur trois niveaux, une ancienne salle de bal et des dépendances : un bien rare, chargé d’histoi",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://9be29283.shawez-immo.pages.dev/trial/2026-11-07/bistro-494-v4.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "5670016566105951432",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "11:40"
-    }
-   }
-  },
-  {
-   "id": "TR-0711-527-v5",
-   "date": "2026-11-07",
-   "heure": "20:40",
-   "ref": "527",
-   "mot": "BEAUNE",
-   "style": "revelation",
-   "accroche": "Cette galerie cache une cour du XVIIe",
-   "legende": "Une galerie en bois, puis la cour intérieure autour de laquelle s’organise tout un hôtel particulier du XVIIe siècle 🏛️\n",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://9be29283.shawez-immo.pages.dev/trial/2026-11-07/hotel-particulier-beaune-527-v1.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "-846937295368141051",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "11:10"
-    }
-   }
-  },
-  {
-   "id": "TR-0711-527-v6",
-   "date": "2026-11-07",
-   "heure": "20:40",
-   "ref": "527",
-   "mot": "BEAUNE",
-   "style": "question",
-   "accroche": "Une cour à toi en plein Beaune ?",
-   "legende": "Une terrasse, des espaces de jardin et un garage, en plein cœur historique de Beaune. Tu t’y vois ? 🌿\n\nCommente BEAUNE e",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://9be29283.shawez-immo.pages.dev/trial/2026-11-07/hotel-particulier-beaune-527-v2.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "6282771891179245269",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "12:40"
-    }
-   }
-  },
-  {
-   "id": "TR-0711-527-v7",
-   "date": "2026-11-07",
-   "heure": "20:40",
-   "ref": "527",
-   "mot": "BEAUNE",
-   "style": "revelation",
-   "accroche": "Regarde bien cet étage rénové en 2025",
-   "legende": "Au deuxième étage, 117,03 m² Carrez entièrement rénovés en 2025, avec des poutres anciennes et une pompe à chaleur réver",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://9be29283.shawez-immo.pages.dev/trial/2026-11-07/hotel-particulier-beaune-527-v3.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "8079165725334390172",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "13:40"
-    }
-   }
-  },
-  {
-   "id": "TR-0711-527-v8",
-   "date": "2026-11-07",
-   "heure": "20:40",
-   "ref": "527",
-   "mot": "BEAUNE",
-   "style": "chiffre_choc",
-   "accroche": "2 500 000 €, trois appartements et un local",
-   "legende": "Trois appartements indépendants et un local professionnel de 58,08 m², en monopropriété au cœur de Beaune, affiché 2 500",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://9be29283.shawez-immo.pages.dev/trial/2026-11-07/hotel-particulier-beaune-527-v4.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "5804562908769370309",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "14:10"
-    }
-   }
-  },
-  {
-   "id": "TR-0711-501-v5",
-   "date": "2026-11-07",
-   "heure": "20:40",
-   "ref": "501",
-   "mot": "LUMIÈRE",
-   "style": "question",
-   "accroche": "Ton premier T3, ce serait ici ?",
-   "legende": "Deux chambres, un salon confortable et une cuisine séparée équipée, dans un T3 de 53,62 m² au premier étage à Dijon 🏡\n\nC",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://9be29283.shawez-immo.pages.dev/trial/2026-11-07/appartement-t3-501-v1.mp4",
-   "instagram": false
-  },
-  {
-   "id": "TR-0711-501-v6",
-   "date": "2026-11-07",
-   "heure": "20:40",
-   "ref": "501",
-   "mot": "LUMIÈRE",
-   "style": "revelation",
-   "accroche": "Derrière cette porte, une cuisine déjà équipée",
-   "legende": "Une cuisine séparée, entièrement meublée et équipée, au premier étage d’une copropriété avec gardien à Dijon 🍳\n\nCommente",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://9be29283.shawez-immo.pages.dev/trial/2026-11-07/appartement-t3-501-v2.mp4",
-   "instagram": false
-  },
-  {
-   "id": "TR-0711-501-v7",
-   "date": "2026-11-07",
-   "heure": "20:40",
-   "ref": "501",
-   "mot": "LUMIÈRE",
-   "style": "detail_surprenant",
-   "accroche": "Cave, parking et gardien, oui c'est possible",
-   "legende": "Une copropriété avec gardien, une cave privative en sous-sol et un parking collectif en placement libre, pour 139 000 € ",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://9be29283.shawez-immo.pages.dev/trial/2026-11-07/appartement-t3-501-v3.mp4",
-   "instagram": false
-  },
-  {
-   "id": "TR-0711-501-v8",
-   "date": "2026-11-07",
-   "heure": "20:40",
-   "ref": "501",
-   "mot": "LUMIÈRE",
-   "style": "question",
-   "accroche": "Deux chambres, tu prends laquelle ?",
-   "legende": "Deux chambres séparées et une salle de bains avec WC, dans un T3 lumineux de 53,62 m² affiché 139 000 € 🛏️\n\nCommente LUM",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://9be29283.shawez-immo.pages.dev/trial/2026-11-07/appartement-t3-501-v4.mp4",
-   "instagram": false
-  },
-  {
-   "id": "TR-0711-481-v1",
-   "date": "2026-11-07",
-   "heure": "20:40",
-   "ref": "481",
-   "mot": "ETUDIANT",
-   "style": "chiffre_choc",
-   "accroche": "66 900 € pour un T2 à Dijon",
-   "legende": "Un T2 de 28,66 m² dans une résidence étudiante avec Wi-Fi, accueil et salle de sport, affiché 66 900 € à Dijon 🎓\n\nCommen",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://9be29283.shawez-immo.pages.dev/trial/2026-11-07/t2-etudiant-481-v1.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "-2401409156418614833",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "09:10"
-    }
-   }
-  },
-  {
-   "id": "TR-0711-481-v2",
-   "date": "2026-11-07",
-   "heure": "20:40",
-   "ref": "481",
-   "mot": "ETUDIANT",
-   "style": "revelation",
-   "accroche": "Ouvre cette porte, une vraie chambre",
-   "legende": "Derrière la porte, une chambre séparée de la pièce principale, avec une salle d’eau et des toilettes 🚪\n\nCommente ETUDIAN",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://9be29283.shawez-immo.pages.dev/trial/2026-11-07/t2-etudiant-481-v2.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "3460453351454360841",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "10:40"
-    }
-   }
-  },
-  {
-   "id": "TR-0711-481-v3",
-   "date": "2026-11-07",
-   "heure": "20:40",
-   "ref": "481",
-   "mot": "ETUDIANT",
-   "style": "question",
-   "accroche": "Un coach sportif en bas, tu t’inscris ?",
-   "legende": "Salle de sport, coach sportif, baby-foot et salle de détente, tout est inclus dans la résidence 🏋️\n\nCommente ETUDIANT et",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://9be29283.shawez-immo.pages.dev/trial/2026-11-07/t2-etudiant-481-v3.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "-2437615517884268514",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "12:10"
-    }
-   }
-  },
-  {
-   "id": "TR-0711-481-v4",
-   "date": "2026-11-07",
-   "heure": "20:40",
-   "ref": "481",
-   "mot": "ETUDIANT",
-   "style": "question",
-   "accroche": "Tu vivrais dans 28,66 m² ?",
-   "legende": "Une entrée, une pièce principale avec kitchenette, une chambre séparée : 28,66 m² bien pensés à Dijon 📐\n\nCommente ETUDIA",
-   "source": "monteur",
-   "uuid": "",
-   "statut": "publie",
-   "media": "https://9be29283.shawez-immo.pages.dev/trial/2026-11-07/t2-etudiant-481-v4.mp4",
-   "instagram": false,
-   "diffusions": {
-    "threads": {
-     "uuid": "-1198332649593287533",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "13:10"
-    }
-   }
-  },
-  {
-   "id": "TR-0711-525-x",
-   "date": "2026-11-07",
-   "heure": "12:00",
-   "ref": "525",
-   "mot": "NEUILLY",
-   "style": "autre",
-   "legende": "Le dressing mérite le détour.\n\n149 m² habitables, neuf pièces, construite en 2018 aux normes RT 2012. À dix minutes de D",
-   "source": "autre",
-   "uuid": "-3972921924401804409",
-   "url": "https://www.instagram.com/reel/DfcB_f1AddS/",
-   "statut": "publie",
-   "vues": 153,
-   "duree_moy": 3.72,
-   "partages": 0,
-   "enregistrements": 0,
-   "commentaires": 0,
-   "mesure_le": "2026-11-21T06:59",
-   "verdicts": {
-    "instagram": "gagnant"
-   },
-   "vues_total": 153,
-   "verdict": "gagnant",
-   "diffusions": {
-    "threads": {
-     "uuid": "2251120949061829950",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "15:40"
-    },
-    "pinterest": {
-     "uuid": "-5830892499770784756",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "08:40"
-    },
-    "bluesky": {
-     "uuid": "-602548185897285300",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "08:40"
-    },
-    "tiktok": {
-     "uuid": "-3185822818071459557",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "10:30"
-    }
-   }
-  },
-  {
-   "id": "TR-0711-527-x",
-   "date": "2026-11-07",
-   "heure": "18:00",
-   "ref": "527",
-   "mot": "BEAUNE",
-   "style": "autre",
-   "legende": "Du bois, de la pierre, et personne pour te presser.\n\nUn hôtel particulier du XVIIe siècle dans le cœur historique de Bea",
-   "source": "autre",
-   "uuid": "-4009407393530950633",
-   "url": "https://www.instagram.com/reel/Dfcr0eUoNBL/",
-   "statut": "publie",
-   "diffusions": {
-    "threads": {
-     "uuid": "-3043608933367461413",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "09:40"
-    }
-   }
-  },
-  {
-   "id": "TR-0711-525-x2",
-   "date": "2026-11-07",
-   "heure": "20:00",
-   "ref": "525",
-   "mot": "NEUILLY",
-   "style": "revelation",
-   "legende": "Cette façade cache une pièce que personne ne devine.\n\nMaison de 2018, 149 m² habitables, aux portes de Dijon. Terrain de",
-   "source": "autre",
-   "uuid": "-8632367626848090242",
-   "url": "https://www.instagram.com/reel/Dfc5K7Ekojq/",
-   "statut": "publie",
-   "diffusions": {
-    "threads": {
-     "uuid": "-335105654555521959",
-     "url": "",
-     "date": "2026-11-08",
-     "heure": "16:10"
-    },
-    "pinterest": {
-     "uuid": "3991391549919676072",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "09:40"
-    },
-    "bluesky": {
-     "uuid": "-6462266920049294395",
-     "url": "",
-     "date": "2026-11-09",
-     "heure": "09:40"
-    }
-   },
-   "vues": 3,
-   "duree_moy": 2.36,
-   "partages": 0,
-   "enregistrements": 0,
-   "commentaires": 0,
-   "mesure_le": "2026-11-21T06:59",
-   "verdicts": {
-    "instagram": "moyen"
-   },
-   "vues_total": 3,
-   "verdict": "moyen"
   },
   {
    "id": "TR-0811-527-v1",
@@ -17708,22 +15880,22 @@
    "partages": 3,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-07T06:51",
+   "mesure_le": "2026-12-08T06:50",
    "verdicts": {
     "instagram": "gagnant",
-    "linkedin": "donnees_insuffisantes"
+    "linkedin": "perdant"
    },
-   "vues_total": 1271,
+   "vues_total": 1270,
    "verdict": "gagnant",
    "reseaux": {
     "linkedin": {
-     "vues": 11,
+     "vues": 10,
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 0,
-     "commentaires": 20261203115000,
-     "mesure_le": "2026-12-07T06:51",
-     "verdict": "donnees_insuffisantes"
+     "commentaires": 0,
+     "mesure_le": "2026-12-08T06:50",
+     "verdict": "perdant"
     }
    }
   },
@@ -17840,12 +16012,13 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-07T06:51",
+   "mesure_le": "2026-12-08T06:50",
    "verdicts": {
     "instagram": "moyen",
-    "threads": "donnees_insuffisantes"
+    "threads": "donnees_insuffisantes",
+    "linkedin": "perdant"
    },
-   "vues_total": 178,
+   "vues_total": 181,
    "verdict": "moyen",
    "reseaux": {
     "threads": {
@@ -17853,9 +16026,18 @@
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 0,
-     "commentaires": 20261205112054,
-     "mesure_le": "2026-12-07T06:51",
+     "commentaires": 0,
+     "mesure_le": "2026-12-08T06:50",
      "verdict": "donnees_insuffisantes"
+    },
+    "linkedin": {
+     "vues": 3,
+     "duree_moy": 0.0,
+     "partages": 0,
+     "enregistrements": 0,
+     "commentaires": 0,
+     "mesure_le": "2026-12-08T06:50",
+     "verdict": "perdant"
     }
    }
   },
@@ -17966,16 +16148,16 @@
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 0,
-     "commentaires": 20261205115000,
-     "mesure_le": "2026-12-07T06:51",
-     "verdict": "donnees_insuffisantes"
+     "commentaires": 0,
+     "mesure_le": "2026-12-08T06:50",
+     "verdict": "perdant"
     }
    },
    "verdicts": {
-    "linkedin": "donnees_insuffisantes"
+    "linkedin": "perdant"
    },
    "vues_total": 5,
-   "verdict": "donnees_insuffisantes"
+   "verdict": "perdant"
   },
   {
    "id": "TR-2911-loft-sauna-fort",
@@ -18013,7 +16195,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-07T06:51",
+   "mesure_le": "2026-12-08T06:50",
    "verdicts": {
     "instagram": "moyen"
    },
@@ -18090,8 +16272,8 @@
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 0,
-     "commentaires": 20261202112057,
-     "mesure_le": "2026-12-07T06:51",
+     "commentaires": 0,
+     "mesure_le": "2026-12-08T06:50",
      "verdict": "donnees_insuffisantes"
     }
    },
@@ -18138,7 +16320,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-07T06:51",
+   "mesure_le": "2026-12-08T06:50",
    "verdicts": {
     "instagram": "moyen"
    },
@@ -18233,12 +16415,12 @@
    "source_fichier": "~/TrialReels-Studio/inputs/Dew_FiqtKYj.mp4 (VP9 4,9 Mb/s)",
    "reseaux": {
     "tiktok": {
-     "vues": 1673,
+     "vues": 1737,
      "duree_moy": 0.0,
      "partages": 4,
-     "enregistrements": 13,
+     "enregistrements": 14,
      "commentaires": 1,
-     "mesure_le": "2026-12-07T06:51",
+     "mesure_le": "2026-12-08T06:50",
      "verdict": "donnees_insuffisantes"
     },
     "threads": {
@@ -18246,8 +16428,8 @@
      "duree_moy": 0.0,
      "partages": 0,
      "enregistrements": 0,
-     "commentaires": 20261129212330,
-     "mesure_le": "2026-12-07T06:51",
+     "commentaires": 0,
+     "mesure_le": "2026-12-08T06:50",
      "verdict": "donnees_insuffisantes"
     }
    },
@@ -18256,7 +16438,7 @@
     "tiktok": "donnees_insuffisantes",
     "threads": "donnees_insuffisantes"
    },
-   "vues_total": 5484,
+   "vues_total": 5548,
    "vues": 3774,
    "verdict": "gagnant",
    "url": "https://www.instagram.com/reel/DgfBwfdgc1D/",
@@ -18264,7 +16446,7 @@
    "partages": 11,
    "enregistrements": 4,
    "commentaires": 0,
-   "mesure_le": "2026-12-07T06:51"
+   "mesure_le": "2026-12-08T06:50"
   },
   {
    "id": "TR-2911-beaune-course-duel",
@@ -18327,18 +16509,18 @@
     "linkedin": {
      "vues": 5,
      "duree_moy": 0.0,
-     "partages": 1,
-     "enregistrements": 0,
-     "commentaires": 20261202115000,
-     "mesure_le": "2026-12-07T06:51",
-     "verdict": "donnees_insuffisantes"
+     "partages": 0,
+     "enregistrements": 1,
+     "commentaires": 0,
+     "mesure_le": "2026-12-08T06:50",
+     "verdict": "perdant"
     }
    },
    "verdicts": {
-    "linkedin": "donnees_insuffisantes"
+    "linkedin": "perdant"
    },
    "vues_total": 5,
-   "verdict": "donnees_insuffisantes"
+   "verdict": "perdant"
   },
   {
    "id": "TR-2911-chevigny-200000-fort",
@@ -18409,16 +16591,16 @@
     }
    },
    "url": "https://www.instagram.com/reel/DghcjciCApG/",
-   "vues": 343,
-   "duree_moy": 3.628,
+   "vues": 344,
+   "duree_moy": 3.624,
    "partages": 0,
    "enregistrements": 1,
    "commentaires": 0,
-   "mesure_le": "2026-12-07T06:51",
+   "mesure_le": "2026-12-08T06:50",
    "verdicts": {
     "instagram": "moyen"
    },
-   "vues_total": 343,
+   "vues_total": 344,
    "verdict": "moyen"
   },
   {
@@ -18446,16 +16628,16 @@
     }
    },
    "url": "https://www.instagram.com/reel/DghmjFEgpQW/",
-   "vues": 528,
-   "duree_moy": 5.687,
+   "vues": 529,
+   "duree_moy": 5.689,
    "partages": 1,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-07T06:51",
+   "mesure_le": "2026-12-08T06:50",
    "verdicts": {
     "instagram": "gagnant"
    },
-   "vues_total": 528,
+   "vues_total": 529,
    "verdict": "gagnant"
   },
   {
@@ -18565,7 +16747,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-07T06:51",
+   "mesure_le": "2026-12-08T06:50",
    "verdicts": {
     "instagram": "moyen"
    },
@@ -18609,7 +16791,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-07T06:51",
+   "mesure_le": "2026-12-08T06:50",
    "verdicts": {
     "instagram": "moyen"
    },
@@ -18647,7 +16829,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-07T06:51",
+   "mesure_le": "2026-12-08T06:50",
    "verdicts": {
     "instagram": "moyen"
    },
@@ -18742,7 +16924,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-07T06:51",
+   "mesure_le": "2026-12-08T06:50",
    "verdicts": {
     "instagram": "moyen"
    },
@@ -18782,7 +16964,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-07T06:51",
+   "mesure_le": "2026-12-08T06:50",
    "verdicts": {
     "instagram": "perdant"
    },
@@ -18843,7 +17025,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-07T06:51",
+   "mesure_le": "2026-12-08T06:50",
    "verdicts": {
     "instagram": "moyen"
    },
@@ -18869,17 +17051,17 @@
    "publication": "2026-12-06T12:30",
    "musique": "Perfect Day - LAVLO (881565988138068)",
    "url": "https://www.instagram.com/reel/DgmwHzLAlxr/",
-   "vues": 220,
-   "duree_moy": 3.785,
+   "vues": 240,
+   "duree_moy": 3.944,
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-07T06:51",
+   "mesure_le": "2026-12-08T06:50",
    "verdicts": {
-    "instagram": "en_cours"
+    "instagram": "moyen"
    },
-   "vues_total": 220,
-   "verdict": "en_cours"
+   "vues_total": 240,
+   "verdict": "moyen"
   },
   {
    "id": "TR-0112-loft-sauna-duel",
@@ -18907,12 +17089,12 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-07T06:51",
+   "mesure_le": "2026-12-08T06:50",
    "verdicts": {
-    "instagram": "en_cours"
+    "instagram": "moyen"
    },
    "vues_total": 116,
-   "verdict": "en_cours"
+   "verdict": "moyen"
   },
   {
    "id": "TR-0112-studio-bali-duel",
@@ -18935,17 +17117,17 @@
    "debut": 5,
    "debut2": 2,
    "url": "https://www.instagram.com/reel/DgnkAecE53X/",
-   "vues": 116,
-   "duree_moy": 2.74,
+   "vues": 117,
+   "duree_moy": 2.726,
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-07T06:51",
+   "mesure_le": "2026-12-08T06:50",
    "verdicts": {
-    "instagram": "en_cours"
+    "instagram": "moyen"
    },
-   "vues_total": 116,
-   "verdict": "en_cours"
+   "vues_total": 117,
+   "verdict": "moyen"
   },
   {
    "id": "TR-0112-estimation-x",
@@ -18964,7 +17146,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-07T06:51",
+   "mesure_le": "2026-12-08T06:50",
    "verdicts": {
     "instagram": "moyen"
    },
@@ -19036,11 +17218,11 @@
    "url": "https://www.instagram.com/reel/DgZ4NUVlPMH/",
    "statut": "publie",
    "vues": 537,
-   "duree_moy": 13.812,
+   "duree_moy": 15.034,
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-07T06:51",
+   "mesure_le": "2026-12-08T06:50",
    "verdicts": {
     "instagram": "gagnant"
    },
@@ -19168,7 +17350,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-07T06:51",
+   "mesure_le": "2026-12-08T06:50",
    "verdicts": {
     "instagram": "perdant"
    },
@@ -19194,7 +17376,19 @@
    "publication": "2026-12-07T11:00",
    "musique": "The Best Day - Ruby Amanfu (1123342089228911)",
    "debut": 10,
-   "debut2": 0
+   "debut2": 0,
+   "url": "https://www.instagram.com/reel/DgpLKwPCOhd/",
+   "vues": 160,
+   "duree_moy": 3.057,
+   "partages": 1,
+   "enregistrements": 0,
+   "commentaires": 0,
+   "mesure_le": "2026-12-08T06:50",
+   "verdicts": {
+    "instagram": "en_cours"
+   },
+   "vues_total": 160,
+   "verdict": "en_cours"
   },
   {
    "id": "TR-0212-studio-marrakech-duel",
@@ -19215,7 +17409,19 @@
    "publication": "2026-12-07T17:00",
    "musique": "Bright - Giulio Cercato (1050875711127643)",
    "debut": 12,
-   "debut2": 4
+   "debut2": 4,
+   "url": "https://www.instagram.com/reel/Dgp87FDDtfX/",
+   "vues": 120,
+   "duree_moy": 3.33,
+   "partages": 0,
+   "enregistrements": 0,
+   "commentaires": 0,
+   "mesure_le": "2026-12-08T06:50",
+   "verdicts": {
+    "instagram": "en_cours"
+   },
+   "vues_total": 120,
+   "verdict": "en_cours"
   },
   {
    "id": "TR-0212-loft-sauna-duel",
@@ -19236,7 +17442,19 @@
    "publication": "2026-12-07T20:00",
    "musique": "Waves (Instrumental) - Giulio Cercato (1704551184273568)",
    "debut": 0,
-   "debut2": 0
+   "debut2": 0,
+   "url": "https://www.instagram.com/reel/DgqJ9TPj5k8/",
+   "vues": 117,
+   "duree_moy": 2.184,
+   "partages": 0,
+   "enregistrements": 0,
+   "commentaires": 0,
+   "mesure_le": "2026-12-08T06:50",
+   "verdicts": {
+    "instagram": "en_cours"
+   },
+   "vues_total": 117,
+   "verdict": "en_cours"
   },
   {
    "id": "TR-0212-studio-bali-duel",
@@ -19331,7 +17549,7 @@
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-07T06:51",
+   "mesure_le": "2026-12-08T06:50",
    "verdicts": {
     "instagram": "perdant"
    },
@@ -19355,17 +17573,17 @@
    "uuid": "6982948768188482236",
    "note": "Fabriqué le 03/12 07h35, duel avec loft-sauna (château 10-30 s, loft 4-24 s), musique Pop The Top",
    "url": "https://www.instagram.com/reel/DgnBttNAglq/",
-   "vues": 244,
-   "duree_moy": 3.194,
+   "vues": 283,
+   "duree_moy": 3.139,
    "partages": 0,
    "enregistrements": 0,
    "commentaires": 0,
-   "mesure_le": "2026-12-07T06:51",
+   "mesure_le": "2026-12-08T06:50",
    "verdicts": {
-    "instagram": "en_cours"
+    "instagram": "moyen"
    },
-   "vues_total": 244,
-   "verdict": "en_cours"
+   "vues_total": 283,
+   "verdict": "moyen"
   },
   {
    "id": "TR-0312-studio-marrakech-duel",
@@ -19433,7 +17651,19 @@
    "statut": "publie",
    "instagram": true,
    "uuid": "-2469804425810590960",
-   "note": "Fabriqué le 03/12 16h40 (passage relancé à la main), duel avec chateau-visite (Bali 4-24 s, château 10-30 s), musique Get Up Funk (161 s)"
+   "note": "Fabriqué le 03/12 16h40 (passage relancé à la main), duel avec chateau-visite (Bali 4-24 s, château 10-30 s), musique Get Up Funk (161 s)",
+   "url": "https://www.instagram.com/reel/DgpmlM_DdXA/",
+   "vues": 170,
+   "duree_moy": 3.33,
+   "partages": 0,
+   "enregistrements": 0,
+   "commentaires": 0,
+   "mesure_le": "2026-12-08T06:50",
+   "verdicts": {
+    "instagram": "en_cours"
+   },
+   "vues_total": 170,
+   "verdict": "en_cours"
   },
   {
    "id": "TR-0312-studio-marrakech-duel-loft",
@@ -19606,7 +17836,7 @@
    "diffusions": {
     "linkedin": {
      "uuid": "293411660872632380",
-     "url": "",
+     "url": "https://linkedin.com/feed/update/urn:li:ugcPost:7535672200100712448",
      "date": "2026-12-07",
      "heure": "12:50"
     },
@@ -19685,7 +17915,7 @@
    "diffusions": {
     "threads": {
      "uuid": "-4923573447635286824",
-     "url": "",
+     "url": "https://www.threads.com/@shawez_immo/post/DgpTuJXobCH",
      "date": "2026-12-07",
      "heure": "12:20"
     }
@@ -19712,7 +17942,7 @@
    "diffusions": {
     "pinterest": {
      "uuid": "-8284895326468618348",
-     "url": "",
+     "url": "https://www.pinterest.es/pin/1143844005395377775",
      "date": "2026-12-07",
      "heure": "18:20"
     }
@@ -19738,7 +17968,7 @@
    "diffusions": {
     "bluesky": {
      "uuid": "5830744523999887924",
-     "url": "",
+     "url": "https://bsky.app/profile/shawez.bsky.social/post/3n43sshac5y2s",
      "date": "2026-12-07",
      "heure": "17:40"
     }
