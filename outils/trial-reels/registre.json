@@ -16071,6 +16071,12 @@
      "heure": "19:00",
      "via": "chrome",
      "musique": "Arabian Nightfall (bibliothèque YouTube)"
+    },
+    "tiktok": {
+     "uuid": "tiktokstudio-programme-08/12-19h35-son-Stop-The-Wedding-Ashe",
+     "url": "",
+     "date": "2026-12-08",
+     "heure": "19:35"
     }
    }
   },
@@ -17995,6 +18001,12 @@
      "url": "https://bsky.app/profile/shawez.bsky.social/post/3n43sshac5y2s",
      "date": "2026-12-07",
      "heure": "17:40"
+    },
+    "youtube": {
+     "uuid": "https://youtube.com/shorts/gBMyF1WvcsU",
+     "url": "",
+     "date": "2026-12-08",
+     "heure": "18:30"
     }
    }
   },
@@ -18080,7 +18092,21 @@
    "publication_instagram": "2026-12-12T20:00",
    "debut": 5,
    "fin": 24,
-   "note": "Fabriqué le 07/12 19h35. Nouvelle coupe 5-24 s (19 s) : Shawez dans le miroir rond en ouverture, chambre sombre, coin repas, claustra, baignoire balnéo en dernier. Musique Lost In Paradise (Giulio Cercato), 131 s. Beaune, Chevigny (source trop compressée, Mac injoignable), neuilly (prix noté ≠ prix du jour), chateau-3-pieces-paris (aucun fichier) et t4-deux-balcons (prix noté ≠ prix du jour) non fabricables ; chateau-visite et studio-marrakech déjà en file le 12/12 : loft-sauna et studio-bali, les moins récemment sortis, prennent les 2 créneaux libres du 12/12."
+   "note": "Fabriqué le 07/12 19h35. Nouvelle coupe 5-24 s (19 s) : Shawez dans le miroir rond en ouverture, chambre sombre, coin repas, claustra, baignoire balnéo en dernier. Musique Lost In Paradise (Giulio Cercato), 131 s. Beaune, Chevigny (source trop compressée, Mac injoignable), neuilly (prix noté ≠ prix du jour), chateau-3-pieces-paris (aucun fichier) et t4-deux-balcons (prix noté ≠ prix du jour) non fabricables ; chateau-visite et studio-marrakech déjà en file le 12/12 : loft-sauna et studio-bali, les moins récemment sortis, prennent les 2 créneaux libres du 12/12.",
+   "diffusions": {
+    "tiktok": {
+     "uuid": "tiktokstudio-programme-08/12-18h20-son-Flower-In-A-Hurricane",
+     "url": "",
+     "date": "2026-12-08",
+     "heure": "18:20"
+    },
+    "youtube": {
+     "uuid": "https://youtube.com/shorts/KCMqND_WroE",
+     "url": "",
+     "date": "2026-12-08",
+     "heure": "19:15"
+    }
+   }
   },
   {
    "id": "TR-0812-loft-sauna-meilleur-jacuzzi",
