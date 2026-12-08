@@ -1,5 +1,6 @@
 import { requeteModele } from '../_lib/modele.js';
 import { listePrivee } from '../_lib/exclusions-privees.js';
+import { sha256 } from '../_lib/base.js';
 
 /* /api/lead-tri — Étape 2 du cahier des charges API : tri et première réponse des leads (mails de portails, formulaires).
 
@@ -20,6 +21,8 @@ import { listePrivee } from '../_lib/exclusions-privees.js';
    (mode_serveur_non_live, sans création de brouillon Gmail) ; « attente » → libellé,
    envoi au prochain créneau (lun-sam 8 h-20 h) ; « rappel » → prospect sans e-mail fiable : notification « à rappeler » ;
    « rien » → libellé seulement. Puis il CONFIRME : POST {action:'confirme', id, applique:'brouillon|envoye|attente|rappel|rien'}.
+   Juste avant Gmail, le script prend une réservation : POST {action:'reserve_envoi', id, jeton, dest_h, corps_h}.
+   Après Gmail, POST {action:'finalise_envoi', id, jeton, etat, id_envoye?}. Une confirmation perdue ne permet pas de renvoyer.
    Tant que ce n'est pas confirmé, un nouvel appel reprend la réponse conservée si le catalogue la permet encore.
    Un bien retiré ou un prix devenu incohérent impose une nouvelle analyse ; aucune réponse confirmée n'est reprise.
 
@@ -33,6 +36,10 @@ const PRIX_ENTREE = 2 / 1e6, PRIX_SORTIE = 10 / 1e6;
 const SIGNATURE = 'Shawez Ali — agent immobilier, Gravelin Immo, Dijon — 07 67 57 92 28';
 const NON_PROUVES = /\b(rare|unique|exceptionnel(le)?|id[ée]al(e)?|incroyable)\b/i;
 const INTERDITS = /\b(mandataire|gratuit|gratuite|gratuitement|ia|robot|automatique|automatiquement|claude|chatgpt|intelligence artificielle)\b/i;
+const AGENT_REGISTRE = 'tri-leads-apps-script';
+const ID_GMAIL = /^[A-Za-z0-9_-]{1,160}$/;
+const JETON_ENVOI = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const EMPREINTE = /^[0-9a-f]{64}$/;
 
 // Règle 9 : personnes à ne jamais contacter (noms et adresses connues), et dossiers de Marion.
 
@@ -183,6 +190,59 @@ async function journal(env) {
   return env.DB;
 }
 
+const formatValide = (valeur, expression) => typeof valeur === 'string' && expression.test(valeur);
+
+async function registreEnvoi(env, c, exclusions) {
+  if (!formatValide(c.id, ID_GMAIL) || !formatValide(c.jeton, JETON_ENVOI)) {
+    return json(400, { error: 'champs' });
+  }
+  const registre = env.REGISTRE_ENVOIS;
+  if (!registre) return json(503, { error: 'registre_indisponible' });
+  const jeton = c.jeton.toLowerCase(), motif = `reponse:${c.id}`;
+
+  try {
+    if (c.action === 'reserve_envoi') {
+      if (!formatValide(c.dest_h, EMPREINTE) || !formatValide(c.corps_h, EMPREINTE)) {
+        return json(400, { error: 'champs' });
+      }
+      if (env.LEAD_MODE !== 'live' || !creneauOuvert()) return json(409, { error: 'envoi_non_autorise' });
+      if (!env.DB) return json(503, { error: 'registre_indisponible' });
+      const lead = await env.DB.prepare('SELECT de, decision, raison FROM leads_tri WHERE id = ?1').bind(c.id).first();
+      if (!lead || !['envoyer', 'attente'].includes(lead.decision) || String(lead.raison || '').startsWith('applique:')
+          || !lead.de || regle9(exclusions, lead.de) || await sha256(lead.de.trim().toLowerCase()) !== c.dest_h) {
+        return json(409, { error: 'envoi_non_autorise' });
+      }
+      const ligne = await registre.prepare(`INSERT INTO envois (jeton, canal, dest_h, motif, corps_h, agent)
+        VALUES (?1, 'email', ?2, ?3, ?4, ?5) ON CONFLICT DO NOTHING RETURNING jeton, etat`)
+        .bind(jeton, c.dest_h, motif, c.corps_h, AGENT_REGISTRE).first();
+      if (ligne === null) return json(409, { error: 'reservation_refusee' });
+      if (ligne?.jeton !== jeton || ligne.etat !== 'reserve') return json(503, { error: 'registre_indisponible' });
+      return json(200, { reserve: true, jeton, etat: ligne.etat });
+    }
+
+    const etat = c.etat;
+    if (!['envoye', 'a_verifier', 'non_envoye'].includes(etat)
+        || (etat === 'envoye' ? !formatValide(c.id_envoye, ID_GMAIL) || c.id_envoye === c.id : c.id_envoye !== undefined)) {
+      return json(400, { error: 'champs' });
+    }
+    const preuve = etat === 'envoye' ? c.id_envoye : etat === 'a_verifier' ? 'issue_gmail_inconnue' : 'avant_appel_gmail';
+    const ligne = await registre.prepare(`UPDATE envois SET etat = ?4, preuve = ?5
+      WHERE jeton = ?1 AND canal = 'email' AND motif = ?2 AND agent = ?3
+        AND (etat = 'reserve' OR (etat = 'a_verifier' AND ?4 = 'envoye')) RETURNING etat`)
+      .bind(jeton, motif, AGENT_REGISTRE, etat, preuve).first();
+    if (ligne?.etat === etat) return json(200, { ok: true, etat });
+    if (ligne !== null) return json(503, { error: 'registre_indisponible' });
+
+    // Rejouer l'accusé, jamais l'envoi, si la première confirmation HTTP s'est perdue.
+    const precedent = await registre.prepare(`SELECT etat, preuve FROM envois
+      WHERE jeton = ?1 AND canal = 'email' AND motif = ?2 AND agent = ?3`).bind(jeton, motif, AGENT_REGISTRE).first();
+    if (precedent?.etat === etat && precedent.preuve === preuve) return json(200, { ok: true, etat });
+    return json(409, { error: 'finalisation_refusee' });
+  } catch {
+    return json(503, { error: 'registre_indisponible' });
+  }
+}
+
 export async function onRequest({ request, env }) {
   try {
     if (!egal(request.headers.get('X-Boss-Token') || '', env.MANYCHAT_TOKEN || '')) return json(401, { error: 'acces' });
@@ -211,6 +271,7 @@ export async function onRequest({ request, env }) {
       };
     } else if (request.method === 'POST') {
       const c = await request.json().catch(() => ({}));
+      if (c.action === 'reserve_envoi' || c.action === 'finalise_envoi') return registreEnvoi(env, c, exclusions);
       if (c.action === 'confirme') {
         // Le script confirme que la décision a bien été appliquée dans Gmail (brouillon créé, envoyé, libellé posé…)
         const id = propre(c.id, 200), applique = propre(c.applique, 30);

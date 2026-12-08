@@ -2,6 +2,7 @@ import { reelPublie,reserverReponseReel,messageEntreeReel,entreeReelActive } fro
 import { requeteModele } from '../_lib/modele.js';
 import { mediaId,noterMedia,attacherMedia } from '../_lib/attribution-reels.js';
 import { listePrivee } from '../_lib/exclusions-privees.js';
+import { sha256 } from '../_lib/base.js';
 
 /* /api/manychat-dm — DM Instagram personnalisé quand quelqu'un commente une vidéo d'un bien (étape 1 du
    cahier des charges API Claude).
@@ -506,6 +507,7 @@ async function journal(env) {
   // Fil de conversation : derniers messages reçus et envoyés par contact, pour poursuivre un échange sans le perdre
   await ecritureDm('initialisation', () => env.DB.prepare('CREATE TABLE IF NOT EXISTS dm_fil (id INTEGER PRIMARY KEY AUTOINCREMENT, contact TEXT, sens TEXT, texte TEXT, cle TEXT, cree TEXT)').run());
   await ecritureDm('initialisation', () => env.DB.prepare('CREATE INDEX IF NOT EXISTS dm_fil_contact ON dm_fil (contact, id)').run());
+  await ecritureDm('initialisation', () => env.DB.prepare('CREATE TABLE IF NOT EXISTS dm_sorties (cle TEXT PRIMARY KEY NOT NULL)').run());
   return env.DB;
 }
 
@@ -662,6 +664,12 @@ export async function onRequest({ request, env }) {
     const base = await etatDm('initialisation', () => journal(env));
     if (!test && !base) throw new EtatDmIndisponible('base_absente');
     if (!test && !contact) throw new EtatDmIndisponible('identite_contact_absente');
+    const reserverSortie = async () => {
+      if (test || testEntree) return true;
+      const cle = await sha256(JSON.stringify([contact, evenement]));
+      // Une réponse HTTP perdue doit conserver la réservation : ManyChat a peut-être déjà reçu « oui ».
+      return !!await etatDm('reservation_sortie', () => base.prepare('INSERT OR IGNORE INTO dm_sorties (cle) VALUES (?) RETURNING cle').bind(cle).first());
+    };
     if(base&&!test&&source!=='whatsapp'&&mediaNatif)attributionToken=await etatDm('ecriture_attribution',()=>noterMedia(base,evenement,mediaNatif,post));
     const jour = jourParis();
     if(mediaNatif&&!test&&source!=='dm'&&source!=='whatsapp'&&!/^story/i.test(source||'')){if(!base)return sansMessage('antidoublon_indisponible');if(!await etatDm('reservation_reel',()=>reserverReponseReel(base,contact,mediaNatif,jour)))return sansMessage('doublon_reel');}
@@ -715,6 +723,7 @@ export async function onRequest({ request, env }) {
       if (!r || !Number.isSafeInteger(r.n) || r.n < 0) throw new EtatDmIndisponible('lecture_compteur');
       const n = r.n;
       if (n >= MAX_AUTO) {
+        if (n === MAX_AUTO && !await reserverSortie()) return sansMessage('doublon');
         await noter('in', commentaire, '');
         await memoriserStop(env, contact, compte, 'relais_shawez');
         if (n > MAX_AUTO) return sansMessage('relais_shawez', { a_reprendre: true });
@@ -732,6 +741,7 @@ export async function onRequest({ request, env }) {
       const iOut = avant.findIndex(m => m.sens === 'out');
       const inAvant = avant.slice(iOut + 1).find(m => m.sens === 'in');
       const dejaClos = iOut >= 0 && CLOTURES.includes(avant[iOut].texte) || (inAvant && estCloture(inAvant.texte) && avant[iOut].texte.length < 80);
+      if (!dejaClos && !await reserverSortie()) return sansMessage('doublon');
       await noter('in', commentaire, '');
       if (dejaClos) return sansMessage('cloture');
       const t = CLOTURES[(fil.length + (commentaire || '').length) % CLOTURES.length];
@@ -742,6 +752,7 @@ export async function onRequest({ request, env }) {
       let bien=await trouverBien(env,request,reelEntree.url);
       if(!bien&&reelEntree.mot_cle)bien=await trouverBien(env,request,'mot:'+sansAccents(reelEntree.mot_cle));
       const texte=messageEntreeReel(prenom,{bien:!!bien,estimation:/^estimation$/i.test(reelEntree.mot_cle||'')});
+      if (!await reserverSortie()) return sansMessage('doublon');
       if(!testEntree)await ecritureDm('ecriture_journal',()=>base.prepare('INSERT OR IGNORE INTO dm_instagram VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)').bind(evenement,contact,compte,mediaNatif,bien?.ref||'',jour,'reel_identifie',0,0,0,new Date().toISOString()).run());
       if(!testEntree)await noter('out',texte,bien?reelEntree.url:'');
       return json(200,{...attacherMedia(blocManyChat(texte,bien,true),attributionToken),envoyer:testEntree?'non':'oui',test_reponse:testEntree,message_envoye:false,origine:testEntree?'reel_identifie_test':'reel_identifie',media_id_recu:mediaNatif,attribution:'media_id_verifie',cout:0});
@@ -771,6 +782,7 @@ export async function onRequest({ request, env }) {
         if (dejaDemande) return muet('inconnu_deja_demande');
       }
       const tp = dejaEcrit ? sansSalut(secours(prenom, null)) : secours(prenom, null);
+      if (!await reserverSortie()) return sansMessage('doublon');
       if (base && !test) {
         await ecritureDm('ecriture_journal', () => base.prepare('INSERT OR IGNORE INTO dm_instagram VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)')
           .bind(evenement, contact, compte, mediaNatif||idReel(post), '', jour, 'preciser', 0, 0, 0, new Date().toISOString()).run());
@@ -895,6 +907,7 @@ export async function onRequest({ request, env }) {
     if (origine === 'claude' && !fil.some(m => m.sens === 'out' && (String(m.texte || '').includes(MENTION_IA) || String(m.texte || '').includes(MENTION_IA_EN))))
       texte = `${texte}\n${anglais ? MENTION_IA_EN : MENTION_IA}`;
 
+    if (!await reserverSortie()) return sansMessage('doublon');
     if (base) {
       await ecritureDm('ecriture_journal', () => base.prepare('INSERT OR IGNORE INTO dm_instagram VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)')
         .bind(evenement, contact, compte, source === 'dm' ? 'dm' : mediaNatif||idReel(post), bien ? bien.ref || '' : '', jour, origine,
