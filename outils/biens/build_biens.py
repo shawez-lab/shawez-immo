@@ -67,6 +67,8 @@ TERRAINS = ('Terrain', 'Terrain à bâtir')
 
 
 def titre(a):
+    if a.get('titre_commercial'):
+        return a['titre_commercial']
     bits = []
     if a.get('pieces') and a['type'] not in TERRAINS + ('Parking', 'Garage', 'Studio'):
         bits.append('%d pièce%s' % (a['pieces'], 's' if a['pieces'] > 1 else ''))
@@ -857,6 +859,51 @@ def doublons(annonces):
     return out
 
 
+def contact_fiche(s, a):
+    """Contact propre au mandat : liens directs, sans l'agenda général du site.
+
+    Les fiches sans contact dédié restent strictement inchangées.
+    """
+    c = a.get('contact')
+    if not c:
+        return s
+    nom, prenom = c['nom'], c['prenom']
+    telephone, affichage, email = c['telephone'], c['telephone_affiche'], c['email']
+    message = 'Bonjour %s, je souhaite visiter le bien réf. %s : %s%s' % (prenom, a['ref'], SITE, chemin_fiche(a))
+    wa = 'https://wa.me/%s?text=%s' % (c['whatsapp'], urllib.parse.quote(message))
+    mail = 'mailto:%s?subject=%s&body=%s' % (email, urllib.parse.quote('Visite du bien réf. ' + a['ref']), urllib.parse.quote(message))
+    visite = ('<section class="bf-sec" id="visite" aria-labelledby="h-vis"><h2 id="h-vis">Organiser une visite avec %s</h2>'
+              '<p>%s, GRAVELIN IMMO, est votre interlocutrice pour cette maison. Contactez-la pour échanger sur votre projet et convenir d’une visite.</p>'
+              '<p style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-primary btn-lg" href="tel:%s">Appeler %s</a>'
+              '<a class="btn btn-lg" href="%s" target="_blank" rel="noopener">Écrire sur WhatsApp</a>'
+              '<a class="btn btn-lg" href="%s">Envoyer un e-mail</a></p>'
+              '<p><a class="link" href="tel:%s">%s</a> · <a class="link" href="mailto:%s">%s</a></p></section>'
+              % (E(prenom), E(nom), E(telephone), E(prenom), E(wa), E(mail), E(telephone), E(affichage), E(email), E(email)))
+    def contacts(fragment):
+        for old, new in ((TEL, telephone), (TEL_AFF, affichage), (WA, c['whatsapp']),
+                         ('shawez@gravelin-immo.com', email), ('Shawez Ali', nom), ('Shawez', prenom)):
+            fragment = fragment.replace(old, E(new))
+        return fragment
+    def principal(match):
+        contenu = contacts(match[1])
+        contenu = re.sub(r'<section class="bf-sec" id="visite"[^>]*>.*?</section>', lambda _: visite, contenu, count=1, flags=re.S)
+        contenu = contenu.replace('<img src="/assets/biens/shawez-ali-96.webp" alt="" width="48" height="48" loading="lazy" decoding="async">', '')
+        contenu = contenu.replace(', agent immobilier<br>Je vous fais visiter, du lundi au samedi.', ', GRAVELIN IMMO<br>Votre interlocutrice pour ce bien.')
+        return '<main id="main">' + contenu + '</main>'
+    s = re.sub(r'<main id="main">(.*?)</main>', principal, s, count=1, flags=re.S)
+    s = re.sub(r'(<div id="stickybar"[^>]*>)(.*?)(</div>)', lambda m: m[1] + contacts(m[2]) + m[3], s, count=1, flags=re.S)
+    # Le site reste celui de Shawez ; seul le prestataire de cette annonce change.
+    def schema(match):
+        d = json.loads(match[1])
+        for n in d.get('@graph', [d]):
+            if n.get('@type') == 'RealEstateListing':
+                n['provider'] = {'@type': 'Person', 'name': nom, 'telephone': telephone, 'email': email,
+                                 'worksFor': {'@id': SITE + '/#gravelin'}}
+        return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace('</', '<\\/') + '</script>'
+    s = re.sub(r'<script type="application/ld\+json">(.*?)</script>', schema, s, count=1, flags=re.S)
+    return s
+
+
 def fiche(a, ph, medias, base, voisins, taux):
     ref, m = a['ref'], medias.get(a['ref']) or {}
     url = SITE + chemin_fiche(a)
@@ -961,7 +1008,15 @@ def fiche(a, ph, medias, base, voisins, taux):
                     if lettre else '<h3>Classe énergie (DPE)</h3><p class="nd">%s : demandez le diagnostic, je vous l\'envoie.</p>' % ('Diagnostic ' + nd if a.get('manuel') else nd))
         ges_bloc = (('<h3>Émissions de gaz à effet de serre (GES) : %s</h3>%s' % (lg, echelle(lg, GES_COUL, 'Climat')))
                     if lg else '<h3>Émissions de gaz à effet de serre (GES)</h3><p class="nd">%s : demandez le diagnostic, je vous l\'envoie.</p>' % ('Diagnostic ' + nd if a.get('manuel') else 'Non indiquées dans l\'annonce'))
-        cout = ('<p class="bf-note" style="margin-top:18px">Montant estimé des dépenses annuelles d\'énergie pour un usage standard : %s.</p>' % E(a['energie'])) if a.get('energie') else ''
+        mesures = []
+        if a.get('diagnostic_note') and a.get('dpe_kwh_m2_an') is not None:
+            mesures.append('%s kWhEP/m²/an' % fr(a['dpe_kwh_m2_an']))
+        if a.get('diagnostic_note') and a.get('ges_kg_co2_m2_an') is not None:
+            mesures.append('%s kg CO₂/m²/an' % fr(a['ges_kg_co2_m2_an']))
+        cout = ('<p class="bf-note">%s.</p>' % E(' · '.join(mesures))) if mesures else ''
+        cout += ('<p class="bf-note" style="margin-top:18px">Montant estimé des dépenses annuelles d\'énergie pour un usage standard : %s.</p>' % E(a['energie'])) if a.get('energie') else ''
+        if a.get('diagnostic_note'):
+            cout += '<p class="bf-note">%s</p>' % E(a['diagnostic_note'])
         secs.append('<section class="bf-sec" aria-labelledby="h-nrg"><h2 id="h-nrg">Performance énergétique</h2><div class="bf-nrg"><div>%s</div><div>%s</div></div>%s'
                     '<p class="bf-note">Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : '
                     '<a class="link" href="https://www.georisques.gouv.fr" target="_blank" rel="noopener">www.georisques.gouv.fr</a>.</p></section>'
@@ -1060,19 +1115,19 @@ def fiche(a, ph, medias, base, voisins, taux):
                    % ', '.join('/assets/biens/%s/%d-%d.avif %dw' % (urllib.parse.quote(ref), n0, x, x) for x, _ in t0))
     else:
         preload = ''
-    titre_page = titre_seo(a, prix)
-    d = desc_seo(t, prix, at, ref)
+    titre_page = a.get('titre_seo') or titre_seo(a, prix)
+    d = a.get('description_seo') or desc_seo(t, prix, at, ref)
     if st and not actif:
         d = '%s — %s. Voir les biens disponibles à Dijon et alentours.' % (t, st)
         if len(d) > 160:
             d = '%s — %s. Biens disponibles à Dijon et alentours.' % (titre_court(a), st)
     sticky = ('<a class="btn btn-primary" href="#visite">%s</a><a class="btn ico" href="tel:%s" aria-label="Appeler Shawez">%s</a>'
               '<a class="btn ico" href="%s" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">%s</a>' % (cta, TEL, ICO['tel'], wa, ICO['wa']))
-    return page_html(base, route=chemin_fiche(a), titre_page=titre_page, desc=d, canonical=canon,
+    return contact_fiche(page_html(base, route=chemin_fiche(a), titre_page=titre_page, desc=d, canonical=canon,
                      image='%s/assets/biens/%s/og.jpg' % (SITE, urllib.parse.quote(ref)), image_alt=t, main=main, graph=graph,
                      css=CSS_FICHE + CSS_LISTE_SEUL, js=JS_FICHE, sticky=sticky,
                      head_extra=preload,
-                     robots='index,follow,max-image-preview:large,max-video-preview:-1' if en_ligne(a) and ref not in _DOUBLONS else 'noindex,follow')
+                     robots='index,follow,max-image-preview:large,max-video-preview:-1' if en_ligne(a) and ref not in _DOUBLONS else 'noindex,follow'), a)
 
 
 # ------------------------------------------------------------------------------------------------ page des biens
@@ -1298,3 +1353,4 @@ def construire(etat=None):
 
 if __name__ == '__main__':
     construire()
+

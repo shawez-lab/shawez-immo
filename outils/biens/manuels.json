@@ -110,6 +110,83 @@
    "photos": {
     "fichiers": []
    }
+  },
+  "535": {
+   "ref": "535",
+   "mandat": {
+    "numero": "535",
+    "type": "mandat de vente en co-exclusivité",
+    "signe": "2026-11-24"
+   },
+   "type": "Maison",
+   "commune": "Dijon",
+   "cp": "21000",
+   "secteur": "Montchapet – François-Pompon",
+   "prix": 450000,
+   "status": "en vente",
+   "first_seen": "2026-12-09",
+   "status_changed": "2026-12-09",
+   "titre_commercial": "Dijon Montchapet : 4 chambres, jardin et garage de 60 m²",
+   "titre_seo": "Dijon Montchapet : 4 chambres, jardin et garage de 60 m²",
+   "description_seo": "Maison à Dijon Montchapet, 4 chambres, terrain de 541 m² et garage de 60 m². 450 000 €. Visite avec Marion Gravelin. Réf. 535.",
+   "contact": {
+    "nom": "Marion Gravelin",
+    "prenom": "Marion",
+    "telephone": "+33619994633",
+    "telephone_affiche": "06 19 99 46 33",
+    "whatsapp": "33619994633",
+    "email": "marion@gravelin-immo.com"
+   },
+   "honoraires_texte": "Honoraires à la charge du vendeur.",
+   "atouts": [
+    "4 chambres au même niveau",
+    "Terrain de 541 m²",
+    "Garage de 60 m²",
+    "Terrasse de 30 m²",
+    "Sous-sol complet",
+    "Parquets en chêne"
+   ],
+   "caracteristiques": {
+    "nbchambres": "4",
+    "surfterrn": "541",
+    "nb_garage": "1",
+    "terrasse": "OUI",
+    "balcon": "OUI",
+    "cave": "OUI",
+    "sous_sol": "Complet",
+    "cuisine": "Aménagée",
+    "type_cuisine": "Indépendante",
+    "format_chauffage": "Individuel",
+    "mode_chauffage": "Fioul",
+    "honoraires_vendeur": "OUI"
+   },
+   "description_expurgee": "Quatre chambres au même niveau, un jardin et un garage de 60 m² : cette maison du secteur Montchapet – François-Pompon réunit de beaux volumes pour la vie de famille, sur un terrain de 541 m². Le niveau principal offre environ 129 m² de surfaces relevées, hors annexes ; cette indication ne constitue pas une surface habitable certifiée. Un séjour de 36,65 m² et une salle à manger distincte de 11,50 m² composent les espaces de réception. Les parquets en chêne et la pierre de Comblanchien dans l’entrée et les circulations donnent du caractère à l’ensemble. La cuisine indépendante aménagée, les quatre chambres, la salle d’eau avec WC et un WC supplémentaire complètent ce niveau, accessible par un escalier extérieur. Pour profiter des beaux jours, la terrasse de 30 m² orientée sud-est est équipée d’un store banne. Le jardin et le balcon prolongent les espaces de la maison. Le sous-sol complet constitue un véritable atout pratique : garage d’environ 60 m² avec porte motorisée, cave d’environ 25 m², pièce annexe aménagée d’environ 38 m² et buanderie d’environ 13 m² avec douche et WC. Ces surfaces annexes sont distinctes des surfaces du niveau principal. Le portail est motorisé. Construite en 1963, la maison dispose d’un chauffage au fioul à condensation, avec chaudière de 2010, et d’un ballon d’eau chaude électrique. Des travaux de modernisation et d’amélioration énergétique sont à prévoir : une occasion de repenser les espaces et les finitions selon votre projet.",
+   "dpe": "E",
+   "ges": "E",
+   "dpe_kwh_m2_an": 239,
+   "ges_kg_co2_m2_an": 65,
+   "diagnostic_date": "2026-12-02",
+   "energie": "entre 5 050 € et 6 880 € par an, abonnements compris, aux prix moyens des énergies indexés sur les années 2021, 2022 et 2023",
+   "diagnostic_note": "Données issues du diagnostic du 2 décembre 2026 ; rapport définitif en attente de transmission.",
+   "photos": {
+    "fichiers": [
+     "01.jpg",
+     "02.jpg",
+     "03.jpg",
+     "04.jpg",
+     "05.jpg",
+     "06.jpg",
+     "07.jpg",
+     "08.jpg",
+     "09.jpg",
+     "10.jpg",
+     "11.jpg",
+     "12.jpg",
+     "13.jpg",
+     "14.jpg",
+     "15.jpg"
+    ]
+   }
   }
  }
 }
