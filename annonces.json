@@ -684,7 +684,7 @@
    "commune": "Saulon-la-Rue",
    "compo_agence": "",
    "cp": "21910",
-   "description_expurgee": "Au calme en fond d'impasse, hors lotissement, venez découvrir ce terrain viabilisé et borné de 815m² libre de constructeur. Viabilisation complète déjà effectuée (eau, électricité, gaz possible) Relié au tout-à-l'égoût. Réseau d'assainissement collectif avec pompe de relevage dans l'impasse. Etude géotechnique préalable (G1) réalisée. Idéalement placé à 450m d'un arrêt de bus Divia, la commune dispose également d'une micro crèche, et d'écoles maternelles et primaires. Plusieurs commodités à proximité. Accès Dijon sud à 10 min, rocade en 2 min. Contactez Clément PATOUILLET, agent commercial, au O 6 / 23 / 63 / 72 / 96 pour toute demande de renseignements ou de visite. Les risques auxquels ce bien est exposé : www.georisques.gouv.fr Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques",
+   "description_expurgee": "Au calme en fond d'impasse, hors lotissement, venez découvrir ce terrain viabilisé et borné de 678m² libre de constructeur. Viabilisation complète déjà effectuée (eau, électricité, gaz possible) Relié au tout-à-l'égoût. Réseau d'assainissement collectif avec pompe de relevage dans l'impasse. Etude géotechnique préalable (G1) réalisée. Idéalement placé à 450m d'un arrêt de bus Divia, la commune dispose également d'une micro crèche, et d'écoles maternelles et primaires. Plusieurs commodités à proximité. Accès Dijon sud à 10 min, rocade en 2 min. Contactez Clément PATOUILLET, agent commercial, au O 6 / 23 / 63 / 72 / 96 pour toute demande de renseignements ou de visite. Les risques auxquels ce bien est exposé : www.georisques.gouv.fr Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques",
    "dpe": null,
    "dpe_kwh_m2_an": null,
    "energie": null,
@@ -3628,7 +3628,7 @@
    "commune": "Chenôve",
    "compo_agence": "6 pièces - 100 m²",
    "cp": "21300",
-   "description_expurgee": "Découvrez cette agréable maison d'habitation idéale pour un cadre de vie calme et pratique. Dès l'entrée, vous trouverez un bel espace de vie traversant composé d'un double salon-séjour lumineux . La cuisine, fonctionnelle, dispose d'un accès direct à la terasse exposée SUD et au sous-sol . Ce niveau comprend également une salle de bain, une première chambre et des wc séparés. À l'étage, un dégagement dessert 3 chambres, une mansarde et une salle de bain avec wc. À l'extérieur, vous profiterez d'un beau terrain verdoyant et clos de 312 m² , parfait pour vos moments de détente en famille. La maison dispose également d'un sous-sol complet offrant de belles options de rangement ou de stockage et un espace buanderie, un garage. Une opportunité à visiter sans tarder ! Contactez-nous pour plus d'informations ou pour organiser une visite.",
+   "description_expurgee": "Découvrez cette agréable maison d'habitation idéale pour un cadre de vie calme et pratique. Dès l'entrée, vous trouverez des toilettes séparées ainsi qu'un bel espace de vie traversant composé d'un double salon-séjour lumineux . La cuisine, fonctionnelle, dispose d'un accès direct à la terasse exposée SUD et au sous-sol . Ce niveau comprend également une salle de bain ainsi qu'une première chambre . À l'étage, un dégagement dessert deux petite chambres supplémentaires confortables et une grande chambre avec placards, une salle de bain. À l'extérieur, vous profiterez d'un beau terrain verdoyant et clos de 312 m² , parfait pour vos moments de détente en famille. La maison dispose également d'un sous-sol complet offrant de belles options de rangement ou de stockage et un espace buanderie, un garage. Une opportunité à visiter sans tarder ! Contactez-nous pour plus d'informations ou pour organiser une visite. 2.16.1.2",
    "dpe": "C",
    "dpe_kwh_m2_an": 99,
    "energie": "entre 1 070 € et 1 520 €",
@@ -3662,6 +3662,8 @@
      "16.jpg",
      "17.jpg",
      "1.jpg",
+     "18.jpg",
+     "19.jpg",
      "20.jpg",
      "21.jpg"
     ],
@@ -3683,6 +3685,8 @@
      "1/52cff47999440b008b670b612e2a6d7c/photo_c9d6f0739ace077473dd6a6069f9cf4b.jpg": "9.jpg",
      "1/52cff47999440b008b670b612e2a6d7c/photo_d030aee376d08c559551978a82edcc5a.jpg": "6.jpg",
      "1/52cff47999440b008b670b612e2a6d7c/photo_d122fbc7ca3204e916805fca8fd26470.jpg": "20.jpg",
+     "1/52cff47999440b008b670b612e2a6d7c/photo_e516e6ab15203b9b9a735baad487c10d.jpg": "18.jpg",
+     "1/52cff47999440b008b670b612e2a6d7c/photo_e65f4b3f9bc51d700b3e8ff642cd3c80.jpg": "19.jpg",
      "1/52cff47999440b008b670b612e2a6d7c/photo_f909de83535f3ff9eab206431904cc56.jpg": "2.jpg",
      "1/52cff47999440b008b670b612e2a6d7c/photo_ff5edbd0d0fb8dc365f4f9cbe79af7e9.jpg": "17.jpg"
     }
@@ -3953,6 +3957,7 @@
    "honoraires_texte": null,
    "id": "796",
    "last_seen": "2026-12-09",
+   "lien_complet": false,
    "mentions_agence": [
     "Exclusivité"
    ],
