@@ -17850,6 +17850,44 @@
    "debut": 5.5,
    "fin": 8.5,
    "note": "Fabriqué le 08/12 19h35 : ouverture sur Shawez qui se filme dans le miroir rond (5,5-8,5 s), puis toute la visite, 43 s. Une première coupe 8-12 s (chambre sombre, sans Shawez à l'ouverture) a été écartée. Musique I Feel The Sun (Giulio Cercato), 172 s. Musique choisie : morceau plus long que la vidéo (durationMs relu). Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire) ; neuilly-cuisine-cachee et t4-deux-balcons refusés (prix changé) ; chateau-3-pieces-paris sans fichier. Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier. Légende limitée aux éléments de l'annonce."
+  },
+  {
+   "id": "TR-0912-loft-sauna-originale-matin",
+   "date": "2026-12-09",
+   "heure": "07:35",
+   "ref": "483",
+   "cle": "loft-sauna",
+   "forme": "originale",
+   "source": "videotheque",
+   "mot": "LOFT",
+   "style": "chiffre_choc",
+   "legende": "178 500 € pour une suite loft & spa de 42 m² en plein cœur historique de Dijon : sauna, jacuzzi balnéo et cheminée d'amb",
+   "media": "https://05538358.shawez-immo.pages.dev/trial/2026-12-09/styles/loft-sauna-originale-matin.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "-5989631883412157264",
+   "publication_instagram": "2026-12-14T12:30",
+   "note": "Fabriqué le 09/12 07h35 : vidéo entière (34,7 s), Shawez à la cuisine dès la première image, consigne du Juge (loft-sauna en originale seulement). Musique Pop The Top (Mark Rudin), 61 s. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire) ; t4-deux-balcons et neuilly-cuisine-cachee refusés (prix changé) ; chateau-3-pieces-paris sans fichier. Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier. Légende limitée aux éléments de l'annonce."
+  },
+  {
+   "id": "TR-0912-studio-marrakech-fort-salut",
+   "date": "2026-12-09",
+   "heure": "07:35",
+   "ref": "461",
+   "cle": "studio-marrakech",
+   "forme": "fort",
+   "source": "videotheque",
+   "mot": "MARRAKECH",
+   "style": "chiffre_choc",
+   "legende": "129 000 € pour un studio inspiration Marrakech rénové à neuf par architecte, au calme d'une cour intérieure près du parc",
+   "media": "https://05538358.shawez-immo.pages.dev/trial/2026-12-09/styles/studio-marrakech-fort-salut.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "4221121246202708017",
+   "publication_instagram": "2026-12-14T18:30",
+   "debut": 4,
+   "fin": 22,
+   "note": "Fabriqué le 09/12 07h35 : nouvelle coupe 4-22 s (18 s), ouverture sur Shawez devant le mur marocain, danse devant l'écran, baignoire balnéo, chambre, Shawez au mur, autre entrée que les forts 0-16 et 13-31 (consigne du Juge). Musique Don't Let Me Go (Instrumental) (half.cool), 170 s. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire) ; t4-deux-balcons et neuilly-cuisine-cachee refusés (prix changé) ; chateau-3-pieces-paris sans fichier. Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier. Légende limitée aux éléments de l'annonce."
   }
  ]
 }
