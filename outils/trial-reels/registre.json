@@ -17549,7 +17549,15 @@
    "statut": "publie",
    "instagram": true,
    "uuid": "-2289701489279547653",
-   "note": "Fabriqué le 05/12 19h35. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire) ; t4-deux-balcons sans mot-clé. Nouvelle coupe 0-17 s : drone, allée, entrée avec Shawez, escalier d'honneur. Musique Keep Going (Instrumental) (182 s)."
+   "note": "Fabriqué le 05/12 19h35. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire) ; t4-deux-balcons sans mot-clé. Nouvelle coupe 0-17 s : drone, allée, entrée avec Shawez, escalier d'honneur. Musique Keep Going (Instrumental) (182 s).",
+   "diffusions": {
+    "bluesky": {
+     "uuid": "-4675214246511030706",
+     "url": "",
+     "date": "2026-12-09",
+     "heure": "17:40"
+    }
+   }
   },
   {
    "id": "TR-0612-loft-sauna-meilleur-sauna",
@@ -17681,7 +17689,15 @@
    "instagram": true,
    "uuid": "-2361614016927940582",
    "publication_instagram": "2026-12-11T20:00",
-   "note": "Fabriqué le 07/12 07h35. Vidéo entière (40 s), Shawez dans le miroir à 6-8 s et à la fin. Musique Steady Motion (Neon Avenue), 62 s. Beaune, Chevigny (source trop compressée, Mac injoignable), neuilly (prix noté 419 000 ≠ 399 000), chateau-3-pieces-paris (aucun fichier) et t4-deux-balcons (prix noté 139 000 ≠ 119 000) refusés par styles.py ; chateau-visite et studio-marrakech déjà 2 par jour en file jusqu'au 12/12. La consigne_monteur du Chef (07/12 06h51) met loft-sauna et studio-bali de côté sur Instagram, mais aucun des deux n'est en pause dans juge.json (3 versions jugées chacun) et ce sont les seules vidéos fabricables sans redite : sorties quand même, à juger."
+   "note": "Fabriqué le 07/12 07h35. Vidéo entière (40 s), Shawez dans le miroir à 6-8 s et à la fin. Musique Steady Motion (Neon Avenue), 62 s. Beaune, Chevigny (source trop compressée, Mac injoignable), neuilly (prix noté 419 000 ≠ 399 000), chateau-3-pieces-paris (aucun fichier) et t4-deux-balcons (prix noté 139 000 ≠ 119 000) refusés par styles.py ; chateau-visite et studio-marrakech déjà 2 par jour en file jusqu'au 12/12. La consigne_monteur du Chef (07/12 06h51) met loft-sauna et studio-bali de côté sur Instagram, mais aucun des deux n'est en pause dans juge.json (3 versions jugées chacun) et ce sont les seules vidéos fabricables sans redite : sorties quand même, à juger.",
+   "diffusions": {
+    "threads": {
+     "uuid": "-6333336982383015817",
+     "url": "",
+     "date": "2026-12-09",
+     "heure": "12:20"
+    }
+   }
   },
   {
    "id": "TR-0712-loft-sauna-originale-soir",
@@ -17829,7 +17845,15 @@
    "publication_instagram": "2026-12-13T15:00",
    "debut": 9,
    "fin": 12.5,
-   "note": "Fabriqué le 08/12 19h35 : ouverture sur Shawez qui danse devant l'écran et la kitchenette (9-12,5 s), puis toute la visite, 39 s. Musique Shining Sun (Giulio Cercato), 126 s. Musique choisie : morceau plus long que la vidéo (durationMs relu). Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire) ; neuilly-cuisine-cachee et t4-deux-balcons refusés (prix changé) ; chateau-3-pieces-paris sans fichier. Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier. Légende limitée aux éléments de l'annonce."
+   "note": "Fabriqué le 08/12 19h35 : ouverture sur Shawez qui danse devant l'écran et la kitchenette (9-12,5 s), puis toute la visite, 39 s. Musique Shining Sun (Giulio Cercato), 126 s. Musique choisie : morceau plus long que la vidéo (durationMs relu). Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire) ; neuilly-cuisine-cachee et t4-deux-balcons refusés (prix changé) ; chateau-3-pieces-paris sans fichier. Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier. Légende limitée aux éléments de l'annonce.",
+   "diffusions": {
+    "pinterest": {
+     "uuid": "-156304982955507584",
+     "url": "",
+     "date": "2026-12-09",
+     "heure": "18:10"
+    }
+   }
   },
   {
    "id": "TR-0812-studio-bali-meilleur-miroir",
