@@ -29,3 +29,7 @@ Format : JPG carré 1200×1200, qualité 88, RVB, sans métadonnées. Recadrage 
 - Ne jamais renommer ni supprimer une image déjà publiée : des posts peuvent pointer dessus. Pour changer une image, créer un nouveau nom.
 - Uniquement des images du site (pas de banque d'images), sans tiers non consentant ni adresse ou plaque lisible.
 - Préférer des sources d'au moins 1200 px de côté : une source plus petite est agrandie et perd en netteté.
+
+## Photos de Shawez sur les articles des Conseils
+
+Depuis le 10/12/2026, chaque article de `/conseils-vendeurs/` a sa propre photo de Shawez, adaptée au sujet (`assets/conseils/<slug>.webp` en 1100×1375 pour l'en-tête et le partage, `<slug>-720.webp` en 720×900 pour les cartes). La liste est `outils/photos_shawez.json`. Après tout générateur qui réécrit les cartes ou les en-têtes (`outils/seo/blog_hubs.py`, `editorial_hubs.py`, `illustrer.py`), relancer `python3 outils/photos_shawez.py`.
