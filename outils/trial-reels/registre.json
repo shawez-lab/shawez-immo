@@ -17556,6 +17556,12 @@
      "url": "",
      "date": "2026-12-09",
      "heure": "17:40"
+    },
+    "tiktok": {
+     "uuid": "tiktokstudio-programme-10/12-12h00-son-Babydoll-Jamie-Miller",
+     "url": "",
+     "date": "2026-12-10",
+     "heure": "12:00"
     }
    }
   },
@@ -17911,7 +17917,15 @@
    "publication_instagram": "2026-12-14T18:30",
    "debut": 4,
    "fin": 22,
-   "note": "Fabriqué le 09/12 07h35 : nouvelle coupe 4-22 s (18 s), ouverture sur Shawez devant le mur marocain, danse devant l'écran, baignoire balnéo, chambre, Shawez au mur, autre entrée que les forts 0-16 et 13-31 (consigne du Juge). Musique Don't Let Me Go (Instrumental) (half.cool), 170 s. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire) ; t4-deux-balcons et neuilly-cuisine-cachee refusés (prix changé) ; chateau-3-pieces-paris sans fichier. Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier. Légende limitée aux éléments de l'annonce."
+   "note": "Fabriqué le 09/12 07h35 : nouvelle coupe 4-22 s (18 s), ouverture sur Shawez devant le mur marocain, danse devant l'écran, baignoire balnéo, chambre, Shawez au mur, autre entrée que les forts 0-16 et 13-31 (consigne du Juge). Musique Don't Let Me Go (Instrumental) (half.cool), 170 s. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire) ; t4-deux-balcons et neuilly-cuisine-cachee refusés (prix changé) ; chateau-3-pieces-paris sans fichier. Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier. Légende limitée aux éléments de l'annonce.",
+   "diffusions": {
+    "tiktok": {
+     "uuid": "tiktokstudio-programme-10/12-19h30-son-Love-Me-Not-Ravyn-Lenae",
+     "url": "",
+     "date": "2026-12-10",
+     "heure": "19:30"
+    }
+   }
   }
  ]
 }
