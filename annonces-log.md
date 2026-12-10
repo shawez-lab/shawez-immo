@@ -179,3 +179,7 @@ Chaque passage de `outils/sync_annonces.py` ajoute ici les changements constaté
 
 - Annonce 415 : absente des pages de l'agence et fiche hors ligne, sans mention → « retirée ».
 - Annonce 425 : absente des pages de l'agence et fiche hors ligne, sans mention → « retirée ».
+
+## 2026-12-10
+
+- Annonce 425 : statut « retirée » → « en vente » (mention de l'agence : Coup de coeur).
