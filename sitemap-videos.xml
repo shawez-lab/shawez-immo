@@ -1,17 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
-    <loc>https://shawez-immo.com/biens/415-duplex-dijon/</loc>
-    <video:video>
-      <video:thumbnail_loc>https://shawez-immo.com/assets/biens/415/video-poster.jpg</video:thumbnail_loc>
-      <video:title>Visite en vidéo : Duplex 3 pièces, 92,93 m² à Dijon</video:title>
-      <video:description>Visite en vidéo : Duplex 3 pièces, 92,93 m² à Dijon</video:description>
-      <video:content_loc>https://shawez-immo.com/assets/biens/415/video.mp4</video:content_loc>
-      <video:duration>40</video:duration>
-      <video:publication_date>2026-09-28</video:publication_date>
-    </video:video>
-  </url>
-  <url>
     <loc>https://shawez-immo.com/biens/438-chateau-saint-gervais-en-valliere/</loc>
     <video:video>
       <video:thumbnail_loc>https://shawez-immo.com/assets/biens/438/video-poster.jpg</video:thumbnail_loc>

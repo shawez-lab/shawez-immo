@@ -174,3 +174,8 @@ Chaque passage de `outils/sync_annonces.py` ajoute ici les changements constaté
 ## 2026-12-09
 
 - Nouvelle annonce 535 : Maison à Dijon, 450 000 €.
+
+## 2026-12-10
+
+- Annonce 415 : absente des pages de l'agence et fiche hors ligne, sans mention → « retirée ».
+- Annonce 425 : absente des pages de l'agence et fiche hors ligne, sans mention → « retirée ».
