@@ -17897,7 +17897,15 @@
    "instagram": true,
    "uuid": "-5989631883412157264",
    "publication_instagram": "2026-12-14T12:30",
-   "note": "Fabriqué le 09/12 07h35 : vidéo entière (34,7 s), Shawez à la cuisine dès la première image, consigne du Juge (loft-sauna en originale seulement). Musique Pop The Top (Mark Rudin), 61 s. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire) ; t4-deux-balcons et neuilly-cuisine-cachee refusés (prix changé) ; chateau-3-pieces-paris sans fichier. Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier. Légende limitée aux éléments de l'annonce."
+   "note": "Fabriqué le 09/12 07h35 : vidéo entière (34,7 s), Shawez à la cuisine dès la première image, consigne du Juge (loft-sauna en originale seulement). Musique Pop The Top (Mark Rudin), 61 s. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire) ; t4-deux-balcons et neuilly-cuisine-cachee refusés (prix changé) ; chateau-3-pieces-paris sans fichier. Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier. Légende limitée aux éléments de l'annonce.",
+   "diffusions": {
+    "youtube": {
+     "uuid": "https://youtube.com/shorts/4VJ9IRrfngo",
+     "url": "",
+     "date": "2026-12-10",
+     "heure": "18:15"
+    }
+   }
   },
   {
    "id": "TR-0912-studio-marrakech-fort-salut",
