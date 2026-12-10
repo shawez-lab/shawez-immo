@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-09T06:52",
+ "maj": "2026-12-10T22:40",
  "regles": {
   "fenetre": "Trial Reels publiés depuis 14 jours, jugés 24 h après publication",
   "gagnant": "au moins 3 fois la médiane du réseau (plancher 30 vues sur Instagram), ou au moins 2 réactions",
@@ -9,20 +9,20 @@
   "quota_du_jour": "au moins 80 % des versions du jour dans un style gagnant, au plus 20 % dans un style à tester, zéro dans un style interdit ; cadence et budget selon CONSIGNE-VIDEO.md et le plafond explicite max_par_jour"
  },
  "seuils": {
-  "mediane_vues": 111,
-  "gagnant_des": 333,
-  "perdant_sous": 55.5,
-  "versions_jugees": 43,
-  "versions_en_cours": 4,
+  "mediane_vues": 114,
+  "gagnant_des": 342,
+  "perdant_sous": 57.0,
+  "versions_jugees": 51,
+  "versions_en_cours": 0,
   "versions_donnees_insuffisantes": 1,
   "par_reseau": {
    "instagram": {
-    "mediane_vues": 111,
-    "gagnant_des": 333,
-    "perdant_sous": 55.5,
-    "versions_mures_mesurees": 41,
+    "mediane_vues": 114,
+    "gagnant_des": 342,
+    "perdant_sous": 57.0,
+    "versions_mures_mesurees": 49,
     "baseline_valide": true,
-    "versions_mesurees": 45
+    "versions_mesurees": 49
    },
    "tiktok": {
     "mediane_vues": null,
@@ -144,22 +144,22 @@
   "chiffre_choc": {
    "definition": "le prix ou un chiffre fort dès le premier mot (« 2 500 000 € derrière cette porte », « 18 pièces, 520 m², un étang »)",
    "statut": "gagnant",
-   "versions_jugees": 23,
+   "versions_jugees": 28,
    "gagnants": 5,
    "perdants": 5,
-   "mediane_vues": 120.0,
+   "mediane_vues": 118,
    "meilleure": {
     "id": "TR-2911-beaune-course-fort",
-    "vues": 5615
+    "vues": 5664
    }
   },
   "lieu_exception": {
    "definition": "le bien d'exception annoncé d'emblée, en une phrase courte (« Château du XVIIIe à 15 min de Beaune », « Marrakech, en plein centre de Dijon »)",
    "statut": "neutre",
-   "versions_jugees": 2,
+   "versions_jugees": 4,
    "gagnants": 0,
-   "perdants": 1,
-   "mediane_vues": 115,
+   "perdants": 2,
+   "mediane_vues": 114,
    "meilleure": {
     "id": "TR-2911-loft-sauna-fort",
     "vues": 115
@@ -198,11 +198,14 @@
   "detail_surprenant": {
    "definition": "un équipement inattendu (« Une baignoire balnéo dans 19 m², oui c'est possible »)",
    "statut": "a_tester",
-   "versions_jugees": 0,
+   "versions_jugees": 1,
    "gagnants": 0,
-   "perdants": 0,
-   "mediane_vues": null,
-   "meilleure": null
+   "perdants": 1,
+   "mediane_vues": 4,
+   "meilleure": {
+    "id": "TR-0412-loft-sauna-meilleur",
+    "vues": 4
+   }
   },
   "business": {
    "definition": "rentabilité ou chiffres d'exploitation (« déjà loué en courte durée », « 1,8 M€ encaissés »)",
@@ -255,28 +258,28 @@
  },
  "biens": {
   "438": {
-   "versions_jugees": 6,
+   "versions_jugees": 8,
    "gagnants": 2,
    "messages_prives": null,
-   "mediane_vues": 227.5,
+   "mediane_vues": 146.5,
    "statut": "fort"
   },
   "461": {
-   "versions_jugees": 5,
+   "versions_jugees": 7,
    "gagnants": 1,
    "messages_prives": null,
    "mediane_vues": 177,
    "statut": "fort"
   },
   "461BALI": {
-   "versions_jugees": 5,
+   "versions_jugees": 7,
    "gagnants": 0,
    "messages_prives": null,
-   "mediane_vues": 117,
+   "mediane_vues": 116,
    "statut": "actif"
   },
   "483": {
-   "versions_jugees": 6,
+   "versions_jugees": 8,
    "gagnants": 0,
    "messages_prives": null,
    "mediane_vues": 116,
@@ -293,7 +296,7 @@
    "versions_jugees": 2,
    "gagnants": 2,
    "messages_prives": null,
-   "mediane_vues": 2156.5,
+   "mediane_vues": 2157.0,
    "statut": "fort"
   },
   "estimation": {
