@@ -17990,6 +17990,46 @@
      "musique": "Desert Caravan (bibliothèque YouTube)"
     }
    }
+  },
+  {
+   "id": "TR-1012-chateau-visite-meilleur-cuisine",
+   "date": "2026-12-10",
+   "heure": "19:35",
+   "ref": "438",
+   "cle": "chateau-visite",
+   "forme": "meilleur",
+   "source": "videotheque",
+   "mot": "CHATEAU",
+   "style": "chiffre_choc",
+   "legende": "1 600 000 € : un château du XVIIIe dans un domaine de 15 hectares, avec sept chambres et une vue dégagée sur la Côte de ",
+   "media": "https://e9a83804.shawez-immo.pages.dev/trial/2026-12-10/styles/chateau-visite-meilleur-cuisine.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "-326866085262416",
+   "publication_instagram": "2026-12-14T15:00",
+   "debut": 21,
+   "fin": 26,
+   "note": "Fabriqué le 10/12 19h35 : ouverture sur Shawez qui entre dans la cuisine et ouvre les bras devant l'îlot (21-26 s), puis toute la visite, 35 s. Musique Feels Good (Instrumental) (d.higgs), 135 s. Tous les styles de base déjà sortis pour cette vidéo : nouvelle coupe. Beaune et Chevigny refusés (source trop compressée), t4-deux-balcons et neuilly-cuisine-cachee refusés (prix changé), chateau-3-pieces-paris sans fichier. Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier."
+  },
+  {
+   "id": "TR-1012-studio-bali-meilleur-cloison",
+   "date": "2026-12-10",
+   "heure": "19:35",
+   "ref": "461BALI",
+   "cle": "studio-bali",
+   "forme": "meilleur",
+   "source": "videotheque",
+   "mot": "BALI",
+   "style": "chiffre_choc",
+   "legende": "129 000 € pour un studio inspiration Bali à deux pas du parc Darcy, avec baignoire balnéothérapie et rétroprojecteur.",
+   "media": "https://e9a83804.shawez-immo.pages.dev/trial/2026-12-10/styles/studio-bali-meilleur-cloison.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "-700995899431041419",
+   "publication_instagram": "2026-12-14T20:00",
+   "debut": 17,
+   "fin": 22,
+   "note": "Fabriqué le 10/12 19h35 : ouverture sur la cloison à claire-voie qui dévoile la baignoire balnéo (17-22 s), puis toute la visite, 45 s. Musique Disco Nights (Scott Dugdale), 101 s. Tous les styles de base déjà sortis pour cette vidéo : nouvelle coupe. Beaune et Chevigny refusés (source trop compressée), t4-deux-balcons et neuilly-cuisine-cachee refusés (prix changé), chateau-3-pieces-paris sans fichier. Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier."
   }
  ]
 }
