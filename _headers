@@ -48,6 +48,6 @@
   Cache-Control: public, max-age=604800
 /assets/trial/*
   Access-Control-Allow-Origin: *
-/assets/trial/2026-12-11/relais.html
+/assets/trial/2026-12-11/relais*
   ! Cross-Origin-Opener-Policy
   X-Robots-Tag: noindex
