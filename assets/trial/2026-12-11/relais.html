@@ -1,5 +1,9 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Relais visuels</title></head><body><p id="s">Préparation…</p>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Relais visuels</title><link rel="alternate" type="application/rss+xml" href="/conseils/feed.xml">
+</head><body><p id="s">Préparation…</p>
 <script>
 (async()=>{const s=document.getElementById('s');try{const q=new URLSearchParams(location.search);const names=(q.get('f')||'').split(',').filter(Boolean);const files=[];for(const n of names){const r=await fetch('/assets/trial/2026-12-11/'+n);const b=await r.blob();files.push(new File([b],n,{type:b.type}))}
 if(!window.opener){s.textContent='Pas de fenêtre parente';return}window.opener.postMessage({relaisPCR:1,files},'*');s.textContent='Envoyé : '+files.length+' fichiers';setTimeout(()=>window.close(),1500)}catch(e){s.textContent='Erreur '+e}})();
-</script></body></html>
+</script><script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"33710f67a0c16d7cbb94d1b2ba10e7a8"})});</script>
+<script src="/assets/oai-mesure.js" defer></script>
+<script src="/assets/chat/chat.js" defer></script>
+</body></html>
