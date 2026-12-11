@@ -17133,6 +17133,44 @@
    "uuid": "-6241740269792377020",
    "publication_instagram": "2026-12-15T15:00",
    "note": "Fabriqué le 11/12 07h35 : vidéo entière (34,7 s), Shawez à la cuisine dès la première image, consigne du Chef d'orchestre (loft-sauna en originale seulement). Musique Dedication (LAVLO), 56 s. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire). File Instagram pleine jusqu'au 14/12 (4/jour) : programmé le 15/12. Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier."
+  },
+  {
+   "id": "TR-1112-studio-marrakech-fort-chambre",
+   "date": "2026-12-11",
+   "heure": "19:35",
+   "ref": "461",
+   "cle": "studio-marrakech",
+   "forme": "fort",
+   "source": "videotheque",
+   "mot": "MARRAKECH",
+   "style": "chiffre_choc",
+   "legende": "129 000 € pour un studio de 20 m² inspiration Marrakech à Dijon, rénové par architecte avec baignoire balnéo.\nCommente M",
+   "media": "https://b081fb26.shawez-immo.pages.dev/trial/2026-12-11/styles/studio-marrakech-fort-chambre.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "4692551482516326299",
+   "publication_instagram": "2026-12-15T18:30",
+   "debut": 17,
+   "fin": 34,
+   "note": "Fabriqué le 11/12 19h35 : nouvelle coupe 17-34 s (17 s), ouverture sur Shawez dans la chambre, puis banquette devant la fenêtre et Shawez au mur marocain, autre entrée que les forts précédents (consigne du Chef d'orchestre : studio-marrakech fort d'abord). Musique Get Up Funk (bbox), 161 s. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire). Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier."
+  },
+  {
+   "id": "TR-1112-chateau-visite-originale-1612",
+   "date": "2026-12-11",
+   "heure": "19:35",
+   "ref": "438",
+   "cle": "chateau-visite",
+   "forme": "originale",
+   "source": "videotheque",
+   "mot": "CHATEAU",
+   "style": "chiffre_choc",
+   "legende": "1 600 000 € pour un château du XVIIIe de 18 pièces et 520 m², à quinze minutes de Beaune.\nCommente CHATEAU et je t'envoi",
+   "media": "https://b081fb26.shawez-immo.pages.dev/trial/2026-12-11/styles/chateau-visite-originale-1612.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "-3052674736430955578",
+   "publication_instagram": "2026-12-16T12:30",
+   "note": "Fabriqué le 11/12 19h35 : vidéo entière (30 s), consigne du Chef d'orchestre (chateau-visite originale après les forts). Programmé le 16/12 12h30 et non le 15/12 pour ne pas sortir deux fois le château le même jour. Studio-bali et loft-sauna laissés de côté (file encore chargée, consigne). Musique Miami In Madrid (Fellow Travelers), 165 s. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire). Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier."
   }
  ]
 }
