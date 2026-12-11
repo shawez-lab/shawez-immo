@@ -14477,6 +14477,12 @@
      "url": "https://www.threads.com/@shawez_immo/post/DghlVoAoedC",
      "date": "2026-12-04",
      "heure": "12:20"
+    },
+    "tiktok": {
+     "uuid": "tiktokstudio-programme-11/12-19h40-son-the-cure-Olivia-Rodrigo",
+     "url": "",
+     "date": "2026-12-11",
+     "heure": "19:40"
     }
    },
    "url": "https://www.instagram.com/reel/Dge3_zrAjk3/",
@@ -16411,6 +16417,12 @@
      "heure": "18:00",
      "via": "chrome",
      "musique": "Funky Disco (bibliothèque YouTube)"
+    },
+    "tiktok": {
+     "uuid": "tiktokstudio-programme-11/12-18h35-son-Babydoll-Jamie-Miller",
+     "url": "",
+     "date": "2026-12-11",
+     "heure": "18:35"
     }
    },
    "url": "https://www.instagram.com/reel/Dgxi_MPhQXF/",
@@ -16944,7 +16956,15 @@
    "publication_instagram": "2026-12-13T20:00",
    "debut": 5.5,
    "fin": 8.5,
-   "note": "Fabriqué le 08/12 19h35 : ouverture sur Shawez qui se filme dans le miroir rond (5,5-8,5 s), puis toute la visite, 43 s. Une première coupe 8-12 s (chambre sombre, sans Shawez à l'ouverture) a été écartée. Musique I Feel The Sun (Giulio Cercato), 172 s. Musique choisie : morceau plus long que la vidéo (durationMs relu). Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire) ; neuilly-cuisine-cachee et t4-deux-balcons refusés (prix changé) ; chateau-3-pieces-paris sans fichier. Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier. Légende limitée aux éléments de l'annonce."
+   "note": "Fabriqué le 08/12 19h35 : ouverture sur Shawez qui se filme dans le miroir rond (5,5-8,5 s), puis toute la visite, 43 s. Une première coupe 8-12 s (chambre sombre, sans Shawez à l'ouverture) a été écartée. Musique I Feel The Sun (Giulio Cercato), 172 s. Musique choisie : morceau plus long que la vidéo (durationMs relu). Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire) ; neuilly-cuisine-cachee et t4-deux-balcons refusés (prix changé) ; chateau-3-pieces-paris sans fichier. Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier. Légende limitée aux éléments de l'annonce.",
+   "diffusions": {
+    "youtube": {
+     "uuid": "https://youtube.com/shorts/fz8SWOZP5ts",
+     "url": "",
+     "date": "2026-12-11",
+     "heure": "19:45"
+    }
+   }
   },
   {
    "id": "TR-0912-loft-sauna-originale-matin",
