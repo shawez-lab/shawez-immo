@@ -17080,7 +17080,21 @@
    "publication_instagram": "2026-12-15T12:30",
    "debut": 15,
    "fin": 30,
-   "note": "Fabriqué le 11/12 07h35 : nouvelle ouverture sur l'escalier d'honneur (15-30 s, 15 s), puis Shawez dans la cuisine, salle à manger en dernier, consigne du Chef d'orchestre (chateau-visite en fort avec une autre ouverture). Musique All You Gotta Do (Bryan Todd), 144 s. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire). File Instagram pleine jusqu'au 14/12 (4/jour) : programmé le 15/12. Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier."
+   "note": "Fabriqué le 11/12 07h35 : nouvelle ouverture sur l'escalier d'honneur (15-30 s, 15 s), puis Shawez dans la cuisine, salle à manger en dernier, consigne du Chef d'orchestre (chateau-visite en fort avec une autre ouverture). Musique All You Gotta Do (Bryan Todd), 144 s. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire). File Instagram pleine jusqu'au 14/12 (4/jour) : programmé le 15/12. Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier.",
+   "diffusions": {
+    "tiktok": {
+     "uuid": "tiktokstudio-programme-11/12-12h00-son-Flower-In-A-Hurricane",
+     "url": "",
+     "date": "2026-12-11",
+     "heure": "12:00"
+    },
+    "youtube": {
+     "uuid": "https://youtube.com/shorts/kFRUkAIXS2s",
+     "url": "",
+     "date": "2026-12-11",
+     "heure": "18:30"
+    }
+   }
   },
   {
    "id": "TR-1112-loft-sauna-originale",
