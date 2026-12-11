@@ -16845,6 +16845,12 @@
      "heure": "19:15",
      "via": "chrome",
      "musique": "Lost Lounge (bibliothèque YouTube)"
+    },
+    "threads": {
+     "uuid": "-6691274910603590267",
+     "url": "",
+     "date": "2026-12-11",
+     "heure": "12:20"
     }
    }
   },
@@ -16883,6 +16889,12 @@
      "heure": "18:15",
      "via": "chrome",
      "musique": "Journeyman (bibliothèque YouTube)"
+    },
+    "bluesky": {
+     "uuid": "-873583905930526494",
+     "url": "",
+     "date": "2026-12-11",
+     "heure": "17:40"
     }
    }
   },
@@ -16993,6 +17005,12 @@
      "heure": "19:15",
      "via": "chrome",
      "musique": "Desert Caravan (bibliothèque YouTube)"
+    },
+    "pinterest": {
+     "uuid": "-1000846673885705329",
+     "url": "",
+     "date": "2026-12-11",
+     "heure": "18:20"
     }
    }
   },
@@ -17034,7 +17052,15 @@
    "publication_instagram": "2026-12-14T20:00",
    "debut": 17,
    "fin": 22,
-   "note": "Fabriqué le 10/12 19h35 : ouverture sur la cloison à claire-voie qui dévoile la baignoire balnéo (17-22 s), puis toute la visite, 45 s. Musique Disco Nights (Scott Dugdale), 101 s. Tous les styles de base déjà sortis pour cette vidéo : nouvelle coupe. Beaune et Chevigny refusés (source trop compressée), t4-deux-balcons et neuilly-cuisine-cachee refusés (prix changé), chateau-3-pieces-paris sans fichier. Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier."
+   "note": "Fabriqué le 10/12 19h35 : ouverture sur la cloison à claire-voie qui dévoile la baignoire balnéo (17-22 s), puis toute la visite, 45 s. Musique Disco Nights (Scott Dugdale), 101 s. Tous les styles de base déjà sortis pour cette vidéo : nouvelle coupe. Beaune et Chevigny refusés (source trop compressée), t4-deux-balcons et neuilly-cuisine-cachee refusés (prix changé), chateau-3-pieces-paris sans fichier. Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier.",
+   "diffusions": {
+    "linkedin": {
+     "uuid": "765841376994870917",
+     "url": "",
+     "date": "2026-12-11",
+     "heure": "13:10"
+    }
+   }
   },
   {
    "id": "TR-1112-chateau-visite-fort-escalier",
