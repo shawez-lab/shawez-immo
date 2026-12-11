@@ -34,7 +34,8 @@ def charger():
     return ok
 
 
-CARTE = re.compile(r'(<a class="post rv" href="/conseils-vendeurs/([^/"]+)/"><div class="post-img">)(<img\b[^>]*>)')
+CARTE = re.compile(r'(<a class="post rv" href="/conseils-vendeurs/([^/"]+)/">(\s*)<div class="post-img">)(<img\b[^>]*>)')
+GENERIQUES = ('portrait-veste-verte', 'portrait-costume-rose')
 
 
 def cartes(h, photos):
@@ -44,7 +45,11 @@ def cartes(h, photos):
         slug = m.group(2)
         if slug not in photos:
             return m.group(0)
-        img = m.group(3)
+        img = m.group(4)
+        # Cartes mises en avant (sur plusieurs lignes) : on garde leur photo
+        # d'origine, sauf si c'est un portrait générique.
+        if m.group(3) and not any(g in img for g in GENERIQUES):
+            return m.group(0)
         neuf = re.sub(r'src="[^"]*"', 'src="/assets/conseils/%s-720.webp"' % slug, img)
         neuf = re.sub(r'width="\d+"', 'width="720"', neuf)
         neuf = re.sub(r'height="\d+"', 'height="900"', neuf)
