@@ -25,7 +25,7 @@ SITE = 'https://shawez-immo.com'
 TIKTOK = 'https://www.tiktok.com/@shawez_immo'
 TITRES = {
     '/vendre-bien-immobilier-dijon/': ('Vendre sa maison ou son appartement à Dijon | Shawez Ali', 'Vendre votre maison ou votre appartement à Dijon, au bon prix'),
-    '/vendre-commerce-dijon/': ('Vendre un fonds de commerce à Dijon, en toute discrétion | Shawez Ali', 'Vendre votre fonds de commerce à Dijon, au bon prix et en toute discrétion'),
+    '/vendre-commerce-dijon/': ('Vendre un fonds de commerce à Dijon | Shawez Ali', 'Vendre votre fonds de commerce à Dijon, au bon prix et en toute discrétion'),
 }
 
 

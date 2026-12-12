@@ -86,7 +86,7 @@ P.append(dict(
 P.append(dict(
   id="prestige", path="/chateau-a-vendre-bourgogne/", date=DATE, date_fr=DATE_FR,
   service="Vente de châteaux et de biens de prestige en Bourgogne", service_type="Transaction immobilière de prestige", city="Bourgogne", area_type="AdministrativeArea",
-  title="Château et propriété de prestige en Côte-d’Or : vendre ou acheter | Shawez Ali",
+  title="Châteaux et propriétés de prestige en Côte-d’Or | Shawez Ali",
   description="Châteaux, propriétés et demeures de caractère à vendre en Bourgogne et en Côte-d'Or, filmés et présentés avec discrétion par Shawez Ali, agent immobilier.",
   label="Châteaux et prestige",
   h1="Château à vendre en Bourgogne&nbsp;: <em>des demeures filmées, présentées avec discrétion.</em>",

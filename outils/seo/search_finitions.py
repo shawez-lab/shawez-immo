@@ -6,7 +6,7 @@ from pathlib import Path
 CYLEX = 'https://www.cylex-locale.fr/entreprises/shawez-ali-%E2%80%94-agent-immobilier-34684176.html'
 # Profil Cylex vérifié le 18/11/2026 : même nom, téléphone et site. Aucun autre
 # annuaire n’est ajouté sans adresse de profil publiée et vérifiée.
-PRESTIGE = 'Château et propriété de prestige en Côte-d’Or : vendre ou acheter | Shawez Ali'
+PRESTIGE = 'Châteaux et propriétés de prestige en Côte-d’Or | Shawez Ali'
 HONORAIRES = ('Pour une vente, le barème publié va de 5,5 % à 7 % TTC selon la tranche, avec un forfait de '
               '4 500 € sous 70 000 € et un forfait de 3 500 € pour un garage ou une cave. Les honoraires de vente '
               'ne sont dus que si la vente se réalise ; consultez le barème complet pour votre bien.')

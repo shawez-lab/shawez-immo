@@ -15,6 +15,26 @@ import dijon_quartiers as dq
 
 
 class GeometrieEtCalcul(unittest.TestCase):
+    def test_accueil_pas_de_prix_pour_quatre_ventes_ou_mauvaise_annee(self):
+        ventes = [dict(prix_m2=2000, prix=120000, type=0, mois=202512)] * 5
+        ventes += [dict(prix_m2=3000, prix=240000, type=1, mois=202512)] * 4
+        ventes += [dict(prix_m2=4000, prix=320000, type=1, mois=202412)] * 8
+        rendu = dq.prix_accueil([dict(nom='Montchapet', slug='montchapet', ventes=ventes)], 2025)
+        self.assertIn('2\u202f000 €', rendu)
+        self.assertIn('Moins de cinq ventes', rendu)
+        self.assertNotIn('3\u202f000 €', rendu)
+
+    def test_exemple_uniquement_appartements_analogues_visibles_et_anonymes(self):
+        a = dict(surface=80, prix=190000, jour=13, mois=202511, type=0, voie='Adresse confidentielle')
+        b = dict(a, surface=84, prix=200000, jour=11)
+        exemple = lambda *ventes: dq.exemple_montchapet([dict(slug='montchapet', ventes=ventes)])
+        texte = exemple(a, b)
+        self.assertIn('novembre 2025', texte)
+        self.assertNotIn('confidentielle', texte)
+        for ecart in [dict(type=1), dict(mois=202510), dict(surface=140)]:
+            self.assertEqual(exemple(a, dict(b, **ecart)), '')
+        self.assertEqual(exemple(a, b, *[dict(a, mois=202512, type=1)] * 8), '')
+
     def test_polygone_trou_multipolygone_et_limites(self):
         carre = [[0, 0], [4, 0], [4, 4], [0, 4], [0, 0]]
         trou = [[1, 1], [2, 1], [2, 2], [1, 2], [1, 1]]
@@ -101,6 +121,7 @@ class PublicationDVF(unittest.TestCase):
         self.assertIn('ne contient pas encore de ventes de 2026', p['lede'])
 
     def test_pilier_accueil_plan_sitemap_et_indexnow(self):
+        accueil = (self.root / 'index.html').read_text()
         pilier = (self.root / 'estimation-immobiliere-dijon/index.html').read_text()
         plan = (self.root / 'plan-du-site/index.html').read_text()
         sm = (self.root / 'sitemap.xml').read_text()
@@ -113,6 +134,7 @@ class PublicationDVF(unittest.TestCase):
             for q in self.quartiers:
                 cible = dq.SITE + dq.url(q)
                 self.assertIn(f'href="{dq.url(q)}"', pilier)
+                self.assertIn(f'href="{dq.url(q)}"', accueil)
                 self.assertIn(f'href="{dq.url(q)}"', plan)
                 self.assertEqual(locs.count(cible), 1)
                 self.assertEqual(mod.url_de(dq.url(q).strip('/') + '/index.html'), cible)

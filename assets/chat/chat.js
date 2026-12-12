@@ -61,8 +61,13 @@ font:15px/1.4 inherit;color:#0E1A4F;background:#fff;max-height:110px;min-height:
 .sec-m.eux,.sec-pts{background:#16235F}.sec-m.moi{background:#E8EDF8;color:#0E1A4F}\
 .sec-bas textarea{background:#16235F;border-color:#212F73;color:#E8EDF8}\
 .sec-x:hover{background:#16235F;color:#E8EDF8}}\
+@media(max-width:900px){\
+.sec-ouvrir{right:12px;padding:0;width:48px;height:48px;justify-content:center;bottom:calc(12px + env(safe-area-inset-bottom,0px))}\
+.sec-ouvrir span{display:none}\
+#stickybar.show~.sec-ouvrir{bottom:calc(84px + env(safe-area-inset-bottom,0px))}\
+body.menu-open .sec-ouvrir,body.film-on .sec-ouvrir,body:has(#est-form:focus-within) .sec-ouvrir{display:none}}\
 @media (max-width:420px){.sec-pan{right:9px;left:9px;bottom:9px;width:auto;max-height:calc(100vh - 18px)}\
-.sec-ouvrir{right:12px;bottom:12px}}';
+}';
 
   var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
 

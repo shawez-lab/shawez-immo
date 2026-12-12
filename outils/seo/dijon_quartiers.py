@@ -191,26 +191,55 @@ def cta(origine):
             f'<img src="{PHOTO}" width="190" height="225" alt="Shawez Ali, agent immobilier à Dijon" loading="lazy"></section>')
 
 
+def dernieres_ventes(q):
+    return sorted(q['ventes'], key=lambda v: (v['mois'], v['jour'], v['type'], v['surface'], v['prix']), reverse=True)[:8]
+
+
+def exemple_montchapet(quartiers):
+    """Illustrer le raisonnement par deux lignes vérifiables du tableau public."""
+    q = next((q for q in quartiers if q['slug'] == 'montchapet'), None)
+    if not q:
+        return ''
+    apparts = [v for v in dernieres_ventes(q) if v['type'] == 0]
+    for i, a in enumerate(apparts):
+        for b in apparts[i + 1:]:
+            if a['mois'] != b['mois'] or a['prix'] == b['prix']:
+                continue
+            if abs(a['surface'] - b['surface']) > .1 * min(a['surface'], b['surface']):
+                continue
+            an, mois = divmod(a['mois'], 100)
+            noms = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split()
+            return (f'<section class="est-exemple" aria-labelledby="titre-exemple">'
+                    '<h2 id="titre-exemple">Deux appartements à Montchapet</h2>'
+                    f'<p>En {noms[mois - 1]} {an}, un appartement de <strong>{fr(a["surface"])} m²</strong> '
+                    f's’est vendu <strong>{fr(a["prix"])} €</strong> et un autre de <strong>{fr(b["surface"])} m²</strong>, '
+                    f'<strong>{fr(b["prix"])} €</strong>.</p>'
+                    '<p>Pour savoir lequel de ces biens ressemble au vôtre, je regarde aussi la lumière, '
+                    'l’étage, les travaux et les charges de copropriété.</p>'
+                    f'<a class="link" href="{url(q)}#ventes">Voir les ventes à Montchapet (DVF)</a></section>')
+    return ''
+
+
 def page(q, quartiers, meta, an, root=ROOT):
-    from search_quartiers import passage, autres
+    from search_quartiers import QUESTIONS, passage, autres
     nom = q['nom']
     court = nom if len(nom) < 26 else nom.split(' - ')[0]
     court = {'Gresilles': 'Grésilles'}.get(court, court)
     title = f'{court} Dijon : prix DVF, estimation offerte'
-    desc = f'Ventes DVF à {court}, Dijon : prix médian, nombre de ventes et évolution. Votre estimation offerte avec Shawez Ali, agent immobilier.'
+    desc = f'À Dijon, secteur {court}, comparez les prix au m² des maisons et des appartements vendus en {an} (DVF). Estimation offerte avec Shawez Ali.'
     canon = SITE + url(q)
     dernier_mois = max(v['mois'] for v in q['ventes'])
     premier_mois = min(v['mois'] for v in q['ventes'])
     temporal = f'{premier_mois // 100}-{premier_mois % 100:02d}-01/{dernier_mois // 100}-{dernier_mois % 100:02d}-{calendar.monthrange(dernier_mois // 100, dernier_mois % 100)[1]}'
-    exemples = sorted(q['ventes'], key=lambda v: (v['mois'], v['jour'], v['type'], v['surface'], v['prix']), reverse=True)[:8]
+    exemples = dernieres_ventes(q)
     lignes = ''.join(f'<tr><td>{v["mois"] % 100:02d}/{v["mois"] // 100}</td><td>{"Appartement" if v["type"] == 0 else "Maison"}</td><td>{fr(v["surface"])} m²</td><td>{fr(v["prix"])} €</td><td>{fr(v["prix_m2"])} €/m²</td></tr>' for v in exemples)
-    faq = [('Comment estimer mon bien dans ce quartier ?', 'Les ventes signées donnent un repère. Shawez Ali compare ensuite votre logement à des biens proches, puis examine son état, ses caractéristiques et les travaux. Vous pouvez demander une estimation offerte et sans engagement.'),
-           ('Les données DVF reflètent-elles les prix d’aujourd’hui ?', f'Non. La dernière vente publiée dans le jeu départemental date du {meta["derniere_vente"]}. Ces montants sont des prix signés publiés avec retard, pas un relevé des prix d’annonce en temps réel.')]
+    faq = [QUESTIONS[q['slug']],
+           ('Les données DVF reflètent-elles les prix d’aujourd’hui ?', 'Les ventes sont publiées avec un décalage. Deux logements vendus au même prix ont aussi pu nécessiter des travaux très différents. Je tiens compte de ces écarts lorsque nous discutons du prix de mise en vente.')]
     graph = [
       {'@type': 'RealEstateAgent', '@id': SITE + '/#agent', 'name': 'Shawez Ali', 'alternateName': 'Shawez Ali Immobilier', 'url': SITE + '/', 'telephone': '+33767579228', 'areaServed': {'@type': 'City', 'name': 'Dijon'}, 'image': SITE + PHOTO},
       {'@type': 'WebPage', '@id': canon + '#page', 'url': canon, 'name': title, 'description': desc, 'inLanguage': 'fr-FR', 'dateModified': max(meta['genere_le'], meta['contours_collecte_le']), 'about': {'@type': 'Place', 'name': nom + ', Dijon'}, 'mainEntity': {'@id': canon + '#donnees'}},
       {'@type': 'Dataset', '@id': canon + '#donnees', 'name': 'Ventes DVF — ' + nom + ', Dijon', 'description': 'Statistiques agrégées de ventes simples, sans adresse ni identité de client. Méthode et période visibles sur la page.', 'url': canon, 'license': 'https://www.etalab.gouv.fr/licence-ouverte-open-licence/', 'creator': {'@type': 'Organization', 'name': 'DGFiP / Etalab'}, 'isBasedOn': SOURCE_DVF, 'spatialCoverage': {'@type': 'Place', 'name': nom + ', Dijon'}, 'temporalCoverage': temporal, 'variableMeasured': ['Nombre de ventes', 'Prix médian au m²', 'Prix de vente médian']},
-      {'@type': 'Service', 'name': 'Estimation immobilière à ' + nom + ', Dijon', 'serviceType': 'Estimation immobilière', 'provider': {'@id': SITE + '/#agent'}, 'areaServed': {'@type': 'Place', 'name': nom + ', Dijon'}, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR', 'description': 'Estimation offerte et sans engagement', 'url': SITE + '/estimer/'}},
+      {'@type': 'Service', 'name': 'Estimation immobilière à Dijon, secteur ' + nom, 'serviceType': 'Estimation immobilière', 'provider': {'@id': SITE + '/#agent'}, 'areaServed': {'@type': 'Place', 'name': nom + ', Dijon'}, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR', 'description': 'Estimation offerte et sans engagement', 'url': SITE + '/estimer/'}},
       {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate([('Accueil', SITE + '/'), ('Estimation immobilière Dijon', SITE + PILIER), (nom, canon)])]},
       {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': question, 'acceptedAnswer': {'@type': 'Answer', 'text': reponse}} for question, reponse in faq]},
     ]
@@ -224,14 +253,14 @@ def page(q, quartiers, meta, an, root=ROOT):
 <body class="dq"><a class="dq-skip" href="#main">Aller au contenu</a>
 <header class="dq-header"><div class="dq-shell"><a class="dq-brand" href="/">SHAWEZ ALI<small>Agent immobilier · Dijon</small></a><nav aria-label="Navigation principale"><a href="{PILIER}">Estimer à Dijon</a><a href="/biens-a-vendre-dijon/">Les biens</a><a href="/contact/">Contact</a></nav></div></header>
 <main id="main" class="dq-shell"><ol class="dq-crumb" aria-label="Fil d’Ariane"><li><a href="/">Accueil</a> /</li><li><a href="{PILIER}">Estimation Dijon</a> /</li><li aria-current="page">{e(nom)}</li></ol>
-<section class="dq-hero"><p class="dq-kicker">Dijon · Ventes signées · DVF {an}</p><h1>Estimation immobilière<br>{e(nom)}<br>à Dijon.</h1>
+<section class="dq-hero"><p class="dq-kicker">Ventes signées · DVF {an}</p><h1>Estimation immobilière à Dijon<br> {e(nom)}</h1>
 {passage(q, an)}
-<div class="dq-actions"><a class="dq-button" href="{lien_avis(url(q))}">Demander mon avis de valeur →</a><a href="#ventes">Voir les ventes DVF</a></div>{bilan(q['ventes'], an)}<p class="dq-note">Appartements et maisons réunis. Un repère de marché, à préciser selon votre bien. Dernière vente du jeu départemental : {meta['derniere_vente']}.</p></section>
-<section class="dq-section" id="evolution"><p class="dq-kicker">Comparer ce qui est comparable</p><h2>Appartements et maisons : deux lectures du quartier.</h2>{tableau(q['ventes'], an)}</section>
-<section class="dq-section" id="ventes"><p class="dq-kicker">Les ventes derrière les chiffres</p><h2>Des transactions signées, pas des prix d’annonce.</h2><div class="dq-scroll" role="region" aria-label="Exemples de ventes DVF" tabindex="0"><table><caption>Huit dernières ventes disponibles au plus, anonymisées et sans adresse. Prix signés tels que publiés dans DVF ; le détail des honoraires n’est pas connu.</caption><thead><tr><th scope="col">Mois</th><th scope="col">Type</th><th scope="col">Surface bâtie</th><th scope="col">Prix signé</th><th scope="col">Prix au m²</th></tr></thead><tbody>{lignes}</tbody></table></div></section>
-<section class="dq-section" id="methode"><p class="dq-kicker">Sources et périmètre</p><h2>Des chiffres que vous pouvez vérifier.</h2><p>Source : DVF, ventes simples géolocalisées rattachées au conseil de quartier officiel. Dernière vente du jeu départemental : {meta['derniere_vente']}. <a href="{PILIER}#prix-reels">Méthode complète, filtres, source et limites</a>. Ces ventes ne sont pas un relevé des prix d’annonce.</p></section>
+<div class="dq-actions"><a class="dq-button" href="{lien_avis(url(q))}">Demander mon avis de valeur →</a><a href="#ventes">Voir les ventes DVF</a></div>{bilan(q['ventes'], an)}<p class="dq-note">Ces chiffres regroupent les appartements et les maisons du quartier. Le tableau suivant distingue les deux types de logements.</p></section>
+<section class="dq-section" id="evolution"><p class="dq-kicker">Appartement ou maison</p><h2>Comment les prix au m² ont-ils évolué de {an - 1} à {an} ?</h2>{tableau(q['ventes'], an)}</section>
+<section class="dq-section" id="ventes"><p class="dq-kicker">Exemples de ventes dans le quartier</p><h2>À quel prix ces logements se sont-ils vendus ?</h2><div class="dq-scroll" role="region" aria-label="Exemples de ventes DVF" tabindex="0"><table><caption>Les {len(exemples)} dernières ventes publiées, sans les adresses. Les prix signés proviennent des données DVF, qui ne précisent pas le détail des honoraires.</caption><thead><tr><th scope="col">Mois</th><th scope="col">Type</th><th scope="col">Surface bâtie</th><th scope="col">Prix signé</th><th scope="col">Prix au m²</th></tr></thead><tbody>{lignes}</tbody></table></div></section>
+<section class="dq-section" id="methode"><p class="dq-kicker">Sources et périmètre</p><h2>D’où viennent ces prix ?</h2><p>Les données publiques des Demandes de valeurs foncières (DVF) recensent les prix signés chez le notaire. Je retiens ici les ventes simples situées dans les limites du conseil de quartier. Pour la Côte-d’Or, la dernière vente de cette série est datée du {meta['derniere_vente']}.</p><p><a href="{PILIER}#prix-reels">Voir les sources, les critères de sélection et les limites du calcul</a></p></section>
 {cta(url(q))}<section class="dq-section"><h2>Vos questions sur l’estimation.</h2>{''.join(f'<h3>{e(a)}</h3><p>{e(b)}</p>' for a, b in faq)}</section>
-<section class="dq-section"><p class="dq-kicker">Dijon, quartier par quartier</p><h2>Regardez aussi les autres quartiers.</h2><a href="{PILIER}#quartiers">Toute l’estimation immobilière à Dijon</a>{autres(quartiers, q['slug'])}</section></main>
+<section class="dq-section"><h2>Les prix dans les autres quartiers de Dijon</h2><a href="{PILIER}#quartiers">Comparer les neuf quartiers de Dijon</a>{autres(quartiers, q['slug'])}</section></main>
 <footer class="dq-shell dq-footer"><p>Shawez Ali · Agent immobilier · GRAVELIN IMMO · Dijon</p><nav aria-label="Pied de page"><a href="/honoraires/">Honoraires</a><a href="/mentions-legales/">Mentions légales</a><a href="/politique-de-confidentialite/">Confidentialité</a><a href="/plan-du-site/">Plan du site</a></nav></footer></body></html>
 '''
     from search_reponses import appliquer, balisage
@@ -258,9 +287,33 @@ def ecrire(path, contenu):
         path.write_text(contenu)
 
 
+def prix_accueil(quartiers, an):
+    """Même périmètre, millésime et seuil de diffusion que les pages de quartier."""
+    lignes = []
+    for q in sorted(quartiers, key=lambda q: normal(q['nom'])):
+        valeurs = par_annee(q['ventes']).get(str(an), {})
+        cases = []
+        for type_bien in ('0', '1'):
+            prix = valeurs.get(type_bien, {}).get('median_m2')
+            cases.append(f'<td>{fr(prix)} €</td>' if prix is not None else
+                         '<td><span aria-label="Moins de cinq ventes">—</span></td>')
+        nom = e(q['nom'].replace(' - ', ' · '))
+        lignes.append(f'<tr><th scope="row"><a href="{url(q)}">{nom}</a></th>{"".join(cases)}</tr>')
+    note = 'Un tiret indique moins de cinq ventes. ' if any('—' in ligne for ligne in lignes) else ''
+    return ('<div><table class="prix-table" aria-describedby="prix-note">'
+            f'<caption>Prix médian au m² à Dijon en {an}</caption>'
+            '<thead><tr><th scope="col">Quartier</th><th scope="col">Appartements</th>'
+            '<th scope="col">Maisons</th></tr></thead><tbody>' + ''.join(lignes) +
+            '</tbody></table><p class="prix-note" id="prix-note">Ventes signées, source DGFiP (DVF). '
+            f'{note}'
+            f'<a href="{PILIER}#prix-reels">Voir les volumes et la méthode de calcul</a>.</p></div>')
+
+
 def mailler(root, quartiers, an):
     accueil = root / 'index.html'
     s = accueil.read_text()
+    if '<!-- prix-quartiers-accueil -->' in s:
+        s = bloc(s, 'prix-quartiers-accueil', prix_accueil(quartiers, an))
     intro = ('<section class="shell dq dq-section"><p class="dq-kicker">Le marché réel, près de chez vous</p><h2>À Dijon, votre quartier fait la différence.</h2>'
              '<p>Prix médians, ventes signées et évolution : consultez les repères DVF de votre quartier avant de demander votre estimation offerte.</p>'
              f'<a class="dq-button" href="{PILIER}#quartiers">Voir les prix par quartier à Dijon →</a></section>')
@@ -341,6 +394,8 @@ def construire(root=ROOT):
     ecrire(root / 'donnees-dvf/quartiers-dijon.json', json.dumps(manifeste, ensure_ascii=False, indent=2) + '\n')
     pilier = root / PREFIXE / 'index.html'
     s = pilier.read_text()
+    if '<!-- exemple-montchapet -->' in s:
+        s = bloc(s, 'exemple-montchapet', exemple_montchapet(quartiers))
     appartements = [v for v in ville if v['type'] == 0 and v['mois'] // 100 == an]
     maisons = [v for v in ville if v['type'] == 1 and v['mois'] // 100 == an]
     t3 = [v for v in appartements if v['pieces'] == 3]

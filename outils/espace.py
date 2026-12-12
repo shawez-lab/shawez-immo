@@ -26,7 +26,7 @@ AGENCE = 'https://www.gravelin-immo.com/estimation?expand=estimation_rapide_grou
 PAGES = {
     'estimer': {
         'route': '/estimer',
-        'titre': 'Estimation immobilière offerte partout en France, en 2 minutes',
+        'titre': 'Estimation immobilière en ligne en 2 minutes | Shawez Ali',
         'description': 'Le prix de votre appartement ou de votre maison en 2 minutes, partout en France : calculé sur les ventes signées autour de chez vous. Offert, sans engagement.',
         'robots': 'index,follow,max-image-preview:large',
     },
