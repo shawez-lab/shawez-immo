@@ -45,36 +45,29 @@
     }
     return choisir();
   }
-  // Fichier, plans de légende, durée arrondie, visite.
+  // Fichier, deux légendes, durée arrondie. Seul le fichier choisi sera chargé.
   const visites = [
-    ["01", "Les salons du château", "Bourgogne", 13, "chateau"],
-    ["02", "La maison d’architecte", "Plombières-lès-Dijon", 8, "02"],
-    ["03", "La cour pavée", "Les Antiquaires à Dijon", 8, "03"],
-    ["04", "Maison Chevêche", "Pierre blonde et parquet", 12, "04"],
-    ["05", "Le parquet blond", "République, Dijon", 8, "05"],
-    ["06", "La suite avec spa", "Centre-ville de Dijon", 9, "spa"],
-    ["07", "Le séjour", "Au coin du feu", 13, "07"],
-    ["08", "L’automne", "Vue des hauteurs", 10, "08"],
-    ["09", "Les terrasses", "Au-dessus des toits", 10, "09"],
-    ["10", "La maison rénovée", "Bois et lumière", 11, "10"],
-    ["11", "L’allée du château", "Près de Beaune", 8, "chateau"],
-    ["12", "Sous la charpente", "Dijon", 9, "12"],
-    ["13", "La maison de lierre", "Beaune", 8, "13"],
-    ["14", "Le studio Marrakech", "Dijon", 9, "14"],
-    ["15", "Face à Saint-Michel", "Dijon", 9, "15"],
-    ["16", "Du piano au poêle", "La pièce à vivre", 9, "16"],
-    ["17", "Bois et anthracite", "Dijon", 11, "studio"],
-    ["18", "Le studio blanc", "Dijon", 8, "studio"],
-    ["19", "La maison en pierre", "La cour et la piscine", 12, "19"],
-    ["20", "À la nuit tombée", "La suite à Dijon", 8, "spa"]
+    ["corcelles-en", "Au bord de la piscine", "Corcelles, en anglais", 6],
+    ["beaune-en", "L’hôtel particulier", "Beaune, en anglais", 8],
+    ["chateau", "Face au château", "Près de Beaune", 7],
+    ["immeuble", "Huit appartements", "Dans la cour, à Dijon", 8],
+    ["loft", "Le loft avec spa", "Dijon", 7],
+    ["chevigny", "Une vraie visite", "Chevigny-Saint-Sauveur", 8],
+    ["hamac", "Du jardin au hamac", "Dijon", 7],
+    ["hotel-dijon", "Les 21 chambres", "Dijon", 6],
+    ["portail", "Derrière le portail", "Trois maisons", 4],
+    ["cheveche", "Maison Chevêche", "Bourgogne", 9],
+    ["objectif", "Derrière l’objectif", "La photo immobilière", 9],
+    ["escalier", "En haut des marches", "Les toits de Dijon", 8],
+    ["parcours", "Mon parcours", "De la photo à l’immobilier", 6]
   ];
-  const [numero, titre, lieu, secondes] = suivant('sa.visites.1', visites, i => visites[i][4]);
+  const [numero, titre, lieu, secondes] = suivant('sa.visites.2', visites);
   const portrait = document.querySelector('.ma-valeur figure img');
   if (portrait) {
     const ref = suivant('sa.portraits.1', ['s6188','s1328','film-02','s8823','film-03','g06']);
     portrait.src = '/assets/journal/portraits/' + ref + '.webp';
   }
-  commande.href = '/assets/maison/films/' + numero + '.mp4';
+  commande.href = '/assets/maison/reels/' + numero + '.mp4';
   commande.querySelector('[href="#ma-bas"]').textContent = 'LE FILM · ' + secondes + ' S';
   const legende = 'Lire la visite « ' + titre + ' », ' + secondes + ' secondes, sans son';
   commande.setAttribute('aria-label',legende);
@@ -82,6 +75,27 @@
   const secours = commande.href;
   let index = 0, film, minuterie, fin, demande = 0, enAttente = false;
   let visible = false, autoPossible = automatique;
+  const volume = document.createElement('button');
+  volume.type = 'button';
+  volume.className = 'ma-volume';
+  volume.hidden = true;
+  commande.after(volume);
+  function son() {
+    const muet = film.muted;
+    volume.title = muet ? 'Écouter Shawez' : 'Couper le son';
+    volume.setAttribute('aria-label',volume.title);
+    volume.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path d="' +
+      (muet ? 'm16 10 5 5m0-5-5 5' : 'M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12') + '"/></svg>';
+  }
+  volume.addEventListener('click',() => {
+    if (!film) return;
+    film.muted = !film.muted;
+    son();
+    if (!film.muted && film.paused) lire();
+  });
+  salle.addEventListener('click',() => {
+    if (!index && commande.hasAttribute('role')) commande.click();
+  });
 
   // Le lien de secours ouvre le fichier MP4 si le navigateur n’a pas de lecteur intégré.
   commande.setAttribute('role','button');
@@ -103,6 +117,8 @@
     if (film) film.pause();
     if (effacer) {
       clearTimeout(fin);
+      volume.hidden = true;
+      if (film) film.muted = true;
       cadre.classList.remove('ma-projection');
       plan.textContent = '';
       salle.removeAttribute('data-plan');
@@ -120,6 +136,8 @@
     v.addEventListener('playing', () => {
       if (index || document.hidden || !enAttente) return;
       cadre.classList.add('ma-projection');
+      son();
+      volume.hidden = false;
       afficher('Mettre la visite en pause',true);
     });
     v.addEventListener('timeupdate', () => {
@@ -211,7 +229,7 @@
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault();
-      if (commande.contains(e.target)) boutons.querySelector('[data-delta="1"]').focus({preventScroll:true});
+      if (commande.contains(e.target) || volume.contains(e.target)) boutons.querySelector('[data-delta="1"]').focus({preventScroll:true});
       avancer(e.key === 'ArrowLeft' ? -1 : 1);
     }
   });

@@ -22,26 +22,23 @@
     "photos_hd": []
    },
    "video": {
-    "duree": 12.6,
-    "extrait": {
-     "debut": 0,
-     "duree": 0,
-     "recadrer_haut": 0
-    },
-    "fichier": "video.mp4",
-    "hauteur": 1280,
-    "largeur": 720,
+    "duree": 10.13,
+    "extrait": true,
+    "fichier": "visite-decembre.mp4",
+    "hauteur": 1920,
+    "largeur": 1080,
     "master": {
      "fichier": "video-hd.mp4",
      "hauteur": 1920,
      "largeur": 1080,
      "octets": 1867147
     },
-    "octets": 1265240,
+    "octets": 3659926,
     "poster": "video-poster.webp",
     "poster_jpg": "video-poster.jpg",
     "source": "Vidéo du lotissement déjà dans le dépôt (assets/biens/403/video.mp4), textes conformes à l'annonce",
-    "webm": "video.webm"
+    "muet": true,
+    "date": "2026-12-13"
    }
   },
   "415": {
@@ -108,8 +105,12 @@
     "poster": "video-poster.webp",
     "poster_jpg": "video-poster.jpg",
     "source": "GRAVELIN IMMO - SÉLECTION PREMIUM / 02 - Reels biens d'exception / 2026-03-16 château (extrait sans texte)",
-    "webm": "video.webm"
-   }
+    "webm": "video.webm",
+    "web_hd": "video-hd.mp4"
+   },
+   "instagram": [
+    "DaTD9fkIVvM"
+   ]
   },
   "441": {
    "drive": {
@@ -118,21 +119,21 @@
     "photos_hd": []
    },
    "video": {
-    "duree": 40.0,
-    "extrait": {
-     "debut": 10.0,
-     "duree": 40.0,
-     "recadrer_haut": 0.0
-    },
-    "fichier": "video.mp4",
-    "hauteur": 1280,
-    "largeur": 720,
-    "octets": 7705657,
+    "duree": 36.63,
+    "extrait": true,
+    "fichier": "visite-decembre.mp4",
+    "hauteur": 1920,
+    "largeur": 1080,
+    "octets": 18625811,
     "poster": "video-poster.webp",
     "poster_jpg": "video-poster.jpg",
     "source": "GRAVELIN IMMO - SÉLECTION PREMIUM / 02 - Reels biens d'exception / 2026-03-24 Plombières (sans l'ancien prix)",
-    "webm": "video.webm"
-   }
+    "muet": true,
+    "date": "2026-12-13"
+   },
+   "instagram": [
+    "DfAjOMJiNp1"
+   ]
   },
   "446": {
    "drive": {
@@ -188,7 +189,8 @@
     "poster": "video-poster.webp",
     "poster_jpg": "video-poster.jpg",
     "source": "GRAVELIN IMMO - SÉLECTION PREMIUM / 02 - Reels biens d'exception / 2026-07-05 studio Marrakech",
-    "webm": "video.webm"
+    "webm": "video.webm",
+    "web_hd": "video-hd.mp4"
    }
   },
   "461BALI": {
@@ -201,20 +203,17 @@
     "DbIp4gFoV3Y"
    ],
    "video": {
-    "duree": 40.0,
-    "extrait": {
-     "debut": 4.0,
-     "duree": 40.0,
-     "recadrer_haut": 0.0
-    },
-    "fichier": "video.mp4",
-    "hauteur": 1280,
-    "largeur": 720,
-    "octets": 9082168,
+    "duree": 5.77,
+    "extrait": true,
+    "fichier": "visite-decembre.mp4",
+    "hauteur": 1920,
+    "largeur": 1080,
+    "octets": 3236887,
     "poster": "video-poster.webp",
     "poster_jpg": "video-poster.jpg",
     "source": "GRAVELIN IMMO - SÉLECTION PREMIUM / 02 - Reels biens d'exception / 2026-07-23 immeuble des studios",
-    "webm": "video.webm"
+    "muet": true,
+    "date": "2026-12-13"
    }
   },
   "463": {
@@ -264,7 +263,8 @@
     "poster": "video-poster.webp",
     "poster_jpg": "video-poster.jpg",
     "source": "GRAVELIN IMMO - SÉLECTION PREMIUM / 02 - Reels biens d'exception / 2026-06-17 loft",
-    "webm": "video.webm"
+    "webm": "video.webm",
+    "web_hd": "video-hd.mp4"
    }
   },
   "494": {
@@ -342,7 +342,9 @@
     "poster": "video-poster.webp",
     "poster_jpg": "video-poster.jpg",
     "source": "Médias site / Instagram DcmAYGDN_sX (bandeau avec l'ancien prix retiré)",
-    "webm": "video.webm"
+    "webm": "video.webm",
+    "web_hd": "video-hd.mp4",
+    "hauteur_hd": 1324
    }
   },
   "506": {
@@ -380,7 +382,8 @@
     "poster": "video-poster.webp",
     "poster_jpg": "video-poster.jpg",
     "source": "Médias site / Instagram Dd4nwiGRg_F (extrait sans personne)",
-    "webm": "video.webm"
+    "webm": "video.webm",
+    "web_hd": "video-hd.mp4"
    }
   },
   "507": {
@@ -529,22 +532,20 @@
     "Dej6eibNLq9"
    ],
    "video": {
-    "duree": 40.0,
-    "extrait": {
-     "debut": 0,
-     "duree": 0,
-     "recadrer_haut": 0
-    },
-    "fichier": "video.mp4",
-    "hauteur": 1280,
-    "largeur": 720,
-    "octets": 11351310,
+    "duree": 37.7,
+    "extrait": true,
+    "fichier": "visite-decembre.mp4",
+    "hauteur": 1920,
+    "largeur": 1080,
+    "octets": 22582979,
     "poster": "video-poster.webp",
     "poster_jpg": "video-poster.jpg",
     "reel": "Del8q6GtmLp",
     "source": "instagram:Del8q6GtmLp",
-    "webm": "video.webm"
-   }
+    "muet": true,
+    "date": "2026-12-13"
+   },
+   "renvoi_profil": true
   },
   "520": {
    "drive": {
@@ -560,69 +561,60 @@
     "DeY_bQeoGA3"
    ],
    "video": {
-    "duree": 33.9,
-    "extrait": {
-     "debut": 0,
-     "duree": 0,
-     "recadrer_haut": 0
-    },
-    "fichier": "video.mp4",
-    "hauteur": 1280,
-    "largeur": 720,
-    "octets": 6765195,
+    "duree": 30.7,
+    "extrait": true,
+    "fichier": "visite-decembre.mp4",
+    "hauteur": 1920,
+    "largeur": 1080,
+    "octets": 19278334,
     "poster": "video-poster.webp",
     "poster_jpg": "video-poster.jpg",
     "reel": "Del2B4OtNOJ",
     "source": "instagram:Del2B4OtNOJ",
-    "webm": "video.webm"
+    "muet": true,
+    "date": "2026-12-13"
    }
   },
   "525": {
    "video": {
-    "duree": 47.4,
-    "extrait": {
-     "debut": 0,
-     "duree": 0,
-     "recadrer_haut": 0.28
-    },
-    "fichier": "video.mp4",
-    "hauteur": 922,
-    "largeur": 720,
+    "duree": 45.57,
+    "extrait": true,
+    "fichier": "visite-decembre.mp4",
+    "hauteur": 1380,
+    "largeur": 1080,
     "master": {
      "fichier": "video-hd.mp4",
      "hauteur": 1920,
      "largeur": 1080,
      "octets": 18967543
     },
-    "octets": 14955966,
-    "poster": "video-poster.webp",
-    "poster_jpg": "video-poster.jpg",
+    "octets": 22622336,
+    "poster": "affiche-decembre.webp",
+    "poster_jpg": "affiche-decembre.jpg",
     "source": "Master du dépôt (Reel course Neuilly), bandeau de l'ancien prix 450 000 € retiré",
-    "webm": "video.webm"
+    "muet": true,
+    "date": "2026-12-13"
    }
   },
   "527": {
    "video": {
-    "duree": 84.8,
-    "extrait": {
-     "debut": 0,
-     "duree": 0,
-     "recadrer_haut": 0
-    },
-    "fichier": "video.mp4",
-    "hauteur": 1280,
-    "largeur": 720,
+    "duree": 82.03,
+    "extrait": true,
+    "fichier": "visite-decembre.mp4",
+    "hauteur": 1380,
+    "largeur": 1080,
     "master": {
      "fichier": "video-hd.mp4",
      "hauteur": 1920,
      "largeur": 1080,
      "octets": 23211099
     },
-    "octets": 14823770,
-    "poster": "video-poster.webp",
-    "poster_jpg": "video-poster.jpg",
+    "octets": 22377388,
+    "poster": "affiche-decembre.webp",
+    "poster_jpg": "affiche-decembre.jpg",
     "source": "Master du dépôt (Reel course Beaune Dew_FiqtKYj), prix à l'écran = prix du jour",
-    "webm": "video.webm"
+    "muet": true,
+    "date": "2026-12-13"
    }
   },
   "5430963": {
@@ -676,7 +668,8 @@
     "poster": "video-poster.webp",
     "poster_jpg": "video-poster.jpg",
     "source": "Médias site / Instagram 2026-06-20 Neuilly (sans adresse ni prix)",
-    "webm": "video.webm"
+    "webm": "video.webm",
+    "web_hd": "video-hd.mp4"
    }
   },
   "PREF": {
@@ -701,6 +694,21 @@
      6
     ],
     "seules": true
+   }
+  },
+  "535": {
+   "video": {
+    "fichier": "visite-decembre.mp4",
+    "largeur": 1080,
+    "hauteur": 1920,
+    "duree": 43.6,
+    "octets": 22240242,
+    "muet": true,
+    "poster": "affiche-decembre.webp",
+    "poster_jpg": "affiche-decembre.jpg",
+    "date": "2026-12-13",
+    "extrait": true,
+    "source": "Montchapet, visite Instagram DgxYGW3NAJ8 du 10 décembre. Extrait du master V7 conservé par Shawez, entrée et visite du 10,24 au 53,84 s."
    }
   }
  }

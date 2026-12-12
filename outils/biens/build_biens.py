@@ -19,7 +19,9 @@ Règles (textes publics) : jamais d'adresse ni de nom ; aucun chiffre qui ne vie
 import datetime as dt, glob, html, json, os, re, sys, urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from commun import P, SITE, ACTIFS, slug, chemin_fiche, charge_annonces, charge_manuels, charge_medias, charge_youtube, enregistre_tailles
+from commun import P, SITE, ACTIFS, slug, chemin_fiche, charge_annonces, charge_manuels, charge_medias, enregistre_tailles
+
+from paragraphes import aerer
 
 JOURS_VENDU = 60
 TEL, TEL_AFF, WA = '+33767579228', '07 67 57 92 28', '33767579228'
@@ -565,33 +567,6 @@ if(vis)D.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
   var go=function(doux){ vis.scrollIntoView({behavior:doux?'smooth':'auto',block:'start'}); };
   go(true); try{ history.replaceState(null,'','#visite'); }catch(x){}
   setTimeout(function(){ var r=vis.getBoundingClientRect().top; if(r<-8||r>innerHeight*0.4)go(false); },900); });
-/* ---- vidéo : lecture automatique sans le son, en boucle ; pause et son au choix du visiteur ---- */
-var v=$('#bf-v');
-if(v){
-  v.muted=true; v.setAttribute('muted','');
-  var essai=function(){ if(!v.dataset.go)return; var p=v.play(); if(p&&p.catch)p.catch(function(){}); };
-  /* la vidéo se charge dès que la page est affichée (photos et texte d'abord), puis démarre seule */
-  var lance=function(){ if(v.dataset.go)return; v.dataset.go='1'; $$('source[data-src]',v).forEach(function(s){ s.src=s.getAttribute('data-src'); });
-    v.setAttribute('autoplay',''); v.preload='auto'; v.load(); essai(); };
-  if(D.readyState==='complete'){ setTimeout(lance,50); } else { window.addEventListener('load',function(){ setTimeout(lance,50); }); setTimeout(lance,3500); }
-  v.addEventListener('canplay',essai);
-  D.addEventListener('visibilitychange',function(){ if(!D.hidden&&!v.dataset.pause)essai(); });
-  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ if(!v.dataset.pause)essai(); } else { v.pause(); } }); },{threshold:.15}).observe(v); }
-  var bp=$('#bf-vp'), bs=$('#bf-vs');
-  if(bp)bp.addEventListener('click',function(){ if(v.paused){ delete v.dataset.pause; essai(); bp.setAttribute('aria-pressed','false'); bp.setAttribute('aria-label','Mettre la vidéo en pause'); bp.innerHTML=bp.dataset.pause; } else { v.dataset.pause='1'; v.pause(); bp.setAttribute('aria-pressed','true'); bp.setAttribute('aria-label','Lire la vidéo'); bp.innerHTML=bp.dataset.play; } });
-  if(bs)bs.addEventListener('click',function(){ v.muted=!v.muted; bs.setAttribute('aria-pressed',String(!v.muted)); bs.setAttribute('aria-label',v.muted?'Activer le son':'Couper le son'); bs.innerHTML=v.muted?bs.dataset.off:bs.dataset.on; if(!v.muted)essai(); });
-}
-/* ---- vidéo intégrée (YouTube ou Instagram) : chargée une fois la page affichée, pour garder la page rapide ---- */
-var em=$('#bf-emb');
-var igb=$('#bf-igbtn'), igx=$('#bf-igbox');
-if(igb&&igx&&em){ var fermeIg=function(){ igx.hidden=true; D.documentElement.style.overflow=''; em.src='about:blank'; delete em.dataset.go; igb.focus(); };
-  igb.addEventListener('click',function(){ igx.hidden=false; D.documentElement.style.overflow='hidden'; em.dataset.go='1'; em.src=em.getAttribute('data-src'); $('.bf-igclose',igx).focus(); });
-  $('.bf-igclose',igx).addEventListener('click',fermeIg);
-  igx.addEventListener('click',function(e){ if(e.target===igx)fermeIg(); });
-  D.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!igx.hidden)fermeIg(); });
-  em=null; }
-if(em){ var charge=function(){ if(em.dataset.go)return; em.dataset.go='1'; em.src=em.getAttribute('data-src'); };
-  if(D.readyState==='complete'){ setTimeout(charge,50); } else { window.addEventListener('load',function(){ setTimeout(charge,50); }); setTimeout(charge,3500); } }
 /* ---- galerie plein écran : glisser au doigt, flèches, clavier ---- */
 var lb=$('#bf-lb'), trk=lb&&$('.trk',lb), cnt=lb&&$('.cnt',lb), last=null, n=0;
 function idx(){ return trk?Math.round(trk.scrollLeft/Math.max(1,trk.clientWidth)):0; }
@@ -678,11 +653,17 @@ function maj(){
     li.hidden=!ok; if(ok)k++; });
   var tri=f.tri.value, cle={recent:function(x){return -(+x.dataset.ordre);},'prix-asc':function(x){return +x.dataset.prix||9e12;},'prix-desc':function(x){return -(+x.dataset.prix||0);},surface:function(x){return -(+x.dataset.surface||0);}}[tri]||function(x){return -(+x.dataset.ordre);};
   items.slice().sort(function(x,y){return cle(x)-cle(y);}).forEach(function(li){ g.appendChild(li); });
-  n.textContent=k+' bien'+(k>1?'s':'')+' à vendre'; vide.hidden=k>0;
+  var filtrer=!!(t||c||a||b||s), rappel=document.querySelector('.bl-racc');
+  n.textContent=k+' bien'+(k>1?'s':'')+' à vendre'+(c?' à '+f.commune.options[f.commune.selectedIndex].text:''); vide.hidden=k>0;
+  if(rappel)rappel.hidden=filtrer;
+  effacer.hidden=!k||(!filtrer&&tri==='recent');
   try{ var u=new URL(location.href); [['type',t],['commune',c],['prix_min',a||''],['prix_max',b||''],['surface_min',s||''],['tri',tri==='recent'?'':tri]].forEach(function(x){ if(x[1])u.searchParams.set(x[0],x[1]); else u.searchParams.delete(x[0]); }); history.replaceState(null,'',u); }catch(e){}
 }
 Object.keys(f).forEach(function(k){ f[k].addEventListener(f[k].tagName==='INPUT'?'input':'change',maj); });
-var r=document.getElementById('bl-reset'); if(r)r.addEventListener('click',function(){ Object.keys(f).forEach(function(k){ f[k].value=k==='tri'?'recent':''; }); maj(); });
+var effacer=document.createElement('button'); effacer.type='button'; effacer.className='bl-clear'; effacer.textContent='Réinitialiser les filtres'; n.after(effacer);
+function vider(){ Object.keys(f).forEach(function(k){ f[k].value=k==='tri'?'recent':''; }); maj(); f.type.focus({preventScroll:true}); }
+var r=document.getElementById('bl-reset'); if(r)r.addEventListener('click',vider);
+effacer.addEventListener('click',vider);
 maj();
 })();
 """
@@ -723,70 +704,45 @@ def echelle(lettre, couleurs, label):
 
 
 # ------------------------------------------------------------------------------------------------ fiche
-def sources_video(vref, video):
-    """MP4 H.264 d'abord (Safari, iPhone, Chrome, Edge), WebM VP9 ensuite (navigateurs sans H.264)."""
-    base = '/assets/biens/%s/' % urllib.parse.quote(vref)
-    out = '<source data-src="%s%s" type=\'video/mp4; codecs="avc1.640028, mp4a.40.2"\'>' % (base, video['fichier'])
-    if video.get('webm'):
-        out += '<source data-src="%s%s" type=\'video/webm; codecs="vp9, opus"\'>' % (base, video['webm'])
-    return out
-
-
-def integration(ref, medias):
-    """Vidéo intégrée du bien : YouTube d'abord (lecture automatique sans le son), sinon le Reel Instagram.
-    Champs de medias.json : « youtube » (identifiant, ou fichier outils/biens/youtube.json) et « instagram » (liste de Reels,
-    le premier est affiché). Renvoie ('youtube', id), ('instagram', code) ou None (la vidéo hébergée sert alors de secours)."""
+def visite(ref, medias):
+    """Le badge, la vidéo jouée et le balisage utilisent le même fichier local validé."""
     m = medias.get(ref) or {}
-    for x in (m, medias.get(m.get('video_de')) or {}):
-        if x.get('youtube'):
-            return 'youtube', x['youtube']
-        if x.get('instagram'):
-            return 'instagram', x['instagram'][0]
-    return None
+    vref = m.get('video_de') or ref
+    source = medias.get(vref) or {}
+    video = source.get('video')
+    if not video:
+        return vref, None, ''
+    fichier = video['fichier']
+    dossier = P('assets','biens',vref)
+    def present(nom):
+        return os.path.isfile(os.path.join(dossier,nom)) and os.path.getsize(os.path.join(dossier,nom)) > 0
+    if not (present(fichier) and present(video['poster'])):
+        return vref, None, ''
+    # Ne jamais reprendre aveuglément un master de diffusion (ancien prix, bandeaux).
+    hd = video.get('web_hd')
+    if hd and present(hd):
+        video = dict(video, fichier=hd, secours=fichier, largeur=1080, hauteur=video.get('hauteur_hd',1920))
+    inscription = m.get('instagram') or source.get('instagram') or []
+    code = inscription[0] if inscription and not (m.get('instagram_ecarte') or source.get('instagram_ecarte') or m.get('renvoi_profil')) else ''
+    return vref, video, code
 
 
 def a_video(ref, medias):
-    m = medias.get(ref) or {}
-    return bool(m.get('video') or m.get('video_de') or integration(ref, medias))
+    return visite(ref, medias)[1] is not None
 
 
-def bloc_integration(emb, t):
-    if emb[0] == 'youtube':
-        i = urllib.parse.quote(emb[1])
-        src = 'https://www.youtube-nocookie.com/embed/%s?autoplay=1&mute=1&playsinline=1&loop=1&playlist=%s&rel=0&modestbranding=1' % (i, i)
-        allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
-    else:
-        src = 'https://www.instagram.com/reel/%s/embed/' % urllib.parse.quote(emb[1])
-        allow = 'autoplay; encrypted-media; picture-in-picture; clipboard-write; fullscreen'
-    if emb[0] == 'instagram':
-        # Instagram : pas de lecteur brut dans la page (en-tête, mentions J'aime, image trop large).
-        # Un bouton « Voir la vidéo » ouvre une fenêtre propre, format vertical, recadrée sur la vidéo seule.
-        return ('<button type="button" class="bf-igbtn" id="bf-igbtn">%s<span>Voir la vidéo du bien</span></button>'
-                '<div class="bf-igbox" id="bf-igbox" role="dialog" aria-modal="true" aria-label="Vidéo du bien" hidden>'
-                '<div class="bf-igcard"><button type="button" class="bf-igclose" aria-label="Fermer la vidéo">×</button>'
-                '<div class="bf-igcrop"><iframe id="bf-emb" data-src="%s" data-clic="1" title="Vidéo du bien : %s" allow="%s" '
-                'allowfullscreen scrolling="no" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></div>'
-                % (ICO['play'], E(src), E(t), allow))
-    return ('<div class="bf-video bf-emb bf-emb-%s"><span class="bf-vlab bi-vid">%sVisite en vidéo</span>'
-            '<iframe id="bf-emb" data-src="%s" title="Vidéo du bien : %s" allow="%s" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'
-            % ('yt' if emb[0] == 'youtube' else 'ig', ICO['cam'], E(src), E(t), allow))
-
-
-def telephone(ref, vref, video, ig, ph, t):
-    """Cadre vertical (9:16) à droite des photos : la vraie vidéo du bien, rien d'autre. Elle démarre seule dès l'arrivée
-    sur la page, sans le son (seule lecture automatique permise par les navigateurs), en boucle ; bouton du son en bas à
-    droite ; un clic sur la vidéo ouvre le Reel sur Instagram. Sans fichier vidéo hébergé : pas de cadre (jamais de photos
-    qui défilent à la place de la vidéo)."""
-    if not video:
-        return ''
-    ecran = ('<video id="bf-v" poster="/assets/biens/%s/%s" width="%d" height="%d" muted loop playsinline autoplay preload="metadata" '
-             'disablepictureinpicture aria-label="Vidéo du bien : %s">%s</video>'
-             % (urllib.parse.quote(vref), video['poster'], video['largeur'], video['hauteur'], E(t), sources_video(vref, video)))
-    son = ('<button type="button" class="bf-ph-son" id="bf-vs" aria-pressed="false" aria-label="Activer le son" data-on=\'%s\' data-off=\'%s\'>%s</button>'
-           % (ICO['son'], ICO['mute'], ICO['mute']))
-    lien = ('<a class="bf-ph-lien" href="https://www.instagram.com/reel/%s/" target="_blank" rel="noopener" aria-label="Voir la vidéo du bien sur Instagram"></a>'
-            '<span class="bf-ph-ig">%s</span>' % (urllib.parse.quote(ig), ICO['ig'])) if ig else ''
-    return '<div class="bf-video bf-ph-col"><div class="bf-ph"><div class="bf-ph-scr">%s%s%s</div></div></div>' % (ecran, lien, son)
+def scene(vref, video, ig, t):
+    dossier = '/assets/biens/%s/' % urllib.parse.quote(vref)
+    url = 'https://www.instagram.com/reel/%s/' % urllib.parse.quote(ig) if ig else 'https://www.instagram.com/shawez_immo/'
+    libelle = 'Voir la publication d’origine sur Instagram' if ig else 'Voir les visites de Shawez sur Instagram'
+    lien = ('<a class="sa-instagram" id="bf-igbtn" href="%s" target="_blank" rel="noopener noreferrer" title="%s" aria-label="%s"%s>%s</a>'
+            % (url, libelle, libelle, ' data-reel' if ig else '', ICO['ig']))
+    option = ' data-sans-son' if video.get('muet') else ''
+    if video.get('secours'):
+        option += ' data-secours="%s%s"' % (dossier, E(video['secours']))
+    return ('<div class="sa-film bf-video"><video id="bf-v" poster="%s%s" width="%d" height="%d" muted loop playsinline preload="metadata" '
+            'disablepictureinpicture aria-label="Visite filmée de ce bien, %s" src="%s%s"%s></video>%s</div>'
+            % (dossier, E(video['poster']), video['largeur'], video['hauteur'], E(t), dossier, E(video['fichier']), option, lien))
 
 
 def carte(a, ph, medias, eager=False):
@@ -915,14 +871,7 @@ def fiche(a, ph, medias, base, voisins, taux):
     t = titre(a)
     st = statut(a)
     actif = a['status'] in ACTIFS
-    video = m.get('video') or (medias.get(m['video_de']) or {}).get('video') if m.get('video_de') else m.get('video')
-    vref = m.get('video_de') or ref
-    emb = integration(ref, medias)
-    ig = emb[1] if emb and emb[0] == 'instagram' else None
-    if emb and emb[0] == 'youtube':
-        video = None          # YouTube en tête de fiche
-    elif emb:
-        emb = None            # Instagram : la vidéo hébergée (ou les photos) tourne dans l'écran téléphone, le clic ouvre le Reel
+    vref, video, ig = visite(ref, medias)
     tour = (m.get('visite_virtuelle') or {}).get('url') or a.get('visite_virtuelle')
     prix = a.get('prix')
     hon, hon_complet = honoraires(a)
@@ -934,22 +883,14 @@ def fiche(a, ph, medias, base, voisins, taux):
     # --- scène : vidéo + photos
     nb = len(ph)
     shots = []
-    for i, (n, tl) in enumerate(ph[:4] if video or emb else ph[:3]):
+    for i, (n, tl) in enumerate(ph[:3]):
         cls = 'bf-shot main' if i == 0 else 'bf-shot'
         shots.append('<button type="button" class="%s" data-photo="%d" aria-label="Agrandir la photo %d sur %d">%s</button>'
                      % (cls, i, i + 1, nb, picture(ref, n, tl, '%s, photo %d' % (t, i + 1),
                                                    '(max-width:820px) 100vw, 60vw' if i == 0 else '(max-width:820px) 78vw, 30vw', eager=(i == 0 and not video))))
-    igbloc = ''
-    if video:
-        shots = shots[:3]
-        vid = telephone(ref, vref, video, ig, ph, t)
-    elif emb:
-        shots = shots[:3]
-        vid = bloc_integration(emb, t)
-    else:
-        vid = ''
+    vid = scene(vref, video, ig, t) if video else ''
     toutes = ('<button type="button" class="bf-all" data-photo="0">%sLes %d photos</button>' % (ICO['grid'], nb)) if nb > 1 else ''
-    stage = '<div class="bf-stage %s">%s%s%s%s</div>' % ('has-v has-phone' if video else 'has-v' if emb else 'no-v', ''.join(shots), toutes, vid, igbloc)
+    stage = '<div class="bf-stage %s">%s%s%s%s</div>' % ('has-v has-phone' if video else 'no-v', vid, ''.join(shots), toutes, '')
     strip = ('<div class="bf-strip" aria-label="Photos du bien">%s</div>'
              % ''.join('<button type="button" class="bf-shot" data-photo="%d" aria-label="Agrandir la photo %d sur %d">%s</button>'
                        % (i, i + 1, nb, picture(ref, n, tl, '%s, photo %d' % (t, i + 1), '78vw')) for i, (n, tl) in enumerate(ph[:8]))) if nb > 1 else ''
@@ -984,7 +925,7 @@ def fiche(a, ph, medias, base, voisins, taux):
             % ('{cls}', prix_html, ancien, E(hon), cta, wa, ICO['wa'], TEL, TEL_AFF, ICO['tel'], ICO['share'], E(ref)))
 
     entete = ('<div class="bf-title"><div class="tags">%s</div><h1>%s</h1><p class="where">%s · Réf. %s</p></div><dl class="bf-keys">%s</dl>'
-              % (tags, E(t), E(lieu(a)), E(ref), keys)) + card.replace('{cls}', 'bf-mob')
+              % (tags, E(t).replace(' m²','&nbsp;m²'), E(lieu(a)), E(ref), keys)) + card.replace('{cls}', 'bf-mob')
 
     # --- sections
     secs = []
@@ -1099,11 +1040,6 @@ def fiche(a, ph, medias, base, voisins, taux):
                                 'thumbnailUrl': '%s/assets/biens/%s/%s' % (SITE, urllib.parse.quote(vref), video.get('poster_jpg') or video['poster']),
                                 'contentUrl': '%s/assets/biens/%s/%s' % (SITE, urllib.parse.quote(vref), video['fichier']),
                                 'uploadDate': (m.get('video', {}) or {}).get('date') or a.get('first_seen'), 'duration': 'PT%dS' % int(video.get('duree') or 30)}
-    if emb:
-        annonce['subjectOf'] = {'@type': 'VideoObject', 'name': 'Visite en vidéo : ' + t, 'description': 'Visite en vidéo : ' + t,
-                                'thumbnailUrl': imgs[0] if imgs else '', 'uploadDate': a.get('first_seen'),
-                                'embedUrl': ('https://www.youtube-nocookie.com/embed/%s' % emb[1]) if emb[0] == 'youtube'
-                                else 'https://www.instagram.com/reel/%s/' % emb[1]}
     graph = [annonce,
              {'@type': 'WebPage', '@id': url + '#page', 'url': url, 'name': t, 'inLanguage': 'fr-FR', 'isPartOf': {'@id': SITE + '/#site'},
               'primaryImageOfPage': imgs[0] if imgs else None, 'mainEntity': {'@id': url + '#annonce'}},
@@ -1127,11 +1063,11 @@ def fiche(a, ph, medias, base, voisins, taux):
             d = '%s — %s. Biens disponibles à Dijon et alentours.' % (titre_court(a), st)
     sticky = ('<a class="btn btn-primary" href="#visite">%s</a><a class="btn ico" href="tel:%s" aria-label="Appeler Shawez">%s</a>'
               '<a class="btn ico" href="%s" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">%s</a>' % (cta, TEL, ICO['tel'], wa, ICO['wa']))
-    return contact_fiche(page_html(base, route=chemin_fiche(a), titre_page=titre_page, desc=d, canonical=canon,
+    return aerer(contact_fiche(page_html(base, route=chemin_fiche(a), titre_page=titre_page, desc=d, canonical=canon,
                      image='%s/assets/biens/%s/og.jpg' % (SITE, urllib.parse.quote(ref)), image_alt=t, main=main, graph=graph,
                      css=CSS_FICHE + CSS_LISTE_SEUL, js=JS_FICHE, sticky=sticky,
                      head_extra=preload,
-                     robots='index,follow,max-image-preview:large,max-video-preview:-1' if en_ligne(a) and ref not in _DOUBLONS else 'noindex,follow'), a)
+                     robots='index,follow,max-image-preview:large,max-video-preview:-1' if en_ligne(a) and ref not in _DOUBLONS else 'noindex,follow'), a), ref)
 
 
 # ------------------------------------------------------------------------------------------------ page des biens
@@ -1306,8 +1242,6 @@ def sitemap(fiches):
 def construire(etat=None):
     etat = etat or charge_annonces()
     medias = charge_medias().get('biens', {})
-    for ref, yid in charge_youtube().items():      # outils/biens/youtube.json {ref: id} : prioritaire sur medias.json
-        medias.setdefault(ref, {})['youtube'] = yid
     # annonces Hektor + biens hors Hektor (outils/biens/manuels.json, mandat signé ; Hektor l'emporte à référence égale)
     annonces = [a for a in list(etat['annonces'].values()) + list(charge_manuels(etat, medias).values())
                 if a.get('ref') and a.get('type') and a.get('commune')]

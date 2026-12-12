@@ -54,6 +54,14 @@ def appliquer(s, chemin):
     if 'id="nav"' not in s and 'class="dq-header"' not in s:
         return s
     s = accorder_profil(s)
+    # Une fermeture en cours ne doit jamais masquer le menu rouvert au clavier.
+    s = s.replace("setTimeout(function(){menu.hidden=true;},330);",
+                  "setTimeout(function(){if(burger.getAttribute('aria-expanded')!=='true')menu.hidden=true;},330);")
+    s = s.replace("requestAnimationFrame(function(){menu.classList.add('open');});",
+                  "requestAnimationFrame(function(){if(burger.getAttribute('aria-expanded')==='true'){menu.classList.add('open');"
+                  "var essais=30;requestAnimationFrame(function focusMenu(){if(!menu.classList.contains('open')||menu.contains(document.activeElement))return;"
+                  "if(getComputedStyle(mclose).visibility==='visible')mclose.focus();else if(--essais)requestAnimationFrame(focusMenu);});}});")
+    s = s.replace("setTimeout(function(){mclose.focus();},60);","")
     # Plusieurs générateurs réutilisent l'en-tête d'un article comme modèle.
     if '/assets/journal/editions/' not in s.split('</head>', 1)[0]:
         s = re.sub(r'<!-- edition-meta -->.*?<!-- /edition-meta -->\s*','',s,flags=re.S)
@@ -91,6 +99,12 @@ def appliquer(s, chemin):
         styles.append('estimation')
     elif chemin == 'shawez-ali-agent-immobilier-dijon/index.html':
         styles.append('portrait')
+    if 'class="film-play"' in s:
+        s = s.replace('<figure class="film rv"', '<figure class="sa-film film rv"')
+        s = re.sub(r'<button type="button" class="film-play"[^>]*>.*?</button>', '', s, flags=re.S)
+    if 'class="sa-film' in s or 'id="film-longere"' in s:
+        styles.append('visites')
+        js.append('visites')
     bloc=['<!-- maison-bourgogne -->','<link rel="icon" type="image/svg+xml" href="'+_BASE+'icone.svg">']
     for police in ('newsreader','manrope'):
         bloc.append(f'<link rel="preload" href="{_BASE}{police}.woff2" as="font" type="font/woff2" crossorigin>')

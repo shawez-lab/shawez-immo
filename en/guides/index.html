@@ -1098,7 +1098,9 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
 <link rel="icon" type="image/svg+xml" href="/assets/maison/icone.svg">
 <link rel="preload" href="/assets/maison/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/maison/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/maison/identite.css?v=24afe74fb676">
+<link rel="stylesheet" href="/assets/maison/identite.css?v=d0646a1475c6">
+<link rel="stylesheet" href="/assets/maison/visites.css?v=503b2958a3be">
+<script defer src="/assets/maison/visites.js?v=3b1f33f10928"></script>
 <!-- /maison-bourgogne -->
 <style id="marque-v1">:root{color-scheme:light;--font-serif:Newsreader,Georgia,serif;--font-text:Manrope,Arial,sans-serif;--font-display:var(--font-text);--font-note:var(--font-text)}</style>
 </head>
@@ -1162,7 +1164,7 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
   </div>
   <div class="shell" style="padding-bottom:clamp(72px,10vw,136px);">
     <!-- video-en:beaune -->
-<figure class="film rv" style="aspect-ratio:9/16;max-width:380px;margin:32px auto 12px;"><video preload="none" playsinline data-poster="/assets/videos/en-beaune-2-5-million-poster.jpg" width="720" height="1280" aria-label="€2.5 million in Burgundy: same building, two completely different lives"><source src="/assets/videos/en-beaune-2-5-million.mp4" type="video/mp4"></video><button type="button" class="film-play" aria-label="Play the video with sound"><i aria-hidden="true">▶</i><span>Play · 52 s, with sound</span></button></figure>
+<figure class="sa-film film rv" style="aspect-ratio:9/16;max-width:380px;margin:32px auto 12px;"><video preload="none" playsinline data-poster="/assets/videos/en-beaune-2-5-million-poster.jpg" width="720" height="1280" aria-label="€2.5 million in Burgundy: same building, two completely different lives"><source src="/assets/videos/en-beaune-2-5-million.mp4" type="video/mp4"></video></figure>
 <p class="body" style="text-align:center;font-size:.92rem;max-width:560px;margin:0 auto 28px;">Before the guides, a home I filmed in Beaune and presented in English. Also on <a class="link" href="https://www.instagram.com/reel/DfDFNQ5tDOO/" rel="noopener">Instagram</a> and <a class="link" href="https://www.youtube.com/shorts/rZbR9PcE18c" rel="noopener">YouTube</a>.</p>
 <!-- /video-en:beaune -->
 <h2 class="display d-m" id="market" style="margin:clamp(44px,5vw,76px) 0 clamp(18px,2.4vw,28px);">The market and the figures</h2>
@@ -1442,8 +1444,8 @@ window.addEventListener('resize',updateTone);
 
 /* ---------- MENU ---------- */
 var menu=$('#menu'), burger=$('#burger'), mclose=$('#menu-close'), lastFocus=null;
-function openMenu(){lastFocus=document.activeElement;document.documentElement.classList.add('lock');menu.hidden=false;requestAnimationFrame(function(){menu.classList.add('open');});document.body.classList.add('menu-open');burger.setAttribute('aria-expanded','true');updateSticky();setTimeout(function(){mclose.focus();},60);}
-function closeMenu(){document.documentElement.classList.remove('lock');menu.classList.remove('open');document.body.classList.remove('menu-open');burger.setAttribute('aria-expanded','false');setTimeout(function(){menu.hidden=true;},330);updateSticky();if(lastFocus)lastFocus.focus();}
+function openMenu(){lastFocus=document.activeElement;document.documentElement.classList.add('lock');menu.hidden=false;requestAnimationFrame(function(){if(burger.getAttribute('aria-expanded')==='true'){menu.classList.add('open');var essais=30;requestAnimationFrame(function focusMenu(){if(!menu.classList.contains('open')||menu.contains(document.activeElement))return;if(getComputedStyle(mclose).visibility==='visible')mclose.focus();else if(--essais)requestAnimationFrame(focusMenu);});}});document.body.classList.add('menu-open');burger.setAttribute('aria-expanded','true');updateSticky();}
+function closeMenu(){document.documentElement.classList.remove('lock');menu.classList.remove('open');document.body.classList.remove('menu-open');burger.setAttribute('aria-expanded','false');setTimeout(function(){if(burger.getAttribute('aria-expanded')!=='true')menu.hidden=true;},330);updateSticky();if(lastFocus)lastFocus.focus();}
 if(burger){burger.addEventListener('click',openMenu);mclose.addEventListener('click',closeMenu);
   menu.addEventListener('click',function(e){if(e.target.closest('a'))closeMenu();});
   (function(){ var y0=null,t0=0; menu.addEventListener('touchstart',function(e){ if(menu.scrollTop>0){y0=null;return;} y0=e.touches[0].clientY; t0=Date.now(); },{passive:true});
@@ -1591,7 +1593,7 @@ window.EECompte=function(){var on=/(?:^|;\s*)se_ok=1/.test(document.cookie||'');
 window.EECompte();window.addEventListener('pageshow',window.EECompte);
 </script>
 <script src="/assets/oai-mesure.js" defer></script>
-<script src="/assets/chat/chat.js" defer></script>
+<script src="/assets/chat/chat.js?v=0f2cec0427a0" defer></script>
 <script src="/assets/estimation-provenance.js" defer></script>
 </body>
 </html>

@@ -1439,12 +1439,14 @@ html body #film video{pointer-events:auto!important}
 <link rel="icon" type="image/svg+xml" href="/assets/maison/icone.svg">
 <link rel="preload" href="/assets/maison/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/maison/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/maison/identite.css?v=24afe74fb676">
-<link rel="stylesheet" href="/assets/maison/accueil.css?v=ae764bf36199">
+<link rel="stylesheet" href="/assets/maison/identite.css?v=d0646a1475c6">
+<link rel="stylesheet" href="/assets/maison/accueil.css?v=b6d9ac8f5ee3">
 <link rel="stylesheet" href="/assets/maison/carte.css?v=7cd679470fb4">
 <link rel="stylesheet" href="/assets/maison/podcast.css?v=e5cc46699f9e">
-<script defer src="/assets/maison/accueil.js?v=caf4c6e8bc10"></script>
+<link rel="stylesheet" href="/assets/maison/visites.css?v=503b2958a3be">
+<script defer src="/assets/maison/accueil.js?v=ee6a1878abd7"></script>
 <script defer src="/assets/maison/carte.js?v=21a7984291b7"></script>
+<script defer src="/assets/maison/visites.js?v=3b1f33f10928"></script>
 <!-- /maison-bourgogne -->
 <style id="marque-v1">:root{color-scheme:light;--font-serif:Newsreader,Georgia,serif;--font-text:Manrope,Arial,sans-serif;--font-display:var(--font-text);--font-note:var(--font-text)}</style>
 </head>
@@ -1511,7 +1513,7 @@ html body #film video{pointer-events:auto!important}
             <img class="ma-vue" src="/assets/maison/dijon-1200.webp" srcset="/assets/maison/dijon-640.webp 640w, /assets/maison/dijon-1200.webp 1200w" sizes="(max-width:760px) 90vw, 40vw" width="1200" height="800" loading="lazy" decoding="async" aria-hidden="true" alt="Un salon ouvert sur les toits du centre de Dijon">
             <img class="ma-vue" src="/assets/maison/saint-gervais-1200.webp" srcset="/assets/maison/saint-gervais-640.webp 640w, /assets/maison/saint-gervais-1200.webp 1200w" sizes="(max-width:760px) 90vw, 40vw" width="1200" height="675" loading="lazy" decoding="async" aria-hidden="true" alt="Le château et son parc à Saint-Gervais-en-Vallière">
           </div>
-          <a class="ma-sceau" href="/assets/maison/films/15.mp4" aria-label="Lire la visite de Saint-Michel à Dijon, 9 secondes, sans son">
+          <a class="ma-sceau" href="/assets/maison/reels/corcelles-en.mp4" aria-label="Découvrir Corcelles en anglais, 6 secondes">
             <svg viewBox="0 0 120 120" aria-hidden="true" width="120" height="120" fill="none">
               <defs>
                 <path id="ma-haut" d="M17 60a43 43 0 1 1 86 0"/>
@@ -1522,9 +1524,9 @@ html body #film video{pointer-events:auto!important}
               <circle class="ma-temps" cx="60" cy="60" r="34" stroke="currentColor" stroke-width="2.8" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 60 60)"/>
               <g fill="currentColor" text-anchor="middle">
                 <text><textPath href="#ma-haut" startOffset="50%">BOURGOGNE</textPath></text>
-                <text><textPath href="#ma-bas" startOffset="50%">LE FILM · 9 S</textPath></text>
+                <text><textPath href="#ma-bas" startOffset="50%">LE FILM · 6 S</textPath></text>
                 <path d="M13 55l1.5 3.5L18 60l-3.5 1.5L13 65l-1.5-3.5L8 60l3.5-1.5zM107 55l1.5 3.5L112 60l-3.5 1.5L107 65l-1.5-3.5L102 60l3.5-1.5z"/>
-                <path class="ma-lire" d="M54 48L72 60L54 72Z"/>
+                <path class="ma-lire" fill="none" stroke="currentColor" stroke-width="1.8" d="M45 75V57q0-12 15-19 15 7 15 19v18M52 75V57q0-7 8-11 8 4 8 11v18M60 54v22M40 76h40"/>
                 <path class="ma-pause" d="M51 49h5v22h-5zM64 49h5v22h-5z"/>
               </g>
             </svg>
@@ -1629,9 +1631,8 @@ html body #film video{pointer-events:auto!important}
         <h2 class="display d-xl">Votre bien <em>à l’écran.</em></h2>
         <p class="acc-chapo">En 42 secondes, passez au-dessus du toit de cette longère, entrez dans la cour et découvrez les pièces de vie.</p>
       </div>
-      <figure class="film" id="film">
-        <video controls preload="none" playsinline data-poster="/film-equipe-poster.webp?v=5" data-poster-m="/film-equipe-poster-960.webp" width="1920" height="1080" aria-label="Film de visite d'une longère en pierre"><source src="/film-equipe.mp4" type="video/mp4"></video>
-        <button type="button" class="film-play"><i aria-hidden="true">▶</i><span>Lire le film · 42 s, avec le son</span></button>
+      <figure class="sa-film film" id="film">
+        <video muted loop playsinline preload="none" poster="/film-equipe-poster-960.webp" data-poster="/film-equipe-poster.webp?v=5" data-poster-m="/film-equipe-poster-960.webp" width="1920" height="1080" aria-label="Film de visite d'une longère en pierre"><source src="/film-equipe.mp4" type="video/mp4"></video>
       </figure>
     </div>
     <div id="biens">
@@ -2008,17 +2009,6 @@ document.addEventListener('visibilitychange',kickVideos);
 (function(){ function first(){ kickVideos(); window.removeEventListener('touchstart',first); window.removeEventListener('scroll',first); }
   window.addEventListener('touchstart',first,{passive:true}); window.addEventListener('scroll',first,{passive:true}); })();
 
-/* ---------- LE FILM (16:9) : affiche + bouton, son activé par le geste ---------- */
-$$('.film').forEach(function(box){
-  var v=$('video',box), b=$('.film-play',box); if(!v||!b)return;
-  v.controls=false;
-  if(v.getAttribute('data-poster')){ var setP=function(){ v.poster=(innerWidth<1000&&v.getAttribute('data-poster-m'))||v.getAttribute('data-poster'); }; if('IntersectionObserver' in window){ var fio=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ setP(); fio.disconnect(); } },{rootMargin:'800px 0px'}); fio.observe(box); } else setP(); }
-  b.addEventListener('click',function(){ pauseAllReels(); v.muted=false; v.controls=true; box.classList.add('playing'); var p=v.play(); if(p&&p.catch)p.catch(function(){ box.classList.remove('playing'); }); });
-  v.addEventListener('play',function(){ box.classList.add('playing'); v.controls=true; document.body.classList.add('film-on'); });
-  v.addEventListener('pause',function(){ document.body.classList.remove('film-on'); });
-  v.addEventListener('ended',function(){ document.body.classList.remove('film-on'); box.classList.remove('playing'); v.controls=false; try{v.currentTime=0;}catch(e){} });
-});
-
 /* Pagination et filtres vidéo. */
 (function(){
   /* points de pagination des carrousels */
@@ -2097,8 +2087,8 @@ window.addEventListener('resize',updateTone);
 
 /* ---------- MENU ---------- */
 var menu=$('#menu'), burger=$('#burger'), mclose=$('#menu-close'), lastFocus=null;
-function openMenu(){lastFocus=document.activeElement;document.documentElement.classList.add('lock');menu.hidden=false;requestAnimationFrame(function(){menu.classList.add('open');});document.body.classList.add('menu-open');burger.setAttribute('aria-expanded','true');updateSticky();setTimeout(function(){mclose.focus();},60);}
-function closeMenu(){document.documentElement.classList.remove('lock');menu.classList.remove('open');document.body.classList.remove('menu-open');burger.setAttribute('aria-expanded','false');setTimeout(function(){menu.hidden=true;},330);updateSticky();if(lastFocus)lastFocus.focus();}
+function openMenu(){lastFocus=document.activeElement;document.documentElement.classList.add('lock');menu.hidden=false;requestAnimationFrame(function(){if(burger.getAttribute('aria-expanded')==='true'){menu.classList.add('open');var essais=30;requestAnimationFrame(function focusMenu(){if(!menu.classList.contains('open')||menu.contains(document.activeElement))return;if(getComputedStyle(mclose).visibility==='visible')mclose.focus();else if(--essais)requestAnimationFrame(focusMenu);});}});document.body.classList.add('menu-open');burger.setAttribute('aria-expanded','true');updateSticky();}
+function closeMenu(){document.documentElement.classList.remove('lock');menu.classList.remove('open');document.body.classList.remove('menu-open');burger.setAttribute('aria-expanded','false');setTimeout(function(){if(burger.getAttribute('aria-expanded')!=='true')menu.hidden=true;},330);updateSticky();if(lastFocus)lastFocus.focus();}
 if(burger){burger.addEventListener('click',openMenu);mclose.addEventListener('click',closeMenu);
   menu.addEventListener('click',function(e){if(e.target.closest('a'))closeMenu();});
   (function(){ var y0=null,t0=0; menu.addEventListener('touchstart',function(e){ if(menu.scrollTop>0){y0=null;return;} y0=e.touches[0].clientY; t0=Date.now(); },{passive:true});
@@ -2367,7 +2357,7 @@ window.EECompte();window.addEventListener('pageshow',window.EECompte);
 </script>
 <script src="/assets/rdv.js?v=3" defer></script>
 <script src="/assets/oai-mesure.js" defer></script>
-<script src="/assets/chat/chat.js?v=15b5b98fcf2e" defer></script>
+<script src="/assets/chat/chat.js?v=0f2cec0427a0" defer></script>
 <script src="/assets/estimation-provenance.js" defer></script>
 </body>
 </html>

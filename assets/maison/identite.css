@@ -229,3 +229,5 @@ html body #nav .nav-compte.is-in{width:auto;padding:0;gap:8px}
  #r-territoire .ma-cote img{height:100%;min-height:0;max-height:830px}
  #r-territoire .page-head .acq-est{margin-bottom:0}
 }
+body.dq footer.dq-footer{color:#fff5e7;padding-inline:clamp(16px,3vw,34px)}
+body.dq footer.dq-footer :is(p,a,nav){color:inherit}

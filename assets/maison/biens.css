@@ -271,6 +271,20 @@
 #bf .bf-sec {padding-top:clamp(32px,4vw,56px);overflow-wrap:anywhere}
 #bf .bf-sec h2 {font-size:clamp(1.85rem,3vw,2.7rem);margin-bottom:20px;text-wrap:balance}
 #bf .bf-sec>p {line-height:1.78;max-width:66ch}
+#bf .bf-sec>p+p {margin-top:1em}
+#bf .bf-sec .bf-rubrique {font:430 clamp(1.45rem,2.1vw,1.96rem)/1.15 var(--serif);margin:1.25em 0 .45em;color:var(--vin);letter-spacing:-.025em}
+#bf .bf-sec .bf-liste {list-style:none;padding:0;max-width:66ch;margin:.8em 0 1.3em}
+#bf .bf-sec .bf-liste li {position:relative;padding:.56em .2em .56em 1.25em;border-bottom:1px solid var(--line);line-height:1.55}
+#bf .bf-sec .bf-liste li:before {content:"";position:absolute;left:2px;top:1.16em;width:5px;height:5px;transform:rotate(45deg);background:var(--vin)}
+#r-annonces .bl-racc[hidden],#r-annonces [hidden] {display:none!important}
+#r-annonces .bl-clear {border:none;border-bottom:1px solid var(--accent);background:none;color:var(--accent);font:580 .88rem/1.45 var(--sans);cursor:pointer;padding:9px 0;margin:0 0 14px;min-height:44px}
+#r-annonces .bl-n {text-wrap:balance}
+#bf .bf-title h1 {text-wrap:balance}
+@media(max-width:820px) {
+  #r-annonces .bi-crumb {display:none}
+  #r-annonces .page-head {padding-top:calc(var(--nav-h) + env(safe-area-inset-top,0px) + 26px)}
+  #bf .bf-crumbs {font-size:.77rem;gap:8px;align-items:center;margin-bottom:10px}
+}
 #bf .bf-sec .bf-note {line-height:1.6;color:var(--muted);font-size:.9rem}
 #bf .bf-atouts {gap:6px 20px;margin-bottom:16px}
 #bf .bf-atouts li {padding:0;border:none;color:var(--accent);font-weight:600;line-height:1.6}
