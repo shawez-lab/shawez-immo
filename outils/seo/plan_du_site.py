@@ -54,7 +54,9 @@ def construire():
         if liste:
             groupes.append((nom, liste))
     tpl = open(TPL, encoding='utf-8').read()
-    h = tpl
+    h = re.sub(r'<!-- edition-meta -->.*?<!-- /edition-meta -->\s*','',tpl,flags=re.S)
+    h = re.sub(r'(<meta (?:name|property)="(?:og:image|twitter:image)" content=")[^"]*(")',
+               lambda m: m[1]+BASE+'/assets/maison/shawez-bourgogne.jpg'+m[2],h)
     url = BASE + '/plan-du-site/'
     e = lambda x: html.escape(x, quote=True)
     h = re.sub(r'<title>.*?</title>', '<title>%s</title>' % html.escape(TITLE, quote=False), h, count=1, flags=re.S)

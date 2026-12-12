@@ -64,6 +64,7 @@ def absolu(fragment):
 
 def texte_article(s):
     corps = bloc_div(s, s.index('<div class="article">'))
+    corps = re.sub(r'<!-- partage-article -->.*?<!-- /partage-article -->', '', corps, flags=re.S)
     corps = re.sub(r'<details class="toc">.*?</details>\s*', '', corps, flags=re.S)        # sommaire
     corps = re.sub(r'<div class="btn-row".*?</div>\s*', '', corps, flags=re.S)             # boutons de fin
     corps = re.sub(r'\s(?:class|style|id|data-[a-z-]+|target|rel)="[^"]*"', '', corps)    # présentation du site
@@ -216,6 +217,9 @@ if __name__ == '__main__':
     # Les pages et le sitemap DVF précèdent la reconstruction des liens et du plan du site.
     from seo.dijon_quartiers import construire as quartiers_dijon
     quartiers_dijon()
+    # Les générateurs d’articles précèdent les portraits, les cartes et le flux.
+    import journal
+    print('Journal :', journal.tout(), 'pages mises à jour')
     os.makedirs(P('conseils'), exist_ok=True)
     x = flux()
     if not os.path.exists(P(FEED)) or open(P(FEED), encoding='utf-8').read() != x:

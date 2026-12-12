@@ -22,7 +22,6 @@ html body #hero{display:block;min-height:0;padding:0;overflow:visible;background
 .ma-vues>video{object-position:50% 46%;pointer-events:none;clip-path:inset(0 50% round 44% 44% 0 0);transition:clip-path 1.1s var(--courbe),opacity .72s,transform 1.6s var(--courbe)}
 .ma-projection .ma-vues>video{clip-path:inset(0 round 0);opacity:1;transform:none}
 .ma-projection .ma-portrait{transform:scale(1.13)}
-.ma-vues[data-plan="2"] video{object-position:center 13%;transition:object-position 1.15s ease}
 .ma-plan:empty{display:none}
 .ma-detail:has(.ma-plan:not(:empty)) span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ma-sceau{position:absolute;display:grid;place-items:center;top:76%;left:0;transform:translate(-50%,-50%);width:var(--sceau);height:var(--sceau);border-radius:50%;border:0;cursor:pointer;padding:0;background:#601d30;color:#ffebc9;box-shadow:0 4px 18px #3a1c1717;transition:background .3s,box-shadow .3s}
@@ -121,7 +120,7 @@ html body #hero h1 em{display:inline;font-family:inherit;font-weight:345;color:i
 body #r-home .shell{max-width:1460px;padding-inline:var(--gutter)}
 .ma-valeur{display:grid;grid-template-columns: .92fr 1.08fr;align-items:center;gap:clamp(44px,7.6vw,120px);padding-block:clamp(86px,9vw,150px)}
 .ma-valeur figure,.ma-galerie figure{margin:0}
-.ma-valeur figure img{display:block;width:100%;height:auto;aspect-ratio:4/4.7;object-fit:cover;object-position:69% 50%;border-radius:50% 50% 2px 2px / 44% 44% 2px 2px}
+.ma-valeur figure img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:50% 50% 2px 2px / 36% 36% 2px 2px}
 .ma-valeur figcaption{display:flex;align-items:center;gap:20px;color:var(--vin);margin:17px 0 0;font:italic 400 1.5rem/1.2 var(--serif)}
 .ma-valeur figcaption:before{content:"";height:1px;flex:1;background:var(--line);order:1}
 .ma-valeur figcaption span,.ma-galerie span{font:650 .67rem/1.5 var(--sans);text-transform:uppercase;letter-spacing:.17em;order:2}
@@ -169,11 +168,10 @@ body #r-home .acc-equipe article h3{font:425 clamp(1.7rem,2.2vw,2.3rem)/1.08 var
 #r-home .acc-titre-2 span+span{font-style:italic}
 @media(min-width:761px) and (max-width:1050px){
  .ma-valeur{gap:4.2vw;grid-template-columns:40% 1fr}
- .ma-valeur figure img{aspect-ratio:3/4.3}
  .ma-valeur .acc-adresse-ligne{flex-direction:column}
  }
 @media(max-width:760px){
- .ma-valeur{display:flex;flex-direction:column-reverse;padding-block:62px 52px}
+ .ma-valeur{display:flex;flex-direction:column;padding-block:62px 52px;gap:34px}
  .ma-valeur figure{width:85%;max-width:380px}
  .ma-haut{align-items:flex-start;flex-direction:column;gap:16px;margin-bottom:30px}
  .ma-galerie{grid-template-columns:1fr;gap:35px}
@@ -213,6 +211,7 @@ html body #hero .ma-histoire h2{color:inherit;font:350 clamp(3rem,6.1vw,6.4rem)/
 .ma-feuillets details div{padding:0 0 25px calc(15px + clamp(14px,2.1vw,42px))}
 .ma-feuillets details p{color:#f5ebdf;font:450 clamp(.98rem,1.1vw,1.17rem)/1.72 var(--sans);max-width:48ch;margin:-3px 0 10px}
 .ma-feuillets details a{display:inline-flex;gap:14px;align-items:center;min-height:44px;color:#f8d3ad;text-decoration-line:underline;text-underline-offset:6px;text-decoration-thickness:1px;font-weight:595;font-size:.95rem}
+.ma-feuillets a+a{margin-left:1.35em}
 .ma-feuillets :focus-visible{outline:2px solid #ffecd7!important;outline-offset:3px}
 .ma-planches{isolation:isolate;width:95%;position:relative;margin:0 auto 0 0;aspect-ratio:4/5.15;background:#512132}
 .ma-planches::before{content:"";position:absolute;inset:1.55vw -1.55vw -1.55vw 1.55vw;border:1px solid #f3cda982;z-index:-1}

@@ -54,6 +54,9 @@ def appliquer(s, chemin):
     if 'id="nav"' not in s and 'class="dq-header"' not in s:
         return s
     s = accorder_profil(s)
+    # Plusieurs générateurs réutilisent l'en-tête d'un article comme modèle.
+    if '/assets/journal/editions/' not in s.split('</head>', 1)[0]:
+        s = re.sub(r'<!-- edition-meta -->.*?<!-- /edition-meta -->\s*','',s,flags=re.S)
     s = s.replace('viewBox="0 0 620 720" role="img"', 'viewBox="0 0 620 720" role="group"')
     s = s.replace('/assets/og.jpg', _BASE+'shawez-bourgogne.jpg')
     s = s.replace('/assets/shawez-ali-portrait-veste-verte.webp',_BASE+'shawez-dijon-1000.webp')
@@ -73,8 +76,15 @@ def appliquer(s, chemin):
             cible = m[1] if os.path.isfile(os.path.join(dossier, 'index.html')) else '/biens-a-vendre-dijon/'
             return '<a href="' + cible + '"><figure><img src="/assets/maison/'
         s = re.sub(r'<a href="(/biens/[^"]+/)"><figure><img src="/assets/maison/', adresse, s)
-        styles.extend(('accueil','carte'))
+        styles.extend(('accueil','carte','podcast'))
         js.extend(('accueil','carte'))
+    elif chemin == 'podcast/index.html':
+        styles.append('podcast')
+    elif chemin.startswith('conseils-vendeurs/'):
+        styles.append('journal')
+        if 'id="partager"' in s:
+            styles.append('partage')
+            js.append('partage')
     elif chemin.startswith('biens/') or chemin == 'biens-a-vendre-dijon/index.html':
         styles.append('biens')
     elif chemin in ('estimer/index.html','estimation-immobiliere-dijon/index.html'):

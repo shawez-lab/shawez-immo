@@ -1,4 +1,4 @@
-/* Saint-Michel · L’affiche est une image prioritaire. Le film n’est chargé
+/* Carnet de visites · L’affiche est une image prioritaire. Le film n’est chargé
    qu’une fois le portrait affiché, ou sur demande explicite. */
 (() => {
   const cadre = document.querySelector('.ma-scene');
@@ -7,15 +7,78 @@
   const detail = cadre.querySelector('.ma-detail');
   const boutons = cadre.querySelector('.ma-pager');
   const adresses = [...document.querySelectorAll('.ma-galerie a')];
-  const entrees = ['Dijon, Saint-Michel', 'La cour de Beaune', 'Les toits de Dijon', 'Saint-Gervais-en-Vallière'];
+  const entrees = ['Carnet de visites', 'La cour de Beaune', 'Les toits de Dijon', 'Saint-Gervais-en-Vallière'];
   const salle = cadre.querySelector('.ma-vues');
   const commande = cadre.querySelector('.ma-sceau');
   const cercle = commande.querySelector('.ma-temps');
   const plan = detail.querySelector('.ma-plan');
   const reduire = matchMedia('(prefers-reduced-motion: reduce)');
   const automatique = document.documentElement.dataset.perf === 'full';
-  const mobile = matchMedia('(max-width:760px)');
-  const legende = commande.getAttribute('aria-label');
+  // Ne mémoriser que les indices de la série. Aucun identifiant de visiteur.
+  function suivant(cle, collection, groupe = i => i) {
+    function choisir(memoire) {
+      let deja = [];
+      try { deja = JSON.parse(memoire?.getItem(cle) || '[]'); } catch {}
+      if (!Array.isArray(deja) || deja.length > collection.length ||
+          new Set(deja).size !== deja.length ||
+          !deja.every(i => Number.isInteger(i) && i >= 0 && i < collection.length)) deja = [];
+      const recent = deja.slice(-3).map(groupe);
+      if (deja.length === collection.length) deja = [];
+      const restants = collection.map((_, i) => i).filter(i => !deja.includes(i));
+      // Garder les angles d'une même visite aussi espacés que possible.
+      let choix = restants;
+      while (recent.length) {
+        const autres = restants.filter(i => !recent.includes(groupe(i)));
+        if (autres.length) { choix = autres; break; }
+        recent.shift();
+      }
+      // Si les deux derniers angles d'un bien restent, intercaler le dernier autre.
+      if (restants.length === 3 && new Set(restants.map(groupe)).size === 2) {
+        choix = restants.filter(i => restants.some(j => j !== i && groupe(i) === groupe(j)));
+      }
+      const i = choix[Math.floor(Math.random() * choix.length)];
+      memoire?.setItem(cle, JSON.stringify([...deja, i]));
+      return collection[i];
+    }
+    for (const nom of ['localStorage','sessionStorage']) {
+      try { if (window[nom]) return choisir(window[nom]); } catch {}
+    }
+    return choisir();
+  }
+  // Fichier, plans de légende, durée arrondie, visite.
+  const visites = [
+    ["01", "Les salons du château", "Bourgogne", 13, "chateau"],
+    ["02", "La maison d’architecte", "Plombières-lès-Dijon", 8, "02"],
+    ["03", "La cour pavée", "Les Antiquaires à Dijon", 8, "03"],
+    ["04", "Maison Chevêche", "Pierre blonde et parquet", 12, "04"],
+    ["05", "Le parquet blond", "République, Dijon", 8, "05"],
+    ["06", "La suite avec spa", "Centre-ville de Dijon", 9, "spa"],
+    ["07", "Le séjour", "Au coin du feu", 13, "07"],
+    ["08", "L’automne", "Vue des hauteurs", 10, "08"],
+    ["09", "Les terrasses", "Au-dessus des toits", 10, "09"],
+    ["10", "La maison rénovée", "Bois et lumière", 11, "10"],
+    ["11", "L’allée du château", "Près de Beaune", 8, "chateau"],
+    ["12", "Sous la charpente", "Dijon", 9, "12"],
+    ["13", "La maison de lierre", "Beaune", 8, "13"],
+    ["14", "Le studio Marrakech", "Dijon", 9, "14"],
+    ["15", "Face à Saint-Michel", "Dijon", 9, "15"],
+    ["16", "Du piano au poêle", "La pièce à vivre", 9, "16"],
+    ["17", "Bois et anthracite", "Dijon", 11, "studio"],
+    ["18", "Le studio blanc", "Dijon", 8, "studio"],
+    ["19", "La maison en pierre", "La cour et la piscine", 12, "19"],
+    ["20", "À la nuit tombée", "La suite à Dijon", 8, "spa"]
+  ];
+  const [numero, titre, lieu, secondes] = suivant('sa.visites.1', visites, i => visites[i][4]);
+  const portrait = document.querySelector('.ma-valeur figure img');
+  if (portrait) {
+    const ref = suivant('sa.portraits.1', ['s6188','s1328','film-02','s8823','film-03','g06']);
+    portrait.src = '/assets/journal/portraits/' + ref + '.webp';
+  }
+  commande.href = '/assets/maison/films/' + numero + '.mp4';
+  commande.querySelector('[href="#ma-bas"]').textContent = 'LE FILM · ' + secondes + ' S';
+  const legende = 'Lire la visite « ' + titre + ' », ' + secondes + ' secondes, sans son';
+  commande.setAttribute('aria-label',legende);
+  commande.title = legende;
   const secours = commande.href;
   let index = 0, film, minuterie, fin, demande = 0, enAttente = false;
   let visible = false, autoPossible = automatique;
@@ -46,7 +109,7 @@
       cercle.setAttribute('stroke-dashoffset',100);
       afficher(legende,false);
     } else if (cadre.classList.contains('ma-projection')) {
-      afficher('Reprendre la visite de Saint-Michel',false);
+      afficher('Reprendre la visite « ' + titre + ' »',false);
     } else afficher(legende,false);
   }
   function preparer() {
@@ -62,10 +125,10 @@
     v.addEventListener('timeupdate', () => {
       if (!v.duration || !cadre.classList.contains('ma-projection')) return;
       cercle.setAttribute('stroke-dashoffset',100 - Math.round(v.currentTime * 1000 / v.duration) / 10);
-      const partie = v.currentTime < 4.28 ? 0 : v.currentTime < 11.68 ? 1 : 2;
+      const partie = v.currentTime < v.duration / 2 ? 0 : 1;
       if (salle.dataset.plan === String(partie)) return;
       salle.dataset.plan = String(partie);
-      plan.textContent = ['I. L’escalier','II. Le salon','III. Saint-Michel'][partie];
+      plan.textContent = partie ? lieu : titre;
       if (automatique && !reduire.matches && plan.animate) {
         plan.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:480,easing:'ease-out'});
       }
@@ -75,7 +138,7 @@
     });
     v.addEventListener('ended', () => {
       enAttente = false;
-      afficher('Revoir la visite de Saint-Michel',false);
+      afficher('Revoir la visite « ' + titre + ' »',false);
       fin = setTimeout(() => arreter(true),1700);
     });
     v.addEventListener('error', () => {
@@ -84,7 +147,7 @@
       afficher('Ouvrir la visite en vidéo',false);
     });
     salle.append(v);
-    v.src = mobile.matches || !automatique ? secours : secours.replace('-480.mp4','-720.mp4');
+    v.src = secours;
     return v;
   }
   async function lire() {
