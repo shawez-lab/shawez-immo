@@ -55,7 +55,10 @@ html body #menu li a{font:360 clamp(1.5rem,3.2vw,3.3rem)/1.07 var(--serif);lette
 #menu-close{border-radius:3px}
 #menu .m-alt{color:white;display:inline-block;margin:12px 0 0}
 body footer{border-top:1px solid #d5ccbd;color:var(--ink);background:#eee7dc}
-body footer .ft-logo{height:auto;display:block;width:min(238px,90%)}
+body footer .ft-logo{height:auto;width:min(238px,90%)}
+body footer .ft-logo.lg-ivory{display:none}
+body footer .ft-bot{padding-bottom:54px}
+body footer .ft-brand .q{font-weight:390!important}
 body footer .q{font:italic 400 1.65rem/1.16 var(--serif);letter-spacing:-.02em}
 body footer .ft-brand .q{max-width:23ch}
 html body #stickybar{background:#30151e;color:white;border:1px solid #ffffff36;border-radius:4px;box-shadow:0 4px 20px #21101929}
@@ -96,7 +99,10 @@ body :is(.rdvx-h,.rdvx-j,.rdvx-carte,.rdvx-form){border-radius:2px!important}
  #menu li a small{font-size:.72rem;max-width:52%}
  body footer .ft-logo{width:190px}
  body footer,body footer .ft{--ink:#fff9ef;--muted:#d6c5b9;--stone:#412029;--line:#ffffff39;background:#30151e;color:var(--ink)}
- body footer .ft-logo.lg-ink{content:url(shawez-ivoire.svg)}
+ body footer .ft-logo.lg-ink{display:none!important}
+ body footer .ft-logo.lg-ivory{display:block!important}
+ body footer #motion-toggle{margin-bottom:20px;border-color:#fff8;color:#fff9ef}
+ body footer #motion-toggle[aria-pressed=true]{color:#30151e;background:#fff9ef;border-color:#fff9ef}
 }
 @media(max-width:365px){html body #nav .brand{width:137px}html body #nav .nav-cta{gap:13px}}
 @media(prefers-reduced-motion:reduce){html:root{scroll-behavior:auto}body *,body *::before,body *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
