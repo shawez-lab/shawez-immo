@@ -15121,6 +15121,12 @@
      "url": "https://maps.google.com/maps?cid=18403966589051072643",
      "date": "2026-12-01",
      "heure": "13:30"
+    },
+    "youtube": {
+     "uuid": "https://youtube.com/shorts/dle_nZsYGZQ",
+     "url": "",
+     "date": "2026-12-13",
+     "heure": "12:00"
     }
    },
    "url": "https://www.instagram.com/reel/DgiaTiMkuCV/",
@@ -17238,7 +17244,21 @@
    "instagram": true,
    "uuid": "-6241740269792377020",
    "publication_instagram": "2026-12-15T15:00",
-   "note": "Fabriqué le 11/12 07h35 : vidéo entière (34,7 s), Shawez à la cuisine dès la première image, consigne du Chef d'orchestre (loft-sauna en originale seulement). Musique Dedication (LAVLO), 56 s. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire). File Instagram pleine jusqu'au 14/12 (4/jour) : programmé le 15/12. Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier."
+   "note": "Fabriqué le 11/12 07h35 : vidéo entière (34,7 s), Shawez à la cuisine dès la première image, consigne du Chef d'orchestre (loft-sauna en originale seulement). Musique Dedication (LAVLO), 56 s. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire). File Instagram pleine jusqu'au 14/12 (4/jour) : programmé le 15/12. Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier.",
+   "diffusions": {
+    "tiktok": {
+     "uuid": "tiktokstudio-programme-12/12-18h40-son-Babydoll-Jamie-Miller",
+     "url": "",
+     "date": "2026-12-12",
+     "heure": "18:40"
+    },
+    "youtube": {
+     "uuid": "https://youtube.com/shorts/foZ84NL9uf8",
+     "url": "",
+     "date": "2026-12-12",
+     "heure": "19:15"
+    }
+   }
   },
   {
    "id": "TR-1112-studio-marrakech-fort-chambre",
