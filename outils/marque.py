@@ -103,6 +103,9 @@ def appliquer(s, chemin=''):
             from .maison import appliquer as habiller
         else:
             from maison import appliquer as habiller
+        # couleurs d'origine des générateurs (ex. #E3B341 de build_biens.py) converties d'abord, puis teintées par maison.py :
+        # sans ça, une fiche /biens/ reconstruite par la synchronisation sortait dans l'ancienne palette (12/12/2026)
+        s = _STYLE.sub(lambda m: m.group(1) + couleurs(m.group(2)) + m.group(3), s)
         return habiller(s, chemin)
     s = _BLOC.sub('', s)
     s = _STYLE.sub(lambda m: m.group(1) + couleurs(m.group(2)) + m.group(3), s)

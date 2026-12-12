@@ -725,6 +725,13 @@ if __name__ == '__main__':
     sitemap(etat)
     # fiches /biens/…, page des biens, liens du site : outils/biens/build_biens.py (remplace l'ancienne page qui renvoyait à l'agence)
     sys.path.insert(0, os.path.join(ROOT, 'outils', 'biens'))
+    # vidéo des nouveaux biens (règle de Shawez du 12/12/2026) : la vidéo YouTube qui donne le prix du jour est posée
+    # sur la fiche avant sa construction ; sans réseau, rien ne change (outils/biens/videos_auto.py)
+    try:
+        import videos_auto
+        videos_auto.main(etat=etat)
+    except Exception as e:
+        print('videos_auto en échec (%s) : fiches construites sans nouveau rattachement' % e)
     import build_biens
     build_biens.construire(etat)
     sys.path.insert(0, os.path.join(ROOT, 'outils', 'seo'))

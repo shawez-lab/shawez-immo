@@ -130,9 +130,14 @@ def master_hd(ref, source, debut=0, duree=0, haut=0):
 
 
 def webm(mp4, dst):
-    """Copie WebM (VP9 + Opus) de la vidéo déjà découpée : lue par les navigateurs qui n'ont pas le H.264."""
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', mp4, '-c:v', 'libvpx-vp9', '-b:v', '0', '-crf', '36', '-deadline', 'good',
-                    '-cpu-used', '4', '-row-mt', '1', '-pix_fmt', 'yuv420p', '-c:a', 'libopus', '-b:a', '64k', dst], check=True)
+    """Copie WebM (VP9 + Opus) de la vidéo déjà découpée : lue par les navigateurs qui n'ont pas le H.264.
+    Même plafond que la version MP4 (LIMITE) : Cloudflare Pages refuse tout fichier de plus de 25 Mio, et un WebM
+    de 32 Mo (réf. 527, 85 s, 12/12/2026) aurait bloqué la mise en ligne de tout le site."""
+    for crf in (36, 40, 44, 48):
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', mp4, '-c:v', 'libvpx-vp9', '-b:v', '0', '-crf', str(crf), '-deadline', 'good',
+                        '-cpu-used', '4', '-row-mt', '1', '-pix_fmt', 'yuv420p', '-c:a', 'libopus', '-b:a', '64k', dst], check=True)
+        if os.path.getsize(dst) <= LIMITE:
+            break
 
 
 def encoder_bien(ref, source, debut=0, duree=0, haut=0, texte='', extra=None):

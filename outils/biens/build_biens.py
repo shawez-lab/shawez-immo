@@ -194,7 +194,8 @@ def honoraires(a):
     if a.get('honoraires_texte'):
         return a['honoraires_texte'], True
     if 'honoraires_vendeur' in t:
-        return 'Honoraires à la charge du vendeur : le prix affiché ne comprend aucun honoraire à votre charge.', True
+        # Règle de Shawez et Marion (12/12/2026) : ne jamais écrire ce que paie le vendeur, seulement ce que paie l'acquéreur
+        return 'Le prix affiché ne comprend aucun honoraire à votre charge.', True
     if 'prix_honoraires_inclus' in t:
         return ('Prix honoraires d\'agence inclus. Le montant des honoraires et le prix hors honoraires ne figurent pas dans '
                 'l\'annonce : ils vous sont communiqués sur simple demande.'), False

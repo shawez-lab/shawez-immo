@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
+    <loc>https://shawez-immo.com/biens/403-terrain-a-batir-arceau/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://shawez-immo.com/assets/biens/403/video-poster.jpg</video:thumbnail_loc>
+      <video:title>Visite en vidéo : Terrain à bâtir 375 m² à Arceau</video:title>
+      <video:description>Visite en vidéo : Terrain à bâtir 375 m² à Arceau</video:description>
+      <video:content_loc>https://shawez-immo.com/assets/biens/403/video.mp4</video:content_loc>
+      <video:duration>12</video:duration>
+      <video:publication_date>2026-09-28</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://shawez-immo.com/biens/438-chateau-saint-gervais-en-valliere/</loc>
     <video:video>
       <video:thumbnail_loc>https://shawez-immo.com/assets/biens/438/video-poster.jpg</video:thumbnail_loc>
@@ -42,6 +53,17 @@
       <video:content_loc>https://shawez-immo.com/assets/biens/461BALI/video.mp4</video:content_loc>
       <video:duration>40</video:duration>
       <video:publication_date>2026-09-28</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://shawez-immo.com/biens/469-maison-neuilly-crimolois/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://shawez-immo.com/assets/biens/Mandat/video-poster.jpg</video:thumbnail_loc>
+      <video:title>Visite en vidéo : Maison 5 pièces, 90 m² à Neuilly-Crimolois</video:title>
+      <video:description>Visite en vidéo : Maison 5 pièces, 90 m² à Neuilly-Crimolois</video:description>
+      <video:content_loc>https://shawez-immo.com/assets/biens/Mandat/video.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-11-06</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -97,6 +119,28 @@
       <video:content_loc>https://shawez-immo.com/assets/biens/520/video.mp4</video:content_loc>
       <video:duration>33</video:duration>
       <video:publication_date>2026-10-14</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://shawez-immo.com/biens/525-maison-neuilly-crimolois/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://shawez-immo.com/assets/biens/525/video-poster.jpg</video:thumbnail_loc>
+      <video:title>Visite en vidéo : Maison 9 pièces, 149 m² à Neuilly-Crimolois</video:title>
+      <video:description>Visite en vidéo : Maison 9 pièces, 149 m² à Neuilly-Crimolois</video:description>
+      <video:content_loc>https://shawez-immo.com/assets/biens/525/video.mp4</video:content_loc>
+      <video:duration>47</video:duration>
+      <video:publication_date>2026-10-23</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://shawez-immo.com/biens/527-immeuble-beaune/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://shawez-immo.com/assets/biens/527/video-poster.jpg</video:thumbnail_loc>
+      <video:title>Visite en vidéo : Immeuble 360 m² à Beaune</video:title>
+      <video:description>Visite en vidéo : Immeuble 360 m² à Beaune</video:description>
+      <video:content_loc>https://shawez-immo.com/assets/biens/527/video.mp4</video:content_loc>
+      <video:duration>84</video:duration>
+      <video:publication_date>2026-10-23</video:publication_date>
     </video:video>
   </url>
   <url>

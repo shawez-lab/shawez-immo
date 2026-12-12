@@ -211,6 +211,16 @@ Décision de Shawez : la vidéo de chaque fiche vient de YouTube (vidéos « non
 
 Le lecteur intégré est chargé après l'affichage de la page (photos et texte d'abord). Le site n'a pas de bandeau cookies ; YouTube passe par le domaine sans cookies. Domaines autorisés dans `_headers` (bloc `/biens/*`). Une même vidéo pour deux références : `video_de` (ex. `PREF` → `415`) vaut aussi pour YouTube et Instagram.
 
+### Règle « une vidéo pour chaque bien » (Shawez, 12/12/2026, pour toujours)
+
+Chaque bien du site (maison, appartement, terrain, fonds de commerce…) qui a une vidéo l'affiche dans sa fiche, comme la réf. 441. Un bien sans vidéo reste tel quel.
+
+- **Automatique** : à chaque synchronisation, `outils/biens/videos_auto.py` lit le flux public de la chaîne YouTube @gravelinimmo (15 dernières vidéos) et pose sur la fiche d'un bien actif encore sans vidéo la vidéo dont le titre ou la description donne **son prix du jour, à l'euro près** (prix porté par un seul bien actif, une seule vidéo, publiée au plus 60 jours avant l'arrivée du bien). Résultat dans `outils/biens/youtube.json` (`_auto` garde l'historique). Une vidéo qui donne un ancien prix n'est jamais posée seule.
+- **Rapport** : `de-claude/videos-biens.md` liste les biens actifs encore sans vidéo et les cas à regarder (prix partagé par plusieurs biens, plusieurs vidéos).
+- **À la main** pour le reste (Reel Instagram, fichier du Drive ou du Mac, vidéo YouTube avec un ancien prix à recadrer) : `video.py` (fichier hébergé, recadrer le bandeau d'un ancien prix avec `--recadrer-haut`), `youtube.json`, ou `video_de` quand deux références sont le même bien (ex. 469 → `Mandat`).
+- Ne servent jamais de vidéo de fiche : les diaporamas de photos (`diaporama.json`), les vidéos de conseils sans le bien, une vidéo où un ancien prix ou une adresse reste lisible.
+- Le WebM et le MP4 d'une fiche restent sous 19 Mo (Cloudflare Pages refuse tout fichier de plus de 25 Mio).
+
 ### Biens hors Hektor : `outils/biens/manuels.json`
 
 Un bien dont le mandat est signé mais qui n'est pas encore dans `annonces.json` (ex. réf. 519, T4 des Bourroches) se décrit dans `outils/biens/manuels.json`, au format d'une annonce. Champs propres : `mandat` (numéro, date de signature, id du PDF dans le Drive ; **sans date de signature, l'entrée n'est pas publiée**), `secteur` (le quartier, jamais l'adresse), `atouts` (liste). Photos : `sync_photos.py <ref> --drive <dossier> …` (photos du Drive dans l'ordre des noms ; écarter portraits et documents avant). Dès que la même référence arrive dans `annonces.json`, l'annonce Hektor remplace l'entrée manuelle (même adresse de fiche). La référence affichée est le numéro de mandat, jamais un nom de rue ou de vendeur.

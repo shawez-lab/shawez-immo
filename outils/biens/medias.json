@@ -20,6 +20,28 @@
     "dossier": "1Z7DhT4G4Kdw5JHdw2YbCrHjLhX2koxTT",
     "note": "dossier créé le 18/10/2026 ; photos demandées à Sofia (File Mails, 19/10)",
     "photos_hd": []
+   },
+   "video": {
+    "duree": 12.6,
+    "extrait": {
+     "debut": 0,
+     "duree": 0,
+     "recadrer_haut": 0
+    },
+    "fichier": "video.mp4",
+    "hauteur": 1280,
+    "largeur": 720,
+    "master": {
+     "fichier": "video-hd.mp4",
+     "hauteur": 1920,
+     "largeur": 1080,
+     "octets": 1867147
+    },
+    "octets": 1265240,
+    "poster": "video-poster.webp",
+    "poster_jpg": "video-poster.jpg",
+    "source": "Vidéo du lotissement déjà dans le dépôt (assets/biens/403/video.mp4), textes conformes à l'annonce",
+    "webm": "video.webm"
    }
   },
   "415": {
@@ -201,6 +223,9 @@
     "note": "dossier créé le 18/10/2026 ; photos demandées à Sofia (File Mails, 19/10)",
     "photos_hd": []
    }
+  },
+  "469": {
+   "video_de": "Mandat"
   },
   "474": {
    "drive": {
@@ -549,6 +574,54 @@
     "poster_jpg": "video-poster.jpg",
     "reel": "Del2B4OtNOJ",
     "source": "instagram:Del2B4OtNOJ",
+    "webm": "video.webm"
+   }
+  },
+  "525": {
+   "video": {
+    "duree": 47.4,
+    "extrait": {
+     "debut": 0,
+     "duree": 0,
+     "recadrer_haut": 0.28
+    },
+    "fichier": "video.mp4",
+    "hauteur": 922,
+    "largeur": 720,
+    "master": {
+     "fichier": "video-hd.mp4",
+     "hauteur": 1920,
+     "largeur": 1080,
+     "octets": 18967543
+    },
+    "octets": 14955966,
+    "poster": "video-poster.webp",
+    "poster_jpg": "video-poster.jpg",
+    "source": "Master du dépôt (Reel course Neuilly), bandeau de l'ancien prix 450 000 € retiré",
+    "webm": "video.webm"
+   }
+  },
+  "527": {
+   "video": {
+    "duree": 84.8,
+    "extrait": {
+     "debut": 0,
+     "duree": 0,
+     "recadrer_haut": 0
+    },
+    "fichier": "video.mp4",
+    "hauteur": 1280,
+    "largeur": 720,
+    "master": {
+     "fichier": "video-hd.mp4",
+     "hauteur": 1920,
+     "largeur": 1080,
+     "octets": 23211099
+    },
+    "octets": 14823770,
+    "poster": "video-poster.webp",
+    "poster_jpg": "video-poster.jpg",
+    "source": "Master du dépôt (Reel course Beaune Dew_FiqtKYj), prix à l'écran = prix du jour",
     "webm": "video.webm"
    }
   },
