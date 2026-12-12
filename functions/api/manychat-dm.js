@@ -533,6 +533,16 @@ async function memoriserStop(env, contact, compte, motif) {
 
 const jourParis = () => new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris' }).format(new Date());
 
+// Rappel d'abonnement doux (choix de Shawez le 12/12/2026 : jamais bloquant). Une seule fois par contact,
+// seulement sur le premier message envoyé après un commentaire public (pas en DM, story ni WhatsApp).
+const RAPPEL_ABO = "Et si mes visites vous plaisent, abonnez-vous à @shawez_immo, j'en publie très souvent.";
+const RAPPEL_ABO_EN = 'And if you enjoy my tours, follow @shawez_immo, I post new ones very often.';
+export function avecRappelAbo(texte, fil, { commentairePublic = false, en = false } = {}) {
+  if (!commentairePublic || !texte) return texte;
+  if ((fil || []).some(m => m.sens === 'out' && /@shawez_immo/i.test(String(m.texte || '')))) return texte;
+  return `${texte}\n${en ? RAPPEL_ABO_EN : RAPPEL_ABO}`;
+}
+
 function blocManyChat(texte, bien, avecBoutons = true, wa = false, en = false) {
   if (wa) {
     // WhatsApp : texte seul ; quand un bien est en jeu, la fiche est ajoutée en dernière ligne (WhatsApp en montre l'aperçu)
@@ -751,7 +761,7 @@ export async function onRequest({ request, env }) {
     if(reelEntree){
       let bien=await trouverBien(env,request,reelEntree.url);
       if(!bien&&reelEntree.mot_cle)bien=await trouverBien(env,request,'mot:'+sansAccents(reelEntree.mot_cle));
-      const texte=messageEntreeReel(prenom,{bien:!!bien,estimation:/^estimation$/i.test(reelEntree.mot_cle||'')});
+      const texte=avecRappelAbo(messageEntreeReel(prenom,{bien:!!bien,estimation:/^estimation$/i.test(reelEntree.mot_cle||'')}),fil,{commentairePublic:!testEntree});
       if (!await reserverSortie()) return sansMessage('doublon');
       if(!testEntree)await ecritureDm('ecriture_journal',()=>base.prepare('INSERT OR IGNORE INTO dm_instagram VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)').bind(evenement,contact,compte,mediaNatif,bien?.ref||'',jour,'reel_identifie',0,0,0,new Date().toISOString()).run());
       if(!testEntree)await noter('out',texte,bien?reelEntree.url:'');
@@ -906,6 +916,8 @@ export async function onRequest({ request, env }) {
     const anglais = source !== 'whatsapp' && enAnglais(texte);
     if (origine === 'claude' && !fil.some(m => m.sens === 'out' && (String(m.texte || '').includes(MENTION_IA) || String(m.texte || '').includes(MENTION_IA_EN))))
       texte = `${texte}\n${anglais ? MENTION_IA_EN : MENTION_IA}`;
+    const commentairePublic = !(source === 'dm' || source === 'whatsapp' || /^story/i.test(source || '') || /^(story|dm|wa)/i.test(post || ''));
+    texte = avecRappelAbo(texte, fil, { commentairePublic, en: anglais });
 
     if (!await reserverSortie()) return sansMessage('doublon');
     if (base) {
