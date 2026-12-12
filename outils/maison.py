@@ -1,6 +1,9 @@
 """Identité de Shawez Ali sur les pages publiques. Dernière passe de construction."""
 import re
 import os
+import hashlib
+from functools import lru_cache
+from pathlib import Path
 
 if __package__:
     from .profil import appliquer as accorder_profil
@@ -8,6 +11,15 @@ else:
     from profil import appliquer as accorder_profil
 
 _BASE = '/assets/maison/'
+_DOSSIER = Path(__file__).resolve().parents[1] / 'assets' / 'maison'
+
+
+@lru_cache(maxsize=None)
+def ressource(fichier):
+    """Les ressources statiques sont conservées sept jours par le CDN."""
+    empreinte = hashlib.sha256((_DOSSIER / fichier).read_bytes()).hexdigest()[:12]
+    return _BASE + fichier + '?v=' + empreinte
+
 _COULEURS = {
     '0E1A4F':'251E1A','2C3766':'453A32','566089':'685C54','4B5680':'56483F','7882A6':'71655B',
     'F5F7FC':'FAF7F1','E8EDF8':'F1EBE0','DAE2F2':'DAD1C4','EDF1F9':'F2EDE4','16235F':'3F2029',
@@ -71,9 +83,9 @@ def appliquer(s, chemin):
     for police in ('newsreader','manrope'):
         bloc.append(f'<link rel="preload" href="{_BASE}{police}.woff2" as="font" type="font/woff2" crossorigin>')
     for style in styles:
-        bloc.append(f'<link rel="stylesheet" href="{_BASE}{style}.css">')
+        bloc.append('<link rel="stylesheet" href="' + ressource(style + '.css') + '">')
     for script in js:
-        bloc.append(f'<script defer src="{_BASE}{script}.js"></script>')
+        bloc.append('<script defer src="' + ressource(script + '.js') + '"></script>')
     bloc.append('<!-- /maison-bourgogne -->')
     if '--font-display' in s:
         bloc.append('<style id="marque-v1">:root{color-scheme:light;--font-serif:Newsreader,Georgia,serif;--font-text:Manrope,Arial,sans-serif;--font-display:var(--font-text);--font-note:var(--font-text)}</style>')
