@@ -178,12 +178,20 @@ def patch_provenance(s, f=''):
 
 def patch_chat(s, f=''):
     """Bulle seule : aucune modification des mesures, du RSS, des liens ni des pages métier."""
+    # Les navigateurs conservent les scripts sept jours. Invalider le cache
+    # des deux entrées du parcours vendeur quand la bulle mobile change.
+    versionne = re.compile(r'<script src="/assets/chat/chat\.js\?v=[0-9a-f]+" defer></script>')
+    s = versionne.sub(CHAT, s)
     if f.startswith(PRIVEES):
         s = s.replace(CHAT + '\n', '').replace(CHAT, '')
     elif CHAT not in s:
         i = s.rfind('</body>')
         if i >= 0:
             s = s[:i] + CHAT + '\n' + s[i:]
+    if f in ('index.html', 'estimation-immobiliere-dijon/index.html') and CHAT in s:
+        import hashlib
+        version = hashlib.sha256(Path(P('assets', 'chat', 'chat.js')).read_bytes()).hexdigest()[:12]
+        s = s.replace(CHAT, CHAT.replace('chat.js', 'chat.js?v=' + version))
     return s
 
 if __name__ == '__main__':
