@@ -16109,7 +16109,21 @@
     "instagram": "moyen"
    },
    "vues_total": 305,
-   "verdict": "moyen"
+   "verdict": "moyen",
+   "diffusions": {
+    "tiktok": {
+     "uuid": "tiktokstudio-programme-12/12-19h30-son-Flower-In-A-Hurricane",
+     "url": "",
+     "date": "2026-12-12",
+     "heure": "19:30"
+    },
+    "youtube": {
+     "uuid": "https://youtube.com/shorts/zzwzZe597fc",
+     "url": "",
+     "date": "2026-12-12",
+     "heure": "19:45"
+    }
+   }
   },
   {
    "id": "TR-0312-studio-marrakech-duel",
@@ -17244,7 +17258,21 @@
    "publication_instagram": "2026-12-15T18:30",
    "debut": 17,
    "fin": 34,
-   "note": "Fabriqué le 11/12 19h35 : nouvelle coupe 17-34 s (17 s), ouverture sur Shawez dans la chambre, puis banquette devant la fenêtre et Shawez au mur marocain, autre entrée que les forts précédents (consigne du Chef d'orchestre : studio-marrakech fort d'abord). Musique Get Up Funk (bbox), 161 s. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire). Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier."
+   "note": "Fabriqué le 11/12 19h35 : nouvelle coupe 17-34 s (17 s), ouverture sur Shawez dans la chambre, puis banquette devant la fenêtre et Shawez au mur marocain, autre entrée que les forts précédents (consigne du Chef d'orchestre : studio-marrakech fort d'abord). Musique Get Up Funk (bbox), 161 s. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire). Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier.",
+   "diffusions": {
+    "tiktok": {
+     "uuid": "tiktokstudio-programme-12/12-12h00-son-Stop-The-Wedding",
+     "url": "",
+     "date": "2026-12-12",
+     "heure": "12:00"
+    },
+    "youtube": {
+     "uuid": "https://youtube.com/shorts/-3lQQkKYTsk",
+     "url": "",
+     "date": "2026-12-12",
+     "heure": "18:00"
+    }
+   }
   },
   {
    "id": "TR-1112-chateau-visite-originale-1612",
