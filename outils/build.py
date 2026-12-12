@@ -133,7 +133,7 @@ def flux():
 
 def pages():
     return [f for f in subprocess.check_output(['git', 'ls-files', '*.html'], cwd=ROOT).decode().split()
-            if not f.startswith(('de-claude/', 'cahier', 'outils/'))]
+            if not f.startswith(('de-claude/', 'cahier', 'outils/')) and os.path.isfile(os.path.join(ROOT, f))]
 
 def patch(s, f=''):
     if f.startswith(PRIVEES):

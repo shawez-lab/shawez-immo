@@ -23,13 +23,13 @@ def appliquer(s, chemin, root):
     bloc = DEBUT + '''<section class="shell sec-m" id="estimation-secteurs" aria-labelledby="estimation-secteurs-titre" style="padding-block:clamp(32px,5vw,64px);">
 <p class="label">Votre estimation, avec Shawez</p>
 <h2 class="display d-l" id="estimation-secteurs-titre" style="margin:14px 0 18px;">Où se trouve <em>votre bien ?</em></h2>
-<p style="max-width:58ch;">Dijon, sa métropole, le nord du département, la Côte de Nuits ou Beaune : indiquez votre commune pour demander une estimation offerte et sans engagement.</p>
+<p style="max-width:58ch;">Je me déplace dans toute la Bourgogne. Vous pouvez choisir une commune de Côte-d’Or ici ou préciser une autre commune à l’étape suivante.</p>
 <form action="/estimation-immobiliere-dijon/#formulaire" method="get" style="display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:20px 0;">
 <div class="field" style="flex:1 1 230px;max-width:420px;margin:0;"><label for="estimation-commune">La commune de votre bien</label><select id="estimation-commune" name="commune"><option value="">Choisir une commune</option>''' + options + '''</select></div>
 <input type="hidden" name="origine" value="/">
 <button type="submit" class="btn btn-primary">Demander mon estimation <span aria-hidden="true">→</span></button>
 </form>
-<p style="font-size:.92rem;max-width:64ch;">Votre commune n'est pas dans la liste ? Vous pouvez la préciser dans le formulaire. Pour les secteurs plus éloignés, nous convenons ensemble des modalités d'accompagnement.</p>
+<p style="font-size:.92rem;max-width:64ch;">Pour un bien en Saône-et-Loire, dans l’Yonne ou dans la Nièvre, passez directement au <a class="link" href="/estimation-immobiliere-dijon/#formulaire">formulaire d’estimation</a>.</p>
 <p><a class="link" href="/prix-immobilier-cote-d-or/">Consulter les prix et les ventes par commune</a> · <a class="link" href="/secteurs-dijon-nuits-saint-georges-beaune/">Voir mes secteurs d'intervention</a></p>
 </section>''' + FIN
     if DEBUT in s:

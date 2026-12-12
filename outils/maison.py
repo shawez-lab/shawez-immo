@@ -1,0 +1,80 @@
+"""Identité de Shawez Ali sur les pages publiques. Dernière passe de construction."""
+import re
+import os
+
+if __package__:
+    from .profil import appliquer as accorder_profil
+else:
+    from profil import appliquer as accorder_profil
+
+_BASE = '/assets/maison/'
+_COULEURS = {
+    '0E1A4F':'251E1A','2C3766':'453A32','566089':'685C54','4B5680':'56483F','7882A6':'71655B',
+    'F5F7FC':'FAF7F1','E8EDF8':'F1EBE0','DAE2F2':'DAD1C4','EDF1F9':'F2EDE4','16235F':'3F2029',
+    '212F73':'4F2834','0A133D':'211019','1C54CA':'641E32','2B6BE6':'79293F','8EC5FF':'EBCEAA',
+    'DCE4FA':'FAEEDF','C3CDE8':'E4D9C9','CBD5EE':'E7DBCC','B3BFE8':'D9CCBD','7F8CC2':'C0AF9F',
+    'DCE6FF':'FFEDDC','D6E8FF':'F9E5D1','EDF1FF':'FFF6EB'
+}
+_RGB = {'14,26,79':'42,29,25','142,197,255':'235,206,170','43,107,230':'100,30,50','245,247,252':'250,247,241','22,35,95':'48,21,30'}
+_ANC = re.compile(r'<!-- maison-bourgogne -->.*?<!-- /maison-bourgogne -->\n?', re.S)
+_ANCHOR = re.compile(r'<link rel="preload" href="/assets/(?:fonts|maison)/[^"]+\.woff2"[^>]*>\n?')
+_MARQUE = re.compile(r'<style id="marque-v1">.*?</style>\n?',re.S)
+_IMAGE = re.compile(r'(<img\b[^>]*?src=")/assets/logo-(horiz(?:-tag)?|full|mono)-(ink|ivory)\.webp("[^>]*>)')
+_STYLE = re.compile(r'(<style\b[^>]*>)(.*?)(</style>)',re.S)
+_TEINTE = re.compile(r'#([0-9A-Fa-f]{6})\b|(?<=\()(14,26,79|142,197,255|43,107,230|245,247,252|22,35,95)(?=[,)])')
+
+
+def teinter(s):
+    return _TEINTE.sub(lambda m: '#' + _COULEURS.get(m[1].upper(), m[1]) if m[1] else _RGB[m[2]], s)
+
+
+def _dessin(m):
+    if m[2]=='mono':
+        return m[1]+_BASE+'icone.svg'+m[4]
+    nom = 'ivoire' if m[3]=='ivory' else 'encre'
+    apres = re.sub('width="[0-9]+" height="[0-9]+"','width="573" height="118"',m[4])
+    return m[1]+_BASE+'shawez-'+nom+'.svg'+apres
+
+
+def appliquer(s, chemin):
+    if '</head>' not in s or chemin.startswith(('admin/', 'de-claude/', 'outils/', 'estimation-en-ligne/', 'biens-a-vendre/')):
+        return s
+    if 'id="nav"' not in s and 'class="dq-header"' not in s:
+        return s
+    s = accorder_profil(s)
+    s = s.replace('viewBox="0 0 620 720" role="img"', 'viewBox="0 0 620 720" role="group"')
+    s = s.replace('/assets/og.jpg', _BASE+'shawez-bourgogne.jpg')
+    s = s.replace('/assets/shawez-ali-portrait-veste-verte.webp',_BASE+'shawez-dijon-1000.webp')
+    s = s.replace('/assets/logo-full-ink.webp',_BASE+'shawez-encre.svg')
+    s = s.replace('property="og:site_name" content="Shawez Ali — Immobilier, Dijon"', 'property="og:site_name" content="Shawez Ali — Agent immobilier à Dijon et en Bourgogne"')
+    s = _ANC.sub('',s)
+    s = _ANCHOR.sub('',_MARQUE.sub('',s))
+    s = _STYLE.sub(lambda m:m[1]+teinter(m[2])+m[3],s)
+    s = _IMAGE.sub(_dessin, s)
+    s = re.sub(r'(<meta name="theme-color" content=")[^"]+',r'\1#FAF7F1',s)
+    styles = ['identite']
+    js = []
+    if chemin == 'index.html':
+        # La synchronisation quotidienne retire les fiches sorties du catalogue.
+        def adresse(m):
+            dossier = os.path.join(os.path.dirname(__file__), '..', m[1].lstrip('/'))
+            cible = m[1] if os.path.isfile(os.path.join(dossier, 'index.html')) else '/biens-a-vendre-dijon/'
+            return '<a href="' + cible + '"><figure><img src="/assets/maison/'
+        s = re.sub(r'<a href="(/biens/[^"]+/)"><figure><img src="/assets/maison/', adresse, s)
+        styles.extend(('accueil','carte'))
+        js.extend(('accueil','carte'))
+    elif chemin.startswith('biens/') or chemin == 'biens-a-vendre-dijon/index.html':
+        styles.append('biens')
+    elif chemin in ('estimer/index.html','estimation-immobiliere-dijon/index.html'):
+        styles.append('estimation')
+    bloc=['<!-- maison-bourgogne -->','<link rel="icon" type="image/svg+xml" href="'+_BASE+'icone.svg">']
+    for police in ('newsreader','manrope'):
+        bloc.append(f'<link rel="preload" href="{_BASE}{police}.woff2" as="font" type="font/woff2" crossorigin>')
+    for style in styles:
+        bloc.append(f'<link rel="stylesheet" href="{_BASE}{style}.css">')
+    for script in js:
+        bloc.append(f'<script defer src="{_BASE}{script}.js"></script>')
+    bloc.append('<!-- /maison-bourgogne -->')
+    if '--font-display' in s:
+        bloc.append('<style id="marque-v1">:root{color-scheme:light;--font-serif:Newsreader,Georgia,serif;--font-text:Manrope,Arial,sans-serif;--font-display:var(--font-text);--font-note:var(--font-text)}</style>')
+    return s.replace('</head>','\n'.join(bloc)+'\n</head>',1)

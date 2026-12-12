@@ -210,6 +210,7 @@ def description(a):
     d = re.sub(r'\s+', ' ', a.get('description_expurgee') or '').strip()
     d = re.sub(r'\s\d+(?:\.\d+){2,}\b', '', d)           # codes internes (« 2.16.1.2 »)
     d = re.sub(r'\s+([.,])(?=\s|$)', r'\1', d)            # « accueillante . Un » → « accueillante. Un »
+    d = d.replace('Appartement de charme – Vue exceptionnelle sur l Situé au 1er', 'Situé au 1er')
     if not d:
         return []
     phrases = re.split(r'(?<=[.!?])\s+(?=[A-ZÀÂÉÈÊÎÔÛÇ0-9])', d)
@@ -331,7 +332,9 @@ def page_html(base, *, route, titre_page, desc, canonical, image, main, graph, c
 def ecrire(chemin, s):
     sys.path.insert(0, P('outils', 'seo'))
     from search_reponses import balisage
-    s = balisage(s)
+    sys.path.insert(0, P('outils'))
+    from maison import appliquer
+    s = appliquer(balisage(s), os.path.relpath(chemin, P()).replace(os.sep, '/'))
     os.makedirs(os.path.dirname(chemin), exist_ok=True)
     with open(chemin, 'w', encoding='utf-8') as o:
         o.write(s)
@@ -1143,7 +1146,7 @@ def raccourcis(liste):
     dijon = sum(par_type.values())
     if not dijon:
         return ''
-    accord = {'Appartement': 'Appartements', 'Studio': 'Studios', 'Maison': 'Maisons', 'Duplex': 'Duplex',
+    accord = {'Bureaux': 'Bureaux', 'Appartement': 'Appartements', 'Studio': 'Studios', 'Maison': 'Maisons', 'Duplex': 'Duplex',
               'Immeuble': 'Immeubles', 'Loft': 'Lofts', 'Propriete': 'Proprietes', 'Propriété': 'Propriétés',
               'Château': 'Châteaux', 'Terrain': 'Terrains', 'Terrain à bâtir': 'Terrains à bâtir', 'Viager': 'Viagers'}
     liens = ['<li><a href="/biens-a-vendre-dijon/?commune=Dijon"><b>Tout Dijon</b> <i>%d</i></a></li>' % dijon]
@@ -1160,7 +1163,7 @@ def raccourcis(liste):
                      % (urllib.parse.quote(c), E(c), n))
     gros = [(accord.get(t, t + 's').lower(), n) for t, n in sorted(par_type.items(), key=lambda x: -x[1]) if n >= 2]
     detail = (', dont ' + ' et '.join('%d %s' % (n, nom) for nom, n in gros[:2])) if gros else ''
-    phrase = ('%d bien%s à vendre à Dijon (21000) aujourd\'hui%s. Les autres sont dans les communes autour.'
+    phrase = ('%d bien%s à vendre à Dijon (21000) aujourd\'hui%s. Retrouvez aussi mes biens dans le reste de la Bourgogne.'
               % (dijon, 's' if dijon > 1 else '', detail))
     return ('    <nav class="bl-racc" aria-label="Raccourcis"><p>%s</p><ul>%s</ul></nav>\n'
             % (phrase, ''.join(liens)))
@@ -1178,8 +1181,8 @@ def page_liste(base, liste, vendus, medias):
     cartes = ''.join(li(a, ph, len(liste) - i) for i, (a, ph) in enumerate(liste))
     main = ('<section class="route" data-route="/biens-a-vendre-dijon" id="r-annonces">\n'
             '  <div class="page-head shell"><ol class="bi-crumb"><li><a href="/">Accueil</a></li><li aria-current="page">Biens à vendre</li></ol>'
-            '<p class="label">Biens à vendre</p><h1 class="display d-xl" style="margin-top:14px;">Biens à vendre à Dijon <em>et alentours.</em></h1>'
-            '<p class="lede">Chaque bien en photos et, quand elle existe, en vidéo. Je vous les fais visiter. Mis à jour chaque matin.</p></div>\n'
+            '<p class="label">Biens à vendre</p><h1 class="display d-xl" style="margin-top:14px;">Biens à vendre <em>en Bourgogne.</em></h1>'
+            '<p class="lede">De Dijon à la vallée de la Saône, choisissez une commune ou un type de bien pour commencer la visite.</p></div>\n'
             '  <div class="shell" style="padding-bottom:clamp(72px,10vw,136px);">\n'
             '    <form class="bl-bar" onsubmit="return false" aria-label="Filtrer les biens">'
             '<label>Type<select id="bl-type"><option value="">Tous</option>%s</select></label>'
@@ -1210,13 +1213,13 @@ def page_liste(base, liste, vendus, medias):
         if a.get('prix'):
             it.update(price=a['prix'], priceCurrency='EUR')
         items.append({'@type': 'ListItem', 'position': i, 'item': it})
-    graph = [{'@type': 'CollectionPage', '@id': SITE + '/biens-a-vendre-dijon/#page', 'url': SITE + '/biens-a-vendre-dijon/', 'name': 'Biens à vendre à Dijon et alentours',
+    graph = [{'@type': 'CollectionPage', '@id': SITE + '/biens-a-vendre-dijon/#page', 'url': SITE + '/biens-a-vendre-dijon/', 'name': 'Biens à vendre à Dijon et en Bourgogne',
               'inLanguage': 'fr-FR', 'isPartOf': {'@id': SITE + '/#site'}},
-             {'@type': 'ItemList', '@id': SITE + '/biens-a-vendre-dijon/#liste', 'name': 'Biens à vendre à Dijon et alentours', 'numberOfItems': len(items), 'itemListElement': items},
+             {'@type': 'ItemList', '@id': SITE + '/biens-a-vendre-dijon/#liste', 'name': 'Biens à vendre à Dijon et en Bourgogne', 'numberOfItems': len(items), 'itemListElement': items},
              {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Accueil', 'item': SITE + '/'},
                                                              {'@type': 'ListItem', 'position': 2, 'name': 'Biens à vendre', 'item': SITE + '/biens-a-vendre-dijon/'}]}]
     img = ('%s/assets/biens/%s/og.jpg' % (SITE, urllib.parse.quote(liste[0][0]['ref']))) if liste else SITE + '/assets/og.jpg'
-    return page_html(base, route='/biens-a-vendre-dijon', titre_page='Biens à vendre à Dijon et alentours | Shawez Ali',
+    return page_html(base, route='/biens-a-vendre-dijon', titre_page='Biens à vendre à Dijon et en Bourgogne | Shawez Ali',
                      desc='Maisons, appartements et propriétés à vendre à Dijon et alentours : photos, vidéos, prix, visites avec Shawez Ali. Mis à jour chaque jour.',
                      canonical=SITE + '/biens-a-vendre-dijon/', image=img, main=main, graph=graph, css=CSS_LISTE, js=JS_LISTE)
 

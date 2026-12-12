@@ -21,7 +21,7 @@ PILIER = '/estimation-immobiliere-dijon/'
 PREFIXE = 'estimation-immobiliere-dijon/'
 CSS = '<link rel="stylesheet" href="/assets/dijon-quartiers.css">'
 SOURCE_DVF = 'https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees'
-PHOTO = '/assets/shawez-ali-portrait-veste-verte.webp'
+PHOTO = '/assets/maison/shawez-dijon-1000.webp'
 MINIMUM = 5
 ARTICLES = {
  'choisir-agent-immobilier-dijon': None,

@@ -1,4 +1,4 @@
-"""Couche de marque du site : la charte validée par Shawez le 02/12/2026, la même que sur ses vidéos.
+"""Normalisation des anciens modèles et application de l'identité Bourguignonne.
 
 Couleurs : nuit #0E1A4F, ciel #8EC5FF, blanc. Polices : Instrument Serif italique (ligne élégante des titres),
 Instrument Sans (texte, mots forts en capitales grasses), Montserrat léger italique (sous-titres et sources).
@@ -98,6 +98,12 @@ def appliquer(s, chemin=''):
     """Une page : couleurs converties, barre du navigateur, polices préchargées, bloc de marque en dernier dans <head>."""
     if chemin.startswith(EXCLUES) or '</head>' not in s:
         return s
+    if ('id="nav"' in s or 'class="dq-header"' in s) and not chemin.startswith('admin/'):
+        if __package__:
+            from .maison import appliquer as habiller
+        else:
+            from maison import appliquer as habiller
+        return habiller(s, chemin)
     s = _BLOC.sub('', s)
     s = _STYLE.sub(lambda m: m.group(1) + couleurs(m.group(2)) + m.group(3), s)
     s = _THEME.sub(lambda m: m.group(1) + COULEURS.get(m.group(2).upper(), m.group(2)) + m.group(3), s)
@@ -113,7 +119,7 @@ def appliquer(s, chemin=''):
 
 def pages(root=ROOT):
     return [f for f in subprocess.check_output(['git', 'ls-files', '*.html'], cwd=root).decode().split()
-            if not f.startswith(EXCLUES)]
+            if not f.startswith(EXCLUES) and os.path.isfile(os.path.join(root, f))]
 
 
 def tout(root=ROOT, noms=None):
