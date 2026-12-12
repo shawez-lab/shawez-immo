@@ -79,6 +79,8 @@ def appliquer(s, chemin):
         styles.append('biens')
     elif chemin in ('estimer/index.html','estimation-immobiliere-dijon/index.html'):
         styles.append('estimation')
+    elif chemin == 'shawez-ali-agent-immobilier-dijon/index.html':
+        styles.append('portrait')
     bloc=['<!-- maison-bourgogne -->','<link rel="icon" type="image/svg+xml" href="'+_BASE+'icone.svg">']
     for police in ('newsreader','manrope'):
         bloc.append(f'<link rel="preload" href="{_BASE}{police}.woff2" as="font" type="font/woff2" crossorigin>')

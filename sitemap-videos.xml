@@ -4664,12 +4664,12 @@
       <video:publication_date>2026-09-25</video:publication_date>
     </video:video>
     <video:video>
-      <video:thumbnail_loc>https://shawez-immo.com/hero-poster.webp?v=5</video:thumbnail_loc>
-      <video:title>Shawez Ali, puis une longère en pierre filmée par l'équipe</video:title>
-      <video:description>Boucle d'ouverture de l'accueil : Shawez Ali, puis les vues d'un bien filmé en 4K par son équipe (drone, cour, pièces).</video:description>
-      <video:content_loc>https://shawez-immo.com/hero.mp4?v=5</video:content_loc>
-      <video:duration>22</video:duration>
-      <video:publication_date>2026-09-26</video:publication_date>
+      <video:thumbnail_loc>https://shawez-immo.com/assets/maison/vue-saint-michel.webp</video:thumbnail_loc>
+      <video:title>Dijon, de l’escalier au balcon face à Saint-Michel avec Shawez Ali</video:title>
+      <video:description>Une visite de 14 secondes avec Shawez Ali, agent immobilier en Bourgogne. Du tapis vert de l’escalier au parquet du salon, puis la vue sur l’église Saint-Michel à Dijon. Film sans son.</video:description>
+      <video:content_loc>https://shawez-immo.com/assets/maison/saint-michel-720.mp4</video:content_loc>
+      <video:duration>14</video:duration>
+      <video:publication_date>2026-12-12</video:publication_date>
     </video:video>
   </url>
   <url>
