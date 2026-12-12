@@ -14483,6 +14483,12 @@
      "url": "",
      "date": "2026-12-11",
      "heure": "19:40"
+    },
+    "pinterest": {
+     "uuid": "3008641263868856207",
+     "url": "",
+     "date": "2026-12-12",
+     "heure": "18:20"
     }
    },
    "url": "https://www.instagram.com/reel/Dge3_zrAjk3/",
@@ -14624,6 +14630,12 @@
      "heure": "19:50",
      "via": "chrome",
      "musique": "Stop The Wedding! - Ashe (TikTok)"
+    },
+    "bluesky": {
+     "uuid": "-1519298408169517254",
+     "url": "",
+     "date": "2026-12-12",
+     "heure": "17:40"
     }
    },
    "url": "https://www.instagram.com/reel/DgfhBUHH42B/",
@@ -14854,6 +14866,12 @@
      "url": "https://bsky.app/profile/shawez.bsky.social/post/3n3zb4umi2h2c",
      "date": "2026-12-06",
      "heure": "17:40"
+    },
+    "linkedin": {
+     "uuid": "-209084338821444937",
+     "url": "",
+     "date": "2026-12-12",
+     "heure": "13:10"
     }
    }
   },
@@ -17102,7 +17120,15 @@
    "publication_instagram": "2026-12-14T15:00",
    "debut": 21,
    "fin": 26,
-   "note": "Fabriqué le 10/12 19h35 : ouverture sur Shawez qui entre dans la cuisine et ouvre les bras devant l'îlot (21-26 s), puis toute la visite, 35 s. Musique Feels Good (Instrumental) (d.higgs), 135 s. Tous les styles de base déjà sortis pour cette vidéo : nouvelle coupe. Beaune et Chevigny refusés (source trop compressée), t4-deux-balcons et neuilly-cuisine-cachee refusés (prix changé), chateau-3-pieces-paris sans fichier. Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier."
+   "note": "Fabriqué le 10/12 19h35 : ouverture sur Shawez qui entre dans la cuisine et ouvre les bras devant l'îlot (21-26 s), puis toute la visite, 35 s. Musique Feels Good (Instrumental) (d.higgs), 135 s. Tous les styles de base déjà sortis pour cette vidéo : nouvelle coupe. Beaune et Chevigny refusés (source trop compressée), t4-deux-balcons et neuilly-cuisine-cachee refusés (prix changé), chateau-3-pieces-paris sans fichier. Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier.",
+   "diffusions": {
+    "threads": {
+     "uuid": "2469835237753441303",
+     "url": "",
+     "date": "2026-12-12",
+     "heure": "12:20"
+    }
+   }
   },
   {
    "id": "TR-1012-studio-bali-meilleur-cloison",
