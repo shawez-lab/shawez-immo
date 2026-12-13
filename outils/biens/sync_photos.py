@@ -17,10 +17,13 @@ Ce que fait le script :
 
 Rien n'est jamais supprimé ni déplacé dans le Drive : on ne fait que lire.
 """
-import argparse, base64, datetime as dt, glob, io, json, os, sys
+import argparse, base64, datetime as dt, glob, io, json, os, re, sys, tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from commun import P, charge_annonces, charge_manuels, charge_medias, ecrit_medias, dhash, distance, enregistre_tailles
+
+sys.path.insert(0, P('outils', 'seo'))
+from medias_site import NOMS
 
 SEUIL = 16          # écart d'empreinte (sur 256) en dessous duquel deux photos sont la même prise de vue
 TAILLES = (640, 1920)
@@ -56,6 +59,53 @@ def document_probable(im):
     px = list(p.getdata())
     blanc = sum(1 for r, g, b in px if r > 225 and g > 225 and b > 225) / len(px)
     return blanc > 0.55 and ImageStat.Stat(p.convert('HSV')).mean[1] < 25
+
+
+def enregistrer_hd(im, dossier, ref, n):
+    """Réutiliser les deux formats et les dimensions déjà publiés, sans casser leurs URL."""
+    prefixe = 'assets/biens/%s/' % ref
+    variantes = {k[len(prefixe):]: v for k, v in NOMS.items()
+                 if k.startswith(prefixe) and re.fullmatch(r'%d-\d+\.(?:avif|webp)' % n, k[len(prefixe):])}
+    # Certaines anciennes galeries n’ont que le WebP renommé.
+    for f in glob.glob(os.path.join(dossier, '%d-*.*' % n)):
+        nom = os.path.basename(f)
+        if re.fullmatch(r'%d-\d+\.(?:avif|webp)' % n, nom):
+            variantes.setdefault(nom, prefixe + nom)
+    tailles = {int(k.split('-')[1].split('.')[0]) for k in variantes}
+    if tailles and im.width < max(tailles):
+        raise ValueError('Photo %d de définition inférieure aux variantes publiées' % n)
+    if not any(prefixe + k in NOMS for k in variantes):
+        tailles.update(min(im.width, w) for w in TAILLES)
+    for w in tailles:
+        for ext in ('webp', 'avif'):
+            nom = '%d-%d.%s' % (n, w, ext)
+            variantes.setdefault(nom, prefixe + nom)
+    for nom, cible in variantes.items():
+        fin = '%02d-' % n + nom.split('-', 1)[1]
+        if cible != prefixe + nom and not re.fullmatch(re.escape(prefixe) + r'[a-z0-9-]+-' + re.escape(fin), cible):
+            raise ValueError('Nom de variante inattendu')
+    with tempfile.TemporaryDirectory(dir=dossier) as travail:
+        enregistre_tailles(im, travail, n, sorted(tailles))
+        for nom, cible in variantes.items():
+            os.replace(os.path.join(travail, nom), P(cible))
+
+
+def invalider_partage(dossier, ref, hd, premiere):
+    """Une mise à jour HD hors de la vue de partage ne doit pas changer ce choix."""
+    cle = 'assets/biens/%s/og.jpg' % ref
+    cible = NOMS.get(cle, cle)
+    if cible != cle:
+        if not re.fullmatch(re.escape('assets/biens/%s/' % ref) + r'[a-z0-9-]+-partage\.jpg', cible):
+            raise ValueError('Nom de partage inattendu')
+        prefixe = cible.removesuffix('-partage.jpg')
+        if not any(NOMS.get('assets/biens/%s/%d-640.webp' % (ref, n)) ==
+                   prefixe + '-%02d-640.webp' % n for n in hd):
+            return
+    elif premiere not in hd:
+        return
+    chemin = os.path.join(dossier, os.path.basename(cible))
+    if os.path.isfile(chemin) and not os.path.islink(chemin):
+        os.remove(chemin)
 
 
 def main():
@@ -97,19 +147,18 @@ def main():
             if choix and choix[0][0] <= SEUIL:
                 i = choix[0][1]
                 pris.add(i)
-                for x in glob.glob(os.path.join(dossier, '%d-*.*' % n)):
-                    os.remove(x)   # anciennes tailles de cette photo (générées par le site), remplacées par la HD
-                enregistre_tailles(drive[i][1], dossier, n, TAILLES)
+                enregistrer_hd(drive[i][1], dossier, a.ref, n)
                 hd.append(n)
                 print('  photo %d de l\'annonce ← %s (écart %d)' % (n, drive[i][0], choix[0][0]))
             else:
                 print('  photo %d de l\'annonce : pas d\'équivalent HD dans le Drive' % n)
     else:
         for n, (nom, im, _) in enumerate(sorted(drive, key=lambda d: d[0]), 1):
-            enregistre_tailles(im, dossier, n, TAILLES)
+            enregistrer_hd(im, dossier, a.ref, n)
             hd.append(n)
-    if os.path.exists(os.path.join(dossier, 'og.jpg')):
-        os.remove(os.path.join(dossier, 'og.jpg'))   # l'image de partage sera refaite à partir de la photo HD
+    if hd:
+        premiere = int(fichiers[0].split('.')[0]) if fichiers else hd[0]
+        invalider_partage(dossier, a.ref, hd, premiere)
     m = charge_medias()
     b = m['biens'].setdefault(a.ref, {})
     b['drive'] = {'dossier': a.drive or b.get('drive', {}).get('dossier', ''), 'maj': dt.date.today().isoformat(),

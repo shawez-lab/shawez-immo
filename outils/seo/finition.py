@@ -133,6 +133,69 @@ def presentation(s, chemin):
         s=re.sub(r'(<div class="post-img">)(<img [^>]+>)',premier,s,count=1)
     return questions_visibles(s, chemin)
 
+def film_annonce(s, chemin):
+    """Aligner la vidéo du bien sur le montage exact de la page de lecture."""
+    if not chemin.startswith('biens/') or '<video' not in s or 'class="sa-reperes"' not in s:
+        return s
+    page = medias_site.ROOT / ('videos/' + chemin[len('biens/'):])
+    if not page.is_file():
+        return s
+    films = {f.get('contentUrl'): f for m in _SCRIPT.finditer(page.read_text(encoding='utf-8'))
+             for f in json.loads(m[2]).get('@graph', []) if f.get('@type') == 'VideoObject' and f.get('contentUrl')}
+    def mettre_a_jour(m):
+        doc = json.loads(m[2])
+        for annonce in doc.get('@graph', []):
+            if annonce.get('@type') != 'RealEstateListing':
+                continue
+            video = annonce.get('subjectOf')
+            if not isinstance(video, dict) or video.get('@type') != 'VideoObject':
+                continue
+            film = films.get(video.get('contentUrl'))
+            if not film or film.get('duration') != video.get('duration'):
+                continue
+            for champ in ('@id','url','name','description','duration','uploadDate','thumbnailUrl','inLanguage'):
+                if champ in film:
+                    video[champ] = film[champ]
+        return m[1]+json.dumps(doc,ensure_ascii=False).replace('</','<\\/')+m[3]
+    return _SCRIPT.sub(mettre_a_jour, s)
+
+
+def film_article(s, chemin):
+    """Réutiliser les métadonnées du film dont l’article affiche le lecteur."""
+    if chemin not in (
+        'conseils-vendeurs/mesurer-interet-film-immobilier-vues-acheteurs/index.html',
+        'conseils-vendeurs/film-longere-pierre-analyse-plans/index.html',
+        'en/property-film-measure-views-buyer-enquiries/index.html',
+    ) or '<source src="/longere-pierre-cour.mp4"' not in s:
+        return s
+    parcours = '/videos/longere-en-pierre/'
+    page = medias_site.ROOT / parcours.strip('/') / 'index.html'
+    if not page.is_file():
+        return s
+    film = next((node for bloc in _SCRIPT.finditer(page.read_text(encoding='utf-8'))
+                 for node in json.loads(bloc[2]).get('@graph', [])
+                 if node.get('@type') == 'VideoObject' and
+                 node.get('contentUrl') == entites.SITE + '/longere-pierre-cour.mp4'), None)
+    if not film:
+        return s
+    if 'href="' + parcours + '"' not in s:
+        libelle = ('Watch the stone farmhouse tour' if chemin.startswith('en/')
+                   else 'Voir la visite de la longère en quatre plans')
+        s = re.sub(r'(<figcaption[^>]*>[^<]*)<a href="https://shawez-immo.com/videos-immobilier-dijon/">[^<]*</a>',
+                   lambda m: m[1] + '<a href="' + parcours + '">' + libelle + '</a>', s, count=1)
+    def ajouter(m):
+        doc = json.loads(m[2])
+        graphe = doc.get('@graph', []) if isinstance(doc, dict) else []
+        article = next((n for n in graphe if n.get('@type') == 'Article'), None)
+        if article is None:
+            return m[0]
+        article['video'] = {'@id': film['@id']}
+        graphe[:] = [n for n in graphe if n.get('@id') != film['@id']]
+        graphe.append({k: v for k, v in film.items() if k not in ('mainEntityOfPage', 'hasPart')})
+        return m[1]+json.dumps(doc,ensure_ascii=False).replace('</','<\\/')+m[3]
+    return _SCRIPT.sub(ajouter, s)
+
+
 def traiter(s, chemin):
     if chemin.startswith(('admin/','mon-espace/','outils/','trial/','assets/','de-claude/','merci/')):
         return s
@@ -171,6 +234,8 @@ def traiter(s, chemin):
                 '<a class="link" style="line-height:44px" href="/vente-divorce-dijon/">Vente et divorce</a></nav>')
         s=s.replace('</main>',bloc+'</main>',1)
     s=presentation(s,chemin)
+    s=film_article(s,chemin)
+    s=film_annonce(s,chemin)
     s=extraits(s,chemin)
     s=titres(s,chemin)
     s=aligner(s,chemin)

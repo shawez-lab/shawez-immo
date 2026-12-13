@@ -106,6 +106,9 @@ def plan_images(racine=ROOT):
         rel = e.text[len(SITE)+1:]
         page = (racine/rel/'index.html').read_text(encoding='utf-8')
         main = page.split('<main',1)[-1].split('</main>',1)[0]
+        # Les images des biens suggérés appartiennent à leur propre galerie.
+        if rel.startswith('biens/'):
+            main = re.sub(r'<section [^>]*aria-labelledby="h-sim2".*?</section>', '', main, flags=re.S)
         photos = {}
         for img in re.finditer(r'<img\b[^>]*>',main):
             t = img[0]

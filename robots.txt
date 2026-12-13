@@ -27,6 +27,19 @@ Disallow: /admin/
 Disallow: /mon-espace/
 Disallow: /donnees-dvf/
 Disallow: /api/
+# Les filtres du catalogue ne sont pas des annonces distinctes.
+Disallow: /biens-a-vendre-dijon/?type=
+Disallow: /biens-a-vendre-dijon/?*&type=
+Disallow: /biens-a-vendre-dijon/?commune=
+Disallow: /biens-a-vendre-dijon/?*&commune=
+Disallow: /biens-a-vendre-dijon/?prix_min=
+Disallow: /biens-a-vendre-dijon/?*&prix_min=
+Disallow: /biens-a-vendre-dijon/?prix_max=
+Disallow: /biens-a-vendre-dijon/?*&prix_max=
+Disallow: /biens-a-vendre-dijon/?surface_min=
+Disallow: /biens-a-vendre-dijon/?*&surface_min=
+Disallow: /biens-a-vendre-dijon/?tri=
+Disallow: /biens-a-vendre-dijon/?*&tri=
 Sitemap: https://shawez-immo.com/sitemap.xml
 Sitemap: https://shawez-immo.com/sitemap-videos.xml
 Sitemap: https://shawez-immo.com/sitemap-images.xml

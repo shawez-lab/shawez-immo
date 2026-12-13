@@ -105,7 +105,7 @@ def titre(a):
     if a.get('titre_commercial'):
         return a['titre_commercial']
     bits = []
-    if a.get('pieces') and a['type'] not in TERRAINS + ('Parking', 'Garage', 'Studio'):
+    if a.get('pieces') and a['type'] not in TERRAINS + ('Parking', 'Garage'):
         bits.append('%d pièce%s' % (a['pieces'], 's' if a['pieces'] > 1 else ''))
     if a.get('surface'):
         bits.append('%s m²' % fr(a['surface'], True))
@@ -250,6 +250,8 @@ PHRASES_HORS = re.compile(r'\[adresse|\[nom|contact|conatct|renseignement|visite
 def description(a):
     """Description de l'agence, sans adresse, sans nom ni téléphone de collaborateur (phrases retirées entières)."""
     d = re.sub(r'\s+', ' ', a.get('description_expurgee') or '').strip()
+    if a.get('commune') == 'Neuilly-Crimolois':
+        d = d.replace('Neuilly-lès-Dijon', 'Neuilly-Crimolois')
     # Deux lots du même programme. Ne pas publier le prix d’appel du bâtiment sur chaque fiche.
     ref = str(a.get('ref'))
     if (ref in ('474', '533') and a.get('commune') == 'Dijon' and a.get('prix')
@@ -334,7 +336,13 @@ def photos(a, medias):
             out.append((n, tailles))
     og = chemin_media(ref, 'og.jpg')
     if out and not os.path.exists(og):
-        n, t = out[0]
+        # Une vue de partage nommée peut différer de la première vue de la galerie.
+        # Si elle existe toujours, conserver cette sélection malgré un changement d’ordre.
+        def selectionnee(vue):
+            n, tailles = vue
+            source = chemin_media(ref, '%d-%d.webp' % (n, tailles[-1][0]))
+            return source == og.removesuffix('-partage.jpg') + '-%02d-%d.webp' % (n, tailles[-1][0])
+        n, t = next((v for v in out if selectionnee(v)), out[0])
         im = Image.open(chemin_media(ref, '%d-%d.webp' % (n, t[-1][0]))).convert('RGB')
         w, h = im.size
         r = 1200 / 630
@@ -865,19 +873,17 @@ def titre_court(a):
 
 def titre_seo(a, prix):
     p = (' — %s €' % fr(prix)) if prix else ''
-    cands = ['%s%s | Shawez Ali' % (titre(a), p), '%s%s' % (titre(a), p), '%s%s' % (titre_court(a), p), titre_court(a)]
+    cands = ['%s%s | Shawez Ali' % (titre(a), p), '%s%s' % (titre(a), p), titre(a), '%s%s' % (titre_court(a), p), titre_court(a)]
     ok = [c for c in cands if len(c) < 60] or [titre_court(a)[:59]]
     cle = (titre_court(a), prix)
     if cle not in _TITRES and a['ref'] not in _DOUBLONS:
         _TITRES.add(cle)
         return ok[0]
-    c = '%s%s, réf. %s' % (titre_court(a), p, a['ref'])
-    return c if len(c) < 60 else '%s, réf. %s' % (titre_court(a), a['ref'])
-    c = '%s%s, réf. %s' % (titre_court(a), p, a['ref'])
-    if len(c) >= 60:
-        c = '%s, réf. %s' % (titre_court(a), a['ref'])
-    _TITRES.add(cle(c))
-    return c
+    for option in (titre(a) + p, titre(a), titre_court(a) + p, titre_court(a)):
+        c = '%s, réf. %s' % (option, a['ref'])
+        if len(c) < 60:
+            return c
+    return '%s, réf. %s' % (titre_court(a), a['ref'])
 
 
 def desc_seo(t, prix, at, ref):
@@ -1369,6 +1375,22 @@ def construire(etat=None):
     faites, plan = set(), []
     for a in tous:
         proches = [b for b in actifs if b['ref'] != a['ref'] and (b['commune'] == a['commune'] or b['type'] == a['type'])]
+        # Sans correspondance locale, proposer une demeure comparable selon son
+        # type, sa surface et son prix. Ne rien suggérer faute de valeur vérifiée.
+        if not proches and a['status'] in ACTIFS and a.get('prix') and a.get('surface'):
+            def comparable(b):
+                if not b.get('prix') or not b.get('surface') or b['ref'] in _DOUBLONS or b['ref'] == a['ref']:
+                    return False
+                if a['type'] == 'Château':
+                    return (b['type'] in ('Château', 'Hôtel particulier', 'Propriété')
+                            or (b['type'] == 'Immeuble' and 'cet hôtel particulier' in
+                                (b.get('description_expurgee') or '').lower())) and (
+                            .5 <= b['surface'] / a['surface'] <= 2 and .5 <= b['prix'] / a['prix'] <= 2)
+                if a['type'] == 'Propriété':
+                    return b['type'] in ('Maison', 'Propriété') and (
+                            .75 <= b['surface'] / a['surface'] <= 1.25 and .75 <= b['prix'] / a['prix'] <= 1.25)
+                return False
+            proches = [b for b in actifs if comparable(b)]
         proches.sort(key=lambda b: (b['type'] != a['type'], b['commune'] != a['commune'], abs((b.get('prix') or 0) - (a.get('prix') or 0))))
         ecrire(P(chemin_fiche(a).strip('/'), 'index.html'), fiche(a, ph[a['ref']], medias, base, [(b, ph[b['ref']]) for b in proches[:3]], taux))
         faites.add(chemin_fiche(a))
