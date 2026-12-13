@@ -254,6 +254,51 @@ _DOSSIERS = {
         ecole=('Écoles de Saint-Apollinaire', _EDUCATION + '21540'),
         trajet=('Divia L8 (PDF)', _DIVIA + 'l8.pdf'),
     ),
+    'ahuy': dict(
+        nom='Ahuy', serie=('Maisons', 36),
+        titre='Chercher une maison à Ahuy avec au moins quatre pièces et 100 m²',
+        exemple='Sur les 36 ventes de maisons retenues à Ahuy de 2023 à 2025, 34 concernaient des logements '
+                'd’au moins quatre pièces. Si l’on demande aussi 100 m² de surface bâtie ou plus, '
+                '<strong>20 maisons réunissent les deux critères</strong>.',
+        analyse='Si vous cherchez une pièce pour travailler au calme, repérez celle qui donne sur la rue. '
+                'En visite, asseyez-vous à la place du bureau, volets ouverts. Que voit-on depuis le trottoir ? '
+                'Un autre agencement des meubles suffit-il à préserver votre intimité ?',
+        terrain='À l’école des Mille Couleurs, la maternelle et l’élémentaire partagent le même site depuis janvier 2024. '
+                'Après avoir accompagné vos enfants, essayez le trajet à pied jusqu’au terminus Ahuy de la B10, '
+                'que Divia repère près de la mairie. La correspondance avec le tram T2 se fait à Nation.',
+        ecole=('École des Mille Couleurs', 'https://www.ahuy.fr/annuaire-services/ecole-primaire-dahuy/'),
+        trajet=('Divia B10 (PDF)', 'https://static.divia.fr/pdf/thermo-lignes/thermo-b10.pdf'),
+    ),
+    'aiserey': dict(
+        nom='Aiserey', serie=('Maisons', 45),
+        titre='À Aiserey, quel prix pour une maison avec au moins 600 m² de terrain ?',
+        exemple='De 2023 à 2025, les données de vente indiquent une surface de terrain pour 44 des 45 maisons '
+                'retenues à Aiserey. Sur ces 44 maisons, 33 disposaient d’au moins 600 m² de terrain. '
+                'Le prix médian de ces 33 ventes était de <strong>223 000 €</strong>.',
+        analyse='Si une ancienne ferme vous intéresse, demandez à voir les parcelles comprises dans la vente. '
+                'Une fois la cour, la grange et les accès repérés sur le plan, reste-t-il assez de terrain '
+                'd’un seul tenant pour votre projet ? Les montants de vente ne permettent pas d’isoler le prix du terrain.',
+        terrain='À Aiserey, la maternelle se trouve rue Bossuet et l’élémentaire place de la Mairie. '
+                'Sur la ligne Mobigo LR111, certains cars passent par la place de la Mairie sans desservir Potangey. '
+                'Sur la fiche, repérez l’arrêt desservi au retour et comparez les jours de classe avec les vacances.',
+        ecole=('Écoles d’Aiserey', 'https://data.education.gouv.fr/explore/assets/fr-en-annuaire-education/view/?refine=code_commune%3A21005'),
+        trajet=('Mobigo LR111 (PDF)', 'https://www.viamobigo.fr/ftp/document/mobigo-lr111-losne-st-jean-de-losne-longecourt-en-plaine-dijon.pdf'),
+    ),
+    'genlis': dict(
+        nom='Genlis', serie=('Maisons', 65),
+        titre='À Genlis, les maisons de cinq pièces se sont-elles vendues plus cher ?',
+        exemple='À Genlis, de 2023 à 2025, le prix médian des 34 maisons de quatre pièces de cette sélection '
+                'était de <strong>206 800 €</strong>. Celui des 31 maisons de cinq pièces était de <strong>186 000 €</strong>.',
+        analyse='Ces deux groupes réunissent des maisons différentes. Les 20 800 € d’écart ne mesurent donc pas la valeur '
+                'd’une pièce. Avant de visiter, demandez les deux plans. Si vous avez besoin de trois chambres, '
+                'pouvez-vous les aménager sans sacrifier le séjour ni traverser une chambre pour rejoindre la suivante ?',
+        terrain='Genlis compte deux écoles élémentaires, Paul Bert et Jules Ferry. Confirmez d’abord auprès de la mairie '
+                'celle qui correspond à votre adresse. Pour poursuivre en car, la fiche Mobigo LR109 mentionne l’arrêt Gare '
+                'et la LR110 l’arrêt Centre. Vérifiez la course qui dessert votre arrêt le jour voulu.',
+        ecole=('Écoles de Genlis', 'https://www.genlis.fr/services/education-jeunesse-scolarite/'),
+        trajet=('Mobigo LR109 (PDF)', 'https://www.viamobigo.fr/ftp/document/mobigo-lr109-soissons-sur-nacey-pontailler-sur-saone-longchamp-dijon.pdf'),
+        autre=('Mobigo LR110 (PDF)', 'https://www.viamobigo.fr/ftp/document/mobigo-lr110-auxonne-genlis-dijon.pdf'),
+    ),
 }
 _PAGES = {'prix-immobilier-' + slug + '/index.html': info for slug, info in _DOSSIERS.items()}
 _LIGNE = re.compile(r'<tr><td>(Appartements|Maisons)</td><td>(\d+)</td><td>([\d\s]+)\s*€/m²</td>')
@@ -334,6 +379,7 @@ def appliquer(s, chemin):
         main = main.replace(_SOMMAIRE, lien + _SOMMAIRE, 1).replace(_ANCRE, _exemple(d) + _ANCRE, 1)
     page = corps[:debut] + main + corps[fin:]
     if '<!-- village-bloc -->' in main:
+        page = page.replace('Mis à jour le 18 novembre 2026','Mis à jour le 13 décembre 2026')
         page = re.sub(r'("dateModified"\s*:\s*")([0-9]{4}-[0-9]{2}-[0-9]{2})"',
                       lambda m: m[1]+max(m[2], '2026-12-13')+'"', page)
     return page

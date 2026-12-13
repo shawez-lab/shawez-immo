@@ -171,7 +171,8 @@ def balisage(s, chemin=''):
 def appliquer(s, chemin, root):
     from search_finitions import appliquer as finitions
     s = finitions(s, chemin)
-    s = s.replace('Neuilly-lès-Dijon', 'Neuilly-Crimolois').replace('/prix-immobilier-neuilly-les-dijon/', '/prix-immobilier-neuilly-crimolois/')
+    from geographie import appliquer as geographie
+    s = geographie(s, chemin)
     if chemin in TITRES:
         titre, h1 = TITRES[chemin]
         s = re.sub(r'<title>.*?</title>', lambda _: '<title>' + html.escape(titre) + '</title>', s, count=1, flags=re.S)

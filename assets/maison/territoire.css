@@ -1,0 +1,31 @@
+#r-territoire .terr-list li {
+  grid-template-columns: minmax(0,1.08fr) minmax(0,1fr);
+  gap: 8px 18px; align-items: baseline; overflow-wrap: anywhere;
+}
+#r-territoire .terr-list li a { line-height:1.55; font-weight:600 }
+#r-territoire .terr-list li span { line-height:1.6; font-variant-numeric:tabular-nums; text-wrap:balance }
+#r-territoire .terr-periode { line-height:1.65; font-size:.96rem; margin:0 0 20px }
+#r-territoire .terr-periode a, #r-territoire .terr-communes a, #r-territoire .terr-list a {
+  text-decoration:underline; text-underline-offset:.2em; text-decoration-thickness:1px;
+  color:#641f34; text-decoration-color:#641f3470;
+}
+#r-territoire a:hover { text-decoration-color:currentColor }
+.terr-communes { padding-bottom:clamp(60px,8vw,112px) }
+.terr-communes h2 { max-width:22ch; text-wrap:balance; margin-bottom:22px; scroll-margin-top:100px }
+.terr-communes p { max-width:69ch; line-height:1.7 }
+.terr-lieux { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px 42px; margin-top:32px }
+.terr-lieux>div { border-top:1px solid #d6cbc1; padding-top:20px }
+.terr-lieux h3 { font:500 clamp(1.35rem,1.8vw,1.8rem)/1.2 var(--font-serif); margin:0 }
+.terr-lieux ul { list-style:none; margin:10px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:0 18px }
+.terr-lieux a { display:inline-flex; align-items:center; min-height:44px }
+@media(max-width:1100px) {
+  .terr-lieux { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(min-width:901px) and (max-width:1180px), (max-width:680px) {
+  #r-territoire .terr-list li { grid-template-columns:minmax(0,1fr); gap:5px }
+  #r-territoire .terr-list li span { text-align:left }
+}
+@media(max-width:680px) {
+  .terr-lieux { grid-template-columns:1fr; gap:18px }
+  #r-territoire .terr-list li a { display:block; padding:5px 0 }
+}

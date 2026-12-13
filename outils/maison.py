@@ -120,6 +120,13 @@ def appliquer(s, chemin):
         s = re.sub(r'<a href="(/biens/[^"]+/)"><figure><img src="/assets/maison/', adresse, s)
         styles.extend(('accueil','carte','podcast'))
         js.extend(('accueil','carte'))
+    elif chemin == 'secteurs-dijon-nuits-saint-georges-beaune/index.html':
+        if __package__:
+            from . import territoire
+        else:
+            import territoire
+        s = territoire.appliquer(s)
+        styles.append('territoire')
     elif chemin == 'podcast/index.html':
         styles.append('podcast')
     elif chemin.startswith('conseils-vendeurs/'):

@@ -220,7 +220,8 @@ if __name__ == '__main__':
     import journal
     print('Journal :', journal.tout(), 'pages mises à jour')
     os.makedirs(P('conseils'), exist_ok=True)
-    x = flux()
+    from seo.geographie import appliquer as geographie
+    x = geographie(flux(), '/conseils/feed.xml')
     if not os.path.exists(P(FEED)) or open(P(FEED), encoding='utf-8').read() != x:
         open(P(FEED), 'w', encoding='utf-8').write(x); print('ok', FEED)
     for f in pages():

@@ -33,7 +33,7 @@ GABARIT = os.path.join(ROOT, 'prix-immobilier-fenay', 'index.html')
 # Communes membres de Dijon Métropole (fait public, liste officielle de la métropole)
 METROPOLE = {'Ahuy', 'Bressey-sur-Tille', 'Bretenière', 'Chenôve', 'Chevigny-Saint-Sauveur', 'Corcelles-les-Monts', 'Daix',
              'Dijon', 'Fénay', 'Flavignerot', 'Fontaine-lès-Dijon', 'Hauteville-lès-Dijon', 'Longvic', 'Magny-sur-Tille',
-             'Marsannay-la-Côte', 'Neuilly-lès-Dijon', 'Ouges', 'Perrigny-lès-Dijon', 'Plombières-lès-Dijon', 'Quetigny',
+             'Marsannay-la-Côte', 'Neuilly-Crimolois', 'Ouges', 'Perrigny-lès-Dijon', 'Plombières-lès-Dijon', 'Quetigny',
              'Saint-Apollinaire', 'Sennecey-lès-Dijon', 'Talant'}
 # Pages « ville » déjà en ligne, à relier depuis la page prix de la même commune
 PAGES_VILLE = {'Beaune': ('/agent-immobilier-beaune/', 'Agent immobilier à Beaune'),
