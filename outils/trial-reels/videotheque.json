@@ -250,6 +250,13 @@
    "reel": "DcmAYGDN_sX",
    "vues_reel": 5774,
    "point": "T3 annoncé à 149 000 € à l'écran : retrouver de quel bien il s'agit et comparer au prix du jour avant toute reprise."
+  },
+  {
+   "ref": "535",
+   "fichier_depot": "assets/biens/535/visite-decembre.mp4",
+   "duree_s": 43.6,
+   "definition": "1080x1920",
+   "point": "Vue le 13/12 7h35 image par image : vraie course de Shawez (costume gris, entrée par la porte en fer forgé, première seconde), aucun texte ni prix à l'écran, mais un autre homme (veste bleu marine, lunettes) apparaît dans la plupart des pièces de 5 à 32 s : à faire confirmer par Shawez (qui est-il, accord pour la diffusion). Fichier sans piste son, ajouté par l'agent du site le 13/12. Prix du jour 450 000 €."
   }
  ],
  "ecartees": [
@@ -381,7 +388,7 @@
  "compte": {
   "pretes": 9,
   "a_recuperer": 8,
-  "a_verifier": 7
+  "a_verifier": 8
  },
  "a_faire": [
   "Récupérer les 8 fichiers de « a_recuperer » seulement après le oui de Shawez (8 fichiers, environ 200 Mo, depuis son compte Instagram vers ~/TrialReels-Studio/inputs).",
