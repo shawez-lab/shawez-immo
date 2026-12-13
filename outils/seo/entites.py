@@ -96,6 +96,11 @@ def appliquer(s, chemin):
         for n in noeuds:
             if not isinstance(n, dict):
                 continue
+            if chemin in ('index.html', 'plan-du-site/index.html') and n.get('@id') == SITE + '/#site' and n.get('@type') == 'WebSite':
+                n['potentialAction'] = {
+                    '@type': 'SearchAction',
+                    'target': {'@type': 'EntryPoint', 'urlTemplate': SITE + '/plan-du-site/#recherche={query}'},
+                }
             if n.get('@id') == PERSONNE and n.get('@type') == 'Person':
                 n['url'] = SITE + PROFIL
                 modele = _personne()

@@ -41,6 +41,65 @@ def titre(u):
     return re.sub(r'\s*[|—]\s*Shawez Ali.*$', '', t)
 
 
+RECHERCHE = r'''<div class="shell" id="recherche-plan" hidden>
+  <style>
+    #recherche-plan{margin-block:0 28px;color:#351722}
+    #recherche-plan label{display:block;font-weight:600;margin-bottom:10px}
+    #recherche-plan .champ{display:flex;align-items:center;gap:8px;max-width:44rem;border-bottom:1px solid #6c3542}
+    #recherche-plan .champ:focus-within{box-shadow:0 2px #682337}
+    #recherche-plan input{flex:1;min-width:0;padding:13px 0;background:none;color:inherit;font:inherit;font-size:17px;border:none;border-radius:0}
+    #recherche-plan input::placeholder{color:#655654}
+    #recherche-plan button{font:inherit;color:#652237;font-weight:600;border:0;background:none;min-height:44px;padding:0 6px;cursor:pointer}
+    #recherche-plan output{display:block;margin-top:12px;font-size:15px;line-height:1.55}
+    #recherche-plan[hidden],#recherche-plan [hidden],#r-plan .pds [hidden]{display:none!important}
+    #r-plan .pds a{display:flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+  </style>
+  <form role="search" aria-label="Recherche sur le site">
+    <label for="recherche-pages">Rechercher un bien, une commune ou un conseil</label>
+    <div class="champ">
+      <input id="recherche-pages" type="search" spellcheck="false" maxlength="100" placeholder="Talant, prix, maison…" autocomplete="off" aria-controls="rubriques">
+      <button type="button" hidden>Effacer</button>
+    </div>
+    <output for="recherche-pages" aria-live="polite"></output>
+  </form>
+</div>'''
+
+FILTRE = r'''<script>
+(()=>{
+  const root=document.getElementById('recherche-plan'),field=root.querySelector('input'),
+    clear=root.querySelector('button'),count=root.querySelector('output');
+  const normal=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/[^a-z0-9]+/g,' ').trim();
+  const groups=Array.from(document.querySelectorAll('#rubriques .pds-g'),g=>{
+    const title=g.querySelector('h2').textContent;
+    return [g,Array.from(g.querySelectorAll('li'),li=>[li,normal(title+' '+li.textContent+' '+li.querySelector('a').pathname)])];
+  });
+  const initial=()=>new URLSearchParams(location.hash.slice(1)).get('recherche')||'';
+  function filter(){
+    const words=normal(field.value).split(' ');let result=0;
+    for(const [g,list] of groups){
+      const before=result;
+      for(const [li,s] of list){li.hidden=!words.every(w=>s.includes(w));if(!li.hidden)result++}
+      g.hidden=before===result;
+    }
+    clear.hidden=!field.value;
+    count.textContent=result===0?'Aucune page trouvée. Essayez le nom de la commune ou un seul mot.':
+      result===1?'1 page trouvée':result+' pages'+(field.value?' trouvées':' à parcourir');
+  }
+  function update(){
+    filter();
+    if(location.hash&&!location.hash.startsWith('#recherche='))return;
+    try{history.replaceState(history.state,'',location.pathname+location.search+(field.value?'#recherche='+encodeURIComponent(field.value):''))}catch(e){}
+  }
+  function read(){field.value=initial().slice(0,100);filter()}
+  field.addEventListener('input',update);
+  root.querySelector('form').addEventListener('submit',e=>{e.preventDefault();update()});
+  clear.addEventListener('click',()=>{field.value='';update();field.focus()});
+  window.addEventListener('hashchange',read);
+  read();root.hidden=false;
+})();
+</script>'''
+
+
 def construire():
     sm = open(os.path.join(ROOT, 'sitemap.xml'), encoding='utf-8').read()
     urls = [u.replace(BASE, '') for u in re.findall(r'<loc>(.*?)</loc>', sm)]
@@ -90,12 +149,14 @@ def construire():
   <div class="page-head shell">
     <ol class="crumb" aria-label="Fil d'Ariane"><li><a href="/">Accueil</a></li><li aria-current="page">Plan du site</li></ol>
     <p class="label">Plan du site</p>
-    <h1 class="display d-xl" style="margin-top:14px;">Toutes les pages, <em>en un coup d'œil.</em></h1>
-    <p class="lede">Les %d pages du site, classées par thème : vendre, estimer, les prix commune par commune, la location, les commerces, les biens à vendre et les conseils. Pour les moteurs de recherche : <a class="link" href="/sitemap.xml">sitemap.xml</a>.</p>
+    <h1 class="display d-xl" style="margin-top:14px;">Rechercher <em>sur le site.</em></h1>
+    <p class="lede">Parcourez %d pages classées par thème, des prix au m² en Côte-d’Or aux visites vidéo des biens en Bourgogne.</p>
   </div>
-  <div class="shell sec-mid"><div class="pds">%s</div></div>
+  %s
+  <div class="shell sec-mid"><div class="pds" id="rubriques">%s</div></div>
+  %s
 </section>
-</main>''' % (n, blocs)
+</main>''' % (n, RECHERCHE, blocs, FILTRE)
     h = re.sub(r'<main id="main">.*?</main>', lambda m: main, h, count=1, flags=re.S)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     old = open(OUT, encoding='utf-8').read() if os.path.exists(OUT) else ''

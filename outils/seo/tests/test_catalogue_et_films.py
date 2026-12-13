@@ -53,6 +53,19 @@ class CatalogueEtFilms(unittest.TestCase):
                 self.assertNotIn(url, finition.medias_site.NOMS, chemin)
             self.assertNotRegex(page, r'alt="[^"]+, photo 1(?: sur 1)?"')
 
+    def test_recherche_sur_le_plan_public(self):
+        plan = (ROOT / 'plan-du-site/index.html').read_text(encoding='utf-8')
+        self.assertIn('id="recherche-plan"', plan)
+        liens = re.findall(r'<li><a class="link" href="([^"]+)"', plan)
+        attendus = {urlsplit(u.text).path for u in ET.parse(ROOT / 'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
+        self.assertEqual(set(liens), attendus - {'/plan-du-site/'})
+        for page in [plan, (ROOT / 'index.html').read_text(encoding='utf-8')]:
+            graphe = [o for m in finition._SCRIPT.finditer(page) for o in json.loads(m[2]).get('@graph', [])]
+            site, = [o for o in graphe if o.get('@type') == 'WebSite']
+            action = site['potentialAction']
+            self.assertEqual(action['@type'], 'SearchAction')
+            self.assertEqual(action['target']['urlTemplate'], finition.entites.SITE + '/plan-du-site/#recherche={query}')
+
     def test_portee_des_filtres(self):
         motifs = re.findall(r'^Disallow: (.+)$', (ROOT/'robots.txt').read_text(), re.M)
         def bloque(url):
