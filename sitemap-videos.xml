@@ -386,6 +386,17 @@
     </video:video>
   </url>
   <url>
+    <loc>https://shawez-immo.com/videos/photo-immobiliere-cadrer-cuisine/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://shawez-immo.com/assets/videos/cadrage-photo-cuisine-shawez-ali-poster.jpg</video:thumbnail_loc>
+      <video:title>Photographier une cuisine avec un grand-angle</video:title>
+      <video:description>Dans cette cuisine en longueur, Shawez Ali place son trépied dans un angle. L’écran de l’appareil montre les quatre murs dans un même cadre.</video:description>
+      <video:content_loc>https://shawez-immo.com/assets/videos/cadrage-photo-cuisine-shawez-ali.mp4</video:content_loc>
+      <video:duration>35</video:duration>
+      <video:publication_date>2026-12-13T12:55:05+01:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://shawez-immo.com/videos/preparer-mise-en-vente/</loc>
     <video:video>
       <video:thumbnail_loc>https://shawez-immo.com/preparer-bien-vente-poster.webp</video:thumbnail_loc>

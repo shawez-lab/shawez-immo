@@ -1657,6 +1657,15 @@
   <url><loc>https://shawez-immo.com/acheter-une-maison-a-beaune/</loc>
     <image:image><image:loc>https://shawez-immo.com/assets/maison-pierre-volets-rouges-beaune.webp</image:loc></image:image>
   </url>
+  <url><loc>https://shawez-immo.com/videos/loft-dijon-baignoire-cheminee/</loc>
+    <image:image><image:loc>https://shawez-immo.com/assets/videos/loft-dijon-42-m2-baignoire-cheminee-poster.jpg</image:loc></image:image>
+  </url>
+  <url><loc>https://shawez-immo.com/videos/neuilly-crimolois-dressing-cuisine/</loc>
+    <image:image><image:loc>https://shawez-immo.com/assets/videos/maison-neuilly-crimolois-dressing-cuisine-poster.jpg</image:loc></image:image>
+  </url>
+  <url><loc>https://shawez-immo.com/videos/photo-immobiliere-cadrer-cuisine/</loc>
+    <image:image><image:loc>https://shawez-immo.com/assets/videos/cadrage-photo-cuisine-shawez-ali-poster.jpg</image:loc></image:image>
+  </url>
   <url><loc>https://shawez-immo.com/biens/535-maison-dijon/</loc>
     <image:image><image:loc>https://shawez-immo.com/assets/biens/535/maison-6-pieces-dijon-facade-rue-portail-garage-01-1200.webp</image:loc></image:image>
     <image:image><image:loc>https://shawez-immo.com/assets/biens/535/maison-6-pieces-dijon-salon-salle-manger-lustre-02-1200.webp</image:loc></image:image>
@@ -2149,11 +2158,5 @@
   </url>
   <url><loc>https://shawez-immo.com/biens/5430963-terrain-bligny-sur-ouche/</loc>
     <image:image><image:loc>https://shawez-immo.com/assets/biens/5430963/terrain-bligny-sur-ouche-aerienne-trace-parcelles-01-1200.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://shawez-immo.com/videos/loft-dijon-baignoire-cheminee/</loc>
-    <image:image><image:loc>https://shawez-immo.com/assets/videos/loft-dijon-42-m2-baignoire-cheminee-poster.jpg</image:loc></image:image>
-  </url>
-  <url><loc>https://shawez-immo.com/videos/neuilly-crimolois-dressing-cuisine/</loc>
-    <image:image><image:loc>https://shawez-immo.com/assets/videos/maison-neuilly-crimolois-dressing-cuisine-poster.jpg</image:loc></image:image>
   </url>
 </urlset>

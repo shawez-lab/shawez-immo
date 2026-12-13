@@ -754,5 +754,45 @@
     "piste": "/assets/maison/maison-neuilly-crimolois-dressing-cuisine.vtt",
     "reel": "De_2l5lNFiG",
     "muet": true
+  },
+  "photo-cuisine": {
+    "slug": "photo-immobiliere-cadrer-cuisine",
+    "titre": "Photographier une cuisine avec un grand-angle",
+    "description": "Dans cette cuisine en longueur, Shawez Ali place son trépied dans un angle. L’écran de l’appareil montre les quatre murs dans un même cadre.",
+    "reperes": [
+      [
+        0,
+        "L’appareil sur trépied"
+      ],
+      [
+        7,
+        "Les murs de la cuisine"
+      ],
+      [
+        20,
+        "Le grand-angle et le téléphone"
+      ],
+      [
+        25,
+        "Le cadrage depuis le coin de la pièce"
+      ],
+      [
+        29,
+        "La vérification sur l’écran"
+      ]
+    ],
+    "categorie": "Conseils",
+    "fichier": "/assets/videos/cadrage-photo-cuisine-shawez-ali.mp4",
+    "image": "/assets/videos/cadrage-photo-cuisine-shawez-ali-poster.jpg",
+    "lien": [
+      "/vendre-bien-immobilier-dijon/",
+      "Préparer une vente à Dijon"
+    ],
+    "largeur": 1080,
+    "hauteur": 1920,
+    "transcription": "Par exemple, ici, là, on voit, il nous faut absolument… Il faut qu’on ait absolument, minimum… Trois murs ou quatre murs. Je vous explique juste après comment faire. Par exemple, un, deux… trois et même le quatrième. Alors moi, j’ai un grand-angle. Non mais avec un téléphone, ça peut marcher. Du coup, vous vous placez bien dans le coin. Et hop ! Et là vous pouvez voir, j’ai les quatre murs. Un, deux, trois, quatre. L’avantage de faire ça, c’est qu’on voit vraiment toute la pièce.",
+    "piste": "/assets/maison/cadrage-photo-cuisine-shawez-ali.vtt",
+    "muet": true,
+    "reel": "DZm_vGQoVu-"
   }
 }
