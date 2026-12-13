@@ -1,0 +1,91 @@
+{
+  "pages": {
+    "en/paying-for-french-property-from-abroad/index.html": [
+      [
+        "<p class=\"lede\">The money is where buyers from abroad worry most. In France, it follows a simple path. Here it is.",
+        "<p class=\"lede\">Before wiring money for a property in France, confirm the account details by calling the notaire on a number you verified independently."
+      ],
+      [
+        "<p>In a French purchase, you never pay the seller directly. The deposit and the balance go to the notaire, who pays everyone at the signing. A few precautions make this path completely safe.",
+        "<p>Ask the notaire for a written breakdown of the balance, taxes and fees. Treat any unexpected change of bank details as a reason to stop and check. See the <a class=\"link\" hreflang=\"fr\" href=\"https://www.notaires.fr/fr/actualites/fraude-au-rib-hausse-des-arnarques\">warning from Notaires de France</a> (in French, checked 13 December 2026)."
+      ],
+      [
+        "With the compromis, the deposit is paid to the notaire.",
+        "Read the preliminary agreement to check whether a deposit is required, when it is due and who will hold it."
+      ],
+      [
+        "A few days before the final deed, you transfer the balance and the costs to the notaire's account, held at the Caisse des Dépôts.",
+        "Confirm the amount and the deadline with the notaire before sending funds for completion."
+      ],
+      [
+        "At the signing, the notaire pays the seller, the taxes and the agency, and returns any surplus to you.",
+        "Ask when the final statement will be available and how any surplus will be returned."
+      ],
+      [
+        "No. In France, the money goes through the notaire, who pays the seller at the signing.",
+        "For completion, follow the payment instructions you have verified directly with your notaire."
+      ]
+    ],
+    "en/cooling-off-period-buying-property-france/index.html": [
+      [
+        "<p class=\"lede\">French law gives a private buyer ten days to change their mind after signing for a home. Here is how it works in practice.",
+        "<p class=\"lede\">For a non-professional buyer of a home in France, the ten-day withdrawal period normally starts after formal notice of the preliminary contract. Check how the signed copy was delivered and when."
+      ],
+      [
+        "<p>The ten days start the day after the signed contract is delivered to you: the day after the first presentation of the registered letter, or after the contract is handed to you when it is signed at the notaire's. ",
+        "<p>For notice by registered mail, count from the day after the first delivery attempt. Where a professional authorised for the sale hands you the contract directly under the applicable rules, count from the day after that handover. Ask your notaire to check that the required documents are complete. See <a class=\"link\" hreflang=\"fr\" href=\"https://www.service-public.gouv.fr/particuliers/vosdroits/F2965\">Service Public on preliminary agreements</a> (in French, checked 13 December 2026). "
+      ]
+    ],
+    "conseils-vendeurs/vendre-un-commerce-dijon/index.html": [
+      [
+        "<p class=\"lede\">Un fonds de commerce ne se vend pas comme un appartement. Les cinq points que j'examine avant même de parler de prix, et ce que vous devez préparer.",
+        "<p class=\"lede\">À Dijon, vérifiez d’abord si la vente porte sur le fonds, sur les murs ou sur les deux. Pour le fonds, rapprochez le bail, les comptes et les conditions de financement du repreneur."
+      ],
+      [
+        "<p>Une boutique de centre-ville, un hôtel de vingt et une chambres, un restaurant, des murs commerciaux loués : ce sont des dossiers que je traite au quotidien, et ils ont un point commun. Le repreneur n'achète pas des mètres carrés, il achète une activité, un bail et des chiffres. Avant de parler de prix, voici ce que je regarde.",
+        "<p>Pour une boutique louée, le propriétaire des murs peut vendre le local pendant que le commerçant reste en place. Si le commerçant cède son fonds, le repreneur doit examiner ce que le contrat inclut et les conditions dans lesquelles il pourra poursuivre l’activité."
+      ]
+    ],
+    "conseils-vendeurs/piscine-dijon-declaration-prealable/index.html": [
+      [
+        "<p class=\"lede\">Les seuils, ce que la mairie vérifie, les délais, et l'outil dijonnais que je recommande à mes clients pour monter leur dossier eux-mêmes.",
+        "<p class=\"lede\">À Dijon, une piscine enterrée et non couverte de plus de 10 m² et jusqu’à 100 m² nécessite en principe une déclaration préalable. Vérifiez le secteur et le projet de couverture auprès de la mairie avant de déposer le dossier."
+      ],
+      [
+        "<p>Le code de l'urbanisme fixe trois cas, d'après la surface du bassin et la hauteur de son abri :</p><ul><li><strong>Bassin de 10 m² ou moins</strong> : pas de formalité, sauf si le terrain est en secteur protégé.</li><li><strong>Bassin de plus de 10 m² et jusqu'à 100 m²</strong>, sans abri ou avec un abri de moins de 1,80 m de haut : <strong>déclaration préalable</strong>. C'est le cas de la grande majorité des piscines de jardin.</li><li><strong>Bassin de plus de 100 m², ou abri de 1,80 m et plus</strong> : permis de construire.</li></ul>",
+        "<p>Pour une piscine enterrée sans abri, commencez par mesurer la surface du bassin. Hors secteur protégé, les règles générales sont les suivantes.</p><ul><li><strong>Jusqu’à 10 m² inclus</strong>, le bassin est en principe dispensé de formalité.</li><li><strong>Au-delà de 10 m² et jusqu’à 100 m² inclus</strong>, déposez une déclaration préalable.</li><li><strong>Au-delà de 100 m²</strong>, demandez un permis de construire.</li></ul><p>Un abri, même mobile, peut changer la démarche. Indiquez sa hauteur et la surface du bassin au service urbanisme. Retrouvez les cas particuliers et les délais sur Service Public dans les fiches <a class=\"link\" href=\"https://www.service-public.gouv.fr/particuliers/vosdroits/F31404\">Installer une piscine</a> et <a class=\"link\" href=\"https://www.service-public.gouv.fr/particuliers/vosdroits/F17578\">Déclaration préalable</a>, consultées le 13 décembre 2026.</p>"
+      ],
+      [
+        "Non, pas de formalité, sauf si le terrain est en secteur protégé (abords d'un monument historique, site patrimonial remarquable).",
+        "Pour un bassin enterré sans abri, une dispense est généralement prévue hors secteur protégé. Vérifiez les règles du terrain et toute couverture envisagée auprès de la mairie."
+      ],
+      [
+        "Un mois à compter du dépôt d'un dossier complet, deux mois si l'avis de l'Architecte des Bâtiments de France est requis.",
+        "Pour une déclaration préalable, comptez en principe un mois à partir du dépôt du dossier complet. Vérifiez le récépissé et tout courrier annonçant une modification du délai."
+      ],
+      [
+        "<li><strong>Un mois d'instruction</strong> à compter du dépôt d'un dossier complet. Ce délai passe à deux mois si l'avis de l'Architecte des Bâtiments de France est requis.",
+        "<li>Le délai d’instruction habituel est d’<strong>un mois</strong> à partir du dépôt d’un dossier complet. Conservez le récépissé et vérifiez si la mairie vous notifie une prolongation."
+      ],
+      [
+        "<p>Le dossier complet coûte <strong>30 € TTC</strong>, en paiement unique. La suite est comprise : <strong>le panneau d'affichage</strong>, <strong>la permission de voirie</strong> et <strong>la DAACT</strong> sont préremplis à partir de votre dossier. Et si la mairie demande une pièce, vous modifiez votre dossier <strong>sans surcoût</strong>.",
+        "<p>Avant de choisir une prestation, vérifiez le tarif affiché par le prestataire, les pièces fournies et les conditions de correction si la mairie demande un complément."
+      ],
+      [
+        "30 € TTC le dossier complet, en paiement unique. Le panneau d'affichage, la permission de voirie et la DAACT sont préremplis à partir du dossier.",
+        "Le prestataire indique son tarif avant la commande. Vérifiez ce que le prix comprend, en particulier la préparation des plans et les corrections éventuelles."
+      ]
+    ],
+    "index.html": [
+      [
+        "L'écart entre les annonces et les ventes, quartier par quartier.",
+        "Comparez le prix demandé aux ventes de trois-pièces dans trois secteurs de Dijon."
+      ]
+    ]
+  },
+  "images": {
+    "La première photo décide en deux secondes": "Choisir la première photo d’une annonce immobilière",
+    "Pourquoi la première photo d'une annonce décide en deux secondes.": "Comment choisir la première image à montrer aux acheteurs.",
+    "The first photograph decides in two seconds": "Choosing the first photo for a property listing"
+  }
+}

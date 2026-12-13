@@ -301,6 +301,10 @@ def traiter(s, chemin):
     s=extraits(s,chemin)
     from . import entrees
     s=entrees.appliquer(s,chemin)
+    from . import lectures
+    s=lectures.appliquer(s,chemin)
+    from . import fiches_relues
+    s=fiches_relues.appliquer(s,chemin)
     s=titres(s,chemin)
     s=aligner(s,chemin)
     s=dates_redaction(s,chemin)
@@ -324,4 +328,6 @@ def finaliser(root):
         cible=medias_site.urls(source)
         from . import entrees
         cible=entrees.flux(cible)
+        from . import fiches_relues
+        cible=fiches_relues.appliquer(cible,"conseils/feed.xml")
         if cible!=source:flux.write_text(cible,encoding='utf-8')
