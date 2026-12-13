@@ -2289,11 +2289,14 @@ async function rappelsVisite(ctx) {
   const now = horloge(ctx);
   if (!now) throw new Erreur(400, 'champs');
   const { h, min } = paris(now);
+  // Le réveil du Mac doit distinguer un canal absent d'un contrôle réussi.
+  // Ne renvoyer ni nombre de visites ni coordonnées.
+  if (!mailClients(env)) return json(200, { ok: true, email_clients: false });
   if (h >= 18 && h < 21 && (min === 7 || min === 8)) {
     await limiter(env, 'rappels-visite:' + ip(request), 6, 60);
     await rappels(ctx, now, true);
   }
-  return json(200, { ok: true });
+  return json(200, { ok: true, email_clients: true });
 }
 
 // Un seul créneau de rappel par dossier et jour de Paris. L'insertion conditionnelle est atomique
@@ -2324,6 +2327,9 @@ async function reserverRappel(base, v, now, jour, demain, apres) {
 
 async function rappels(ctx, now = new Date(), dedie = false) {
   const { env } = ctx;
+  // Sans transport vendeur, ne pas consommer la réservation du jour.
+  // Ce contrôle s'applique aussi aux passages automatiques du site.
+  if (!mailClients(env)) return 0;
   const p = paris(now);
   if (p.h < 18 || p.h >= 21) return 0;
   const base = await db(env);

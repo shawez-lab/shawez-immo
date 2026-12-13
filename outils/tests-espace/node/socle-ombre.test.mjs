@@ -271,7 +271,22 @@ async function fixerEssai(id, debut = VISITE_DEMAIN, fixee = MATIN) {
   await DB.prepare("INSERT INTO visites (demande_id, etat, debut, fixee_le, cree_le) VALUES (?1, 'fixee', ?2, ?3, ?3)").bind(id, debut, fixee).run();
 }
 
-const REPONSE_REVEIL = { status: 200, corps: { ok: true } };
+const REPONSE_REVEIL = { status: 200, corps: { ok: true, email_clients: true } };
+test('sans envoi externe, aucun rappel consommé, même au passage du site', async () => {
+  const id = await dossier('attend-le-canal@example.invalid');
+  await vider();
+  await fixerEssai(id);
+  const interne = { ...ENV, RESEND_API_KEY: '', MAILER: { fetch: async () => { throw new Error('appel inattendu'); } } };
+  assert.deepEqual(await reveil(SOIR_07, { env: interne }), { status: 200, corps: { ok: true, email_clients: false } });
+  assert.equal((await appeler(interne, 'taches', SOIR_07)).corps.rappels, 0);
+  assert.equal((await DB.prepare('SELECT rappel_le FROM visites WHERE demande_id=?1').bind(id).first()).rappel_le, null);
+  assert.equal(await DB.prepare("SELECT id FROM evenements WHERE demande_id=?1 AND type='rappel_reserve'").bind(id).first(), null);
+  assert.equal(boite.length, 0);
+  await reveil('2031-12-14T18:07:00Z');
+  await reveil('2031-12-14T19:07:00Z');
+  assert.deepEqual(boite.map(m => m.to), [['attend-le-canal@example.invalid']]);
+});
+
 test('réveil dédié : hôte, origine, marqueur, horloge serveur, heures de Paris et aucune tâche annexe', async (t) => {
   const id = await dossier('dedie@example.invalid');
   await vider();
