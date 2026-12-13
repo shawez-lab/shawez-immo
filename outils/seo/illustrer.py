@@ -509,6 +509,12 @@ EXIGEANTS = {'salle-de-bain': 9.0, 'salle-de-bain-ancienne': 9.0, 'salle-eau-dou
              'garage': 7.0, 'wc': 12.0, 'couloir': 6.0}
 
 
+if __package__:
+    from .medias_site import urls as publique
+else:
+    from medias_site import urls as publique
+
+
 class Photo:
     def __init__(self, src, og, desc, tags, commune, cle, mini=0.0):
         self.src, self.og, self.desc, self.tags = src, og, desc, tags
@@ -521,7 +527,7 @@ class Photo:
 def banque_photos():
     out = []
     for f, desc, tags, com in ASSETS:
-        p = '/assets/' + f
+        p = publique('/assets/' + f)
         if f[:-5] in ECARTEES_ASSETS:
             continue
         if not os.path.exists(os.path.join(ROOT, p.lstrip('/'))):
@@ -533,8 +539,8 @@ def banque_photos():
     for ref, num, sujet in BIENS_PHOTOS:
         if sujet not in SUJETS or (ref, num) in ECARTEES_BIENS:
             continue
-        p640 = '/assets/biens/%s/%d-640.webp' % (ref, num)
-        p1200 = '/assets/biens/%s/%d-1200.webp' % (ref, num)
+        p640 = publique('/assets/biens/%s/%d-640.webp' % (ref, num))
+        p1200 = publique('/assets/biens/%s/%d-1200.webp' % (ref, num))
         if not os.path.exists(os.path.join(ROOT, p640.lstrip('/'))):
             continue
         if not os.path.exists(os.path.join(ROOT, p1200.lstrip('/'))):
@@ -584,7 +590,7 @@ def banque_videos():
         # Écarter les anciens prix, les doublons, le film retiré et les données obsolètes.
         if cle in {'v2', 'v5', 'v20', 'v35', 'v38'}:
             continue
-        src, poster = '/%s.mp4' % cle, '/%s-poster.webp' % cle
+        src, poster = publique('/%s.mp4' % cle), publique('/%s-poster.webp' % cle)
         if not os.path.exists(os.path.join(ROOT, src.lstrip('/'))):
             continue
         if not poster_pour(src, poster):
@@ -602,8 +608,8 @@ def banque_videos():
         v.mini = 7.0 if 'chateau' in tags else 0.0
         out.append(v)
     for ref, tfr, ten, tnl, tags, d in VIDEOS_BIENS:
-        src = '/assets/biens/%s/video.mp4' % ref
-        poster = '/assets/biens/%s/video-poster.webp' % ref
+        src = publique('/assets/biens/%s/video.mp4' % ref)
+        poster = publique('/assets/biens/%s/video-poster.webp' % ref)
         if not os.path.exists(os.path.join(ROOT, src.lstrip('/'))):
             continue
         if not poster_pour(src, poster):

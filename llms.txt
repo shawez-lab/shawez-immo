@@ -3,8 +3,8 @@
 > Shawez Ali est agent immobilier à Dijon (statut : agent commercial en immobilier) rattaché à l'agence immobilière GRAVELIN IMMO, 30 rue Bannelier, 21000 Dijon. Il estime et vend des appartements, des maisons, des châteaux et biens de prestige, des immeubles, des terrains, des fonds de commerce (restaurants, hôtels, boutiques) et des murs commerciaux, dans toute la Bourgogne, depuis Dijon. Il fait aussi la mise en location (recherche du locataire, bail, état des lieux), sans gestion locative. Chaque bien confié est photographié et filmé (drone pour les maisons). Estimation offerte et sans engagement. Téléphone : 07 67 57 92 28. E-mail : shawez@gravelin-immo.com.
 
 Faits vérifiables :
-- Shawez Ali exerce chez GRAVELIN IMMO. Robin et Jason préparent les images et les films des biens. Le site présente le travail de Shawez et les annonces de l’agence.
-- Nom : Shawez Ali. Métier : agent immobilier. Statut : agent commercial en immobilier, rattaché à GRAVELIN IMMO (titulaire de la carte professionnelle). SIREN 843 345 380.
+- Shawez Ali exerce chez GRAVELIN IMMO. Le site présente le travail de Shawez et les annonces de l’agence.
+- Nom : Shawez Ali. Métier : agent immobilier. Statut : agent commercial en immobilier, rattaché à GRAVELIN IMMO (titulaire de la carte professionnelle). [Mentions légales](https://shawez-immo.com/mentions-legales/).
 - Adresse de l'agence : 30 rue Bannelier, 21000 Dijon (près des Halles), téléphone de l'agence : 03 45 34 35 31. Visites des biens du lundi au samedi. Fiche Google : Shawez Ali. Mes horaires téléphoniques : du lundi au vendredi de 9 h à 19 h.
 - Ce qu'il vend : appartements et maisons ; châteaux, propriétés et biens de prestige (par exemple un château dont l'origine remonte au XVIIIe siècle, sur un domaine de 15 hectares à Saint-Gervais-en-Vallière, près de Beaune) ; immeubles de rapport ; terrains à bâtir ; fonds de commerce (hôtellerie-restauration, boutiques) ; murs commerciaux, bureaux et locaux. Les commerces sont présentés sous accord de confidentialité.
 - Secteurs : toute la Bourgogne (Côte-d’Or, Saône-et-Loire, Yonne et Nièvre). Parmi les communes desservies, Dijon et ses quartiers (centre historique, Montchapet, République, Grésilles, Drapeau-Maladière, Montmuzard…), Talant, Fontaine-lès-Dijon, Chenôve, Quetigny, Longvic, Chevigny-Saint-Sauveur, Saint-Apollinaire, Marsannay-la-Côte, Plombières-lès-Dijon, Neuilly-Crimolois, Ahuy, Daix, Perrigny-lès-Dijon, Sennecey-lès-Dijon, Couchey, Fenay, Gevrey-Chambertin, Nuits-Saint-Georges, Beaune, Genlis, Auxonne, Is-sur-Tille, et le reste de la Côte-d'Or.
@@ -35,8 +35,23 @@ Faits vérifiables :
 - [Saint-Apollinaire](https://shawez-immo.com/prix-immobilier-saint-apollinaire/#ventes-et-trajets) — Le prix médian des 41 appartements de trois pièces de 60 à 69 m² vendus de 2023 à 2025 dans la sélection DVF était de 185 000 €.
 - [Comparer deux maisons vendues à Dijon](https://shawez-immo.com/estimation-immobiliere-dijon/#estimation-texte) — En décembre 2025, deux maisons de 60 m² ont été vendues respectivement 140 000 € à Montchapet et 200 000 € dans le quartier Université. Ces exemples individuels ne fixent pas la valeur d'une autre maison.
 - [Ventes à Montchapet](https://shawez-immo.com/estimation-immobiliere-dijon/montchapet/#ventes) et [ventes dans le quartier Université](https://shawez-immo.com/estimation-immobiliere-dijon/universite/#ventes) — Source publique [DVF, DGFiP et Etalab](https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees).
-- [T1 près des Facultés à Dijon](https://shawez-immo.com/estimation-immobiliere-dijon/universite/#detail-semestre) — Dans le périmètre du conseil de quartier Université, les 46 appartements d’une pièce vendus au premier semestre 2026 donnent un prix médian de 76 500 € et une surface médiane de 20 m².
-- [T3 à Montchapet](https://shawez-immo.com/estimation-immobiliere-dijon/montchapet/#detail-semestre) et [T3 dans le centre-ville de Dijon](https://shawez-immo.com/estimation-immobiliere-dijon/centre-ville/#detail-semestre) — Pour les appartements de trois pièces vendus au premier semestre 2026, les prix médians s’établissent à 173 300 € sur 85 ventes à Montchapet et 163 750 € sur 46 ventes dans le centre-ville. Source DVF du 20 octobre 2026, seuil de 30 ventes par groupe.
+
+## Les neuf quartiers de Dijon au premier semestre 2026
+
+Ventes simples de janvier à juin 2026. Pour chaque groupe, le prix total médian et le prix médian au m² sont calculés séparément. Les médianes semestrielles sont publiées à partir de 30 ventes. [Données DVF géolocalisées du 20 octobre 2026](https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees).
+
+- [Bourroches, Port du Canal, Valendons et Montagne Sainte-Anne](https://shawez-immo.com/estimation-immobiliere-dijon/bourroches-port-du-canal-valendons-montagne-sainte-anne/#ventes-2026) — 37 maisons, 214 000 € en médiane et 2 628 €/m².
+- [Centre-ville](https://shawez-immo.com/estimation-immobiliere-dijon/centre-ville/#ventes-2026) — 76 T1 à 3 426 €/m² et 76 T2 à 3 013 €/m² en médiane.
+- [Chevreul-Parc](https://shawez-immo.com/estimation-immobiliere-dijon/chevreul-parc/#ventes-2026) — 44 T3 à 152 250 € et 2 373 €/m² en médiane.
+- [Fontaine d’Ouche, Faubourg Raines, Larrey et Motte Giron](https://shawez-immo.com/estimation-immobiliere-dijon/fontaine-d-ouche-faubourg-raines-larrey-motte-giron/#ventes-2026) — 30 T3 à 120 550 € et 2 075 €/m² en médiane.
+- [Grésilles](https://shawez-immo.com/estimation-immobiliere-dijon/gresilles/#ventes-2026) — 16 ventes d’appartements, sous le seuil de 30. Aucune médiane semestrielle publiée.
+- [Maladière, Drapeau et Clemenceau](https://shawez-immo.com/estimation-immobiliere-dijon/maladiere-drapeau-clemenceau/#ventes-2026) — 30 T2 à 2 960 €/m² et 43 T3 à 2 463 €/m² en médiane.
+- [Montchapet](https://shawez-immo.com/estimation-immobiliere-dijon/montchapet/#ventes-2026) — 85 T3 à 173 300 € et 2 612 €/m² en médiane.
+- [Université](https://shawez-immo.com/estimation-immobiliere-dijon/universite/#ventes-2026) — 46 T1 à 76 500 € et 3 087 €/m² en médiane.
+- [Varennes, Toison d’Or et Joffre](https://shawez-immo.com/estimation-immobiliere-dijon/varennes-toison-d-or-joffre/#ventes-2026) — 32 T3 à 186 500 € et 2 682 €/m² en médiane.
+
+## Visites et annonces
+
 - [Visites des biens disponibles](https://shawez-immo.com/videos-immobilier-dijon/#visites) — Films avec repères minutés et liens vers les annonces. Consulter la fiche du bien pour le prix et la disponibilité.
 - [Conseils en vidéo et visites d’archives](https://shawez-immo.com/videos-immobilier-dijon/#collection) — Les archives décrivent les biens au moment du tournage. Elles ne constituent pas des annonces en cours.
 - [Plan des vidéos](https://shawez-immo.com/sitemap-videos.xml) — Chaque adresse correspond à un film et à sa page de lecture.
@@ -108,7 +123,84 @@ Faits vérifiables :
 
 Le [tableau des prix en Côte-d’Or](https://shawez-immo.com/prix-immobilier-cote-d-or/#le-tableau) porte sur les ventes simples de 2023 à 2025. Les prix des maisons et des appartements sont séparés lorsque les effectifs le permettent. Les encadrés de janvier à juin 2026 couvrent un semestre distinct. Pour Dijon, consulter les [prix par type de logement et nombre de pièces](https://shawez-immo.com/estimation-immobiliere-dijon/#prix-par-pieces).
 
-[Ahuy](https://shawez-immo.com/prix-immobilier-ahuy/) · [Aiserey](https://shawez-immo.com/prix-immobilier-aiserey/) · [Arc-sur-Tille](https://shawez-immo.com/prix-immobilier-arc-sur-tille/) · [Arnay-le-Duc](https://shawez-immo.com/prix-immobilier-arnay-le-duc/) · [Asnières-lès-Dijon](https://shawez-immo.com/prix-immobilier-asnieres-les-dijon/) · [Auxonne](https://shawez-immo.com/prix-immobilier-auxonne/) · [Beaune](https://shawez-immo.com/prix-immobilier-beaune/) · [Beire-le-Châtel](https://shawez-immo.com/prix-immobilier-beire-le-chatel/) · [Belleneuve](https://shawez-immo.com/prix-immobilier-belleneuve/) · [Bligny-lès-Beaune](https://shawez-immo.com/prix-immobilier-bligny-les-beaune/) · [Bligny-sur-Ouche](https://shawez-immo.com/prix-immobilier-bligny-sur-ouche/) · [Brazey-en-Plaine](https://shawez-immo.com/prix-immobilier-brazey-en-plaine/) · [Châtillon-sur-Seine](https://shawez-immo.com/prix-immobilier-chatillon-sur-seine/) · [Chenôve](https://shawez-immo.com/prix-immobilier-chenove/) · [Chevigny-Saint-Sauveur](https://shawez-immo.com/prix-immobilier-chevigny-saint-sauveur/) · [Collonges-et-Premières](https://shawez-immo.com/prix-immobilier-collonges-les-premieres/) · [Corcelles-les-Monts](https://shawez-immo.com/prix-immobilier-corcelles-les-monts/) · [Corgoloin](https://shawez-immo.com/prix-immobilier-corgoloin/) · [Couchey](https://shawez-immo.com/prix-immobilier-couchey/) · [Couternon](https://shawez-immo.com/prix-immobilier-couternon/) · [Daix](https://shawez-immo.com/prix-immobilier-daix/) · [Esbarres](https://shawez-immo.com/prix-immobilier-esbarres/) · [Fénay](https://shawez-immo.com/prix-immobilier-fenay/) · [Fleurey-sur-Ouche](https://shawez-immo.com/prix-immobilier-fleurey-sur-ouche/) · [Fontaine-Française](https://shawez-immo.com/prix-immobilier-fontaine-francaise/) · [Fontaine-lès-Dijon](https://shawez-immo.com/prix-immobilier-fontaine-les-dijon/) · [Genlis](https://shawez-immo.com/prix-immobilier-genlis/) · [Gevrey-Chambertin](https://shawez-immo.com/prix-immobilier-gevrey-chambertin/) · [Is-sur-Tille](https://shawez-immo.com/prix-immobilier-is-sur-tille/) · [Labergement-lès-Seurre](https://shawez-immo.com/prix-immobilier-labergement-les-seurre/) · [Ladoix-Serrigny](https://shawez-immo.com/prix-immobilier-ladoix-serrigny/) · [Lamarche-sur-Saône](https://shawez-immo.com/prix-immobilier-lamarche-sur-saone/) · [Longchamp](https://shawez-immo.com/prix-immobilier-longchamp/) · [Longeault-Pluvault](https://shawez-immo.com/prix-immobilier-longeault-pluvault/) · [Longecourt-en-Plaine](https://shawez-immo.com/prix-immobilier-longecourt-en-plaine/) · [Longvic](https://shawez-immo.com/prix-immobilier-longvic/) · [Losne](https://shawez-immo.com/prix-immobilier-losne/) · [Magny-sur-Tille](https://shawez-immo.com/prix-immobilier-magny-sur-tille/) · [Marcilly-sur-Tille](https://shawez-immo.com/prix-immobilier-marcilly-sur-tille/) · [Marsannay-la-Côte](https://shawez-immo.com/prix-immobilier-marsannay-la-cote/) · [Messigny-et-Vantoux](https://shawez-immo.com/prix-immobilier-messigny-et-vantoux/) · [Meursault](https://shawez-immo.com/prix-immobilier-meursault/) · [Mirebeau-sur-Bèze](https://shawez-immo.com/prix-immobilier-mirebeau-sur-beze/) · [Montbard](https://shawez-immo.com/prix-immobilier-montbard/) · [Neuilly-Crimolois](https://shawez-immo.com/prix-immobilier-neuilly-crimolois/) · [Nolay](https://shawez-immo.com/prix-immobilier-nolay/) · [Nuits-Saint-Georges](https://shawez-immo.com/prix-immobilier-nuits-saint-georges/) · [Perrigny-lès-Dijon](https://shawez-immo.com/prix-immobilier-perrigny-les-dijon/) · [Perrigny-sur-l'Ognon](https://shawez-immo.com/prix-immobilier-perrigny-sur-l-ognon/) · [Plombières-lès-Dijon](https://shawez-immo.com/prix-immobilier-plombieres-les-dijon/) · [Pontailler-sur-Saône](https://shawez-immo.com/prix-immobilier-pontailler-sur-saone/) · [Pouilly-en-Auxois](https://shawez-immo.com/prix-immobilier-pouilly-en-auxois/) · [Quetigny](https://shawez-immo.com/prix-immobilier-quetigny/) · [Remilly-sur-Tille](https://shawez-immo.com/prix-immobilier-remilly-sur-tille/) · [Ruffey-lès-Echirey](https://shawez-immo.com/prix-immobilier-ruffey-les-echirey/) · [Saint-Apollinaire](https://shawez-immo.com/prix-immobilier-saint-apollinaire/) · [Saint-Jean-de-Losne](https://shawez-immo.com/prix-immobilier-saint-jean-de-losne/) · [Saint-Julien](https://shawez-immo.com/prix-immobilier-saint-julien/) · [Saint-Usage](https://shawez-immo.com/prix-immobilier-saint-usage/) · [Sainte-Marie-la-Blanche](https://shawez-immo.com/prix-immobilier-sainte-marie-la-blanche/) · [Saulieu](https://shawez-immo.com/prix-immobilier-saulieu/) · [Savigny-le-Sec](https://shawez-immo.com/prix-immobilier-savigny-le-sec/) · [Savigny-lès-Beaune](https://shawez-immo.com/prix-immobilier-savigny-les-beaune/) · [Selongey](https://shawez-immo.com/prix-immobilier-selongey/) · [Semur-en-Auxois](https://shawez-immo.com/prix-immobilier-semur-en-auxois/) · [Sennecey-lès-Dijon](https://shawez-immo.com/prix-immobilier-sennecey-les-dijon/) · [Seurre](https://shawez-immo.com/prix-immobilier-seurre/) · [Talant](https://shawez-immo.com/prix-immobilier-talant/) · [Tart](https://shawez-immo.com/prix-immobilier-tart/) · [Thorey-en-Plaine](https://shawez-immo.com/prix-immobilier-thorey-en-plaine/) · [Til-Châtel](https://shawez-immo.com/prix-immobilier-til-chatel/) · [Varois-et-Chaignot](https://shawez-immo.com/prix-immobilier-varois-et-chaignot/) · [Velars-sur-Ouche](https://shawez-immo.com/prix-immobilier-velars-sur-ouche/) · [Venarey-les-Laumes](https://shawez-immo.com/prix-immobilier-venarey-les-laumes/) · [Villers-les-Pots](https://shawez-immo.com/prix-immobilier-villers-les-pots/) · [Vitteaux](https://shawez-immo.com/prix-immobilier-vitteaux/)
+Médianes DVF de 2023 à 2025 par type de logement, à partir de dix ventes dans la commune. Le nombre indiqué correspond aux ventes retenues pour le calcul.
+
+- [Ahuy](https://shawez-immo.com/prix-immobilier-ahuy/) — 13 appartements à 3 170 €/m², 36 maisons à 3 180 €/m² en médiane.
+- [Aiserey](https://shawez-immo.com/prix-immobilier-aiserey/) — 45 maisons à 2 260 €/m² en médiane.
+- [Arc-sur-Tille](https://shawez-immo.com/prix-immobilier-arc-sur-tille/) — 13 appartements à 2 310 €/m², 49 maisons à 2 540 €/m² en médiane.
+- [Arnay-le-Duc](https://shawez-immo.com/prix-immobilier-arnay-le-duc/) — 41 maisons à 1 150 €/m² en médiane.
+- [Asnières-lès-Dijon](https://shawez-immo.com/prix-immobilier-asnieres-les-dijon/) — 28 maisons à 3 380 €/m² en médiane.
+- [Auxonne](https://shawez-immo.com/prix-immobilier-auxonne/) — 97 appartements à 1 200 €/m², 129 maisons à 1 880 €/m² en médiane.
+- [Beaune](https://shawez-immo.com/prix-immobilier-beaune/) — 558 appartements à 2 550 €/m², 352 maisons à 2 640 €/m² en médiane.
+- [Beire-le-Châtel](https://shawez-immo.com/prix-immobilier-beire-le-chatel/) — 28 maisons à 2 300 €/m² en médiane.
+- [Belleneuve](https://shawez-immo.com/prix-immobilier-belleneuve/) — 43 maisons à 2 330 €/m² en médiane.
+- [Bligny-lès-Beaune](https://shawez-immo.com/prix-immobilier-bligny-les-beaune/) — 32 maisons à 2 630 €/m² en médiane.
+- [Bligny-sur-Ouche](https://shawez-immo.com/prix-immobilier-bligny-sur-ouche/) — 32 maisons à 1 290 €/m² en médiane.
+- [Brazey-en-Plaine](https://shawez-immo.com/prix-immobilier-brazey-en-plaine/) — 77 maisons à 2 020 €/m² en médiane.
+- [Châtillon-sur-Seine](https://shawez-immo.com/prix-immobilier-chatillon-sur-seine/) — 94 appartements à 710 €/m², 128 maisons à 1 100 €/m² en médiane.
+- [Chenôve](https://shawez-immo.com/prix-immobilier-chenove/) — 290 appartements à 1 200 €/m², 116 maisons à 2 580 €/m² en médiane.
+- [Chevigny-Saint-Sauveur](https://shawez-immo.com/prix-immobilier-chevigny-saint-sauveur/) — 352 appartements à 2 570 €/m², 143 maisons à 2 860 €/m² en médiane.
+- [Collonges-et-Premières](https://shawez-immo.com/prix-immobilier-collonges-les-premieres/) — 31 maisons à 2 250 €/m² en médiane.
+- [Corcelles-les-Monts](https://shawez-immo.com/prix-immobilier-corcelles-les-monts/) — 29 maisons à 3 040 €/m² en médiane.
+- [Corgoloin](https://shawez-immo.com/prix-immobilier-corgoloin/) — 38 maisons à 2 220 €/m² en médiane.
+- [Couchey](https://shawez-immo.com/prix-immobilier-couchey/) — 46 maisons à 2 650 €/m² en médiane.
+- [Couternon](https://shawez-immo.com/prix-immobilier-couternon/) — 29 maisons à 2 980 €/m² en médiane.
+- [Daix](https://shawez-immo.com/prix-immobilier-daix/) — 41 maisons à 3 370 €/m² en médiane.
+- [Esbarres](https://shawez-immo.com/prix-immobilier-esbarres/) — 30 maisons à 1 610 €/m² en médiane.
+- [Fénay](https://shawez-immo.com/prix-immobilier-fenay/) — 51 maisons à 2 590 €/m² en médiane.
+- [Fleurey-sur-Ouche](https://shawez-immo.com/prix-immobilier-fleurey-sur-ouche/) — 40 maisons à 2 490 €/m² en médiane.
+- [Fontaine-Française](https://shawez-immo.com/prix-immobilier-fontaine-francaise/) — 42 maisons à 1 520 €/m² en médiane.
+- [Fontaine-lès-Dijon](https://shawez-immo.com/prix-immobilier-fontaine-les-dijon/) — 206 appartements à 2 560 €/m², 192 maisons à 3 400 €/m² en médiane.
+- [Genlis](https://shawez-immo.com/prix-immobilier-genlis/) — 50 appartements à 1 530 €/m², 104 maisons à 2 190 €/m² en médiane.
+- [Gevrey-Chambertin](https://shawez-immo.com/prix-immobilier-gevrey-chambertin/) — 67 appartements à 2 320 €/m², 54 maisons à 2 660 €/m² en médiane.
+- [Is-sur-Tille](https://shawez-immo.com/prix-immobilier-is-sur-tille/) — 112 maisons à 2 120 €/m² en médiane.
+- [Labergement-lès-Seurre](https://shawez-immo.com/prix-immobilier-labergement-les-seurre/) — 31 maisons à 1 320 €/m² en médiane.
+- [Ladoix-Serrigny](https://shawez-immo.com/prix-immobilier-ladoix-serrigny/) — 47 maisons à 2 240 €/m² en médiane.
+- [Lamarche-sur-Saône](https://shawez-immo.com/prix-immobilier-lamarche-sur-saone/) — 68 maisons à 1 850 €/m² en médiane.
+- [Longchamp](https://shawez-immo.com/prix-immobilier-longchamp/) — 30 maisons à 2 210 €/m² en médiane.
+- [Longeault-Pluvault](https://shawez-immo.com/prix-immobilier-longeault-pluvault/) — 39 maisons à 2 290 €/m² en médiane.
+- [Longecourt-en-Plaine](https://shawez-immo.com/prix-immobilier-longecourt-en-plaine/) — 32 maisons à 2 660 €/m² en médiane.
+- [Longvic](https://shawez-immo.com/prix-immobilier-longvic/) — 171 appartements à 2 180 €/m², 105 maisons à 2 710 €/m² en médiane.
+- [Losne](https://shawez-immo.com/prix-immobilier-losne/) — 45 maisons à 1 720 €/m² en médiane.
+- [Magny-sur-Tille](https://shawez-immo.com/prix-immobilier-magny-sur-tille/) — 25 maisons à 2 660 €/m² en médiane.
+- [Marcilly-sur-Tille](https://shawez-immo.com/prix-immobilier-marcilly-sur-tille/) — 56 maisons à 2 100 €/m² en médiane.
+- [Marsannay-la-Côte](https://shawez-immo.com/prix-immobilier-marsannay-la-cote/) — 14 appartements à 2 360 €/m², 151 maisons à 2 520 €/m² en médiane.
+- [Messigny-et-Vantoux](https://shawez-immo.com/prix-immobilier-messigny-et-vantoux/) — 40 maisons à 3 020 €/m² en médiane.
+- [Meursault](https://shawez-immo.com/prix-immobilier-meursault/) — 33 maisons à 2 940 €/m² en médiane.
+- [Mirebeau-sur-Bèze](https://shawez-immo.com/prix-immobilier-mirebeau-sur-beze/) — 50 maisons à 2 160 €/m² en médiane.
+- [Montbard](https://shawez-immo.com/prix-immobilier-montbard/) — 48 appartements à 980 €/m², 105 maisons à 1 290 €/m² en médiane.
+- [Neuilly-Crimolois](https://shawez-immo.com/prix-immobilier-neuilly-crimolois/) — 16 appartements à 2 790 €/m², 54 maisons à 2 720 €/m² en médiane.
+- [Nolay](https://shawez-immo.com/prix-immobilier-nolay/) — 65 maisons à 1 030 €/m² en médiane.
+- [Nuits-Saint-Georges](https://shawez-immo.com/prix-immobilier-nuits-saint-georges/) — 99 appartements à 1 970 €/m², 113 maisons à 2 380 €/m² en médiane.
+- [Perrigny-lès-Dijon](https://shawez-immo.com/prix-immobilier-perrigny-les-dijon/) — 16 appartements à 2 980 €/m², 41 maisons à 2 910 €/m² en médiane.
+- [Perrigny-sur-l'Ognon](https://shawez-immo.com/prix-immobilier-perrigny-sur-l-ognon/) — 35 maisons à 1 720 €/m² en médiane.
+- [Plombières-lès-Dijon](https://shawez-immo.com/prix-immobilier-plombieres-les-dijon/) — 28 appartements à 2 290 €/m², 68 maisons à 2 700 €/m² en médiane.
+- [Pontailler-sur-Saône](https://shawez-immo.com/prix-immobilier-pontailler-sur-saone/) — 55 maisons à 1 830 €/m² en médiane.
+- [Pouilly-en-Auxois](https://shawez-immo.com/prix-immobilier-pouilly-en-auxois/) — 38 maisons à 1 860 €/m² en médiane.
+- [Quetigny](https://shawez-immo.com/prix-immobilier-quetigny/) — 140 appartements à 1 940 €/m², 91 maisons à 2 660 €/m² en médiane.
+- [Remilly-sur-Tille](https://shawez-immo.com/prix-immobilier-remilly-sur-tille/) — 30 maisons à 2 770 €/m² en médiane.
+- [Ruffey-lès-Echirey](https://shawez-immo.com/prix-immobilier-ruffey-les-echirey/) — 28 maisons à 2 740 €/m² en médiane.
+- [Saint-Apollinaire](https://shawez-immo.com/prix-immobilier-saint-apollinaire/) — 140 appartements à 2 950 €/m², 166 maisons à 2 970 €/m² en médiane.
+- [Saint-Jean-de-Losne](https://shawez-immo.com/prix-immobilier-saint-jean-de-losne/) — 45 appartements à 950 €/m², 14 maisons à 1 150 €/m² en médiane.
+- [Saint-Julien](https://shawez-immo.com/prix-immobilier-saint-julien/) — 37 maisons à 2 890 €/m² en médiane.
+- [Saint-Usage](https://shawez-immo.com/prix-immobilier-saint-usage/) — 46 maisons à 1 950 €/m² en médiane.
+- [Sainte-Marie-la-Blanche](https://shawez-immo.com/prix-immobilier-sainte-marie-la-blanche/) — 28 maisons à 2 320 €/m² en médiane.
+- [Saulieu](https://shawez-immo.com/prix-immobilier-saulieu/) — 60 maisons à 1 200 €/m² en médiane.
+- [Savigny-le-Sec](https://shawez-immo.com/prix-immobilier-savigny-le-sec/) — 30 maisons à 2 820 €/m² en médiane.
+- [Savigny-lès-Beaune](https://shawez-immo.com/prix-immobilier-savigny-les-beaune/) — 39 maisons à 2 500 €/m² en médiane.
+- [Selongey](https://shawez-immo.com/prix-immobilier-selongey/) — 77 maisons à 1 710 €/m² en médiane.
+- [Semur-en-Auxois](https://shawez-immo.com/prix-immobilier-semur-en-auxois/) — 31 appartements à 1 600 €/m², 66 maisons à 1 860 €/m² en médiane.
+- [Sennecey-lès-Dijon](https://shawez-immo.com/prix-immobilier-sennecey-les-dijon/) — 48 maisons à 2 670 €/m² en médiane.
+- [Seurre](https://shawez-immo.com/prix-immobilier-seurre/) — 21 appartements à 1 190 €/m², 94 maisons à 1 340 €/m² en médiane.
+- [Talant](https://shawez-immo.com/prix-immobilier-talant/) — 251 appartements à 2 300 €/m², 134 maisons à 3 110 €/m² en médiane.
+- [Tart](https://shawez-immo.com/prix-immobilier-tart/) — 30 maisons à 2 500 €/m² en médiane.
+- [Thorey-en-Plaine](https://shawez-immo.com/prix-immobilier-thorey-en-plaine/) — 33 maisons à 2 500 €/m² en médiane.
+- [Til-Châtel](https://shawez-immo.com/prix-immobilier-til-chatel/) — 31 maisons à 1 740 €/m² en médiane.
+- [Varois-et-Chaignot](https://shawez-immo.com/prix-immobilier-varois-et-chaignot/) — 58 maisons à 3 070 €/m² en médiane.
+- [Velars-sur-Ouche](https://shawez-immo.com/prix-immobilier-velars-sur-ouche/) — 17 appartements à 1 670 €/m², 46 maisons à 2 530 €/m² en médiane.
+- [Venarey-les-Laumes](https://shawez-immo.com/prix-immobilier-venarey-les-laumes/) — 42 maisons à 1 680 €/m² en médiane.
+- [Villers-les-Pots](https://shawez-immo.com/prix-immobilier-villers-les-pots/) — 41 maisons à 1 980 €/m² en médiane.
+- [Vitteaux](https://shawez-immo.com/prix-immobilier-vitteaux/) — 34 maisons à 1 010 €/m² en médiane.
 
 ## Optional
 - [Plan du site](https://shawez-immo.com/plan-du-site/): toutes les pages, classées par thème.
@@ -117,3 +209,4 @@ Le [tableau des prix en Côte-d’Or](https://shawez-immo.com/prix-immobilier-co
 - [Vidéos](https://shawez-immo.com/videos-immobilier-dijon/)
 - [Podcast](https://shawez-immo.com/podcast/)
 - [Mentions légales](https://shawez-immo.com/mentions-legales/)
+- [Images des pages et des annonces](https://shawez-immo.com/sitemap-images.xml)

@@ -1,0 +1,2190 @@
+{
+ "prix-immobilier-ahuy/index.html": {
+  "nom": "Ahuy",
+  "volume": 49,
+  "types": {
+   "Appartements": [
+    "13",
+    "3 170 €/m²",
+    "154 000 €",
+    "52 m²"
+   ],
+   "Maisons": [
+    "36",
+    "3 180 €/m²",
+    "326 000 €",
+    "103 m²"
+   ]
+  },
+  "intro": null,
+  "mode": "local"
+ },
+ "prix-immobilier-aiserey/index.html": {
+  "nom": "Aiserey",
+  "volume": 48,
+  "types": {
+   "Appartements": [
+    "3",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "45",
+    "2 260 €/m²",
+    "231 000 €",
+    "100 m²"
+   ]
+  },
+  "intro": null,
+  "mode": "local",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Aiserey ?",
+   "À Aiserey, la sélection DVF compte 28 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 227 000 €. La moitié des ventes se situe entre 196 000 et 258 000 € environ."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 28,
+   "quartiles": [
+    196250.0,
+    227000.0,
+    258125.0
+   ]
+  }
+ },
+ "prix-immobilier-arc-sur-tille/index.html": {
+  "nom": "Arc-sur-Tille",
+  "volume": 62,
+  "types": {
+   "Appartements": [
+    "13",
+    "2 310 €/m²",
+    "148 000 €",
+    "65 m²"
+   ],
+   "Maisons": [
+    "49",
+    "2 540 €/m²",
+    "278 800 €",
+    "106 m²"
+   ]
+  },
+  "intro": null,
+  "mode": "local",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Arc-sur-Tille ?",
+   "À Arc-sur-Tille, la sélection DVF compte 26 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 267 000 €. La moitié des ventes se situe entre 238 000 et 305 000 € environ."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 26,
+   "quartiles": [
+    237500.0,
+    266500.0,
+    305240.0
+   ]
+  }
+ },
+ "prix-immobilier-arnay-le-duc/index.html": {
+  "nom": "Arnay-le-Duc",
+  "volume": 47,
+  "types": {
+   "Appartements": [
+    "6",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "41",
+    "1 150 €/m²",
+    "110 000 €",
+    "95 m²"
+   ]
+  },
+  "intro": "À Arnay-le-Duc, le prix médian des maisons atteint 1 150 €/m² sur les 41 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Arnay-le-Duc ?",
+   "À Arnay-le-Duc, la sélection DVF compte 19 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 129 000 €. La moitié des ventes se situe entre 110 000 et 150 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 19,
+   "quartiles": [
+    110000.0,
+    129420,
+    150000.0
+   ]
+  }
+ },
+ "prix-immobilier-asnieres-les-dijon/index.html": {
+  "nom": "Asnières-lès-Dijon",
+  "volume": 34,
+  "types": {
+   "Appartements": [
+    "6",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "28",
+    "3 380 €/m²",
+    "424 000 €",
+    "138 m²"
+   ]
+  },
+  "intro": "À Asnières-lès-Dijon, le prix médian des maisons atteint 3 380 €/m² sur les 28 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 60 à 139 m² à Asnières-lès-Dijon ?",
+   "À Asnières-lès-Dijon, la sélection DVF compte 14 ventes de maisons de 60 à 139 m² entre 2023 et 2025. Le prix médian avoisine 313 000 €. La moitié des ventes se situe entre 240 000 et 403 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 60,
+   "max_m2": 139,
+   "nb": 14,
+   "quartiles": [
+    240425.0,
+    313000.0,
+    402500.0
+   ]
+  }
+ },
+ "prix-immobilier-auxonne/index.html": {
+  "nom": "Auxonne",
+  "volume": 226,
+  "types": {
+   "Appartements": [
+    "97",
+    "1 200 €/m²",
+    "78 000 €",
+    "65 m²"
+   ],
+   "Maisons": [
+    "129",
+    "1 880 €/m²",
+    "170 000 €",
+    "90 m²"
+   ]
+  },
+  "intro": "À Auxonne, de 2023 à 2025, la médiane des prix au m² s’établit à 1 880 €/m² pour les 129 maisons et à 1 200 €/m² pour les 97 appartements de la sélection.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Auxonne ?",
+   "À Auxonne, la sélection DVF compte 69 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 180 000 €. La moitié des ventes se situe entre 140 000 et 207 000 € environ."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 69,
+   "quartiles": [
+    140000.0,
+    180000,
+    207000.0
+   ]
+  }
+ },
+ "prix-immobilier-beaune/index.html": {
+  "nom": "Beaune",
+  "volume": 910,
+  "types": {
+   "Appartements": [
+    "558",
+    "2 550 €/m²",
+    "135 000 €",
+    "62 m²"
+   ],
+   "Maisons": [
+    "352",
+    "2 640 €/m²",
+    "245 700 €",
+    "95 m²"
+   ]
+  },
+  "intro": null,
+  "mode": "local"
+ },
+ "prix-immobilier-beire-le-chatel/index.html": {
+  "nom": "Beire-le-Châtel",
+  "volume": 34,
+  "types": {
+   "Appartements": [
+    "6",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "28",
+    "2 300 €/m²",
+    "256 000 €",
+    "110 m²"
+   ]
+  },
+  "intro": "À Beire-le-Châtel, le prix médian des maisons atteint 2 300 €/m² sur les 28 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 70 à 129 m² à Beire-le-Châtel ?",
+   "À Beire-le-Châtel, la sélection DVF compte 14 ventes de maisons de 70 à 129 m² entre 2023 et 2025. Le prix médian avoisine 256 000 €. La moitié des ventes se situe entre 184 000 et 280 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 70,
+   "max_m2": 129,
+   "nb": 14,
+   "quartiles": [
+    183750.0,
+    255650.0,
+    280000.0
+   ]
+  }
+ },
+ "prix-immobilier-belleneuve/index.html": {
+  "nom": "Belleneuve",
+  "volume": 44,
+  "types": {
+   "Appartements": [
+    "1",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "43",
+    "2 330 €/m²",
+    "219 000 €",
+    "93 m²"
+   ]
+  },
+  "intro": "À Belleneuve, le prix médian des maisons atteint 2 330 €/m² sur les 43 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Belleneuve ?",
+   "À Belleneuve, la sélection DVF compte 22 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 217 000 €. La moitié des ventes se situe entre 198 000 et 261 000 € environ."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 22,
+   "quartiles": [
+    197750.0,
+    216500.0,
+    260575.0
+   ]
+  }
+ },
+ "prix-immobilier-bligny-les-beaune/index.html": {
+  "nom": "Bligny-lès-Beaune",
+  "volume": 33,
+  "types": {
+   "Appartements": [
+    "1",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "32",
+    "2 630 €/m²",
+    "253 250 €",
+    "104 m²"
+   ]
+  },
+  "intro": "À Bligny-lès-Beaune, le prix médian des maisons atteint 2 630 €/m² sur les 32 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Bligny-lès-Beaune ?",
+   "À Bligny-lès-Beaune, la sélection DVF compte 14 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 229 000 €. La moitié des ventes se situe entre 195 000 et 278 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 14,
+   "quartiles": [
+    195000.0,
+    228965.0,
+    278125.0
+   ]
+  }
+ },
+ "prix-immobilier-bligny-sur-ouche/index.html": {
+  "nom": "Bligny-sur-Ouche",
+  "volume": 33,
+  "types": {
+   "Appartements": [
+    "1",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "32",
+    "1 290 €/m²",
+    "125 000 €",
+    "85 m²"
+   ]
+  },
+  "intro": null,
+  "mode": "local",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Bligny-sur-Ouche ?",
+   "À Bligny-sur-Ouche, la sélection DVF compte 14 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 147 000 €. La moitié des ventes se situe entre 93 000 et 213 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 14,
+   "quartiles": [
+    92500.0,
+    147000.0,
+    212500.0
+   ]
+  }
+ },
+ "prix-immobilier-brazey-en-plaine/index.html": {
+  "nom": "Brazey-en-Plaine",
+  "volume": 77,
+  "types": {
+   "Maisons": [
+    "77",
+    "2 020 €/m²",
+    "188 000 €",
+    "92 m²"
+   ]
+  },
+  "intro": "À Brazey-en-Plaine, le prix médian des maisons atteint 2 020 €/m² sur les 77 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Brazey-en-Plaine ?",
+   "À Brazey-en-Plaine, la sélection DVF compte 39 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 199 000 €. La moitié des ventes se situe entre 165 000 et 225 000 € environ."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 39,
+   "quartiles": [
+    165000.0,
+    199000,
+    224600.0
+   ]
+  }
+ },
+ "prix-immobilier-chatillon-sur-seine/index.html": {
+  "nom": "Châtillon-sur-Seine",
+  "volume": 222,
+  "types": {
+   "Appartements": [
+    "94",
+    "710 €/m²",
+    "40 000 €",
+    "62 m²"
+   ],
+   "Maisons": [
+    "128",
+    "1 100 €/m²",
+    "110 875 €",
+    "92 m²"
+   ]
+  },
+  "intro": "À Châtillon-sur-Seine, de 2023 à 2025, la médiane des prix au m² s’établit à 1 100 €/m² pour les 128 maisons et à 710 €/m² pour les 94 appartements de la sélection.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Châtillon-sur-Seine ?",
+   "À Châtillon-sur-Seine, la sélection DVF compte 56 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 123 000 €. La moitié des ventes se situe entre 80 000 et 153 000 € environ."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 56,
+   "quartiles": [
+    80425.0,
+    123000.0,
+    152500.0
+   ]
+  }
+ },
+ "prix-immobilier-chenove/index.html": {
+  "nom": "Chenôve",
+  "volume": 406,
+  "types": {
+   "Appartements": [
+    "290",
+    "1 200 €/m²",
+    "78 400 €",
+    "68 m²"
+   ],
+   "Maisons": [
+    "116",
+    "2 580 €/m²",
+    "219 875 €",
+    "84 m²"
+   ]
+  },
+  "intro": null,
+  "mode": "local"
+ },
+ "prix-immobilier-chevigny-saint-sauveur/index.html": {
+  "nom": "Chevigny-Saint-Sauveur",
+  "volume": 495,
+  "types": {
+   "Appartements": [
+    "352",
+    "2 570 €/m²",
+    "136 350 €",
+    "61 m²"
+   ],
+   "Maisons": [
+    "143",
+    "2 860 €/m²",
+    "285 000 €",
+    "100 m²"
+   ]
+  },
+  "intro": null,
+  "mode": "local"
+ },
+ "prix-immobilier-collonges-les-premieres/index.html": {
+  "nom": "Collonges-et-Premières",
+  "volume": 31,
+  "types": {
+   "Maisons": [
+    "31",
+    "2 250 €/m²",
+    "236 300 €",
+    "104 m²"
+   ]
+  },
+  "intro": null,
+  "mode": "special",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Collonges-et-Premières ?",
+   "À Collonges-et-Premières, la sélection DVF compte 19 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 231 000 €. La moitié des ventes se situe entre 217 000 et 259 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 19,
+   "quartiles": [
+    216700.0,
+    231000,
+    258500.0
+   ]
+  }
+ },
+ "prix-immobilier-corcelles-les-monts/index.html": {
+  "nom": "Corcelles-les-Monts",
+  "volume": 31,
+  "types": {
+   "Appartements": [
+    "2",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "29",
+    "3 040 €/m²",
+    "318 000 €",
+    "121 m²"
+   ]
+  },
+  "intro": "À Corcelles-les-Monts, le prix médian des maisons atteint 3 040 €/m² sur les 29 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Corcelles-les-Monts ?",
+   "À Corcelles-les-Monts, la sélection DVF compte 10 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 296 000 €. La moitié des ventes se situe entre 252 000 et 319 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 10,
+   "quartiles": [
+    252292.5,
+    296250.0,
+    319250.0
+   ]
+  }
+ },
+ "prix-immobilier-corgoloin/index.html": {
+  "nom": "Corgoloin",
+  "volume": 41,
+  "types": {
+   "Appartements": [
+    "3",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "38",
+    "2 220 €/m²",
+    "213 750 €",
+    "87 m²"
+   ]
+  },
+  "intro": "À Corgoloin, le prix médian des maisons atteint 2 220 €/m² sur les 38 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Corgoloin ?",
+   "À Corgoloin, la sélection DVF compte 25 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 197 000 €. La moitié des ventes se situe entre 156 000 et 229 000 € environ."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 25,
+   "quartiles": [
+    155601.0,
+    197000,
+    229437.0
+   ]
+  }
+ },
+ "prix-immobilier-couchey/index.html": {
+  "nom": "Couchey",
+  "volume": 53,
+  "types": {
+   "Appartements": [
+    "7",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "46",
+    "2 650 €/m²",
+    "253 225 €",
+    "90 m²"
+   ]
+  },
+  "intro": null,
+  "mode": "local",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Couchey ?",
+   "À Couchey, la sélection DVF compte 26 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 239 000 €. La moitié des ventes se situe entre 200 000 et 297 000 € environ."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 26,
+   "quartiles": [
+    199750.0,
+    239470.0,
+    296500.0
+   ]
+  }
+ },
+ "prix-immobilier-couternon/index.html": {
+  "nom": "Couternon",
+  "volume": 30,
+  "types": {
+   "Appartements": [
+    "1",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "29",
+    "2 980 €/m²",
+    "350 000 €",
+    "105 m²"
+   ]
+  },
+  "intro": "À Couternon, le prix médian des maisons atteint 2 980 €/m² sur les 29 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Couternon ?",
+   "À Couternon, la sélection DVF compte 17 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 291 000 €. La moitié des ventes se situe entre 251 000 et 379 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 17,
+   "quartiles": [
+    251490.0,
+    291000,
+    379250.0
+   ]
+  }
+ },
+ "prix-immobilier-daix/index.html": {
+  "nom": "Daix",
+  "volume": 46,
+  "types": {
+   "Appartements": [
+    "5",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "41",
+    "3 370 €/m²",
+    "435 000 €",
+    "135 m²"
+   ]
+  },
+  "intro": "À Daix, le prix médian des maisons atteint 3 370 €/m² sur les 41 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard"
+ },
+ "prix-immobilier-esbarres/index.html": {
+  "nom": "Esbarres",
+  "volume": 30,
+  "types": {
+   "Maisons": [
+    "30",
+    "1 610 €/m²",
+    "171 686 €",
+    "100 m²"
+   ]
+  },
+  "intro": "À Esbarres, le prix médian des maisons atteint 1 610 €/m² sur les 30 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Esbarres ?",
+   "À Esbarres, la sélection DVF compte 12 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 167 000 €. La moitié des ventes se situe entre 114 000 et 213 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 12,
+   "quartiles": [
+    114250.0,
+    167436.0,
+    212570.0
+   ]
+  }
+ },
+ "prix-immobilier-fenay/index.html": {
+  "nom": "Fénay",
+  "volume": 51,
+  "types": {
+   "Maisons": [
+    "51",
+    "2 590 €/m²",
+    "264 500 €",
+    "88 m²"
+   ]
+  },
+  "intro": null,
+  "mode": "local",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Fénay ?",
+   "À Fénay, la sélection DVF compte 17 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 293 000 €. La moitié des ventes se situe entre 261 000 et 316 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 17,
+   "quartiles": [
+    260900.0,
+    292600,
+    315850.0
+   ]
+  }
+ },
+ "prix-immobilier-fleurey-sur-ouche/index.html": {
+  "nom": "Fleurey-sur-Ouche",
+  "volume": 46,
+  "types": {
+   "Appartements": [
+    "6",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "40",
+    "2 490 €/m²",
+    "291 250 €",
+    "120 m²"
+   ]
+  },
+  "intro": "À Fleurey-sur-Ouche, le prix médian des maisons atteint 2 490 €/m² sur les 40 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Fleurey-sur-Ouche ?",
+   "À Fleurey-sur-Ouche, la sélection DVF compte 13 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 258 000 €. La moitié des ventes se situe entre 210 000 et 297 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 13,
+   "quartiles": [
+    210200.0,
+    257900,
+    296500.0
+   ]
+  }
+ },
+ "prix-immobilier-fontaine-francaise/index.html": {
+  "nom": "Fontaine-Française",
+  "volume": 42,
+  "types": {
+   "Maisons": [
+    "42",
+    "1 520 €/m²",
+    "127 600 €",
+    "86 m²"
+   ]
+  },
+  "intro": "À Fontaine-Française, le prix médian des maisons atteint 1 520 €/m² sur les 42 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Fontaine-Française ?",
+   "À Fontaine-Française, la sélection DVF compte 14 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 143 000 €. La moitié des ventes se situe entre 105 000 et 181 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 14,
+   "quartiles": [
+    104875.0,
+    143175.0,
+    181270.0
+   ]
+  }
+ },
+ "prix-immobilier-fontaine-les-dijon/index.html": {
+  "nom": "Fontaine-lès-Dijon",
+  "volume": 398,
+  "types": {
+   "Appartements": [
+    "206",
+    "2 560 €/m²",
+    "159 000 €",
+    "64 m²"
+   ],
+   "Maisons": [
+    "192",
+    "3 400 €/m²",
+    "380 903 €",
+    "114 m²"
+   ]
+  },
+  "intro": null,
+  "mode": "local"
+ },
+ "prix-immobilier-genlis/index.html": {
+  "nom": "Genlis",
+  "volume": 154,
+  "types": {
+   "Appartements": [
+    "50",
+    "1 530 €/m²",
+    "95 450 €",
+    "67 m²"
+   ],
+   "Maisons": [
+    "104",
+    "2 190 €/m²",
+    "191 300 €",
+    "84 m²"
+   ]
+  },
+  "intro": null,
+  "mode": "local"
+ },
+ "prix-immobilier-gevrey-chambertin/index.html": {
+  "nom": "Gevrey-Chambertin",
+  "volume": 121,
+  "types": {
+   "Appartements": [
+    "67",
+    "2 320 €/m²",
+    "149 000 €",
+    "65 m²"
+   ],
+   "Maisons": [
+    "54",
+    "2 660 €/m²",
+    "249 625 €",
+    "92 m²"
+   ]
+  },
+  "intro": null,
+  "mode": "local"
+ },
+ "prix-immobilier-is-sur-tille/index.html": {
+  "nom": "Is-sur-Tille",
+  "volume": 121,
+  "types": {
+   "Appartements": [
+    "9",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "112",
+    "2 120 €/m²",
+    "210 000 €",
+    "100 m²"
+   ]
+  },
+  "intro": "À Is-sur-Tille, le prix médian des maisons atteint 2 120 €/m² sur les 112 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Is-sur-Tille ?",
+   "À Is-sur-Tille, la sélection DVF compte 59 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 205 000 €. La moitié des ventes se situe entre 175 000 et 241 000 € environ."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 59,
+   "quartiles": [
+    174500.0,
+    204500,
+    240600.0
+   ]
+  }
+ },
+ "prix-immobilier-labergement-les-seurre/index.html": {
+  "nom": "Labergement-lès-Seurre",
+  "volume": 31,
+  "types": {
+   "Maisons": [
+    "31",
+    "1 320 €/m²",
+    "142 000 €",
+    "100 m²"
+   ]
+  },
+  "intro": "À Labergement-lès-Seurre, le prix médian des maisons atteint 1 320 €/m² sur les 31 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Labergement-lès-Seurre ?",
+   "À Labergement-lès-Seurre, la sélection DVF compte 16 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 154 000 €. La moitié des ventes se situe entre 125 000 et 213 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 16,
+   "quartiles": [
+    124725.0,
+    153500.0,
+    212500.0
+   ]
+  }
+ },
+ "prix-immobilier-ladoix-serrigny/index.html": {
+  "nom": "Ladoix-Serrigny",
+  "volume": 51,
+  "types": {
+   "Appartements": [
+    "4",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "47",
+    "2 240 €/m²",
+    "230 600 €",
+    "100 m²"
+   ]
+  },
+  "intro": "À Ladoix-Serrigny, le prix médian des maisons atteint 2 240 €/m² sur les 47 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Ladoix-Serrigny ?",
+   "À Ladoix-Serrigny, la sélection DVF compte 22 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 234 000 €. La moitié des ventes se situe entre 133 000 et 297 000 € environ."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 22,
+   "quartiles": [
+    132990.0,
+    233800.0,
+    296925.0
+   ]
+  }
+ },
+ "prix-immobilier-lamarche-sur-saone/index.html": {
+  "nom": "Lamarche-sur-Saône",
+  "volume": 69,
+  "types": {
+   "Appartements": [
+    "1",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "68",
+    "1 850 €/m²",
+    "142 777 €",
+    "87 m²"
+   ]
+  },
+  "intro": "À Lamarche-sur-Saône, le prix médian des maisons atteint 1 850 €/m² sur les 68 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Lamarche-sur-Saône ?",
+   "À Lamarche-sur-Saône, la sélection DVF compte 32 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 166 000 €. La moitié des ventes se situe entre 138 000 et 215 000 € environ."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 32,
+   "quartiles": [
+    137787.5,
+    166300.0,
+    215040.0
+   ]
+  }
+ },
+ "prix-immobilier-longchamp/index.html": {
+  "nom": "Longchamp",
+  "volume": 31,
+  "types": {
+   "Appartements": [
+    "1",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "30",
+    "2 210 €/m²",
+    "220 850 €",
+    "102 m²"
+   ]
+  },
+  "intro": "À Longchamp, le prix médian des maisons atteint 2 210 €/m² sur les 30 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Longchamp ?",
+   "À Longchamp, la sélection DVF compte 18 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 231 000 €. La moitié des ventes se situe entre 192 000 et 256 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 18,
+   "quartiles": [
+    192250.0,
+    230650.0,
+    256000.0
+   ]
+  }
+ },
+ "prix-immobilier-longeault-pluvault/index.html": {
+  "nom": "Longeault-Pluvault",
+  "volume": 40,
+  "types": {
+   "Appartements": [
+    "1",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "39",
+    "2 290 €/m²",
+    "226 600 €",
+    "99 m²"
+   ]
+  },
+  "intro": "À Longeault-Pluvault, le prix médian des maisons atteint 2 290 €/m² sur les 39 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Longeault-Pluvault ?",
+   "À Longeault-Pluvault, la sélection DVF compte 26 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 220 000 €. La moitié des ventes se situe entre 184 000 et 243 000 € environ."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 26,
+   "quartiles": [
+    183750.0,
+    220000.0,
+    242500.0
+   ]
+  }
+ },
+ "prix-immobilier-longecourt-en-plaine/index.html": {
+  "nom": "Longecourt-en-Plaine",
+  "volume": 34,
+  "types": {
+   "Appartements": [
+    "2",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "32",
+    "2 660 €/m²",
+    "255 000 €",
+    "98 m²"
+   ]
+  },
+  "intro": "À Longecourt-en-Plaine, le prix médian des maisons atteint 2 660 €/m² sur les 32 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Longecourt-en-Plaine ?",
+   "À Longecourt-en-Plaine, la sélection DVF compte 18 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 241 000 €. La moitié des ventes se situe entre 211 000 et 261 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 18,
+   "quartiles": [
+    210950.0,
+    241000.0,
+    261250.0
+   ]
+  }
+ },
+ "prix-immobilier-longvic/index.html": {
+  "nom": "Longvic",
+  "volume": 276,
+  "types": {
+   "Appartements": [
+    "171",
+    "2 180 €/m²",
+    "124 850 €",
+    "59 m²"
+   ],
+   "Maisons": [
+    "105",
+    "2 710 €/m²",
+    "257 000 €",
+    "92 m²"
+   ]
+  },
+  "intro": null,
+  "mode": "local"
+ },
+ "prix-immobilier-losne/index.html": {
+  "nom": "Losne",
+  "volume": 47,
+  "types": {
+   "Appartements": [
+    "2",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "45",
+    "1 720 €/m²",
+    "145 000 €",
+    "88 m²"
+   ]
+  },
+  "intro": "À Losne, le prix médian des maisons atteint 1 720 €/m² sur les 45 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Losne ?",
+   "À Losne, la sélection DVF compte 25 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 145 000 €. La moitié des ventes se situe entre 100 000 et 198 000 € environ."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 25,
+   "quartiles": [
+    100125.0,
+    145200,
+    197500.0
+   ]
+  }
+ },
+ "prix-immobilier-magny-sur-tille/index.html": {
+  "nom": "Magny-sur-Tille",
+  "volume": 33,
+  "types": {
+   "Appartements": [
+    "8",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "25",
+    "2 660 €/m²",
+    "272 000 €",
+    "110 m²"
+   ]
+  },
+  "intro": "À Magny-sur-Tille, le prix médian des maisons atteint 2 660 €/m² sur les 25 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Magny-sur-Tille ?",
+   "À Magny-sur-Tille, la sélection DVF compte 14 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 255 000 €. La moitié des ventes se situe entre 235 000 et 270 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 14,
+   "quartiles": [
+    235000.0,
+    255400.0,
+    270250.0
+   ]
+  }
+ },
+ "prix-immobilier-marcilly-sur-tille/index.html": {
+  "nom": "Marcilly-sur-Tille",
+  "volume": 62,
+  "types": {
+   "Appartements": [
+    "6",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "56",
+    "2 100 €/m²",
+    "203 300 €",
+    "94 m²"
+   ]
+  },
+  "intro": "À Marcilly-sur-Tille, le prix médian des maisons atteint 2 100 €/m² sur les 56 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Marcilly-sur-Tille ?",
+   "À Marcilly-sur-Tille, la sélection DVF compte 32 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 201 000 €. La moitié des ventes se situe entre 153 000 et 236 000 € environ."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 32,
+   "quartiles": [
+    152500.0,
+    200500.0,
+    236300.0
+   ]
+  }
+ },
+ "prix-immobilier-marsannay-la-cote/index.html": {
+  "nom": "Marsannay-la-Côte",
+  "volume": 165,
+  "types": {
+   "Appartements": [
+    "14",
+    "2 360 €/m²",
+    "140 000 €",
+    "73 m²"
+   ],
+   "Maisons": [
+    "151",
+    "2 520 €/m²",
+    "215 000 €",
+    "82 m²"
+   ]
+  },
+  "intro": null,
+  "mode": "local"
+ },
+ "prix-immobilier-messigny-et-vantoux/index.html": {
+  "nom": "Messigny-et-Vantoux",
+  "volume": 48,
+  "types": {
+   "Appartements": [
+    "8",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "40",
+    "3 020 €/m²",
+    "351 150 €",
+    "129 m²"
+   ]
+  },
+  "intro": "À Messigny-et-Vantoux, le prix médian des maisons atteint 3 020 €/m² sur les 40 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Messigny-et-Vantoux ?",
+   "À Messigny-et-Vantoux, la sélection DVF compte 12 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 337 000 €. La moitié des ventes se situe entre 278 000 et 351 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 12,
+   "quartiles": [
+    277500.0,
+    336718.0,
+    350600.0
+   ]
+  }
+ },
+ "prix-immobilier-meursault/index.html": {
+  "nom": "Meursault",
+  "volume": 35,
+  "types": {
+   "Appartements": [
+    "2",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "33",
+    "2 940 €/m²",
+    "340 000 €",
+    "108 m²"
+   ]
+  },
+  "intro": "À Meursault, le prix médian des maisons atteint 2 940 €/m² sur les 33 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 70 à 129 m² à Meursault ?",
+   "À Meursault, la sélection DVF compte 15 ventes de maisons de 70 à 129 m² entre 2023 et 2025. Le prix médian avoisine 237 000 €. La moitié des ventes se situe entre 186 000 et 375 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 70,
+   "max_m2": 129,
+   "nb": 15,
+   "quartiles": [
+    186000.0,
+    237000,
+    375000.0
+   ]
+  }
+ },
+ "prix-immobilier-mirebeau-sur-beze/index.html": {
+  "nom": "Mirebeau-sur-Bèze",
+  "volume": 57,
+  "types": {
+   "Appartements": [
+    "7",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "50",
+    "2 160 €/m²",
+    "199 302 €",
+    "96 m²"
+   ]
+  },
+  "intro": "À Mirebeau-sur-Bèze, le prix médian des maisons atteint 2 160 €/m² sur les 50 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Mirebeau-sur-Bèze ?",
+   "À Mirebeau-sur-Bèze, la sélection DVF compte 22 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 245 000 €. La moitié des ventes se situe entre 186 000 et 275 000 € environ."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 22,
+   "quartiles": [
+    185675.0,
+    245007.5,
+    275000.0
+   ]
+  }
+ },
+ "prix-immobilier-montbard/index.html": {
+  "nom": "Montbard",
+  "volume": 153,
+  "types": {
+   "Appartements": [
+    "48",
+    "980 €/m²",
+    "52 250 €",
+    "63 m²"
+   ],
+   "Maisons": [
+    "105",
+    "1 290 €/m²",
+    "112 000 €",
+    "74 m²"
+   ]
+  },
+  "intro": "À Montbard, de 2023 à 2025, la médiane des prix au m² s’établit à 1 290 €/m² pour les 105 maisons et à 980 €/m² pour les 48 appartements de la sélection.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Montbard ?",
+   "À Montbard, la sélection DVF compte 38 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 128 000 €. La moitié des ventes se situe entre 99 000 et 163 000 € environ."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 38,
+   "quartiles": [
+    98675.0,
+    128000.0,
+    162750.0
+   ]
+  }
+ },
+ "prix-immobilier-neuilly-crimolois/index.html": {
+  "nom": "Neuilly-Crimolois",
+  "volume": 70,
+  "types": {
+   "Appartements": [
+    "16",
+    "2 790 €/m²",
+    "203 000 €",
+    "70 m²"
+   ],
+   "Maisons": [
+    "54",
+    "2 720 €/m²",
+    "261 525 €",
+    "95 m²"
+   ]
+  },
+  "intro": null,
+  "mode": "local"
+ },
+ "prix-immobilier-nolay/index.html": {
+  "nom": "Nolay",
+  "volume": 67,
+  "types": {
+   "Appartements": [
+    "2",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "65",
+    "1 030 €/m²",
+    "90 000 €",
+    "80 m²"
+   ]
+  },
+  "intro": "À Nolay, le prix médian des maisons atteint 1 030 €/m² sur les 65 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Nolay ?",
+   "À Nolay, la sélection DVF compte 22 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 94 000 €. La moitié des ventes se situe entre 67 000 et 178 000 € environ."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 22,
+   "quartiles": [
+    66625.0,
+    94300.0,
+    177750.0
+   ]
+  }
+ },
+ "prix-immobilier-nuits-saint-georges/index.html": {
+  "nom": "Nuits-Saint-Georges",
+  "volume": 212,
+  "types": {
+   "Appartements": [
+    "99",
+    "1 970 €/m²",
+    "105 000 €",
+    "56 m²"
+   ],
+   "Maisons": [
+    "113",
+    "2 380 €/m²",
+    "210 000 €",
+    "88 m²"
+   ]
+  },
+  "intro": null,
+  "mode": "local"
+ },
+ "prix-immobilier-perrigny-les-dijon/index.html": {
+  "nom": "Perrigny-lès-Dijon",
+  "volume": 57,
+  "types": {
+   "Appartements": [
+    "16",
+    "2 980 €/m²",
+    "141 000 €",
+    "52 m²"
+   ],
+   "Maisons": [
+    "41",
+    "2 910 €/m²",
+    "300 000 €",
+    "100 m²"
+   ]
+  },
+  "intro": "À Perrigny-lès-Dijon, de 2023 à 2025, la médiane des prix au m² s’établit à 2 910 €/m² pour les 41 maisons et à 2 980 €/m² pour les 16 appartements de la sélection.",
+  "mode": "standard"
+ },
+ "prix-immobilier-perrigny-sur-l-ognon/index.html": {
+  "nom": "Perrigny-sur-l'Ognon",
+  "volume": 35,
+  "types": {
+   "Maisons": [
+    "35",
+    "1 720 €/m²",
+    "163 200 €",
+    "93 m²"
+   ]
+  },
+  "intro": "À Perrigny-sur-l'Ognon, le prix médian des maisons atteint 1 720 €/m² sur les 35 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Perrigny-sur-l'Ognon ?",
+   "À Perrigny-sur-l'Ognon, la sélection DVF compte 13 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 151 000 €. La moitié des ventes se situe entre 127 000 et 187 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 13,
+   "quartiles": [
+    126876.0,
+    151000,
+    186725.0
+   ]
+  }
+ },
+ "prix-immobilier-plombieres-les-dijon/index.html": {
+  "nom": "Plombières-lès-Dijon",
+  "volume": 96,
+  "types": {
+   "Appartements": [
+    "28",
+    "2 290 €/m²",
+    "134 000 €",
+    "58 m²"
+   ],
+   "Maisons": [
+    "68",
+    "2 700 €/m²",
+    "246 350 €",
+    "90 m²"
+   ]
+  },
+  "intro": null,
+  "mode": "local"
+ },
+ "prix-immobilier-pontailler-sur-saone/index.html": {
+  "nom": "Pontailler-sur-Saône",
+  "volume": 60,
+  "types": {
+   "Appartements": [
+    "5",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "55",
+    "1 830 €/m²",
+    "150 000 €",
+    "75 m²"
+   ]
+  },
+  "intro": "À Pontailler-sur-Saône, le prix médian des maisons atteint 1 830 €/m² sur les 55 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Pontailler-sur-Saône ?",
+   "À Pontailler-sur-Saône, la sélection DVF compte 18 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 181 000 €. La moitié des ventes se situe entre 130 000 et 197 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 18,
+   "quartiles": [
+    129750.0,
+    181000.0,
+    197250.0
+   ]
+  }
+ },
+ "prix-immobilier-pouilly-en-auxois/index.html": {
+  "nom": "Pouilly-en-Auxois",
+  "volume": 41,
+  "types": {
+   "Appartements": [
+    "3",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "38",
+    "1 860 €/m²",
+    "167 675 €",
+    "96 m²"
+   ]
+  },
+  "intro": "À Pouilly-en-Auxois, le prix médian des maisons atteint 1 860 €/m² sur les 38 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Pouilly-en-Auxois ?",
+   "À Pouilly-en-Auxois, la sélection DVF compte 18 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 168 000 €. La moitié des ventes se situe entre 149 000 et 220 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 18,
+   "quartiles": [
+    148500.0,
+    167675.0,
+    219587.5
+   ]
+  }
+ },
+ "prix-immobilier-quetigny/index.html": {
+  "nom": "Quetigny",
+  "volume": 231,
+  "types": {
+   "Appartements": [
+    "140",
+    "1 940 €/m²",
+    "129 200 €",
+    "64 m²"
+   ],
+   "Maisons": [
+    "91",
+    "2 660 €/m²",
+    "250 000 €",
+    "95 m²"
+   ]
+  },
+  "intro": null,
+  "mode": "local"
+ },
+ "prix-immobilier-remilly-sur-tille/index.html": {
+  "nom": "Remilly-sur-Tille",
+  "volume": 30,
+  "types": {
+   "Maisons": [
+    "30",
+    "2 770 €/m²",
+    "300 500 €",
+    "114 m²"
+   ]
+  },
+  "intro": "À Remilly-sur-Tille, le prix médian des maisons atteint 2 770 €/m² sur les 30 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Remilly-sur-Tille ?",
+   "À Remilly-sur-Tille, la sélection DVF compte 17 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 285 000 €. La moitié des ventes se situe entre 234 000 et 314 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 17,
+   "quartiles": [
+    234069.5,
+    285000,
+    314050.0
+   ]
+  }
+ },
+ "prix-immobilier-ruffey-les-echirey/index.html": {
+  "nom": "Ruffey-lès-Echirey",
+  "volume": 33,
+  "types": {
+   "Appartements": [
+    "5",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "28",
+    "2 740 €/m²",
+    "292 000 €",
+    "105 m²"
+   ]
+  },
+  "intro": "À Ruffey-lès-Echirey, le prix médian des maisons atteint 2 740 €/m² sur les 28 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Ruffey-lès-Echirey ?",
+   "À Ruffey-lès-Echirey, la sélection DVF compte 13 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 310 000 €. La moitié des ventes se situe entre 287 000 et 331 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 13,
+   "quartiles": [
+    286500.0,
+    310100,
+    331000.0
+   ]
+  }
+ },
+ "prix-immobilier-saint-apollinaire/index.html": {
+  "nom": "Saint-Apollinaire",
+  "volume": 306,
+  "types": {
+   "Appartements": [
+    "140",
+    "2 950 €/m²",
+    "163 200 €",
+    "61 m²"
+   ],
+   "Maisons": [
+    "166",
+    "2 970 €/m²",
+    "256 500 €",
+    "90 m²"
+   ]
+  },
+  "intro": null,
+  "mode": "local"
+ },
+ "prix-immobilier-saint-jean-de-losne/index.html": {
+  "nom": "Saint-Jean-de-Losne",
+  "volume": 59,
+  "types": {
+   "Appartements": [
+    "45",
+    "950 €/m²",
+    "59 000 €",
+    "66 m²"
+   ],
+   "Maisons": [
+    "14",
+    "1 150 €/m²",
+    "102 000 €",
+    "100 m²"
+   ]
+  },
+  "intro": "À Saint-Jean-de-Losne, de 2023 à 2025, la médiane des prix au m² s’établit à 950 €/m² pour les 45 appartements et à 1 150 €/m² pour les 14 maisons de la sélection.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour un appartement de 40 à 69 m² à Saint-Jean-de-Losne ?",
+   "À Saint-Jean-de-Losne, la sélection DVF compte 18 ventes d’appartements de 40 à 69 m² entre 2023 et 2025. Le prix médian avoisine 60 000 €. La moitié des ventes se situe entre 42 000 et 72 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 40,
+   "max_m2": 69,
+   "nb": 18,
+   "quartiles": [
+    41500.0,
+    59750.0,
+    72125.0
+   ]
+  }
+ },
+ "prix-immobilier-saint-julien/index.html": {
+  "nom": "Saint-Julien",
+  "volume": 40,
+  "types": {
+   "Appartements": [
+    "3",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "37",
+    "2 890 €/m²",
+    "329 600 €",
+    "119 m²"
+   ]
+  },
+  "intro": "À Saint-Julien, le prix médian des maisons atteint 2 890 €/m² sur les 37 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Saint-Julien ?",
+   "À Saint-Julien, la sélection DVF compte 14 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 305 000 €. La moitié des ventes se situe entre 256 000 et 341 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 14,
+   "quartiles": [
+    256050.0,
+    305185.0,
+    341225.0
+   ]
+  }
+ },
+ "prix-immobilier-saint-usage/index.html": {
+  "nom": "Saint-Usage",
+  "volume": 46,
+  "types": {
+   "Maisons": [
+    "46",
+    "1 950 €/m²",
+    "200 000 €",
+    "104 m²"
+   ]
+  },
+  "intro": "À Saint-Usage, le prix médian des maisons atteint 1 950 €/m² sur les 46 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Saint-Usage ?",
+   "À Saint-Usage, la sélection DVF compte 22 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 188 000 €. La moitié des ventes se situe entre 147 000 et 207 000 € environ."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 22,
+   "quartiles": [
+    147250.0,
+    188250.0,
+    206600.0
+   ]
+  }
+ },
+ "prix-immobilier-sainte-marie-la-blanche/index.html": {
+  "nom": "Sainte-Marie-la-Blanche",
+  "volume": 30,
+  "types": {
+   "Appartements": [
+    "2",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "28",
+    "2 320 €/m²",
+    "249 000 €",
+    "96 m²"
+   ]
+  },
+  "intro": "À Sainte-Marie-la-Blanche, le prix médian des maisons atteint 2 320 €/m² sur les 28 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Sainte-Marie-la-Blanche ?",
+   "À Sainte-Marie-la-Blanche, la sélection DVF compte 11 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 251 000 €. La moitié des ventes se situe entre 190 000 et 330 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 11,
+   "quartiles": [
+    190000.0,
+    251000,
+    330000.0
+   ]
+  }
+ },
+ "prix-immobilier-saulieu/index.html": {
+  "nom": "Saulieu",
+  "volume": 64,
+  "types": {
+   "Appartements": [
+    "4",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "60",
+    "1 200 €/m²",
+    "112 750 €",
+    "85 m²"
+   ]
+  },
+  "intro": "À Saulieu, le prix médian des maisons atteint 1 200 €/m² sur les 60 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Saulieu ?",
+   "À Saulieu, la sélection DVF compte 18 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 126 000 €. La moitié des ventes se situe entre 96 000 et 161 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 18,
+   "quartiles": [
+    96125.0,
+    126000.0,
+    161000.0
+   ]
+  }
+ },
+ "prix-immobilier-savigny-le-sec/index.html": {
+  "nom": "Savigny-le-Sec",
+  "volume": 31,
+  "types": {
+   "Appartements": [
+    "1",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "30",
+    "2 820 €/m²",
+    "301 400 €",
+    "110 m²"
+   ]
+  },
+  "intro": "À Savigny-le-Sec, le prix médian des maisons atteint 2 820 €/m² sur les 30 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Savigny-le-Sec ?",
+   "À Savigny-le-Sec, la sélection DVF compte 15 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 297 000 €. La moitié des ventes se situe entre 246 000 et 349 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 15,
+   "quartiles": [
+    246200.0,
+    296500,
+    348600.0
+   ]
+  }
+ },
+ "prix-immobilier-savigny-les-beaune/index.html": {
+  "nom": "Savigny-lès-Beaune",
+  "volume": 40,
+  "types": {
+   "Appartements": [
+    "1",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "39",
+    "2 500 €/m²",
+    "210 000 €",
+    "82 m²"
+   ]
+  },
+  "intro": "À Savigny-lès-Beaune, le prix médian des maisons atteint 2 500 €/m² sur les 39 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Savigny-lès-Beaune ?",
+   "À Savigny-lès-Beaune, la sélection DVF compte 16 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 256 000 €. La moitié des ventes se situe entre 184 000 et 287 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 16,
+   "quartiles": [
+    184250.0,
+    256100.0,
+    286617.5
+   ]
+  }
+ },
+ "prix-immobilier-selongey/index.html": {
+  "nom": "Selongey",
+  "volume": 85,
+  "types": {
+   "Appartements": [
+    "8",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "77",
+    "1 710 €/m²",
+    "165 000 €",
+    "94 m²"
+   ]
+  },
+  "intro": "À Selongey, le prix médian des maisons atteint 1 710 €/m² sur les 77 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Selongey ?",
+   "À Selongey, la sélection DVF compte 41 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 180 000 €. La moitié des ventes se situe entre 115 000 et 232 000 € environ."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 41,
+   "quartiles": [
+    115450.0,
+    180000,
+    231750.0
+   ]
+  }
+ },
+ "prix-immobilier-semur-en-auxois/index.html": {
+  "nom": "Semur-en-Auxois",
+  "volume": 97,
+  "types": {
+   "Appartements": [
+    "31",
+    "1 600 €/m²",
+    "82 000 €",
+    "56 m²"
+   ],
+   "Maisons": [
+    "66",
+    "1 860 €/m²",
+    "160 000 €",
+    "93 m²"
+   ]
+  },
+  "intro": "À Semur-en-Auxois, de 2023 à 2025, la médiane des prix au m² s’établit à 1 860 €/m² pour les 66 maisons et à 1 600 €/m² pour les 31 appartements de la sélection.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Semur-en-Auxois ?",
+   "À Semur-en-Auxois, la sélection DVF compte 26 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 170 000 €. La moitié des ventes se situe entre 124 000 et 216 000 € environ."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 26,
+   "quartiles": [
+    124250.0,
+    170000.0,
+    216150.0
+   ]
+  }
+ },
+ "prix-immobilier-sennecey-les-dijon/index.html": {
+  "nom": "Sennecey-lès-Dijon",
+  "volume": 53,
+  "types": {
+   "Appartements": [
+    "5",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "48",
+    "2 670 €/m²",
+    "262 000 €",
+    "98 m²"
+   ]
+  },
+  "intro": "À Sennecey-lès-Dijon, le prix médian des maisons atteint 2 670 €/m² sur les 48 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard"
+ },
+ "prix-immobilier-seurre/index.html": {
+  "nom": "Seurre",
+  "volume": 115,
+  "types": {
+   "Appartements": [
+    "21",
+    "1 190 €/m²",
+    "69 000 €",
+    "68 m²"
+   ],
+   "Maisons": [
+    "94",
+    "1 340 €/m²",
+    "120 100 €",
+    "90 m²"
+   ]
+  },
+  "intro": "À Seurre, de 2023 à 2025, la médiane des prix au m² s’établit à 1 340 €/m² pour les 94 maisons et à 1 190 €/m² pour les 21 appartements de la sélection.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Seurre ?",
+   "À Seurre, la sélection DVF compte 46 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 134 000 €. La moitié des ventes se situe entre 97 000 et 159 000 € environ."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 46,
+   "quartiles": [
+    96500.0,
+    133835.0,
+    159000.0
+   ]
+  }
+ },
+ "prix-immobilier-talant/index.html": {
+  "nom": "Talant",
+  "volume": 385,
+  "types": {
+   "Appartements": [
+    "251",
+    "2 300 €/m²",
+    "140 000 €",
+    "68 m²"
+   ],
+   "Maisons": [
+    "134",
+    "3 110 €/m²",
+    "319 100 €",
+    "106 m²"
+   ]
+  },
+  "intro": null,
+  "mode": "local"
+ },
+ "prix-immobilier-tart/index.html": {
+  "nom": "Tart",
+  "volume": 30,
+  "types": {
+   "Maisons": [
+    "30",
+    "2 500 €/m²",
+    "243 300 €",
+    "92 m²"
+   ]
+  },
+  "intro": "À Tart, le prix médian des maisons atteint 2 500 €/m² sur les 30 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Tart ?",
+   "À Tart, la sélection DVF compte 21 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 235 000 €. La moitié des ventes se situe entre 220 000 et 262 000 € environ."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 21,
+   "quartiles": [
+    219770.0,
+    235120,
+    262400.0
+   ]
+  }
+ },
+ "prix-immobilier-thorey-en-plaine/index.html": {
+  "nom": "Thorey-en-Plaine",
+  "volume": 38,
+  "types": {
+   "Appartements": [
+    "5",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "33",
+    "2 500 €/m²",
+    "276 400 €",
+    "100 m²"
+   ]
+  },
+  "intro": "À Thorey-en-Plaine, le prix médian des maisons atteint 2 500 €/m² sur les 33 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Thorey-en-Plaine ?",
+   "À Thorey-en-Plaine, la sélection DVF compte 18 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 263 000 €. La moitié des ventes se situe entre 230 000 et 294 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 18,
+   "quartiles": [
+    230000.0,
+    263100.0,
+    293500.0
+   ]
+  }
+ },
+ "prix-immobilier-til-chatel/index.html": {
+  "nom": "Til-Châtel",
+  "volume": 34,
+  "types": {
+   "Appartements": [
+    "3",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "31",
+    "1 740 €/m²",
+    "232 000 €",
+    "124 m²"
+   ]
+  },
+  "intro": "À Til-Châtel, le prix médian des maisons atteint 1 740 €/m² sur les 31 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Til-Châtel ?",
+   "À Til-Châtel, la sélection DVF compte 11 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 215 000 €. La moitié des ventes se situe entre 180 000 et 243 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 11,
+   "quartiles": [
+    180000.0,
+    215000,
+    243000.0
+   ]
+  }
+ },
+ "prix-immobilier-varois-et-chaignot/index.html": {
+  "nom": "Varois-et-Chaignot",
+  "volume": 64,
+  "types": {
+   "Appartements": [
+    "6",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "58",
+    "3 070 €/m²",
+    "331 000 €",
+    "104 m²"
+   ]
+  },
+  "intro": "À Varois-et-Chaignot, le prix médian des maisons atteint 3 070 €/m² sur les 58 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Varois-et-Chaignot ?",
+   "À Varois-et-Chaignot, la sélection DVF compte 28 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 299 000 €. La moitié des ventes se situe entre 259 000 et 344 000 € environ."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 28,
+   "quartiles": [
+    258800.0,
+    299100.0,
+    344250.0
+   ]
+  }
+ },
+ "prix-immobilier-velars-sur-ouche/index.html": {
+  "nom": "Velars-sur-Ouche",
+  "volume": 63,
+  "types": {
+   "Appartements": [
+    "17",
+    "1 670 €/m²",
+    "192 000 €",
+    "84 m²"
+   ],
+   "Maisons": [
+    "46",
+    "2 530 €/m²",
+    "253 500 €",
+    "97 m²"
+   ]
+  },
+  "intro": "À Velars-sur-Ouche, de 2023 à 2025, la médiane des prix au m² s’établit à 2 530 €/m² pour les 46 maisons et à 1 670 €/m² pour les 17 appartements de la sélection.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Velars-sur-Ouche ?",
+   "À Velars-sur-Ouche, la sélection DVF compte 28 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 254 000 €. La moitié des ventes se situe entre 194 000 et 287 000 € environ."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 28,
+   "quartiles": [
+    194475.0,
+    253500.0,
+    286900.0
+   ]
+  }
+ },
+ "prix-immobilier-venarey-les-laumes/index.html": {
+  "nom": "Venarey-les-Laumes",
+  "volume": 49,
+  "types": {
+   "Appartements": [
+    "7",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "42",
+    "1 680 €/m²",
+    "146 675 €",
+    "88 m²"
+   ]
+  },
+  "intro": "À Venarey-les-Laumes, le prix médian des maisons atteint 1 680 €/m² sur les 42 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Venarey-les-Laumes ?",
+   "À Venarey-les-Laumes, la sélection DVF compte 16 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 163 000 €. La moitié des ventes se situe entre 147 000 et 170 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 16,
+   "quartiles": [
+    146750.0,
+    162750.0,
+    170000.0
+   ]
+  }
+ },
+ "prix-immobilier-villers-les-pots/index.html": {
+  "nom": "Villers-les-Pots",
+  "volume": 42,
+  "types": {
+   "Appartements": [
+    "1",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "41",
+    "1 980 €/m²",
+    "195 500 €",
+    "100 m²"
+   ]
+  },
+  "intro": "À Villers-les-Pots, le prix médian des maisons atteint 1 980 €/m² sur les 41 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Villers-les-Pots ?",
+   "À Villers-les-Pots, la sélection DVF compte 21 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 210 000 €. La moitié des ventes se situe entre 158 000 et 224 000 € environ."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 21,
+   "quartiles": [
+    158050.0,
+    210000,
+    223600.0
+   ]
+  }
+ },
+ "prix-immobilier-vitteaux/index.html": {
+  "nom": "Vitteaux",
+  "volume": 35,
+  "types": {
+   "Appartements": [
+    "1",
+    "trop peu de ventes pour un prix fiable"
+   ],
+   "Maisons": [
+    "34",
+    "1 010 €/m²",
+    "84 250 €",
+    "84 m²"
+   ]
+  },
+  "intro": "À Vitteaux, le prix médian des maisons atteint 1 010 €/m² sur les 34 ventes simples retenues de 2023 à 2025.",
+  "mode": "standard",
+  "faq": [
+   "Quel budget pour une maison de 80 à 119 m² à Vitteaux ?",
+   "À Vitteaux, la sélection DVF compte 11 ventes de maisons de 80 à 119 m² entre 2023 et 2025. Le prix médian avoisine 110 000 €. La moitié des ventes se situe entre 84 000 et 153 000 € environ. Ce petit échantillon ne précise ni l’état des logements ni le coût des travaux."
+  ],
+  "fourchette": {
+   "min_m2": 80,
+   "max_m2": 119,
+   "nb": 11,
+   "quartiles": [
+    83500.0,
+    109500,
+    152500.0
+   ]
+  }
+ }
+}

@@ -17,8 +17,8 @@ SITE = 'https://shawez-immo.com'
 
 VIDEOS = [{
     'id': 'beaune',
-    'mp4': '/assets/videos/en-beaune-2-5-million.mp4',
-    'poster': '/assets/videos/en-beaune-2-5-million-poster.jpg',
+    'mp4': '/assets/videos/hotel-particulier-beaune-anglais.mp4',
+    'poster': '/assets/videos/hotel-particulier-beaune-anglais-poster.jpg',
     'name': 'A townhouse in Beaune with a timber gallery',
     'description': ('Shawez Ali presents two floors of a townhouse in the centre of '
                     'Beaune: a private courtyard with a timber gallery on old stone columns, then beams, light and '

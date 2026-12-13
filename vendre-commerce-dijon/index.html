@@ -303,7 +303,7 @@ body[data-autoplay="off"] .reel .tap{display:grid;}
 /* ---------- PREUVES / CARTES ---------- */
 .proofs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);}
 .card{border:1px solid var(--line);background:var(--surface);padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:14px;}
-.card h3{font-family:var(--font-display);font-weight:420;font-size:1.35rem;font-variation-settings:"opsz" 48;}
+.card :is(h3,h2.sa-niveau){font-family:var(--font-display);font-weight:420;font-size:1.35rem;font-variation-settings:"opsz" 48;}
 .card .empty{border:1px dashed var(--line-strong);padding:18px;color:var(--muted);font-size:.92rem;display:flex;flex-direction:column;gap:8px;}
 .gnote{display:flex;align-items:center;gap:14px;} .gnote .big{font-family:var(--font-display);font-size:2.4rem;font-weight:340;line-height:1;}
 @media(max-width:800px){.proofs{grid-template-columns:1fr;}}
@@ -334,7 +334,7 @@ body[data-autoplay="off"] .reel .tap{display:grid;}
 .page-hero .page-head{position:relative;z-index:1;}
 .blocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);}
 .block{border:1px solid var(--line);padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;gap:12px;background:var(--surface);}
-.block h3{font-family:var(--font-display);font-weight:420;font-variation-settings:"opsz" 48;font-size:1.3rem;line-height:1.15;}
+.block :is(h3,h2.sa-niveau){font-family:var(--font-display);font-weight:420;font-variation-settings:"opsz" 48;font-size:1.3rem;line-height:1.15;}
 .block p{margin:0;color:var(--ink-2);font-size:.96rem;}
 @media(max-width:900px){.blocks{grid-template-columns:1fr;}}
 .steps{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--line);}
@@ -424,7 +424,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,72px) 0 calc(28px
 .post{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;}
 .post-img{aspect-ratio:4/5;overflow:hidden;background:var(--stone);} .post-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease);} .post:hover .post-img img{transform:scale(1.03);}
 .post .meta{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-text);font-weight:600;}
-.post h3{font-family:var(--font-display);font-weight:420;font-variation-settings:"opsz" 48;font-size:1.25rem;line-height:1.15;} .post p{margin:0;color:var(--muted);font-size:.92rem;}
+.post :is(h3,h2.sa-niveau){font-family:var(--font-display);font-weight:420;font-variation-settings:"opsz" 48;font-size:1.25rem;line-height:1.15;} .post p{margin:0;color:var(--muted);font-size:.92rem;}
 @media(max-width:1000px){.posts{grid-template-columns:repeat(2,minmax(0,1fr));}} @media(max-width:520px){.posts{grid-template-columns:1fr;}}
 .crumb{list-style:none;margin:0 0 var(--s4);padding:0;display:flex;flex-wrap:wrap;gap:6px;font-size:.8rem;color:var(--muted);} .crumb a{color:inherit;text-decoration:none;} .crumb a:hover{text-decoration:underline;text-underline-offset:4px;} .crumb li+li::before{content:"/";margin-right:6px;opacity:.5;}
 .art-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,64px);align-items:end;}
@@ -695,7 +695,7 @@ body.film-on #stickybar{transform:translateY(140%)!important;}
 .step-img img{width:100%;height:100%;object-fit:cover;display:block;}
 /* à propos : l'équipe */
 .crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-bottom:clamp(24px,3vw,40px);}
-.crew .card h3{font-family:var(--font-display);font-weight:420;font-size:clamp(1.25rem,1.8vw,1.55rem);margin:0;}
+.crew .card :is(h3,h2.sa-niveau){font-family:var(--font-display);font-weight:420;font-size:clamp(1.25rem,1.8vw,1.55rem);margin:0;}
 .crew .card p{margin:0;color:var(--ink-2);}
 @media(max-width:900px){.crew{grid-template-columns:1fr;}}
 .gal4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.4vw,18px);}
@@ -1052,7 +1052,7 @@ footer .lg-ivory,footer .gv-ivory{display:none;}
 
 .hero-tag{font-family:var(--font-display);}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://shawez-immo.com/#site", "url": "https://shawez-immo.com/", "name": "Shawez Ali — Agent immobilier à Dijon et en Bourgogne", "inLanguage": "fr-FR", "publisher": {"@id": "https://shawez-immo.com/#shawez"}}, {"@type": "Person", "@id": "https://shawez-immo.com/#shawez", "name": "Shawez Ali", "givenName": "Shawez", "familyName": "Ali", "jobTitle": "Agent immobilier", "description": "Agent immobilier à Dijon (agent commercial en immobilier rattaché à l'agence GRAVELIN IMMO, 30 rue Bannelier) : estimation offerte, vente d'appartements, de maisons, d'immeubles et de commerces à Dijon, en Côte-d'Or et en Bourgogne.", "url": "https://shawez-immo.com/", "image": "https://shawez-immo.com/assets/maison/shawez-dijon-1000.webp", "email": "shawez@gravelin-immo.com", "telephone": "+33767579228", "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+33767579228", "availableLanguage": ["fr", "en", "hi", "ur", "pa", "fa", "el", "ar"], "hoursAvailable": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "19:00"}, "areaServed": [{"@type": "City", "name": "Dijon"}, {"@type": "AdministrativeArea", "name": "Côte-d'Or"}, {"@type": "AdministrativeArea", "name": "Bourgogne"}]}, "worksFor": {"@id": "https://shawez-immo.com/#gravelin"}, "sameAs": ["https://www.instagram.com/shawez_immo", "https://www.linkedin.com/in/shawez-ali", "https://www.tiktok.com/@shawez_immo", "https://www.google.com/maps/search/?api=1&query=Shawez%20Ali&query_place_id=ChIJqQpGAKPcg6gRg_CLthoGaP8", "https://www.cylex-locale.fr/entreprises/shawez-ali-%E2%80%94-agent-immobilier-34684176.html"], "workLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "streetAddress": "30 rue Bannelier", "postalCode": "21000", "addressLocality": "Dijon", "addressCountry": "FR"}}, "knowsAbout": ["Estimation immobilière à Dijon", "Vente d'appartements et de maisons", "Immobilier d'entreprise et fonds de commerce", "Marché immobilier de Dijon et de la Côte-d'Or"], "knowsLanguage": ["fr", "en", "hi", "ur", "pa", "fa", "el", "ar"]}, {"@type": "RealEstateAgent", "@id": "https://shawez-immo.com/#gravelin", "name": "GRAVELIN IMMO", "url": "https://www.gravelin-immo.com/", "telephone": "+33345343531", "address": {"@type": "PostalAddress", "streetAddress": "30 rue Bannelier", "postalCode": "21000", "addressLocality": "Dijon", "addressCountry": "FR"}, "employee": {"@id": "https://shawez-immo.com/#shawez"}}, {"@type": "WebPage", "@id": "https://shawez-immo.com/vendre-commerce-dijon/#page", "url": "https://shawez-immo.com/vendre-commerce-dijon/", "name": "Vendre un fonds de commerce à Dijon | Shawez Ali", "description": "Céder un fonds, des murs ou un local à Dijon : évaluation argumentée, aucun chiffre sans accord de confidentialité, financement du repreneur vérifié.", "inLanguage": "fr-FR", "isPartOf": {"@id": "https://shawez-immo.com/#site"}, "about": [{"@id": "https://shawez-immo.com/#shawez"}, {"@id": "https://shawez-immo.com/#agent"}], "dateModified": "2026-12-13"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://shawez-immo.com/"}, {"@type": "ListItem", "position": 2, "name": "Commerces", "item": "https://shawez-immo.com/vendre-commerce-dijon/"}]}, {"@type": "FAQPage", "@id": "https://shawez-immo.com/vendre-commerce-dijon/#faq", "mainEntity": [{"@type": "Question", "name": "Combien de temps pour vendre un fonds de commerce à Dijon ?", "acceptedAnswer": {"@type": "Answer", "text": "Le délai dépend du dossier, de l’activité et du projet du repreneur. Il est étudié avant la mise en vente, sans promesse de durée chiffrée."}}, {"@type": "Question", "name": "Quels documents préparer ?", "acceptedAnswer": {"@type": "Answer", "text": "Préparez le bail commercial, les comptes, l’inventaire et les informations sur l’activité déjà disponibles. Le dossier précis est vérifié avec vous avant sa présentation aux repreneurs."}}, {"@type": "Question", "name": "Combien coûtent vos honoraires pour un fonds ?", "acceptedAnswer": {"@type": "Answer", "text": "Les conditions d’honoraires de la cession sont à préciser avant tout engagement. Le barème résidentiel du site ne permet pas de conclure au tarif applicable à votre fonds."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://shawez-immo.com/#site", "url": "https://shawez-immo.com/", "name": "Shawez Ali — Agent immobilier à Dijon et en Bourgogne", "inLanguage": "fr-FR", "publisher": {"@id": "https://shawez-immo.com/#shawez"}}, {"@type": "Person", "@id": "https://shawez-immo.com/#shawez", "name": "Shawez Ali", "givenName": "Shawez", "familyName": "Ali", "jobTitle": "Agent immobilier", "description": "Agent immobilier à Dijon (agent commercial en immobilier rattaché à l'agence GRAVELIN IMMO, 30 rue Bannelier) : estimation offerte, vente d'appartements, de maisons, d'immeubles et de commerces à Dijon, en Côte-d'Or et en Bourgogne.", "url": "https://shawez-immo.com/shawez-ali-agent-immobilier-dijon/", "image": "https://shawez-immo.com/assets/maison/shawez-dijon-1000.webp", "email": "shawez@gravelin-immo.com", "telephone": "+33767579228", "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+33767579228", "availableLanguage": ["fr", "en", "hi", "ur", "pa", "fa", "el", "ar"], "hoursAvailable": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "19:00"}, "areaServed": [{"@type": "City", "name": "Dijon"}, {"@type": "AdministrativeArea", "name": "Côte-d'Or"}, {"@type": "AdministrativeArea", "name": "Bourgogne"}]}, "worksFor": {"@id": "https://shawez-immo.com/#gravelin"}, "sameAs": ["https://www.instagram.com/shawez_immo", "https://www.linkedin.com/in/shawez-ali", "https://www.tiktok.com/@shawez_immo", "https://www.google.com/maps/search/?api=1&query=Shawez%20Ali&query_place_id=ChIJqQpGAKPcg6gRg_CLthoGaP8", "https://www.cylex-locale.fr/entreprises/shawez-ali-%E2%80%94-agent-immobilier-34684176.html"], "workLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "streetAddress": "30 rue Bannelier", "postalCode": "21000", "addressLocality": "Dijon", "addressCountry": "FR"}}, "knowsAbout": ["Estimation immobilière à Dijon", "Vente d'appartements et de maisons", "Immobilier d'entreprise et fonds de commerce", "Marché immobilier de Dijon et de la Côte-d'Or"], "knowsLanguage": ["fr", "en", "hi", "ur", "pa", "fa", "el", "ar"]}, {"@type": "RealEstateAgent", "@id": "https://shawez-immo.com/#gravelin", "name": "GRAVELIN IMMO", "url": "https://www.gravelin-immo.com/", "telephone": "+33345343531", "address": {"@type": "PostalAddress", "streetAddress": "30 rue Bannelier", "postalCode": "21000", "addressLocality": "Dijon", "addressCountry": "FR"}, "employee": {"@id": "https://shawez-immo.com/#shawez"}, "sameAs": ["https://www.youtube.com/@gravelinimmo", "https://www.instagram.com/gravelin_immo", "https://www.linkedin.com/company/gravelin-immo", "https://www.facebook.com/gravelinimmo/"]}, {"@type": "WebPage", "@id": "https://shawez-immo.com/vendre-commerce-dijon/#page", "url": "https://shawez-immo.com/vendre-commerce-dijon/", "name": "Vendre un fonds de commerce à Dijon | Shawez Ali", "description": "Céder un fonds, des murs ou un local à Dijon : évaluation argumentée, aucun chiffre sans accord de confidentialité, financement du repreneur vérifié.", "inLanguage": "fr-FR", "isPartOf": {"@id": "https://shawez-immo.com/#site"}, "about": [{"@id": "https://shawez-immo.com/#shawez"}, {"@id": "https://shawez-immo.com/#agent"}], "dateModified": "2026-12-13"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://shawez-immo.com/"}, {"@type": "ListItem", "position": 2, "name": "Commerces", "item": "https://shawez-immo.com/vendre-commerce-dijon/"}]}, {"@type": "FAQPage", "@id": "https://shawez-immo.com/vendre-commerce-dijon/#faq", "mainEntity": [{"@type": "Question", "name": "Combien de temps pour vendre un fonds de commerce à Dijon ?", "acceptedAnswer": {"@type": "Answer", "text": "Le délai dépend du dossier, de l’activité et du projet du repreneur. Il est étudié avant la mise en vente, sans promesse de durée chiffrée."}}, {"@type": "Question", "name": "Quels documents préparer ?", "acceptedAnswer": {"@type": "Answer", "text": "Préparez le bail commercial, les comptes, l’inventaire et les informations sur l’activité déjà disponibles. Le dossier précis est vérifié avec vous avant sa présentation aux repreneurs."}}, {"@type": "Question", "name": "Combien coûtent vos honoraires pour un fonds ?", "acceptedAnswer": {"@type": "Answer", "text": "Les conditions d’honoraires de la cession sont à préciser avant tout engagement. Le barème résidentiel du site ne permet pas de conclure au tarif applicable à votre fonds."}}]}]}</script>
 <style id="sortie-css">
 #sortie{position:fixed;inset:0;z-index:400;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:calc(24px + env(safe-area-inset-top,0px)) 28px calc(24px + env(safe-area-inset-bottom,0px));background:#251E1A;color:#FFFFFF;text-align:center;opacity:0;transition:opacity .22s ease;}
 #sortie.on{opacity:1;}
@@ -1065,10 +1065,10 @@ footer .lg-ivory,footer .gv-ivory{display:none;}
 <style id="typo-v9">
 *{font-variation-settings:normal!important;}
 body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLegibility;}
-.display,.t,.q,.proof-v,.why-card h3,.reel figcaption b,.beliefs b,.map-card b,.card h3,.gnote .big,.way b,.block h3,.block h2,
-.steps .n,.steps h3,.faq summary,.legal h2,.cway b,.step-t h2,.est-who b,.est-side .how li b,.post h3,.article h2,.bareme td:last-child,
+.display,.t,.q,.proof-v,.why-card h3,.reel figcaption b,.beliefs b,.map-card b,.card :is(h3,h2.sa-niveau),.gnote .big,.way b,.block :is(h3,h2.sa-niveau),.block h2,
+.steps .n,.steps h3,.faq summary,.legal h2,.cway b,.step-t h2,.est-who b,.est-side .how li b,.post :is(h3,h2.sa-niveau),.article h2,.bareme td:last-child,
 .sim-big,.sim-kv dd,.sim-peek b,#biens .biens-t,.proof-grid.facts4 .fact b,.proof-grid.facts4 .fact,.tips a,.yt-band .yt-t,.est-now h2,.est-or,
-.gets li b,.crew .card h3,.tips-cards b,#hero h1,#menu li a,.who-ov b,#sortie p strong,.avis-note .n,.an-t,#equipe .why-card h3,
+.gets li b,.crew .card :is(h3,h2.sa-niveau),.tips-cards b,#hero h1,#menu li a,.who-ov b,#sortie p strong,.avis-note .n,.an-t,#equipe .why-card h3,
 .biens-row .reel figcaption b,.sec-head .display,.sec-m .display.d-l,.sec-m .display.d-xl,.avis-card .who,.pod .t,.ep-t,.final .display{font-family:var(--font-display);font-weight:600!important;letter-spacing:-.02em;}
 .display{letter-spacing:-.028em;line-height:1.04;}
 #hero h1{letter-spacing:-.03em;line-height:1.02;}
@@ -1178,9 +1178,9 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
   </div>
   <div class="sec shell">
     <div class="blocks">
-      <div class="block rv"><p class="label">Pour qui</p><h3>Vous cédez, vous vendez vos murs, vous reprenez</h3><p>Cession d'un fonds, vente de murs, reprise d'une affaire ou achat d'un local&nbsp;: chaque situation a son dossier, et vous savez dès le départ lequel préparer.</p></div>
-      <div class="block rv"><p class="label">Ce que vous obtenez</p><h3>Une valeur défendable face au repreneur et à sa banque</h3><p>Évaluation du fonds et des murs, dossier de cession complet (bail, comptes, inventaire). Je coordonne votre expert-comptable, le notaire et les banques du repreneur&nbsp;: vous n'avez pas à tout orchestrer.</p></div>
-      <div class="block rv"><p class="label">Confidentialité</p><h3>Aucun chiffre sans votre accord</h3><p>Un accord de confidentialité est signé avant toute transmission de chiffres. La diffusion est ciblée, sans votre enseigne si vous le souhaitez.</p></div>
+      <div class="block rv"><p class="label">Pour qui</p><h2 class="sa-niveau">Vous cédez, vous vendez vos murs, vous reprenez</h2><p>Cession d'un fonds, vente de murs, reprise d'une affaire ou achat d'un local&nbsp;: chaque situation a son dossier, et vous savez dès le départ lequel préparer.</p></div>
+      <div class="block rv"><p class="label">Ce que vous obtenez</p><h2 class="sa-niveau">Une valeur défendable face au repreneur et à sa banque</h2><p>Évaluation du fonds et des murs, dossier de cession complet (bail, comptes, inventaire). Je coordonne votre expert-comptable, le notaire et les banques du repreneur&nbsp;: vous n'avez pas à tout orchestrer.</p></div>
+      <div class="block rv"><p class="label">Confidentialité</p><h2 class="sa-niveau">Aucun chiffre sans votre accord</h2><p>Un accord de confidentialité est signé avant toute transmission de chiffres. La diffusion est ciblée, sans votre enseigne si vous le souhaitez.</p></div>
     </div>
     <div class="btn-row rv" style="margin-top:32px;"><a class="btn btn-primary" href="/contact/#rdv">Prendre un rendez-vous confidentiel <span class="arw">→</span></a><a class="btn" href="https://wa.me/33767579228?text=Bonjour%20Shawez%2C%20je%20souhaite%20parler%20de%20la%20cession%20de%20mon%20commerce." target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>
   </div>
@@ -1264,36 +1264,36 @@ function playMuted(v){ if(!v)return; if(!(v.parentNode&&v.closest('.reel.unmuted
 
 /* ---------- VIDÉOS : données ---------- */
 var REELS=[
- {f:'v41',t:'Rez-de-jardin avec terrasse, à Chevigny',s:'Visite en vidéo'},
- {f:'v42',t:'Un T4 avec deux balcons, à Dijon',s:'Visite en vidéo'},
- {f:'v43',t:'Maison avec jardin et trois chambres',s:'Visite en vidéo'},
- {f:'v44',t:'Un T4 avec vue, quartier des Grands Crus',s:'Visite en vidéo'},
- {f:'v45',t:'Un restaurant de 135 places à reprendre',s:'Commerces'},
- {f:'v46',t:'Un fleuriste au cœur de Dijon',s:'Commerces'},
- {f:'v47',t:'Une boutique près de la place Darcy',s:'Commerces'},
- {f:'equipe-v1',t:'En tournage, derrière la caméra',s:'Les coulisses · l\'équipe'},
- {f:'v38',t:'Un château du XIXe siècle et son parc',s:'Visite en vidéo'},
- {f:'v14',t:'Une offre refusée : le prix de départ',s:'Conseil · le prix de départ'},
- {f:'v34',t:'Maison en pierre avec piscine, près de Beaune',s:'Visite en vidéo'},
- {f:'v2',t:'Maison contemporaine',s:'Visite en vidéo'},
- {f:'v20',t:'Prix affiché, prix signé : les quartiers',s:'Conseil · Dijon'},
- {f:'v3',t:'42 m² esprit Bali, à Dijon',s:'Appartement atypique'},
- {f:'v36',t:'Trois vérités avant d\'acheter',s:'Conseil · acheteurs'},
- {f:'v13',t:'Un hôtel de 21 chambres, murs et fonds',s:'Visite d’archive'},
- {f:'v29',t:'Appartement dans un immeuble ancien',s:'Visite en vidéo'},
- {f:'v22',t:'Appartement vendu, au centre de Dijon',s:'Visite en vidéo'},
- {f:'v32',t:'Choisir la première photo d’une annonce',s:'Conseil · annonce'},
- {f:'v7',t:'Une maison de caractère',s:'Pierre, poutres et jardin'},
- {f:'v31',t:'Sous les toits, au cœur de Dijon',s:'Visite en vidéo'},
- {f:'v4',t:'Un immeuble entier',s:'Investissement'},
- {f:'v33',t:'42 m² avec jacuzzi et sauna',s:'Investissement · courte durée'},
- {f:'v21',t:'Appartement ancien, centre historique',s:'Visite en vidéo'},
- {f:'v37',t:'Un studio meublé, en visite',s:'Visite en vidéo'},
- {f:'v18',t:'T3 avec balcon, cave et parking',s:'Visite en vidéo'},
- {f:'v1',t:'Maison de famille avec grand jardin',s:'Visite en vidéo'},
- {f:'v10',t:'Trois erreurs à éviter avant d\'acheter',s:'Conseil · acheteurs'},
- {f:'v40',t:'Une maison avec jardin',s:'Visite en vidéo'},
- {f:'v6',t:'Vendre son bien : ce qui compte',s:'Conseil'}
+ {f:'v41',url:'rez-de-jardin-chevigny-saint-sauveur',t:'Rez-de-jardin avec terrasse à Chevigny-Saint-Sauveur',s:'Visite en vidéo'},
+ {f:'v42',url:'t4-dijon-deux-balcons',t:'Quatre-pièces avec deux balcons à Dijon',s:'Visite en vidéo'},
+ {f:'v43',url:'maison-dijon-jardin-trois-chambres',t:'Maison avec jardin et trois chambres à Dijon',s:'Visite en vidéo'},
+ {f:'v44',url:'t4-chenove-grands-crus-terrasses',t:'T4 avec deux terrasses dans le quartier des Grands Crus à Chenôve',s:'Visite en vidéo'},
+ {f:'v45',url:'restaurant-chenove-salle-cuisines',t:'Restaurant à Chenôve, de la salle aux cuisines',s:'Commerces'},
+ {f:'v46',url:'fleuriste-dijon-boutique',t:'Boutique de fleurs à Dijon',s:'Commerces'},
+ {f:'v47',url:'boutique-dijon-place-darcy',t:'Boutique près de la place Darcy à Dijon',s:'Commerces'},
+ {f:'equipe-v1',url:'tournage-visite-jardin-hamac',t:'Tournage de la visite au jardin avec hamac',s:'Les coulisses · l\'équipe'},
+ {f:'v38',url:'chateau-parc-saint-gervais-en-valliere',t:'Château et parc à Saint-Gervais-en-Vallière',s:'Visite en vidéo'},
+ {f:'v14',url:'offre-refusee-prix-vente',t:'Prix de vente et offre refusée',s:'Conseil · le prix de départ'},
+ {f:'v34',url:'maison-pierre-piscine-pres-beaune',t:'Maison en pierre avec piscine près de Beaune',s:'Visite en vidéo'},
+ {f:'v2',url:'maison-terrasse-plombieres-les-dijon',t:'Maison contemporaine avec terrasse à Plombières-lès-Dijon',s:'Visite en vidéo'},
+ {f:'v20',url:'prix-affiche-prix-signe-dijon',t:'Prix affichés et prix de vente dans les quartiers de Dijon',s:'Conseil · Dijon'},
+ {f:'v3',url:'loft-dijon-baignoire-jets',t:'Loft de 42 m² à Dijon avec baignoire à jets',s:'Appartement atypique'},
+ {f:'v36',url:'verifications-avant-visite',t:'Trois vérifications avant de visiter un bien',s:'Conseil · acheteurs'},
+ {f:'v13',url:'hotel-dijon-21-chambres',t:'Hôtel de 21 chambres à Dijon',s:'Visite d’archive'},
+ {f:'v29',url:'appartement-ancien-distribution',t:'Distribution d’un appartement dans un immeuble ancien',s:'Visite en vidéo'},
+ {f:'v22',url:'appartement-vendu-dijon-centre',t:'Appartement vendu dans le centre de Dijon',s:'Visite en vidéo'},
+ {f:'v32',url:'photo-annonce-immobiliere',t:'Choisir la première photo d’une annonce immobilière',s:'Conseil · annonce'},
+ {f:'v7',url:'maison-poutres-billard',t:'Maison avec poutres et salle de billard',s:'Pierre, poutres et jardin'},
+ {f:'v31',url:'appartement-dijon-antiquaires-combles',t:'Appartement sous les toits dans le quartier des Antiquaires à Dijon',s:'Visite en vidéo'},
+ {f:'v4',url:'immeuble-dijon-logements-meubles',t:'Immeuble de logements meublés à Dijon',s:'Investissement'},
+ {f:'v33',url:'loft-dijon-jacuzzi-sauna',t:'Loft avec jacuzzi et sauna dans le centre de Dijon',s:'Investissement · courte durée'},
+ {f:'v21',url:'appartement-parquet-dijon-centre',t:'Appartement sur parquet dans le centre de Dijon',s:'Visite en vidéo'},
+ {f:'v37',url:'studio-meuble-dijon-marrakech',t:'Studio meublé Marrakech à Dijon',s:'Visite en vidéo'},
+ {f:'v18',url:'t3-dijon-balcon-cave-parking',t:'T3 avec balcon, cave et parking à Dijon',s:'Visite en vidéo'},
+ {f:'v1',url:'trois-maisons-cour-portail',t:'Trois maisons autour d’une cour',s:'Visite en vidéo'},
+ {f:'v10',url:'budget-achat-immobilier',t:'Prévoir son budget avant les visites',s:'Conseil · acheteurs'},
+ {f:'v40',url:'maison-jardin-fenetres-bandeau',t:'Maison avec jardin et fenêtres en longueur',s:'Visite en vidéo'},
+ {f:'v6',url:'preparer-bien-vente',t:'Préparer la présentation d’un bien à vendre',s:'Conseil'}
 ];
 var PATHS=window.__PATHS||null;
 var current=document.body.getAttribute('data-route')||'/'; /* défini par le build multi-pages : {'/estimation':'/estimation-immobiliere-dijon/',…} */
@@ -1302,7 +1302,7 @@ function navTo(route){ if(PATHS){location.href=href(route);} else {location.hash
 var SND='<svg viewBox="0 0 24 24" class="off"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg><svg viewBox="0 0 24 24" class="on"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg>';
 var MEDIA='/';
 function reelKind(r){ return /^Conseil/.test(r.s)?'conseils':'biens'; }
-function reelHTML(r){return '<figure class="reel" data-kind="'+reelKind(r)+'" data-src="'+MEDIA+r.f+'.mp4"><div class="reel-v"><video muted playsinline loop preload="metadata" data-poster="'+MEDIA+r.f+'-poster.webp" width="640" height="1136" aria-label="'+r.t+'"></video><button type="button" class="tap">Lire la vidéo</button></div><button type="button" class="snd" aria-label="Activer le son : '+r.t.replace(/"/g,'')+'" aria-pressed="false">'+SND+'</button><figcaption><b>'+r.t+'</b><span>'+r.s+'</span></figcaption></figure>';}
+function reelHTML(r){return '<figure class="reel" data-kind="'+reelKind(r)+'" data-src="'+MEDIA+(r.url||r.f)+'.mp4"><div class="reel-v"><video muted playsinline loop preload="metadata" data-poster="'+MEDIA+(r.url||r.f)+'-poster.webp" width="640" height="1136" aria-label="'+r.t+'"></video><button type="button" class="tap">Lire la vidéo</button></div><button type="button" class="snd" aria-label="Activer le son : '+r.t.replace(/"/g,'')+'" aria-pressed="false">'+SND+'</button><figcaption><b>'+r.t+'</b><span>'+r.s+'</span></figcaption></figure>';}
 function buildReels(container){ if(!container)return; container.innerHTML=REELS.map(reelHTML).join(''); }
 (function(){ var h=$('#reels-home'); if(h&&matchMedia('(max-width:767px)').matches){ var pick=['v2','v40','v3','v31','v4','v21','v33','v18']; h.innerHTML=pick.map(function(f){var r=null;REELS.forEach(function(x){if(x.f===f)r=x;});return r?reelHTML(r):'';}).join(''); } else { buildReels(h); } })(); buildReels($('#reels-page'));
 /* une vidéo seule dans un article */

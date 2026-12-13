@@ -80,7 +80,7 @@ def page(modele,slug,ref,player,v,edition=None,actifs=None):
     s = s.replace('/videos/longere-en-pierre',chemin.rstrip('/'))
     s = s.replace(re.search('<title>(.*?)</title>',s)[1],escape(nom))
     s = s.replace(re.search('<meta name="description" content="(.*?)"',s)[1],escape(desc))
-    s = s.replace(SITE+'/film-equipe-poster.webp?v=5',poster).replace('property="og:type" content="website"','property="og:type" content="video.other"')
+    s = s.replace(SITE+'/longere-pierre-cour-poster.webp?v=5',poster).replace('property="og:type" content="website"','property="og:type" content="video.other"')
     player = player.replace('class="sa-film bf-video"','class="sa-film sa-ecran"').replace('id="bf-v"','id="visite-film"').replace('preload="metadata"','preload="none"')
     audio=SON.get(ref,{})
     if edition:

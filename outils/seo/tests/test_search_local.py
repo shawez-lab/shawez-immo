@@ -45,7 +45,7 @@ class SearchLocal(unittest.TestCase):
             return re.findall(r'<!--illu-video-->.*?<!--/illu-video-->|<div data-reel="[^"]*"[^>]*></div>', s, re.S)
         self.assertEqual(videos(actuel), [])
         self.assertEqual(len(illustrations(actuel)), 1)
-        self.assertRegex(illustrations(actuel)[0], r'(?:data-reel="v34"|data-film-article="/v34\.mp4")')
+        self.assertRegex(illustrations(actuel)[0], r'(?:data-reel="v34"|data-film-article="/maison-pierre-piscine-pres-beaune\.mp4")')
         self.assertNotEqual(illustrations(actuel), illustrations(gabarit))
         with patch.object(pc, 'open', create=True) as writer:
             pc.ecrire(stats, p, gabarit)
@@ -63,14 +63,14 @@ class SearchLocal(unittest.TestCase):
         p = pc.page(stats, [], [], idx['annees'])
         actuel = (ROOT / 'prix-immobilier-talant/index.html').read_text()
         gabarit = (ROOT / 'prix-immobilier-fenay/index.html').read_text()
-        self.assertRegex(gabarit, r'(?:data-reel="v6"|data-film-article="/v6\.mp4")')
+        self.assertRegex(gabarit, r'(?:data-reel="v6"|data-film-article="/preparer-bien-vente\.mp4")')
         with patch.object(pc, 'open', create=True) as writer:
             pc.ecrire(stats, p, gabarit)
         produit = writer.return_value.write.call_args[0][0]
         self.assertNotIn('<div data-reel=', produit)
         self.assertNotIn('data-film-article=', produit)
         self.assertNotIn('"@type": "VideoObject"', produit)
-        self.assertNotIn('/v20.mp4', produit)
+        self.assertNotIn('/prix-affiche-prix-signe-dijon.mp4', produit)
 
     def test_voisins_sont_des_limitrophes_et_non_des_centres_proches(self):
         voisins = json.loads((SEO / 'communes-voisines.json').read_text())['communes']

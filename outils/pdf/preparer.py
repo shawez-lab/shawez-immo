@@ -49,14 +49,14 @@ POLICES = [
 # Les films montrés dans le PDF : ceux de la galerie de l'accueil, avec la même légende (jamais d'adresse ni de nom).
 # identifiant (le film est /<identifiant>.mp4), image source, part du haut à écarter (texte incrusté), légende.
 FILMS = [
-    ('v2', 'v2-poster.webp', 0, 'Maison contemporaine'),
-    ('v34', 'v34-poster.webp', 0, 'Maison en pierre avec piscine, près de Beaune'),
-    ('v7', 'v7-poster.webp', 0, 'Une maison de caractère, en pierre'),
+    ('v2', 'maison-terrasse-plombieres-les-dijon-poster.webp', 0, 'Maison contemporaine'),
+    ('v34', 'maison-pierre-piscine-pres-beaune-poster.webp', 0, 'Maison en pierre avec piscine, près de Beaune'),
+    ('v7', 'maison-poutres-billard-poster.webp', 0, 'Une maison de caractère, en pierre'),
     ('v18', 'outils/pdf/sources/film-v18.jpg', 0.30, 'T3 avec balcon, cave et parking'),
-    ('v21', 'v21-poster.webp', 0, 'Appartement ancien, centre historique'),
-    ('v35', 'v35-poster.webp', 0, 'Un loft sous la charpente'),
+    ('v21', 'appartement-parquet-dijon-centre-poster.webp', 0, 'Appartement ancien, centre historique'),
+    ('v35', 'loft-dijon-charpente-poster.webp', 0, 'Un loft sous la charpente'),
     ('v3', 'outils/pdf/sources/film-v3.jpg', 0, '42 m² esprit Bali, à Dijon'),
-    ('v38', 'v38-poster.webp', 0, 'Un château du XIXe siècle et son parc'),
+    ('v38', 'chateau-parc-saint-gervais-en-valliere-poster.webp', 0, 'Un château du XIXe siècle et son parc'),
 ]
 
 

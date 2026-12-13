@@ -1,4 +1,4 @@
-# Moteurs de recherche et assistants IA (ChatGPT, Claude, Perplexity, Gemini, Mistral, Apple) : bienvenus.
+# Moteurs de recherche et assistants conversationnels.
 # Ils suivent les mêmes règles que tous les robots ci-dessous.
 User-agent: Googlebot
 User-agent: Bingbot
@@ -29,3 +29,4 @@ Disallow: /donnees-dvf/
 Disallow: /api/
 Sitemap: https://shawez-immo.com/sitemap.xml
 Sitemap: https://shawez-immo.com/sitemap-videos.xml
+Sitemap: https://shawez-immo.com/sitemap-images.xml

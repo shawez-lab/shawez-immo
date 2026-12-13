@@ -2,7 +2,7 @@
    Le PDF est relu pour de bon : chaque page est décompressée et son texte reconstitué avec les polices du gabarit. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, mkdtempSync, existsSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, existsSync, rmSync, openSync, readSync, closeSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { inflateSync } from 'node:zlib';
@@ -128,8 +128,22 @@ test('les films : trois films du même genre de bien, chacun ouvre son film, et 
   assert.match(films.texte.replace(/\n/g, ' '), /Voilà ce que devient un appartement comme le vôtre/);
   assert.deepEqual(films.liens.filter((l) => l.endsWith('.mp4')), ['v18', 'v21', 'v35'].map((v) => `https://shawez-immo.com/${v}.mp4`));
   for (const t of ['T3 avec balcon, cave et parking', 'Un loft sous la charpente', 'Une annonce classique', 'Votre bien avec moi', 'Robin et Jason']) assert.ok(films.texte.replace(/\n/g, ' ').includes(t), t);
-  // les films existent dans le dépôt, sous le nom que le PDF ouvre
-  for (const f of G.films) assert.ok(existsSync(resolve(racine, f.lien.slice(1))), `film ${f.lien}`);
+  // Les PDF déjà remis gardent les URL courtes. Chaque 301 doit ouvrir directement le bon MP4.
+  const { noms } = JSON.parse(readFileSync(resolve(racine, 'outils/seo/medias-site.json'), 'utf8'));
+  const regles = readFileSync(resolve(racine, '_redirects'), 'utf8').split(/\r?\n/).map((l) => l.trim().split(/\s+/));
+  for (const f of G.films) {
+    const film = noms[`${f.id}.mp4`];
+    assert.match(film, /^[a-z0-9-]+\.mp4$/);
+    assert.equal(f.lien, `/${f.id}.mp4`);
+    assert.deepEqual(regles.filter(([src]) => src === f.lien), [[f.lien, '/' + film, '301']]);
+    assert.ok(!regles.some(([src]) => src === '/' + film), `redirection en chaîne vers ${film}`);
+    const fd = openSync(resolve(racine, film), 'r');
+    try {
+      const debut = Buffer.alloc(12);
+      assert.equal(readSync(fd, debut, 0, debut.length, 0), debut.length, film);
+      assert.equal(debut.toString('ascii', 4, 8), 'ftyp', film);
+    } finally { closeSync(fd); }
+  }
   const maison = (await fabriquer({ ...copie(d), bien: { ...d.bien, type: 'maison', terrain: 500 } })).lues[6];
   assert.match(maison.texte.replace(/\n/g, ' '), /une maison comme la vôtre/); assert.ok(maison.liens.includes('https://shawez-immo.com/v2.mp4'));
   assert.match(maison.texte.replace(/\n/g, ' '), /et le drone/);
@@ -322,7 +336,12 @@ test('l\'outil en ligne de commande : un avis de valeur sans ses 5 biens vendus,
   const lancer = (donnees, ...options) => {
     const entree = join(dossier, 'donnees.json'), sortie = join(dossier, 'sortie.pdf');
     rmSync(sortie, { force: true });
-    writeFileSync(entree, JSON.stringify({ ...donnees, photos: [] }));
+    // La CLI attend des chemins de fichiers. Sérialiser la vue décodée lui ferait interroger l’IGN.
+    const vue = donnees.vue?.octets ? {
+      fichier: resolve(racine, 'outils/pdf/exemple-photos/vue-du-ciel.jpg'),
+      donnees: resolve(racine, 'outils/pdf/exemple-photos/vue-du-ciel.json'),
+    } : undefined;
+    writeFileSync(entree, JSON.stringify({ ...donnees, photos: [], vue }));
     const r = spawnSync(process.execPath, [cli, entree, sortie, ...options], { encoding: 'utf8' });
     return { code: r.status, erreur: r.stderr, sortie: r.stdout, fait: existsSync(sortie) };
   };

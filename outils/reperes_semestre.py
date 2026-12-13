@@ -150,4 +150,9 @@ def appliquer(s,slug):
                                        'Séries annuelles de 2023 à 2025 et résultats distincts de janvier à juin 2026.')
                 return m[1]+json.dumps(data, ensure_ascii=False).replace('</','<\\/')+m[3]
         return m[0]
-    return re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', periode, s, flags=re.S)
+    s = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', periode, s, flags=re.S)
+    if __package__:
+        from .seo.contenu_local import applicable
+    else:
+        from seo.contenu_local import applicable
+    return applicable(s, 'estimation-immobiliere-dijon/' + slug + '/index.html')

@@ -1,0 +1,65 @@
+{
+ "bourroches-port-du-canal-valendons-montagne-sainte-anne": [
+  "Bourroches, Port du Canal, Valendons et Montagne Sainte-Anne",
+  "37 maisons, 214 000 € en médiane et 2 628 €/m².",
+  "Pourquoi le prix médian des maisons du secteur des Bourroches varie-t-il selon la période ?",
+  "La sélection DVF comprend 95 maisons en 2025 et 37 de janvier à juin 2026. Leurs médianes respectives de 2 971 et 2 628 €/m² portent sur deux groupes différents. Pour rapprocher deux maisons, vérifiez la surface du terrain et la présence de dépendances.",
+  "La médiane des maisons s’établit à <strong>2 628 €/m²</strong>."
+ ],
+ "centre-ville": [
+  "Centre-ville",
+  "76 T1 à 3 426 €/m² et 76 T2 à 3 013 €/m² en médiane.",
+  "Pourquoi distinguer le budget total et le prix au m² pour un deux-pièces du centre de Dijon ?",
+  "De janvier à juin 2026, la sélection DVF compte 76 ventes dans chaque catégorie. La surface médiane passe de 22,5 m² pour un T1 à 42,5 m² pour un T2. Appliquer le prix au m² des studios à un appartement de deux pièces risque donc de surestimer son prix.",
+  "Le prix médian atteint <strong>3 426 €/m² pour les T1</strong> et 3 013 €/m² pour les T2."
+ ],
+ "chevreul-parc": [
+  "Chevreul-Parc",
+  "44 T3 à 152 250 € et 2 373 €/m² en médiane.",
+  "Comment comparer le prix d’une maison et d’un appartement à Chevreul-Parc ?",
+  "En 2025, la sélection DVF recense 42 maisons à 3 543 €/m² en médiane et 271 appartements à 2 585 €/m². Pour une maison, commencez par des ventes avec un terrain comparable et vérifiez si le garage est inclus dans la vente.",
+  "Pour les trois-pièces, la médiane est de <strong>2 373 €/m²</strong>."
+ ],
+ "fontaine-d-ouche-faubourg-raines-larrey-motte-giron": [
+  "Fontaine d’Ouche, Faubourg Raines, Larrey et Motte Giron",
+  "30 T3 à 120 550 € et 2 075 €/m² en médiane.",
+  "Que vaut le repère des trois-pièces pour un logement de 64 m² à Fontaine d’Ouche ?",
+  "Les 30 trois-pièces retenus dans les données DVF de janvier à juin 2026 ont une surface médiane de 64 m². Le prix médian de 120 550 € couvre aussi Faubourg Raines, Larrey et Motte Giron. Les ventes du même ensemble immobilier restent à examiner.",
+  "La médiane atteint <strong>2 075 €/m²</strong>."
+ ],
+ "gresilles": [
+  "Grésilles",
+  "16 ventes d’appartements, sous le seuil de 30. Aucune médiane semestrielle publiée.",
+  "Quel prix au m² retenir pour un appartement aux Grésilles avec si peu de ventes récentes ?",
+  "La série annuelle DVF de 2025 réunit 42 ventes d’appartements pour une médiane de 2 096 €/m². En janvier–juin 2026, seules 16 ventes ont été retenues. Cet effectif est insuffisant pour mesurer une évolution à partir du semestre.",
+  "Sur l’ensemble de <strong>2025</strong>, les 42 ventes d’appartements donnent une médiane de 2 096 €/m²."
+ ],
+ "maladiere-drapeau-clemenceau": [
+  "Maladière, Drapeau et Clemenceau",
+  "30 T2 à 2 960 €/m² et 43 T3 à 2 463 €/m² en médiane.",
+  "Que représente l’écart de prix entre un T2 et un T3 dans le secteur Drapeau ?",
+  "La sélection DVF du premier semestre 2026 donne des médianes de 122 500 € sur 30 T2 et 142 000 € sur 43 T3. Les surfaces médianes sont de 45,5 et 60 m². La différence de prix inclut donc une différence de surface entre les deux groupes.",
+  "Les médianes s’établissent à <strong>2 960 €/m² pour les T2</strong> et à 2 463 €/m² pour les T3."
+ ],
+ "montchapet": [
+  "Montchapet",
+  "85 T3 à 173 300 € et 2 612 €/m² en médiane.",
+  "Quel budget prévoir pour un trois-pièces ou un quatre-pièces à Montchapet ?",
+  "Au premier semestre 2026, les données DVF donnent 173 300 € en médiane pour les 85 T3 et 198 400 € pour les 41 T4. Les surfaces médianes de 67 et 80 m² permettent de choisir le groupe le plus proche de votre logement.",
+  "Le prix médian des T3 du quartier atteint <strong>2 612 €/m²</strong>."
+ ],
+ "universite": [
+  "Université",
+  "46 T1 à 76 500 € et 3 087 €/m² en médiane.",
+  "Peut-on utiliser la médiane de tous les appartements pour estimer un studio près des Facultés ?",
+  "Au premier semestre 2026, les 138 appartements du quartier Université ressortent à 2 761 €/m² en médiane dans les données DVF. Le groupe des 46 T1 atteint 3 087 €/m². Pour un studio de 20 m², ce groupe correspond mieux à la surface recherchée.",
+  "La médiane des T1 s’établit à <strong>3 087 €/m²</strong>."
+ ],
+ "varennes-toison-d-or-joffre": [
+  "Varennes, Toison d’Or et Joffre",
+  "32 T3 à 186 500 € et 2 682 €/m² en médiane.",
+  "Comment comparer un T3 de la Toison d’Or avec un appartement plus grand du même secteur ?",
+  "Les 32 T3 de la sélection DVF de janvier à juin 2026 ont une surface médiane de 64 m². Avant d’appliquer leur médiane de 2 682 €/m² à une surface supérieure, comparez le nombre de pièces, l’étage et les éventuelles annexes comprises dans le prix.",
+  "La médiane des trois-pièces est de <strong>2 682 €/m²</strong>."
+ ]
+}

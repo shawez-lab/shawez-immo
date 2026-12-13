@@ -9,8 +9,8 @@ import json
 import re
 
 MEDIAS = json.loads(Path(__file__).with_name('medias-dates.json').read_text(encoding='utf-8'))
-_LANGUES = {'/assets/videos/en-beaune-2-5-million.mp4':'en',
-            '/assets/biens/Mandat/video-hd.mp4':'fr-FR'}
+_LANGUES = {'/assets/videos/hotel-particulier-beaune-anglais.mp4':'en',
+            '/assets/biens/Mandat/maison-neuilly-crimolois-90-m2-hd.mp4':'fr-FR'}
 _SCRIPT = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
 
 

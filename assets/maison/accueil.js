@@ -47,23 +47,24 @@
   }
   // Fichier, deux légendes, durée arrondie. Seul le fichier choisi sera chargé.
   const visites = [
-    ["corcelles-en", "Au bord de la piscine", "Corcelles, en anglais", 6],
-    ["beaune-en", "L’hôtel particulier", "Beaune, en anglais", 8],
-    ["chateau", "Face au château", "Près de Beaune", 7],
-    ["immeuble", "Huit appartements", "Dans la cour, à Dijon", 8],
-    ["loft", "Le loft avec spa", "Dijon", 7],
-    ["chevigny", "Appartement avec terrasse", "Chevigny-Saint-Sauveur", 8],
-    ["hamac", "Du jardin au hamac", "Dijon", 7],
-    ["hotel-dijon", "Les 21 chambres", "Dijon", 6],
-    ["portail", "Derrière le portail", "Trois maisons", 4],
-    ["cheveche", "Maison Chevêche", "Bourgogne", 9],
-    ["objectif", "Derrière l’objectif", "La photo immobilière", 9],
-    ["parcours", "Shawez Ali", "De la photo à l’immobilier", 6]
+    ["piscine-corcelles-anglais-extrait", "Au bord de la piscine", "Corcelles, en anglais", 6],
+    ["cour-hotel-particulier-beaune-anglais-extrait", "L’hôtel particulier", "Beaune, en anglais", 8],
+    ["chateau-pres-beaune-extrait", "Face au château", "Près de Beaune", 7],
+    ["cour-immeuble-dijon-extrait", "Huit appartements", "Dans la cour, à Dijon", 8],
+    ["loft-spa-dijon-extrait", "Le loft avec spa", "Dijon", 7],
+    ["terrasse-chevigny-saint-sauveur-extrait", "Appartement avec terrasse", "Chevigny-Saint-Sauveur", 8],
+    ["jardin-hamac-dijon-extrait", "Du jardin au hamac", "Dijon", 7],
+    ["hotel-21-chambres-dijon-extrait", "Les 21 chambres", "Dijon", 6],
+    ["portail-trois-maisons-extrait", "Derrière le portail", "Trois maisons", 4],
+    ["maison-cheveche-bourgogne-extrait", "Maison Chevêche", "Bourgogne", 9],
+    ["photo-immobiliere-shawez-ali-extrait", "Derrière l’objectif", "La photo immobilière", 9],
+    ["shawez-ali-photo-immobilier-extrait", "Shawez Ali", "De la photo à l’immobilier", 6]
   ];
   const [numero, titre, lieu, secondes] = suivant('sa.visites.3', visites);
   const portrait = document.querySelector('.ma-valeur figure img');
   if (portrait) {
-    const ref = suivant('sa.portraits.1', ['s6188','s1328','film-02','s8823','film-03','g06']);
+    const ref = suivant('sa.portraits.1', ['shawez-ali-bras-croises-veste-rose','shawez-ali-telephone-fauteuil-costume-marine','shawez-ali-portrait-sourire-veste-verte','shawez-ali-chemise-blanche-cuisine-claire','shawez-ali-escalier-marches-colorees','shawez-ali-portrait-exterieur-ciel-bleu']);
+    portrait.alt = 'Shawez Ali, agent immobilier en Bourgogne';
     portrait.src = '/assets/journal/portraits/' + ref + '.webp';
   }
   commande.href = '/assets/maison/reels/' + numero + '.mp4';

@@ -79,7 +79,7 @@ def appliquer(s, chemin):
                   "if(getComputedStyle(mclose).visibility==='visible')mclose.focus();else if(--essais)requestAnimationFrame(focusMenu);});}});")
     s = s.replace("setTimeout(function(){mclose.focus();},60);","")
     # Plusieurs générateurs réutilisent l'en-tête d'un article comme modèle.
-    if '/assets/journal/editions/' not in s.split('</head>', 1)[0]:
+    if not re.search(r'/assets/journal/(?:editions|partages)/', s.split('</head>', 1)[0]):
         s = re.sub(r'<!-- edition-meta -->.*?<!-- /edition-meta -->\s*','',s,flags=re.S)
     s = s.replace('viewBox="0 0 620 720" role="img"', 'viewBox="0 0 620 720" role="group"')
     s = s.replace('/assets/og.jpg', _BASE+'shawez-bourgogne.jpg')
@@ -192,4 +192,8 @@ def appliquer(s, chemin):
     bloc.append('<!-- /maison-bourgogne -->')
     if '--font-display' in s:
         bloc.append('<style id="marque-v1">:root{color-scheme:light;--font-serif:Newsreader,Georgia,serif;--font-text:Manrope,Arial,sans-serif;--font-display:var(--font-text);--font-note:var(--font-text)}</style>')
-    return s.replace('</head>','\n'.join(bloc)+'\n</head>',1)
+    if __package__:
+        from .seo.finition import traiter as finaliser_page
+    else:
+        from seo.finition import traiter as finaliser_page
+    return finaliser_page(s.replace('</head>','\n'.join(bloc)+'\n</head>',1), chemin)

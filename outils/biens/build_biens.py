@@ -24,6 +24,22 @@ from confidentialite import assainir_annonce
 
 from paragraphes import aerer
 
+sys.path.insert(0, P('outils', 'seo'))
+from medias_site import NOMS, urls as urls_medias
+
+# Les originaux numérotés restent dans annonces/. Une photo peut être servie
+# en plusieurs tailles. Retrouver les dérivés renommés sans les recompresser.
+_DERIVES = {}
+for _ancien, _nouveau in NOMS.items():
+    _m = re.fullmatch(r'assets/biens/([^/]+)/(\d+)-\d+\.webp', _ancien)
+    if _m:
+        _DERIVES.setdefault((_m[1],int(_m[2])),[]).append(P(_nouveau))
+
+
+def chemin_media(ref, nom):
+    url = 'assets/biens/' + ref + '/' + nom
+    return P(NOMS.get(url, url))
+
 JOURS_VENDU = 60
 TEL, TEL_AFF, WA = '+33767579228', '07 67 57 92 28', '33767579228'
 E = lambda s: html.escape(str(s if s is not None else ''), quote=True)
@@ -284,21 +300,22 @@ def photos(a, medias):
     out = []
     for nf in fichiers:
         n = int(nf.split('.')[0])
-        if not glob.glob(os.path.join(dossier, '%d-*.webp' % n)):
+        existantes = [f for f in _DERIVES.get((ref, n), ()) if os.path.isfile(f)]
+        if not existantes and not glob.glob(os.path.join(dossier, '%d-*.webp' % n)):
             src = P('annonces', ref, nf)
             if not os.path.exists(src):
                 continue
             enregistre_tailles(Image.open(src), dossier, n, (640, 1200))
         tailles = []
-        for f in sorted(glob.glob(os.path.join(dossier, '%d-*.webp' % n)), key=lambda x: int(re.search(r'-(\d+)\.webp$', x).group(1))):
+        for f in sorted(existantes or glob.glob(os.path.join(dossier, '%d-*.webp' % n)), key=lambda x: int(re.search(r'-(\d+)\.webp$', x).group(1))):
             with Image.open(f) as im:
                 tailles.append(im.size)
         if tailles:
             out.append((n, tailles))
-    og = os.path.join(dossier, 'og.jpg')
+    og = chemin_media(ref, 'og.jpg')
     if out and not os.path.exists(og):
         n, t = out[0]
-        im = Image.open(os.path.join(dossier, '%d-%d.webp' % (n, t[-1][0]))).convert('RGB')
+        im = Image.open(chemin_media(ref, '%d-%d.webp' % (n, t[-1][0]))).convert('RGB')
         w, h = im.size
         r = 1200 / 630
         if w / h > r:
@@ -366,7 +383,7 @@ def ecrire(chemin, s):
     from search_reponses import balisage
     sys.path.insert(0, P('outils'))
     from maison import appliquer
-    s = appliquer(balisage(s), os.path.relpath(chemin, P()).replace(os.sep, '/'))
+    s = appliquer(balisage(urls_medias(s)), os.path.relpath(chemin, P()).replace(os.sep, '/'))
     os.makedirs(os.path.dirname(chemin), exist_ok=True)
     with open(chemin, 'w', encoding='utf-8') as o:
         o.write(s)
@@ -754,7 +771,7 @@ def visite(ref, medias):
     fichier = video['fichier']
     dossier = P('assets','biens',vref)
     def present(nom):
-        return os.path.isfile(os.path.join(dossier,nom)) and os.path.getsize(os.path.join(dossier,nom)) > 0
+        return os.path.isfile(chemin_media(vref,nom)) and os.path.getsize(chemin_media(vref,nom)) > 0
     if not (present(fichier) and present(video['poster'])):
         return vref, None, ''
     # Ne jamais reprendre aveuglément un master de diffusion (ancien prix, bandeaux).

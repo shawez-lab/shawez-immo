@@ -128,15 +128,25 @@ def pages(root=ROOT):
 def tout(root=ROOT, noms=None):
     """Toutes les pages et les fichiers de /assets/ concernés. Rend le nombre de fichiers réécrits
     (et leurs noms dans la liste `noms`, si elle est donnée)."""
+    if __package__:
+        from .seo.finition import traiter, finaliser
+    else:
+        from seo.finition import traiter, finaliser
     faits = []
+    def page(s, chemin):
+        valeur = appliquer(s, chemin)
+        if 'id="nav"' in s or 'class="dq-header"' in s:
+            return valeur  # maison.appliquer assure déjà la finition.
+        return traiter(valeur, chemin)
     for f in pages(root):
-        if _reecrire(os.path.join(root, f), lambda s: appliquer(s, f)):
+        if _reecrire(os.path.join(root, f), lambda s: page(s, f)):
             faits.append(f)
     for f in FICHIERS:
         if os.path.exists(os.path.join(root, f)) and _reecrire(os.path.join(root, f), couleurs):
             faits.append(f)
     if noms is not None:
         noms.extend(faits)
+    finaliser(root)
     return len(faits)
 
 
