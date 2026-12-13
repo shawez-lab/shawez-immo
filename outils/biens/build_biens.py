@@ -761,7 +761,7 @@ def dimensions_logement(bien, a, fiche=False):
         details = []
         if a.get('surface'):
             details.append({'@type': 'PropertyValue', 'name': 'Surface', 'value': a['surface'], 'unitCode': 'MTK'})
-        if a.get('pieces') and a['type'] not in TERRAINS:
+        if a.get('pieces') and a.get('type') and a['type'] not in TERRAINS:
             details.append({'@type': 'PropertyValue', 'name': 'Pièces', 'value': a['pieces']})
         if details:
             bien['additionalProperty'] = details

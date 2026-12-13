@@ -23,6 +23,15 @@ class CaracteristiquesTests(unittest.TestCase):
                         self.assertEqual(bien['floorSize']['unitCode'], 'MTK')
                         self.assertEqual(bien['floorSize']['value'], 63)
 
+    def test_surfaces_non_residentielles_et_terrains(self):
+        for kind, nature, nombre in [('Place', 'Terrain', 1), ('Residence', 'Immeuble', 2)]:
+            obj = {'@type': kind}
+            dimensions_logement(obj, {'type': nature, 'surface': 75, 'pieces': 3}, True)
+            self.assertNotIn('floorSize', obj)
+            self.assertEqual(len(obj['additionalProperty']), nombre)
+            self.assertEqual(obj['additionalProperty'][0]['value'], 75)
+            self.assertEqual(obj['additionalProperty'][0]['unitCode'], 'MTK')
+
     def test_null_ne_change_pas_les_decimales_ni_la_source(self):
         cas = [
             ('1,59,null', '1,59'),
