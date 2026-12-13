@@ -136,4 +136,18 @@ def appliquer(s,slug):
         old=json.dumps(unescape(valeur),ensure_ascii=False)
         new=json.dumps(nouveau,ensure_ascii=False)
         s=s.replace('"'+cle+'": '+old,'"'+cle+'": '+new)
-    return s
+    # La série annuelle reste identifiable dans les tableaux. Le jeu décrit
+    # comprend aussi les groupes et effectifs semestriels réellement affichés.
+    def periode(m):
+        if '"Dataset"' not in m[2]:
+            return m[0]
+        data = json.loads(m[2])
+        for item in data.get('@graph', []):
+            if (item.get('@type') == 'Dataset' and item.get('@id', '').endswith('#donnees')
+                    and item.get('temporalCoverage','').startswith('2023-01-01/2025-')):
+                item['temporalCoverage'] = '2023-01-01/2026-06-30'
+                item['description'] = ('Ventes simples dans le périmètre du conseil de quartier. '
+                                       'Séries annuelles de 2023 à 2025 et résultats distincts de janvier à juin 2026.')
+                return m[1]+json.dumps(data, ensure_ascii=False).replace('</','<\\/')+m[3]
+        return m[0]
+    return re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', periode, s, flags=re.S)

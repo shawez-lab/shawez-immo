@@ -7,12 +7,12 @@ from pathlib import Path
 
 if __package__:
     from .seo import dates_films
-    from . import lecture_dijon, parcours_guides, prix_pieces
+    from . import lecture_dijon, parcours_guides, prix_pieces, liens_secteurs
     from .profil import appliquer as accorder_profil
     from . import galerie, liaisons, parcours_local, quartiers, villages, semestre, concordance
 else:
     from seo import dates_films
-    import lecture_dijon, parcours_guides, prix_pieces
+    import lecture_dijon, parcours_guides, prix_pieces, liens_secteurs
     from profil import appliquer as accorder_profil
     import galerie, liaisons, parcours_local, quartiers, villages, semestre, concordance
 
@@ -88,6 +88,9 @@ def appliquer(s, chemin):
     styles = ['identite']
     js = []
     s = liaisons.appliquer(s,chemin)
+    if chemin == 'conseils-vendeurs/film-longere-pierre-analyse-plans/index.html':
+        s = s.replace('le film de la longère visible dans notre galerie',
+                      'le <a href="/videos/longere-en-pierre/">film de la longère en quatre plans</a>')
     if 'class="sa-local"' in s:
         styles.append('liaisons')
     s = parcours_local.appliquer(s,chemin)
@@ -149,6 +152,10 @@ def appliquer(s, chemin):
             js.append('pieces')
     elif chemin == 'shawez-ali-agent-immobilier-dijon/index.html':
         styles.append('portrait')
+    s = liens_secteurs.appliquer(s, chemin)
+    if chemin == 'prix-immobilier-cote-d-or/index.html' and 'id="serie-dijon"' in s:
+        styles.append('comparer-communes')
+        js.append('comparer-communes')
     if 'class="film-play"' in s:
         s = s.replace('<figure class="film rv"', '<figure class="sa-film film rv"')
         s = re.sub(r'<button type="button" class="film-play"[^>]*>.*?</button>', '', s, flags=re.S)

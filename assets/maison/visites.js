@@ -104,8 +104,8 @@
       else { manuel = true; arreter(); }
     }
     bascule.addEventListener('click',action);
-    if (v.id === 'visite-film') {
-      const chapitres = [...document.querySelectorAll('.sa-cartel [data-debut]')];
+    if (v.id === 'visite-film' || v.id === 'film-longere') {
+      const chapitres = [...document.querySelectorAll('.sa-cartel [data-debut], .watch-cues [data-debut]')];
       let courant;
       function reperer() {
         const actif = chapitres.filter(a => Number(a.dataset.debut) <= v.currentTime).pop();
@@ -216,6 +216,7 @@
         suivre();
       },{threshold:[0,.32]}).observe(box);
     } else {visible = true; suivre();}
+    v.closest('section')?.querySelector('[data-film-direct]')?.remove();
   }
   document.querySelectorAll('.sa-film video, figure.film video, #film-longere').forEach(installer);
 })();

@@ -54,6 +54,6 @@ def appliquer(s):
     bloc=('<!-- liens-communes --><section class="shell terr-communes" aria-labelledby="prix-commune">'
           '<h2 class="display d-l" id="prix-commune">Combien se vendent les biens <em>dans votre commune&nbsp;?</em></h2>'
           '<p>Choisissez une commune pour consulter les ventes de maisons ou d’appartements, les écoles et les trajets. '
-          'Pour situer ces prix dans le département, <a href="/prix-immobilier-cote-d-or/">comparez les communes de Côte-d’Or</a>.</p>'
+          'Pour situer ces prix dans le département, <a href="/prix-immobilier-cote-d-or/#le-tableau">comparez les prix des communes de Côte-d’Or</a>.</p>'
           '<div class="terr-lieux">'+''.join(entrees)+'</div></section><!-- /liens-communes -->')
     return s.replace(ancre,bloc+ancre,1)

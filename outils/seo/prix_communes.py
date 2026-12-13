@@ -16,6 +16,7 @@ Règles :
     python3 outils/seo/prix_communes.py --liste    # affiche les communes retenues / écartées, n'écrit rien
 """
 import argparse, glob, html, json, math, os, re, statistics as st, sys, unicodedata
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from search_local import ZONE_GOOGLE, commune_actuelle, adapter_prix
 
@@ -25,6 +26,7 @@ sys.path.insert(0, os.path.join(ROOT, 'outils', 'biens'))
 from commun import ACTIFS, chemin_fiche  # noqa: E402
 
 SEUIL, SEUIL_TYPE_DOMINANT, MIN_TYPE, MIN_ANNEE, MIN_EVOL = 30, 20, 10, 5, 10
+MIN_PRECISION = 30
 DATE, DATE_FR = '2026-11-18', '18 novembre 2026'
 NB = ' '
 MARQUE = '<!-- page générée par outils/seo/prix_communes.py -->'
@@ -117,6 +119,14 @@ def e(n):
 
 def ent(n, pas=1000):
     return '{:,}'.format(int(round(n / float(pas)) * pas)).replace(',', NB)
+
+
+def mediane_unite(n, effectif, *, terrain=False):
+    """À partir de 30 ventes du groupe, arrondir à l’euro ou au m² de terrain."""
+    if effectif < MIN_PRECISION:
+        return ent(n, 10 if terrain else 1000)
+    valeur = Decimal(str(n)).quantize(Decimal(1), rounding=ROUND_HALF_UP)
+    return f'{int(valeur):,}'.replace(',', NB)
 
 
 def charge():
@@ -231,7 +241,7 @@ def page(S, voisins, annonces, annees):
         if not s:
             continue
         if s['n'] >= MIN_TYPE:
-            rows += '<tr><td>%s</td><td>%d</td><td>%s €/m²</td><td>%s €</td><td>%d m²</td></tr>' % (lab, s['n'], e(s['pm2']), ent(s['prix']), round(s['surf']))
+            rows += '<tr><td>%s</td><td>%d</td><td>%s €/m²</td><td>%s €</td><td>%d m²</td></tr>' % (lab, s['n'], e(s['pm2']), mediane_unite(s['prix'], s['n']), round(s['surf']))
         else:
             rows += '<tr><td>%s</td><td>%d</td><td colspan="3">trop peu de ventes pour un prix fiable</td></tr>' % (lab, s['n'])
     b = ('<p>Prix médians des ventes de %d à %d à %s. La médiane coupe les ventes en deux : la moitié s\'est faite au-dessus, l\'autre moitié en dessous.</p>'
@@ -262,7 +272,7 @@ def page(S, voisins, annonces, annees):
     if S['pieces']:
         lab = (lambda k: ('%d pièces et plus' % k) if k == (6 if dom == 'mai' else 5) else ('%d pièce' % k if k == 1 else '%d pièces' % k))
         li = ''.join('<li>%s : %s%s</li>' % (lab(k), accord(c, 'vente', 'ventes'),
-                                              (', prix médian %s €, %d m² en médiane' % (ent(p), round(sf))) if c >= 5 else '')
+                                              (', prix médian %s €, %d m² en médiane' % (mediane_unite(p, c), round(sf))) if c >= 5 else '')
                      for k, (c, p, sf) in S['pieces'].items())
         b += '<p>Les %s à %s, par nombre de pièces principales :</p><ul>%s</ul>' % (
             'appartements vendus' if dom == 'app' else 'maisons vendues', N, li)
@@ -271,7 +281,7 @@ def page(S, voisins, annonces, annees):
         fin = ('%s %s 1%s000 m² de terrain ou plus' % (accord(gros, 'maison', 'maisons'), 'avait' if gros == 1 else 'avaient', NB)) if gros \
             else 'aucune n\'atteignait 1%s000 m²' % NB
         b += ('<p>Côté terrain, la médiane est de %s m² sur les %d maisons dont la surface de terrain est connue ; %s.</p>'
-              % (ent(mt, 10), nt, fin))
+              % (mediane_unite(mt, nt, terrain=True), nt, fin))
     if b:
         sections.append(('ce-qui-se-vend', 'Ce qui se vend à %s' % N, b))
 
@@ -333,7 +343,7 @@ def page(S, voisins, annonces, annees):
             faq.append(('Quel est le prix au m² %s à %s ?' % ('d\'une maison' if t == 'mai' else 'd\'un appartement', N),
                         'Sur %d ventes %s entre %d et %d, le prix médian est de %s €/m², pour un prix médian de %s € et une surface médiane de %d m². '
                         'La moitié des ventes se situe entre %s et %s €/m².'
-                        % (s['n'], 'de maisons' if t == 'mai' else 'd\'appartements', a0, a1, e(s['pm2']), ent(s['prix']), round(s['surf']), e(s['q'][0]), e(s['q'][1]))))
+                        % (s['n'], 'de maisons' if t == 'mai' else 'd\'appartements', a0, a1, e(s['pm2']), mediane_unite(s['prix'], s['n']), round(s['surf']), e(s['q'][0]), e(s['q'][1]))))
     if ev is not None:
         faq.append(('Les prix immobiliers baissent-ils à %s ?' % N,
                     'Pour les %s, le prix médian au m² est passé de %s €/m² en %d à %s €/m² en %d (%+d %%). Une seule année de médiane dépend aussi des biens vendus : '

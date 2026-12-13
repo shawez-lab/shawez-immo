@@ -11,6 +11,24 @@ import territoire, villages
 
 
 class Territoire(unittest.TestCase):
+    def test_comparateur_sur_les_memes_annees(self):
+        sys.path.insert(0,str(RACINE / 'outils' / 'seo'))
+        import prix_communes as prix
+        import statistics
+        from liens_secteurs import appliquer
+        fichier = 'prix-immobilier-cote-d-or/index.html'
+        page = (RACINE / fichier).read_text(encoding='utf-8')
+        self.assertEqual(appliquer(page,fichier),page)
+        index, ventes = prix.charge()
+        self.assertEqual(index['annees'],[2023,2024,2025])
+        self.assertEqual(page.count('id="serie-dijon"'),1)
+        for type_bien,maison in [('app',False),('mai',True)]:
+            serie=[v['pm2'] for v in ventes if v['commune']=='Dijon' and v['maison']==maison]
+            self.assertIn(f'data-n="{type_bien}">{prix.ent(len(serie),1)}</span>',page)
+            self.assertIn(f'data-prix="{type_bien}">{prix.e(statistics.median(serie))} €/m²</strong>',page)
+        self.assertIn('comparer-communes.js?v=',page)
+        self.assertIn('comparer-communes.css?v=',page)
+
     def test_communes_et_fiches(self):
         page=(RACINE / 'secteurs-dijon-nuits-saint-georges-beaune/index.html').read_text()
         self.assertEqual(territoire.appliquer(page), page)

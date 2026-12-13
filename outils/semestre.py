@@ -22,8 +22,8 @@ _DONNEES = {
         [('Appartements',52,2506,54,2594,'+3,5')],
         '/prix-immobilier-cote-d-or/','Les communes autour de Dijon'),
     'chenove': (
-        'À Chenôve, la moitié des appartements retenus au premier semestre 2026 s’est vendue à moins de 1 130 € par m². '
-        'Avec 43 ventes, l’échantillon est trop réduit pour publier ici un pourcentage d’évolution. Pour les maisons, consultez la série sur trois ans.',
+        'À Chenôve, le prix médian des 43 appartements vendus au premier semestre 2026 dans cette sélection est de 1 130 €/m². '
+        'L’échantillon est trop réduit pour publier ici un pourcentage d’évolution. Pour les maisons, consultez la série sur trois ans.',
         [('Appartements',52,1337,43,1130,None)],
         '/prix-immobilier-cote-d-or/','Les prix dans les communes voisines'),
     'talant': (
