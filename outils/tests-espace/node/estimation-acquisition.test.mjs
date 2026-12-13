@@ -20,7 +20,10 @@ function fixture(t) {
     async run() { sqlite.prepare(sql).run(...values(args)); return { success: true }; },
   });
   const mails = [];
-  const env = { DB: { prepare: statement, async batch(statements) { for (const item of statements) await item.run(); return []; } },
+  const env = { ASSETS: { async fetch(u) {
+    assert.equal(String(u), 'https://shawez-immo.com/sitemap.xml');
+    return new Response('<urlset><url><loc>https://shawez-immo.com/prix-immobilier-is-sur-tille/</loc></url><url><loc>https://shawez-immo.com/biens/essai/</loc></url></urlset>');
+  } }, DB: { prepare: statement, async batch(statements) { for (const item of statements) await item.run(); return []; } },
     NOTIFY_EMAILS: 'agency@example.invalid',
     MAILER: { async fetch(url, options) { assert.equal(url, 'https://mailer/envoyer'); mails.push(JSON.parse(options.body)); return Response.json({ id: 'memory-only' }); } },
   };
@@ -84,7 +87,7 @@ test('notice et origine de requête restent obligatoires', async t => {
 
 const html = readFileSync(new URL('../../../estimation-immobiliere-dijon/index.html', import.meta.url), 'utf8');
 const source = html.split('/* ---------- FORMULAIRE D\'ESTIMATION ---------- */')[1].split('/* ---------- DÉMARRAGE ---------- */')[0];
-function browser(search = '') {
+function browser(search, referrer = '') {
   const nodes = new Map();
   const noop = () => {};
   function node(key) {
@@ -94,11 +97,12 @@ function browser(search = '') {
     });
     return nodes.get(key);
   }
-  const ctx = { location: { search, pathname: '/estimation-immobiliere-dijon/' }, URLSearchParams,
-    document: { createElement: () => ({ set textContent(v) { this.innerHTML = v.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); } }) },
+  const ctx = { URL, location: { search, pathname: '/estimation-immobiliere-dijon/' }, URLSearchParams,
+    document: { referrer, createElement: () => ({ set textContent(v) { this.innerHTML = v.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); } }) },
     store: { del: noop }, sessionStorage: { getItem: () => null, setItem: noop, removeItem: noop },
     $: selector => node(selector), $$: selector => selector === '.step' ? [1, 2, 3, 4].map(n => node(`step-${n}`)) : [], window: {}, setTimeout: noop,
   };
+  vm.runInNewContext(readFileSync(new URL('../../../assets/origine-publique.js', import.meta.url), 'utf8'), ctx);
   vm.runInNewContext(source.replace(/\}\)\(\);\s*$/, 'globalThis.result = {payload, validate, buildRecap, state, attribution};})();'), ctx);
   return { ...ctx.result, nodes };
 }
@@ -119,4 +123,25 @@ test('formulaire réel : adresse précise ou injection dans la commune ignorées
     const f = browser('?commune=' + encodeURIComponent(commune) + '&origine=%2Fadmin%2F&utm_source=private%40example.invalid');
     assert.equal(f.state.commune, undefined); assert.deepEqual(JSON.parse(JSON.stringify(f.attribution)), {});
   }
+});
+
+test('origine interne sans requête, fragment, espace privé ou domaine tiers', () => {
+  const local = 'https://shawez-immo.com';
+  assert.equal(browser('',local+'/biens/essai/?x=prive#ici').attribution.origine,'/biens/essai/');
+  for (const u of [local+'/admin/',local+'/mon-espace/',local+'/visite/?c=x','https://example.invalid/biens/essai/','']) {
+    assert.equal(browser('',u).attribution.origine,undefined);
+  }
+  assert.equal(browser('?origine=%2F&origine=%2Fbiens%2Fessai%2F').attribution.origine,undefined);
+});
+test('un chemin absent du plan est ignoré sans perdre le rappel',async t=>{
+  const f=fixture(t);
+  const r=await call(f,{...body,attribution:{origine:'/dossier-inconnu/'}});
+  assert.equal(r.status,201);
+  assert.deepEqual(JSON.parse(f.sqlite.prepare('SELECT reponses FROM demandes').get().reponses).attribution,{});
+});
+test('visite attribuée au bien public vérifié',async t=>{
+  const f=fixture(t);
+  const r=await call(f,{...body,formulaire:'visite-bien',bien_ref:'ESSAI-1',bien_url:'https://shawez-immo.com/biens/essai/'});
+  assert.equal(r.status,201);
+  assert.equal(JSON.parse(f.sqlite.prepare('SELECT reponses FROM demandes').get().reponses).attribution.origine,'/biens/essai/');
 });

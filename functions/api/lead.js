@@ -1,3 +1,4 @@
+import { originePublique } from '../_lib/origine-publique.js';
 /* /api/lead — formulaire « Être rappelé par Shawez » de /estimation-immobiliere-dijon/ (et tout formulaire lead.v1).
 
    Même circuit que /estimer/ : la demande est enregistrée dans la base de l'espace estimation (table demandes, sans
@@ -32,12 +33,11 @@ function surfaceLue(v) {
 /* Attribution facultative : chemins publics sans requête ni fragment, libellés de campagne bornés.
    Aucun référent externe, adresse complète ni paramètre libre n'est conservé. Une valeur inutilisable
    est simplement ignorée : elle ne doit pas empêcher l'enregistrement d'une demande. */
-function attributionLue(v) {
+async function attributionLue(env, v) {
   if (!v || typeof v !== 'object' || Array.isArray(v)) return {};
   const out = {};
-  if (typeof v.origine === 'string' && v.origine.length <= 240
-    && /^\/(?:[a-z0-9-]+\/)*$/.test(v.origine)
-    && !/^\/(?:admin|mon-espace|api)(?:\/|$)/.test(v.origine)) out.origine = v.origine;
+  const origine = await originePublique(env, v.origine);
+  if (origine) out.origine = origine;
   for (const k of ['utm_source', 'utm_medium', 'utm_campaign']) {
     if (typeof v[k] === 'string' && /^[a-zA-Z0-9_-]{1,80}$/.test(v[k]) && !/[0-9]{9,}/.test(v[k])) out[k] = v[k];
   }
@@ -83,16 +83,23 @@ async function recevoir(ctx) {
     message: texte(d.message, 1500, { nom: 'message' }),
     newsletter: d.consent_newsletter === true,
     formulaire: 'estimation-immobiliere-dijon',
-    attribution: attributionLue(d.attribution),
+    attribution: await attributionLue(env, d.attribution),
   };
   // « Demander une visite » depuis une fiche /biens/… : même circuit, la demande porte le bien concerné.
   const visite = d.formulaire === 'visite-bien';
   if (visite) {
     rep.formulaire = 'visite-bien';
+    let page = '';
+    try {
+      const u = new URL(d.bien_url);
+      if (u.origin === 'https://shawez-immo.com' && !u.username && !u.password && !u.search && !u.hash
+          && u.pathname.startsWith('/biens/')) page = await originePublique(env, u.pathname);
+    } catch {}
+    if (page) rep.attribution.origine = page;
     rep.bien = {
       ref: texte(d.bien_ref, 40, { requis: true, nom: 'bien_ref' }),
       titre: texte(d.bien_titre, 160, { nom: 'bien_titre' }),
-      url: texte(d.bien_url, 300, { nom: 'bien_url' }),
+      url: page ? 'https://shawez-immo.com' + page : '',
     };
   }
   const contact = {

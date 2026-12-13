@@ -191,6 +191,10 @@
       envoi = true; erreur = ''; dessiner();
       var envoi_ = { creneau: choisi, prenom: champs.prenom.trim(), telephone: champs.telephone.trim(), consentement: true,
         ee_hp: (racine.querySelector('[name="ee_hp"]') || {}).value || '', duree: Date.now() - t0, cle: cle, depuis: depuis };
+      if (location.origin === 'https://shawez-immo.com' && !dossier &&
+          (/^\/biens\/[a-z0-9-]+\/$/.test(location.pathname) || ['/', '/contact/'].includes(location.pathname))) {
+        envoi_.attribution = { origine: location.pathname };
+      }
       if (bien) { envoi_.bien = bien; envoi_.bien_titre = bienTitre; } else envoi_.adresse = champs.adresse.trim();
       api('/rdv', envoi_).then(function (d) {
         envoi = false;

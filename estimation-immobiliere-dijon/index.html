@@ -1413,6 +1413,7 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
   </div>
 </footer>
 <script>window.__PATHS={"/": "/", "/estimation": "/estimation-immobiliere-dijon/", "/vendre": "/vendre-bien-immobilier-dijon/", "/commerces": "/vendre-commerce-dijon/", "/conseils": "/conseils-vendeurs/", "/conseils/choisir-agent-immobilier-dijon": "/conseils-vendeurs/choisir-agent-immobilier-dijon/", "/conseils/prix-affiche-prix-signe-dijon": "/conseils-vendeurs/prix-affiche-prix-signe-dijon/", "/conseils/trois-premieres-semaines-vente": "/conseils-vendeurs/trois-premieres-semaines-vente/", "/conseils/vendre-un-commerce-dijon": "/conseils-vendeurs/vendre-un-commerce-dijon/", "/conseils/premiere-photo-annonce-immobiliere": "/conseils-vendeurs/premiere-photo-annonce-immobiliere/", "/a-propos": "/shawez-ali-agent-immobilier-dijon/", "/videos": "/videos-immobilier-dijon/", "/podcast": "/podcast/", "/territoire": "/secteurs-dijon-nuits-saint-georges-beaune/", "/avis": "/avis/", "/contact": "/contact/", "/honoraires": "/honoraires/", "/mentions-legales": "/mentions-legales/", "/confidentialite": "/politique-de-confidentialite/", "/cookies": "/cookies/", "/merci": "/merci/", "/simulateur": "/simulateur-pret-immobilier-dijon/", "/404": "/404.html"};window.SHAWEZ_LEAD_ENDPOINT='/api/lead';/* point de collecte : Worker outils/lead-worker.js sur la route shawez-immo.com/api/lead ; tant qu'il ne répond pas {ready:true}, l'envoi passe par WhatsApp ou e-mail */</script>
+<script src="/assets/origine-publique.js"></script>
 <script>
 (function(){
 'use strict';
@@ -1700,11 +1701,10 @@ buildMap($('#map-home')); buildMap($('#map-page'));
   try{ var d=sess.get('est-draft'); if(d){state=JSON.parse(d)||{};} }catch(e){state={};}
   // Seule la commune peut être préremplie. Aucun nom, contact ou adresse précise n'est lu dans l'URL.
   var params=new URLSearchParams(location.search), attribution={};
-  function cheminPublic(v){return typeof v==='string'&&v.length<=240&&/^\/(?:[a-z0-9-]+\/)*$/.test(v)&&!/^\/(?:admin|mon-espace|api)(?:\/|$)/.test(v)?v:'';}
   function campagne(v){return typeof v==='string'&&/^[a-zA-Z0-9_-]{1,80}$/.test(v)&&!/[0-9]{9,}/.test(v)?v:'';}
   var communeParam=params.get('commune')||'';
   if(communeParam.length<=100&&/^[\p{L}][\p{L}\p{M} '\u2019-]*$/u.test(communeParam)){state.commune=communeParam;}
-  var origine=cheminPublic(params.get('origine'));
+  var origine=window.origineFormulaire?window.origineFormulaire():'';
   if(origine)attribution.origine=origine;
   ['utm_source','utm_medium','utm_campaign'].forEach(function(k){var v=campagne(params.get(k));if(v)attribution[k]=v;});
   var fields={commune:'#f-commune',surface:'#f-surface',pieces:'#f-pieces',message:'#f-msg',prenom:'#f-prenom',nom:'#f-nom',tel:'#f-tel',email:'#f-email'};

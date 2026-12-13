@@ -1,3 +1,4 @@
+import { originePublique } from '../../_lib/origine-publique.js';
 import { rattacherDemande } from '../../_lib/attribution-reels.js';
 /* API de l'espace estimation — /api/espace/*  (Cloudflare Pages Functions + D1, liaison DB)
 
@@ -370,6 +371,8 @@ async function estimation(ctx) {
   await limiter(env, 'estj:' + ip(request), 80, 86400);
 
   const rep = lireReponses(d.reponses || {});
+  const originePage = await originePublique(env, d.attribution?.origine);
+  if (originePage) rep.attribution = { origine: originePage };
   if (d.consentement !== true) throw new Erreur(400, 'champs', { champ: 'consentement' });
   const base = await db(env);
   const lieu = site(request, env, d);
@@ -2120,6 +2123,8 @@ async function rdvExpress(ctx) {
   const t = maintenant();
   const rep = { type: 'autre', autre_type: bien ? 'visite_bien' : 'rdv', formulaire: d.depuis && /^[a-z0-9-]{1,30}$/.test(d.depuis) ? 'rdv-' + d.depuis : 'rdv', creneau, message };
   if (bien) { rep.bien = bien; if (bienTitre) rep.bien_titre = bienTitre; }
+  const originePage = await originePublique(env, d.attribution?.origine);
+  if (originePage) rep.attribution = { origine: originePage };
   const notes = bien
     ? `Visite du bien réf. ${bien} demandée en ligne (2 clics) par un acquéreur : confirmer le créneau et appeler.`
     : 'Rendez-vous pris en ligne (2 clics), sans estimation : confirmer le créneau et appeler.';
