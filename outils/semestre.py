@@ -10,7 +10,7 @@ _DONNEES = {
         'À Dijon, les ventes d’appartements et de maisons suivent des directions différentes. '
         'Pour une maison de ville, je vérifie d’abord les ventes de maisons du quartier, même si les appartements y sont plus nombreux.',
         [('Appartements',1217,2625,1151,2687,'+2,4'),('Maisons',173,3214,156,2973,'−7,5')],
-        '/estimation-immobiliere-dijon/#estimation-texte','Deux maisons de 60 m² à Dijon'),
+        '/estimation-immobiliere-dijon/#prix-par-pieces','À Dijon, comparer les prix selon le nombre de pièces'),
     'beaune': (
         'À Beaune, la médiane des appartements varie de 14 € par m² entre les deux semestres. '
         'Celle des maisons progresse de 143 € par m². Un hôtel particulier en centre-ville demande des références plus précises que la médiane des maisons.',

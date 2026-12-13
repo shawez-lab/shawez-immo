@@ -41,7 +41,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "Données inchangées."
           else
-            git commit -m "Données DVF : ventes de la Côte-d'Or mises à jour [skip ci]"
+            git commit -m "Données DVF : ventes de la Côte-d'Or mises à jour"
             git pull --rebase origin "${GITHUB_REF_NAME}"
             git push origin HEAD:"${GITHUB_REF_NAME}"
           fi

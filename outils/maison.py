@@ -7,12 +7,12 @@ from pathlib import Path
 
 if __package__:
     from .seo import dates_films
-    from . import lecture_dijon, parcours_guides
+    from . import lecture_dijon, parcours_guides, prix_pieces
     from .profil import appliquer as accorder_profil
     from . import galerie, liaisons, parcours_local, quartiers, villages, semestre, concordance
 else:
     from seo import dates_films
-    import lecture_dijon, parcours_guides
+    import lecture_dijon, parcours_guides, prix_pieces
     from profil import appliquer as accorder_profil
     import galerie, liaisons, parcours_local, quartiers, villages, semestre, concordance
 
@@ -131,6 +131,10 @@ def appliquer(s, chemin):
         styles.append('biens')
     elif chemin in ('estimer/index.html','estimation-immobiliere-dijon/index.html'):
         styles.append('estimation')
+        if chemin == 'estimation-immobiliere-dijon/index.html':
+            s = prix_pieces.appliquer(s)
+            styles.append('pieces')
+            js.append('pieces')
     elif chemin == 'shawez-ali-agent-immobilier-dijon/index.html':
         styles.append('portrait')
     if 'class="film-play"' in s:
