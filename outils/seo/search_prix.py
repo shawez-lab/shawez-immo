@@ -24,7 +24,7 @@ def reponse(ville, an):
     prix = prix_medians(ville, an)
     return (f'En 2026, le dernier repère annuel complet de notre jeu DVF est celui des ventes de {an} : '
             f'{prix[0]} €/m² pour un appartement et {prix[1]} €/m² pour une maison dans la commune de Dijon. '
-            'Notre jeu local ne contient pas encore de ventes de 2026 ; il ne permet pas d’en donner un prix annuel. '
+            'Au premier semestre 2026, la médiane atteint 2 687 €/m² pour les appartements et 2 973 €/m² pour les maisons. '
             'Shawez Ali, agent immobilier chez GRAVELIN IMMO à Dijon, utilise ces ventes comme repère pour votre avis de valeur.')
 
 
@@ -37,16 +37,15 @@ def spec(root):
     lede = (f'Pour les ventes de {an} à Dijon, le prix médian est de '
             f'<strong>{appartement} €/m² pour les appartements</strong> et de <strong>{maison} €/m² pour les maisons</strong>. '
             'Découvrez les ventes par quartier et ce qui peut faire varier le prix de votre bien.')
-    if meta['derniere_vente'][:4] < '2026':
-        lede += ' Notre jeu local ne contient pas encore de ventes de 2026.'
+    lede += ' Les ventes du premier semestre 2026 sont présentées séparément.'
     centre = next(q for q in quartiers if q['slug'] == 'centre-ville')
     s = stats([v for v in centre['ventes'] if v['type'] == 0 and v['mois'] // 100 == an])
     eligibles = [(stats([v for v in q['ventes'] if v['type'] == 0 and v['mois'] // 100 == an]), q) for q in quartiers]
     smax, qmax = max(((s, q) for s, q in eligibles if s['median_m2'] is not None), key=lambda x: x[0]['median_m2'])
     return dict(
-        id='prix-dijon', path=chemin, date='2026-11-18', date_fr='18 novembre 2026',
+        id='prix-dijon', path=chemin, date='2026-12-13', date_fr='13 décembre 2026',
         title='Prix immobilier à Dijon en 2026 : les repères DVF',
-        description='Prix médians DVF dans la commune de Dijon, appartements et maisons, ventes par quartier et évolution. Dernier millésime complet et limites du calcul.',
+        description='À Dijon, au premier semestre 2026, la médiane atteint 2 687 €/m² pour les appartements et 2 973 €/m² pour les maisons. Sources DVF et prix par quartier.',
         label='Prix immobilier à Dijon', h1='Prix immobilier à Dijon en 2026 : <em>les ventes comme repère.</em>',
         h1_plain='Prix immobilier à Dijon en 2026 : les ventes comme repère', lede=lede,
         image='/assets/dijon-eglise-saint-michel.webp', image_alt='L’église Saint-Michel à Dijon',

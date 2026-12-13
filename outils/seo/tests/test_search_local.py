@@ -22,10 +22,10 @@ class SearchLocal(unittest.TestCase):
         idx, ventes = pc.charge()
         dep = {'app': statistics.median(v['pm2'] for v in ventes if not v['maison']),
                'mai': statistics.median(v['pm2'] for v in ventes if v['maison'])}
-        stats = pc.analyse('Talant', [v for v in ventes if v['commune'] == 'Talant'], dep, idx['annees'])
+        stats = pc.analyse('Beaune', [v for v in ventes if v['commune'] == 'Beaune'], dep, idx['annees'])
         stats.update(a0=min(idx['annees']), a1=max(idx['annees']), derniere_fr=idx['derniere_vente'])
         p = pc.page(stats, [], [], idx['annees'])
-        actuel = (ROOT / 'prix-immobilier-talant/index.html').read_text()
+        actuel = (ROOT / 'prix-immobilier-beaune/index.html').read_text()
         gabarit = (ROOT / 'prix-immobilier-fenay/index.html').read_text()
         def videos(s):
             out = []
@@ -47,6 +47,24 @@ class SearchLocal(unittest.TestCase):
         self.assertEqual(videos(produit), videos(actuel))
         self.assertEqual(re.search(r'<div data-reel="[^"]*"[^>]*></div>', produit)[0],
                          re.search(r'<div data-reel="[^"]*"[^>]*></div>', actuel)[0])
+
+    def test_talant_sans_video_ne_recoit_pas_celle_du_gabarit(self):
+        import statistics
+        idx, ventes = pc.charge()
+        dep = {'app': statistics.median(v['pm2'] for v in ventes if not v['maison']),
+               'mai': statistics.median(v['pm2'] for v in ventes if v['maison'])}
+        stats = pc.analyse('Talant', [v for v in ventes if v['commune'] == 'Talant'], dep, idx['annees'])
+        stats.update(a0=min(idx['annees']), a1=max(idx['annees']), derniere_fr=idx['derniere_vente'])
+        p = pc.page(stats, [], [], idx['annees'])
+        actuel = (ROOT / 'prix-immobilier-talant/index.html').read_text()
+        gabarit = (ROOT / 'prix-immobilier-fenay/index.html').read_text()
+        self.assertIn('data-reel="v6"', gabarit)
+        with patch.object(pc, 'open', create=True) as writer:
+            pc.ecrire(stats, p, gabarit)
+        produit = writer.return_value.write.call_args[0][0]
+        self.assertNotIn('<div data-reel=', produit)
+        self.assertNotIn('"@type": "VideoObject"', produit)
+        self.assertNotIn('/v20.mp4', produit)
 
     def test_voisins_sont_des_limitrophes_et_non_des_centres_proches(self):
         voisins = json.loads((SEO / 'communes-voisines.json').read_text())['communes']

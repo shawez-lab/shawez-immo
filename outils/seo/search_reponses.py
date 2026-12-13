@@ -77,7 +77,7 @@ def reponses(root):
       '/vendre-commerce-dijon/': [('Vendre un fonds de commerce à Dijon', f'La cession se prépare avec le bail, les comptes et les éléments de l’activité, dans le respect de la confidentialité. {NOM}, étudie le dossier et présente l’affaire aux repreneurs ; les conditions d’honoraires doivent être précisées avant tout engagement.')],
       '/chateau-a-vendre-bourgogne/': [('Vendre une propriété de prestige en Côte-d’Or', f'L’estimation d’une propriété est offerte et tient compte des ventes comparables, de l’état, du terrain et des dépendances. {NOM}, organise la présentation par photos, film et drone, avec une diffusion discrète si vous la demandez.')],
       '/estimation-immobiliere-dijon/montchapet/': [('Prix immobilier à Montchapet, Dijon', f'À Montchapet, dans le périmètre officiel du conseil de quartier, la médiane DVF de {an} est de {fr(sm["median_m2"])} €/m² sur {sm["ventes"]} ventes, appartements et maisons réunis. {NOM}, s’appuie sur les ventes et les caractéristiques de votre logement pour une estimation offerte.')],
-      '/estimation-immobiliere-dijon/centre-ville/': [('Vendre un appartement dans le centre-ville de Dijon', f'Dans le conseil de quartier Centre-Ville, la médiane des appartements vendus en {an} est de {fr(sc["median_m2"])} €/m² sur {sc["ventes"]} ventes simples. {NOM}, examine l’étage, l’ascenseur, la lumière, les charges et les travaux votés avant l’estimation et la présentation du bien.')],
+      '/estimation-immobiliere-dijon/centre-ville/': [('Vendre un appartement dans le centre-ville de Dijon', f'{NOM}, examine l’étage, l’ascenseur, la lumière, les charges et les travaux votés avant l’estimation et la présentation du bien.')],
     }
 
 

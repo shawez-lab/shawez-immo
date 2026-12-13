@@ -118,7 +118,11 @@ class PublicationDVF(unittest.TestCase):
         self.assertNotIn('immovrai', str(p))
         self.assertNotIn('1,2 km', str(p))
         self.assertIn('2026', p['title'])
-        self.assertIn('ne contient pas encore de ventes de 2026', p['lede'])
+        self.assertIn('ventes du premier semestre 2026', p['lede'])
+        self.assertNotIn('ne contient pas encore de ventes de 2026', str(p))
+        for prix in ('2 687 €/m²', '2 973 €/m²'):
+            self.assertIn(prix, p['faq'][0][1])
+            self.assertIn(prix, p['description'])
 
     def test_pilier_accueil_plan_sitemap_et_indexnow(self):
         accueil = (self.root / 'index.html').read_text()

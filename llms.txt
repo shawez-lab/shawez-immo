@@ -18,6 +18,11 @@ Faits vérifiables :
 
 ## Marché immobilier et visites
 
+- [Prix au m² à Dijon de janvier à juin 2026](https://shawez-immo.com/prix-immobilier-dijon/#ventes-semestre) — Médianes de 2 687 €/m² sur 1 151 ventes d’appartements et 2 973 €/m² sur 156 ventes de maisons. Le premier semestre 2025 de la même édition donne respectivement 2 625 et 3 214 €/m².
+- [Côte-d’Or](https://shawez-immo.com/prix-immobilier-cote-d-or/#ventes-semestre) — Sur l’ensemble du département au premier semestre 2026, les médianes s’établissent à 2 562 €/m² pour les appartements et 2 037 €/m² pour les maisons. La série 2023 à 2025 distingue 76 communes et traite Dijon à part.
+- [Beaune](https://shawez-immo.com/prix-immobilier-beaune/#ventes-semestre), [Chenôve](https://shawez-immo.com/prix-immobilier-chenove/#ventes-semestre) et [Chevigny-Saint-Sauveur](https://shawez-immo.com/prix-immobilier-chevigny-saint-sauveur/#ventes-semestre) — Comparaisons des premiers semestres par type de logement. Chaque médiane repose sur au moins 30 ventes simples. Un pourcentage est publié à partir de 50 ventes par semestre. Les logements vendus peuvent être différents.
+- [Source des deux semestres](https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees) — Données DVF géolocalisées de la DGFiP et d’Etalab, livraison du 20 octobre 2026. La comparaison porte sur les six premiers mois de chacune des deux années.
+
 - [Comparer deux maisons vendues à Dijon](https://shawez-immo.com/estimation-immobiliere-dijon/#estimation-texte) — En décembre 2025, deux maisons de 60 m² ont été vendues respectivement 140 000 € à Montchapet et 200 000 € dans le quartier Université. Ces exemples individuels ne fixent pas la valeur d'une autre maison.
 - [Ventes à Montchapet](https://shawez-immo.com/estimation-immobiliere-dijon/montchapet/#ventes) et [ventes dans le quartier Université](https://shawez-immo.com/estimation-immobiliere-dijon/universite/#ventes) — Source publique [DVF, DGFiP et Etalab](https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees).
 - [Films de visite](https://shawez-immo.com/videos-immobilier-dijon/#visites) — Chaque visite comporte des repères minutés et un lien vers la fiche du bien. Se reporter au catalogue pour la disponibilité.
@@ -27,7 +32,7 @@ Faits vérifiables :
 
 - [Accueil](https://shawez-immo.com/): qui est Shawez Ali, ce qu'il vend, où, et comment il travaille.
 - [Agent immobilier à Dijon](https://shawez-immo.com/agent-immobilier-dijon/): la page de référence : statut, agence, services, communes, méthode, preuves.
-- [Estimer mon bien en ligne](https://shawez-immo.com/estimer/): fourchette indicative à partir des ventes DVF autour de l'adresse, partout en Côte-d'Or.
+- [Estimer mon bien en ligne](https://shawez-immo.com/estimer/) — Fourchette indicative lorsque les ventes comparables autour de l’adresse sont assez nombreuses.
 - [Estimation immobilière à Dijon](https://shawez-immo.com/estimation-immobiliere-dijon/): demande d'avis de valeur écrit, offert.
 - [Vendre un bien immobilier à Dijon](https://shawez-immo.com/vendre-bien-immobilier-dijon/): la méthode de vente.
 - [Vendre un commerce à Dijon](https://shawez-immo.com/vendre-commerce-dijon/): céder un fonds de commerce, des murs, un hôtel, sous confidentialité.

@@ -7,10 +7,10 @@ from pathlib import Path
 
 if __package__:
     from .profil import appliquer as accorder_profil
-    from . import galerie, liaisons, parcours_local, quartiers, villages
+    from . import galerie, liaisons, parcours_local, quartiers, villages, semestre
 else:
     from profil import appliquer as accorder_profil
-    import galerie, liaisons, parcours_local, quartiers, villages
+    import galerie, liaisons, parcours_local, quartiers, villages, semestre
 
 _BASE = '/assets/maison/'
 _DOSSIER = Path(__file__).resolve().parents[1] / 'assets' / 'maison'
@@ -85,6 +85,9 @@ def appliquer(s, chemin):
     s = parcours_local.appliquer(s,chemin)
     if chemin.startswith('prix-immobilier-'):
         s = villages.appliquer(s,chemin)
+        s = semestre.appliquer(s,chemin)
+        if 'class="sa-semestre"' in s:
+            styles.append('semestre')
         if 'class="sa-village"' in s:
             styles.append('villages')
     if chemin.startswith('estimation-immobiliere-dijon/'):
