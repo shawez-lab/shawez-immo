@@ -44,7 +44,7 @@ def page(modele,slug,ref,player,v):
     chemin = '/videos/'+slug+'/'
     bien = '/biens/'+slug+'/'
     url = SITE+chemin
-    nom = titre+' en vidéo | Shawez Ali'
+    nom = titre+(' en vidéo | Shawez Ali' if len(titre) <= 38 else ' en vidéo')
     duree = secondes(v['duration'])
     poster = miniature(v['thumbnailUrl'])
     graphe = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',modele,re.S)[1])
@@ -56,6 +56,13 @@ def page(modele,slug,ref,player,v):
         'isPartOf':{'@id':SITE+'/#site'},'breadcrumb':{'@id':url+'#fil'},'mainEntity':{'@id':url+'#film'}}
     video = dict(v, name=titre, description=desc, url=url, inLanguage='fr-FR',
                  **{'@id':url+'#film','mainEntityOfPage':{'@id':url+'#page'}})
+    if duree >= 30:
+        if not (0 <= cues[0][0] and all(a[0] < b[0] for a,b in zip(cues,cues[1:])) and cues[-1][0] < duree):
+            raise ValueError(f'Repères incohérents pour la visite {ref}')
+        video['hasPart'] = [
+            {'@type':'Clip', 'name':label, 'startOffset':t, 'url':f'{url}?t={t}#visite-film'}
+            for t,label in cues
+        ]
     s = modele
     s = s.replace('/videos/longere-en-pierre',chemin.rstrip('/'))
     s = s.replace(re.search('<title>(.*?)</title>',s)[1],escape(nom))

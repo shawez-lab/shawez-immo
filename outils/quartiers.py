@@ -1,4 +1,4 @@
-"""Trois compléments aux pages DVF de Dijon, après la génération et les CTA.
+"""Compléments aux pages DVF de huit quartiers de Dijon, après la génération et les CTA.
 
 Le module ne fait aucun appel réseau. Les exemples sont calculés à partir des
 lignes publiques du tableau de chaque page. Si le millésime ou les lignes
@@ -12,6 +12,7 @@ import re
 _DVF = 'https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees'
 _VILLE = 'https://patrimoine.dijon.fr/le-patrimoine-dijonnais-en-ligne/123-quartiers/quartier-'
 _DIVIA = 'https://static.divia.fr/pdf/flyers-etab-scol/flyer-lycee-'
+_COLLEGE = 'https://static.divia.fr/pdf/flyers-etab-scol/flyer-coll-'
 _REPERES = {
     'universite': (
         'Facultés',
@@ -47,6 +48,58 @@ _REPERES = {
         'Si oui, repérez le passage piéton que vous '
         'emprunteriez chaque matin.'
     ),
+    'centre-ville': (
+        'Entre République et Carnot',
+        'Faut-il reprendre un bus pour Carnot&nbsp;?',
+        'Depuis République, où se croisent les trams T1 et T2, il reste <strong>six minutes à pied</strong> '
+        'jusqu’au collège et au lycée Carnot. Les bus L3 et L6 déposent les élèves à une minute de '
+        'l’établissement, à l’arrêt Lycée Carnot, selon la '
+        '<a href="' + _COLLEGE + 'lycee-carnot.pdf#page=2">fiche Divia de Carnot (PDF)</a>.',
+        'Si vous visitez un appartement dans les <a href="' + _VILLE + 'centre-ville/">rues piétonnes du centre</a>, '
+        'comparez le trajet à pied jusqu’à Carnot avec le temps de rejoindre l’arrêt, d’attendre le bus '
+        'et de faire le reste du chemin.'
+    ),
+    'bourroches-port-du-canal-valendons-montagne-sainte-anne': (
+        'Avenue Jean-Jaurès',
+        'Valendons ou Carraz pour le collège Henri Dunant&nbsp;?',
+        'Le tram suit l’<a href="' + _VILLE + 'bourroches-valendons-port-du-canal-montagne-sainte-anne/">avenue Jean-Jaurès</a>. '
+        'Sur la ligne T2, la <a href="' + _COLLEGE + 'henri-dunant.pdf#page=2">fiche Divia du collège '
+        'Henri Dunant (PDF)</a> indique <strong>trois minutes de marche depuis Valendons</strong> '
+        'et dix depuis Carraz.',
+        'Si vous vendez le long de l’avenue, précisez aussi de quel côté donnent les chambres. '
+        'En visite, prenez le temps d’écouter le passage d’une rame, fenêtre ouverte puis fermée.'
+    ),
+    'fontaine-d-ouche-faubourg-raines-larrey-motte-giron': (
+        'De l’Ouche à la Motte-Giron',
+        'Quelle pente au retour du lycée&nbsp;?',
+        'À l’ouest de Dijon, le relief change entre <a href="' + _VILLE + 'fontaine-douche-larrey-faubourg-raines-motte-giron/">'
+        'les berges de l’Ouche et le plateau de la Motte-Giron</a>. Le bus B13 dessert l’arrêt '
+        '<strong>Lycée Marcs d’Or</strong>, à une minute à pied du lycée polyvalent Les Marcs d’Or '
+        'selon la <a href="' + _DIVIA + 'marcs-dor.pdf#page=2">fiche Divia du lycée (PDF)</a>.',
+        'Pour une maison à flanc de coteau, refaites le trajet de l’arrêt au portail dans le sens '
+        'de la montée. Avec un vélo, vérifiez si le raccourci repéré sur le plan passe par un escalier.'
+    ),
+    'maladiere-drapeau-clemenceau': (
+        'Avenue du Drapeau',
+        'Quel arrêt choisir pour Gaston Roupnel&nbsp;?',
+        'Sur le T2, les arrêts <strong>Drapeau et Junot</strong> sont tous les deux à quatre minutes '
+        'à pied du collège Gaston Roupnel. À Junot, on peut aussi prendre le bus Corol, '
+        'd’après la <a href="' + _COLLEGE + 'gaston-roupnel.pdf#page=2">fiche Divia du collège (PDF)</a>.',
+        'Si vous hésitez entre deux <a href="' + _VILLE + 'maladiere-drapeau-clemenceau/">pavillons de la Maladière</a>, '
+        'tracez le trajet direct à pied depuis chacun. Combien de rues votre enfant devra-t-il traverser '
+        'pour rejoindre le collège&nbsp;?'
+    ),
+    'varennes-toison-d-or-joffre': (
+        'Coteaux du Suzon et Clos de Pouilly',
+        'Un trajet pour le lycée, un autre pour le collège',
+        'Le quartier s’étend <a href="' + _VILLE + 'varennes-toison-dor-joffre/">de part et d’autre de l’avenue de Langres</a>. '
+        'Pour le <a href="' + _DIVIA + 'de-gaulle.pdf#page=2">lycée international Charles de Gaulle (PDF Divia)</a>, '
+        'comptez six minutes à pied depuis <strong>Nation</strong> sur le tram T2. '
+        'Pour le <a href="' + _COLLEGE + 'clos-pouilly.pdf#page=2">collège Clos de Pouilly (PDF Divia)</a>, '
+        'le bus L6 s’arrête à <strong>Joffre</strong>, à quatre minutes à pied.',
+        'Vos enfants se rendent dans les deux établissements&nbsp;? Avant de choisir une maison, '
+        'repérez la partie du trajet qu’ils pourront faire ensemble et l’endroit où leurs chemins se séparent.'
+    ),
 }
 _AJOUT = re.compile(r'<!-- sa-quartier-(vente|vie) -->.*?<!-- /sa-quartier-\1 -->\n?', re.S)
 _INTRO = re.compile(r'<p\b[^>]*\bclass="[^"]*\bdq-intro\b[^"]*"[^>]*>.*?</p>', re.S)
@@ -67,16 +120,17 @@ def _vente(s, slug):
     if not ventes:
         return ''
     # Ne lire que le mois, le type, la surface, le prix et le prix au m² du tableau public.
-    exemples = {}
+    exemples, maisons = {}, {}
     for ligne in re.findall(r'<tr\b[^>]*>(.*?)</tr>', ventes[1], re.S):
         cells = [_valeur(v) for v in re.findall(r'<td\b[^>]*>(.*?)</td>', ligne, re.S)]
-        if len(cells) != 5 or cells[:2] != ['12/2025', 'Appartement']:
+        if len(cells) != 5 or cells[0] != '12/2025' or cells[1] not in ('Appartement', 'Maison'):
             continue
         if not re.fullmatch(r'\d+ m²', cells[2]) or not re.fullmatch(r'[\d ]+ €', cells[3]):
             continue
         surface = int(cells[2].split()[0])
         montant = int(cells[3][:-2].replace(' ', ''))
-        exemples.setdefault(surface, []).append(montant)
+        groupe = maisons if cells[1] == 'Maison' else exemples
+        groupe.setdefault(surface, []).append(montant)
     if slug == 'universite' and exemples.get(19) == [66580]:
         texte = ('Dans le quartier Université, un appartement de 19&nbsp;m² s’est vendu '
                  '<strong>' + _prix(66580) + '</strong> en décembre 2025. Pour estimer un logement étudiant '
@@ -91,6 +145,36 @@ def _vente(s, slug):
         texte = ('À Chevreul-Parc, deux appartements de 48&nbsp;m² se sont vendus ' + _prix(bas)
                  + ' et ' + _prix(haut) + ' en décembre 2025. Les données de vente seules '
                  'n’expliquent pas les <strong>' + _prix(haut - bas) + ' d’écart</strong>.')
+    elif slug == 'centre-ville' and exemples.get(44) == [253500] and exemples.get(108) == [257942]:
+        petit, grand = exemples[44][0], exemples[108][0]
+        texte = ('Dans le centre de Dijon, un appartement de 44&nbsp;m² s’est vendu ' + _prix(petit)
+                 + ' en décembre 2025 et un autre de 108&nbsp;m², ' + _prix(grand)
+                 + '. Seulement <strong>' + _prix(grand - petit)
+                 + ' d’écart</strong> pour 64&nbsp;m² de différence.')
+    elif (slug == 'bourroches-port-du-canal-valendons-montagne-sainte-anne'
+          and maisons.get(81) == [248000] and exemples.get(81) == [178200]):
+        texte = ('Dans ce secteur de Dijon, deux ventes de décembre 2025 portent sur <strong>81&nbsp;m²</strong>. '
+                 'La maison s’est vendue ' + _prix(maisons[81][0]) + ', l’appartement '
+                 + _prix(exemples[81][0]) + '. Pour situer votre bien, choisissez la ligne correspondant '
+                 'à votre type de logement dans le tableau ci-dessous.')
+    elif (slug == 'fontaine-d-ouche-faubourg-raines-larrey-motte-giron'
+          and exemples.get(78) == [145000] and exemples.get(98) == [149000]):
+        petit, grand = exemples[78][0], exemples[98][0]
+        texte = ('Dans l’ouest de Dijon, un appartement de 78&nbsp;m² s’est vendu ' + _prix(petit)
+                 + ' en décembre 2025. Un autre, de 98&nbsp;m², s’est vendu <strong>' + _prix(grand - petit)
+                 + ' de plus</strong> le même mois. On ne peut pas en déduire le prix d’une pièce supplémentaire.')
+    elif (slug == 'maladiere-drapeau-clemenceau'
+          and maisons.get(88) == [366950] and maisons.get(104) == [235610]):
+        texte = ('Dans le secteur Maladière, Drapeau et Clemenceau, deux ventes de maisons illustrent les limites du prix au mètre carré. '
+                 'En décembre 2025, celle de 104&nbsp;m² a trouvé acquéreur à <strong>' + _prix(maisons[104][0])
+                 + '</strong> et celle de 88&nbsp;m², ' + _prix(maisons[88][0])
+                 + '. Les prix seuls ne disent rien de l’état des deux maisons.')
+    elif slug == 'varennes-toison-d-or-joffre' and maisons.get(135) == [440000]:
+        montant = maisons[135][0]
+        texte = ('Dans le secteur Varennes, Toison d’Or et Joffre, une maison de 135&nbsp;m² s’est vendue '
+                 '<strong>' + _prix(montant) + '</strong> en décembre 2025, soit environ '
+                 + _prix(round(montant / 135)) + '/m². Pour comparer avec la vôtre, vérifiez quelle part '
+                 'de la surface se trouve de plain-pied.')
     else:
         return ''
     return ('<!-- sa-quartier-vente --><p class="sa-q-vente">' + texte

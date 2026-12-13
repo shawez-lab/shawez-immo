@@ -15,6 +15,7 @@ Relançable. Depuis la racine du dépôt : python3 outils/espace.py
 """
 import glob
 import html
+import json
 import os
 import re
 
@@ -26,8 +27,8 @@ AGENCE = 'https://www.gravelin-immo.com/estimation?expand=estimation_rapide_grou
 PAGES = {
     'estimer': {
         'route': '/estimer',
-        'titre': 'Estimation immobilière en ligne en 2 minutes | Shawez Ali',
-        'description': 'Le prix de votre appartement ou de votre maison en 2 minutes, partout en France : calculé sur les ventes signées autour de chez vous. Offert, sans engagement.',
+        'titre': 'Estimation immobilière en ligne gratuite | Shawez Ali',
+        'description': 'Décrivez votre maison ou votre appartement en deux minutes. Si les ventes comparables sont assez nombreuses, obtenez une fourchette de prix indicative.',
         'robots': 'index,follow,max-image-preview:large',
     },
     'mon-espace': {
@@ -370,7 +371,15 @@ def page(nom, conf, gabarit, css, commun):
     if os.path.exists(cible):
         ld = re.search(r'<script type="application/ld\+json">.*?</script>\n?', lire(cible), flags=re.S)
         if ld:
-            s = s.replace('</head>', ld.group(0) + '</head>', 1)
+            script = ld.group(0)
+            if nom == 'estimer':
+                debut, texte = script.split('>', 1)
+                graphe = json.loads(texte.split('</script>', 1)[0])
+                for page in graphe.get('@graph', [graphe]):
+                    if page.get('@type') == 'WebPage' and page.get('url') == url:
+                        page.update(name=conf['titre'], description=conf['description'])
+                script = debut + '>' + json.dumps(graphe, ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
+            s = s.replace('</head>', script + '</head>', 1)
     # mesure d'audience : jamais sur une page privée (le lien de connexion ?lien=… ne doit jamais partir chez
     # Metricool) ; sur /estimer/, seulement sans paramètre dans l'adresse (?adresse= = donnée personnelle).
     # Mêmes règles que outils/build.py, appliquées dès la construction : rien ne part en ligne avant build.py.

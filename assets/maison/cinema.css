@@ -16,6 +16,13 @@ html body .sa-cinema .sa-cartel h1{font:400 clamp(2.4rem,4.7vw,4.55rem)/1.01 var
 .sa-cinema ol{list-style:none;padding:0;margin:0 0 24px}
 .sa-cinema ol a{border-top:1px solid #f3e7dd40;display:flex;align-items:center;padding:11px 0;gap:21px;min-height:46px;font:550 .98rem/1.35 var(--sans)}
 .sa-cinema time{color:#ebc399;font-variant-numeric:tabular-nums}
+.sa-cinema ol a[aria-current="time"]{box-shadow:inset 2px 0 #ebc399;background:#fff3db0b}
+.sa-cinema ol a[aria-current="time"] time{transform:translateX(7px)}
+@media(min-width:761px) and (max-height:500px){
+ .sa-copie{align-items:start;padding-top:calc(var(--nav-h,78px) + 10px);--haut:max(295px,calc(100svh - var(--nav-h,78px) - 20px))}
+ .sa-ecran input.sa-piste{display:none}
+ .sa-ecran .sa-regie{justify-content:space-evenly}
+}
 .sa-verbatim{margin:0 0 16px}
 .sa-verbatim summary{cursor:pointer;padding:9px 0}
 .sa-cinema .sa-cartel p.sa-muet{font-size:.84rem;color:#e3cab7}

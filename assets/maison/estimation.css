@@ -80,6 +80,8 @@
   gap: 5vw;
 }
 #r-estimation .est-entree > div { padding-block: clamp(48px, 4.3vw, 80px); }
+#r-estimation .est-entree .lede a { color:inherit; text-decoration:underline; text-underline-offset:.2em; text-decoration-thickness:1px; }
+#r-estimation .est-explication { color:inherit; font:450 1rem/1.55 var(--sans); margin:14px 0 0; max-width:52ch; }
 :is(#r-estimation, #r-estimer) .estimation-intro :is(.est-signature, .label) {
   display: flex;
   gap: 15px;

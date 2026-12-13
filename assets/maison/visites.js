@@ -105,6 +105,17 @@
     }
     bascule.addEventListener('click',action);
     if (v.id === 'visite-film') {
+      const chapitres = [...document.querySelectorAll('.sa-cartel [data-debut]')];
+      let courant;
+      function reperer() {
+        const actif = chapitres.filter(a => Number(a.dataset.debut) <= v.currentTime).pop();
+        if (courant === actif) return;
+        courant?.removeAttribute('aria-current');
+        courant = actif;
+        courant?.setAttribute('aria-current','time');
+      }
+      v.addEventListener('timeupdate',reperer);
+      v.addEventListener('seeked',reperer);
       function aller(t, geste) {
         if (!Number.isFinite(t) || t < 0 || !Number.isFinite(v.duration) || t >= v.duration) return;
         v.currentTime = t;
@@ -121,7 +132,7 @@
         else v.addEventListener('loadedmetadata',() => aller(Number(t),false),{once:true});
         v.preload = 'metadata';
       }
-      document.querySelectorAll('.sa-cartel [data-debut]').forEach(a => a.addEventListener('click',e => {
+      chapitres.forEach(a => a.addEventListener('click',e => {
         if (e.ctrlKey || e.metaKey || e.shiftKey) return;
         e.preventDefault();
         const cible = Number(a.dataset.debut);
