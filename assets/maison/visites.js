@@ -51,6 +51,22 @@
     const volume = creer(barre,'sa-son','',muet);
     if (fiche) volume.id = 'bf-vs';
     if (v.hasAttribute('data-sans-son')) volume.hidden = true;
+    const cc = v.querySelector('track[kind="captions"][srclang="fr"]');
+    if (cc && v.id === 'visite-film' && cc.track) {
+      const bouton = creer(barre,'sa-sous-titres',mot('Sous-titres français','French captions'),'CC');
+      const rafraichir = () => {
+        const affiche = cc.track.mode === 'showing';
+        bouton.setAttribute('aria-pressed',String(affiche));
+        bouton.style.textDecoration = affiche ? 'underline' : 'none';
+      };
+      bouton.addEventListener('click',() => {
+        cc.track.mode = cc.track.mode === 'showing' ? 'disabled' : 'showing';
+        rafraichir();
+      });
+      cc.addEventListener('error',() => { bouton.hidden = true; });
+      v.textTracks.addEventListener('change',rafraichir);
+      rafraichir();
+    }
     const grand = creer(barre,'sa-grand',mot('Agrandir le film','Full screen'),
       icone('<path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>'));
     if (!box.requestFullscreen && !v.webkitEnterFullscreen) grand.hidden = true;

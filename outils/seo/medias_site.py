@@ -19,6 +19,8 @@ BOUTON = re.compile(r'(<button\b[^>]*?aria-label="Agrandir la photo \d+ sur \d+)
 EDITION = re.compile(r'<meta property="og:image" content="https://shawez-immo\.com/([^"?]+)')
 SITEMAP = '{http://www.sitemaps.org/schemas/sitemap/0.9}loc'
 PHOTO = re.compile(r'/(assets/biens/[^/]+/[^/"?]+)-\d+\.webp')
+GALERIE = re.compile(r'(<template id="bf-lb-t">)(.*?)(</template>)', re.S)
+VUE = re.compile(r'<figure>(<picture>.*?</picture>)(?:<figcaption aria-hidden="true">[^<]*</figcaption>)?</figure>', re.S)
 
 
 def urls(s):
@@ -71,6 +73,16 @@ def appliquer(s, chemin):
             alt = re.search(r' alt="([^"]+)"',m[2])
             return m[1]+(' · '+alt[1] if alt else '')+m[2]
         s = BOUTON.sub(bouton,s)
+        if '<meta name="robots" content="noindex' not in s:
+            # La vue reste décrite en entier par le texte alternatif. Dans la galerie,
+            # garder la légende de la pièce sans répéter la commune sous chaque photo.
+            def legende(m):
+                src = SOURCE.search(m[1])
+                texte = ALT.get(src[1].lstrip('/'), '') if src else ''
+                court = texte.rsplit(', ', 1)[0].strip()
+                caption = '<figcaption aria-hidden="true">'+escape(court)+'</figcaption>' if court else ''
+                return '<figure>'+m[1]+caption+'</figure>'
+            s = GALERIE.sub(lambda m: m[1]+VUE.sub(legende, m[2])+m[3], s)
     if 'function reelHTML(' in s:
         def fiche(m):
             cle = m[1]

@@ -101,6 +101,11 @@ def page(modele,slug,ref,player,v,edition=None,actifs=None):
         if edition.get('transcription'):
             assert not edition.get('extrait')
             video['transcript']=edition['transcription']
+            piste = {'v6':'preparer-bien-vente','v44':'t4-chenove-grands-crus-terrasses'}.get(ref)
+            if piste and edition.get('fichier') == '/'+piste+'.mp4':
+                vtt='/assets/maison/'+piste+'.vtt'
+                player=player.replace('</video>',f'<track kind="captions" srclang="fr" label="Français" src="{vtt}"></video>',1)
+                video['caption']={'@type':'MediaObject','contentUrl':SITE+vtt,'encodingFormat':'text/vtt','inLanguage':'fr'}
             legende+='<details class="sa-verbatim"><summary>Transcription</summary><p>'+escape(video['transcript'])+'</p></details>'
     elif audio['type']=='parole':
         transcription=audio['texte']
@@ -116,7 +121,8 @@ def page(modele,slug,ref,player,v,edition=None,actifs=None):
     ajuster(video)
     if edition:
         video['inLanguage']=edition.get('langue','fr-FR')
-        video['width'],video['height']=edition['largeur'],edition['hauteur']
+        for dimension, cle in [('width','largeur'),('height','hauteur')]:
+            video[dimension]={'@type':'QuantitativeValue','value':edition[cle],'unitText':'px'}
     ld = json.dumps({'@context':'https://schema.org','@graph':site+[doc,fil,video]},ensure_ascii=False).replace('</','<\\/')
     s = re.sub(r'(<script type="application/ld\+json">).*?(</script>)',lambda m:m[1]+ld+m[2],s,1,re.S)
     w,h = re.search(r'width="(\d+)" height="(\d+)"',player).groups()

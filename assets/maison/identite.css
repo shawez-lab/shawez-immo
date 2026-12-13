@@ -138,6 +138,7 @@ main .art-grid .article .dq-card .dq-price { font: 400 1.9rem/1.2 var(--serif); 
 /* Le guide de quartier a son propre en-tête et ses propres boutons. */
 body.dq { --dq-gold: var(--vin); }
 body.dq .dq-header { padding: 14px 0; }
+body.dq .dq-header nav a { display: inline-flex; align-items: center; min-height: 44px; }
 body.dq .dq-header nav a:hover { color: var(--vin); text-decoration: underline; }
 body.dq .dq-crumb { padding-top: 18px; margin-bottom: 0; gap: 4px 10px; }
 body.dq .dq-hero { padding: clamp(16px,2.2vw,32px) 0 40px; }
@@ -156,8 +157,9 @@ body.dq .dq-cta .dq-button { background: var(--papier); color: var(--vin) !impor
 body.dq .dq-cta .dq-button:hover { background: var(--night-accent); }
 body.dq .dq-cta img { border-radius: 2px; }
 @media(max-width:760px){
-  body.dq .dq-header > div { gap: 10px; }
-  body.dq .dq-brand { width: 155px; height: 36px; }
+  body.dq .dq-header { padding: 10px 0 4px; }
+  body.dq .dq-header > div { gap: 0; }
+  body.dq .dq-brand { width: 155px; height: 44px; }
   body.dq .dq-crumb li:last-child { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
   body.dq .dq-hero h1 { font-size: clamp(1.98rem, 9.35vw, 3.2rem); }
   body.dq .dq-hero h1 br { display: none; }
@@ -190,6 +192,7 @@ body.dq .dq-scroll table, :is(#r-prix,#r-prix-dijon) .article table { font-varia
 :is(body.dq,body:has(.art-head)) .sec-ouvrir { width: 44px; height: 44px; padding: 0; justify-content: center; right: max(8px, (var(--gutter) - 44px)/2); }
 :is(body.dq,body:has(.art-head)) .sec-ouvrir span { display: none; }
 @media(max-width:1120px){
+  html body #nav .brand,html body #menu .brand { display: flex; align-items: center; min-height: 44px; }
   html body:has(.art-head):has(.sec-ouvrir) #nav { padding-right: calc(var(--gutter) + 52px); }
   html body:has(.art-head) #nav .brand { max-width: calc(100vw - 222px); }
   body:has(.art-head) .sec-ouvrir {

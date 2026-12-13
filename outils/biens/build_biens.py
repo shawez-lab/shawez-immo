@@ -250,6 +250,20 @@ PHRASES_HORS = re.compile(r'\[adresse|\[nom|contact|conatct|renseignement|visite
 def description(a):
     """Description de l'agence, sans adresse, sans nom ni téléphone de collaborateur (phrases retirées entières)."""
     d = re.sub(r'\s+', ' ', a.get('description_expurgee') or '').strip()
+    # Deux lots du même programme. Ne pas publier le prix d’appel du bâtiment sur chaque fiche.
+    ref = str(a.get('ref'))
+    if (ref in ('474', '533') and a.get('commune') == 'Dijon' and a.get('prix')
+            and a.get('surface') == {'474': 25, '533': 40}[ref]
+            and all(k in d.lower() for k in ('chevreul', 'plateaux viabilisés', 'cave privative',
+                                              'toiture neuve', 'menuiseries remplacées', 'enedis'))):
+        prix = fr(a['prix']).replace(' ', '\u00a0')
+        if ref == '474':
+            return [f'À Dijon, dans le quartier Chevreul, ce plateau de 25\u00a0m² est proposé à {prix}\u00a0€. Une cave privative complète le lot.',
+                    'L’arrivée d’eau et le compteur électrique sont en place. L’aménagement intérieur reste à définir. Sur cette surface, vérifiez notamment la place des arrivées et des évacuations avant de dessiner la cuisine et la salle d’eau.',
+                    'La toiture est neuve. Les façades et les parties communes ont été rénovées, et les menuiseries remplacées.']
+        return [f'Ce plateau de 40\u00a0m² à Dijon, quartier Chevreul, est affiché à {prix}\u00a0€. La fiche prévoit deux pièces, dont une chambre. Le lot dispose de sa propre cave.',
+                'Le plateau est viabilisé, avec une arrivée d’eau et un compteur électrique. Lors de la visite, repérez les ouvertures côté rue et côté cour pour décider où installer le séjour et la chambre.',
+                'Les travaux de l’immeuble ont porté sur la toiture, les façades, les menuiseries et les parties communes. Demandez les plans du lot avant de faire chiffrer les travaux intérieurs.']
     jardin = terrain_beze(a)
     if jardin:
         # Conserver le début du premier élément attendu par paragraphes.aerer.
@@ -271,6 +285,12 @@ def description(a):
     if cur:
         paras.append(' '.join(cur))
     return paras
+
+
+def disponibilite(a):
+    # Une annonce retirée ne prouve pas une vente. Garder la même valeur dans les deux vues.
+    return 'https://schema.org/' + {'en vente': 'InStock', 'sous offre': 'LimitedAvailability',
+                                    'vendu': 'SoldOut'}.get(a['status'], 'OutOfStock')
 
 
 def statut(a):
@@ -298,7 +318,7 @@ def photos(a, medias):
     os.makedirs(dossier, exist_ok=True)
     fichiers = a['photos']['fichiers'] if a['status'] != 'retirée' else a['photos']['fichiers'][:1]
     out = []
-    for nf in fichiers:
+    for nf in dict.fromkeys(fichiers):
         n = int(nf.split('.')[0])
         existantes = [f for f in _DERIVES.get((ref, n), ()) if os.path.isfile(f)]
         if not existantes and not glob.glob(os.path.join(dossier, '%d-*.webp' % n)):
@@ -837,15 +857,15 @@ def titre_court(a):
 def titre_seo(a, prix):
     p = (' — %s €' % fr(prix)) if prix else ''
     cands = ['%s%s | Shawez Ali' % (titre(a), p), '%s%s' % (titre(a), p), '%s%s' % (titre_court(a), p), titre_court(a)]
-    ok = [c for c in cands if len(c) <= 60] or [titre_court(a)[:60]]
+    ok = [c for c in cands if len(c) < 60] or [titre_court(a)[:59]]
     cle = (titre_court(a), prix)
     if cle not in _TITRES and a['ref'] not in _DOUBLONS:
         _TITRES.add(cle)
         return ok[0]
     c = '%s%s, réf. %s' % (titre_court(a), p, a['ref'])
-    return c if len(c) <= 60 else '%s, réf. %s' % (titre_court(a), a['ref'])
+    return c if len(c) < 60 else '%s, réf. %s' % (titre_court(a), a['ref'])
     c = '%s%s, réf. %s' % (titre_court(a), p, a['ref'])
-    if len(c) > 60:
+    if len(c) >= 60:
         c = '%s, réf. %s' % (titre_court(a), a['ref'])
     _TITRES.add(cle(c))
     return c
@@ -981,8 +1001,14 @@ def fiche(a, ph, medias, base, voisins, taux):
             '<span><b>Shawez Ali</b>, agent immobilier<br>Je vous fais visiter, du lundi au samedi.</span></div></aside>'
             % ('{cls}', prix_html, ancien, E(hon), cta, wa, ICO['wa'], TEL, TEL_AFF, ICO['tel'], ICO['share'], E(ref)))
 
+    # Les deux studios de même surface sont distingués par les mots de l'annonce.
+    nom_fiche = t
+    if a['type'] == 'Studio' and not a.get('titre_commercial'):
+        ambiance = re.search(r'\binspiration\s+(marrakech|bali)\b', ' '.join(desc_paras), re.I)
+        if ambiance:
+            nom_fiche += ', inspiration ' + ambiance[1].title()
     entete = ('<div class="bf-title"><div class="tags">%s</div><h1>%s</h1><p class="where">%s · Réf. %s</p></div><dl class="bf-keys">%s</dl>'
-              % (tags, E(t).replace(' m²','&nbsp;m²'), E(lieu(a)), E(ref), keys)) + card.replace('{cls}', 'bf-mob')
+              % (tags, E(nom_fiche).replace(' m²','&nbsp;m²'), E(lieu(a)), E(ref), keys)) + card.replace('{cls}', 'bf-mob')
 
     # --- sections
     secs = []
@@ -1085,7 +1111,7 @@ def fiche(a, ph, medias, base, voisins, taux):
             'address': {'@type': 'PostalAddress', 'addressLocality': a['commune'], 'postalCode': a.get('cp') or '', 'addressCountry': 'FR'}}
     dimensions_logement(bien, a, fiche=True)
     offre = {'@type': 'Offer', 'url': url, 'businessFunction': 'https://purl.org/goodrelations/v1#Sell',
-             'availability': 'https://schema.org/InStock' if actif else 'https://schema.org/SoldOut', 'seller': {'@id': SITE + '/#gravelin'}}
+             'availability': disponibilite(a), 'seller': {'@id': SITE + '/#gravelin'}}
     if prix:
         offre.update(price=prix, priceCurrency='EUR')
     annonce = {'@type': 'RealEstateListing', '@id': url + '#annonce', 'url': url, 'name': t, 'image': imgs, 'datePosted': a.get('first_seen'),
@@ -1212,7 +1238,7 @@ def page_liste(base, liste, vendus, medias):
         if jardin:
             bien['description'] = jardin + '. Surface du terrain à confirmer.'
         it = {'@type': 'Offer', 'name': titre(a), 'url': SITE + chemin_fiche(a), 'image': '%s/assets/biens/%s/og.jpg' % (SITE, urllib.parse.quote(a['ref'])),
-              'availability': 'https://schema.org/InStock', 'seller': {'@id': SITE + '/#gravelin'}, 'itemOffered': bien}
+              'availability': disponibilite(a), 'seller': {'@id': SITE + '/#gravelin'}, 'itemOffered': bien}
         if a.get('prix'):
             it.update(price=a['prix'], priceCurrency='EUR')
         items.append({'@type': 'ListItem', 'position': i, 'item': it})

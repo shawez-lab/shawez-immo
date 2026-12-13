@@ -43,6 +43,7 @@ def _personne():
     return {
         '@type': 'Person', '@id': PERSONNE, 'name': 'Shawez Ali',
         'url': SITE + PROFIL, 'telephone': '+33767579228',
+        'image': SITE + '/assets/maison/shawez-dijon-1000.webp',
         'knowsLanguage': ['fr', 'en', 'hi', 'ur', 'pa', 'fa', 'el', 'ar'],
         'jobTitle': 'Agent immobilier', 'worksFor': {'@id': AGENCE},
         'sameAs': [
@@ -96,6 +97,7 @@ def appliquer(s, chemin):
             if n.get('@id') == PERSONNE and n.get('@type') == 'Person':
                 n['url'] = SITE + PROFIL
                 modele = _personne()
+                n.setdefault('image', modele['image'])
                 n.setdefault('knowsLanguage', modele['knowsLanguage'])
                 n['sameAs'] = list(dict.fromkeys(n.get('sameAs', []) + modele['sameAs']))
             elif n.get('@id') == AGENCE and n.get('@type') == 'RealEstateAgent':

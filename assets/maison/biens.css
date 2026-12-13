@@ -187,6 +187,10 @@
 #bf .bf-lb {background:#1c1214;z-index:2147483010}
 #bf .bf-lb .trk {min-height:0}
 #bf .bf-lb figure {height:100%;min-width:0}
+#bf .bf-lb figure:has(>figcaption) {flex-direction:column;gap:12px}
+#bf .bf-lb figure:has(>figcaption) picture {min-height:0}
+#bf .bf-lb figure:has(>figcaption) img {height:auto}
+#bf .bf-lb figcaption {flex:none;margin:0;padding:0 16px;color:#e5d7ca;text-align:center;text-wrap:balance;font:450 .9rem/1.4 var(--sans)}
 #bf .bf-lb .cnt {color:var(--ground)}
 #bf .bf-lb .nav {background:#30151ec9;font-size:1.35rem}
 #bf .bf-lb .close {border-radius:2px}
@@ -206,6 +210,10 @@
   #bf .bf-strip .bf-shot {flex-basis:clamp(86px,24vw,145px);aspect-ratio:3/2;border-radius:0}
   #bf .bf-lb .nav {display:block;top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:none;width:46px;height:46px}
   #bf .bf-lb figure {padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:820px) and (max-height:500px) {
+  #bf .bf-lb figure:has(>figcaption) {position:relative}
+  #bf .bf-lb figcaption {position:absolute;inset:auto 68px calc(10px + env(safe-area-inset-bottom,0px));min-height:46px;display:grid;align-items:center;padding:0;font-size:.84rem}
 }
 
 /* Lecture de la fiche et contact */

@@ -60,6 +60,20 @@ def aligner(s,chemin):
         return m[0] if apres==avant else m[1]+apres.replace('</','<\\/')+m[3]
     return _SCRIPT.sub(script,s)
 
+_EXTRAITS = json.loads(Path(__file__).with_name('extraits-recherche.json').read_text(encoding='utf-8'))
+
+def extraits(s,chemin):
+    """Réduire uniquement un texte relu, jamais tronquer ni restaurer un ancien prix."""
+    if not chemin.endswith('index.html'):
+        return s
+    for cle,(original,redaction) in _EXTRAITS.get('/'+chemin[:-10],{}).items():
+        champ = 'title' if cle=='titre' else 'description'
+        motif = r'(<meta (?:name|property)="(?:twitter:|og:)?'+champ+r'" content=")([^"]+)(")'
+        if cle=='titre':
+            s = re.sub(r'(<title>)(.*?)(</title>)',lambda m:m[1]+html.escape(redaction)+m[3] if " ".join(html.unescape(m[2]).split())==" ".join(original.split()) else m[0],s,count=1)
+        s = re.sub(motif,lambda m:m[1]+html.escape(redaction)+m[3] if " ".join(html.unescape(m[2]).split())==" ".join(original.split()) else m[0],s)
+    return s
+
 def traiter(s, chemin):
     if chemin.startswith(('admin/','mon-espace/','outils/','trial/','assets/','de-claude/','merci/')):
         return s
@@ -69,6 +83,26 @@ def traiter(s, chemin):
     s=entites.appliquer(s,chemin)
     if chemin.endswith('index.html'):
         s=fraicheur.appliquer_page(s,'/'+chemin[:-10],medias_site.ROOT)
+    if chemin in ('prix-immobilier-dijon/index.html','biens-a-vendre-dijon/index.html','simulateur-pret-immobilier-dijon/index.html') and 'id="guides-acheteur"' not in s:
+        bloc = ('<nav id="guides-acheteur" class="shell" aria-label="Préparer son achat" '
+                'style="display:flex;flex-wrap:wrap;gap:8px 28px;padding-block:24px 48px">'
+                '<a class="link" style="line-height:44px" href="/acheter-a-dijon/">Acheter à Dijon, étape par étape</a>'
+                '<a class="link" style="line-height:44px" href="/lexique-immobilier/">Lexique immobilier</a></nav>')
+        s=s.replace('</main>',bloc+'</main>',1)
+    if chemin=='contact/index.html' and 'id="contact-portrait"' not in s:
+        signature = ('<a class="link" id="contact-portrait" href="/shawez-ali-agent-immobilier-dijon/" '
+                     'style="display:inline-flex;align-items:center;gap:16px;margin-top:24px">'
+                     '<img src="/assets/biens/shawez-ali-96.webp" alt="" width="64" height="64" '
+                     'style="object-fit:cover;border-radius:50%" decoding="async" fetchpriority="high">'
+                     'Shawez Ali · Agent immobilier à Dijon</a>')
+        s=re.sub(r'(<div class="page-head shell">.*?</p></div>)',lambda m:m[1][:-6]+signature+'</div>',s,1,re.S)
+    if chemin in ('biens-a-vendre-dijon/index.html','estimation-immobiliere-dijon/index.html'):
+        def differer(m):
+            if 'loading=' in m[0] or 'fetchpriority=' in m[0]:
+                return m[0]
+            return m[0].replace('<img ','<img loading="lazy" ',1)
+        s=re.sub(r'<img [^>]+src="/assets/(?:biens/(?:CHATEAU|TEMPLE)/|shawez-ali-portrait-fond-bleu\.webp)[^>]*>',differer,s)
+    s=extraits(s,chemin)
     s=titres(s,chemin)
     s=aligner(s,chemin)
     if chemin in ('index.html','estimation-immobiliere-dijon/index.html','estimer/index.html'):

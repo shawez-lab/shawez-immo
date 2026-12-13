@@ -1703,8 +1703,8 @@
     <image:image><image:loc>https://shawez-immo.com/assets/biens/527/hotel-particulier-beaune-salle-deau-douche-carrelee-miroir-eclaire-05-1200.webp</image:loc></image:image>
     <image:image><image:loc>https://shawez-immo.com/assets/biens/527/hotel-particulier-beaune-salon-plafond-bleu-cheminee-17-1200.webp</image:loc></image:image>
     <image:image><image:loc>https://shawez-immo.com/assets/biens/527/hotel-particulier-beaune-salon-vert-cheminee-parquet-16-1200.webp</image:loc></image:image>
-    <image:image><image:loc>https://shawez-immo.com/assets/biens/463/immeuble-3-pieces-dijon-facade-entrees-cour-01-1200.webp</image:loc></image:image>
     <image:image><image:loc>https://shawez-immo.com/assets/biens/527/hotel-particulier-beaune-salle-deau-miroir-rond-toilettes-06-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://shawez-immo.com/assets/biens/463/immeuble-3-pieces-dijon-facade-entrees-cour-01-1200.webp</image:loc></image:image>
     <image:image><image:loc>https://shawez-immo.com/assets/biens/527/hotel-particulier-beaune-grande-piece-vide-plafond-solives-07-1200.webp</image:loc></image:image>
     <image:image><image:loc>https://shawez-immo.com/assets/biens/527/hotel-particulier-beaune-piece-vide-poutres-fenetres-fond-08-1200.webp</image:loc></image:image>
     <image:image><image:loc>https://shawez-immo.com/assets/biens/527/hotel-particulier-beaune-piece-porte-bois-sol-terre-cuite-09-1200.webp</image:loc></image:image>
@@ -2232,5 +2232,8 @@
   </url>
   <url><loc>https://shawez-immo.com/videos/beaune-hotel-particulier-anglais/</loc>
     <image:image><image:loc>https://shawez-immo.com/assets/videos/hotel-particulier-beaune-anglais-poster.jpg</image:loc></image:image>
+  </url>
+  <url><loc>https://shawez-immo.com/acheter-a-dijon/</loc>
+    <image:image><image:loc>https://shawez-immo.com/assets/maison/appartement-dijon-salon-640.webp</image:loc></image:image>
   </url>
 </urlset>
