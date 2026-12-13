@@ -1,0 +1,632 @@
+[
+  {
+    "article": "/conseils-vendeurs/annonce-francaise-pieces-chambres-dependances/",
+    "cible": "/biens-a-vendre-dijon/?type=Maison",
+    "libelle": "Voir les maisons à vendre",
+    "titre": "Combien de chambres au juste ?",
+    "texte": "Comparez les photos et le descriptif de chaque maison en distinguant pièces de vie, chambres et dépendances."
+  },
+  {
+    "article": "/conseils-vendeurs/appartement-libre-loue-comparer-deux-projets/",
+    "cible": "/biens-a-vendre-dijon/?type=Appartement",
+    "libelle": "Voir les appartements à vendre",
+    "titre": "À quelle date pourrez-vous emménager ?",
+    "texte": "Repérez les appartements qui vous intéressent et demandez, pour chacun, si le logement est occupé."
+  },
+  {
+    "article": "/conseils-vendeurs/belgique-achat-plusieurs-maison-vacances-bourgogne/",
+    "cible": "/biens-a-vendre-dijon/?type=Maison",
+    "libelle": "Voir les maisons à vendre",
+    "titre": "Assez de place pour deux familles ?",
+    "texte": "Comparez le nombre de chambres et les espaces communs avant de préparer une visite à plusieurs."
+  },
+  {
+    "article": "/conseils-vendeurs/belgique-comparer-deux-exercices-charges-copropriete/",
+    "cible": "/biens-a-vendre-dijon/?type=Appartement",
+    "libelle": "Voir les appartements à vendre",
+    "titre": "Deux appartements, deux budgets",
+    "texte": "Repérez les appartements à comparer et demandez les relevés de charges des mêmes exercices pour chacun."
+  },
+  {
+    "article": "/conseils-vendeurs/belgique-maison-verger-bourgogne-entretien-distance/",
+    "cible": "/conseils-vendeurs/maison-week-end-couts-fixes-absences/",
+    "libelle": "Chiffrer le coût des absences",
+    "titre": "Combien coûte le verger en votre absence ?",
+    "texte": "Ajoutez les passages du jardinier aux autres dépenses qui continuent entre deux séjours."
+  },
+  {
+    "article": "/conseils-vendeurs/belgique-representant-remise-cles-achat-france/",
+    "cible": "/conseils-vendeurs/premiere-arrivee-bourgogne-remise-cles/",
+    "libelle": "Préparer votre première arrivée",
+    "titre": "Les clés sont chez votre représentant ?",
+    "texte": "Préparez avec lui le relevé des compteurs et les accès à vérifier avant votre arrivée."
+  },
+  {
+    "article": "/conseils-vendeurs/bruxelles-visite-bourgogne-retour-meme-jour/",
+    "cible": "/conseils-vendeurs/visite-bourgogne-confirmer-derniers-kilometres/",
+    "libelle": "Préparer le trajet jusqu’au bien",
+    "titre": "De la gare à la bonne porte",
+    "texte": "Confirmez l’entrée exacte et le stationnement pour garder le temps de visiter avant le retour vers Bruxelles."
+  },
+  {
+    "article": "/conseils-vendeurs/diagnostic-electrique-anomalies-contre-visite/",
+    "cible": "/conseils-vendeurs/avant-offre-cadrer-inspection-technique-distance/",
+    "libelle": "Préparer l’inspection technique",
+    "titre": "Une anomalie reste à éclaircir ?",
+    "texte": "Précisez la pièce concernée, les accès nécessaires et la réponse attendue du professionnel avant de le faire venir."
+  },
+  {
+    "article": "/conseils-vendeurs/jardin-puits-absences-secheresse-bourgogne/",
+    "cible": "/conseils-vendeurs/belgique-maison-verger-bourgogne-entretien-distance/",
+    "libelle": "Prévoir l’entretien du verger",
+    "titre": "Qui passera au jardin en juillet ?",
+    "texte": "Pour un verger, comparez les devis sur le terrain et précisez ce que couvre chaque passage."
+  },
+  {
+    "article": "/conseils-vendeurs/local-velos-copropriete-droits-achat/",
+    "cible": "/biens-a-vendre-dijon/?type=Appartement",
+    "libelle": "Voir les appartements à vendre",
+    "titre": "Du trottoir au local à vélos",
+    "texte": "Pour chaque appartement retenu, notez les accès à tester entre la rue et le local à vélos."
+  },
+  {
+    "article": "/conseils-vendeurs/maison-week-end-couts-fixes-absences/",
+    "cible": "/biens-a-vendre-dijon/?type=Maison",
+    "libelle": "Voir les maisons à vendre",
+    "titre": "Deux maisons, deux budgets d’entretien",
+    "texte": "En parcourant les annonces, relevez les surfaces à chauffer et les extérieurs à entretenir entre deux séjours."
+  },
+  {
+    "article": "/conseils-vendeurs/maison-week-end-dechets-retour-belgique/",
+    "cible": "/conseils-vendeurs/maison-week-end-couts-fixes-absences/",
+    "libelle": "Calculer le coût des absences",
+    "titre": "Quand vous repartez le dimanche",
+    "texte": "Sortie des bacs, passage au jardin, surveillance de la maison… chiffrez les interventions à prévoir sur une année."
+  },
+  {
+    "article": "/conseils-vendeurs/mur-mitoyen-travaux-documents-avant-achat/",
+    "cible": "/conseils-vendeurs/right-of-way-servitude-passage-achat-bourgogne/",
+    "libelle": "Examiner un droit de passage",
+    "titre": "Un chemin longe le mur ?",
+    "texte": "Regardez aussi qui peut emprunter ce passage et pour quels usages, en reprenant les documents du bien."
+  },
+  {
+    "article": "/conseils-vendeurs/pieces-belges-nom-different-acte-francais/",
+    "cible": "/conseils-vendeurs/acheteur-belgique-justificatifs-deux-adresses/",
+    "libelle": "Rapprocher les adresses du dossier",
+    "titre": "Deux adresses sur vos justificatifs ?",
+    "texte": "Une pièce belge peut indiquer votre domicile et une autre une adresse de courrier. Préparez l’explication de cet écart."
+  },
+  {
+    "article": "/conseils-vendeurs/revenus-neerlandais-dossier-credit-france/",
+    "cible": "/conseils-vendeurs/acheteur-belgique-justificatifs-deux-adresses/",
+    "libelle": "Vérifier les adresses du dossier",
+    "titre": "Et si les adresses diffèrent ?",
+    "texte": "Avant de transmettre les traductions, rapprochez l’adresse des fiches de paie de celle des autres justificatifs belges."
+  },
+  {
+    "article": "/conseils-vendeurs/sous-titres-visite-relire-image-moment/",
+    "cible": "/conseils-vendeurs/film-longere-pierre-analyse-plans/",
+    "libelle": "Découvrir les quatre plans",
+    "titre": "Une visite à relire plan par plan",
+    "texte": "De la cour à la cheminée, examinez les quatre plans choisis pour présenter une longère en pierre."
+  },
+  {
+    "article": "/conseils-vendeurs/vendre-un-commerce-dijon/",
+    "cible": "/conseils-vendeurs/vendre-commerce-apres-cloture-comptes/",
+    "libelle": "Organiser le dossier de cession",
+    "titre": "Quand présenter les comptes ?",
+    "texte": "Préparez les pièces de la dernière clôture et les chiffres récents à remettre aux repreneurs."
+  },
+  {
+    "article": "/conseils-vendeurs/auxonne-batiment-vitrine-logement/",
+    "cible": "/immobilier-professionnel-dijon/#bureaux-et-immeubles",
+    "libelle": "Vendre un immeuble mixte",
+    "titre": "Un logement au-dessus de la boutique ?",
+    "texte": "Découvrez comment aborder la vente d’un immeuble qui réunit plusieurs usages, de la vitrine aux étages."
+  },
+  {
+    "article": "/conseils-vendeurs/francais-expatrie-acheter-a-dijon/",
+    "cible": "/biens-a-vendre-dijon/?commune=Dijon",
+    "libelle": "Voir les biens à vendre à Dijon",
+    "titre": "Un premier choix avant le voyage",
+    "texte": "Repérez les biens à Dijon à examiner en vidéo avant de réserver vos journées de visite."
+  },
+  {
+    "article": "/conseils-vendeurs/cession-commerce-bons-cadeaux-non-utilises/",
+    "cible": "/conseils-vendeurs/vente-fonds-reservations-acomptes-prestations-futures/",
+    "libelle": "Faire le point sur les acomptes",
+    "titre": "Des acomptes ont aussi été versés ?",
+    "texte": "Reliez les réservations à la prestation promise et à la personne qui l’assurera après la cession."
+  },
+  {
+    "article": "/conseils-vendeurs/cession-commerce-concentration-clientele-confidentialite/",
+    "cible": "/conseils-vendeurs/vente-fonds-expliquer-annee-inhabituelle/",
+    "libelle": "Expliquer une année atypique",
+    "titre": "Un client a passé une commande exceptionnelle ?",
+    "texte": "Isolez son effet sur l’exercice pour présenter au repreneur ce qui revient chaque année."
+  },
+  {
+    "article": "/conseils-vendeurs/prix-fonds-commerce-clientele-materiel-stock/",
+    "cible": "/conseils-vendeurs/acheter-fonds-de-commerce-dijon/",
+    "libelle": "Préparer la reprise du fonds",
+    "titre": "Avant de reprendre le commerce",
+    "texte": "Au-delà du prix proposé, examinez le bail et les comptes de l’affaire que vous envisagez d’acheter."
+  },
+  {
+    "article": "/conseils-vendeurs/vendre-commerce-apres-cloture-comptes/",
+    "cible": "/conseils-vendeurs/vente-fonds-rapprocher-caisse-banque-chiffre-affaires/",
+    "libelle": "Rapprocher caisse et banque",
+    "titre": "Des ventes encaissées après la clôture ?",
+    "texte": "Reconstituez la chronologie de quelques ventes pour expliquer les écarts entre la caisse et les relevés bancaires."
+  },
+  {
+    "article": "/conseils-vendeurs/vendre-commerce-horaires-fermeture-potentiel/",
+    "cible": "/conseils-vendeurs/vente-fonds-remuneration-dirigeant-resultat/",
+    "libelle": "Chiffrer le travail du dirigeant",
+    "titre": "Qui assurera les horaires élargis ?",
+    "texte": "Repérez les heures déjà assurées par le dirigeant et ce qu’il faudrait prévoir pour reprendre son travail."
+  },
+  {
+    "article": "/conseils-vendeurs/vente-fonds-expliquer-annee-inhabituelle/",
+    "cible": "/vendre-commerce-dijon/",
+    "libelle": "Préparer la vente de mon fonds",
+    "titre": "Présenter l’affaire à un repreneur",
+    "texte": "Situez cet exercice dans le dossier complet de cession, avec les pièces du bail et les autres années d’activité."
+  },
+  {
+    "article": "/conseils-vendeurs/vente-fonds-rapprocher-caisse-banque-chiffre-affaires/",
+    "cible": "/vendre-commerce-dijon/",
+    "libelle": "Préparer la vente de mon fonds",
+    "titre": "Les chiffres sont rapprochés ?",
+    "texte": "Préparez maintenant les pièces du bail et les éléments de l’activité à présenter aux repreneurs."
+  },
+  {
+    "article": "/conseils-vendeurs/vente-fonds-remuneration-dirigeant-resultat/",
+    "cible": "/vendre-commerce-dijon/",
+    "libelle": "Préparer la vente de mon fonds",
+    "titre": "Du résultat au dossier de vente",
+    "texte": "Joignez aux comptes le rôle du dirigeant dans l’activité et les conditions du bail avant de présenter l’affaire."
+  },
+  {
+    "article": "/conseils-vendeurs/vente-fonds-reservations-acomptes-prestations-futures/",
+    "cible": "/vendre-commerce-dijon/",
+    "libelle": "Préparer la vente de mon fonds",
+    "titre": "Préparer le passage de relais",
+    "texte": "Complétez le relevé des prestations à assurer par les pièces du bail et les comptes de l’activité."
+  },
+  {
+    "article": "/conseils-vendeurs/vente-restaurant-livraison-marge-par-canal/",
+    "cible": "/vendre-commerce-dijon/",
+    "libelle": "Préparer la vente de mon fonds",
+    "titre": "Votre restaurant est à céder ?",
+    "texte": "Présentez les marges de la vente en salle et de la livraison avec vos comptes et les conditions du bail."
+  },
+  {
+    "article": "/conseils-vendeurs/documents-obligatoires-location/",
+    "cible": "/conseils-vendeurs/location-meublee-ou-vide-dijon/",
+    "libelle": "Comparer les deux types de bail",
+    "titre": "Vous hésitez encore sur le bail ?",
+    "texte": "Comparez la location vide et la location meublée à Dijon avant de préparer les annexes à remettre au locataire."
+  },
+  {
+    "article": "/conseils-vendeurs/location-meublee-ou-vide-dijon/",
+    "cible": "/conseils-vendeurs/trouver-bon-locataire/",
+    "libelle": "Comparer les dossiers de location",
+    "titre": "À qui louer le logement ?",
+    "texte": "Une fois le type de bail choisi, préparez les questions à poser en visite et les points à vérifier dans chaque dossier."
+  },
+  {
+    "article": "/conseils-vendeurs/location-gerance-acces-logiciels-telephone-site/",
+    "cible": "/conseils-vendeurs/location-gerance-inventaire-materiel-entree-sortie/",
+    "libelle": "Préparer l’inventaire du matériel",
+    "titre": "Que laisse-t-on au comptoir ?",
+    "texte": "Complétez le registre des logiciels par un relevé du matériel et de son état au moment de la remise."
+  },
+  {
+    "article": "/conseils-vendeurs/location-gerance-assurances-proprietaire-exploitant/",
+    "cible": "/conseils-vendeurs/location-gerance-fonds-murs-materiel/",
+    "libelle": "Distinguer fonds, murs et matériel",
+    "titre": "À qui appartient le matériel assuré ?",
+    "texte": "Séparez ce qui relève du fonds, des locaux et de l’équipement pour préparer vos questions sur les garanties."
+  },
+  {
+    "article": "/conseils-vendeurs/location-gerance-clause-exploitation-personnelle-bail/",
+    "cible": "/immobilier-professionnel-dijon/#le-bail-commercial",
+    "libelle": "Relire les règles du bail commercial",
+    "titre": "Que prévoit encore le bail ?",
+    "texte": "Reprenez les clauses sur la durée, le renouvellement et la répartition des charges entre les parties."
+  },
+  {
+    "article": "/conseils-vendeurs/location-gerance-commerce-saisonnier-calendrier/",
+    "cible": "/conseils-vendeurs/location-gerance-redevance-tableau-paiements/",
+    "libelle": "Organiser le calendrier des paiements",
+    "titre": "Que reste-t-il à payer hors saison ?",
+    "texte": "Placez les échéances de la redevance et les autres dépenses en face des mois de fermeture."
+  },
+  {
+    "article": "/conseils-vendeurs/location-gerance-couple-consentement-propriete-fonds/",
+    "cible": "/conseils-vendeurs/location-gerance-clause-exploitation-personnelle-bail/",
+    "libelle": "Vérifier la clause du bail",
+    "titre": "Qui peut exploiter le commerce ?",
+    "texte": "Une fois les pouvoirs de signature clarifiés, repérez dans le bail les conditions prévues pour l’exploitation du fonds."
+  },
+  {
+    "article": "/conseils-vendeurs/location-gerance-fichier-clients-donnees/",
+    "cible": "/conseils-vendeurs/location-gerance-acces-logiciels-telephone-site/",
+    "libelle": "Organiser la remise des accès",
+    "titre": "Qui gardera la main sur les réservations ?",
+    "texte": "Repérez les logiciels, les comptes et les droits à revoir au moment du changement d’exploitant."
+  },
+  {
+    "article": "/conseils-vendeurs/location-gerance-fonds-murs-materiel/",
+    "cible": "/conseils-vendeurs/location-gerance-clause-exploitation-personnelle-bail/",
+    "libelle": "Relire le bail commercial",
+    "titre": "Une clause d’exploitation personnelle ?",
+    "texte": "Retrouvez les conditions du bail avant de préparer la présentation du fonds à un locataire-gérant."
+  },
+  {
+    "article": "/conseils-vendeurs/location-gerance-inventaire-materiel-entree-sortie/",
+    "cible": "/conseils-vendeurs/location-gerance-assurances-proprietaire-exploitant/",
+    "libelle": "Préparer les questions à l’assureur",
+    "titre": "Une machine tombe en panne après la remise ?",
+    "texte": "Appuyez-vous sur l’inventaire daté pour demander à l’assureur ce qui est couvert et à partir de quand."
+  },
+  {
+    "article": "/conseils-vendeurs/location-gerance-licence-boissons-permis/",
+    "cible": "/conseils-vendeurs/location-gerance-restaurant-hygiene-controles/",
+    "libelle": "Préparer le dossier d’hygiène",
+    "titre": "Le restaurant change d’exploitant ?",
+    "texte": "Préparez aussi les rapports de contrôle, les justificatifs d’entretien et le suivi des corrections."
+  },
+  {
+    "article": "/conseils-vendeurs/location-gerance-personnel-dossier-social/",
+    "cible": "/conseils-vendeurs/location-gerance-acces-logiciels-telephone-site/",
+    "libelle": "Recenser les accès du commerce",
+    "titre": "Quels accès dépendent d’un salarié ?",
+    "texte": "Distinguez le nom de la personne qui utilise la ligne ou le logiciel du titulaire du contrat."
+  },
+  {
+    "article": "/conseils-vendeurs/location-gerance-redevance-tableau-paiements/",
+    "cible": "/conseils-vendeurs/location-gerance-redevance-variable-donnees-controle/",
+    "libelle": "Vérifier le calcul de la redevance",
+    "titre": "La redevance dépend des ventes ?",
+    "texte": "Précisez les périodes à rapprocher et les justificatifs à examiner pour que chacun puisse refaire le calcul."
+  },
+  {
+    "article": "/conseils-vendeurs/location-gerance-redevance-variable-donnees-controle/",
+    "cible": "/conseils-vendeurs/location-gerance-fonds-murs-materiel/",
+    "libelle": "Distinguer fonds, murs et matériel",
+    "titre": "Que couvre la redevance ?",
+    "texte": "Séparez ce qui relève du fonds, de la mise à disposition du matériel et de l’occupation des murs."
+  },
+  {
+    "article": "/conseils-vendeurs/location-gerance-restaurant-hygiene-controles/",
+    "cible": "/conseils-vendeurs/location-gerance-inventaire-materiel-entree-sortie/",
+    "libelle": "Documenter l’état des équipements",
+    "titre": "Quel matériel a été contrôlé ?",
+    "texte": "Reliez les documents d’entretien de la cuisine à chaque équipement remis au nouvel exploitant."
+  },
+  {
+    "article": "/conseils-vendeurs/location-gerance-stock-initial-comptage-propriete/",
+    "cible": "/conseils-vendeurs/location-gerance-inventaire-materiel-entree-sortie/",
+    "libelle": "Inventorier le matériel",
+    "titre": "Stock ou équipement ?",
+    "texte": "Une fois les marchandises comptées, relevez séparément les machines et leur état à la remise du fonds."
+  },
+  {
+    "article": "/conseils-vendeurs/location-gerance-terrasse-autorisation-domaine-public/",
+    "cible": "/conseils-vendeurs/location-gerance-licence-boissons-permis/",
+    "libelle": "Faire le point sur la licence",
+    "titre": "Des boissons servies en terrasse ?",
+    "texte": "Préparez aussi les pièces liées à la licence, au permis et au changement d’exploitant."
+  },
+  {
+    "article": "/conseils-vendeurs/murs-commerciaux-isoler-taxe-fonciere-local-vendu/",
+    "cible": "/conseils-vendeurs/acheter-murs-commerciaux-dijon/",
+    "libelle": "Examiner le rendement du local",
+    "titre": "Quelle charge reste à l’acquéreur ?",
+    "texte": "Une fois la part du local isolée, reprenez le calcul du rendement du point de vue de celui qui achète les murs."
+  },
+  {
+    "article": "/conseils-vendeurs/murs-loues-franchise-remise-loyer-vente/",
+    "cible": "/conseils-vendeurs/vente-murs-etat-locatif-loyers-dus-recus/",
+    "libelle": "Dresser l’état locatif",
+    "titre": "Quel loyer a vraiment été encaissé ?",
+    "texte": "Faites apparaître la période de franchise sur un relevé qui rapproche chaque échéance et son règlement."
+  },
+  {
+    "article": "/conseils-vendeurs/vendre-local-commercial-surfaces-vente-reserve/",
+    "cible": "/conseils-vendeurs/acheter-murs-commerciaux-dijon/",
+    "libelle": "Voir les critères d’achat des murs",
+    "titre": "Comment l’acquéreur lira-t-il le dossier ?",
+    "texte": "Après les surfaces, un investisseur examinera notamment l’occupation du local et son rendement."
+  },
+  {
+    "article": "/conseils-vendeurs/vendre-murs-commerciaux-travaux-toiture-facade/",
+    "cible": "/conseils-vendeurs/vente-murs-commerciaux-charges-refacturees/",
+    "libelle": "Vérifier les charges refacturées",
+    "titre": "Quelle part reste au propriétaire ?",
+    "texte": "Rapprochez les dépenses de l’immeuble des clauses du bail et des dernières régularisations du local."
+  },
+  {
+    "article": "/conseils-vendeurs/vendre-murs-conduit-extraction-immeuble/",
+    "cible": "/conseils-vendeurs/vendre-restaurant-copropriete-reglement-activites/",
+    "libelle": "Vérifier les activités autorisées",
+    "titre": "Quel usage pour le futur occupant ?",
+    "texte": "Complétez le dossier du conduit par les clauses du bail et du règlement de copropriété qui concernent la restauration."
+  },
+  {
+    "article": "/conseils-vendeurs/vendre-restaurant-copropriete-reglement-activites/",
+    "cible": "/immobilier-professionnel-dijon/#vendre-des-murs",
+    "libelle": "Préparer la vente des murs",
+    "titre": "Mettre les murs du restaurant en vente",
+    "texte": "Complétez le dossier de copropriété avec le bail, ses avenants et les pièces relatives aux loyers du local occupé."
+  },
+  {
+    "article": "/conseils-vendeurs/vente-murs-commerciaux-charges-refacturees/",
+    "cible": "/conseils-vendeurs/murs-commerciaux-isoler-taxe-fonciere-local-vendu/",
+    "libelle": "Isoler la part de taxe foncière",
+    "titre": "La taxe couvre plusieurs locaux ?",
+    "texte": "Identifiez le montant qui concerne les murs vendus avant de présenter la charge au futur acquéreur."
+  },
+  {
+    "article": "/conseils-vendeurs/vente-murs-etat-locatif-loyers-dus-recus/",
+    "cible": "/conseils-vendeurs/vente-murs-commerciaux-charges-refacturees/",
+    "libelle": "Examiner les charges du local",
+    "titre": "Que reste-t-il du loyer perçu ?",
+    "texte": "Placez en face des règlements du locataire les charges de l’immeuble et la part qui reste au propriétaire."
+  },
+  {
+    "article": "/conseils-vendeurs/vente-murs-indexation-loyer-oubliee/",
+    "cible": "/conseils-vendeurs/vente-murs-etat-locatif-loyers-dus-recus/",
+    "libelle": "Établir le relevé des loyers",
+    "titre": "Quel loyer présenter à l’acheteur ?",
+    "texte": "Mettez en regard les montants appelés et les sommes reçues avant d’évoquer un loyer révisé."
+  },
+  {
+    "article": "/conseils-vendeurs/vente-murs-loues-priorite-locataire/",
+    "cible": "/conseils-vendeurs/vente-murs-etat-locatif-loyers-dus-recus/",
+    "libelle": "Dresser l’état locatif",
+    "titre": "Le local est toujours occupé ?",
+    "texte": "Préparez aussi un relevé daté des loyers qui distingue les sommes dues, les paiements reçus et les éventuels arriérés."
+  },
+  {
+    "article": "/conseils-vendeurs/change-livres-euros-protection-fonds/",
+    "cible": "/conseils-vendeurs/vente-angleterre-achat-france-engagement/",
+    "libelle": "Coordonner la vente et l’achat",
+    "titre": "Votre achat dépend d’une vente en Angleterre ?",
+    "texte": "Rapprochez la date de disponibilité des fonds des engagements pris en France avant de programmer le change."
+  },
+  {
+    "article": "/conseils-vendeurs/civil-partnership-britannique-achat-couple-france/",
+    "cible": "/conseils-vendeurs/pieces-britanniques-apostille-copie-traduction/",
+    "libelle": "Préparer les pièces britanniques",
+    "titre": "Quelles pièces présenter au notaire ?",
+    "texte": "Pour un document britannique concernant votre couple, faites préciser la forme de la copie et de la traduction attendues."
+  },
+  {
+    "article": "/conseils-vendeurs/copropriete-charges-vente-acheteur-britannique/",
+    "cible": "/conseils-vendeurs/copropriete-suivre-chantier-trois-ans-pv/",
+    "libelle": "Retracer les étapes des travaux",
+    "titre": "Le chantier a-t-il déjà commencé ?",
+    "texte": "Relisez les procès-verbaux d’assemblée dans l’ordre pour relier chaque appel de fonds au projet qui l’a motivé."
+  },
+  {
+    "article": "/conseils-vendeurs/dpe-francais-verifier-document-annonce-ademe/",
+    "cible": "/conseils-vendeurs/home-report-ecossais-dossier-vente-francais/",
+    "libelle": "Explorer le dossier de diagnostics",
+    "titre": "Quelles autres pièces demander ?",
+    "texte": "Replacez le diagnostic énergétique dans le dossier reçu du vendeur français avant de préparer une visite."
+  },
+  {
+    "article": "/conseils-vendeurs/emprunt-maison-royaume-uni-achat-bourgogne/",
+    "cible": "/conseils-vendeurs/change-livres-euros-protection-fonds/",
+    "libelle": "Vérifier le prestataire de change",
+    "titre": "Combien restera-t-il en euros ?",
+    "texte": "Avant de transférer les fonds issus de votre emprunt, examinez aussi les frais et les garanties du prestataire de change."
+  },
+  {
+    "article": "/conseils-vendeurs/fosse-assainissement-bourgogne-acheteur-anglais/",
+    "cible": "/conseils-vendeurs/avant-offre-cadrer-inspection-technique-distance/",
+    "libelle": "Préparer l’inspection sur place",
+    "titre": "Des travaux d’assainissement à éclaircir ?",
+    "texte": "À partir du rapport reçu, précisez les questions à poser au professionnel avant d’organiser une intervention sur place."
+  },
+  {
+    "article": "/conseils-vendeurs/freehold-leasehold-copropriete-traduction-droits/",
+    "cible": "/conseils-vendeurs/maison-copropriete-quels-espaces-achetez-vous/",
+    "libelle": "Vérifier les droits sur les extérieurs",
+    "titre": "Que comprend vraiment votre lot ?",
+    "texte": "Prenez le cas d’un jardin ou d’une cour pour comparer ce que vous voyez et les droits indiqués dans les documents."
+  },
+  {
+    "article": "/conseils-vendeurs/home-report-ecossais-dossier-vente-francais/",
+    "cible": "/conseils-vendeurs/diagnostic-electrique-anomalies-contre-visite/",
+    "libelle": "Préparer la contre-visite",
+    "titre": "Le diagnostic électrique signale une anomalie ?",
+    "texte": "Repérez la pièce concernée et préparez vos questions avant de revoir le logement."
+  },
+  {
+    "article": "/conseils-vendeurs/maison-bourgogne-vacances-scolaires-britanniques/",
+    "cible": "/biens-a-vendre-dijon/?type=Maison",
+    "libelle": "Voir les maisons à vendre",
+    "titre": "Où passerez-vous les vacances scolaires ?",
+    "texte": "Comparez les maisons en tenant compte des trajets et des services dont votre famille aura besoin aux dates prévues."
+  },
+  {
+    "article": "/conseils-vendeurs/maison-pres-vignes-calendrier-travaux-questions/",
+    "cible": "/biens-a-vendre-dijon/?type=Maison",
+    "libelle": "Voir les maisons à vendre",
+    "titre": "Une maison au bord des vignes ?",
+    "texte": "Repérez les maisons qui vous intéressent et demandez quelles parcelles les entourent avant de fixer une visite."
+  },
+  {
+    "article": "/conseils-vendeurs/pieces-britanniques-apostille-copie-traduction/",
+    "cible": "/conseils-vendeurs/solicitor-notaire-definir-mission-conseil/",
+    "libelle": "Distinguer les deux missions",
+    "titre": "À qui faire relire une pièce britannique ?",
+    "texte": "Avant de commander une traduction, précisez avec le notaire et le solicitor ce que chacun doit vérifier."
+  },
+  {
+    "article": "/conseils-vendeurs/right-of-way-servitude-passage-achat-bourgogne/",
+    "cible": "/conseils-vendeurs/terrain-acces-passage-titre-vente/",
+    "libelle": "Examiner l’accès au terrain",
+    "titre": "Une voiture passera-t-elle jusqu’à la maison ?",
+    "texte": "Testez le trajet prévu, plan en main, en repérant les contraintes d’accès au terrain."
+  },
+  {
+    "article": "/conseils-vendeurs/solicitor-notaire-definir-mission-conseil/",
+    "cible": "/conseils-vendeurs/title-plan-anglais-cadastre-bornage-bourgogne/",
+    "libelle": "Comparer le titre et le plan",
+    "titre": "Qui vérifiera les limites du jardin ?",
+    "texte": "Prenez un cas concret pour préparer vos questions sur le titre, le plan cadastral et les limites observées sur place."
+  },
+  {
+    "article": "/conseils-vendeurs/title-plan-anglais-cadastre-bornage-bourgogne/",
+    "cible": "/conseils-vendeurs/mur-mitoyen-travaux-documents-avant-achat/",
+    "libelle": "Examiner le dossier du mur",
+    "titre": "Un mur suit la limite du terrain ?",
+    "texte": "Retrouvez les titres, les accords et les travaux en cours avant de discuter d’une réparation avec le voisin."
+  },
+  {
+    "article": "/conseils-vendeurs/vente-angleterre-achat-france-engagement/",
+    "cible": "/conseils-vendeurs/pieces-britanniques-apostille-copie-traduction/",
+    "libelle": "Préparer les pièces britanniques",
+    "titre": "Le dossier sera-t-il prêt à temps ?",
+    "texte": "Listez les documents britanniques à faire certifier ou traduire avant de retenir une date pour la signature en France."
+  },
+  {
+    "article": "/conseils-vendeurs/avant-offre-cadrer-inspection-technique-distance/",
+    "cible": "/conseils-vendeurs/travaux-distance-devis-resultat-facture/",
+    "libelle": "Suivre les travaux à distance",
+    "titre": "L’inspection débouche sur des travaux ?",
+    "texte": "Du devis aux photos du résultat, suivez à distance ce que le professionnel a prévu puis réalisé."
+  },
+  {
+    "article": "/conseils-vendeurs/beaune-sans-voiture-tester-semaine-ordinaire/",
+    "cible": "/conseils-vendeurs/etats-unis-deux-journees-visites-beaune/",
+    "libelle": "Organiser les visites à Beaune",
+    "titre": "Deux journées pour comparer les trajets",
+    "texte": "Regroupez les rendez-vous par secteur et gardez un créneau pour refaire à pied le parcours qui compte le plus."
+  },
+  {
+    "article": "/conseils-vendeurs/bien-france-preparer-rendez-vous-fiscal-americain/",
+    "cible": "/conseils-vendeurs/us-person-preparer-ouverture-compte-france/",
+    "libelle": "Préparer l’ouverture du compte",
+    "titre": "Un compte en France pour la maison ?",
+    "texte": "Préparez vos questions sur les pièces à fournir à la banque française et le moyen de les transmettre."
+  },
+  {
+    "article": "/conseils-vendeurs/budget-immobilier-dollars-euros-date/",
+    "cible": "/simulateur-pret-immobilier-dijon/",
+    "libelle": "Simuler les mensualités",
+    "titre": "Quel montant emprunter en euros ?",
+    "texte": "Comparez les mensualités de plusieurs scénarios en partant du montant qu’il reste à financer après le change."
+  },
+  {
+    "article": "/conseils-vendeurs/copropriete-suivre-chantier-trois-ans-pv/",
+    "cible": "/conseils-vendeurs/belgique-comparer-deux-exercices-charges-copropriete/",
+    "libelle": "Comparer deux années de charges",
+    "titre": "Le chantier explique-t-il la hausse ?",
+    "texte": "Comparez les relevés de charges de deux exercices pour distinguer les dépenses courantes du coût des travaux."
+  },
+  {
+    "article": "/conseils-vendeurs/escrow-americain-notaire-francais-interlocuteurs/",
+    "cible": "/conseils-vendeurs/title-insurance-verifications-achat-france/",
+    "libelle": "Préparer les questions sur le titre",
+    "titre": "Quelles vérifications demander au notaire ?",
+    "texte": "Si vous connaissez la « title insurance » américaine, préparez des questions précises sur les vérifications faites en France."
+  },
+  {
+    "article": "/conseils-vendeurs/etats-unis-deux-journees-visites-beaune/",
+    "cible": "/prix-immobilier-beaune/",
+    "libelle": "Voir les prix de vente à Beaune",
+    "titre": "Quels prix retenir avant les visites ?",
+    "texte": "Comparez les prix demandés aux ventes enregistrées à Beaune pour des maisons ou des appartements."
+  },
+  {
+    "article": "/conseils-vendeurs/etudiant-dijon-acheter-logement-adapte/",
+    "cible": "/biens-a-vendre-dijon/?type=Appartement&commune=Dijon",
+    "libelle": "Voir les appartements à Dijon",
+    "titre": "Quels appartements visiter à Dijon ?",
+    "texte": "Choisissez les annonces à examiner en fonction du trajet vers les cours et des horaires de l’étudiant."
+  },
+  {
+    "article": "/conseils-vendeurs/independant-etats-unis-dossier-acquisition/",
+    "cible": "/simulateur-pret-immobilier-dijon/",
+    "libelle": "Simuler une mensualité",
+    "titre": "Quel remboursement prévoir en euros ?",
+    "texte": "Testez une mensualité à partir du montant envisagé. L’examen des revenus de votre activité reste du ressort de la banque."
+  },
+  {
+    "article": "/conseils-vendeurs/internet-verifier-adresse-maison-commune/",
+    "cible": "/biens-a-vendre-dijon/?type=Maison",
+    "libelle": "Voir les maisons à vendre",
+    "titre": "Quelles maisons retenir pour une visite ?",
+    "texte": "Sélectionnez les biens qui vous intéressent et demandez les précisions nécessaires pour tester la connexion sur place."
+  },
+  {
+    "article": "/conseils-vendeurs/maison-copropriete-quels-espaces-achetez-vous/",
+    "cible": "/conseils-vendeurs/chevigny-saint-sauveur-rez-de-jardin-copropriete/",
+    "libelle": "Examiner le cas du rez-de-jardin",
+    "titre": "Un jardin derrière la baie vitrée",
+    "texte": "À Chevigny-Saint-Sauveur, l’exemple d’un rez-de-jardin aide à distinguer le jardin privatif du parc voisin."
+  },
+  {
+    "article": "/conseils-vendeurs/maison-historique-listed-inventorie-inscrit-classe/",
+    "cible": "/conseils-vendeurs/chateau-inscrit-classe-premiere-reunion-travaux/",
+    "libelle": "Préparer la réunion de travaux",
+    "titre": "Des travaux dans un château protégé ?",
+    "texte": "Localisez l’intervention envisagée et réunissez les pièces utiles à une première réunion sur un édifice inscrit ou classé."
+  },
+  {
+    "article": "/conseils-vendeurs/premiere-arrivee-bourgogne-remise-cles/",
+    "cible": "/conseils-vendeurs/maison-connectee-remise-acces-apres-achat/",
+    "libelle": "Reprendre les accès numériques",
+    "titre": "Qui commande encore le portail ?",
+    "texte": "Après les clés, faites le point sur les comptes et les accès du chauffage, du portail et des autres équipements connectés."
+  },
+  {
+    "article": "/conseils-vendeurs/procuration-achat-comprendre-pouvoirs-donnes/",
+    "cible": "/conseils-vendeurs/acheteur-americain-traduction-avant-signature/",
+    "libelle": "Vérifier la traduction avant de signer",
+    "titre": "La traduction correspond-elle à la procuration ?",
+    "texte": "Identifiez la version finale du document et les passages à faire relire avant la signature depuis les États-Unis."
+  },
+  {
+    "article": "/conseils-vendeurs/salarie-etats-unis-justificatifs-banque-francaise/",
+    "cible": "/simulateur-pret-immobilier-dijon/",
+    "libelle": "Ouvrir le simulateur de prêt",
+    "titre": "Que représenterait la mensualité ?",
+    "texte": "Comparez plusieurs montants de prêt en euros. La banque précisera comment elle retient les revenus en dollars."
+  },
+  {
+    "article": "/conseils-vendeurs/teletravailler-bourgogne-employeur-americain/",
+    "cible": "/conseils-vendeurs/internet-verifier-adresse-maison-commune/",
+    "libelle": "Vérifier la connexion du logement",
+    "titre": "La connexion suivra-t-elle à la maison ?",
+    "texte": "Vérifiez l’offre disponible à l’adresse du logement, puis la qualité de la connexion dans la pièce où vous travaillerez."
+  },
+  {
+    "article": "/conseils-vendeurs/title-insurance-verifications-achat-france/",
+    "cible": "/conseils-vendeurs/title-plan-anglais-cadastre-bornage-bourgogne/",
+    "libelle": "Comparer le titre et le plan",
+    "titre": "Les limites du terrain sont-elles claires ?",
+    "texte": "À partir du titre, du plan et des éventuels documents de bornage, relevez les écarts à soumettre au notaire."
+  },
+  {
+    "article": "/conseils-vendeurs/vente-americaine-origine-fonds-notaire/",
+    "cible": "/conseils-vendeurs/budget-immobilier-dollars-euros-date/",
+    "libelle": "Reprendre le budget en euros",
+    "titre": "Quelle part du prix reste à financer ?",
+    "texte": "Rapprochez le montant effectivement reçu du prix en euros, des frais de l’achat et de la réserve à conserver."
+  },
+  {
+    "article": "/conseils-vendeurs/vente-etats-unis-achat-bourgogne-deux-calendriers/",
+    "cible": "/conseils-vendeurs/vente-americaine-origine-fonds-notaire/",
+    "libelle": "Justifier l’origine des fonds",
+    "titre": "Combien restera-t-il après la vente ?",
+    "texte": "Retrouvez la somme disponible sur le décompte final américain, puis suivez-la jusqu’au relevé de votre compte."
+  }
+]

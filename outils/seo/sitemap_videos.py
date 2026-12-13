@@ -1,6 +1,10 @@
 """Sitemap vidéo des pages de lecture. Les articles et annonces restent dans le sitemap du site."""
 import glob, html, json, os, re
 from urllib.parse import urlsplit
+if __package__:
+    from .dates_films import ajuster
+else:
+    from dates_films import ajuster
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SITE = 'https://shawez-immo.com'
@@ -58,6 +62,7 @@ def construire():
             if v['contentUrl'] in vus:
                 continue
             vus.add(v['contentUrl'])
+            ajuster(v)
             d = secondes(v.get('duration'))
             items.append('    <video:video>\n      <video:thumbnail_loc>%s</video:thumbnail_loc>\n      <video:title>%s</video:title>\n'
                          '      <video:description>%s</video:description>\n      <video:content_loc>%s</video:content_loc>\n%s%s    </video:video>'

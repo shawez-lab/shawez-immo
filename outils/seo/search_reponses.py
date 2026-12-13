@@ -206,7 +206,10 @@ def questions(s, chemin, root):
                   ('Quels documents préparer ?', 'Préparez le bail commercial, les comptes, l’inventaire et les informations sur l’activité déjà disponibles. Le dossier précis est vérifié avec vous avant sa présentation aux repreneurs.'),
                   ('Combien coûtent vos honoraires pour un fonds ?', 'Les conditions d’honoraires de la cession sont à préciser avant tout engagement. Le barème résidentiel du site ne permet pas de conclure au tarif applicable à votre fonds.')]
     elif chemin == '/conseils-vendeurs/choisir-agent-immobilier-dijon/':
-        ajouts = [('Comment choisir son agent immobilier à Dijon ?', reponses(root)[chemin][0][1])]
+        ajouts = [('Comment choisir son agent immobilier à Dijon ?',
+                   'Demandez à chaque agent de vous expliquer son prix à partir de ventes signées dans votre quartier. Pour un appartement du centre de Dijon, comparez par exemple l’étage, la présence d’un ascenseur et les travaux de copropriété. Demandez ensuite à voir une annonce complète et un exemple de compte rendu de visite.'),
+                  ('Quelles questions poser à un agent immobilier avant de signer un mandat à Dijon ?',
+                   'Qui sera présent aux visites ? Comment les offres vous seront-elles transmises ? Demandez aussi le statut de votre interlocuteur, les références de la carte professionnelle de son agence et le détail des prestations comprises dans les honoraires.')]
     if not ajouts:
         return s
     for q, a in ajouts:

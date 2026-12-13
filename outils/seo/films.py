@@ -5,8 +5,10 @@ import re
 from html import escape
 from urllib.parse import urlsplit
 if __package__:
+    from .dates_films import ajuster
     from .sitemap_videos import videos, secondes, miniature
 else:
+    from dates_films import ajuster
     from sitemap_videos import videos, secondes, miniature
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -60,8 +62,9 @@ def page(modele,slug,ref,player,v):
         if not (0 <= cues[0][0] and all(a[0] < b[0] for a,b in zip(cues,cues[1:])) and cues[-1][0] < duree):
             raise ValueError(f'Repères incohérents pour la visite {ref}')
         video['hasPart'] = [
-            {'@type':'Clip', 'name':label, 'startOffset':t, 'url':f'{url}?t={t}#visite-film'}
-            for t,label in cues
+            {'@type':'Clip', 'name':label, 'startOffset':t,
+             'endOffset':cues[i+1][0] if i+1<len(cues) else duree, 'url':f'{url}?t={t}#visite-film'}
+            for i,(t,label) in enumerate(cues)
         ]
     s = modele
     s = s.replace('/videos/longere-en-pierre',chemin.rstrip('/'))
@@ -81,6 +84,7 @@ def page(modele,slug,ref,player,v):
         note='Film sans bande-son.' if audio['type']=='muet' else 'Bande musicale sans commentaire de visite.'
         legende='<p class="sa-muet">'+note+' Les repères décrivent les images.</p>'
     video['publisher']={'@id': SITE+'/#gravelin'}
+    ajuster(video)
     ld = json.dumps({'@context':'https://schema.org','@graph':site+[doc,fil,video]},ensure_ascii=False).replace('</','<\\/')
     s = re.sub(r'(<script type="application/ld\+json">).*?(</script>)',lambda m:m[1]+ld+m[2],s,1,re.S)
     w,h = re.search(r'width="(\d+)" height="(\d+)"',player).groups()

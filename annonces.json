@@ -39,7 +39,7 @@
    "ges_kg_co2_m2_an": 6,
    "honoraires_texte": null,
    "id": "454",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [
     "Exclusivité",
@@ -92,7 +92,6 @@
     "copropriete_quote_part": "300 €",
     "cp": "21000",
     "format_chauffage": "Individuel",
-    "honoraires_vendeur": "",
     "mode_chauffage": "Electrique",
     "nbetage": "3",
     "nbpiecees": "1",
@@ -113,9 +112,9 @@
    "first_seen": "2026-09-28",
    "ges": null,
    "ges_kg_co2_m2_an": null,
-   "honoraires_texte": null,
+   "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "498",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [
     "Sous-compromis"
@@ -149,7 +148,6 @@
     "copropriete_plan_sauvegarde": "NON",
     "cp": "21000",
     "format_chauffage": "Individuel",
-    "honoraires_vendeur": "",
     "mode_chauffage": "Gaz",
     "nb_garage": "1",
     "nbchambres": "3",
@@ -175,9 +173,9 @@
    "first_seen": "2026-09-28",
    "ges": "D",
    "ges_kg_co2_m2_an": 49,
-   "honoraires_texte": null,
+   "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "512",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [
     "Sous-offre"
@@ -247,7 +245,7 @@
    "ges_kg_co2_m2_an": null,
    "honoraires_texte": null,
    "id": "528",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [
     "Nouveauté"
@@ -564,7 +562,7 @@
    "ges_kg_co2_m2_an": null,
    "honoraires_texte": null,
    "id": "563",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [
     "Coup de coeur"
@@ -613,7 +611,6 @@
     "cp": "21000",
     "cuisine": "Kitchenette",
     "format_chauffage": "AUTRE",
-    "honoraires_vendeur": "",
     "mode_chauffage": "Electrique",
     "nbetage": "5",
     "nbpiecees": "1",
@@ -634,9 +631,9 @@
    "first_seen": "2026-09-28",
    "ges": "B",
    "ges_kg_co2_m2_an": null,
-   "honoraires_texte": null,
+   "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "579",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [],
    "photos": {
@@ -673,7 +670,6 @@
    "caracteristiques": {
     "copropriete": "NON",
     "cp": "21910",
-    "honoraires_vendeur": "",
     "prix_vente": "160 000 €",
     "surfterrn": "815 m²",
     "terrain_constructible": "OUI",
@@ -691,9 +687,9 @@
    "first_seen": "2026-09-28",
    "ges": null,
    "ges_kg_co2_m2_an": null,
-   "honoraires_texte": null,
+   "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "590",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [],
    "photos": {
@@ -752,7 +748,7 @@
    "ges_kg_co2_m2_an": null,
    "honoraires_texte": null,
    "id": "602",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [
     "Coup de coeur"
@@ -826,7 +822,7 @@
    "ges_kg_co2_m2_an": 1,
    "honoraires_texte": null,
    "id": "607",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [
     "Exclusivité",
@@ -884,7 +880,6 @@
     "cp": "21000",
     "cuisine": "Américaine",
     "format_chauffage": "Individuel",
-    "honoraires_vendeur": "",
     "mode_chauffage": "Gaz",
     "nbchambres": "1",
     "nbpiecees": "2",
@@ -907,9 +902,9 @@
    "first_seen": "2026-09-28",
    "ges": "D",
    "ges_kg_co2_m2_an": 46,
-   "honoraires_texte": null,
+   "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "620",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [],
    "photos": {
@@ -1021,7 +1016,6 @@
     "copropriete_quote_part": "968 €",
     "cp": "21000",
     "format_chauffage": "Individuel",
-    "honoraires_vendeur": "",
     "mode_chauffage": "Electrique",
     "nbchambres": "2",
     "nbetage": "2",
@@ -1039,6 +1033,7 @@
    "dpe": null,
    "energie": null,
    "first_seen": "2026-09-28",
+   "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "646",
    "last_seen": "2026-09-29",
    "lien_complet": false,
@@ -1151,7 +1146,6 @@
     "copropriete_nb_lot": "19",
     "copropriete_quote_part": "3 527 €",
     "cp": "21000",
-    "honoraires_vendeur": "",
     "nb_garage": "1",
     "nbchambres": "3",
     "nbpiecees": "4",
@@ -1168,6 +1162,7 @@
    "dpe": null,
    "energie": "entre 1 170 € et 1 630 €",
    "first_seen": "2026-09-28",
+   "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "648",
    "last_seen": "2026-09-29",
    "lien_complet": false,
@@ -1292,7 +1287,7 @@
    "ges_kg_co2_m2_an": 7,
    "honoraires_texte": null,
    "id": "666",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [
     "Exclusivité",
@@ -1361,7 +1356,7 @@
    "ges_kg_co2_m2_an": 7,
    "honoraires_texte": null,
    "id": "668",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [
     "Exclusivité"
@@ -1432,7 +1427,7 @@
    "ges_kg_co2_m2_an": 7,
    "honoraires_texte": null,
    "id": "670",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [
     "Sous-offre",
@@ -1473,7 +1468,6 @@
     "copropriete_quote_part": "720 €",
     "cp": "21000",
     "format_chauffage": "Individuel",
-    "honoraires_vendeur": "",
     "mode_chauffage": "Electrique",
     "nbchambres": "1",
     "nbpiecees": "2",
@@ -1490,6 +1484,7 @@
    "dpe": null,
    "energie": "entre 1 060 € et 1 480 €",
    "first_seen": "2026-09-28",
+   "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "661",
    "last_seen": "2026-09-29",
    "lien_complet": false,
@@ -1528,7 +1523,6 @@
     "copropriete_quote_part": "720 €",
     "cp": "21000",
     "format_chauffage": "Individuel",
-    "honoraires_vendeur": "",
     "mode_chauffage": "Gaz",
     "nbchambres": "1",
     "nbetage": "1",
@@ -1545,6 +1539,7 @@
    "dpe": null,
    "energie": "entre 1 250 € et 1 730 €",
    "first_seen": "2026-09-28",
+   "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "665",
    "last_seen": "2026-09-29",
    "lien_complet": false,
@@ -1581,7 +1576,6 @@
     "cp": "21800",
     "cuisine": "Séparée",
     "format_chauffage": "Individuel",
-    "honoraires_vendeur": "",
     "mode_chauffage": "Fioul",
     "nb_garage": "1",
     "nbchambres": "3",
@@ -1608,9 +1602,9 @@
    "first_seen": "2026-11-06",
    "ges": "E",
    "ges_kg_co2_m2_an": null,
-   "honoraires_texte": null,
+   "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "672",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [
     "Prix en baisse"
@@ -1672,7 +1666,6 @@
     "copropriete_lot": "11",
     "copropriete_nb_lot": "46",
     "cp": "21000",
-    "honoraires_vendeur": "",
     "nbetage": "1",
     "nbpiecees": "1",
     "prix_vente": "85 000 €",
@@ -1686,6 +1679,7 @@
    "dpe": null,
    "energie": null,
    "first_seen": "2026-09-28",
+   "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "675",
    "last_seen": "2026-09-29",
    "lien_complet": false,
@@ -1742,7 +1736,7 @@
    "ges_kg_co2_m2_an": null,
    "honoraires_texte": null,
    "id": "693",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [
     "Accord",
@@ -1817,7 +1811,7 @@
    "ges_kg_co2_m2_an": 12,
    "honoraires_texte": null,
    "id": "659",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [
     "Exclusivité"
@@ -1883,7 +1877,7 @@
    "ges_kg_co2_m2_an": null,
    "honoraires_texte": null,
    "id": "687",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [
     "Exclusivité",
@@ -2040,7 +2034,6 @@
     "copropriete_quote_part": "673 €",
     "cp": "21000",
     "format_chauffage": "Individuel",
-    "honoraires_vendeur": "",
     "mode_chauffage": "Electrique",
     "nbchambres": "1",
     "nbetage": "2",
@@ -2059,6 +2052,7 @@
    "dpe": null,
    "energie": "entre 706 € et 956 €",
    "first_seen": "2026-09-28",
+   "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "695",
    "last_seen": "2026-09-29",
    "lien_complet": false,
@@ -2100,7 +2094,6 @@
     "copropriete": "NON",
     "cp": "21000",
     "format_chauffage": "Individuel",
-    "honoraires_vendeur": "",
     "mode_chauffage": "Gaz",
     "nb_garage": "1",
     "nb_parking": "3",
@@ -2121,6 +2114,7 @@
    "dpe": null,
    "energie": "entre 1 640 € et 2 290 €",
    "first_seen": "2026-09-28",
+   "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "702",
    "last_seen": "2026-10-15",
    "lien_complet": false,
@@ -2205,7 +2199,7 @@
    "commune": "Bragny-sur-Saône",
    "compo_agence": "3 pièces - 340 m²",
    "cp": "71350",
-   "description_expurgee": "Situé à Bragny-sur-Saône , cet ancien bistro offre un ensemble immobilier atypique aux volumes généreux, représentant une surface totale d’environ 340 m² . Le bien se compose de : Un bâtiment d’habitation réparti sur trois niveaux ; Une ancienne salle de bal Des dépendances et un garage d’environ 96 m² . Grâce à ses importantes surfaces et à son caractère singulier, cet ensemble offre de nombreuses possibilités d’aménagement : grande résidence familiale, chambres d’hôtes, activité événementielle, projet touristique, restauration ou investissement immobilier. Un bien rare, chargé d’histoire, idéal pour les acquéreurs à la recherche d’un vaste ensemble immobilier à réinventer. Contact : Bernard Gogneau 06 07 55 55 87",
+   "description_expurgee": "Situé à Bragny-sur-Saône , cet ancien bistro offre un ensemble immobilier atypique aux volumes généreux, représentant une surface totale d’environ 340 m² . Le bien se compose de : Un bâtiment d’habitation réparti sur trois niveaux ; Une ancienne salle de bal Des dépendances et un garage d’environ 96 m² . Grâce à ses importantes surfaces et à son caractère singulier, cet ensemble offre de nombreuses possibilités d’aménagement : grande résidence familiale, chambres d’hôtes, activité événementielle, projet touristique, restauration ou investissement immobilier. Un bien rare, chargé d’histoire, idéal pour les acquéreurs à la recherche d’un vaste ensemble immobilier à réinventer.",
    "dpe": null,
    "dpe_kwh_m2_an": null,
    "energie": null,
@@ -2305,7 +2299,7 @@
    "commune": "Allerey-sur-Saône",
    "compo_agence": "7 pièces - 206 m²",
    "cp": "71350",
-   "description_expurgee": "Belle propriété avec parc arboré, piscine et dépendance au cœur d’Allerey-sur-Saône Située en plein cœur d'un village Bourguigon à 20 minutes de Beaune, Chalon-sur-Saône et Seurre à Allerey-sur-Saône , cette belle propriété offre un cadre de vie privilégié, de beaux volumes et de nombreuses prestations. Elle se compose d’une vaste maison d’habitation, d’une grange sur deux niveaux avec u n espace de travail aménagé et chauffé disposant d'un espace douche et wc. (plan de travail carrelé, grandes vitres avec stores), le tout implanté sur une parcelle entièrement close et arborée de plus de 5039m². Dès l’entrée de la propriété, vous serez séduit par sa belle allée centrale ouvrant sur un vaste parc paysager. Les extérieurs proposent de nombreux espaces de détente et de convivialité : une piscine semi-enterrée 7m/4m équipée d’une filtration au sel et d’une pompe à chaleur, un espace jardin avec puits, deux agréables terrasses en pierre situées à l’avant et à l’arrière de la maison, ainsi qu’une cour permettant le stationnement de plusieurs véhicules. Possibilités de stationner 2 véhicules dans le hangar. Au rez-de-chaussée, la maison dispose d’une entrée avec rangements, d’une cuisine équipée et aménagée complétée par un espace cellier, d’une salle à manger et d’un séjour lumineux donnant accès à une première terrasse. Ce niveau comprend également deux chambres, une salle de bains et trois WC, dont un avec lave-mains. L’étage est accessible aussi bien par un ascenseur que par un élégant escalier en marbre agrémenté de rampes en fer forgé. Vous y découvrirez une mezzanine offrant de nombreux rangements, une suite parentale avec salle d’eau privative et accès à une seconde terrasse, un vaste espace bureau bénéficiant d’une vue imprenable sur le parc, ainsi qu’une chambre supplémentaire avec placards et un WC indépendant. La propriété dispose également d’une cave voûtée en sous-sol et d’une belle grange sur deux niveaux offrant de nombreuses possibilités d’aménagement ou de stockage. Côté confort, la maison est équipée d’un chauffage au gaz, d’une cheminée à bois, de la climatisation dans le séjour et à l’étage, de menuiseries double vitrage, de volets roulants et d’une VMC. Pour votre sécurité et votre tranquillité, la propriété bénéficie également d’un système d’alarme ainsi que d’un portail et d’un portillon électriques avec digicode. Une propriété rare sur le secteur, idéale pour les amateurs de beaux espaces, de calme et de verdure, tout en bénéficiant de la proximité des commodités du village. Pour tout renseignement complémentaire ou pour organiser une visite, contactez Bernard Gogneau au 06 07 55 55 87.",
+   "description_expurgee": "Belle propriété avec parc arboré, piscine et dépendance au cœur d’Allerey-sur-Saône Située en plein cœur d'un village Bourguigon à 20 minutes de Beaune, Chalon-sur-Saône et Seurre à Allerey-sur-Saône , cette belle propriété offre un cadre de vie privilégié, de beaux volumes et de nombreuses prestations. Elle se compose d’une vaste maison d’habitation, d’une grange sur deux niveaux avec u n espace de travail aménagé et chauffé disposant d'un espace douche et wc. (plan de travail carrelé, grandes vitres avec stores), le tout implanté sur une parcelle entièrement close et arborée de plus de 5039m². Dès l’entrée de la propriété, vous serez séduit par sa belle allée centrale ouvrant sur un vaste parc paysager. Les extérieurs proposent de nombreux espaces de détente et de convivialité : une piscine semi-enterrée 7m/4m équipée d’une filtration au sel et d’une pompe à chaleur, un espace jardin avec puits, deux agréables terrasses en pierre situées à l’avant et à l’arrière de la maison, ainsi qu’une cour permettant le stationnement de plusieurs véhicules. Possibilités de stationner 2 véhicules dans le hangar. Au rez-de-chaussée, la maison dispose d’une entrée avec rangements, d’une cuisine équipée et aménagée complétée par un espace cellier, d’une salle à manger et d’un séjour lumineux donnant accès à une première terrasse. Ce niveau comprend également deux chambres, une salle de bains et trois WC, dont un avec lave-mains. L’étage est accessible aussi bien par un ascenseur que par un élégant escalier en marbre agrémenté de rampes en fer forgé. Vous y découvrirez une mezzanine offrant de nombreux rangements, une suite parentale avec salle d’eau privative et accès à une seconde terrasse, un vaste espace bureau bénéficiant d’une vue imprenable sur le parc, ainsi qu’une chambre supplémentaire avec placards et un WC indépendant. La propriété dispose également d’une cave voûtée en sous-sol et d’une belle grange sur deux niveaux offrant de nombreuses possibilités d’aménagement ou de stockage. Côté confort, la maison est équipée d’un chauffage au gaz, d’une cheminée à bois, de la climatisation dans le séjour et à l’étage, de menuiseries double vitrage, de volets roulants et d’une VMC. Pour votre sécurité et votre tranquillité, la propriété bénéficie également d’un système d’alarme ainsi que d’un portail et d’un portillon électriques avec digicode. Une propriété rare sur le secteur, idéale pour les amateurs de beaux espaces, de calme et de verdure, tout en bénéficiant de la proximité des commodités du village.",
    "dpe": null,
    "dpe_kwh_m2_an": null,
    "energie": null,
@@ -2419,7 +2413,7 @@
    "ges_kg_co2_m2_an": 10,
    "honoraires_texte": null,
    "id": "731",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [
     "Sous-offre",
@@ -2551,7 +2545,6 @@
     "cp": "21000",
     "cuisine": "Américaine",
     "format_chauffage": "Individuel",
-    "honoraires_vendeur": "",
     "mode_chauffage": "Electrique",
     "nbchambres": "1",
     "nbetage": "2",
@@ -2571,6 +2564,7 @@
    "dpe": null,
    "energie": null,
    "first_seen": "2026-09-28",
+   "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "744",
    "last_seen": "2026-09-29",
    "lien_complet": false,
@@ -2631,7 +2625,7 @@
    "ges_kg_co2_m2_an": null,
    "honoraires_texte": null,
    "id": "708",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [
     "Sous-compromis",
@@ -2687,7 +2681,6 @@
     "copropriete_quote_part": "1 275 €",
     "cp": "21000",
     "format_chauffage": "Individuel",
-    "honoraires_vendeur": "",
     "mode_chauffage": "Gaz",
     "nbchambres": "1",
     "nbetage": "1",
@@ -2709,9 +2702,9 @@
    "first_seen": "2026-09-28",
    "ges": "E",
    "ges_kg_co2_m2_an": null,
-   "honoraires_texte": null,
+   "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "718",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [],
    "photos": {
@@ -2752,96 +2745,12 @@
    "type": "Appartement",
    "visite_virtuelle": null
   },
-  "508": {
-   "caracteristiques": {
-    "balcon": "OUI",
-    "cave": "OUI",
-    "copropriete": "OUI",
-    "copropriete_lot": "100",
-    "copropriete_nb_lot": "201",
-    "cp": "21300",
-    "cuisine": "Séparée",
-    "exposition": "Nord-Sud",
-    "format_chauffage": "TRAD_FORMAT_CHAUFF_URBAIN",
-    "mode_chauffage": "Autre",
-    "nbchambres": "4",
-    "nbetage": "9",
-    "nbniveaux": "1",
-    "nbpiecees": "5",
-    "nbsdb": "1",
-    "prix_honoraires_inclus": "90 000 €",
-    "surf_carrez": "106,02 m²",
-    "terrasse": "NON",
-    "type_chauffage": "Radiateur"
-   },
-   "chemin": "/vente/86-chenove/appartement/t5/745-bien/",
-   "commune": "Chenôve",
-   "compo_agence": "5 pièces - 106 m²",
-   "cp": "21300",
-   "description_expurgee": "À découvrir sur la commune de Chenôve ([adresse retirée]) , ce grand appartement traversant (Nord-Sud) de 5 pièces offrant une surface habitable de 106,02 m² (Loi Carrez) . Situé au 9ème étage avec ascenseur , il bénéficie d'une vue dégagée et sans vis-à-vis sur les environs (comme en témoignent les photos). L'appartement se compose de : Une entrée desservant un séjour lumineux de 18,45 m² . Une cuisine séparée de 8,72 m² . Un espace nuit comprenant 4 chambres spacieuses (allant de 9,84 m² à 14,17 m²) . Une salle de bain de 6,39 m² et un WC indépendant . De nombreux espaces de rangement et dégagements . Les extérieurs et annexes : Vous profiterez également d'une loggia (4,55 m²) et de deux balcons permettant de profiter pleinement de la vue dégagée. Une cave (lot 45) vient compléter ce bien . Informations techniques : Chauffage collectif relié au réseau de chaleur urbain . Menuiseries en double vitrage majoritairement . Travaux à prévoir : L'appartement nécessite des travaux de rénovation (rafraîchissement global, remise aux normes, revêtements) pour révéler tout son potentiel (visible sur photos). Logement à consommation énergétique excessive : classe F (Mention obligatoire à inclure). Montant estimé des dépenses annuelles d'énergie pour un usage standard : entre 2690 € et 3680 € . Idéal pour une grande famille ou un projet d'investissement locatif (colocation) après rénovation. À visiter sans tarder ! 2.16.1.2",
-   "dpe": null,
-   "energie": "entre 2 690 € et 3 680 €",
-   "first_seen": "2026-09-28",
-   "ges": null,
-   "honoraires_texte": null,
-   "id": "745",
-   "last_seen": "2026-10-26",
-   "lien_complet": false,
-   "mentions_agence": [],
-   "photos": {
-    "fichiers": [
-     "1.jpg",
-     "2.jpg",
-     "3.jpg",
-     "4.jpg",
-     "5.jpg",
-     "6.jpg",
-     "7.jpg",
-     "8.jpg",
-     "9.jpg",
-     "10.jpg",
-     "11.jpg",
-     "12.jpg",
-     "13.jpg",
-     "14.jpg",
-     "15.jpg",
-     "16.jpg"
-    ],
-    "sources": {
-     "1/d46b64fc6620545d9ac11d1f6ae587c5/photo_1417f94cdccf3b24319f90af207e6bc0.jpg": "8.jpg",
-     "1/d46b64fc6620545d9ac11d1f6ae587c5/photo_1654d2ef5df17a639eea8daa184a19fe.jpg": "5.jpg",
-     "1/d46b64fc6620545d9ac11d1f6ae587c5/photo_29f8bd0a8a87284648d5126453b1aac2.jpg": "15.jpg",
-     "1/d46b64fc6620545d9ac11d1f6ae587c5/photo_3458af6d5da0a31ab9d57ddf036751bb.jpg": "14.jpg",
-     "1/d46b64fc6620545d9ac11d1f6ae587c5/photo_4140780a3989a864b463285e72364987.jpg": "16.jpg",
-     "1/d46b64fc6620545d9ac11d1f6ae587c5/photo_42dc2589f264e6356d493b720404a398.jpg": "2.jpg",
-     "1/d46b64fc6620545d9ac11d1f6ae587c5/photo_61fb39255f3b7dc76a898f7b8b9d7c12.jpg": "7.jpg",
-     "1/d46b64fc6620545d9ac11d1f6ae587c5/photo_88bea57031d3dc81d469164927a79384.jpg": "6.jpg",
-     "1/d46b64fc6620545d9ac11d1f6ae587c5/photo_8992c57157bb3119f5ec0d69652b9365.jpg": "10.jpg",
-     "1/d46b64fc6620545d9ac11d1f6ae587c5/photo_9be3e9e973ceb5aae67b9d485aa38757.jpg": "1.jpg",
-     "1/d46b64fc6620545d9ac11d1f6ae587c5/photo_a0bd671f056f0567f819203eccfca33a.jpg": "11.jpg",
-     "1/d46b64fc6620545d9ac11d1f6ae587c5/photo_a4c621571d2de81c5f054d5b99882b4c.jpg": "4.jpg",
-     "1/d46b64fc6620545d9ac11d1f6ae587c5/photo_b914a991582bfe1b4e95923a950b22ca.jpg": "13.jpg",
-     "1/d46b64fc6620545d9ac11d1f6ae587c5/photo_c77fa021a192a7298072eb3679bd2e54.jpg": "12.jpg",
-     "1/d46b64fc6620545d9ac11d1f6ae587c5/photo_cff977899bbd5f6787583609ae42cec2.jpg": "9.jpg",
-     "1/d46b64fc6620545d9ac11d1f6ae587c5/photo_f8cb7c80acd0fc0f6c23f741ee0a0a1d.jpg": "3.jpg"
-    }
-   },
-   "pieces": 5,
-   "prix": 90000.0,
-   "ref": "508",
-   "status": "retirée",
-   "status_changed": "2026-10-27",
-   "surface": 106.0,
-   "type": "Appartement",
-   "visite_virtuelle": null
-  },
   "509": {
    "caracteristiques": {
     "copropriete": "NON",
     "cp": "21160",
     "cuisine": "Américaine",
     "format_chauffage": "Individuel",
-    "honoraires_vendeur": "",
     "mode_chauffage": "Pompe à chaleur",
     "nb_parking": "1",
     "nbchambres": "3",
@@ -2865,9 +2774,9 @@
    "first_seen": "2026-09-28",
    "ges": "A",
    "ges_kg_co2_m2_an": 5,
-   "honoraires_texte": null,
+   "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "751",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [
     "Coup de coeur"
@@ -2984,7 +2893,7 @@
    "ges_kg_co2_m2_an": 7,
    "honoraires_texte": null,
    "id": "763",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [
     "Accord"
@@ -3165,7 +3074,7 @@
    "ges_kg_co2_m2_an": 6,
    "honoraires_texte": null,
    "id": "754",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [
     "Exclusivité",
@@ -3244,7 +3153,7 @@
    "ges_kg_co2_m2_an": 13,
    "honoraires_texte": null,
    "id": "771",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [
     "Accord",
@@ -3333,7 +3242,7 @@
    "ges_kg_co2_m2_an": 3,
    "honoraires_texte": null,
    "id": "765",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [
     "Coup de coeur"
@@ -3392,7 +3301,6 @@
     "cuisine": "Séparée",
     "exposition": "Est-Ouest",
     "format_chauffage": "Individuel",
-    "honoraires_vendeur": "",
     "interphone": "OUI",
     "mode_chauffage": "Pompe à chaleur",
     "nb_garage": "1",
@@ -3415,15 +3323,16 @@
    "compo_agence": "9 pièces - 149 m²",
    "cp": "21800",
    "description_expurgee": "Maison d'habitation édifiée en 2018 (norme RT 2012) sur une parcelle de 429 m², dans un lotissement calme aux portes de Dijon . Composée au rez-de-chaussée d'une entrée, un séjour de 34 m², une cuisine dinatoire équipée avec arrière cuisine, une chambre, une salle d'eau avec douche et WC, un coin dressing, le tout donnant sur une terrasse carrelée et ombragée de 36 m² . À l'étage, 4 chambres avec placards, dont une suite parentale avec immense dressing et coin doucge, WC séparés, salle de bains avec baignoire et douche . Garage de 23 m² carrelé et chauffé communiquant avec la maison, ainsi qu'une place de stationnement extérieure . Construction récente sans travaux à prévoir, garantie décennale en cours 2.16.1.2",
+   "diagnostic_note": "Valeurs relevées sur l’étiquette énergie publiée par GRAVELIN IMMO, vérifiée le 13 décembre 2026.",
    "dpe": "A",
-   "dpe_kwh_m2_an": null,
+   "dpe_kwh_m2_an": 41,
    "energie": "entre 710 € et 1 010 €",
    "first_seen": "2026-10-23",
    "ges": "A",
    "ges_kg_co2_m2_an": 1,
-   "honoraires_texte": null,
+   "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "774",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [
     "Exclusivité",
@@ -3525,7 +3434,7 @@
    "ges_kg_co2_m2_an": 49,
    "honoraires_texte": null,
    "id": "773",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [
     "Coup de coeur"
@@ -3633,7 +3542,7 @@
    "ges_kg_co2_m2_an": 13,
    "honoraires_texte": null,
    "id": "776",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [
     "Accord",
@@ -3727,7 +3636,7 @@
    "ges_kg_co2_m2_an": null,
    "honoraires_texte": null,
    "id": "782",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [
     "Nouveauté"
@@ -3806,7 +3715,7 @@
    "ges_kg_co2_m2_an": null,
    "honoraires_texte": null,
    "id": "778",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [],
    "photos": {
@@ -3869,7 +3778,7 @@
    "commune": "Dijon",
    "compo_agence": "4 pièces - 73,66 m²",
    "cp": "21000",
-   "description_expurgee": "Proximité WILSON Entièrement rénové en 2024 , ce bel appartement au 2eme et dernier étage d’un petit immeuble saura vous séduire. Les atouts du bien : Entrée avec placard Salon/séjour traversant , EST/OUEST baigné de lumière 2 grandes chambres + 1 bureau Cuisine indépendante Salle d'eau optimisée + WC séparés Placards intégrés pour un max de rangement Jardin collectif au calme, rare en ville. Cave. Chaudière gaz de 2015 – Double vitrage récent Copropriété de 5 lots seulement – Faibles charges (syndic bénévole) Dernier étage = tranquillité garantie Infos & visites : 06 19 99 46 33 Bien soumis au statut de la copropriété Risques consultables sur : georisques.gouv.fr 1ere photo : aménagement IA. 2.16.1.2",
+   "description_expurgee": "Proximité WILSON Entièrement rénové en 2024 , ce bel appartement au 2eme et dernier étage d’un petit immeuble saura vous séduire. Les atouts du bien : Entrée avec placard Salon/séjour traversant , EST/OUEST baigné de lumière 2 grandes chambres + 1 bureau Cuisine indépendante Salle d'eau optimisée + WC séparés Placards intégrés pour un max de rangement Jardin collectif au calme, rare en ville. Cave. Chaudière gaz de 2015 – Double vitrage récent Copropriété de 5 lots seulement – Faibles charges (syndic bénévole) Dernier étage = tranquillité garantie Bien soumis au statut de la copropriété Risques consultables sur : georisques.gouv.fr 1ere photo : aménagement IA. 2.16.1.2",
    "dpe": "E",
    "dpe_kwh_m2_an": 282,
    "energie": "entre 1 370 € et 1 880 €",
@@ -3878,7 +3787,7 @@
    "ges_kg_co2_m2_an": null,
    "honoraires_texte": null,
    "id": "780",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [
     "Exclusivité",
@@ -3923,7 +3832,6 @@
     "cp": "21000",
     "cuisine": "Séparée",
     "format_chauffage": "Individuel",
-    "honoraires_vendeur": "",
     "mode_chauffage": "Fioul",
     "nb_garage": "1",
     "nbchambres": "4",
@@ -3946,9 +3854,9 @@
    "first_seen": "2026-12-09",
    "ges": "E",
    "ges_kg_co2_m2_an": null,
-   "honoraires_texte": null,
+   "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "796",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [
     "Exclusivité"
@@ -4001,7 +3909,6 @@
   "5430963": {
    "caracteristiques": {
     "cp": "21360",
-    "honoraires_vendeur": "",
     "prix_vente": "70 500 €",
     "surfterrn": "1 500 m²",
     "terrain_constructible": "OUI",
@@ -4021,9 +3928,9 @@
    "first_seen": "2026-09-28",
    "ges": null,
    "ges_kg_co2_m2_an": null,
-   "honoraires_texte": null,
+   "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "71",
-   "last_seen": "2026-12-12",
+   "last_seen": "2026-12-13",
    "lien_complet": false,
    "mentions_agence": [],
    "photos": {
@@ -4131,7 +4038,6 @@
     "cp": "21800",
     "cuisine": "Séparée",
     "format_chauffage": "Individuel",
-    "honoraires_vendeur": "",
     "mode_chauffage": "Fioul",
     "nb_garage": "1",
     "nbchambres": "3",
@@ -4156,7 +4062,7 @@
    "energie": "entre 2 330 € et 3 180 €",
    "first_seen": "2026-09-28",
    "ges": null,
-   "honoraires_texte": null,
+   "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "672",
    "last_seen": "2026-11-06",
    "lien_complet": false,
@@ -4301,7 +4207,7 @@
    "visite_virtuelle": null
   }
  },
- "maj": "2026-12-12",
+ "maj": "2026-12-13",
  "posts": [
   {
    "action": "publier",
@@ -4330,20 +4236,6 @@
    "ref": "509",
    "texte": "Propriété de 5 pièces, 141 m², à Couchey.\n\nPrix : 370 000 €, honoraires inclus.\n\n• Terrasse\n• Place de parking\n• 3 chambres\n\nDépenses annuelles d'énergie estimées entre 850 € et 1 190 € (usage standard).\n\nRéférence 509, GRAVELIN IMMO. Visites et informations : Shawez Ali, 07 67 57 92 28.",
    "titre": "Propriété 5 pièces, 141 m² à Couchey"
-  },
-  {
-   "action": "publier",
-   "cle": "publier",
-   "date": "2026-10-01",
-   "lien": "https://shawez-immo.com/biens/508-appartement-chenove/",
-   "photos": [
-    "https://shawez-immo.com/annonces/508/1.jpg",
-    "https://shawez-immo.com/annonces/508/2.jpg",
-    "https://shawez-immo.com/annonces/508/3.jpg"
-   ],
-   "ref": "508",
-   "texte": "Appartement de 5 pièces, 106 m², à Chenôve.\n\nPrix : 90 000 €, honoraires inclus.\n\n• Balcon\n• Cave\n• 4 chambres\n\nDépenses annuelles d'énergie estimées entre 2 690 € et 3 680 € (usage standard).\n\nRéférence 508, GRAVELIN IMMO. Visites et informations : Shawez Ali, 07 67 57 92 28.",
-   "titre": "Appartement 5 pièces, 106 m² à Chenôve"
   },
   {
    "action": "publier",
@@ -4666,20 +4558,6 @@
    "ref": "527",
    "texte": "Immeuble de 360 m², à Beaune.\n\nPrix : 2 500 000 €, honoraires inclus.\n\n• Terrasse\n• Garage\n• Cave\n\nRéférence 527, GRAVELIN IMMO. Visites et informations : Shawez Ali, 07 67 57 92 28.",
    "titre": "Immeuble 360 m² à Beaune"
-  },
-  {
-   "action": "mettre à jour",
-   "cle": "retiree",
-   "date": "2026-10-27",
-   "lien": "https://shawez-immo.com/biens/508-appartement-chenove/",
-   "photos": [
-    "https://shawez-immo.com/annonces/508/1.jpg",
-    "https://shawez-immo.com/annonces/508/2.jpg",
-    "https://shawez-immo.com/annonces/508/3.jpg"
-   ],
-   "ref": "508",
-   "texte": "N'est plus disponible",
-   "titre": "Appartement 5 pièces, 106 m² à Chenôve"
   },
   {
    "action": "publier",

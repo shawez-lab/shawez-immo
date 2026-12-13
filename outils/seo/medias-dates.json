@@ -1,0 +1,302 @@
+{
+  "/assets/biens/403/visite-decembre.mp4": {
+    "date": "2026-12-13T00:47:48+01:00",
+    "secondes": 10.134,
+    "revision": "6b6359c"
+  },
+  "/assets/biens/415/video.mp4": {
+    "date": "2026-10-18T23:31:38+02:00",
+    "secondes": 40.0,
+    "revision": "649cd4f"
+  },
+  "/assets/biens/438/video-hd.mp4": {
+    "date": "2026-11-06T16:51:49+01:00",
+    "secondes": 30.0,
+    "revision": "6931bba"
+  },
+  "/assets/biens/438/video.mp4": {
+    "date": "2026-10-18T23:31:38+02:00",
+    "secondes": 30.0,
+    "revision": "649cd4f"
+  },
+  "/assets/biens/441/video.mp4": {
+    "date": "2026-10-18T23:31:38+02:00",
+    "secondes": 40.0,
+    "revision": "649cd4f"
+  },
+  "/assets/biens/441/visite-decembre.mp4": {
+    "date": "2026-12-13T00:47:48+01:00",
+    "secondes": 36.667,
+    "revision": "6b6359c"
+  },
+  "/assets/biens/452IMMEUBLE/video.mp4": {
+    "date": "2026-10-19T00:59:59+02:00",
+    "secondes": 12.4,
+    "revision": "96d5190"
+  },
+  "/assets/biens/461/video-hd.mp4": {
+    "date": "2026-11-06T16:51:49+01:00",
+    "secondes": 35.5,
+    "revision": "6931bba"
+  },
+  "/assets/biens/461/video.mp4": {
+    "date": "2026-10-18T23:31:38+02:00",
+    "secondes": 35.502,
+    "revision": "649cd4f"
+  },
+  "/assets/biens/461BALI/video.mp4": {
+    "date": "2026-10-18T23:31:38+02:00",
+    "secondes": 40.0,
+    "revision": "649cd4f"
+  },
+  "/assets/biens/461BALI/visite-decembre.mp4": {
+    "date": "2026-12-13T00:47:48+01:00",
+    "secondes": 5.834,
+    "revision": "6b6359c"
+  },
+  "/assets/biens/483/video-hd.mp4": {
+    "date": "2026-11-06T16:51:49+01:00",
+    "secondes": 34.762,
+    "revision": "6931bba"
+  },
+  "/assets/biens/483/video.mp4": {
+    "date": "2026-10-18T23:31:38+02:00",
+    "secondes": 34.762,
+    "revision": "649cd4f"
+  },
+  "/assets/biens/501/video-hd.mp4": {
+    "date": "2026-11-06T16:51:49+01:00",
+    "secondes": 37.0,
+    "revision": "6931bba"
+  },
+  "/assets/biens/501/video.mp4": {
+    "date": "2026-10-19T00:59:59+02:00",
+    "secondes": 37.0,
+    "revision": "96d5190"
+  },
+  "/assets/biens/506/video-hd.mp4": {
+    "date": "2026-11-06T16:51:49+01:00",
+    "secondes": 19.007,
+    "revision": "6931bba"
+  },
+  "/assets/biens/506/video.mp4": {
+    "date": "2026-10-19T00:59:59+02:00",
+    "secondes": 19.0,
+    "revision": "96d5190"
+  },
+  "/assets/biens/512/video.mp4": {
+    "date": "2026-10-18T23:31:38+02:00",
+    "secondes": 24.0,
+    "revision": "649cd4f"
+  },
+  "/assets/biens/519/video.mp4": {
+    "date": "2026-10-21T20:21:52+02:00",
+    "secondes": 40.01,
+    "revision": "8d28393"
+  },
+  "/assets/biens/519/visite-decembre.mp4": {
+    "date": "2026-12-13T00:47:48+01:00",
+    "secondes": 37.7,
+    "revision": "6b6359c"
+  },
+  "/assets/biens/520/video.mp4": {
+    "date": "2026-10-21T20:21:52+02:00",
+    "secondes": 33.926,
+    "revision": "8d28393"
+  },
+  "/assets/biens/520/visite-decembre.mp4": {
+    "date": "2026-12-13T00:47:48+01:00",
+    "secondes": 30.7,
+    "revision": "6b6359c"
+  },
+  "/assets/biens/525/visite-decembre.mp4": {
+    "date": "2026-12-13T00:47:48+01:00",
+    "secondes": 45.567,
+    "revision": "6b6359c"
+  },
+  "/assets/biens/527/visite-decembre.mp4": {
+    "date": "2026-12-13T00:47:48+01:00",
+    "secondes": 82.034,
+    "revision": "6b6359c"
+  },
+  "/assets/biens/535/visite-decembre.mp4": {
+    "date": "2026-12-13T00:47:48+01:00",
+    "secondes": 43.6,
+    "revision": "6b6359c"
+  },
+  "/assets/biens/Mandat/video-hd.mp4": {
+    "date": "2026-11-06T16:51:49+01:00",
+    "secondes": 30.0,
+    "revision": "6931bba"
+  },
+  "/assets/biens/Mandat/video.mp4": {
+    "date": "2026-10-18T23:31:38+02:00",
+    "secondes": 30.0,
+    "revision": "649cd4f"
+  },
+  "/assets/maison/films/15.mp4": {
+    "date": "2026-12-13T00:17:27+01:00",
+    "secondes": 8.976,
+    "revision": "d05fa11"
+  },
+  "/assets/videos/en-beaune-2-5-million.mp4": {
+    "date": "2026-10-28T19:36:45+01:00",
+    "secondes": 52.549,
+    "revision": "a7e6e39"
+  },
+  "/equipe-v1.mp4": {
+    "date": "2026-09-25T22:22:59Z",
+    "secondes": 14.0,
+    "revision": "6e0ad55"
+  },
+  "/film-equipe.mp4": {
+    "date": "2026-09-25T22:22:59Z",
+    "secondes": 41.767,
+    "revision": "6e0ad55"
+  },
+  "/v1.mp4": {
+    "date": "2026-09-23T13:49:02+02:00",
+    "secondes": 36.527,
+    "revision": "0229b21"
+  },
+  "/v10.mp4": {
+    "date": "2026-09-23T13:49:02+02:00",
+    "secondes": 51.1,
+    "revision": "0229b21"
+  },
+  "/v13.mp4": {
+    "date": "2026-09-23T13:49:02+02:00",
+    "secondes": 38.663,
+    "revision": "0229b21"
+  },
+  "/v14.mp4": {
+    "date": "2026-09-23T13:48:26+02:00",
+    "secondes": 58.1,
+    "revision": "9c3fd02"
+  },
+  "/v18.mp4": {
+    "date": "2026-09-23T13:47:38+02:00",
+    "secondes": 48.416,
+    "revision": "5b60d75"
+  },
+  "/v2.mp4": {
+    "date": "2026-09-23T13:48:26+02:00",
+    "secondes": 66.248,
+    "revision": "9c3fd02"
+  },
+  "/v21.mp4": {
+    "date": "2026-09-23T13:48:26+02:00",
+    "secondes": 58.911,
+    "revision": "9c3fd02"
+  },
+  "/v22.mp4": {
+    "date": "2026-09-23T13:49:02+02:00",
+    "secondes": 46.419,
+    "revision": "0229b21"
+  },
+  "/v29.mp4": {
+    "date": "2026-09-23T13:48:26+02:00",
+    "secondes": 55.753,
+    "revision": "9c3fd02"
+  },
+  "/v3.mp4": {
+    "date": "2026-09-23T13:48:26+02:00",
+    "secondes": 36.016,
+    "revision": "9c3fd02"
+  },
+  "/v31.mp4": {
+    "date": "2026-09-23T13:47:38+02:00",
+    "secondes": 50.412,
+    "revision": "5b60d75"
+  },
+  "/v32.mp4": {
+    "date": "2026-09-23T13:47:38+02:00",
+    "secondes": 51.481,
+    "revision": "5b60d75"
+  },
+  "/v33.mp4": {
+    "date": "2026-09-23T13:46:46+02:00",
+    "secondes": 25.567,
+    "revision": "b45ec95"
+  },
+  "/v34.mp4": {
+    "date": "2026-09-23T13:47:38+02:00",
+    "secondes": 80.367,
+    "revision": "5b60d75"
+  },
+  "/v35.mp4": {
+    "date": "2026-09-23T13:46:46+02:00",
+    "secondes": 51.7,
+    "revision": "b45ec95"
+  },
+  "/v36.mp4": {
+    "date": "2026-09-23T13:49:02+02:00",
+    "secondes": 78.334,
+    "revision": "0229b21"
+  },
+  "/v37.mp4": {
+    "date": "2026-09-23T13:46:46+02:00",
+    "secondes": 37.467,
+    "revision": "b45ec95"
+  },
+  "/v4.mp4": {
+    "date": "2026-09-23T13:46:46+02:00",
+    "secondes": 47.042,
+    "revision": "b45ec95"
+  },
+  "/v40.mp4": {
+    "date": "2026-09-23T13:49:02+02:00",
+    "secondes": 81.8,
+    "revision": "0229b21"
+  },
+  "/v41.mp4": {
+    "date": "2026-10-21T20:32:05+02:00",
+    "secondes": 33.926,
+    "revision": "f6adb0e"
+  },
+  "/v42.mp4": {
+    "date": "2026-10-21T20:32:05+02:00",
+    "secondes": 40.01,
+    "revision": "f6adb0e"
+  },
+  "/v43.mp4": {
+    "date": "2026-10-21T20:32:05+02:00",
+    "secondes": 33.648,
+    "revision": "f6adb0e"
+  },
+  "/v44.mp4": {
+    "date": "2026-10-21T20:32:05+02:00",
+    "secondes": 32.905,
+    "revision": "f6adb0e"
+  },
+  "/v45.mp4": {
+    "date": "2026-10-21T20:32:05+02:00",
+    "secondes": 39.778,
+    "revision": "f6adb0e"
+  },
+  "/v46.mp4": {
+    "date": "2026-10-21T20:32:05+02:00",
+    "secondes": 25.939,
+    "revision": "f6adb0e"
+  },
+  "/v47.mp4": {
+    "date": "2026-10-21T20:32:05+02:00",
+    "secondes": 32.58,
+    "revision": "f6adb0e"
+  },
+  "/v5.mp4": {
+    "date": "2026-09-23T13:48:26+02:00",
+    "secondes": 32.58,
+    "revision": "9c3fd02"
+  },
+  "/v6.mp4": {
+    "date": "2026-09-23T13:47:38+02:00",
+    "secondes": 21.109,
+    "revision": "5b60d75"
+  },
+  "/v7.mp4": {
+    "date": "2026-09-23T13:47:38+02:00",
+    "secondes": 46.511,
+    "revision": "5b60d75"
+  }
+}

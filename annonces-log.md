@@ -6,7 +6,6 @@ Chaque passage de `outils/sync_annonces.py` ajoute ici les changements constaté
 
 - Nouvelle annonce 513 : Studio à Dijon, 129 000 €.
 - Nouvelle annonce 509 : Propriété à Couchey, 370 000 €.
-- Nouvelle annonce 508 : Appartement à Chenôve, 90 000 €.
 - Nouvelle annonce 505 : Appartement à Dijon, 189 000 €.
 - Nouvelle annonce PREF : Duplex à Dijon, 220 000 €.
 - Nouvelle annonce 501 : Appartement à Dijon, 149 000 €.
@@ -94,7 +93,6 @@ Chaque passage de `outils/sync_annonces.py` ajoute ici les changements constaté
 
 ## 2026-10-27
 
-- Annonce 508 : absente des pages de l'agence et fiche hors ligne, sans mention → « retirée ».
 
 ## 2026-11-01
 

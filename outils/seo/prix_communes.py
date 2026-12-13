@@ -506,7 +506,7 @@ def maj_hub(pages):
                 'et <a href="/immobilier-nuits-saint-georges/">Nuits-Saint-Georges</a>.</p>', s2, count=1, flags=re.S)
     if s2 != s:
         s2 = re.sub(r'<span>Mis à jour le [^<]*</span>', '<span>Mis à jour le %s</span>' % DATE_FR, s2, count=1)
-        s2 = re.sub(r'("@type": "WebPage", "@id": "https://shawez-immo.com/prix-immobilier-cote-d-or/#page".*?"dateModified": ")[^"]*', lambda m: m.group(1) + DATE, s2, count=1, flags=re.S)
+        s2 = re.sub(r'("@type": "(?:WebPage|Article)", "@id": "https://shawez-immo.com/prix-immobilier-cote-d-or/#(?:page|article)".*?"dateModified": ")[^"]*', lambda m: m.group(1) + max(DATE, m[0][-10:]), s2, count=2, flags=re.S)
         open(f, 'w', encoding='utf-8').write(s2)
 
 

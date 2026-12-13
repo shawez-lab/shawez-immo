@@ -1,0 +1,92 @@
+[
+  {
+    "source": "/estimation-immobiliere-dijon/bourroches-port-du-canal-valendons-montagne-sainte-anne/",
+    "cible": "/conseils-vendeurs/video-immobiliere-son-environnement-propriete/",
+    "ancre": "Faire entendre les bruits de la rue dans un film de visite",
+    "retour": "Évaluer le bruit du tram lors d’une visite avenue Jean-Jaurès"
+  },
+  {
+    "source": "/estimation-immobiliere-dijon/centre-ville/",
+    "cible": "/conseils-vendeurs/dijon-facade-ancienne-histoire-appartement/",
+    "ancre": "De la porte cochère à l’appartement, que montrer aux visiteurs ?",
+    "retour": "Comparer les ventes d’appartements dans le centre de Dijon"
+  },
+  {
+    "source": "/estimation-immobiliere-dijon/chevreul-parc/",
+    "cible": "/conseils-vendeurs/maison-copropriete-quels-espaces-achetez-vous/",
+    "ancre": "À qui appartient le jardin en copropriété ?",
+    "retour": "Comment estimer un logement avec jardin à Chevreul-Parc ?"
+  },
+  {
+    "source": "/estimation-immobiliere-dijon/fontaine-d-ouche-faubourg-raines-larrey-motte-giron/",
+    "cible": "/conseils-vendeurs/fontaine-ouche-larrey-raines-motte-giron-vendre/",
+    "ancre": "De Larrey à Motte-Giron, comment montrer les accès et les niveaux ?",
+    "retour": "Consulter les ventes de Fontaine d’Ouche, Raines, Larrey et Motte-Giron"
+  },
+  {
+    "source": "/estimation-immobiliere-dijon/gresilles/",
+    "cible": "/conseils-vendeurs/copropriete-suivre-chantier-trois-ans-pv/",
+    "ancre": "Suivre un chantier de copropriété sur trois ans de procès-verbaux",
+    "retour": "Quels justificatifs réunir pour un appartement rénové aux Grésilles ?"
+  },
+  {
+    "source": "/estimation-immobiliere-dijon/universite/",
+    "cible": "/conseils-vendeurs/etudiant-dijon-acheter-logement-adapte/",
+    "ancre": "Choisir un logement étudiant selon les lieux de cours à Dijon",
+    "retour": "Comparer les ventes de petites surfaces dans le quartier Université"
+  },
+  {
+    "source": "/estimation-immobiliere-dijon/varennes-toison-d-or-joffre/",
+    "cible": "/conseils-vendeurs/acheter-logement-garage-separe-bourgogne/",
+    "ancre": "Vérifier ce qui est vendu quand le garage se trouve dans une autre rue",
+    "retour": "Comment tenir compte d’un garage près de la Toison d’Or ?"
+  },
+  {
+    "source": "/estimation-immobiliere-dijon/",
+    "cible": "/conseils-vendeurs/acheteur-americain-relire-plan-francais/",
+    "ancre": "Distinguer les pièces, les chambres et les niveaux sur un plan",
+    "retour": "Comparer deux maisons de 60 m² vendues à Dijon"
+  },
+  {
+    "source": "/vendre-appartement-dijon/",
+    "cible": "/conseils-vendeurs/gresilles-dijon-dossier-immeuble-vendre-logement/",
+    "ancre": "Aux Grésilles, distinguer les travaux de l’immeuble de ceux du logement",
+    "retour": "Préparer le dossier de vente d’un appartement à Dijon"
+  },
+  {
+    "source": "/vendre-appartement-dijon/",
+    "cible": "/conseils-vendeurs/local-velos-copropriete-droits-achat/",
+    "ancre": "Qui peut utiliser le local à vélos de la copropriété ?",
+    "retour": "Réunir les documents de copropriété avant de vendre à Dijon"
+  },
+  {
+    "source": "/vendre-maison-dijon/",
+    "cible": "/conseils-vendeurs/montchapet-marmuzots-estimation-maison-differences/",
+    "ancre": "Ce qui distingue deux maisons à Montchapet et aux Marmuzots",
+    "retour": "Préparer les plans et les factures avant de vendre une maison à Dijon"
+  },
+  {
+    "source": "/vendre-maison-dijon/",
+    "cible": "/conseils-vendeurs/presenter-jardin-hiver-photos-saisons/",
+    "ancre": "Quelles photos garder pour vendre une maison avec jardin en hiver ?",
+    "retour": "Organiser la mise en vente de sa maison à Dijon"
+  },
+  {
+    "source": "/vendre-bien-immobilier-dijon/",
+    "cible": "/conseils-vendeurs/video-documents-demeure-caractere-dossier/",
+    "ancre": "Quels documents vérifier avant de filmer une maison de caractère ?",
+    "retour": "Les étapes d’une vente à Dijon, du premier rendez-vous aux clés"
+  },
+  {
+    "source": "/vendre-immeuble-dijon/",
+    "cible": "/conseils-vendeurs/vente-murs-etat-locatif-loyers-dus-recus/",
+    "ancre": "Rapprocher les loyers dus et les sommes encaissées",
+    "retour": "Réunir les baux et les quittances pour vendre un immeuble à Dijon"
+  },
+  {
+    "source": "/vendre-immeuble-dijon/",
+    "cible": "/conseils-vendeurs/vendre-murs-commerciaux-travaux-toiture-facade/",
+    "ancre": "Vendre des murs commerciaux quand la toiture est à refaire",
+    "retour": "Présenter les charges et les travaux d’un immeuble mixte à Dijon"
+  }
+]

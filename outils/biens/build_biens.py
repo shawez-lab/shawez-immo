@@ -20,6 +20,7 @@ import datetime as dt, glob, html, json, os, re, sys, urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from commun import P, SITE, ACTIFS, slug, chemin_fiche, charge_annonces, charge_manuels, charge_medias, enregistre_tailles
+from confidentialite import assainir_annonce
 
 from paragraphes import aerer
 
@@ -1250,7 +1251,7 @@ def construire(etat=None):
         masques = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'masques.json'), encoding='utf-8')).get('annonces', {})
     except FileNotFoundError:
         masques = {}
-    annonces = [dict(a, status='retirée') if str(a['ref']) in masques else a for a in annonces]
+    annonces = [assainir_annonce(a) for a in annonces if str(a['ref']) not in masques]
     _IDS.clear()
     _IDS.update({a['id']: chemin_fiche(a) for a in annonces if a.get('id') and a['photos']['fichiers']})
     base = gabarit()

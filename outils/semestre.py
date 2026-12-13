@@ -69,6 +69,9 @@ def appliquer(s, chemin):
             'Certaines transactions ont pu être complétées depuis.</p></details>'
             f'<a class="sa-suite" href="{chemin2}">{lien} <span aria-hidden="true">→</span></a></section>'+_CLOSE)
     s=s[:h.end()]+bloc+s[h.end():]
+    s=re.sub(r'("dateModified"\s*:\s*")2026-(?:10-17|11-18)"',r'\g<1>2026-12-13"',s)
+    s=s.replace('Mis à jour le 18 novembre 2026','Mis à jour le 13 décembre 2026')
+    s=s.replace('Source : DVF (notaires, 2023-2025)','Ventes DVF de 2023 à juin 2026')
     s=s.replace("qui recense les ventes enregistrées par les services fiscaux, jusqu'au 30 décembre 2025.",
         "pour la série 2023 à 2025 arrêtée au 30 décembre 2025. La comparaison des premiers semestres utilise la publication du 20 octobre 2026.")
     if slug=='cote-d-or':

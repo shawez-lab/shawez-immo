@@ -6,9 +6,13 @@ from functools import lru_cache
 from pathlib import Path
 
 if __package__:
+    from .seo import dates_films
+    from . import lecture_dijon, parcours_guides
     from .profil import appliquer as accorder_profil
     from . import galerie, liaisons, parcours_local, quartiers, villages, semestre
 else:
+    from seo import dates_films
+    import lecture_dijon, parcours_guides
     from profil import appliquer as accorder_profil
     import galerie, liaisons, parcours_local, quartiers, villages, semestre
 
@@ -56,6 +60,10 @@ def appliquer(s, chemin):
     if 'id="nav"' not in s and 'class="dq-header"' not in s:
         return s
     s = accorder_profil(s)
+    s = dates_films.appliquer(s,chemin)
+    if chemin=='cookies/index.html':
+        s = s.replace("Ce site ne dépose aucun cookie de mesure d'audience ni de publicité.",
+                      "Ce site ne dépose aucun cookie de mesure d'audience ni de publicité sans votre accord.")
     # Une fermeture en cours ne doit jamais masquer le menu rouvert au clavier.
     s = s.replace("setTimeout(function(){menu.hidden=true;},330);",
                   "setTimeout(function(){if(burger.getAttribute('aria-expanded')!=='true')menu.hidden=true;},330);")
@@ -94,6 +102,11 @@ def appliquer(s, chemin):
         s = quartiers.appliquer(s,chemin)
         if 'class="sa-q-vie"' in s:
             styles.append('quartiers')
+    s = lecture_dijon.appliquer(s, chemin)
+    if chemin.startswith('conseils-vendeurs/'):
+        s = parcours_guides.appliquer(s, chemin)
+    if 'class="sa-lecture-dijon"' in s:
+        styles.append('lecture-dijon')
     if chemin in ('index.html','videos-immobilier-dijon/index.html'):
         s = galerie.appliquer(s,chemin)
         styles.append('galerie')

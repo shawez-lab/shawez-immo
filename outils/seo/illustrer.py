@@ -874,18 +874,22 @@ def pose_jsonld(s, art, photo, video):
     if photo is not None:
         art_node['image'] = [SITE + photo.og]
     if video is not None:
-        date = (art_node.get('datePublished') or art_node.get('dateModified') or '2026-10-31')[:10]
+        if __package__:
+            from .dates_films import ajuster
+        else:
+            from dates_films import ajuster
         art_node['video'] = {
             '@type': 'VideoObject',
             'name': video.noms[art.lang],
             'description': video.legendes[art.lang],
             'thumbnailUrl': [SITE + video.poster],
             'contentUrl': SITE + video.src,
-            'uploadDate': date,
             'duration': iso_duree(video.duree),
-            'inLanguage': LANGUE[art.lang],
             'author': {'@id': SITE + '/#shawez'},
         }
+        if not ajuster(art_node['video']):
+            # Conserver le lecteur, sans inventer une date pour les nouveaux fichiers.
+            art_node.pop('video')
     neuf = json.dumps(d, ensure_ascii=False)
     return s[:m.start(1)] + neuf + s[m.end(1):], True
 

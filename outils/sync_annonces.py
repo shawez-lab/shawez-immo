@@ -466,6 +466,8 @@ def synchronise(etat):
             log.append('Nouvelle annonce %s : %s à %s, %s.' % (ref, typ, c['commune'], ('%s €' % fr_nombre(c['prix'])) if c['prix'] else 'prix non affiché par l\'agence'))
             continue
         ancien_prix, ancien_statut = a.get('prix'), a['status']
+        if any(a.get(k)!=nouveau.get(k) for k in ('dpe','ges','dpe_kwh_m2_an','ges_kg_co2_m2_an')):
+            a.pop('diagnostic_note', None)
         nouveau['lien_complet'] = a.get('lien_complet', False)
         a.update(nouveau); a['last_seen'] = now
         if statut != ancien_statut:
@@ -706,6 +708,11 @@ def normalise(etat):
             a['surface'] = nombre(a['caracteristiques']['surfterrn'])
 
 def ecrit(etat):
+    from biens.confidentialite import export_public, contacts_site
+    with open(P('outils','biens','masques.json'),encoding='utf-8') as f:
+        exclusions=json.load(f)
+    with open(P('index.html'),encoding='utf-8') as f:
+        etat=export_public(etat,exclusions,*contacts_site(f.read()))
     json.dump(etat, open(P('annonces.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
 
 if __name__ == '__main__':
@@ -714,6 +721,11 @@ if __name__ == '__main__':
         r = synchronise(etat)
         if r is False:
             sys.exit(0)   # alerte écrite, rien d'autre ne bouge
+    with open(P('outils','biens','masques.json'),encoding='utf-8') as f:
+        exclusions=json.load(f)
+    from biens.confidentialite import export_public, contacts_site
+    with open(P('index.html'),encoding='utf-8') as f:
+        etat=export_public(etat,exclusions,*contacts_site(f.read()))
     cote = ecarte_incompletes(etat)
     normalise(etat)
     file_posts(etat)
