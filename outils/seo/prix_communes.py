@@ -313,7 +313,20 @@ def page(S, voisins, annonces, annees):
 
     # 5. voies
     if len(S['voies']) >= 2:
-        li = ''.join('<li>%s : %s%s</li>' % (html.escape(v), accord(c, 'vente', 'ventes'), (', %s €/m² en médiane' % e(m)) if m else '')
+        # Graphies des voies publiées par la Base Adresse Nationale et Dijon Métropole.
+        # Les corrections concernent le texte affiché après agrégation. Le calcul DVF ne change pas.
+        libelles = {
+            ('Beire-le-Châtel', 'Route de Fontaine Française'): 'Route de Fontaine-Française',
+            ('Brazey-en-Plaine', 'Route de Saint Jean de Losne'): 'Route de Saint-Jean-de-Losne',
+            ('Fontaine-Française', 'Rue des Accacias'): 'Rue des Acacias',
+            ('Gevrey-Chambertin', 'Rue des Gemeaux'): 'Rue des Gémeaux',
+            ('Nuits-Saint-Georges', 'Rue Caumont Breon'): 'Rue Caumont Bréon',
+            ('Pontailler-sur-Saône', 'Rue Saint Jean'): 'Rue Saint-Jean',
+            ('Saint-Jean-de-Losne', 'Allée des Bastions des Charmille'): 'Allée des Bastions des Charmilles',
+            ('Talant', 'Chemin de Chevre Morte'): 'Chemin de Chèvre Morte',
+            ('Varois-et-Chaignot', 'Route de Fontaine-Francaise'): 'Route de Fontaine-Française',
+        }
+        li = ''.join('<li>%s : %s%s</li>' % (html.escape(libelles.get((N, v), v)), accord(c, 'vente', 'ventes'), (', %s €/m² en médiane' % e(m)) if m else '')
                      for v, c, m in S['voies'])
         b = ('<p>Les rues et lieux-dits où il s\'est vendu le plus de logements entre %d et %d (au moins 3 ventes) :</p><ul>%s</ul>'
              '<p>À %s comme ailleurs, une rue très active n\'est pas forcément plus chère : c\'est souvent là qu\'il y a le plus de logements, ou un programme récent. '

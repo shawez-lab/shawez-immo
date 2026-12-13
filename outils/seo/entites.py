@@ -113,6 +113,7 @@ def appliquer(s, chemin):
                         'https://facebook.com/122139900939220041',
                         'https://www.threads.com/@shawez_immo',
                         'https://bsky.app/profile/shawez.bsky.social',
+                        'https://fr.pinterest.com/shawez0180/',
                     ])
                 n['sameAs'] = list(dict.fromkeys(n.get('sameAs', []) + modele['sameAs']))
             elif n.get('@id') == AGENCE and n.get('@type') == 'RealEstateAgent':

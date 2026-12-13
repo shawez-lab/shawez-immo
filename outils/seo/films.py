@@ -16,7 +16,7 @@ SITE = 'https://shawez-immo.com'
 SON = json.loads((Path(__file__).parent/'films-texte.json').read_text(encoding='utf-8'))
 # Chaque libellé décrit le plan que l'on trouve à la seconde indiquée.
 FILMS = {
- '438': ('Un château près de Beaune', 'À Saint-Gervais-en-Vallière, une allée traverse le parc jusqu’à l’entrée du château. La vue aérienne situe la façade par rapport au bassin. À l’intérieur, la visite se poursuit dans la cuisine au sol en damier.', [(2,'Le bassin et la statue'),(10,'L’allée vue du ciel'),(15,'L’entrée du château'),(23,'La cuisine au sol en damier')]),
+ '438': ('Un château à Saint-Gervais-en-Vallière', 'À Saint-Gervais-en-Vallière, une allée traverse le parc jusqu’à l’entrée du château. La vue aérienne situe la façade par rapport au bassin. À l’intérieur, la visite se poursuit dans la cuisine au sol en damier.', [(2,'Le bassin et la statue'),(10,'L’allée vue du ciel'),(15,'L’entrée du château'),(23,'La cuisine au sol en damier')]),
  '527': ('Un hôtel particulier à Beaune', 'À Beaune, une galerie en bois surplombe la cour de cet hôtel particulier de 360 m². Après les arcades et le jardin, la visite se poursuit dans la cuisine puis dans le salon, devant la cheminée.', [(26,'La galerie et les arcades'),(29,'Le jardin intérieur'),(52,'La cuisine'),(64,'La cheminée du salon')]),
  '469': ('Une maison de 90 m² à Neuilly-Crimolois', 'Dans cette maison de 90 m² à Neuilly-Crimolois, le salon et la salle à manger se trouvent dans le prolongement l’un de l’autre. Après les chambres, une vue en hauteur montre la façade côté jardin.', [(2,'Le salon'),(11,'La salle à manger'),(19,'Une chambre'),(27,'La façade côté jardin')]),
  '483': ('Un loft de 42 m² avec sauna à Dijon', 'Dans ce loft de 42 m² à Dijon, le comptoir sépare la cuisine verte du coin nuit. À la fin de la visite, on découvre le sauna en bois et la baignoire à jets.', [(2,'La cuisine verte'),(7,'Le comptoir'),(16,'Le coin nuit'),(22,'Le sauna'),(25,'La baignoire à jets')]),
@@ -73,7 +73,7 @@ def page(modele,slug,ref,player,v,edition=None,actifs=None,fiche=''):
         if bien.startswith(('/videos/','/biens/')) and not any(bien.endswith('/'+x+'/') for x in (actifs or ())):
             bien,cta = '/biens-a-vendre-dijon/', 'Voir les biens disponibles'
     url = SITE+chemin
-    nom = titre+(' en vidéo | Shawez Ali' if len(titre) <= 38 else ' en vidéo')
+    nom = titre+(' en vidéo | Shawez Ali' if len(titre + ' en vidéo | Shawez Ali') < 60 else ' en vidéo')
     if fiche:
         titre=titre_visite(ref,fiche,titre)
     duree = secondes(v['duration'])
@@ -232,7 +232,12 @@ def construire():
                          'min-height:44px;padding:0 .7rem;border-radius:22px;background:#1a0d13d9;color:#fff;'
                          'font:600 .78rem/1.2 var(--sans);text-decoration:none">English tour ↗</a>')
             texte=texte.replace(extract[0],extract[0].replace('</video>','</video>'+version,1),1)
-        sauver(fiche,texte.replace('</p></div><dl class="bf-keys">','</p>'+action+'</div><dl class="bf-keys">',1))
+        cible_fiche = '</div><dl class="bf-keys">'
+        if texte.count(cible_fiche) != 1:
+            raise ValueError(f'Emplacement du lien vidéo absent pour {ref}')
+        if '<!--prestige-links-->' in texte:
+            action = action.replace('class="sa-reperes"', 'class="sa-reperes" style="display:flex;width:fit-content"')
+        sauver(fiche,texte.replace(cible_fiche,action+cible_fiche,1))
         if SITE+cible+'<' not in plan:
             plan=plan.replace('</urlset>',f'  <url><loc>{SITE+cible}</loc><lastmod>2026-12-13</lastmod></url>\n</urlset>')
         liens[ref]=(titre_visite(ref,texte),cible,secondes(video['duration']))

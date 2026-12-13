@@ -196,15 +196,22 @@ def patch_chat(s, f=''):
 
 if __name__ == '__main__':
     # Cloudflare Pages peut activer la bulle sans dépendre du workflow GitHub Actions.
-    # Ce mode ne lance aucune des autres transformations du site.
+    # Ce mode ne régénère ni contenu éditorial ni flux.
     if sys.argv[1:] == ['--chat-only']:
         if not os.path.isfile(P('assets', 'chat', 'chat.js')):
             raise SystemExit('Assistant : fichier assets/chat/chat.js absent.')
+        # La branche principale et la publication des annonces utilisent ce passage.
+        optimiser = None
+        if os.path.isfile(P('outils', 'seo', 'optimisation.py')):
+            from seo.optimisation import appliquer as optimiser, verifier
+            verifier()
         total = 0
         for f in pages():
             if f.startswith(('.git/', '.wrangler/', 'node_modules/')):
                 continue
             s = open(P(f), encoding='utf-8').read(); n = patch_chat(s, f)
+            if optimiser is not None:
+                n = optimiser(n, f)
             if n != s:
                 open(P(f), 'w', encoding='utf-8').write(n); total += 1
         print('Assistant :', total, 'pages mises à jour.')

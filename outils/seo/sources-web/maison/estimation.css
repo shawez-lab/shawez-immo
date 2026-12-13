@@ -1,0 +1,435 @@
+/* Demander un avis de valeur et faire une simulation. */
+:is(#r-estimation, #r-estimer) {
+  --feuille: #faf7f1;
+  --cote: #641e32;
+  --cave: #30151e;
+  --filet: #dad1c4;
+  --pierre: #ebd5b8;
+  --encre: #251e1a;
+  --legende: #63574e;
+  --caractere: Newsreader, Georgia, serif;
+  --texte: Manrope, sans-serif;
+  --ink: var(--encre);
+  --ink-2: #463b34;
+  --muted: var(--legende);
+  --accent: var(--cote);
+  --accent-text: var(--cote);
+  --accent-soft: #641e3217;
+  --line: var(--filet);
+  --line-strong: #97897e;
+  --ground: var(--feuille);
+  --stone: #f0eade;
+  --stone-2: var(--filet);
+  --night-accent: var(--pierre);
+  color: var(--encre);
+  background: var(--feuille);
+  font-family: var(--texte);
+}
+
+:is(#r-estimation, #r-estimer) :is(h1, h2, h3, .est-who b, .how b, .faq summary, .dq-stats strong, .dq-price, .ee-price) {
+  font-family: var(--caractere) !important;
+  font-style: normal;
+  font-weight: 400 !important;
+  line-height: 1.06;
+  letter-spacing: -.032em;
+  text-wrap: balance;
+}
+:is(#r-estimation, #r-estimer) :is(h1, h2) em {
+  font: inherit;
+  font-weight: inherit !important;
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: inherit;
+  color: var(--cote);
+  margin: 0;
+}
+:is(#r-estimation, #r-estimer) :is(.label, .est-signature, .ee-count, .dq-kicker, .step-t .step-n) {
+  font: 700 .72rem/1.5 var(--texte);
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--cote);
+}
+:is(#r-estimation, #r-estimer) .btn {
+  border-radius: 2px;
+  min-height: 52px;
+  padding: 14px 22px;
+  gap: 14px;
+  white-space: normal;
+  font: 650 .93rem/1.4 var(--texte);
+  text-align: center;
+}
+:is(#r-estimation, #r-estimer) .btn .arw { font: 400 1.2em/1 Georgia, serif; }
+:is(#r-estimation, #r-estimer) .btn-primary {
+  background: var(--cote);
+  color: white;
+  border-color: var(--cote);
+}
+:is(#r-estimation, #r-estimer) .btn-primary:hover { background: var(--cave); border-color: var(--cave); }
+:is(#r-estimation, #r-estimer) .link { text-underline-offset: .3em; text-decoration-thickness: 1px; }
+:is(#r-estimation, #r-estimer) .link:hover { text-decoration-thickness: 2px; }
+
+/* La visite. La photographie reste dans sa figure, et lisible sur sa hauteur. */
+:is(#r-estimation, #r-estimer) .estimation-intro {
+  background: var(--cave);
+  color: var(--feuille);
+  padding: calc(var(--nav-h) + env(safe-area-inset-top, 0px)) 0 0;
+  margin-bottom: clamp(40px, 5vw, 82px);
+}
+#r-estimation .est-entree {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .86fr);
+  gap: 5vw;
+}
+#r-estimation .est-entree > div { padding-block: clamp(48px, 4.3vw, 80px); }
+#r-estimation .est-entree .lede a { color:inherit; text-decoration:underline; text-underline-offset:.2em; text-decoration-thickness:1px; }
+#r-estimation .est-explication { color:inherit; font:450 1rem/1.55 var(--sans); margin:14px 0 0; max-width:52ch; }
+:is(#r-estimation, #r-estimer) .estimation-intro :is(.est-signature, .label) {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  color: var(--pierre);
+  margin: 0;
+}
+:is(#r-estimation, #r-estimer) .estimation-intro :is(.est-signature, .label)::before {
+  content: "";
+  background: currentColor;
+  width: 42px;
+  height: 1px;
+}
+:is(#r-estimation, #r-estimer) .estimation-intro h1 {
+  margin: 32px 0 0;
+  color: var(--feuille);
+  font-size: clamp(3.55rem, 6.4vw, 6.4rem);
+  font-weight: 350 !important;
+  line-height: .96;
+  letter-spacing: -.045em;
+}
+:is(#r-estimation, #r-estimer) .estimation-intro h1 :is(span, em) {
+  display: block;
+  font-style: italic;
+  color: var(--pierre);
+}
+:is(#r-estimation, #r-estimer) .estimation-intro .lede {
+  margin-top: 20px;
+  max-width: 46ch;
+  line-height: 1.6;
+  font-size: clamp(1rem, 1.25vw, 1.16rem);
+  color: var(--feuille);
+}
+:is(#r-estimation, #r-estimer) .estimation-actions { margin-top: 26px; gap: 16px 24px; }
+:is(#r-estimation, #r-estimer) .estimation-intro .btn-primary,
+#r-estimer .ee-res .btn-primary {
+  background-color: var(--feuille);
+  border-color: var(--feuille);
+  color: var(--cave);
+}
+:is(#r-estimation, #r-estimer) .estimation-intro .btn-primary:hover,
+#r-estimer .ee-res .btn-primary:hover { background-color: var(--pierre); border-color: var(--pierre); }
+:is(#r-estimation, #r-estimer) .estimation-actions .link {
+  color: var(--feuille);
+  font-size: .92rem;
+  font-weight: 550;
+  text-decoration-color: var(--pierre);
+}
+:is(#r-estimation, #r-estimer) .estimation-intro :focus-visible { outline-color: white !important; }
+:is(#r-estimation, #r-estimer) .estimation-meta {
+  color: #e6d9cd;
+  font-size: .84rem;
+  line-height: 1.6;
+  margin-top: 16px;
+}
+#r-estimation .est-photo img { object-position: 50% 46%; }
+#r-estimation .est-photo figcaption {
+  background: linear-gradient(transparent, rgb(29 17 10 / .75));
+  padding: 68px 24px 20px;
+  font: italic 400 1.15rem/1.2 var(--caractere);
+  letter-spacing: 0;
+  color: #fff;
+}
+
+/* Deux formulaires, mêmes repères. Les états cachés restent gérés par les formulaires. */
+#formulaire, #ee-form { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 22px) !important; }
+#est-form, #ee-form {
+  min-width: 0;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+}
+#est-form .prog, #ee-steps { gap: 6px; margin-bottom: 30px; }
+#est-form .prog i, #ee-steps li::before { border-radius: 0; background: var(--filet); }
+#est-form .prog i::after, #ee-steps :is(.on, .done)::before { background: var(--cote); }
+#ee-steps li.on { color: var(--cote); font-weight: 800; }
+#ee-steps li b { font: inherit; }
+#est-form .step, #ee-form .ee-step { gap: 24px; }
+#est-form .step-t, #ee-form .ee-head { gap: 10px; margin-bottom: 1px; }
+#est-form .step-t p.step-n { margin: 0; font: 700 .72rem/1.5 var(--texte); letter-spacing: .14em; }
+#est-form .step-t h2, #r-estimer .ee-q {
+  font-size: clamp(2.15rem, 3.2vw, 3.2rem);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+#est-form [data-step="1"] .step-t h2 { text-wrap: pretty; }
+#est-form .step-t p:not(.step-n), #ee-form .ee-sub { font-size: .96rem; line-height: 1.58; }
+:is(#est-form, #ee-form) :is(.field, .pills) { min-width: 0; }
+:is(#est-form, #ee-form) .field > :is(label, .lab) { font: 700 .92rem/1.45 var(--texte); }
+:is(#est-form, #ee-form) .field .hint { font-weight: 450; }
+:is(#est-form, #ee-form, #ee-result) .field :is(input:not([type=checkbox]), select, textarea) {
+  min-width: 0;
+  border-radius: 2px;
+  background: #fffefa;
+  font-size: 1rem;
+  font-family: var(--texte);
+}
+:is(#est-form, #ee-form) ::placeholder { color: #72655a; opacity: 1; }
+:is(#est-form, #ee-form) .consent input { accent-color: var(--cote); }
+:is(#est-form, #r-estimer) :is(.pill, .ee-tile, .ee-opt, .ee-check, .ee-picked, .ee-sugg, .ee-sugg li, .ee-err, .ee-who, .ee-apres, .ee-res, .ee-warn) { border-radius: 2px; }
+:is(#est-form, #ee-form) .pill {
+  font: 600 .91rem/1.35 var(--texte);
+  min-height: 48px;
+  padding: 10px 14px;
+}
+:is(#est-form, #ee-form) :is(.pill, .ee-opt, .ee-check, .ee-tile):hover { background: var(--stone); border-color: var(--cote); }
+:is(#est-form, #ee-form) [aria-pressed=true]:is(.pill, .ee-opt, .ee-tile),
+#ee-form .ee-check:has(input:checked) { background: var(--cote); border-color: var(--cote); color: white; }
+#ee-form .ee-opt[aria-pressed=true] small { color: var(--feuille); }
+#ee-form .ee-check:has(input:checked) i::after { border-color: var(--cave); }
+#f-type { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#est-form .form-nav { gap: 12px; }
+#est-form .notice { color: var(--muted); font-size: .86rem; overflow-wrap: anywhere; }
+#est-form .recap { overflow-wrap: anywhere; }
+#est-form .note { border-color: var(--cote); }
+
+/* Exemple de Montchapet et détail du service, comme une colonne de reportage. */
+#r-estimation .est-side {
+  min-width: 0;
+  border-left: 1px solid var(--filet);
+  padding-left: clamp(28px, 4.6vw, 80px);
+  gap: 32px;
+}
+#r-estimation .est-who { padding: 0; border: 0; background: transparent; gap: 20px; }
+#r-estimation .est-who b { margin-bottom: 4px; font-size: clamp(1.38rem, 1.85vw, 1.85rem); }
+#r-estimation .est-who span { display: block; font-size: .91rem; line-height: 1.55; }
+#r-estimation .est-exemple { padding-block: 30px; }
+#r-estimation .est-exemple h2 { font-style: italic; color: var(--cote); }
+#r-estimation .est-exemple p { line-height: 1.7; }
+#r-estimation .est-side .how li b { font-size: 1.75rem; font-style: italic; }
+#r-estimation .faq summary { font-size: 1.4rem; line-height: 1.22; text-wrap: pretty; }
+#r-estimation .est-side .card { border: 0; border-radius: 0; border-top: 1px solid var(--filet); padding: 24px 0 0; background: none; }
+#r-estimation .est-side .card h3 { font-size: 1.66rem !important; }
+
+/* Repères de prix et quartiers. */
+#prix-reels {
+  scroll-margin-top: 0;
+  --dq-ink: var(--encre);
+  --dq-muted: var(--legende);
+  --dq-line: var(--filet);
+  --dq-gold: var(--cote);
+  font-family: var(--texte);
+  border-top: 1px solid var(--filet);
+}
+#prix-reels #quartiers { scroll-margin-top: 32px; }
+#prix-reels .dq-stats strong { color: var(--cote); font-size: clamp(1.8rem, 3.5vw, 3.3rem); white-space: nowrap; }
+#prix-reels .dq-grid { gap: 26px clamp(22px, 4vw, 58px); }
+#prix-reels .dq-card {
+  background: none;
+  border: none;
+  border-top: 1px solid var(--filet);
+  padding: 24px 0 10px;
+  border-radius: 0;
+  gap: 10px;
+}
+#prix-reels .dq-card h3 { font-size: 1.62rem; }
+#prix-reels .dq-price { color: var(--cote); font-size: 1.8rem; }
+#prix-reels a { color: var(--cote); }
+#r-estimation .search-reponses { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 6vw; margin-block: 60px; }
+#r-estimation .search-reponse { border: 0; border-top: 1px solid var(--filet); padding: 20px 0 0; font-size: 1rem; line-height: 1.72; }
+#r-estimation .search-reponse .label { font-size: 1.52rem; line-height: 1.16; letter-spacing: -.025em; font-family: var(--caractere); font-weight: 450; text-transform: none; margin-bottom: 12px; }
+#r-estimation :is(#estimation-secteurs-titre, #estimation-texte h2), #r-estimer > section h2 {
+  font-size: clamp(2rem, 3.6vw, 3.6rem);
+  max-width: 27ch;
+  margin-top: 14px;
+}
+#r-estimation .texte-cols { line-height: 1.8; }
+#r-estimation .texte-cols p:first-child::first-letter { float: left; font: 400 4.5rem/.79 var(--caractere); padding: .08em .12em 0 0; color: var(--cote); }
+
+/* Le simulateur : saisir son adresse dès la première vue sur grand écran. */
+#r-estimer .estimation-intro {
+  background: linear-gradient(180deg, #1d100d33, #25130fc9 120px, #30151ef0 790px, var(--cave) 920px), url(/assets/biens/425/appartement-2-pieces-dijon-sejour-fenetres-dangle-canape-bleu-01-1200.webp) 50% 45% / cover no-repeat var(--cave);
+  padding-block: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 40px) 34px;
+}
+#r-estimer .estimation-intro h1 { font-size: clamp(2.65rem, 4.5vw, 4.9rem); }
+#r-estimer .estimation-intro .estimation-meta { max-width: 56ch; }
+#r-estimer .ee-wrap { margin-inline: auto; }
+#r-estimer .ee-sugg { box-shadow: none; }
+#r-estimer .ee-nav > span:empty { display: none; }
+#r-estimer .ee-res { background: var(--cave); color: var(--feuille); }
+#r-estimer .ee-res :is(.ee-m2, .ee-facts li, .ee-pdf p) { color: #e6d9cd; }
+#r-estimer .ee-res .ee-pdf i { color: var(--cave); }
+#r-estimer .ee-res .label { color: var(--pierre); }
+#r-estimer .ee-res .ee-warn { background: #ffffff10; }
+#r-estimer .ee-days .pill i { color: #fff; }
+#r-estimer > section.shell { margin-top: clamp(38px, 6vw, 96px); margin-bottom: 0 !important; }
+#r-estimer > section p { color: var(--ink-2); max-width: 74ch; }
+@media (min-width: 1024px) {
+  #r-estimer {
+    display: grid;
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+    padding-block: calc(var(--nav-h) + env(safe-area-inset-top, 0px)) 0;
+    align-items: start;
+  }
+  #r-estimer .estimation-intro {
+    padding: 0;
+    margin: 0;
+    min-height: calc(100svh - var(--nav-h));
+    display: flex;
+    background-size: 100% 100%, auto max(920px, 100svh, 42vw);
+    background-position: center, center top;
+    align-self: stretch;
+    align-items: flex-start;
+    grid-row: 1 / span 2;
+  }
+  #r-estimer .estimation-intro > .shell {
+    padding: clamp(120px, 17vh, 220px) clamp(36px, 4vw, 88px) clamp(44px, 4vw, 70px);
+    max-width: 800px;
+    margin-right: 0;
+  }
+  #r-estimer .estimation-intro h1 { max-width: 17ch; margin-top: 22px; }
+  #r-estimer .estimation-actions { align-items: start; flex-direction: column; }
+  #r-estimer > .shell { padding: clamp(48px, 5vw, 88px) clamp(34px, 5vw, 96px) 0; margin-left: 0; max-width: 920px; }
+  #r-estimer > section.shell { margin: 0; padding-block: 40px 42px; }
+  #r-estimer > section h2 { font-size: clamp(1.7rem, 2.45vw, 2.4rem); padding-top: 32px; border-top: 1px solid var(--filet); max-width: none; margin: 0; }
+  #r-estimer > section p { font-size: .93rem; margin-bottom: 0; line-height: 1.65; }
+}
+@media (max-width: 1023px) {
+  #r-estimer .estimation-intro { background-image: linear-gradient(115deg, #281513ed, #35161ec9), url(/assets/biens/425/appartement-2-pieces-dijon-sejour-fenetres-dangle-canape-bleu-01-1200.webp); }
+  #r-estimer .estimation-intro h1 { margin-top: 18px; max-width: 20ch; }
+  #r-estimer > section.shell { max-width: calc(780px + 2 * var(--gutter)); }
+}
+@media (max-width: 960px) {
+  #r-estimation .est-side { padding: 40px 0 0; margin-top: 16px; border: 0; border-top: 1px solid var(--filet); }
+  #r-estimation .est-wrap { max-width: calc(710px + 2 * var(--gutter)); }
+}
+@media (max-width: 800px) {
+  #r-estimation .estimation-intro { position: relative; isolation: isolate; }
+  #r-estimation .est-entree { display: block; }
+  #r-estimation .est-entree > div { padding-block: 42px 32px; }
+  #r-estimation .est-photo { position: absolute; inset: var(--nav-h) 0 0; height: auto; z-index: -1; }
+  #r-estimation .est-photo figcaption { display: none; }
+  #r-estimation .est-photo img { object-position: 2% 40%; transform: scale(1.11); transform-origin: left center; }
+  #r-estimation .est-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #251710be, #25171090 58%, #25171012 92%), linear-gradient(0deg, #30151efc 3%, #30151ec9 50%, #30151e32 68%, #30151ea8 92%);
+  }
+  #r-estimation .estimation-intro h1 { margin-top: 24px; font-size: clamp(2.65rem, 12.4vw, 4.6rem); }
+  #r-estimation .search-reponses { grid-template-columns: 1fr; }
+  #prix-reels .dq-stats { grid-template-columns: 1fr; gap: 18px; padding-block: 20px; margin-top: 26px; }
+  #prix-reels .dq-stats p { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+  #prix-reels .dq-stats span { max-width: 135px; text-align: right; margin: 0; }
+}
+@media (max-width: 600px) {
+  :is(#r-estimation, #r-estimer) .estimation-intro :is(.label, .est-signature) { font-size: .66rem; letter-spacing: .12em; }
+  :is(#r-estimation, #r-estimer) .estimation-intro .lede { margin-top: 16px; line-height: 1.5; }
+  :is(#r-estimation, #r-estimer) .estimation-actions { gap: 16px; margin-top: 20px; }
+  :is(#r-estimation, #r-estimer) .estimation-meta { margin-top: 12px; }
+  :is(#r-estimation, #r-estimer) .estimation-actions .btn { width: 100%; justify-content: space-between; }
+  #r-estimer .estimation-intro { padding-block: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 28px) 25px; margin-bottom: 30px; }
+  #r-estimer .estimation-intro h1 { font-size: clamp(2rem, 9.4vw, 3rem); }
+  #r-estimer .estimation-intro .lede { font-size: .96rem; }
+  #r-estimer .estimation-meta { line-height: 1.45; }
+  #ee-form .ee-step { gap: 18px; }
+  #ee-form .ee-sub { font-size: .91rem; }
+  #ee-form .ee-grid2 .ee-opt { gap: 6px; padding-inline: 9px; font-size: .92rem; }
+  #r-estimer .ee-nav .btn { padding-inline: 14px; }
+  #r-estimer .ee-tile { padding: 15px 10px; font-size: .94rem; }
+  #r-estimer .ee-steps { margin-bottom: 18px; }
+  #r-estimer .ee-nav-fin { align-items: stretch; flex-wrap: wrap; }
+  #f-type, #f-creneau { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #f-type .pill { font-size: .86rem; padding-inline: 6px; }
+  #est-form .step { gap: 18px; }
+  #est-form [data-step="1"] .step-t h2 { font-size: clamp(1.75rem, 8vw, 2.15rem); }
+  #est-form .prog { margin-bottom: 20px; }
+  #est-form .form-nav .btn-primary { flex: 1; }
+  #est-form .form-nav > span:empty { display: none; }
+  #est-form .form-nav .btn { padding-inline: 14px; }
+  #prix-reels .dq-scroll caption { max-width: calc(100vw - 2 * var(--gutter)); }
+  #prix-reels .dq-scroll :is(td, th) { padding-inline: 3px; font-size: .76rem; }
+  #prix-reels .dq-scroll th:first-child { padding-left: 0; }
+  #prix-reels .dq-scroll th[scope="row"] { position: sticky; left: 0; background: var(--feuille); box-shadow: 1px 0 var(--filet); }
+  #prix-reels .dq-scroll th { white-space: normal; line-height: 1.3; }
+}
+@media (max-width: 374px) {
+  #r-estimation .est-photo img { object-position: 40% 40%; transform: none; }
+  #r-estimation .est-photo::after { background-color: #24110a35; }
+  #r-estimation .estimation-actions .btn { font-size: .865rem; padding-inline: 14px; gap: 8px; }
+  #ee-form :is(.ee-grid2, .ee-checks) { grid-template-columns: 1fr; }
+  #r-estimer .ee-tile { overflow-wrap: anywhere; }
+  #prix-reels .dq-stats strong { font-size: 1.54rem; }
+}
+
+/* La messagerie reste accessible hors du questionnaire. */
+body:is([data-route="/estimation"], [data-route="/estimer"]) .sec-ouvrir {
+  justify-content: center;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  right: max(8px, (var(--gutter) - 44px) / 2);
+}
+body:is([data-route="/estimation"], [data-route="/estimer"]) .sec-ouvrir span { display: none; }
+@media (max-width: 1120px) {
+  body:is([data-route="/estimation"], [data-route="/estimer"]) .sec-ouvrir {
+    inset: calc((var(--nav-h) - 44px) / 2 + env(safe-area-inset-top, 0px)) var(--gutter) auto auto;
+    color: var(--vin) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  html body:is([data-route="/estimation"], [data-route="/estimer"]):has(.sec-ouvrir) #nav {
+    padding-right: calc(var(--gutter) + 52px);
+  }
+  html body:is([data-route="/estimation"], [data-route="/estimer"]) #nav .brand { max-width: calc(100vw - 222px); }
+}
+/* Ajouter à la fin de assets/maison/estimation.css. */
+#r-estimation #estimation-texte.estim-maison {
+  display:grid;
+  grid-template-columns:minmax(0, .87fr) minmax(0, 1.13fr);
+  gap:clamp(34px,4.2vw,70px) clamp(36px,6vw,104px);
+  padding-block:clamp(50px,7vw,112px);
+  scroll-margin-top:var(--nav-h,80px);
+  font-size:1rem;
+  line-height:1.75;
+}
+.estim-maison .em-entree h2 {margin-bottom:20px}
+.estim-maison .em-entree p:last-child {max-width:52ch}
+.estim-maison .em-entree strong {color:#641e32;font-weight:720}
+.estim-maison .em-reperes {min-width:0;align-self:center}
+.estim-maison .em-reperes table {border-collapse:collapse;table-layout:fixed;width:100%;font-size:clamp(.9rem,1.25vw,1.06rem);line-height:1.45;font-variant-numeric:tabular-nums}
+.estim-maison .em-reperes caption {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.estim-maison .em-reperes :is(th,td) {border-block:1px solid #d5c9ba;text-align:right;padding:17px 0;vertical-align:middle}
+.estim-maison .em-reperes th {font-size:.92em;font-weight:560}
+.estim-maison .em-reperes th:first-child {text-align:left;width:35%;padding-right:8px}
+.estim-maison .em-reperes a {color:#641e32;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.estim-maison .em-reperes a:hover {text-decoration-thickness:2px}
+.estim-maison .em-reperes thead th {font-weight:700}
+.estim-maison .em-reperes td strong {display:block;color:#641e32;font:440 clamp(1.48rem,2.25vw,2.25rem)/1.08 Newsreader,Georgia,serif;letter-spacing:-.035em}
+.estim-maison .em-reperes small {display:block;font-size:.85em;color:#675b52;margin-top:3px}
+.estim-maison .em-source {margin-top:15px;color:#675b52;font-size:.86rem;line-height:1.6}
+.estim-maison .em-visite {grid-column:1/-1;display:grid;grid-template-columns:1fr 2fr;gap:14px 5vw;border-top:1px solid #b8a99a;padding-top:clamp(22px,3vw,42px)}
+.estim-maison .em-visite h3 {color:#641e32;text-wrap:balance;font-size:clamp(1.65rem,2.6vw,2.5rem)}
+.estim-maison .em-visite p {max-width:72ch}
+.estim-maison .em-visite p+p {margin-top:12px}
+.estim-maison .em-visite .btn-row {display:flex;flex-wrap:wrap;gap:16px 26px;align-items:center;margin-top:24px}
+@media (max-width:960px) {
+  #r-estimation #estimation-texte.estim-maison {grid-template-columns:minmax(0,1fr);row-gap:30px}
+  .estim-maison .em-entree p:last-child {max-width:68ch}
+  .estim-maison .em-visite {grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px) {
+  .estim-maison .em-reperes table {font-size:clamp(.84rem,3.8vw,1rem)}
+  .estim-maison .em-reperes th:first-child {width:32%;padding-right:5px}
+  .estim-maison .em-reperes :is(th,td) {padding-block:14px}
+  .estim-maison .em-reperes td strong {font-size:clamp(1.14rem,5.1vw,1.5rem)}
+  .estim-maison .em-visite .btn-row {gap:12px 20px}
+  .estim-maison .em-visite .btn-row .btn {padding-inline:10px;white-space:normal;width:100%;text-align:center}
+}

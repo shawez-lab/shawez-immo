@@ -1,0 +1,20 @@
+#r-prix #le-tableau{scroll-margin-top:calc(var(--nav-h,80px) + 22px)}
+#r-prix .dvf-choix{--raisin:#601f34;--fond:#fffaf0;margin:20px auto 38px;padding:clamp(14px,3vw,30px);color:#322222;background:#f3ece1;border-block:1px solid #bfad98;line-height:1.5}
+#r-prix .dvf-choix .dvf-millesime{font:650 .78rem/1.5 var(--sans);letter-spacing:.085em;text-transform:uppercase;color:var(--raisin);margin:0 0 16px}
+#r-prix .dvf-choix :is(.dvf-options,.dvf-lecture){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;text-align:left}
+#r-prix .dvf-choix label{display:block;color:#482532;font:650 .87rem/1.5 var(--sans)}
+#r-prix .dvf-choix select{display:block;min-width:0;width:100%;margin:5px 0 0;background:var(--fond);color:var(--raisin);border:1px solid #957d6c;padding:8px 7px;border-radius:4px;height:48px;font:550 1rem/1.32 var(--sans);appearance:auto;text-overflow:ellipsis}
+#r-prix .dvf-choix :is(select,a):focus-visible{outline:2px solid var(--raisin);outline-offset:3px}
+#r-prix .dvf-choix .dvf-libelle{grid-column:1/-1;color:#59423c;font:530 .87rem/1.5 var(--sans);margin-top:13px;border-top:1px solid #d5c7b6;padding-top:10px}
+#r-prix .dvf-lecture .dvf-libelle:first-child{border-top:none}
+#r-prix .dvf-lecture>div:not(.dvf-libelle){font:445 clamp(1.33rem,5.3vw,2.1rem)/1.16 var(--serif);font-variant-numeric:tabular-nums;color:#4f1b30}
+#r-prix .dvf-lecture a{font:660 .92rem/1.55 var(--sans);text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere;display:flex;align-items:center;color:var(--raisin);padding:10px 0;min-height:44px}
+#r-prix .dvf-choix .dvf-precision{font:480 .84rem/1.6 var(--sans);color:#573f38;margin:11px 0 0}
+#r-prix .dvf-hors-vue{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:480px){#r-prix .dvf-choix{margin-inline:-6px}#r-prix .dvf-choix .dvf-options{grid-template-columns:1fr;row-gap:11px}}
+@media print{#r-prix .dvf-choix{break-inside:avoid}}
+#r-prix .dvf-entete{display:none}
+@media(max-width:480px){
+ #r-prix .dvf-lecture .dvf-entete{display:block;color:var(--raisin);font:665 .91rem/1.45 var(--sans);margin-top:14px;overflow-wrap:anywhere}
+ #r-prix .dvf-lecture .dvf-entete+.dvf-libelle{margin-top:5px}
+}

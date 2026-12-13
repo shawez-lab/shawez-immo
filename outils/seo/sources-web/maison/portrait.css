@@ -1,0 +1,169 @@
+/* Shawez Ali et son équipe */
+#r-apropos {
+  --pt-air: clamp(68px, 8vw, 128px);
+  --pt-gap: clamp(48px, 7vw, 110px);
+  --pt-col: minmax(0, .98fr) minmax(0, 1fr);
+  padding-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
+  color: var(--ink);
+}
+#r-apropos figure { margin: 0; min-width: 0; }
+#r-apropos figure img { display: block; width: 100%; object-fit: cover; background: var(--stone); }
+#r-apropos :is(h1,h2,summary) {
+  font: 370 clamp(2.6rem, 4.65vw, 5rem)/1.01 var(--serif);
+  text-wrap: balance;
+  letter-spacing: -.042em;
+  margin: 0;
+}
+#r-apropos :is(h1,h2) em { font: inherit; letter-spacing: inherit; font-style: italic; color: var(--vin); }
+#r-apropos .pt-note {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 24px;
+  font: 700 .7rem/1.5 var(--sans);
+  color: var(--vin);
+  text-transform: uppercase;
+  letter-spacing: .16em;
+}
+#r-apropos .pt-note::before { content: ''; width: 44px; height: 1px; background: currentColor; }
+#r-apropos :is(a,summary,.pt-album):focus-visible { outline: 2px solid currentColor !important; outline-offset: 4px; }
+#r-apropos a { text-underline-offset: .3em; text-decoration-thickness: 1px; }
+#r-apropos a:hover { text-decoration-thickness: 2px; }
+#r-apropos .pt-liens { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 30px; margin-top: 30px; }
+#r-apropos :is(.pt-liens a,.pt-ancre,.pt-texte) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  gap: 14px;
+  color: var(--vin);
+  font: 650 .94rem/1.4 var(--sans);
+}
+#r-apropos .pt-liens .btn-primary { background: var(--vin); color: var(--papier); min-height: 56px; padding: 14px 22px; border-radius: 2px; }
+#r-apropos .pt-liens .btn-primary:hover { background: var(--night); }
+#r-apropos .pt-liens .btn-primary:focus-visible { outline-color: var(--vin) !important; }
+#r-apropos :is(.pt-liens,.pt-ancre,.pt-texte) span { font: 1.25rem/1 Georgia, serif; }
+#r-apropos .pt-bloc { padding-block: var(--pt-air); }
+#r-apropos :is(.pt-visite,.pt-pratique,.pt-equipe-entete,.pt-ouverture,.pt-dialogue) { display: grid; grid-template-columns: var(--pt-col); gap: var(--pt-gap); }
+#r-apropos .pt-recit p, #r-apropos .pt-lede, #r-apropos details p {
+  font: 460 clamp(1rem, 1.15vw, 1.125rem)/1.75 var(--sans);
+  color: var(--ink-2);
+  max-width: 58ch;
+  text-wrap: pretty;
+  margin: 0 0 1em;
+}
+#r-apropos .pt-recit > :last-child { margin-bottom: 0; }
+
+/* La rencontre */
+#r-apropos .pt-entree { border-bottom: 1px solid var(--line); }
+#r-apropos .pt-ouverture { align-items: center; }
+#r-apropos .pt-intro { padding-block: clamp(60px,6.6vw,104px); }
+#r-apropos #pt-titre { font-size: clamp(4.3rem,8.35vw,8.6rem); font-weight: 350; letter-spacing: -.055em; line-height: 1; }
+#r-apropos #pt-titre span { display: block; margin-top: 6px; font-size: clamp(1.6rem,2.4vw,2.75rem); line-height: 1.12; letter-spacing: -.026em; }
+#r-apropos .pt-intro .pt-note { margin-bottom: 38px; }
+#r-apropos .pt-lede { font-size: clamp(1rem,1.26vw,1.2rem); margin: 30px 0 0; max-width: 49ch; }
+#r-apropos .pt-ancre { font-size: .87rem; font-weight: 540; margin-top: 20px; }
+#r-apropos .pt-portrait { align-self: stretch; position: relative; min-height: clamp(545px, 47vw, 760px); margin-top: clamp(34px, 3.5vw, 56px); border-radius: 50% 50% 0 0 / 43% 43% 0 0; overflow: hidden; }
+#r-apropos .pt-portrait img { position: absolute; inset: 0; height: 100%; object-position: 51% 25%; }
+
+/* Deux séries photographiques. Défilement natif au doigt ou au clavier. */
+#r-apropos .pt-album {
+  --entre: clamp(16px,1.85vw,32px);
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: var(--entre);
+  align-items: start;
+  margin-top: clamp(38px, 4vw, 64px);
+}
+#r-apropos .pt-album img { height: auto; aspect-ratio: 4/5; }
+#r-apropos .pt-album:not(.pt-reportage) figure:nth-child(even) { margin-top: clamp(32px, 4vw, 64px); }
+#r-apropos figcaption { margin-top: 14px; font: italic 400 clamp(1.17rem, 1.6vw, 1.56rem)/1.2 var(--serif); color: var(--vin); }
+#r-apropos .pt-langues { background: var(--night); color: var(--night-ink); }
+#r-apropos .pt-dialogue { align-items: center; }
+#r-apropos .pt-dialogue figure { position: relative; align-self: stretch; min-height: 555px; }
+#r-apropos .pt-dialogue img { position: absolute; inset: 0; height: 100%; object-position: 50% 2%; }
+#r-apropos .pt-dialogue > div { padding-block: clamp(64px, 6vw, 92px); }
+#r-apropos .pt-langues :is(.pt-note,h2 em,.pt-liens a) { color: var(--night-accent); }
+#r-apropos .pt-langues .pt-recit { margin-top: 28px; }
+#r-apropos .pt-langues .pt-recit p { color: var(--night-ink); }
+#r-apropos .pt-langues .pt-liens { margin-top: 18px; }
+#r-apropos #equipe { background: var(--papier); color: var(--ink); margin: 0; padding: var(--pt-air) 0 !important; }
+#r-apropos .pt-reportage { grid-template-columns: 1.25fr 1fr .75fr; }
+#r-apropos .pt-reportage img { height: clamp(335px,36vw,560px); aspect-ratio: auto; }
+#r-apropos .pt-pratique { border-top: 1px solid var(--line); }
+#r-apropos .agency { margin-top: 28px; }
+#r-apropos .pt-reponses details { border-bottom: 1px solid var(--line); }
+#r-apropos .pt-reponses details:first-child { border-top: 1px solid var(--line); }
+#r-apropos summary { display: flex; align-items: center; justify-content: space-between; gap: 22px; font-size: clamp(1.38rem,1.88vw,1.98rem); line-height: 1.15; cursor: pointer; list-style: none; letter-spacing: -.026em; padding-block: 22px; text-wrap: pretty; }
+#r-apropos summary::-webkit-details-marker { display: none; }
+#r-apropos summary::after { content: '+'; color: var(--vin); font: 480 1.42rem/1 var(--sans); }
+#r-apropos details[open] summary::after { content: '−'; }
+#r-apropos details p { margin: -4px 0 22px; }
+#r-apropos details a { color: var(--vin); }
+#r-apropos + .maillage { border-top: 1px solid var(--line); }
+
+body[data-route="/a-propos"] .sec-ouvrir { width: 44px; height: 44px; padding: 0; justify-content: center; right: max(8px, (var(--gutter) - 44px)/2); }
+body[data-route="/a-propos"] .sec-ouvrir span { display: none; }
+@media(max-width:1120px) {
+  html body[data-route="/a-propos"]:has(.sec-ouvrir) #nav { padding-right: calc(var(--gutter) + 52px); }
+  html body[data-route="/a-propos"] #nav .brand { max-width: calc(100vw - 222px); }
+  body[data-route="/a-propos"] .sec-ouvrir {
+    inset: calc((var(--nav-h) - 44px)/2 + env(safe-area-inset-top,0px)) var(--gutter) auto auto;
+    color: var(--vin) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+}
+@media(max-width:1024px) {
+  #r-apropos { --pt-gap: 4.5vw; }
+  #r-apropos .pt-liens { gap: 10px 20px; }
+  #r-apropos .pt-ancre { margin-top: 4px; }
+  #r-apropos .pt-liens .btn-primary { padding-inline: 16px; }
+}
+@media(max-width:760px) {
+  #r-apropos { --pt-col: minmax(0,1fr); --pt-gap: 22px; --pt-air: 54px; }
+  #r-apropos .pt-ouverture { gap: 0; }
+  #r-apropos .pt-portrait { order: -1; min-height: 0; margin-top: 24px; height: clamp(244px, 79vw, 440px); max-width: 470px; width: 100%; justify-self: center; }
+  #r-apropos .pt-portrait img { object-position: 50% 12%; }
+  #r-apropos .pt-intro { padding-block: 30px 22px; }
+  #r-apropos .pt-note, #r-apropos .pt-intro .pt-note { font-size: .66rem; margin-bottom: 18px; }
+  #r-apropos #pt-titre { font-size: clamp(3.75rem,16.9vw,6rem); }
+  #r-apropos #pt-titre span { font-size: clamp(1.28rem,5.75vw,2rem); margin-top: 2px; }
+  #r-apropos .pt-lede { margin-top: 16px; line-height: 1.58; }
+  #r-apropos .pt-liens { gap: 6px 16px; margin-top: 20px; }
+  #r-apropos .pt-liens a { font-size: .89rem; gap: 8px; }
+  #r-apropos .pt-liens .btn-primary { padding-inline: 14px; min-height: 50px; }
+  #r-apropos .pt-ancre { min-height: 40px; }
+  #r-apropos h2 { font-size: clamp(2.16rem, 10.1vw, 3.45rem); }
+  #r-apropos .pt-recit p, #r-apropos details p { line-height: 1.64; }
+  #r-apropos .pt-album {
+    --entre: 14px;
+    grid-template-columns: none;
+    grid-auto-columns: min(76vw, 352px);
+    grid-auto-flow: column;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    margin: 28px calc(-1 * var(--gutter)) 0;
+    scroll-padding-inline: var(--gutter);
+    padding: 0 var(--gutter) 16px;
+    scrollbar-color: var(--vin) var(--stone);
+    scrollbar-width: thin;
+    outline-offset: -3px !important;
+  }
+  #r-apropos .pt-album figure { scroll-snap-align: start; }
+  #r-apropos .pt-album:not(.pt-reportage) figure:nth-child(even) { margin-top: 0; }
+  #r-apropos .pt-reportage img { height: auto; aspect-ratio: 3/4; }
+  #r-apropos .pt-dialogue { gap: 0; }
+  #r-apropos .pt-dialogue figure { min-height: 0; height: clamp(225px,76vw,396px); margin-inline: calc(-1 * var(--gutter)); }
+  #r-apropos .pt-dialogue img { object-position: 50% 1%; }
+  #r-apropos .pt-dialogue > div { padding: 34px 0 38px; }
+  #r-apropos .pt-langues .pt-recit { margin-top: 18px; }
+  #r-apropos .agency { margin-top: 16px; }
+  #r-apropos :is(a,summary,.pt-album) { scroll-margin-block: 14px calc(88px + env(safe-area-inset-bottom,0px)); }
+  body[data-route="/a-propos"]:has(#r-apropos :focus-visible) #stickybar { visibility: hidden; }
+}
+@media(max-width:362px) {
+  #r-apropos .pt-liens .btn-primary { width: 100%; justify-content: space-between; }
+  #r-apropos .pt-intro .pt-liens { gap: 4px; }
+  #r-apropos .pt-intro .pt-liens a[href^="tel"] { min-height: 42px; }
+}

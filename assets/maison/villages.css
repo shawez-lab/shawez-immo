@@ -1,18 +1,1 @@
-/* Ventes comparées et trajets du quotidien. */
-main .art-grid .article .sa-village {
-  margin: clamp(32px, 5vw, 56px) 0;
-  padding: clamp(22px, 3vw, 36px) 0 16px;
-  border-block: 1px solid #dad1c4;
-}
-main .art-grid .article .sa-village h2 { margin-top: 0; scroll-margin-top: 106px; }
-main .art-grid .article .sa-village h3 { margin: 1.15em 0 .45em; }
-main .art-grid .article .sa-village strong { color: #641e32; font-weight: 720; font-variant-numeric: tabular-nums; }
-main .art-grid .article .sa-village-sources {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.6rem;
-  font: 660 .9rem/1.5 var(--sans);
-}
-main .art-grid .article .sa-village-sources a { padding: .8rem 0; }
-main .art-grid .article .sa-village a { color: #641e32; text-decoration: underline; text-underline-offset: .18em; }
-main .art-grid .article .sa-village a:focus-visible { outline: 2px solid #641e32; outline-offset: 3px; }
+main .art-grid .article .sa-village{margin:clamp(32px,5vw,56px) 0;padding:clamp(22px,3vw,36px) 0 16px;border-block:1px solid #dad1c4}main .art-grid .article .sa-village h2{margin-top:0;scroll-margin-top:106px}main .art-grid .article .sa-village h3{margin:1.15em 0 .45em}main .art-grid .article .sa-village strong{color:#641e32;font-weight:720;font-variant-numeric:tabular-nums}main .art-grid .article .sa-village-sources{display:flex;flex-wrap:wrap;gap:0 1.6rem;font:660 .9rem/1.5 var(--sans)}main .art-grid .article .sa-village-sources a{padding:.8rem 0}main .art-grid .article .sa-village a{color:#641e32;text-decoration:underline;text-underline-offset:.18em}main .art-grid .article .sa-village a:focus-visible{outline:2px solid #641e32;outline-offset:3px}

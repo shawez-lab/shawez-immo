@@ -240,7 +240,18 @@ def ges(a):
     if a.get('ges') and re.fullmatch(r'[A-G]', str(a['ges'])):
         return a['ges']
     m = re.search(r'\bGES\s*[:\-]?\s*(?:classe\s*)?([A-G])\b', a.get('description_expurgee') or '')
-    return m.group(1) if m else None
+    if m:
+        return m.group(1)
+    # Trois étiquettes climat relues sur les fiches publiques de l’agence le
+    # 13/12/2026. La classe C figure sur le visuel, sans déduction de seuil.
+    # Retirer le complément dès qu’une pièce de l’annonce change.
+    releve = {'481': ('659', 12), '519': ('771', 13), '529': ('776', 13)}
+    attendu = releve.get(str(a.get('ref')))
+    if (attendu and not a.get('ges') and attendu == (a.get('id'), a.get('ges_kg_co2_m2_an'))):
+        from lectures_biens import lecture_valide
+        if lecture_valide(a):
+            return 'C'
+    return None
 
 
 def honoraires(a):
@@ -649,7 +660,7 @@ D.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest
   if(h==='#visite')mesure('visiter',true); else if(h.indexOf('wa.me/')>=0)mesure('whatsapp',true); else if(h.indexOf('tel:')===0)mesure('appel',true);
   else if(a.id==='bf-vs'||a.id==='bf-igbtn')mesure('video',true); },true);
 /* bloc « Visitez ce bien en 2 clics » : son script arrive une fois la page affichée (photos et texte d'abord) */
-if($('[data-rdv]',fiche)){ var rdvjs=function(){ if(D.getElementById('rdv-js'))return; var sc=D.createElement('script'); sc.id='rdv-js'; sc.src='/assets/rdv.js?v=7d7685c1442f'; sc.async=true; D.body.appendChild(sc); };
+if($('[data-rdv]',fiche)){ var rdvjs=function(){ if(D.getElementById('rdv-js'))return; var sc=D.createElement('script'); sc.id='rdv-js'; sc.src='/assets/rdv.js?v=ae28f8b3e71e'; sc.async=true; D.body.appendChild(sc); };
   if(D.readyState==='complete')setTimeout(rdvjs,0); else window.addEventListener('load',function(){ setTimeout(rdvjs,0); }); }
 /* « Visiter ce bien » : la page bouge encore pendant le défilement (photos et vidéo qui se chargent) ; on vérifie l'arrivée */
 var vis=$('#visite');
@@ -1080,6 +1091,13 @@ def fiche(a, ph, medias, base, voisins, taux, partages=()):
               % (tags, E(nom_fiche).replace(' m²','&nbsp;m²'), E(lieu(a)), E(ref), keys)) + card.replace('{cls}', 'bf-mob')
 
     if partages:
+        total = max(nombre for nombre, autre in partages)
+        avertissement = ('Toutes les photos figurent également sur la fiche d’un autre lot.'
+                          if total == nb else f'{total} des {nb} photos figurent également sur la fiche d’un autre lot.')
+        stage += ('<p class="bf-note" style="margin:12px 0 0">'
+                  '<strong>Lot de %s&nbsp;m²</strong> · %s '
+                  '<a class="link" href="#h-galerie-commune" style="display:inline-flex;align-items:center;min-height:44px">Distinguer les lots</a></p>'
+                  % (E(fr(a['surface'], True)), avertissement))
         liens = ''.join(
             '<p class="bf-note">%d photos de cette galerie figurent aussi sur la '
             '<a class="link" href="%s">fiche de %s&nbsp;m² (réf. %s)</a>.</p>'

@@ -421,8 +421,7 @@ fr(
      "<p>L'odeur, l'humidité d'une cave, le voisinage un samedi soir, un chantier prévu à côté : je le dis à l'acheteur, "
      "même quand ce n'est pas flatteur. C'est ce qui rend la visite à distance fiable.</p>"),
     ("vendeur", "Pour vous, vendeur",
-     "<p>Un bien bien filmé est vu par des acheteurs qui n'auraient jamais fait le déplacement. Et les visites physiques "
-     "sont moins nombreuses, mais plus sérieuses. " + LANGUES_FR + "</p>"),
+     "<p>La vidéo permet aux acheteurs éloignés de repérer une marche à l’entrée, le passage entre deux pièces ou la vue depuis une fenêtre. Ils peuvent ensuite préparer leurs questions avant de se déplacer. " + LANGUES_FR + "</p>"),
   ],
   faq=[
     ("Peut-on acheter un bien sans l'avoir visité ?",

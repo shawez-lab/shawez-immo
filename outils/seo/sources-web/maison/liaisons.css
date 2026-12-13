@@ -1,0 +1,36 @@
+/* Ponts entre un conseil et les ventes de la même commune. */
+main .article .sa-local {
+  margin: clamp(24px, 4vw, 40px) 0;
+  padding: 18px 0 12px;
+  border-block: 1px solid #dad1c4;
+  overflow-wrap: anywhere;
+}
+main .article .sa-local > span {
+  display: block;
+  font: 700 .71rem/1.5 var(--sans);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: #685c54;
+}
+main .article .sa-local a {
+  display: block;
+  padding: 9px 0;
+  color: #641e32;
+  font: 430 clamp(1.34rem, 2.2vw, 1.66rem)/1.22 var(--serif);
+  letter-spacing: -.018em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #b59c92;
+  text-underline-offset: .16em;
+}
+main .article .sa-local a:hover { text-decoration-color: currentColor; }
+main .article .sa-local details { margin: 0; padding: 0; border: 0; }
+main .article .sa-local summary {
+  display: list-item;
+  padding: 12px 0;
+  color: #641e32;
+  font: 650 .93rem/1.5 var(--sans);
+  cursor: pointer;
+}
+main .article .sa-local details a { border-top: 1px solid #dad1c4; font-size: 1.26rem; padding: 13px 0; }
+main .article .sa-local :is(a,summary):focus-visible { outline: 2px solid #641e32; outline-offset: 3px; }

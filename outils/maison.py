@@ -183,7 +183,11 @@ def appliquer(s, chemin):
             or 'class="dq-shell dq-footer"' in s or '<h2 id="biens">' in s):
         styles.append('lecture-mobile')
     bloc=['<!-- maison-bourgogne -->','<link rel="icon" type="image/svg+xml" href="'+_BASE+'icone.svg">']
-    for police in ('newsreader','manrope'):
+    titre = re.search(r'<h1\b[^>]*>.*?</h1>',s,re.S)
+    polices = ['newsreader','manrope']
+    if titre and '<em' in titre[0]:
+        polices.append('newsreader-italic')
+    for police in polices:
         bloc.append(f'<link rel="preload" href="{_BASE}{police}.woff2" as="font" type="font/woff2" crossorigin>')
     for style in styles:
         bloc.append('<link rel="stylesheet" href="' + ressource(style + '.css') + '">')

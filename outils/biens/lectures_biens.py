@@ -49,7 +49,7 @@ def introduction(annonce):
     contenu = ''.join('<p>'+texte(p)+'</p>' for p in article['paragraphes'])
     if article.get('lien'):
         chemin, label = article['lien']
-        if re.fullmatch(r'/(?:estimation-immobiliere-dijon/[a-z0-9-]+|prix-immobilier-[a-z-]+|acheter-un-chateau-en-bourgogne)/', chemin):
+        if re.fullmatch(r'/(?:conseils-vendeurs/[a-z0-9-]+|estimation-immobiliere-dijon/[a-z0-9-]+|prix-immobilier-[a-z-]+|acheter-un-chateau-en-bourgogne)/', chemin):
             contenu += '<p><a class="link" href="'+chemin+'">'+texte(label)+'</a></p>'
     from reperes_communes import reperes
     return ('<section class="bf-sec" aria-labelledby="h-lecture-bien">'
