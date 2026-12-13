@@ -401,6 +401,9 @@ def construire(root=ROOT):
     t3 = [v for v in appartements if v['pieces'] == 3]
     faq_dvf = [f'En {an}, le prix médian est de {fr(stats(appartements)["median_m2"])} €/m² sur {len(appartements)} ventes d’appartements, et de {fr(stats(maisons)["median_m2"])} €/m² sur {len(maisons)} ventes de maisons à Dijon. Source : DVF, ventes simples du jeu local.',
                f'En {an}, les appartements de trois pièces vendus à Dijon ont une surface médiane de {fr(statistics.median(v["surface"] for v in t3))} m² et un prix de vente médian de {fr(stats(t3)["median_prix"])} €, soit un prix au m² médian de {fr(stats(t3)["median_m2"])} €/m². Ces repères DVF ne remplacent pas une visite.']
+    # La nouvelle FAQ couvre le semestre et contient aussi ses propres liens.
+    if 'id="prix-median"' in s:
+        faq_dvf = []
     for question, reponse in zip(('Quel est le prix au m² à Dijon', 'Combien vaut un T3 à Dijon'), faq_dvf):
         s = re.sub(r'(<details><summary>' + re.escape(question) + r'.*?</summary><div class="a"><p>).*?(</p>)', lambda m: m[1] + e(reponse) + m[2], s, count=1, flags=re.S)
     contenu = (f'<section class="shell dq dq-section" id="prix-reels" aria-labelledby="dvf-t"><p class="dq-kicker">Dijon · DVF {an}</p><h2 id="dvf-t">Ce qui s’est réellement vendu à Dijon.</h2>'

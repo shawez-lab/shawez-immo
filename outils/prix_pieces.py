@@ -49,6 +49,7 @@ def bloc():
             '<div class="dp-choix"></div></div>'
             '<div class="dp-fiches" aria-live="polite" aria-atomic="true">'+tableaux+'</div></div>'
             '<div class="dp-suite"><div><p>Je commence par le quartier et la surface. Pour deux T3 de même taille, je regarde ensuite l’étage, la lumière et les travaux de copropriété.</p>'
+            '<p><a class="link" href="#estimation-texte">Comparer deux maisons de 60&nbsp;m² à Montchapet et à Université</a></p>'
             '<p class="dp-source">Source · <a href="'+SOURCE+'">DVF géolocalisée</a>, DGFiP et Etalab, édition du 20 octobre 2026.</p></div>'
             '<a class="btn btn-primary" href="#formulaire">Demander mon avis de valeur <span class="arw" aria-hidden="true">↑</span></a></div>'
             '<details><summary>Quelles ventes sont retenues à Dijon&nbsp;?</summary>'
@@ -69,5 +70,7 @@ def appliquer(s):
         raise ValueError('Point d’insertion introuvable sur la page d’estimation de Dijon')
     s=s.replace(ancre,bloc()+ancre,1)
     i = s.index('</p>', s.index(entree)) + 4
-    return (s[:i]+'<!-- acces-pieces --><a class="dp-acces" href="#prix-par-pieces">'
-            'Prix de vente à Dijon par nombre de pièces <span aria-hidden="true">↓</span></a><!-- /acces-pieces -->'+s[i:])
+    return (s[:i]+'<!-- acces-pieces --><div class="est-reperes" role="group" aria-label="Accès direct">'
+            '<a class="dp-acces" href="#prix-par-pieces">Prix par pièces</a>'
+            '<a href="#quartiers">Les 9 quartiers</a><a href="#faq">Questions</a>'
+            '</div><!-- /acces-pieces -->'+s[i:])

@@ -5,10 +5,24 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'biens'))
-from build_biens import carac
+from build_biens import carac, dimensions_logement
 
 
 class CaracteristiquesTests(unittest.TestCase):
+    def test_surface_et_pieces_uniquement_pour_les_logements(self):
+        offre = {'pieces': 3, 'surface': 63}
+        for type_bien in ('Place', 'Residence', 'Apartment', 'SingleFamilyResidence'):
+            for fiche in (True, False):
+                with self.subTest(type_bien=type_bien, fiche=fiche):
+                    bien = {'@type': type_bien}
+                    dimensions_logement(bien, offre, fiche)
+                    logement = type_bien in ('Apartment', 'SingleFamilyResidence')
+                    self.assertEqual('floorSize' in bien, logement)
+                    self.assertEqual('numberOfRooms' in bien, logement and fiche)
+                    if logement:
+                        self.assertEqual(bien['floorSize']['unitCode'], 'MTK')
+                        self.assertEqual(bien['floorSize']['value'], 63)
+
     def test_null_ne_change_pas_les_decimales_ni_la_source(self):
         cas = [
             ('1,59,null', '1,59'),

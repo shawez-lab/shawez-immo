@@ -1,7 +1,35 @@
-#r-estimation .dp-acces {
+#r-estimation .est-origine {
+  color:#efd9be; margin:9px 0 0; font:500 .85rem/1.6 var(--sans);
+}
+#r-estimation .est-origine a { color:inherit; text-decoration:underline; text-underline-offset:.2em }
+#r-estimation .est-origine a:last-child { white-space:nowrap }
+#r-estimation #prix-median strong { color:#fff; font-weight:650; white-space:nowrap; font-variant-numeric:tabular-nums }
+#r-estimation .est-reperes {
+  display:flex; flex-wrap:wrap; gap:0 clamp(14px,2vw,28px); margin-top:10px;
+  padding-top:3px; border-top:1px solid #efd9be42;
+}
+#r-estimation .est-reperes a {
   display:inline-flex; gap:12px; align-items:center; min-height:44px;
-  color:#efd9be; font:600 .88rem/1.5 var(--texte);
+  color:#efd9be; font:600 .87rem/1.5 var(--sans);
   text-decoration:underline; text-underline-offset:.24em;
+}
+#r-estimation .est-reperes a:hover, #r-estimation .est-origine a:hover { color:white }
+#r-estimation :is(#faq,#quartiers,#estimation-texte) { scroll-margin-top:calc(var(--nav-h) + 18px) }
+#r-estimation #faq { font-size:clamp(1.7rem,2.4vw,2.2rem); margin-block:28px 8px }
+#r-estimation .search-reponses h2 { font-size:clamp(1.9rem,3vw,2.75rem); line-height:1.13; margin-bottom:0 }
+#r-estimation .est-auteur { color:var(--cote); font:550 .9rem/1.6 var(--sans); margin:0 0 10px }
+#r-estimation .search-reponse { border-left:1px solid var(--filet) }
+#r-estimation .search-reponse .label { color:var(--cote); line-height:1.5 }
+@media(max-width:600px) {
+  #r-estimation .est-photo img { object-position:55% 40%; transform:none }
+  #r-estimation .est-photo::after {
+    background:linear-gradient(90deg,#251710bf,#25171075 64%,#25171050),
+               linear-gradient(0deg,#30151efe 3%,#30151ebd 58%,#30151e5c 80%,#30151e88);
+  }
+  #r-estimation .est-entree > div { padding-block:28px 16px }
+  #r-estimation .est-entree .estimation-actions { margin-top:18px; row-gap:12px }
+  #r-estimation .est-reperes { justify-content:space-between; gap:0 8px }
+  #r-estimation .est-reperes a { font-size:clamp(.775rem,3.55vw,.88rem) }
 }
 #prix-par-pieces {
   margin-block:clamp(54px,7vw,126px); padding-top:clamp(30px,5vw,75px);

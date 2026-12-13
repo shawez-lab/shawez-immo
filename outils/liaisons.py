@@ -36,6 +36,8 @@ _COMMUNES = {
         "beaune-saint-jacques-appartement-lumiere-espaces",
         "beaune-saint-martin-montagne-maison-terrain-vue",
         "beaune-sans-voiture-tester-semaine-ordinaire",
+        "challanges-beaune-maison-hameau-cour-dependances",
+        "gigny-beaune-maison-hameau-usages-dossier-vente",
     )),
     "bligny-les-beaune": ("Bligny-lès-Beaune", (
         "bligny-les-beaune-maison-terrain-en-longueur",
@@ -81,6 +83,9 @@ _COMMUNES = {
     )),
     "magny-sur-tille": ("Magny-sur-Tille", (
         "magny-sur-tille-norges-etangs-abbayotte",
+    )),
+    "marsannay-la-cote": ("Marsannay-la-Côte", (
+        "marsannay-champagne-haute-maison-jumelee",
     )),
     "meursault": ("Meursault", (
         "meursault-maison-vigneronne-cour-histoire",

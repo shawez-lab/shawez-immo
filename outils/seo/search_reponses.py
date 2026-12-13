@@ -15,9 +15,6 @@ MANDAT = ('Je prends uniquement des mandats exclusifs en vente. Votre bien garde
 DELAI = ('Il faut habituellement compter environ trois mois entre le compromis et l’acte authentique, '
          'selon le financement, les conditions suspensives et la préparation du dossier ; ce n’est pas un délai légal fixe. '
          'Le temps nécessaire pour trouver l’acheteur dépend du bien et du prix de départ.')
-FIABILITE = ('Une estimation en ligne donne une fourchette indicative à partir des ventes DVF autour de l’adresse. '
-             'Elle ne voit pas directement l’état, la lumière, la vue, les travaux ni les charges de copropriété ; '
-             'une visite permet de préciser l’avis de valeur.')
 LANGUES = ['fr', 'en', 'hi', 'ur', 'pa', 'fa', 'el', 'ar']
 MAP = 'https://www.google.com/maps/search/?api=1&query=Shawez%20Ali&query_place_id=ChIJqQpGAKPcg6gRg_CLthoGaP8'
 SITE = 'https://shawez-immo.com'
@@ -46,7 +43,7 @@ def reponses(root):
     preuve = (f'La fiche Google de Shawez Ali affiche {score}/5 sur {note["nombre"]} avis au relevé du '
               f'{note["releve_le"]} ; ce relevé daté ne donne pas le nombre d’avis d’aujourd’hui.')
     tous = stats([v for v in ville if v['mois'] // 100 == an])
-    prix_ap = f'{fr(ap["median_m2"])} €/m² sur {ap["ventes"]} ventes d’appartements'
+    prix_ap = f'{fr(ap["median_m2"])} €/m² sur {fr(ap["ventes"])} ventes d’appartements'
     prix_ma = f'{fr(ma["median_m2"])} €/m² sur {ma["ventes"]} ventes de maisons'
     mont = next(q for q in quartiers if q['slug'] == 'montchapet')
     sm = stats([v for v in mont['ventes'] if v['mois'] // 100 == an])
@@ -63,10 +60,10 @@ def reponses(root):
       '/agent-immobilier-dijon/': [('Choisir un agent immobilier à Dijon', choix)],
       '/avis/': [('Agent immobilier à Dijon : les avis', preuve + f' Les avis de {NOM} se lisent dans leur texte réel sur sa fiche Google.')],
       '/estimation-immobiliere-dijon/': [
-        ('Estimation immobilière à Dijon', f'À Dijon, la médiane des ventes simples DVF de {an} est de {fr(tous["median_m2"])} €/m², appartements et maisons réunis ; les deux types séparés donnent {prix_ap} et {prix_ma}. {NOM}, part de ces ventes et visite votre bien pour vous remettre un avis de valeur écrit, offert et sans engagement.'),
-        ('Estimation d’une maison à Dijon', f'L’estimation d’une maison à Dijon est offerte et sans engagement. {NOM}, visite la maison, examine le terrain, les travaux et le DPE puis remet un avis de valeur écrit ; le repère DVF communal de {an} est de {prix_ma}.'),
-        ('Combien vaut mon appartement à Dijon ?', f'Le repère communal est de {prix_ap} en {an}, et le prix de votre appartement dépend de son état, de l’étage, de la lumière et de la copropriété. {NOM}, compare les ventes proches et les caractéristiques du logement dans un avis de valeur écrit offert.'),
-        ('Une estimation immobilière en ligne est-elle fiable ?', FIABILITE + f' {NOM}, propose cette visite offerte et sans engagement.')],
+        ('Pourquoi séparer maisons et appartements ?', f'En {an}, les ventes à Dijon donnent {prix_ap} et {prix_ma}. {NOM}, écarte les ventes de l’autre catégorie avant d’étudier une adresse.'),
+        ('Un jardin change-t-il le prix de la maison ?', f'Un jardin de plain-pied accessible depuis le séjour et une parcelle en pente ne rendent pas le même service. {NOM}, examine les accès et la partie du terrain réellement utilisable.'),
+        ('Deux appartements dans le même immeuble', f'Une fenêtre sur cour, un ascenseur qui s’arrête un étage plus bas ou des travaux à prévoir peuvent expliquer un écart. {NOM}, précise les différences retenues dans son avis écrit.'),
+        ('Un bien déjà proposé à la vente', f'Un prix d’annonce traduit ce que demande le vendeur. {NOM}, recherche les montants réellement signés pour des logements voisins avant de rapprocher les deux chiffres.')],
       '/prix-immobilier-dijon/': [('Prix au m² à Dijon en 2026', reponse(ville, an))],
       '/vendre-bien-immobilier-dijon/': [
         ('Vendre sa maison rapidement à Dijon', 'Un prix argumenté par les ventes réelles, un dossier préparé et une présentation claire sont les leviers pour vendre. ' + f'{NOM}, réalise l’estimation offerte, organise les photos et le film, puis suit les visites et la négociation sans promettre un délai de recherche d’acheteur.'),
@@ -86,9 +83,17 @@ def bloc_reponses(s, chemin, root):
     items = reponses(root).get(chemin, [])
     if not items:
         return s
+    if chemin == '/estimation-immobiliere-dijon/':
+        # La signature est commune aux quatre explications du même auteur.
+        items=[(q,a.replace(NOM+', écarte','J’écarte').replace(NOM+', examine','J’examine')
+                   .replace(NOM+', précise','Je précise').replace('dans son avis écrit','dans mon avis écrit')
+                   .replace(NOM+', recherche','Je recherche'))
+               for q,a in items]
     contenu = '<!-- search-reponses --><div class="search-reponses">' + ''.join(
         f'<div class="search-reponse"><p class="label">{html.escape(q)}</p><p>{html.escape(a)}</p></div>' for q, a in items
     ) + '</div><!-- /search-reponses -->'
+    if chemin == '/estimation-immobiliere-dijon/':
+        contenu=contenu.replace('<div class="search-reponses">','<div class="search-reponses"><h2>Comment je choisis les ventes comparables</h2><p class="est-auteur">'+html.escape(NOM)+'</p>',1)
     if '/assets/search-reponses.css' not in s:
         s = s.replace('</head>', '<link rel="stylesheet" href="/assets/search-reponses.css"></head>', 1)
     ancre = '<!-- search-reponses-anchor -->'
@@ -195,9 +200,11 @@ def appliquer(s, chemin, root):
 def questions(s, chemin, root):
     ajouts = []
     if chemin == '/estimation-immobiliere-dijon/':
-        rep = reponses(root)[chemin]
-        ajouts = [('Faire estimer sa maison à Dijon, ça coûte combien ?', rep[1][1]),
-                  ('Une estimation en ligne est-elle fiable ?', rep[3][1])]
+        if __package__:
+            from .avis_dijon import appliquer as avis
+        else:
+            from avis_dijon import appliquer as avis
+        return avis(s)
     elif chemin == '/vendre-bien-immobilier-dijon/':
         from search_finitions import HONORAIRES
         ajouts = [('Mandat exclusif ou mandat simple ?', MANDAT), ('Combien de temps prend une vente ?', DELAI), ('Combien coûtent les honoraires ?', HONORAIRES)]

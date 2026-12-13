@@ -688,6 +688,16 @@ SCHEMA = {'Appartement': 'Apartment', 'Duplex': 'Apartment', 'Studio': 'Apartmen
           'Propriété': 'SingleFamilyResidence', 'Château': 'SingleFamilyResidence', 'Viager': 'SingleFamilyResidence', 'Immeuble': 'Residence'}
 
 
+def dimensions_logement(bien, a, fiche=False):
+    """Les champs propres à Accommodation ne décrivent ni un terrain ni un immeuble entier."""
+    if bien['@type'] not in ('Apartment', 'SingleFamilyResidence'):
+        return
+    if fiche and a.get('pieces'):
+        bien['numberOfRooms'] = a['pieces']
+    if a.get('surface'):
+        bien['floorSize'] = {'@type': 'QuantitativeValue', 'value': a['surface'], 'unitCode': 'MTK'}
+
+
 def taux_simulateur():
     s = open(P('simulateur-pret-immobilier-dijon', 'index.html'), encoding='utf-8').read()
     t = re.search(r'var TAUX=\{15:([\d.]+),20:([\d.]+),25:([\d.]+)\};', s)
@@ -1027,8 +1037,7 @@ def fiche(a, ph, medias, base, voisins, taux):
     imgs = ['%s/assets/biens/%s/%d-%d.webp' % (SITE, urllib.parse.quote(ref), n, tl[-1][0]) for n, tl in ph[:8]]
     bien = {'@type': SCHEMA.get(a['type'], 'Place'), 'name': t,
             'address': {'@type': 'PostalAddress', 'addressLocality': a['commune'], 'postalCode': a.get('cp') or '', 'addressCountry': 'FR'}}
-    if a.get('pieces') and a['type'] not in TERRAINS: bien['numberOfRooms'] = a['pieces']
-    if a.get('surface'): bien['floorSize'] = {'@type': 'QuantitativeValue', 'value': a['surface'], 'unitCode': 'MTK'}
+    dimensions_logement(bien, a, fiche=True)
     offre = {'@type': 'Offer', 'url': url, 'businessFunction': 'https://purl.org/goodrelations/v1#Sell',
              'availability': 'https://schema.org/InStock' if actif else 'https://schema.org/SoldOut', 'seller': {'@id': SITE + '/#gravelin'}}
     if prix:
@@ -1145,7 +1154,7 @@ def page_liste(base, liste, vendus, medias):
     for i, (a, ph) in enumerate(liste, 1):
         bien = {'@type': SCHEMA.get(a['type'], 'Place'), 'name': titre(a),
                 'address': {'@type': 'PostalAddress', 'addressLocality': a['commune'], 'postalCode': a.get('cp') or '', 'addressCountry': 'FR'}}
-        if a.get('surface'): bien['floorSize'] = {'@type': 'QuantitativeValue', 'value': a['surface'], 'unitCode': 'MTK'}
+        dimensions_logement(bien, a)
         it = {'@type': 'Offer', 'name': titre(a), 'url': SITE + chemin_fiche(a), 'image': '%s/assets/biens/%s/og.jpg' % (SITE, urllib.parse.quote(a['ref'])),
               'availability': 'https://schema.org/InStock', 'seller': {'@id': SITE + '/#gravelin'}, 'itemOffered': bien}
         if a.get('prix'):
