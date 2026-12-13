@@ -99,15 +99,13 @@ en(
     ("two-forms", "Compromis or promesse de vente",
      "<p>The <strong>compromis de vente</strong> commits both sides: the seller to sell, the buyer to buy, subject to "
      "the conditions written in it. The <strong>promesse unilatérale de vente</strong> commits only the seller, who "
-     "reserves the property for you for a set time; you pay an option fee, often around 10% of the price, which you "
-     "lose if you do not buy without a valid reason. Both are common; the compromis is the most frequent in my "
-     "area.</p>"),
+     "reserves the property for you for a set time. An option fee is often agreed, typically around 10% of the price. Ask the notaire to explain the deadline for exercising your option, the cooling-off period and the conditions for getting the fee back.</p><p>Sources in French, checked on 13 December 2026. <a class=\"link\" href=\"https://www.notaires.fr/fr/immobilier-fiscalite/achat-et-vente-les-etapes/la-promesse-de-vente-et-le-compromis-de-vente\" hreflang=\"fr\">Notaires de France on the two agreements</a> · <a class=\"link\" href=\"https://paris.notaires.fr/fr/actualites/les-sommes-versees-par-lacquereur-lors-de-lavant-contrat\" hreflang=\"fr\">Paris notaries on deposits and fees</a>.</p>"),
     ("contents", "What it contains",
      "<ul>"
      "<li>The identities of the parties, the description of the property and of what is included.</li>"
      "<li>The price, the agency fee and who pays it, and the date planned for the final deed.</li>"
      "<li>The surveys (diagnostics), the planning information and, for an apartment, the copropriété documents.</li>"
-     "<li>The deposit, usually between 5 and 10% of the price, paid to the notaire.</li>"
+     "<li>Any agreed deposit, often 5% to 10% of the price, and who will hold it.</li>"
      "<li>The conditions precedent (conditions suspensives).</li>"
      "</ul>"),
     ("conditions", "The conditions that protect you",
@@ -139,8 +137,7 @@ en(
     ("Is the compromis legally binding?",
      "Yes, for both sides, subject to its conditions and to the buyer's 10-day cooling-off period."),
     ("How much is the deposit?",
-     "Usually between 5 and 10% of the price. It is paid to the notaire and counts towards the price at the final "
-     "deed."),
+     "If agreed, the deposit is often 5% to 10% of the price. The agreement identifies who holds it. The amount is credited towards the price at completion."),
     ("Can I sign the compromis from abroad?",
      "Often yes, by electronic signature, or through a power of attorney."),
     ("What if my mortgage is refused?",
@@ -703,12 +700,11 @@ en(
         "frames each step, from the reservation to the handover.",
   sections=[
     ("reservation", "The reservation contract",
-     "<p>You first sign a reservation contract with the developer. The deposit is limited by law: at most 5% of the "
-     "price if the sale is signed within a year, 2% within two years, nothing beyond. As a private buyer, you have the "
+     "<p>If the developer asks for a reservation deposit, check the date planned for the final deed. The cap is 5% of the price for a wait of less than one year and 2% for one to two years. No deposit may be requested for a longer wait. As a private buyer, you have the "
      "10-day cooling-off period.</p>"),
     ("payments", "Staged payments set by law",
      "<p>You pay as the building progresses, with caps set by law: up to 35% when the foundations are finished, 70% "
-     "when the building is weather-tight, 95% when it is completed, and the balance at handover.</p>"),
+     "when the building is weather-tight and 95% at completion. The final 5% is due at handover if there are no outstanding concerns about conformity with the deed. If you have concerns, ask your notaire about holding the balance in escrow.</p><p>Sources in French, checked on 13 December 2026. <a class=\"link\" href=\"https://www.service-public.gouv.fr/particuliers/vosdroits/F2963\" hreflang=\"fr\">Service Public on reservation deposits</a> · <a class=\"link\" href=\"https://www.service-public.gouv.fr/particuliers/vosdroits/F39743\" hreflang=\"fr\">Service Public on staged payments</a>.</p>"),
     ("costs", "Lower buying costs",
      "<p>The notaire's costs on a new build are much lower than on an existing home, around 2 to 3% of the price, "
      "because the price already includes VAT. The new homes follow the current environmental standard, which helps the "
@@ -723,10 +719,9 @@ en(
   ],
   faq=[
     ("How much deposit for an off-plan reservation?",
-     "At most 5% if the sale is signed within a year, 2% within two years, and nothing beyond."),
+     "Up to 5% if the final deed is scheduled in less than a year, 2% from one to two years, and no deposit beyond two years."),
     ("When do I pay for an off-plan home?",
-     "In stages, capped by law: 35% at the foundations, 70% when weather-tight, 95% at completion, the balance at "
-     "handover."),
+     "Cumulative limits are 35% at foundation completion, 70% when weather-tight and 95% on completion. The final 5% is due at handover if the property conforms to the deed."),
     ("Are the notaire's costs lower for a new build?",
      "Yes, around 2 to 3% of the price instead of 7 to 8% for an existing home."),
     ("What if there are defects after handover?",
