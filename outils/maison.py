@@ -182,7 +182,7 @@ def appliquer(s, chemin):
     if (tableaux or chemin in ('index.html','vendre-bien-immobilier-dijon/index.html','vendre-commerce-dijon/index.html')
             or 'class="dq-shell dq-footer"' in s or '<h2 id="biens">' in s):
         styles.append('lecture-mobile')
-    bloc=['<!-- maison-bourgogne -->','<link rel="icon" type="image/svg+xml" href="'+_BASE+'icone.svg">']
+    bloc=['<!-- maison-bourgogne -->','<link rel="icon" type="image/svg+xml" sizes="any" href="'+_BASE+'icone.svg">']
     titre = re.search(r'<h1\b[^>]*>.*?</h1>',s,re.S)
     polices = ['newsreader','manrope']
     if titre and '<em' in titre[0]:
