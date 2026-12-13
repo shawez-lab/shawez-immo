@@ -202,7 +202,12 @@ def photos(ref, liste, deja):
     from PIL import Image
     dossier = P('annonces', ref)
     os.makedirs(dossier, exist_ok=True)
-    gardees, n = [], 0
+    gardees = []
+    # Un numéro déjà attribué peut être cité par un autre guide. Ne jamais le
+    # réutiliser, même si la source insère sa nouvelle photo en tête de liste.
+    n = max([0] + [int(p[:-4]) for p in os.listdir(dossier) if re.fullmatch(r'[1-9]\d*\.jpg', p)]
+            + [int(p[:-4]) for p in deja.get('sources', {}).values()
+               if p and re.fullmatch(r'[1-9]\d*\.jpg', p)])
     for chemin in liste:
         if chemin in deja.get('sources', {}):
             nom = deja['sources'][chemin]

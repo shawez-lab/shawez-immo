@@ -59,6 +59,9 @@ def construire():
     h = re.sub(r'(<meta (?:name|property)="(?:og:image|twitter:image)" content=")[^"]*(")',
                lambda m: m[1]+BASE+'/assets/maison/shawez-bourgogne.jpg'+m[2],h)
     url = BASE + '/plan-du-site/'
+    # Le guide de départ n'est pas une traduction de cette page.
+    h = re.sub(r'(<link rel="alternate" hreflang="(?:fr-FR|x-default)" href=")[^"]*(")',
+               lambda m: m[1]+url+m[2], h)
     e = lambda x: html.escape(x, quote=True)
     h = re.sub(r'<title>.*?</title>', '<title>%s</title>' % html.escape(TITLE, quote=False), h, count=1, flags=re.S)
     for attr, val in (('name="description"', DESC), ('property="og:title"', TITLE), ('property="og:description"', DESC),

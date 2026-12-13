@@ -9,12 +9,12 @@ if __package__:
     from .seo import dates_films
     from . import lecture_dijon, parcours_guides
     from .profil import appliquer as accorder_profil
-    from . import galerie, liaisons, parcours_local, quartiers, villages, semestre
+    from . import galerie, liaisons, parcours_local, quartiers, villages, semestre, concordance
 else:
     from seo import dates_films
     import lecture_dijon, parcours_guides
     from profil import appliquer as accorder_profil
-    import galerie, liaisons, parcours_local, quartiers, villages, semestre
+    import galerie, liaisons, parcours_local, quartiers, villages, semestre, concordance
 
 _BASE = '/assets/maison/'
 _DOSSIER = Path(__file__).resolve().parents[1] / 'assets' / 'maison'
@@ -91,6 +91,7 @@ def appliquer(s, chemin):
     if 'class="sa-local"' in s:
         styles.append('liaisons')
     s = parcours_local.appliquer(s,chemin)
+    s = concordance.appliquer(s,chemin)
     if chemin.startswith('prix-immobilier-'):
         s = villages.appliquer(s,chemin)
         s = semestre.appliquer(s,chemin)

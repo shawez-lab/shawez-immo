@@ -117,6 +117,8 @@ def _sans_vendeur(texte):
 def nettoyer_texte(texte, telephones=(), courriels=()):
     if not isinstance(texte, str):
         return texte
+    texte = re.sub(r'\b1(?:ère|ere|re) photo\s*:\s*aménagement IA\b',
+                   'Première photo avec aménagement virtuel', texte, flags=re.I)
     return _sans_vendeur(_sans_coordonnees(texte, telephones, courriels))
 
 

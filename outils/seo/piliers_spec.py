@@ -204,7 +204,7 @@ P.append(dict(
      "<li>Le bail doit dire quelles charges, impôts et travaux sont payés par le locataire ; certaines dépenses, comme les grosses réparations, ne peuvent pas lui être imputées.</li></ul>"
      "<p>Sources : Code de commerce, articles L145-4 (durée et congé), L145-14 (indemnité d'éviction), L145-40-2 et R145-35 (charges et travaux). Faites toujours relire le bail par votre notaire ou votre avocat.</p>"),
     ("bureaux-et-immeubles", "Bureaux, locaux et immeubles de rapport",
-     "<p>Je vends aussi des bureaux, des locaux d'activité et des immeubles entiers, avec des logements, des commerces ou les deux. En ce moment, par exemple, " + L("/biens/452immeuble-immeuble-dijon/", "un immeuble de 222 m² à Dijon") + ", proposé à 645 000 € honoraires inclus (fiche du 22 octobre 2026). Tous les biens en vente : " + L("/biens-a-vendre-dijon/", "les biens à vendre") + ".</p>"),
+     "<p>Je vends aussi des bureaux, des locaux d'activité et des immeubles entiers, avec des logements, des commerces ou les deux. Pour comparer deux immeubles de rapport, je regarde les loyers réellement encaissés, les locaux vacants et les travaux que le bail laisse au propriétaire. Consultez " + L("/biens-a-vendre-dijon/", "les biens à vendre") + ".</p>"),
     ("dijon", "À Dijon",
      "<p>L'hypercentre, les axes passants et les quartiers en développement n'ont ni les mêmes loyers ni les mêmes risques. Je connais les rues où les commerces durent et celles où les vitrines changent souvent : c'est la première chose dont nous parlerons. Le marché du logement, lui, est sur la page " + L("/prix-immobilier-dijon/", "prix immobilier à Dijon") + ".</p>"),
   ],

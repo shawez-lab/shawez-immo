@@ -54,6 +54,10 @@ def formulations(s):
 
 def appliquer(s, chemin):
     s=formulations(s)
+    if chemin == 'estimation-immobiliere-dijon/index.html':
+        s=s.replace('>Estimer en ligne en 2 min</a>', '>Simuler une fourchette de prix</a>')
+        s=s.replace('<p class="estimation-meta">Offert, sans engagement. Aucun compte à créer.</p>',
+                    '<p class="estimation-meta">Mon avis de valeur est offert, sans engagement. Le simulateur demande votre e-mail et dépend du nombre de ventes comparables.</p>')
     if chemin in ('index.html','agent-immobilier-dijon/index.html','contact/index.html'):
         s=s.replace('"@type": "RealEstateAgent", "@id": "https://shawez-immo.com/#gravelin"',
                     '"@type": "RealEstateAgent", "additionalType": "https://schema.org/LocalBusiness", "@id": "https://shawez-immo.com/#gravelin"')

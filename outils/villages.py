@@ -83,6 +83,7 @@ _DOSSIERS = {
 # hors toute interprétation sur la rénovation, l'emplacement ou l'état intérieur.
 _EDUCATION = 'https://data.education.gouv.fr/explore/assets/fr-en-annuaire-education/view/?refine=code_commune%3A'
 _MOBIGO = 'https://www.viamobigo.fr/ftp/document/'
+_LR108 = ('Mobigo LR108 (PDF)', _MOBIGO + 'mobigo-lr108-remilly-sur-tille-arc-sur-tille-quetigny-dijon.pdf')
 _LR113 = ('Mobigo LR113 (PDF)', _MOBIGO + 'mobigo-lr113-beaune-nuits-st-georges-dijon.pdf')
 _LR114 = ('Mobigo LR114 (PDF)', _MOBIGO + 'pdfsam-merge.pdf')
 _RURALES = {
@@ -157,7 +158,7 @@ _RURALES = {
                 'Certains cars s’arrêtent à École sans passer par Rue des Planches. '
                 'Pour comparer deux maisons, partez du passage qui correspond à votre heure d’arrivée au travail.',
         ecole=('Annuaire de la commune', 'https://www.arc-sur-tille.fr/adresses/'),
-        trajet=('Mobigo LR108 (PDF)', _MOBIGO + 'mobigo-lr108-remilly-sur-tille-arc-sur-tille-quetigny-dijon.pdf'),
+        trajet=_LR108,
     ),
     'nuits-saint-georges': dict(
         nom='Nuits-Saint-Georges',
@@ -175,6 +176,40 @@ _RURALES = {
     ),
 }
 _DOSSIERS.update(_RURALES)
+# Les effectifs ci-dessous portent sur toutes les ventes simples de 2025
+# du type et de la surface indiqués. L’annuaire identifie le collège,
+# les fiches Mobigo désignent les arrêts. Aucun des deux ne vaut affectation.
+_DOSSIERS.update({
+    'marsannay-la-cote': dict(
+        nom='Marsannay-la-Côte',
+        titre='24 maisons de 82 m², 100 000 € d’écart',
+        exemple='À Marsannay-la-Côte, les 24 maisons de 82 m² vendues en 2025 dans cette série comptaient toutes cinq pièces. '
+                'Les prix allaient de <strong>140 000 à 240 000 €</strong>, avec une médiane de <strong>208 250 €</strong>.',
+        analyse='Même parmi les cinq maisons avec 185 m² de terrain, les prix s’échelonnaient de 180 000 à 224 000 €. '
+                'Avant d’estimer la vôtre, repérez sur le plan la place que prennent le bâti, les accès et le stationnement. '
+                'Quelle surface reste-t-il d’un seul tenant pour le jardin ?',
+        terrain='Si votre enfant fréquente le collège Marcel Aymé, essayez le trajet à pied jusqu’à l’entrée de l’établissement. '
+                'La fiche Mobigo LR114 distingue les arrêts Mairie et Collège Aymé (centre commercial). '
+                'Pour une correspondance avec le tram à Dijon, repérez aussi l’arrêt Bourroches Machureau sur la fiche.',
+        ecole=('Collège Marcel Aymé', _EDUCATION + '21390'),
+        trajet=_LR114,
+    ),
+    'quetigny': dict(
+        nom='Quetigny',
+        titre='Combien se vend un quatre-pièces de 78 m² à Quetigny ?',
+        exemple='En 2025, les onze appartements de 78 m² vendus à Quetigny dans cette série avaient tous quatre pièces. '
+                'Leurs prix allaient de <strong>73 000 à 177 400 €</strong>. La médiane était de <strong>140 000 €</strong>.',
+        analyse='Pour situer votre appartement dans cette fourchette, ouvrez les derniers procès-verbaux de copropriété. '
+                'Si un ravalement a été voté, quelle somme revient à votre lot ? Quels appels de fonds restent à venir ? '
+                'Ces montants ne figurent pas dans les données de vente.',
+        terrain='Si votre enfant fréquente le collège Jean Rostand, essayez le trajet depuis l’immeuble à l’heure d’entrée des élèves. '
+                'Pour vos déplacements en car, la fiche Mobigo LR108 distingue deux arrêts à Quetigny. '
+                'En période scolaire, certaines courses passent par Collège. Pendant les vacances scolaires, '
+                'les cars indiqués desservent Château sans passer par Collège.',
+        ecole=('Collège Jean Rostand', _EDUCATION + '21515'),
+        trajet=_LR108,
+    ),
+})
 _PAGES = {'prix-immobilier-' + slug + '/index.html': info for slug, info in _DOSSIERS.items()}
 _LIGNE = re.compile(r'<tr><td>(Appartements|Maisons)</td><td>(\d+)</td><td>([\d\s]+)\s*€/m²</td>')
 _TROP_PEU = re.compile(r'<tr><td>Appartements</td><td>(\d+)</td><td colspan="3">trop peu de ventes pour un prix fiable</td></tr>')

@@ -1,6 +1,6 @@
 /prix-immobilier-neuilly-les-dijon /prix-immobilier-neuilly-crimolois/ 301
 /prix-immobilier-neuilly-les-dijon/ /prix-immobilier-neuilly-crimolois/ 301
-https://www.shawez-immo.com/* https://shawez-immo.com/:splat 301
+# L'hôte www est redirigé au niveau du domaine Cloudflare (GET et HEAD publics).
 /estimation-en-ligne /estimer/ 301
 /estimation-en-ligne/ /estimer/ 301
 /estimation-en-ligne/index.html /estimer/ 301

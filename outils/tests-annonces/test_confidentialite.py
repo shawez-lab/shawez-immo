@@ -9,6 +9,11 @@ from confidentialite import contacts_site, export_public, nettoyer_texte, assain
 
 
 class Confidentialite(unittest.TestCase):
+    def test_amenagement_virtuel(self):
+        sortie = nettoyer_texte('1ere photo : aménagement IA.')
+        self.assertEqual(sortie, 'Première photo avec aménagement virtuel.')
+        self.assertEqual(nettoyer_texte(sortie), sortie)
+
     def test_telephones(self):
         for premier in '123456789':
             for n in ('0' + premier + '00000000', '0' + premier + ' 00 00 00 00',
