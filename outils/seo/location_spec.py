@@ -38,8 +38,13 @@ S = {
 
 
 def src(*keys):
-    li = ' ; '.join('<a class="link" href="%s" target="_blank" rel="noopener">%s</a>' % (S[k][1], S[k][0]) for k in keys)
-    return '<p style="font-size:.9em;opacity:.8;">Sources : %s.</p>' % li
+    li = ['<a class="link" href="%s" target="_blank" rel="noopener">%s</a>' % (S[k][1], S[k][0]) for k in keys]
+    if len(li) >= 3:
+        return ('<div class="sources-location" style="font-size:.92em;line-height:1.55">'
+                '<p style="margin-bottom:.5em"><strong>Sources</strong></p>'
+                '<ul style="padding-left:1.25em;display:grid;gap:.55em">%s</ul></div>'
+                % ''.join('<li>%s</li>' % lien for lien in li))
+    return '<p style="font-size:.9em;opacity:.8;">Sources : %s.</p>' % ' ; '.join(li)
 
 
 def ul(*items):
