@@ -230,6 +230,41 @@ def dates_redaction(s, chemin):
     return _SCRIPT.sub(dater, s)
 
 
+_PARUTIONS = json.loads(Path(__file__).with_name('parutions-verifiees.json').read_text(encoding='utf-8'))
+
+
+def dates_verifiees(s, chemin):
+    """Ne compléter que les dates recoupées avec les publications.
+
+    Les heures initiales proviennent du premier ajout de la page, si la date
+    concorde en UTC ou à Paris. Les textes revus ensemble ont été mis en
+    ligne le 13 décembre à 16 h 16 sur Cloudflare, version e4172677.
+    """
+    premier = _PARUTIONS['publication'].get(chemin)
+    mention = _PARUTIONS['revision'].get(chemin)
+    if not premier and not mention:
+        return s
+    heure = '2026-12-13T16:16:05+01:00'
+    libelle = 'Updated 13 December 2026' if chemin.startswith('en/') else 'Mis à jour le 13 décembre 2026'
+    visible = f'<time datetime="{heure}">{libelle}</time>'
+    if mention:
+        s = s.replace(f'<span>{mention}</span>', f'<span>{visible}</span>', 1)
+
+    def dater(m):
+        bloc = json.loads(m[2])
+        for o in bloc.get('@graph', []) if isinstance(bloc, dict) else []:
+            if o.get('@type') not in ('Article', 'WebPage'):
+                continue
+            if premier:
+                for champ in ('datePublished', 'dateModified'):
+                    if o.get(champ) == premier[:10]:
+                        o[champ] = premier
+            if mention and visible in s and o.get('dateModified', '') < heure:
+                o['dateModified'] = heure
+        return m[1]+json.dumps(bloc, ensure_ascii=False).replace('</','<\\/')+m[3]
+    return _SCRIPT.sub(dater, s)
+
+
 def traiter(s, chemin):
     if chemin.startswith(('admin/','mon-espace/','outils/','trial/','assets/','de-claude/','merci/')):
         return s
@@ -308,6 +343,7 @@ def traiter(s, chemin):
     s=titres(s,chemin)
     s=aligner(s,chemin)
     s=dates_redaction(s,chemin)
+    s=dates_verifiees(s,chemin)
     if chemin in ('index.html','estimation-immobiliere-dijon/index.html','estimer/index.html'):
         def actualiser(m):
             fichier=medias_site.ROOT/m[1].split('?')[0][1:]

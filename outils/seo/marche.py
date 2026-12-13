@@ -8,6 +8,8 @@ SLUG = 'marche-immobilier-dijon'
 CHEMIN = '/' + SLUG + '/'
 SOURCE = 'https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees'
 DATE = '2026-12-13'
+# Première diffusion du guide sur Cloudflare Pages, version e4172677.
+INSTANT = '2026-12-13T16:16:05+01:00'
 TITRE = 'Marché immobilier à Dijon, prix et ventes par trimestre'
 DESCRIPTION = ('À Dijon, comparez les prix des appartements et des maisons par trimestre, '
                'puis les ventes par mois de janvier à juin 2025 et 2026. Source DVF.')
@@ -131,7 +133,7 @@ def produire(root, modele, base):
     for node in g['@graph']:
         kind = node['@type']
         if kind in ('WebPage','Article'):
-            node.update(name=TITRE if kind=='WebPage' else H1,description=DESCRIPTION,datePublished=DATE,dateModified=DATE)
+            node.update(name=TITRE if kind=='WebPage' else H1,description=DESCRIPTION,datePublished=INSTANT,dateModified=INSTANT)
         if kind=='Article':
             node.update(headline=H1,citation=[SOURCE])
             node.pop('articleBody', None)
@@ -145,7 +147,7 @@ def produire(root, modele, base):
 <div class="page-head shell"><ol class="crumb" aria-label="Fil d’Ariane"><li><a href="/">Accueil</a></li><li aria-current="page">{H1}</li></ol>
 <div class="ga-ouverture"><div><p class="label">Point de marché · Décembre 2026</p><h1 class="display">Marché immobilier <em>à Dijon</em></h1>
 <p class="ga-intro">{INTRO}</p>
-<div class="ga-signature"><img src="/assets/biens/shawez-ali-96.webp" width="48" height="48" alt="Shawez Ali" decoding="async"><div>Par {a(base.PROFIL,'Shawez Ali')}, agent immobilier<time datetime="{DATE}">Publié le 13 décembre 2026</time></div></div></div>
+<div class="ga-signature"><img src="/assets/biens/shawez-ali-96.webp" width="48" height="48" alt="Shawez Ali" decoding="async"><div>Par {a(base.PROFIL,'Shawez Ali')}, agent immobilier<time datetime="{INSTANT}">Publié le 13 décembre 2026</time></div></div></div>
 <aside class="ga-index"><h2>De janvier à juin 2026</h2><p>Les deux trimestres couvrent 1 151 ventes d’appartements et 156 ventes de maisons à Dijon. Prix et surfaces varient selon les logements vendus.</p>
 <div class="ga-liens">{a('#appartements','Appartements')}{a('#maisons','Maisons')}{a('#mois','Détail mensuel')}{a('#methode','Source et méthode')}</div></aside></div></div>
 <div class="shell">{body}<div class="ga-liens">{a('/estimation-immobiliere-dijon/','Faire estimer mon bien à Dijon')}{a('/biens-a-vendre-dijon/','Consulter les annonces')}{a('/videos-immobilier-dijon/','Découvrir les visites en vidéo')}</div></div></section></main>'''
