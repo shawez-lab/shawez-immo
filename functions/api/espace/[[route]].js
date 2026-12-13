@@ -117,7 +117,8 @@ export async function onRequest(context) {
     const r = ROUTES[`${request.method} ${chemin}`];
     if (!r) return json(404, { error: 'introuvable' });
     const reponse = await r(context);
-    tachesAuPassage(context);
+    // Le réveil dédié ne doit jamais exécuter les courriers du matin ni les suites d’estimation.
+    if (r !== rappelsVisite) tachesAuPassage(context);
     // session prolongée pendant cette requête : le cookie prolongé repart avec la réponse (sauf si elle pose déjà le sien)
     const prolongee = renouvellement(request);
     if (prolongee && !reponse.headers.has('Set-Cookie')) {
@@ -175,6 +176,7 @@ const ROUTES = {
   'POST /mesure': mesureBien,
   'GET /admin/mesures-biens': adminMesuresBiens,
   'GET /taches': taches,
+  'POST /rappels-visite': rappelsVisite,
   'POST /visite': visiteDemander,
   'POST /admin/visite': adminVisite,
   'GET /admin/avis': adminAvisLire,
@@ -1943,6 +1945,11 @@ async function annoncer(ctx, demande, contenu, motif, controle = null) {
     return 'indisponible';
   }
   const origine = new URL(request.url).origin;
+  if (motif === 'rappel_visite') {
+    // Ne jamais différer un rappel « demain ». Attendre le vrai résultat du transport.
+    if (!controle?.rappel || calme(ctx)) return 'indisponible';
+    return await expedier(env, demande, compte, contenu, motif, origine, controle.rappel) ? 'envoye' : 'indisponible';
+  }
   if (calme(ctx)) {
     await base.prepare('INSERT INTO courriers (demande_id, motif, contenu, origine, cree_le) VALUES (?1, ?2, ?3, ?4, ?5)')
       .bind(demande.id, motif, JSON.stringify({ ...contenu, controle }), origine, maintenant()).run();
@@ -1953,7 +1960,7 @@ async function annoncer(ctx, demande, contenu, motif, controle = null) {
   return 'envoye';
 }
 
-async function expedier(env, demande, compte, contenu, motif, origine) {
+async function expedier(env, demande, compte, contenu, motif, origine, rappel = null) {
   const base = await db(env);
   const lieu = siteDe(demande.source);
   const jetonSuivi = await nouveauJeton(env, compte.id, 'suivi', 7 * 24 * 3600, { garder: true });
@@ -1965,8 +1972,21 @@ async function expedier(env, demande, compte, contenu, motif, origine) {
     + `<tr><td style="padding:0 24px 8px;">${bouton(lien, contenu.bouton, true, lieu)}${bouton('tel:+33767579228', 'Appeler Shawez', false, lieu)}</td></tr>`
     + paragraphe(`<span style="font-size:14px;color:#6B655C;">Ce bouton est valable 7 jours. Référence ${esc(demande.reference)}.</span><br><br>${SIGNATURE_HTML}`), lieu);
   const detail = {};
-  const ok = await envoyer(env, { to: compte.email, subject: contenu.sujet, replyTo: 'shawez@gravelin-immo.com', text, html }, detail);
-  await journal(base, demande.id, 'mail', 'systeme', { motif, sujet: contenu.sujet, envoye: ok, voie: detail.voie || null });
+  let cleUnique = '';
+  if (rappel) {
+    // Si l’agence a déplacé, annulé ou réattribué la visite pendant la préparation, ne pas envoyer.
+    const valide = await base.prepare(`SELECT v.id FROM visites v JOIN demandes d ON d.id=v.demande_id
+      JOIN comptes c ON c.id=d.compte_id
+      WHERE v.id=?1 AND v.etat='fixee' AND v.debut=?2 AND v.fixee_le IS ?3 AND v.rappel_le IS NOT NULL
+      AND d.id=?4 AND d.statut='visite' AND NOT d.suspect AND c.id=?5 AND c.email=?6
+      AND NOT EXISTS (SELECT 1 FROM visites WHERE demande_id=d.id AND id>v.id)`)
+      .bind(rappel.id, rappel.debut, rappel.fixee_le, demande.id, compte.id, compte.email).first();
+    if (!valide) return false;
+    cleUnique = `rappel-visite-${demande.id}-${Date.parse(rappel.debut)}`;
+  }
+  const ok = await envoyer(env, { to: compte.email, subject: contenu.sujet, replyTo: 'shawez@gravelin-immo.com', text, html }, detail, cleUnique);
+  await journal(base, demande.id, 'mail', 'systeme', { motif, sujet: contenu.sujet, envoye: ok, voie: detail.voie || null,
+    ...(rappel ? { debut: rappel.debut, raison: detail.raison || null } : {}) });
   return ok;
 }
 
@@ -1991,6 +2011,11 @@ async function courriersDus(ctx, now = new Date()) {
     // on réserve l'envoi avant de le faire : deux passages en même temps n'en font qu'un
     const pris = await base.prepare('UPDATE courriers SET envoye_le = ?1 WHERE id = ?2 AND envoye_le IS NULL RETURNING id').bind(maintenant(), c.id).first();
     if (!pris) continue;
+    // Un ancien rappel différé pourrait annoncer « demain » le jour même ou doubler le réveil.
+    if (c.motif === 'rappel_visite') {
+      await journal(base, c.demande_id, 'mail', 'systeme', { motif: c.motif, envoye: false, raison: 'perime' });
+      continue;
+    }
     const dem = await base.prepare('SELECT * FROM demandes WHERE id = ?1').bind(c.demande_id).first();
     const compte = dem && dem.compte_id ? await base.prepare('SELECT * FROM comptes WHERE id = ?1').bind(dem.compte_id).first() : null;
     const contenu = lireJson(c.contenu);
@@ -2241,7 +2266,7 @@ async function adminVisite(ctx) {
   const iso = debut.toISOString();
   const deplacee = !!(ancienne && ancienne.etat === 'fixee' && ancienne.debut && ancienne.debut !== iso);
   const v = ancienne && ancienne.etat !== 'annulee'
-    ? await base.prepare("UPDATE visites SET etat = 'fixee', debut = ?1, fixee_le = ?2, rappel_le = NULL, maj_le = ?2 WHERE id = ?3 RETURNING *").bind(iso, t, ancienne.id).first()
+    ? await base.prepare("UPDATE visites SET etat = 'fixee', debut = ?1, fixee_le = ?2, rappel_le = CASE WHEN debut = ?1 THEN rappel_le ELSE NULL END, maj_le = ?2 WHERE id = ?3 RETURNING *").bind(iso, t, ancienne.id).first()
     : await base.prepare("INSERT INTO visites (demande_id, etat, creneaux, debut, duree, fixee_le, cree_le) VALUES (?1, 'fixee', '[]', ?2, ?3, ?4, ?4) RETURNING *").bind(id, iso, DUREE_VISITE, t).first();
   await journal(base, id, 'visite_fixee', 'agence', { debut: iso, deplacee, demandee_le: (ancienne && ancienne.demandee_le) || null });
   // le dossier passe à « Visite prévue » ; l'e-mail de confirmation tient lieu d'annonce
@@ -2251,35 +2276,74 @@ async function adminVisite(ctx) {
   return json(200, { demande: vueAgence(dem, v, (await etatOffres(base, id)).get(id)), mail });
 }
 
-/* ---------------------- Tâches à heure fixe ----------------------
-   Rappel de visite la veille à 18 h (heure de Paris) ; e-mails gardés pendant les heures calmes (21 h – 8 h), qui partent
-   à 8 h. Appelé chaque heure par GitHub Actions (taches.yml) et, en plus, au passage des autres requêtes.
-   Sans effet si rien n'est dû ; chaque envoi ne part qu'une fois. */
-async function rappels(ctx, now = new Date()) {
+/* ---------------------- Tâches à heure fixe ---------------------- */
+async function rappelsVisite(ctx) {
+  const { request, env } = ctx;
+  const u = new URL(request.url);
+  // Marqueur de la tâche locale, pas un secret. L'appelant ne choisit ni heure, ni visite, ni destinataire.
+  if (u.origin !== 'https://shawez-immo.com' || request.headers.get('X-Rappel-Visite') !== '1') {
+    throw new Erreur(403, 'origine');
+  }
+  const test = String(env.HORLOGE_TEST || '') === '1';
+  if (!test && (u.search || request.headers.has('X-Horloge-Test'))) throw new Erreur(400, 'champs');
+  const now = horloge(ctx);
+  if (!now) throw new Erreur(400, 'champs');
+  const { h, min } = paris(now);
+  if (h >= 18 && h < 21 && (min === 7 || min === 8)) {
+    await limiter(env, 'rappels-visite:' + ip(request), 6, 60);
+    await rappels(ctx, now, true);
+  }
+  return json(200, { ok: true });
+}
+
+// Un seul créneau de rappel par dossier et jour de Paris. L'insertion conditionnelle est atomique
+// dans D1. Elle précède l'envoi et survit à la recréation de la visite ou à une réponse perdue.
+// Une trace d'envoi ancien incertaine doit être vérifiée humainement, jamais rejouée automatiquement.
+async function reserverRappel(base, v, now, jour, demain, apres) {
+  const prise = await base.prepare(`INSERT INTO evenements (demande_id, type, detail, par, cree_le)
+    SELECT v.demande_id, 'rappel_reserve', json_object('debut', v.debut), 'systeme', ?1
+    FROM visites v JOIN demandes d ON d.id=v.demande_id
+    WHERE v.id=?2 AND v.debut=?3 AND v.fixee_le IS ?4 AND v.etat='fixee' AND v.rappel_le IS NULL
+      AND d.id=?5 AND d.statut='visite'
+      AND NOT EXISTS (SELECT 1 FROM visites WHERE demande_id=d.id AND id>v.id)
+      AND NOT EXISTS (SELECT 1 FROM evenements e WHERE e.demande_id=d.id
+        AND ((e.type IN ('rappel_reserve','rappel_visite') AND
+             ((e.cree_le>=?6 AND e.cree_le<?7) OR
+              (json_extract(e.detail,'$.debut')>=?7 AND json_extract(e.detail,'$.debut')<?8)))
+          OR (e.type='mail' AND e.cree_le>=?6 AND e.cree_le<?7
+              AND json_extract(e.detail,'$.motif')='rappel_visite')))
+      AND NOT EXISTS (SELECT 1 FROM courriers WHERE demande_id=d.id AND motif='rappel_visite'
+        AND ((cree_le>=?6 AND cree_le<?7) OR (envoye_le>=?6 AND envoye_le<?7)))
+      AND NOT EXISTS (SELECT 1 FROM visites WHERE demande_id=d.id AND rappel_le>=?6 AND rappel_le<?7)
+    RETURNING id`).bind(now.toISOString(), v.id, v.debut, v.fixee_le, v.demande_id, jour, demain, apres).first();
+  if (!prise) return false;
+  return !!(await base.prepare(`UPDATE visites SET rappel_le=?1
+    WHERE id=?2 AND debut=?3 AND fixee_le IS ?4 AND etat='fixee' AND rappel_le IS NULL RETURNING id`)
+    .bind(now.toISOString(), v.id, v.debut, v.fixee_le).first());
+}
+
+async function rappels(ctx, now = new Date(), dedie = false) {
   const { env } = ctx;
   const p = paris(now);
-  if (p.h < 18 || p.h >= 21) return 0;       // jamais de rappel gardé pour le lendemain : il dirait « demain » le jour même
+  if (p.h < 18 || p.h >= 21) return 0;
   const base = await db(env);
-  const demain = deParis(p.a, p.m, p.j + 1, 0).toISOString();
-  const apres = deParis(p.a, p.m, p.j + 2, 0).toISOString();
+  const jour = deParis(p.a, p.m, p.j).toISOString();
+  const demain = deParis(p.a, p.m, p.j + 1).toISOString();
+  const apres = deParis(p.a, p.m, p.j + 2).toISOString();
   const r = await base.prepare("SELECT * FROM visites WHERE etat = 'fixee' AND rappel_le IS NULL AND debut >= ?1 AND debut < ?2").bind(demain, apres).all();
   let n = 0;
   for (const v of r.results) {
-    // on réserve le rappel avant de l'envoyer : deux passages en même temps n'en font qu'un
-    const pris = await base.prepare('UPDATE visites SET rappel_le = ?1 WHERE id = ?2 AND rappel_le IS NULL RETURNING id').bind(maintenant(), v.id).first();
-    if (!pris) continue;
+    if (!await reserverRappel(base, v, now, jour, demain, apres)) continue;
     const dem = await base.prepare('SELECT * FROM demandes WHERE id = ?1').bind(v.demande_id).first();
     if (!dem || dem.statut !== 'visite') continue;
-    // confirmée il y a moins de trois heures : l'e-mail de confirmation vient de partir, pas de doublon
     const contenu = mailVisite('rappel', { debut: v.debut, adresse: dem.adresse });
     if (v.fixee_le && now.getTime() - Date.parse(v.fixee_le) < 3 * 3600000) {
       await journal(base, dem.id, 'rappel_visite', 'systeme', { envoye: false, raison: 'confirmation_recente' });
-      enOmbre(ctx, base, 'rappel_visite', refVisite(v), dem, contenu, 'ne_part_pas', 'confirmation_recente');
+      if (!dedie) enOmbre(ctx, base, 'rappel_visite', refVisite(v), dem, contenu, 'ne_part_pas', 'confirmation_recente');
       continue;
     }
-    const etat = await annoncer(ctx, dem, contenu, 'rappel_visite');
-    // gardé pour 8 h : la question au socle partira avec l'e-mail gardé
-    if (etat !== 'differe') enOmbre(ctx, base, 'rappel_visite', refVisite(v), dem, contenu, etat === 'envoye' ? 'part' : 'ne_part_pas', etat === 'envoye' ? null : 'indisponible');
+    const etat = await annoncer(ctx, dem, contenu, 'rappel_visite', { rappel: v });
+    if (!dedie) enOmbre(ctx, base, 'rappel_visite', refVisite(v), dem, contenu, etat === 'envoye' ? 'part' : 'ne_part_pas', etat === 'envoye' ? null : 'indisponible');
     await journal(base, dem.id, 'rappel_visite', 'systeme', { envoye: etat === 'envoye', debut: v.debut });
     if (etat === 'envoye') n++;
   }

@@ -251,3 +251,130 @@ test('rapport : écarts comptés par règle, aucune donnée personnelle, réserv
   const colonnes = (await DB.prepare('PRAGMA table_info(socle_ombre)').all()).results.map((c) => c.name);
   assert.deepEqual(colonnes, ['id', 'automation', 'site', 'site_raison', 'socle', 'regle', 'code', 'erreur', 'resultat', 'cree_le']);
 });
+
+/* ---------- réveil dédié, D1 et transports simulés ---------- */
+const SOIR_07 = '2031-12-14T17:07:00.000Z';
+const VISITE_DEMAIN = '2031-12-15T12:15:00.000Z';
+async function reveil(heure = SOIR_07, { env = RELIE, host = 'https://shawez-immo.com', origine = host, marque = '1', methode = 'POST' } = {}) {
+  const headers = { 'X-Horloge-Test': heure };
+  if (marque) headers['X-Rappel-Visite'] = marque;
+  if (origine) headers.Origin = origine;
+  const request = new Request(host + '/api/espace/rappels-visite', { method: methode, headers });
+  const attente = [];
+  const res = await onRequest({ request, env, params: { route: ['rappels-visite'] }, waitUntil: p => attente.push(p) });
+  await Promise.all(attente);
+  assert.equal(attente.length, 0);
+  return { status: res.status, corps: await res.json() };
+}
+
+async function fixerEssai(id, debut = VISITE_DEMAIN, fixee = MATIN) {
+  await DB.prepare("INSERT INTO visites (demande_id, etat, debut, fixee_le, cree_le) VALUES (?1, 'fixee', ?2, ?3, ?3)").bind(id, debut, fixee).run();
+}
+
+const REPONSE_REVEIL = { status: 200, corps: { ok: true } };
+test('réveil dédié : hôte, origine, marqueur, horloge serveur, heures de Paris et aucune tâche annexe', async (t) => {
+  const id = await dossier('dedie@example.invalid');
+  await vider();
+  await fixerEssai(id);
+  const c = await courrierGarde(id);
+  t.after(() => DB.prepare('DELETE FROM courriers WHERE id=?1').bind(c).run());
+  assert.equal((await reveil(SOIR_07, { methode: 'GET' })).status, 404);
+  for (const options of [{ host: 'https://autre.invalid' }, { origine: '' }, { origine: 'https://autre.invalid' }, { marque: '' }, { marque: '0' }]) {
+    assert.equal((await reveil(SOIR_07, options)).status, 403);
+  }
+  assert.equal((await reveil(SOIR_07, { env: { ...RELIE, HORLOGE_TEST: '0' } })).status, 400);
+  for (const hm of ['16:07', '17:06', '17:09', '20:07']) {
+    assert.deepEqual(await reveil('2031-12-14T' + hm + ':00Z'), REPONSE_REVEIL);
+  }
+  assert.equal(boite.length, 0);
+  const transport = globalThis.fetch;
+  const cles = [];
+  globalThis.fetch = async (url, init) => { cles.push(init.headers['Idempotency-Key']); return transport(url, init); };
+  t.after(() => { globalThis.fetch = transport; });
+  assert.deepEqual(await Promise.all([reveil(), reveil()]), [REPONSE_REVEIL, REPONSE_REVEIL]);
+  assert.deepEqual(cles, ['rappel-visite-' + id + '-' + Date.parse(VISITE_DEMAIN)]);
+  assert.deepEqual(boite.map(m => m.to), [['dedie@example.invalid']]);
+  assert.equal((await DB.prepare('SELECT envoye_le FROM courriers WHERE id=?1').bind(c).first()).envoye_le, null);
+  assert.equal(auSocle.length, 0);
+  assert.equal((await lignesOmbre()).length, 0);
+  await DB.prepare('UPDATE visites SET rappel_le=NULL WHERE demande_id=?1').bind(id).run();
+  await fixerEssai(id);
+  await reveil('2031-12-14T18:08:00Z');
+  assert.equal(boite.length, 1);
+  await DB.prepare('DELETE FROM courriers WHERE id=?1').bind(c).run();
+  const ancien = await appeler(RELIE, 'taches', '2031-12-14T19:58:00Z');
+  assert.equal(ancien.corps.rappels, 0);
+  assert.equal(boite.length, 1);
+});
+
+test('historiques du jour avec visite recréée ou heure déplacée : ne rejoue ni acceptation ni résultat incertain', async () => {
+  for (const [type, detail] of [
+    ['mail', { motif: 'rappel_visite', envoye: true, voie: 'resend' }],
+    ['mail', { motif: 'rappel_visite', envoye: false, raison: 'transport_non_confirme' }],
+    ['rappel_visite', { envoye: true, debut: VISITE_DEMAIN }],
+    ['rappel_reserve', { debut: VISITE_DEMAIN }],
+  ]) {
+    const id = await dossier('historique-' + numero + '@example.invalid');
+    await fixerEssai(id, '2031-12-15T14:00:00Z');
+    await DB.prepare("INSERT INTO evenements (demande_id, type, detail, par, cree_le) VALUES (?1, ?2, ?3, 'systeme', ?4)")
+      .bind(id, type, JSON.stringify(detail), '2031-12-14T17:02:00Z').run();
+  }
+  const recent = await dossier('recent@example.invalid');
+  await fixerEssai(recent, VISITE_DEMAIN, '2031-12-14T16:30:00Z');
+  await vider();
+  assert.deepEqual(await reveil(), REPONSE_REVEIL);
+  await appeler(RELIE, 'taches', '2031-12-14T19:55:00Z');
+  assert.equal(boite.length, 0);
+  assert.equal(auSocle.length, 0);
+});
+
+test('transport sans confirmation : aucun secours, aucun différé, aucun rejeu, même en heure d’été', async (t) => {
+  const id = await dossier('incertain@example.invalid');
+  await fixerEssai(id, '2031-06-15T09:00:00Z');
+  await vider();
+  const transport = globalThis.fetch;
+  let essais = 0, secours = 0;
+  globalThis.fetch = async () => { essais++; throw new Error('réponse indisponible'); };
+  t.after(() => { globalThis.fetch = transport; });
+  const env = { ...RELIE, EMAIL: { send: async () => { secours++; } } };
+  assert.deepEqual(await reveil('2031-06-14T16:08:00Z', { env }), REPONSE_REVEIL);
+  await DB.prepare('UPDATE visites SET rappel_le=NULL WHERE demande_id=?1').bind(id).run();
+  await reveil('2031-06-14T18:07:00Z', { env });
+  assert.equal(essais, 1);
+  assert.equal(secours, 0);
+  const e = await DB.prepare("SELECT detail FROM evenements WHERE demande_id=?1 AND type='mail'").bind(id).first();
+  assert.equal(JSON.parse(e.detail).raison, 'transport_non_confirme');
+  assert.equal(await DB.prepare('SELECT id FROM courriers WHERE demande_id=?1').bind(id).first(), null);
+});
+
+test('visite déplacée avant prise ou annulée entre prise et expédition : aucun envoi', async (t) => {
+  const deplace = await dossier('deplace@example.invalid');
+  const annule = await dossier('annule@example.invalid');
+  await fixerEssai(deplace, '2032-01-15T09:00:00Z');
+  await fixerEssai(annule, '2032-01-15T11:00:00Z');
+  await vider();
+  const prepare = DB.prepare;
+  t.after(() => { DB.prepare = prepare; });
+  DB.prepare = sql => {
+    if (sql.includes("SELECT v.demande_id, 'rappel_reserve'")) DB.sq.prepare("UPDATE visites SET debut='2032-01-15T15:00:00Z' WHERE demande_id=?").run(deplace);
+    if (sql.includes('SELECT v.id FROM visites v JOIN demandes d')) DB.sq.prepare("UPDATE visites SET etat='annulee' WHERE demande_id=?").run(annule);
+    return prepare(sql);
+  };
+  assert.deepEqual(await reveil('2032-01-14T17:07:00Z'), REPONSE_REVEIL);
+  assert.equal(boite.length, 0);
+  assert.equal((await prepare('SELECT rappel_le FROM visites WHERE demande_id=?1').bind(deplace).first()).rappel_le, null);
+  assert.equal((await prepare('SELECT etat FROM visites WHERE demande_id=?1').bind(annule).first()).etat, 'annulee');
+});
+
+test('un rappel de visite hérité de la file du matin ne repart pas', async () => {
+  const id = await dossier('ancien@example.invalid');
+  const c = await courrierGarde(id);
+  await DB.prepare("UPDATE courriers SET motif='rappel_visite' WHERE id=?1").bind(c).run();
+  await vider();
+  const r = await appeler(RELIE, 'taches', MATIN);
+  assert.equal(r.corps.courriers, 0);
+  assert.equal(boite.length, 0);
+  assert.equal(auSocle.length, 0);
+  const e = await DB.prepare("SELECT detail FROM evenements WHERE demande_id=?1 AND type='mail'").bind(id).first();
+  assert.equal(JSON.parse(e.detail).raison, 'perime');
+});
