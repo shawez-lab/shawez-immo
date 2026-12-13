@@ -177,6 +177,9 @@ def page(modele,slug,ref,player,v,edition=None,actifs=None,fiche=''):
             legende+='<p class="sa-muet">Bande musicale sans commentaire de visite.</p>'
         if ref=='v22':
             legende+='<p class="sa-muet">Film sans commentaire de visite. Les repères décrivent les images.</p>'
+            legende+='<p>Vous vendez aussi dans le centre ? Consultez les <a class="link" href="/estimation-immobiliere-dijon/centre-ville/#ventes"><u>ventes du quartier</u></a> ou <a class="link" href="/estimation-immobiliere-dijon/"><u>faites estimer votre appartement à Dijon</u></a>.</p>'
+        if ref=='v6':
+            legende+='<p>Vous préparez une vente à Dijon ? <a class="link" href="/estimation-immobiliere-dijon/"><u>Demandez une estimation à domicile</u></a> pour obtenir un avis de valeur écrit.</p>'
     elif audio['type']=='parole':
         transcription=audio['texte']
         player=player.replace('</video>','<track kind="captions" srclang="fr" label="Français" src="/assets/maison/neuilly-469.vtt" default></video>')
