@@ -6,13 +6,8 @@ name: IndexNow (Bing, ChatGPT Search, Yandex, Seznam, Naver)
 # sync-annonces, construction du site), car un commit fait avec GITHUB_TOKEN ne relance pas ce workflow.
 # Lancement manuel : tout le sitemap. Clé publique : /<clé>.txt à la racine (= outils/indexnow-key.txt), aucun secret.
 # Google n'utilise pas IndexNow : lui passe par la Search Console (sitemap déclaré).
+# Déclenchement manuel uniquement. Les fréquences historiques sont suspendues.
 on:
-  push:
-    branches: [main]
-    paths:
-      - '**.html'
-  schedule:
-    - cron: '23 6 * * *'
   workflow_dispatch: {}
 
 permissions:

@@ -1,9 +1,8 @@
 name: Tests du suivi des vendeurs particuliers
+# Déclenchement manuel uniquement. Les fréquences historiques sont suspendues.
 on:
-  push:
-    paths: ['functions/_lib/prospects*', 'functions/api/prospects.js', 'outils/prospects/**', '.github/workflows/prospects.yml']
-  pull_request:
-    paths: ['functions/_lib/prospects*', 'functions/api/prospects.js', 'outils/prospects/**', '.github/workflows/prospects.yml']
+  workflow_dispatch: {}
+
 permissions:
   contents: read
 jobs:

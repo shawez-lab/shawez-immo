@@ -3,13 +3,9 @@ name: Site de l'agence
 # Reconstruit le site de l'agence GRAVELIN IMMO (branche « agence », publiée par Cloudflare Pages) à partir des
 # annonces du dépôt : après chaque synchronisation des annonces réussie, et une fois par nuit.
 # Les sources du site de l'agence sont dans la branche « agence », dossier outils-agence/.
+# Déclenchement manuel uniquement. Les fréquences historiques sont suspendues.
 on:
-  workflow_run:
-    workflows: ["Synchronisation des annonces"]
-    types: [completed]
-  schedule:
-    - cron: '37 3 * * *'
-  workflow_dispatch:
+  workflow_dispatch: {}
 
 permissions:
   contents: write

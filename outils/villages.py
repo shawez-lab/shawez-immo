@@ -1,7 +1,7 @@
-"""Repères d'achat sur cinq pages de prix. Python 3.9, aucune requête réseau.
+"""Repères d'achat sur les pages de prix. Python 3.9, aucune requête réseau.
 
 Les exemples utilisent les ventes simples de prix_communes.charge(), regroupées
-par commune actuelle, année, type, surface bâtie et nombre de pièces principales.
+par commune actuelle, année, type et surface bâtie. Les différences de pièces sont signalées.
 Ils ne permettent pas d'attribuer un prix à la proximité d'une école ou d'un arrêt.
 Sources locales et plans officiels contrôlés le 13 décembre 2026.
 """
@@ -77,8 +77,107 @@ _DOSSIERS = {
         trajet=('Réseau Côte & Bus', 'https://www.beaunecoteetsud.com/vos-services/transports/cote-bus-le-reseau-de-transports-publics-de-lagglomeration/'),
     ),
 }
+# Pour ces communes, chaque exemple regroupe toutes les ventes simples de 2025
+# d'un même type et d'une même surface. Le nombre de pièces peut différer.
+# Les prix indiqués sont les montants signés,
+# hors toute interprétation sur la rénovation, l'emplacement ou l'état intérieur.
+_EDUCATION = 'https://data.education.gouv.fr/explore/assets/fr-en-annuaire-education/view/?refine=code_commune%3A'
+_MOBIGO = 'https://www.viamobigo.fr/ftp/document/'
+_LR113 = ('Mobigo LR113 (PDF)', _MOBIGO + 'mobigo-lr113-beaune-nuits-st-georges-dijon.pdf')
+_LR114 = ('Mobigo LR114 (PDF)', _MOBIGO + 'pdfsam-merge.pdf')
+_RURALES = {
+    'bligny-sur-ouche': dict(
+        nom='Bligny-sur-Ouche',
+        titre='Que valent 63 m² à Bligny-sur-Ouche ?',
+        exemple='En 2025, deux maisons de 63 m² se sont vendues à Bligny-sur-Ouche. '
+                'Celle de deux pièces a changé de mains pour <strong>70 000 €</strong>, celle de trois pièces pour <strong>205 000 €</strong>.',
+        analyse='Les données publiques ne permettent pas d’attribuer les 135 000 € d’écart à la pièce supplémentaire. '
+                'Si la maison que vous visitez comporte un atelier, demandez à voir séparément le plan du logement et celui des dépendances. '
+                'Où passe-t-on avec les outils ? Peut-on rejoindre la cour sans traverser la cuisine ?',
+        terrain='À Bligny-sur-Ouche, on trouve l’école primaire allée des Cordiers et le collège Jean Lacaille place des Cordiers. '
+                'Pour rejoindre Dijon, la fiche Mobigo LR117 distingue les arrêts École, Collège et 3 Faisans. '
+                'Plusieurs départs passent par 3 Faisans sans desservir les deux autres arrêts. '
+                'Avant de retenir une maison pour sa proximité avec l’école, refaites aussi le trajet jusqu’au car aux heures de travail.',
+        ecole=('École et collège de Bligny', _EDUCATION + '21087'),
+        trajet=('Mobigo LR117 (PDF)', _MOBIGO + 'mobigo-lr117-bligny-sur-ouche-dijon.pdf'),
+    ),
+    'couchey': dict(
+        nom='Couchey',
+        titre='Deux façons d’habiter 90 m² à Couchey',
+        exemple='À Couchey, une maison de quatre pièces de 90 m² s’est vendue <strong>233 000 €</strong> en 2025. '
+                'La même année, une maison de cinq pièces de même surface a atteint <strong>310 900 €</strong>.',
+        analyse='Pour choisir entre deux plans, dessinez la table une fois dépliée et les portes des chambres ouvertes. '
+                'Une pièce de plus peut donner le bureau recherché, ou laisser trop peu de place pour déjeuner ensemble. '
+                'Le fichier DVF ne décrit ni la distribution ni les travaux qui resteraient à prévoir.',
+        terrain='L’école primaire Louis Combes se trouve rue Jules Ferry. Si vous déposez un enfant avant de prendre le car pour Dijon, '
+                'vérifiez d’abord le nom de l’arrêt. À Couchey, la LR114 passe par Mairie et la LR113 par le croisement de la RD 974. '
+                'Depuis le même portail, vos deux itinéraires à pied seront différents.',
+        ecole=('École Louis Combes', _EDUCATION + '21200'),
+        trajet=_LR114, autre=_LR113,
+    ),
+    'fenay': dict(
+        nom='Fénay',
+        titre='Les petites maisons dans les ventes de Fénay',
+        exemple='En 2025, cinq des quinze maisons vendues à Fénay dans cette série mesuraient au plus 50 m². '
+                'Quatre d’entre elles avaient deux pièces et 41 m². Leurs prix allaient de <strong>74 000 à 85 000 €</strong>.',
+        analyse='Ces quatre ventes représentent à elles seules plus du quart des maisons de l’année. '
+                'Si vous vendez un pavillon de 120 m², comparez-le d’abord à des maisons de taille voisine, '
+                'quitte à élargir la recherche aux années précédentes.',
+        terrain='À Fénay, la première question pour une famille est celle du hameau. L’école Jean-Pierre Halm se situe à Domois. '
+                'Le car scolaire communal relie les hameaux de Fénay et de Chevigny à cette école. '
+                'La mairie demande de réserver sur le portail famille au plus tard la veille du trajet. '
+                'Pensez au jour où l’un des parents commence plus tôt et à la personne qui pourra accompagner l’enfant.',
+        ecole=('École Jean-Pierre Halm', 'https://www.fenay.fr/vie-locale/education/ecole-elementaire-jp-halm/'),
+        trajet=('Transport scolaire de Fénay', 'https://www.fenay.fr/infos-pratiques/transport-scolaire/'),
+    ),
+    'gevrey-chambertin': dict(
+        nom='Gevrey-Chambertin',
+        titre='À Gevrey-Chambertin, du logement à la gare',
+        exemple='Deux trois-pièces de 70 m² se sont vendus à Gevrey-Chambertin en 2025, '
+                'l’un <strong>167 000 €</strong>, l’autre <strong>200 150 €</strong>.',
+        analyse='Pour comparer deux appartements, commencez la visite devant la porte de l’immeuble, vélo à la main. '
+                'Où le ranger en rentrant de la gare ? Une volée de marches ou une porte trop étroite peut changer votre trajet quotidien. '
+                'Les données de vente ne permettent pas de chiffrer cet avantage.',
+        terrain='Le groupe scolaire Roupnel se situe rue Jacques Bazin à Gevrey-Chambertin. Le collège La Champagne, lui, se trouve à Brochon. '
+                'Sur la LR114, Mobigo distingue les arrêts Gare et Collège. Pour une famille qui utilise les deux, '
+                'repérez les départs qui desservent bien les deux arrêts. Le calendrier scolaire peut changer le trajet du mercredi.',
+        ecole=('Établissements du secteur', 'https://ville-gevrey-chambertin.fr/ecole/'),
+        trajet=_LR114,
+    ),
+    'arc-sur-tille': dict(
+        nom='Arc-sur-Tille',
+        titre='Quatre ou six pièces dans 96 m² ?',
+        exemple='À Arc-sur-Tille, deux maisons de 96 m² ont changé de propriétaire en 2025. '
+                'Celle de quatre pièces s’est vendue <strong>220 000 €</strong> et celle de six pièces <strong>240 000 €</strong>.',
+        analyse='Les deux pièces de différence ne sont pas forcément deux chambres. '
+                'Pour une famille qui cherche trois espaces de nuit indépendants, placez les lits et les armoires sur un plan coté. '
+                'Vérifiez ensuite que chacun peut rejoindre la salle de bains sans traverser une autre chambre.',
+        terrain='À Arc-sur-Tille, la maternelle et la primaire se trouvent toutes deux rue de la Mairie. '
+                'La ligne Mobigo LR108 vers Quetigny et Dijon distingue les arrêts Rue des Planches, École et Moulin. '
+                'Certains cars s’arrêtent à École sans passer par Rue des Planches. '
+                'Pour comparer deux maisons, partez du passage qui correspond à votre heure d’arrivée au travail.',
+        ecole=('Annuaire de la commune', 'https://www.arc-sur-tille.fr/adresses/'),
+        trajet=('Mobigo LR108 (PDF)', _MOBIGO + 'mobigo-lr108-remilly-sur-tille-arc-sur-tille-quetigny-dijon.pdf'),
+    ),
+    'nuits-saint-georges': dict(
+        nom='Nuits-Saint-Georges',
+        titre='Un deux-pièces à Nuits-Saint-Georges',
+        exemple='À Nuits-Saint-Georges, trois appartements de 40 m² et deux pièces se sont vendus en 2025 '
+                'pour <strong>60 000 €, 68 000 € et 100 000 €</strong>.',
+        analyse='Avant de fixer un budget, reprenez chaque projet en ajoutant au prix la part des travaux de copropriété qui resterait à votre charge. '
+                'Pour un achat destiné à la location, séparez ensuite les charges récupérables de celles que vous paierez chaque année.',
+        terrain='Si vous partagez votre semaine entre Beaune et Dijon, repérez les arrêts Gare et Marché de la LR113. '
+                'Un aller depuis le marché et un retour par la gare peuvent donner deux parcours très différents à pied. '
+                'Pour une visite en semaine, passez aussi rue Jean Jaurès, où se situe le collège Félix Tisserand, '
+                'à la sortie des cours pour juger de la circulation autour du logement.',
+        ecole=('Collège et écoles de Nuits', _EDUCATION + '21464'),
+        trajet=_LR113,
+    ),
+}
+_DOSSIERS.update(_RURALES)
 _PAGES = {'prix-immobilier-' + slug + '/index.html': info for slug, info in _DOSSIERS.items()}
 _LIGNE = re.compile(r'<tr><td>(Appartements|Maisons)</td><td>(\d+)</td><td>([\d\s]+)\s*€/m²</td>')
+_TROP_PEU = re.compile(r'<tr><td>Appartements</td><td>(\d+)</td><td colspan="3">trop peu de ventes pour un prix fiable</td></tr>')
 _CHAPEAU = re.compile(r'<p class="lede"(?: data-prix-locaux="1")?>([^<]*)</p>')
 _AJOUT = re.compile(r'<!-- village-(bloc|lien) -->.*?<!-- /village-\1 -->', re.S)
 _ANCRE = '<h2 id="la-fourchette">'
@@ -95,6 +194,18 @@ def _lien(source):
 
 
 def _exemple(d):
+    if 'exemple' in d:
+        sources = ''.join(_lien(d[k]) for k in ('ecole', 'trajet', 'autre') if k in d)
+        return (
+            '<!-- village-bloc --><div class="sa-village">'
+            '<h2 id="ventes-et-trajets">' + escape(d['titre']) + '</h2>'
+            '<p>' + d['exemple'] + ' ' + _lien(('DVF 2025', _DVF)) + ' (DGFiP et Etalab).</p>'
+            '<p>' + escape(d['analyse']) + '</p>'
+            '<h3>Écoles et transports</h3><p>' + escape(d['terrain']) + '</p>'
+            '<div class="sa-village-sources">' + sources + '</div>'
+            '</div><!-- /village-bloc -->'
+        )
+
     ventes = d['prix']
     nombre = {2: 'deux', 4: 'quatre', 5: 'cinq'}[len(ventes)]
     bien = 'maisons' if d['maison'] else 'appartements'
@@ -130,18 +241,30 @@ def appliquer(s, chemin):
     tableau = unescape(main.split(_ANCRE, 1)[0])
     periode = re.search(r'Prix médians des ventes de (\d{4}) à (\d{4}) à ', tableau)
     lignes = _LIGNE.findall(tableau)
-    if not periode or len(lignes) != 2 or {x[0] for x in lignes} != {'Appartements', 'Maisons'}:
+    if not periode:
+        return s
+    deux_types = len(lignes) == 2 and {t[0] for t in lignes} == {'Appartements', 'Maisons'}
+    maisons_seules = len(lignes) == 1 and lignes[0][0] == 'Maisons' and int(lignes[0][1]) >= 10
+    if not (deux_types or maisons_seules):
         return s
     # Les chiffres restent ceux de la table générée, même après un changement de millésime.
     lignes.sort(key=lambda t: -int(t[1]))
     valeurs = [_nombre(int(''.join(prix.split()))) + ' €/m² pour les ' + type_bien.lower()
                for type_bien, _, prix in lignes]
     total = sum(int(t[1]) for t in lignes)
-    chapeau = (
-        '<p class="lede" data-prix-locaux="1">'
-        f'À {d["nom"]}, le prix médian est de {valeurs[0]} et de {valeurs[1]}. '
-        f'Ces chiffres portent sur {total} ventes simples de {periode[1]} à {periode[2]} (DVF, DGFiP).</p>'
-    )
+    if deux_types:
+        texte = (f'À {d["nom"]}, le prix médian est de {valeurs[0]} et de {valeurs[1]}. '
+                 f'Ces chiffres portent sur {total} ventes simples de {periode[1]} à {periode[2]} (DVF, DGFiP).')
+    else:
+        # Effectif limité ou nul côté appartements. La médiane concerne les seules maisons.
+        texte = (f'À {d["nom"]}, le prix médian est de {valeurs[0]}, '
+                 f'sur {total} ventes simples de {periode[1]} à {periode[2]} (DVF, DGFiP).')
+        petit = _TROP_PEU.search(tableau)
+        if petit:
+            n = int(petit[1])
+            texte += (' Une seule vente d’appartement, trop peu pour publier une médiane.' if n == 1 else
+                      f' Les {n} ventes d’appartements sont trop peu nombreuses pour publier une médiane.')
+    chapeau = '<p class="lede" data-prix-locaux="1">' + texte + '</p>'
     main = main[:intro.start()] + chapeau + main[intro.end():]
     if int(periode[1]) <= 2025 <= int(periode[2]):
         lien = '<!-- village-lien --><li><a href="#ventes-et-trajets">Ventes de 2025, écoles et transports</a></li><!-- /village-lien -->'

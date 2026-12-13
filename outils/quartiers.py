@@ -1,4 +1,4 @@
-"""Compléments aux pages DVF de huit quartiers de Dijon, après la génération et les CTA.
+"""Compléments aux pages DVF des neuf quartiers de Dijon, après la génération et les CTA.
 
 Le module ne fait aucun appel réseau. Les exemples sont calculés à partir des
 lignes publiques du tableau de chaque page. Si le millésime ou les lignes
@@ -100,6 +100,17 @@ _REPERES = {
         'Vos enfants se rendent dans les deux établissements&nbsp;? Avant de choisir une maison, '
         'repérez la partie du trajet qu’ils pourront faire ensemble et l’endroit où leurs chemins se séparent.'
     ),
+    'gresilles': (
+        'De Castelnau au lycée Eiffel',
+        'Quel bus pour le collège ou le lycée&nbsp;?',
+        'Aux <a href="' + _VILLE + 'gresilles/">Grésilles</a>, les lignes L8 et B19 desservent '
+        '<strong>Castelnau</strong>, à cinq minutes à pied du '
+        '<a href="' + _COLLEGE + 'champollion.pdf#page=2">collège Champollion (PDF Divia)</a>. '
+        'Pour le <a href="' + _DIVIA + 'eiffel.pdf#page=2">lycée technologique Gustave Eiffel (PDF Divia)</a>, '
+        'la ligne L3 s’arrête à <strong>Lycée Eiffel</strong>, à une minute à pied de l’établissement.',
+        'Si vous visitez un appartement dans une résidence qui compte plusieurs bâtiments, '
+        'demandez à voir la sortie piétonne. Permet-elle de rejoindre Castelnau sans faire le tour de la résidence&nbsp;?'
+    ),
 }
 _AJOUT = re.compile(r'<!-- sa-quartier-(vente|vie) -->.*?<!-- /sa-quartier-\1 -->\n?', re.S)
 _INTRO = re.compile(r'<p\b[^>]*\bclass="[^"]*\bdq-intro\b[^"]*"[^>]*>.*?</p>', re.S)
@@ -121,14 +132,20 @@ def _vente(s, slug):
         return ''
     # Ne lire que le mois, le type, la surface, le prix et le prix au m² du tableau public.
     exemples, maisons = {}, {}
+    gresilles = []
     for ligne in re.findall(r'<tr\b[^>]*>(.*?)</tr>', ventes[1], re.S):
         cells = [_valeur(v) for v in re.findall(r'<td\b[^>]*>(.*?)</td>', ligne, re.S)]
-        if len(cells) != 5 or cells[0] != '12/2025' or cells[1] not in ('Appartement', 'Maison'):
+        if len(cells) != 5 or cells[1] not in ('Appartement', 'Maison'):
             continue
         if not re.fullmatch(r'\d+ m²', cells[2]) or not re.fullmatch(r'[\d ]+ €', cells[3]):
             continue
         surface = int(cells[2].split()[0])
         montant = int(cells[3][:-2].replace(' ', ''))
+        if cells[0] != '12/2025':
+            if (slug == 'gresilles' and cells[0] in ('10/2025', '11/2025')
+                    and cells[1] == 'Appartement' and surface == 67):
+                gresilles.append((cells[0], montant))
+            continue
         groupe = maisons if cells[1] == 'Maison' else exemples
         groupe.setdefault(surface, []).append(montant)
     if slug == 'universite' and exemples.get(19) == [66580]:
@@ -175,10 +192,37 @@ def _vente(s, slug):
                  '<strong>' + _prix(montant) + '</strong> en décembre 2025, soit environ '
                  + _prix(round(montant / 135)) + '/m². Pour comparer avec la vôtre, vérifiez quelle part '
                  'de la surface se trouve de plain-pied.')
+    elif slug == 'gresilles' and sorted(gresilles) == [('10/2025', 97000), ('11/2025', 141750)]:
+        (_, octobre), (_, novembre) = sorted(gresilles)
+        texte = ('Aux Grésilles, deux ventes d’appartements de 67&nbsp;m² ont été enregistrées en 2025, '
+                 'l’une à ' + _prix(octobre) + ' en octobre, l’autre à ' + _prix(novembre)
+                 + ' en novembre. Ces <strong>' + _prix(novembre - octobre)
+                 + ' d’écart</strong> ne suffisent pas à conclure que les prix ont augmenté en un mois.')
     else:
         return ''
     return ('<!-- sa-quartier-vente --><p class="sa-q-vente">' + texte
             + ' <a href="' + _DVF + '">Source DVF 2025</a>.</p><!-- /sa-quartier-vente -->\n')
+
+
+def _sans_doublon_centre(entete, intro):
+    """Conserve le bloc de réponse et ses liens. Ne retire que la phrase chiffrée identique."""
+    debut = entete.find('<!-- search-reponses -->')
+    fin = entete.find('<!-- /search-reponses -->', debut)
+    if debut < 0 or fin < 0:
+        return entete
+    phrase = re.compile(
+        r'<p>Dans le conseil de quartier Centre-Ville, la médiane des appartements vendus en '
+        r'(\d{4}) est de ([\d \u202f\u00a0]+) €/m² sur ([\d \u202f\u00a0]+) ventes simples\. '
+        r'(?=Shawez Ali, )'
+    ).search(entete, debut, fin)
+    if not phrase:
+        return entete
+    an, prix, nombre = map(_valeur, phrase.groups())
+    attendu = (f'En {an}, le prix médian au m² dans le secteur Centre-Ville à Dijon était de '
+               f'{prix} €/m² pour les {nombre} appartements (surface bâtie médiane de ')
+    if not _valeur(intro).startswith(attendu):
+        return entete
+    return entete[:phrase.start()] + '<p>' + entete[phrase.end():]
 
 
 def appliquer(s, chemin):
@@ -200,4 +244,7 @@ def appliquer(s, chemin):
             '<div><p class="dq-kicker">' + surtitre + '</p><h2 id="sa-q-titre">' + titre
             + '</h2></div><div><p>' + trajet + '</p><p>' + conseil
             + '</p></div></section><!-- /sa-quartier-vie -->\n')
-    return s[:intro.end()] + _vente(s, slug) + s[intro.end():point] + bloc + s[point:]
+    entete = s[:intro.end()]
+    if slug == 'centre-ville':
+        entete = _sans_doublon_centre(entete, intro[0])
+    return entete + _vente(s, slug) + s[intro.end():point] + bloc + s[point:]

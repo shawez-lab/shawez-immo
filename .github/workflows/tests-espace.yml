@@ -5,6 +5,7 @@ name: Tests de l'espace estimation (en ligne)
 # Les contacts @test.invalid ne reçoivent pas d'e-mail et ne déclenchent pas leur propre alerte, mais
 # /api/espace/taches et tachesAuPassage peuvent traiter les courriers réels déjà dus : ce n'est pas une base isolée.
 # Branches espace-estimation et systeme-parfait → leur aperçu ; branche main → shawez-immo.com.
+# Déclenchement manuel uniquement. Les fréquences historiques sont suspendues.
 on:
   workflow_dispatch:
     inputs:
@@ -20,30 +21,6 @@ on:
         description: Ne lancer que les tests en ligne dont le titre contient ce texte (vide = tous)
         required: false
         default: ''
-  push:
-    branches: [espace-estimation, systeme-parfait, main]
-    paths:
-      - 'functions/**'
-      - 'outils/espace/**'
-      - 'outils/tests-espace/**'
-      - 'outils/tests/test_lead_tri_guards.mjs'
-      - 'outils/tests/test_lead_tri_availability.mjs'
-      - 'estimer/**'
-      - 'mon-espace/**'
-      - 'admin/**'
-      - 'assets/avis/**'
-      - '.github/workflows/tests-espace.yml'
-  # demande de fusion : seulement les tests locaux (node-local), jamais le site en ligne
-  pull_request:
-    paths:
-      - 'functions/**'
-      - 'outils/espace/**'
-      - 'outils/tests-espace/**'
-      - 'outils/tests/test_lead_tri_guards.mjs'
-      - 'outils/tests/test_lead_tri_availability.mjs'
-      - 'mon-espace/**'
-      - 'admin/**'
-      - '.github/workflows/tests-espace.yml'
 
 permissions:
   contents: read

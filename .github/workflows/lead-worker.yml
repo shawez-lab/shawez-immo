@@ -2,12 +2,8 @@ name: Déployer le Worker du formulaire
 
 # Met en ligne outils/lead-worker.js sur shawez-immo.com/api/lead (configuration : outils/lead-worker.toml).
 # Ne fait rien tant que les secrets CLOUDFLARE_API_TOKEN et CLOUDFLARE_ACCOUNT_ID n'existent pas dans le dépôt.
+# Déclenchement manuel uniquement. Les fréquences historiques sont suspendues.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'outils/lead-worker.js'
-      - 'outils/lead-worker.toml'
   workflow_dispatch: {}
 
 permissions:
