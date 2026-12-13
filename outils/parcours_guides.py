@@ -28,10 +28,14 @@ _BAS = re.compile(
     r'<span aria-hidden="true">→</span></a></div>|<!-- choix-bien -->.*?<!-- /choix-bien -->',re.S)
 
 
+def _avis(chemin):
+    origine=quote('/'+chemin.removesuffix('index.html'),safe='')
+    return '/estimation-immobiliere-dijon/?origine='+origine+'#formulaire'
+
+
 def _choix(chemin):
     slug=chemin.split('/')[-2]
-    origine=quote('/'+chemin.removesuffix('index.html'),safe='')
-    avis='/estimation-immobiliere-dijon/?origine='+origine+'#formulaire'
+    avis=_avis(chemin)
     if re.match(r'(?:location-gerance-|vente-fonds-|vente-restaurant-|cession-commerce-|vendre-commerce-|fonds-de-commerce-)',slug):
         titre='Vous envisagez de céder votre fonds ?'
         texte='Le bail, les comptes et le matériel se lisent ensemble. Commençons par distinguer ce que vous cédez de ce qui reste au propriétaire des murs.'
@@ -60,6 +64,10 @@ def appliquer(s, chemin):
     if re.fullmatch(r'conseils-vendeurs/[a-z0-9-]+/index.html',chemin):
         s = _BAS.sub(lambda _: _choix(chemin),s,count=1)
         s = re.sub(r'(href="/estimer/">)Demander (?:une|mon) estimation offerte',r'\1Estimer en ligne',s)
+        # Le texte propose un examen personnel. Garder la simulation sur « Estimer en ligne ».
+        s = re.sub(r'(<a href=")(?:https://shawez-immo\.com)?/estimer/(">'
+                   r'(?:[Dd]emandez une estimation offerte à|[Ss]ollicitez une estimation offerte auprès de)'
+                   r' Shawez Ali</a>)', lambda m: m[1]+_avis(chemin)+m[2], s)
     guide = _GUIDES.get(chemin)
     if not guide:
         return s

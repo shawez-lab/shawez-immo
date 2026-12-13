@@ -28,6 +28,7 @@ class Visites(unittest.TestCase):
                 media=urlsplit(video['contentUrl'])
                 self.assertEqual(media.netloc, 'shawez-immo.com')
                 self.assertIn('data-film-direct><a href="'+media.path+'"',contenu)
+                self.assertRegex(contenu, r'<video\b[^>]*\scontrols(?=[\s=>])')
                 self.assertIn('src="'+media.path+'"',contenu)
                 duree = int(re.fullmatch(r'PT(\d+)S',video['duration'])[1])
                 reperes = re.findall(r'<a href="([^"]+)" data-debut="([0-9]+)"[^>]*>.*?</(?:b|time)>\s*([^<]+)</a>',contenu)

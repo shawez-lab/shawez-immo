@@ -67,6 +67,22 @@ def carac(a):
 
 
 TERRAINS = ('Terrain', 'Terrain à bâtir')
+_PARCELLES_BEZE = re.compile(
+    r'\bTerrain\s+de\s+la\s+maison\s+427\s*m[2²]\s*\+\s*'
+    r'Terrain\s+parking\s+privé\s+en\s+face\s+de\s+la\s+maison\s+254\s*m[2²]\b', re.I)
+
+
+def terrain_beze(a):
+    """Le détail 427 + 254 ne justifie pas les 856 m² annoncés. Ne déduire aucun total."""
+    if str(a.get('ref', '')).strip().lower() not in ('349a', 'combottes'):
+        return ''
+    t = carac(a)
+    if (a.get('type') != 'Maison' or slug(a.get('commune') or '') != 'beze'
+            or not re.fullmatch(r'856(?:[,.]0+)?(?:\s*m[2²])?', str(t.get('surfterrn', '')).strip(), re.I)
+            or not _PARCELLES_BEZE.search(a.get('description_expurgee') or '')):
+        return ''
+    jardin = 'Jardin arboré' if oui(t, 'terrain_arbore') else 'Jardin'
+    return jardin + ' et parking privé en face de la maison'
 
 
 def titre(a):
@@ -87,12 +103,15 @@ def lieu(a):
 
 
 def atouts(a):
-    if a.get('atouts'):
+    jardin = terrain_beze(a)
+    if not jardin and a.get('atouts'):
         return list(a['atouts'])
     t, out = carac(a), []
     val = lambda k: nombre(t.get(k, ''))
     terrain = a['type'] in TERRAINS
-    if val('surfterrn') and not terrain and val('surfterrn') > 10:
+    if jardin:
+        out.append(jardin)
+    elif val('surfterrn') and not terrain and val('surfterrn') > 10:
         out.append('Terrain de %s m²%s' % (fr(val('surfterrn')), ', arboré' if oui(t, 'terrain_arbore') else ''))
     if terrain:
         if oui(t, 'terrain_viabilise'): out.append('Terrain viabilisé')
@@ -119,10 +138,13 @@ def chiffres(a):
         out.append(('Pièces', str(a['pieces'])))
     if val('nbchambres'):
         out.append(('Chambres', fr(val('nbchambres'))))
-    sdb = (val('nbsdb') or 0) + (val('nbse') or 0)
-    if sdb:
-        out.append(('Salles d\'eau', fr(sdb)))
-    if val('surfterrn') and a['type'] not in TERRAINS and val('surfterrn') > 10:
+    bains, douches = val('nbsdb') or 0, val('nbse') or 0
+    if bains or douches:
+        libelle = 'Salles de bains et d’eau' if bains and douches else "Salles d'eau"
+        out.append((libelle, fr(bains + douches)))
+    if terrain_beze(a):
+        out.append(('Surface du terrain', 'À confirmer'))
+    elif val('surfterrn') and a['type'] not in TERRAINS and val('surfterrn') > 10:
         out.append(('Terrain', '%s m²' % fr(val('surfterrn'))))
     if 'nbetage' in t and val('nbetage') is not None and a['type'] not in TERRAINS + ('Maison', 'Propriété', 'Château'):
         e = int(val('nbetage'))
@@ -212,6 +234,12 @@ PHRASES_HORS = re.compile(r'\[adresse|\[nom|contact|conatct|renseignement|visite
 def description(a):
     """Description de l'agence, sans adresse, sans nom ni téléphone de collaborateur (phrases retirées entières)."""
     d = re.sub(r'\s+', ' ', a.get('description_expurgee') or '').strip()
+    jardin = terrain_beze(a)
+    if jardin:
+        # Conserver le début du premier élément attendu par paragraphes.aerer.
+        texte = ('Terrain de la maison avec ' + jardin.partition(' et ')[0].lower()
+                 + '. Le parking privé se trouve en face. La surface du terrain reste à confirmer.')
+        d = _PARCELLES_BEZE.sub(texte, d)
     d = re.sub(r'\s\d+(?:\.\d+){2,}\b', '', d)           # codes internes (« 2.16.1.2 »)
     d = re.sub(r'\s+([.,])(?=\s|$)', r'\1', d)            # « accueillante . Un » → « accueillante. Un »
     d = d.replace('Appartement de charme – Vue exceptionnelle sur l Situé au 1er', 'Situé au 1er')
@@ -765,7 +793,8 @@ def carte(a, ph, medias, eager=False):
         tags += '<span class="bi-st %s">%s</span>' % (cls, E(st))
     if a_video(a['ref'], medias):
         tags += '<span class="bi-vid">%sVidéo</span>' % ICO['cam']
-    at = ', '.join(atouts(a)[:3])
+    jardin = terrain_beze(a)
+    at = jardin + '. Surface du terrain à confirmer.' if jardin else ', '.join(atouts(a)[:3])
     prix = ('%s €' % fr(a['prix'])) if a.get('prix') else 'Prix sur demande'
     return ('<a href="%s"><span class="bl-img">%s<span class="bl-tags">%s</span><span class="bl-nb">%d photo%s</span></span>'
             '<span class="bl-body"><span class="bl-p">%s</span><span class="bl-t">%s</span><span class="bl-c">%s</span>%s</span></a>'
@@ -1071,6 +1100,13 @@ def fiche(a, ph, medias, base, voisins, taux):
         d = '%s — %s. Voir les biens disponibles à Dijon et alentours.' % (t, st)
         if len(d) > 160:
             d = '%s — %s. Biens disponibles à Dijon et alentours.' % (titre_court(a), st)
+    jardin = terrain_beze(a)
+    if jardin:
+        # Éviter la coupure de la ventilation dans les 300 premiers caractères du JSON-LD.
+        note = jardin + '. Surface du terrain à confirmer.'
+        annonce['description'] = t + '. ' + note
+        statut_ou_prix = (' — ' + st) if st and not actif else (' à %s €' % fr(prix) if prix else '')
+        d = t + statut_ou_prix + '. ' + note
     sticky = ('<a class="btn btn-primary" href="#visite">%s</a><a class="btn ico" href="tel:%s" aria-label="Appeler Shawez">%s</a>'
               '<a class="btn ico" href="%s" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">%s</a>' % (cta, TEL, ICO['tel'], wa, ICO['wa']))
     return aerer(contact_fiche(page_html(base, route=chemin_fiche(a), titre_page=titre_page, desc=d, canonical=canon,
@@ -1155,6 +1191,9 @@ def page_liste(base, liste, vendus, medias):
         bien = {'@type': SCHEMA.get(a['type'], 'Place'), 'name': titre(a),
                 'address': {'@type': 'PostalAddress', 'addressLocality': a['commune'], 'postalCode': a.get('cp') or '', 'addressCountry': 'FR'}}
         dimensions_logement(bien, a)
+        jardin = terrain_beze(a)
+        if jardin:
+            bien['description'] = jardin + '. Surface du terrain à confirmer.'
         it = {'@type': 'Offer', 'name': titre(a), 'url': SITE + chemin_fiche(a), 'image': '%s/assets/biens/%s/og.jpg' % (SITE, urllib.parse.quote(a['ref'])),
               'availability': 'https://schema.org/InStock', 'seller': {'@id': SITE + '/#gravelin'}, 'itemOffered': bien}
         if a.get('prix'):

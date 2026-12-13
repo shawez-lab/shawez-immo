@@ -5,7 +5,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'biens'))
-from build_biens import carac, dimensions_logement
+from build_biens import atouts, carac, chiffres, description, dimensions_logement, terrain_beze
 
 
 class CaracteristiquesTests(unittest.TestCase):
@@ -39,6 +39,45 @@ class CaracteristiquesTests(unittest.TestCase):
                 avant = copy.deepcopy(annonce)
                 self.assertEqual(carac(annonce).get('valeur'), attendu)
                 self.assertEqual(annonce, avant)
+
+
+class TerrainEtPiecesTests(unittest.TestCase):
+    def setUp(self):
+        self.bien = {
+            'ref': '349A', 'type': 'Maison', 'commune': 'Bèze', 'surface': 132.37,
+            'description_expurgee': 'Terrain de la maison 427m2 + Terrain parking privé en face de la maison 254 m²',
+            'caracteristiques': {'surfterrn': '856 m²', 'terrain_arbore': 'OUI'},
+        }
+
+    def test_conflit_limite_aux_deux_references(self):
+        for ref in ('349A', 'Combottes'):
+            a = dict(self.bien, ref=ref)
+            copie = copy.deepcopy(a)
+            self.assertEqual(dict(chiffres(a))['Surface du terrain'], 'À confirmer')
+            self.assertEqual(dict(chiffres(a))['Surface'], '132,37 m²')
+            for partie in (atouts(a), description(a)):
+                self.assertIn('jardin arboré', ' '.join(partie).lower())
+                self.assertIn('parking privé', ' '.join(partie))
+                self.assertNotRegex(' '.join(partie), r'\b(?:856|427|254|681)\b')
+            self.assertEqual(a, copie)
+
+    def test_si_la_source_change_le_chiffre_initial_est_respecte(self):
+        desc = self.bien['description_expurgee']
+        for changement in ({'ref': '530'}, {'commune': 'Autre'}, {'type': 'Appartement'},
+                            {'description_expurgee': desc.replace('254', '255')},
+                            {'description_expurgee': desc.replace('427', '428')},
+                            {'caracteristiques': {'surfterrn': '856,5 m²'}},
+                            {'caracteristiques': {'surfterrn': '681 m²'}}):
+            a = dict(self.bien, **changement)
+            self.assertFalse(terrain_beze(a))
+            self.assertIn('Terrain', dict(chiffres(a)))
+            self.assertEqual(' '.join(description(a)), a['description_expurgee'])
+
+    def test_libelle_collectif_uniquement_si_deux_categories(self):
+        for contenu, attendu in (({'nbsdb': '1', 'nbse': '1'}, [('Salles de bains et d’eau', '2')]),
+                                 ({'nbsdb': '2', 'nbse': '1'}, [('Salles de bains et d’eau', '3')]),
+                                 ({'nbse': '1'}, [("Salles d'eau", '1')]), ({}, [])):
+            self.assertEqual(chiffres({'type': 'Maison', 'caracteristiques': contenu}), attendu)
 
 
 if __name__ == '__main__':

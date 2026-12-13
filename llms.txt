@@ -52,7 +52,7 @@ Faits vérifiables :
 - [Immobilier professionnel à Dijon](https://shawez-immo.com/immobilier-professionnel-dijon/): murs commerciaux, bureaux, locaux, immeubles de rapport ; bail commercial.
 - [Château à vendre en Bourgogne](https://shawez-immo.com/chateau-a-vendre-bourgogne/): châteaux, propriétés et demeures de caractère en vente, et la méthode pour les vendre.
 - [Biens à vendre](https://shawez-immo.com/biens-a-vendre-dijon/): annonces, photos, vidéos et prix affichés.
-- [Prix immobilier à Dijon au m²](https://shawez-immo.com/prix-immobilier-dijon/): médianes 2025 par secteur, d'après la base DVF.
+- [Prix immobilier à Dijon au m²](https://shawez-immo.com/prix-immobilier-dijon/). Les [médianes DVF des neuf quartiers en 2025](https://shawez-immo.com/prix-immobilier-dijon/#secteur-par-secteur) réunissent appartements et maisons. Les fiches de quartier les distinguent.
 - [Prix immobilier en Côte-d'Or](https://shawez-immo.com/prix-immobilier-cote-d-or/): prix au m² dans 76 communes de Côte-d'Or (Beaune, Fontaine-lès-Dijon, Nuits-Saint-Georges, Chenôve, Talant, Montbard, Châtillon-sur-Seine, Semur-en-Auxois…), une page par commune, d'après la base DVF.
 - [Honoraires](https://shawez-immo.com/honoraires/): barème de l'agence GRAVELIN IMMO.
 - [Qui est Shawez Ali](https://shawez-immo.com/shawez-ali-agent-immobilier-dijon/)

@@ -157,6 +157,23 @@ def _adapter(m, route):
         return _commune(m, route)
     if route in (_GUIDE_B, _GUIDE_M):
         return _guides(m, route)
+    if route == '/prix-immobilier-dijon/' and not _deja(m, _CATALOGUE):
+        url = _CATALOGUE + '?commune=Dijon'
+        catalogue = _page(_CATALOGUE)
+        if (_existe(_CATALOGUE) and 'href="' + url + '"' in catalogue
+                and re.search(r'<li\b[^>]*\bdata-commune="Dijon"', catalogue)):
+            point = '<h2 id="ce-qui-fait-varier-le-prix">'
+            bloc = _bloc('<p>' + _lien(url, 'Voir les biens à vendre à Dijon')
+                         + '. Les annonces indiquent les prix demandés. Les médianes ci-dessus reposent '
+                         'sur les prix de vente enregistrés.</p>')
+            m = m.replace(point, bloc + point, 1)
+    if re.fullmatch(r'/estimation-immobiliere-dijon/[a-z0-9-]+/', route):
+        source = '/estimation-immobiliere-dijon/#quartiers'
+        cible = '/prix-immobilier-dijon/#secteur-par-secteur'
+        if not _existe('/prix-immobilier-dijon/', 'secteur-par-secteur'):
+            source, cible = cible, source
+        fin = '">Comparer les neuf quartiers de Dijon</a>'
+        m = m.replace('href="' + source + fin, 'href="' + cible + fin, 1)
     if route == _QUARTIER:
         point = '<p><a href="' + _GUIDE_M + '">'
         if _contexte(_MAISON) and not _deja(m, _MAISON):

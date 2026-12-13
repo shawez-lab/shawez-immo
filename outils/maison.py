@@ -159,6 +159,10 @@ def appliquer(s, chemin):
     if 'class="film-play"' in s:
         s = s.replace('<figure class="film rv"', '<figure class="sa-film film rv"')
         s = re.sub(r'<button type="button" class="film-play"[^>]*>.*?</button>', '', s, flags=re.S)
+    if chemin.startswith('videos/') and 'data-film-direct' in s:
+        # Le lecteur personnalisé retire les commandes natives à son démarrage.
+        s = re.sub(r'<video\b(?=[^>]*\sid="(?:visite-film|film-longere)")'
+                   r'(?![^>]*\scontrols(?=[\s=>]))', '<video controls', s, count=1)
     if 'class="sa-film' in s or 'id="film-longere"' in s:
         styles.append('visites')
         js.append('visites')
