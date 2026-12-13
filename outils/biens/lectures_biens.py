@@ -15,12 +15,34 @@ def empreinte(annonce):
     return sha256(json.dumps(etat, sort_keys=True, ensure_ascii=False,
                              separators=(',',':')).encode('utf-8')).hexdigest()
 
+def empreinte_redaction(annonce):
+    """Prix et disponibilité sont affichés par le générateur courant.
+
+    Aucun de ces textes ne contient de prix de vente. Garder la date du mandat,
+    les mentions de vente, la description, les lots, les diagnostics et les photos.
+    Un changement de contenu exige une relecture.
+    """
+    fiche = {k:v for k,v in annonce.items() if k not in (
+        'last_seen','status','status_changed','prix','prix_precedent','mentions_agence')}
+    car = dict(fiche.get('caracteristiques') or {})
+    if 'prix_honoraires_inclus' in car:
+        car['prix_honoraires_inclus'] = bool(car['prix_honoraires_inclus'])
+    fiche['caracteristiques'] = car
+    return empreinte(fiche)
+
+
+def lecture_valide(annonce):
+    item = _CATALOGUE.get(str(annonce.get('ref', '')))
+    if (item and annonce.get('status') in ('en vente', 'sous offre', 'sous compromis')
+            and item.get('complements')
+            and empreinte_redaction(annonce) == item.get('sha256_redaction')):
+        return item
+    return None
+
+
 def introduction(annonce):
-    ref = str(annonce.get('ref', ''))
-    article = _CATALOGUE.get(ref)
-    if not article or annonce.get('status') not in ('en vente', 'sous offre', 'sous compromis'):
-        return ''
-    if empreinte(annonce) != article['sha256']:
+    article = lecture_valide(annonce)
+    if not article:
         return ''
     def texte(s):
         return re.sub(r'(?<=\d) (?=m²|€|%)', '\u00a0', escape(s))

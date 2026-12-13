@@ -42,9 +42,9 @@ def sauver(p,s):
         p.parent.mkdir(parents=True,exist_ok=True)
         p.write_text(s,encoding='utf-8')
 
-def titre_visite(ref, fiche):
+def titre_visite(ref, fiche, variante=None):
     """Associer uniquement un prix public disponible, recalculé avec l’annonce."""
-    titre=FILMS[ref][0]
+    titre=variante or FILMS[ref][0]
     for bloc in re.findall(r'<script type="application/ld\+json">(.*?)</script>',fiche,re.S):
         doc=json.loads(bloc)
         for entite in doc.get('@graph',[doc]) if isinstance(doc,dict) else doc:
@@ -74,8 +74,8 @@ def page(modele,slug,ref,player,v,edition=None,actifs=None,fiche=''):
             bien,cta = '/biens-a-vendre-dijon/', 'Voir les biens disponibles'
     url = SITE+chemin
     nom = titre+(' en vidéo | Shawez Ali' if len(titre) <= 38 else ' en vidéo')
-    if fiche and not edition:
-        titre=titre_visite(ref,fiche)
+    if fiche:
+        titre=titre_visite(ref,fiche,titre)
     duree = secondes(v['duration'])
     poster = miniature(v['thumbnailUrl'])
     graphe = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',modele,re.S)[1])
@@ -130,8 +130,8 @@ def page(modele,slug,ref,player,v,edition=None,actifs=None,fiche=''):
                 video['caption']={'@type':'MediaObject','contentUrl':SITE+vtt,'encodingFormat':'text/vtt','inLanguage':langue}
             titre_texte='Transcription en anglais' if langue=='en' else 'Transcription'
             if edition.get('partiel'):
-                titre_texte='Transcription des passages audibles'
-                # Une ellipse signale la réplique initiale ou finale couverte par la musique.
+                titre_texte='Transcription partielle' if ref in ('v4','equipe-v1') else 'Transcription des passages audibles'
+                # Certains extraits sont omis ou inaudibles. Pas de verbatim intégral dans le balisage.
                 video.pop('transcript',None)
             legende+=f'<details class="sa-verbatim"><summary>{titre_texte}</summary><p lang="{langue}">'+escape(edition['transcription'])+'</p></details>'
         if edition.get('muet'):
@@ -251,7 +251,17 @@ def construire():
                  f'width="{w}" height="{h}" muted autoplay playsinline loop preload="metadata" disablepictureinpicture '
                  f'aria-label="{escape(titre)}" src="{escape(source)}"></video></div>')
         cible='/videos/'+slug+'/'
-        sauver(ROOT/'videos'/slug/'index.html',page(modele,slug,cle,lecteur,video,edition,slugs.values()))
+        # Rattacher le montant des variantes aux mêmes annonces que la visite
+        # principale. Jamais de prix actuel sur une archive ou sur un tournage.
+        contenu=''
+        if cle in ('beaune-en','loft-483','maison-525'):
+            lien=edition['lien'][0]
+            lot=next((k for k,s in slugs.items() if lien=='/biens/'+s+'/'),None)
+            if lot in liens:
+                contenu=(ROOT/'biens'/slugs[lot]/'index.html').read_text(encoding='utf-8')
+        sauver(ROOT/'videos'/slug/'index.html',page(modele,slug,cle,lecteur,video,edition,slugs.values(),contenu))
+        if contenu:
+            edition=dict(edition,titre=titre_visite(cle,contenu,titre))
         if SITE+cible+'<' not in plan:
             plan=plan.replace('</urlset>',f'  <url><loc>{SITE+cible}</loc><lastmod>2026-12-13</lastmod></url>\n</urlset>')
         films_archives[slug]=(edition,cible,secondes(video['duration']))

@@ -6,7 +6,12 @@
       "À Bèze, la chambre du rez-de-chaussée ouvre sur la terrasse et la piscine. Sa salle d’eau attenante permet de réserver l’étage aux trois autres chambres. La cuisine d’été reste à terminer.",
       "Pour préparer le budget, distinguez les fenêtres du séjour et la toiture des travaux de rafraîchissement. Le parking privé se trouve en face de la maison. La surface du terrain reste à confirmer."
     ],
-    "lien": null
+    "lien": null,
+    "sha256_redaction": "c8b0cf61264a670e81663a541b1860b21df5824219b5c634ddc9e2066b8952eb",
+    "complements": [
+      "Cette maison accolée date des années 1850. Le rez-de-chaussée comprend aussi une cuisine où prendre les repas, un séjour et un bureau. À l’étage se trouvent une salle de bains, la buanderie et des toilettes séparées.",
+      "Le jardin arboré accueille une piscine de 8 m sur 4 m avec toboggan. La propriété comprend des dépendances. Les travaux à prévoir portent notamment sur la couverture et le remplacement des fenêtres du séjour."
+    ]
   },
   "383": {
     "sha256": "ddd550a6b7497c905ed756976045622f0fbc985c5314d17bc09ea5c726a2fce8",
@@ -15,7 +20,12 @@
       "Le double vitrage est déjà en place dans ce logement dijonnais. Pour les travaux intérieurs, le premier point à relever sur place est la position des réseaux. Sur 15 m², l’emplacement de la douche et du coin cuisine détermine la place qui restera pour le couchage.",
       "L’agence indique qu’un devis de travaux est disponible sur demande. La copropriété compte dix lots d’habitation."
     ],
-    "lien": null
+    "lien": null,
+    "sha256_redaction": "a52c746f22bab1901456e908076c40e56bc13d94719e2a3069c644552902d10e",
+    "complements": [
+      "Au troisième étage, le plateau nécessite une rénovation complète. Les fenêtres sont en PVC avec double vitrage récent. L’immeuble se trouve dans le secteur de la gare et du tramway, près du centre de Dijon.",
+      "Les charges annoncées représentent 25 € par mois. La fiche distingue dix lots d’habitation et 89 lots au total. L’annonce signale que la copropriété autorise la location de courte durée. Vérifiez le règlement et les démarches applicables à votre projet."
+    ]
   },
   "394": {
     "sha256": "84a8f98a59043190a442a8869623ab15bbf6ec19a98acbac3f220aaab737ba90",
@@ -27,6 +37,11 @@
     "lien": [
       "/estimation-immobiliere-dijon/bourroches-port-du-canal-valendons-montagne-sainte-anne/",
       "Les ventes du secteur de la Montagne Sainte-Anne"
+    ],
+    "sha256_redaction": "709dd37fee226dcffa73e9efe49546d79a315b3d1f28cb74cd8bb5435208040a",
+    "complements": [
+      "L’entrée distribue le salon, une cuisine séparée et trois chambres, dont deux équipées de placards. La salle de bains et les toilettes sont séparées.",
+      "À l’arrière, le jardin est arboré. La cour et le sous-sol offrent plusieurs possibilités de stationnement. Le secteur de la Montagne Sainte-Anne dispose de commerces et de transports en commun."
     ]
   },
   "403": {
@@ -36,7 +51,12 @@
       "La fiche présente une parcelle viabilisée de 375 m² à Arceau, dans le secteur d’Arcelot. Le programme réunit des lots de tailles différentes, jusqu’à 670 m².",
       "Pour comparer les lots, demandez le plan coté de celui que vous envisagez. Placez sur ce plan l’accès voiture, les raccordements et les limites à respecter avant de dessiner la maison."
     ],
-    "lien": null
+    "lien": null,
+    "sha256_redaction": "75a3b0454e0d9ede07e05d7db98dfc30bed83bb928b61075513b6d4d33269eb5",
+    "complements": [
+      "Les parcelles proposées dans le même programme varient en surface. Le prix mentionné est un prix de départ, à rapprocher du lot retenu et de son plan de bornage. Le secteur d’Arcelot se situe près du château.",
+      "Consultez l’état des risques naturels et technologiques sur le site officiel : https://www.georisques.gouv.fr/"
+    ]
   },
   "425": {
     "sha256": "67bc683d8507f1f7cec506eaf6c5a316e49a8bf87cf8c06863c04bdaa2bf0d48",
@@ -48,6 +68,10 @@
     "lien": [
       "/estimation-immobiliere-dijon/centre-ville/",
       "Les ventes dans le centre de Dijon"
+    ],
+    "sha256_redaction": "d1569f00ee6425e27e4afe13db4799b78f54edda84494fe4116786f9d236250f",
+    "complements": [
+      "L’appartement occupe le premier étage d’un immeuble ancien. La hauteur sous plafond et la vue sur la cathédrale caractérisent ce logement. La fiche indique un logement en très bon état, vendu avec son mobilier."
     ]
   },
   "431": {
@@ -57,7 +81,12 @@
       "Ce studio de 20,55 m² au cinquième étage de la résidence étudiante Les Estudines à Dijon se vend sous bail commercial de neuf ans. L’acquéreur ne peut pas l’occuper.",
       "Demandez le bail en cours et les derniers décomptes. Vérifiez la prochaine échéance, la révision du loyer et la répartition des travaux entre propriétaire et exploitant."
     ],
-    "lien": null
+    "lien": null,
+    "sha256_redaction": "50e16b5be4740e3f060ce1ca0d90fca5cb926859e61f421694cb55f7613b3fe5",
+    "complements": [
+      "La résidence, construite en 1994, est exploitée pour l’accueil d’étudiants. L’entrée donne accès à la pièce principale équipée d’un coin cuisine. La salle de bains comprend les toilettes.",
+      "L’annonce présente un investissement en location meublée non professionnelle (LMNP). Le loyer fait l’objet d’un encadrement et d’une révision annuelle. Pour 2026, le montant communiqué s’élève à 3 205,84 € nets de charges sur l’année."
+    ]
   },
   "433": {
     "sha256": "6d704d90eb225a7404a26624bf6413ca33ccf8d28e9d7443c02eb7f8fd34c877",
@@ -66,16 +95,27 @@
       "À Saulon-la-Rue, le terrain se trouve au fond d’une impasse. La parcelle est bornée et viabilisée, avec libre choix du constructeur. Une étude géotechnique préalable G1 a été réalisée.",
       "Le réseau collectif d’assainissement comporte une pompe de relevage dans l’impasse. Demandez le plan des branchements et le rapport de sol pour préparer le rendez-vous avec le constructeur."
     ],
-    "lien": null
+    "lien": null,
+    "sha256_redaction": "d872f718c31710896738bfa4ef7100ef98bd5cfb065c580e726412f4e8b11407",
+    "complements": [
+      "La parcelle, située en dehors d’un lotissement, est raccordée à l’eau, à l’électricité et à l’assainissement collectif. Le branchement au gaz est indiqué comme possible. La commune dispose aussi d’une microcrèche.",
+      "Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : www.georisques.gouv.fr."
+    ]
   },
   "438": {
     "sha256": "c8066fe35c1d677c52092888d1d29c0afec1d32fa2124e7c98cccb7b3fcddbae",
     "titre": "Le château, la maison d’amis et les bois",
     "paragraphes": [
-      "À Saint-Gervais-en-Vallière, le château de 520 m² réunit trois salons de réception et sept chambres. Une maison d’amis d’environ 60 m² dispose de deux chambres supplémentaires. Le domaine s’étend sur 15 hectares, dont 10 hectares de bois.",
+      "À Saint-Gervais-en-Vallière, le château de 520 m² réunit trois salons de réception et sept chambres. Une maison d’amis d’environ 60 m² dispose de deux chambres supplémentaires.",
       "Certaines parcelles sont exploitées par des agriculteurs. Avant la visite, demandez le plan parcellaire pour situer les terres exploitées, le parc, l’étang et les dépendances."
     ],
-    "lien": null
+    "lien": null,
+    "sha256_redaction": "0f6f557b45b9563d6ea59d1f1628ce1e5ae8247c837169b1f1df43aed34664cc",
+    "complements": [
+      "La demeure des XVIIIe et XIXe siècles domine la campagne avec une vue sur la Côte de Beaune. Les pièces de réception conservent leurs boiseries, leurs moulures, leurs anciens parquets et leurs cheminées. Autour du vestibule et des salons se trouvent aussi une salle à manger, un boudoir et la cuisine.",
+      "Les caves s’étendent sous le bâtiment principal. Le domaine comprend également un grenier, un colombier, une grange, une écurie et une étable. La maison d’amis réunit un salon et une pièce de vie avec cuisine en plus des deux chambres.",
+      "Le parc comporte des arbres taillés et un étang. Le descriptif mentionne 15 hectares, dont 10 hectares de bois, tandis que le tableau de l’annonce indique 1,59 hectare de terrain. Le périmètre et les surfaces sont à confirmer sur les documents de propriété avant tout projet."
+    ]
   },
   "441": {
     "sha256": "58dd3bf9e3f7dcf630aa6634d99046c8149cb838703482e728dae06987b09976",
@@ -87,6 +127,11 @@
     "lien": [
       "/prix-immobilier-plombieres-les-dijon/",
       "Les prix des ventes à Plombières-lès-Dijon"
+    ],
+    "sha256_redaction": "a0bd6f9c0db14d1117218e98aae20c5513a5bef8f6da3c176c02ca96d9de9f28",
+    "complements": [
+      "La maison est orientée au sud. La cuisine ouverte et le séjour forment une seule pièce de vie. La terrasse surplombe les alentours, avec une vue dégagée. Le chauffage au sol est alimenté par une pompe à chaleur.",
+      "Le garage est complété par deux places de stationnement. Les sentiers du secteur et le canal de Bourgogne permettent de prolonger la visite à pied."
     ]
   },
   "446": {
@@ -99,6 +144,11 @@
     "lien": [
       "/estimation-immobiliere-dijon/montchapet/",
       "Les ventes dans le quartier Montchapet"
+    ],
+    "sha256_redaction": "42cf070bfa85399fe81ae0d4437701fc148e0432f107972576758c00d0bf9995",
+    "complements": [
+      "La cuisine est aménagée et équipée. La salle d’eau, d’environ 5 m², comprend une douche et des toilettes. Le logement rénové dispose du double vitrage PVC, de la fibre et d’une chaudière à condensation avec thermostat.",
+      "L’annonce fait état de 1 600 € de charges annuelles environ et d’une taxe foncière de 870 €. Vérifiez les derniers relevés et l’avis d’imposition."
     ]
   },
   "461": {
@@ -108,7 +158,12 @@
       "Près du parc Darcy à Dijon, le studio d’inspiration Marrakech donne sur une cour intérieure. La kitchenette et les rangements ont été réalisés sur mesure. Le logement comprend une baignoire balnéo et un rétroprojecteur intégré.",
       "La surface annoncée de 20 m² est arrondie. Pour comparer ce studio, retenez la surface Carrez et vérifiez le détail des équipements qui restent dans le logement."
     ],
-    "lien": null
+    "lien": null,
+    "sha256_redaction": "9a4a71ad4f495f7796914ebc00d75af083b6c8c8479d3bd24c9a63109ce09b74",
+    "complements": [
+      "Un architecte a rénové le studio et intégré le mobilier de cuisine à l’aménagement. Le logement bénéficie d’un petit espace extérieur. La copropriété fonctionne avec un syndic bénévole.",
+      "L’annonce avance un rendement saisonnier de 23 %. La période, les dépenses prises en compte et le mode de calcul restent à vérifier sur pièces. Ce chiffre ne garantit aucun revenu futur."
+    ]
   },
   "461BALI": {
     "sha256": "bcbc76fdbca1eb30292a4a01c041b708ea9678704af8cbc5f9709092b23f8fe9",
@@ -117,7 +172,12 @@
       "Dans le studio d’inspiration Bali, la kitchenette équipée, les rangements intégrés et la baignoire balnéo se partagent 19,18 m² Carrez. Le logement donne sur une cour intérieure.",
       "Le plan et la visite permettent de vérifier la place disponible pour circuler une fois le couchage installé. Pour un projet locatif, demandez le détail des charges et les relevés d’exploitation."
     ],
-    "lien": null
+    "lien": null,
+    "sha256_redaction": "8b42d55a3e3d5bf43250bccfff8d221f9220e5f8227d2b1ef5f0f62eb508171b",
+    "complements": [
+      "Un architecte a dessiné l’aménagement du studio Bali. Le logement comporte un rétroprojecteur intégré et un petit espace extérieur. Le syndic de la copropriété est bénévole.",
+      "L’annonce évoque 21 % de rendement saisonnier. Demandez les recettes et les dépenses de la période considérée avant d’évaluer ce chiffre, qui ne constitue pas un revenu garanti."
+    ]
   },
   "463": {
     "sha256": "a059cfe30d27823d365dbeed39dd2db710b88c90fa6185aa6fcae14d0d22e5e1",
@@ -126,18 +186,28 @@
       "À Dijon, cette vente porte sur trois studios indépendants au rez-de-chaussée d’un immeuble rénové en 2025. Les décors Bali, Marrakech et Sénégal permettent de repérer chaque logement dans la galerie.",
       "La gestion est confiée à une conciergerie. Demandez les comptes de chaque studio et le contrat de gestion pour distinguer recettes, charges et frais d’exploitation."
     ],
-    "lien": null
+    "lien": null,
+    "sha256_redaction": "0c0ab5927c5f1214fd1fdc547f4f933f3df83403cd4331eb02085b4d5d1eaae9",
+    "complements": [
+      "Les trois studios, conçus avec un architecte d’intérieur, donnent sur une cour. Leur agencement et leur mobilier diffèrent d’un logement à l’autre. Un syndic bénévole administre la copropriété.",
+      "Les Suites Indivio assure la conciergerie. L’agence met à disposition les chiffres d’exploitation et annonce une rentabilité de 22 %. Vérifiez la période, le calcul et les conditions du contrat de gestion avant de retenir cette hypothèse."
+    ]
   },
   "469": {
     "sha256": "d772009786dc55dc8bf01b4c4bd2be0d16c65eb7a1e3a2590baa324748a6ad29",
     "titre": "Un séjour de 30 m² et trois chambres",
     "paragraphes": [
-      "À Neuilly-Crimolois, cette maison de 90 m² est jumelée d’un seul côté. La cuisine est indépendante. La terrasse se trouve à l’entrée, sur un terrain clos et arboré de 352 m².",
+      "À Neuilly-Crimolois, cette maison de 90 m² est jumelée d’un seul côté. La cuisine est indépendante. La terrasse se trouve à l’entrée, sur un terrain clos et arboré.",
       "Le garage, la buanderie, le cellier et la cuisine d’été occupent le sous-sol. Les combles restent à aménager. Prévoyez un rafraîchissement et demandez les documents d’entretien de la chaudière au fioul."
     ],
     "lien": [
       "/prix-immobilier-neuilly-crimolois/",
       "Les prix des ventes à Neuilly-Crimolois"
+    ],
+    "sha256_redaction": "7516c1df89d2e3f162412ea8866c291928400e52a10ec513bb5a4724564d170c",
+    "complements": [
+      "Le hall dessert les espaces de vie. Les trois chambres, la salle de bains et les combles complètent les pièces principales. Une chaudière au fioul installée en 2014 assure le chauffage.",
+      "Le descriptif initial indique 339 m² de terrain et la fiche technique 352 m². La surface de la parcelle reste à confirmer sur les documents de propriété."
     ]
   },
   "474": {
@@ -150,6 +220,11 @@
     "lien": [
       "/estimation-immobiliere-dijon/chevreul-parc/",
       "Les ventes à Chevreul et au Parc"
+    ],
+    "sha256_redaction": "56c5b28b06cc7de2220673b2b2a47d5a6237b0f3fbfeccc8bd658eec27ee46b8",
+    "complements": [
+      "Le lot dispose d’un compteur électrique et d’une arrivée d’eau. L’aménagement des pièces reste à réaliser. Pour installer les équipements sanitaires, faites préciser le niveau et l’emplacement des raccordements.",
+      "La copropriété a bénéficié d’une toiture neuve, d’un remplacement des menuiseries et d’une rénovation des façades et des espaces communs."
     ]
   },
   "481": {
@@ -159,7 +234,12 @@
       "Dans cette résidence Nemea à Dijon, le deux-pièces de 28,66 m² est situé au premier étage. L’entrée dessert un logement avec kitchenette et chambre distincte. Un local à vélos et une salle de sport font partie des services proposés.",
       "Le parking et la laverie sont en option. Pour évaluer le coût de détention, comparez le loyer que perçoit le propriétaire aux charges et aux services restant à sa charge."
     ],
-    "lien": null
+    "lien": null,
+    "sha256_redaction": "21fb2bbb1c3664fa7245dae24fadb4aecdb56312a2cbd54271ecf4589760b307",
+    "complements": [
+      "La pièce de vie intègre une kitchenette. Le logement possède une salle d’eau et des toilettes. Le propriétaire perçoit, selon l’annonce, un loyer mensuel de 329 €.",
+      "La résidence propose notamment une cuisine commune, une salle de détente, une connexion Wi-Fi, un accueil pour les colis, un baby-foot, du matériel de cuisine et un accompagnement sportif. La literie, la télévision et le petit-déjeuner figurent parmi les options."
+    ]
   },
   "483": {
     "sha256": "48acd59eec49d23d732ba115ab1f538c026acb91587ec5525856bb293ba53d72",
@@ -171,6 +251,11 @@
     "lien": [
       "/estimation-immobiliere-dijon/centre-ville/",
       "Les ventes dans le centre de Dijon"
+    ],
+    "sha256_redaction": "3ce83801568817107067a732d5d2fff96b9e678283b29c6bcc5cac009964f35d",
+    "complements": [
+      "Les pierres apparentes et la hauteur de la pièce principale caractérisent le logement. L’aménagement comprend un coin nuit, une cheminée décorative et une cuisine équipée. La salle d’eau est habillée de marbre.",
+      "L’activité actuelle est une location de courte durée. Pour apprécier les conditions d’une reprise, consultez aussi le règlement de copropriété et les autorisations correspondant à l’usage envisagé."
     ]
   },
   "501": {
@@ -180,7 +265,11 @@
       "Au premier étage d’une résidence avec gardien à Dijon, le trois-pièces de 53,62 m² dispose d’une cuisine équipée séparée du salon. Les deux chambres et la cave privative complètent le logement.",
       "Le parking fonctionne en placement libre. Vérifiez sur place les conditions d’accès au stationnement et au séchoir commun du rez-de-chaussée."
     ],
-    "lien": null
+    "lien": null,
+    "sha256_redaction": "6e3a0d14e06cf5e39b4a5aadc58a4fe34980e9f7c34271d9d9fea7958cd5f550",
+    "complements": [
+      "Dans cet immeuble de 1969, un dégagement distribue les pièces de l’appartement. La salle de bains comprend les toilettes. En complément de la cave au sous-sol, le rez-de-chaussée dispose d’un espace de séchage partagé."
+    ]
   },
   "506": {
     "sha256": "912785aeced1b8913396b92dfa950466b2aba433a5265ad24e17cee55acee57b",
@@ -189,7 +278,12 @@
       "Dans le sud de Dijon, la salle à manger ouvre sur la terrasse. Au sous-sol, une pièce aménagée possède son propre accès à l’arrière de la maison. Les trois chambres et la salle de bains sont regroupées à l’étage.",
       "Le garage, la buanderie et la chaufferie sont regroupés au sous-sol. La cuisine indépendante se situe au rez-de-chaussée."
     ],
-    "lien": null
+    "lien": null,
+    "sha256_redaction": "8c1e768c32c13325d8ca23de7d1ace9347e3f1d455ee95f1e36bec697fe1b4f8",
+    "complements": [
+      "La terrasse prolonge le niveau de vie, qui comprend également l’entrée et des toilettes séparées. À l’étage, un couloir dessert les chambres ainsi que la salle de bains avec toilettes.",
+      "Le terrain mesure 314 m². La maison, orientée est-ouest, est chauffée au fioul. Une place de stationnement complète le garage."
+    ]
   },
   "507": {
     "sha256": "d734551aa993b67f3b2fe2038c9242d921031cd91dbb049c3bc71a54003467f4",
@@ -198,7 +292,11 @@
       "À Dijon, ce deux-pièces de 44,3 m² est situé au premier étage. Deux cheminées sont conservées dans le logement. La cave voûtée offre plus de 15 m² de rangement en sous-sol.",
       "Un rafraîchissement général est à prévoir. Vérifiez les derniers entretiens de la chaudière individuelle au gaz et l’usage possible des cheminées."
     ],
-    "lien": null
+    "lien": null,
+    "sha256_redaction": "7075cd3d3883b3f3206c9d92241d422df5ebe07ab4f97db8ae785e11de5110fc",
+    "complements": [
+      "Le logement comporte une chambre et une salle d’eau. Les fenêtres en PVC sont équipées de double vitrage et de volets roulants. L’âge de la chaudière est estimé à une dizaine d’années dans le descriptif."
+    ]
   },
   "509": {
     "sha256": "0cf736ae6c60916e252e77adeaec6fe8fa624f42daeff4bbf09e91290e3ec588",
@@ -210,6 +308,11 @@
     "lien": [
       "/prix-immobilier-couchey/",
       "Les prix des ventes à Couchey"
+    ],
+    "sha256_redaction": "036f745aaaf37d85565299b943490ea9eba6c1ca6b2d7d0e2990fe19b0e912a8",
+    "complements": [
+      "Dans la maison de 78 m², le niveau d’entrée dépasse 26 m². Il comprend une chambre, un espace douche et buanderie et des toilettes séparées. La terrasse donne accès à l’étage de vie, où le séjour et la cuisine équipée occupent 27 m². Au-dessus, la seconde chambre d’environ 14 m² possède un balcon. Une autre salle d’eau se trouve sur ce niveau.",
+      "Une pompe à chaleur air-eau de 2021 équipe ce premier logement, avec double vitrage PVC et volets roulants électriques. Dans la maison de 63 m², le chauffage est électrique. La chambre de 22,5 m² comporte un coin douche et les toilettes sont séparées. La seconde cave présente une hauteur de 2,30 m. L’ensemble comprend une place de stationnement."
     ]
   },
   "510": {
@@ -219,16 +322,24 @@
       "Cet appartement à Dijon présente une exposition nord-sud. Il compte une chambre, une cuisine ouverte semi-équipée et une cave. Le chauffage électrique est individuel.",
       "Certaines images proposent un aménagement virtuel. Pour vérifier ce qui existe sur place, rapprochez le plan des photos et relevez les dimensions de chaque pièce pendant la visite."
     ],
-    "lien": null
+    "lien": null,
+    "sha256_redaction": "9bd3cf6afa68e7e550bce4244818b3503b0255e34360221e76b31c4cdc5870cc",
+    "complements": [
+      "Le logement comporte une salle d’eau. La cuisine est de type américain et les fenêtres donnent sur deux côtés, rue et cour. La fiche de copropriété indique quinze lots au total. Pour lire les charges, rapprochez le dernier appel de fonds de la quote-part mentionnée ci-dessous."
+    ]
   },
   "513": {
     "sha256": "89480fdb0f8496aba3b3fa1934787e8af539e0a233c13cee225d12c293758bf8",
     "titre": "Une pièce de vie sur cour près du parc Darcy",
     "paragraphes": [
       "Ce studio dijonnais de 23,20 m² Carrez dispose d’une kitchenette équipée et de rangements intégrés sur mesure. Le logement rénové donne sur une cour intérieure.",
-      "La copropriété est administrée par un syndic bénévole. Consultez les derniers comptes et vérifiez les conditions d’usage du petit espace extérieur."
+      "La copropriété fonctionne avec un syndic bénévole. Consultez les derniers comptes et vérifiez les conditions d’usage du petit espace extérieur."
     ],
-    "lien": null
+    "lien": null,
+    "sha256_redaction": "ee7a13fd34eb37a89de3cf02018d88666f13ff46c5fea92f7ef8fdf1b26aebca",
+    "complements": [
+      "Le plan de ce studio rénové réserve une partie du mobilier aux rangements. Vérifiez la profondeur des placards et la largeur du passage entre l’espace de cuisson et le couchage. Le logement est équipé d’une salle d’eau."
+    ]
   },
   "519": {
     "sha256": "2d68e761dee38f0365dabbb7f698979b1d555b35e0ccf99d37da2cf73cd88a38",
@@ -237,7 +348,11 @@
       "Le séjour de 17,1 m², les trois chambres, la cuisine et la salle de bains composent ce quatre-pièces de 68,36 m² à Dijon. Le logement dispose aussi d’un balcon, d’une cave et d’un grenier.",
       "Un rafraîchissement est à prévoir. Le chauffage urbain est compris dans les charges de copropriété. Demandez le dernier relevé pour connaître leur détail."
     ],
-    "lien": null
+    "lien": null,
+    "sha256_redaction": "b4d5ee08de3c6d5248e14934eb2af26bbf04a93bcc1343c290a0b393111c39aa",
+    "complements": [
+      "L’appartement se situe au deuxième étage. Le balcon et les deux espaces de stockage, l’un sous les toits et l’autre en sous-sol, complètent les pièces d’habitation. La cuisine est séparée du séjour."
+    ]
   },
   "520": {
     "sha256": "039ee89a4c80653b2ff2ba158697e8a6c90e2acdaada0bacf3e2aeed9e403840",
@@ -249,6 +364,11 @@
     "lien": [
       "/prix-immobilier-chevigny-saint-sauveur/",
       "Les prix des ventes à Chevigny-Saint-Sauveur"
+    ],
+    "sha256_redaction": "3378d8fafbcbcb39469ed9e1176f6baecfc0966a55e64c26931806f123b0c411",
+    "complements": [
+      "Le logement possède une salle de bains et des toilettes indépendantes. Les fenêtres à double vitrage sont équipées de volets roulants électriques. Le chauffage au gaz est collectif.",
+      "Le garage fermé est présenté comme adapté aux personnes à mobilité réduite. Faites confirmer ses dimensions utiles et l’accès depuis le sous-sol."
     ]
   },
   "525": {
@@ -261,6 +381,12 @@
     "lien": [
       "/prix-immobilier-neuilly-crimolois/",
       "Les prix des ventes à Neuilly-Crimolois"
+    ],
+    "sha256_redaction": "43ab655e2b3afb592f09a842fe3a618dd25c0d76a318815e9bf7493dedbfd4d0",
+    "complements": [
+      "La cuisine équipée permet de prendre les repas à côté de l’arrière-cuisine. Au rez-de-chaussée, la salle d’eau comprend des toilettes. Un espace de rangement complète la chambre. La terrasse est carrelée et ombragée.",
+      "À l’étage, l’une des quatre chambres possède un dressing et un coin douche. La salle de bains offre douche et baignoire. Les toilettes de cet étage sont séparées.",
+      "La construction est donnée conforme à la RT 2012. La fiche mentionne une garantie décennale en cours. Demandez les attestations et la date de réception des travaux. Les 149 m² affichés et les 142,10 m² indiqués en surface Carrez correspondent à deux mesures à distinguer sur le plan."
     ]
   },
   "527": {
@@ -273,6 +399,12 @@
     "lien": [
       "/prix-immobilier-beaune/",
       "Les prix des ventes à Beaune"
+    ],
+    "sha256_redaction": "6a69c652e3d671798274f389647b0aad510c95643e0551ba20dad08782439872",
+    "complements": [
+      "L’hôtel particulier s’organise autour de la cour. La pierre et les poutres anciennes restent visibles dans les espaces rénovés. Une terrasse, des espaces de jardin et un garage complètent le bâtiment. La vente porte sur l’ensemble en monopropriété et inclut les trois cuisines équipées.",
+      "Le logement du rez-de-chaussée réunit un séjour avec cuisine ouverte, une chambre et une salle de bains. Au premier, un hall dessert salon, salle à manger, cuisine et deux chambres. La terrasse est séparée de cet appartement. Le dernier niveau est équipé de sa propre pompe à chaleur réversible. L’annonce mentionne une classe B pour ce seul appartement et rattache l’usage du garage et du jardinet aux conditions de son bail.",
+      "Les logements disposent chacun de compteurs d’eau et d’électricité. Le local professionnel est indiqué vacant. La superficie de la cave voûtée est estimée à 60 m², à confirmer. Les interventions signalées concernent notamment la couverture, la zinguerie, les menuiseries, l’isolation, les pièces d’eau et la cour. Tout changement d’usage reste à apprécier en fonction des baux et des autorisations nécessaires."
     ]
   },
   "529": {
@@ -285,6 +417,10 @@
     "lien": [
       "/prix-immobilier-chenove/",
       "Les prix des ventes à Chenôve"
+    ],
+    "sha256_redaction": "11362830a46933cce5fca74d20f6513ce0d6038ed71dc2523f1b8eaacdd7e9c3",
+    "complements": [
+      "Une salle de bains et des toilettes séparées se trouvent à côté de la chambre du rez-de-chaussée. À l’étage, un dégagement distribue les trois autres chambres et les pièces annexes. Le sous-sol complet comprend un espace buanderie. La maison est équipée d’une pompe à chaleur."
     ]
   },
   "530": {
@@ -297,6 +433,11 @@
     "lien": [
       "/prix-immobilier-bligny-sur-ouche/",
       "Les prix des ventes à Bligny-sur-Ouche"
+    ],
+    "sha256_redaction": "a3685fea251a178047e94b02e5dea975510de24be498d362713e4acd57c5b1d5",
+    "complements": [
+      "Sur cette parcelle de 510 m², la cuisine ouvre sur le séjour et le cellier permet de rejoindre le garage. Les deux chambres, la salle d’eau et les toilettes sont accessibles depuis le rez-de-chaussée.",
+      "L’annonce indique 125 m² et précise que 50 m² de combles restent à aménager. Demandez le document de mesurage pour distinguer la partie actuellement aménagée des surfaces sous toiture."
     ]
   },
   "533": {
@@ -309,6 +450,10 @@
     "lien": [
       "/estimation-immobiliere-dijon/chevreul-parc/",
       "Les ventes à Chevreul et au Parc"
+    ],
+    "sha256_redaction": "a8bee714959549c4136c220ee24142674cfb3226265869082edf22daf0f7df13",
+    "complements": [
+      "La viabilisation du lot comprend l’arrivée d’eau et un compteur électrique. Les travaux déjà menés dans l’immeuble portent sur la toiture, les façades, les espaces communs et les menuiseries. Faites préciser les finitions restant à réaliser dans les 40 m²."
     ]
   },
   "534": {
@@ -318,18 +463,29 @@
       "Près de Wilson à Dijon, ce quatre-pièces de 73,66 m² occupe le deuxième et dernier étage. Le séjour traversant est orienté est-ouest. La cuisine est indépendante et le jardin est collectif.",
       "Le logement a été rénové en 2024. La première photo propose un aménagement virtuel. Appuyez-vous sur le plan pour vérifier la place du mobilier, notamment dans le bureau."
     ],
-    "lien": null
+    "lien": null,
+    "sha256_redaction": "08ef49db2802f5bc67b91bb1383b4d91cbff801a859587c24d3ed6c2850fabaa",
+    "complements": [
+      "L’entrée dispose d’un placard. Les chambres, le bureau et la salle d’eau sont complétés par des rangements intégrés et des toilettes séparées. La chaudière au gaz date de 2015 et le logement est équipé de double vitrage.",
+      "Le syndic est bénévole. La présentation de l’immeuble mentionne cinq lots et le tableau de copropriété en compte dix. Demandez le détail des lots principaux et annexes. La surface affichée de 73,66 m² est à rapprocher du mesurage Carrez de 72 m²."
+    ]
   },
   "535": {
     "sha256": "c9f440e2adc1ff855abb39d2e63046a0054bc27bc72fa2aef9d847f43953f76b",
     "titre": "Quatre chambres au même niveau à Montchapet",
     "paragraphes": [
-      "À Dijon, les quatre chambres se trouvent au même niveau que le séjour de 36,65 m², la salle à manger et la cuisine indépendante. La terrasse d’environ 30 m² est orientée sud-est.",
+      "À Montchapet, dans le secteur François-Pompon à Dijon, on trouve quatre chambres au même niveau que le séjour de 36,65 m², la salle à manger et la cuisine indépendante. La terrasse d’environ 30 m² est orientée sud-est.",
       "Au sous-sol, le garage d’environ 60 m² côtoie une cave, une buanderie et une pièce annexe aménagée. Pour cette maison de 1963, prévoyez un budget de modernisation et d’amélioration énergétique."
     ],
     "lien": [
       "/estimation-immobiliere-dijon/montchapet/",
       "Les ventes dans le quartier Montchapet"
+    ],
+    "sha256_redaction": "7cc0852e362de85529ba0640d77009e5e916ff625bfc51239c57b8f22bdd8a8d",
+    "complements": [
+      "La cuisine aménagée est indépendante. La salle à manger de ce niveau mesure 11,50 m². L’entrée et les circulations associent chêne et pierre de Comblanchien. La maison comporte une salle d’eau avec toilettes et un deuxième WC. Un store banne protège la terrasse.",
+      "Le sous-sol comprend environ 25 m² de cave, 38 m² de pièce aménagée et 13 m² de buanderie avec douche et WC. Le portail et la porte du garage sont motorisés. Une chaudière au fioul à condensation assure le chauffage et un ballon électrique fournit l’eau chaude.",
+      "Le diagnostic du 2 décembre 2026 porte la référence ADEME 2621E3049447L et indique une consommation de 239 kWhEP/m²/an en classe E. Montant estimé des dépenses annuelles d’énergie pour un usage standard : entre 5 050 € et 6 880 € par an, abonnements compris, aux prix moyens des énergies indexés sur 2021, 2022 et 2023."
     ]
   },
   "5430963": {
@@ -342,6 +498,11 @@
     "lien": [
       "/prix-immobilier-bligny-sur-ouche/",
       "Les prix des ventes à Bligny-sur-Ouche"
+    ],
+    "sha256_redaction": "529028dbf0ec1fea044d3e9d60a96f3effe53a6d67b3acaa2e5f7e2a797b63d6",
+    "complements": [
+      "Les terrains constructibles sont proposés en lotissement dans la vallée de l’Ouche. La viabilisation comprend les branchements d’eau et d’électricité. Vérifiez l’emprise disponible pour le projet sur le plan du lot choisi.",
+      "Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : www.georisques.gouv.fr."
     ]
   },
   "CHATEAU": {
@@ -351,15 +512,25 @@
       "Dans le centre de Dijon, ces bureaux ont leur propre entrée, un accès aux sanitaires et un ascenseur accessible sans marche. L’ancienne trémie a été rebouchée. Vérifiez les possibilités de cloisonnement à partir de la position des fenêtres.",
       "Le chauffage reste à installer. Les travaux, le chauffage et les compteurs sont à la charge de l’acquéreur. La restauration est exclue. Le plateau est également proposé à la location."
     ],
-    "lien": null
+    "lien": null,
+    "sha256_redaction": "2b1bcb91fef699c32cfccf2c99b7efe4fee4b8677fba0ac2e1bd3ab8a7c1eb6e",
+    "complements": [
+      "La disposition des fenêtres permet d’étudier plusieurs plans de travail au sein du plateau. Les sanitaires sont accessibles depuis les locaux. Le réseau de chauffage collectif ne dessert plus ce lot.",
+      "Les locaux sont disponibles immédiatement. Un deuxième plateau est proposé dans le même immeuble. Pour comparer les deux, demandez le plan de chaque lot et le détail des raccordements encore à prévoir."
+    ]
   },
   "TEMPLE": {
     "sha256": "f12766c0f531a44aa473de53e1e0b68a36daaf71607ffede4b0b0e4e8be771b6",
     "titre": "Un plateau de 245 m² divisible en deux espaces",
     "paragraphes": [
-      "Dans le centre de Dijon, les 245 m² de bureaux du premier étage peuvent se répartir en deux espaces d’environ 170 m² et 75 m². Le plateau dispose d’une entrée indépendante, d’un accès aux sanitaires et d’un ascenseur accessible sans marche.",
+      "Dans le centre de Dijon, les bureaux du premier étage totalisent 245 m². Le projet de division prévoit environ 170 m² pour une partie et 75 m² pour l’autre. Le plateau dispose d’une entrée indépendante, d’un accès aux sanitaires et d’un ascenseur accessible sans marche.",
       "Intégrez au budget les travaux d’adaptation, le chauffage à installer et les compteurs, à la charge de l’acquéreur. La restauration est exclue. Ces bureaux sont aussi proposés à la location."
     ],
-    "lien": null
+    "lien": null,
+    "sha256_redaction": "f518f7fec945a4c90398fff2fcdbe2b2e816d8562ad2388b53dbe805e9bba63f",
+    "complements": [
+      "Les rangées de fenêtres bordent un espace ouvert. Avant de retenir le principe d’une division, placez sur le plan les circulations, les sanitaires et les accès de chaque partie. Le lot a été déconnecté du chauffage collectif.",
+      "La disponibilité annoncée est immédiate. Un autre plateau est proposé dans le bâtiment. Demandez les plans des deux lots et les modalités d’installation du chauffage et des compteurs."
+    ]
   }
 }

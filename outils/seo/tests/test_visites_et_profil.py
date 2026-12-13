@@ -24,6 +24,14 @@ class VisitesEtProfil(unittest.TestCase):
                     titre(235000,'OutOfStock'), titre(235000,devise='USD')]:
             self.assertNotIn('€', nom)
 
+    def test_variante_suit_le_montant_disponible(self):
+        offre = {'price': 178500, 'priceCurrency': 'EUR'}
+        doc = {'@graph': [{'@type': 'RealEstateListing', 'offers': offre}]}
+        for etat, attendu in [('InStock', ' · 178\u202f500 €'), ('OutOfStock', ''), ('LimitedAvailability', '')]:
+            offre['availability'] = 'https://schema.org/' + etat
+            fiche = '<script type="application/ld+json">' + json.dumps(doc) + '</script>'
+            self.assertEqual(films.titre_visite('loft-483', fiche, 'Loft à Dijon'), 'Loft à Dijon'+attendu)
+
     def test_questions_du_profil_et_de_l_accueil(self):
         for k, nb in [('index.html',6), ('shawez-ali-agent-immobilier-dijon/index.html',5)]:
             s=(ROOT/k).read_text(encoding='utf-8')

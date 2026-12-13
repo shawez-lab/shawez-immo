@@ -106,6 +106,14 @@ def appliquer(s, chemin):
                 modele = _personne()
                 n.setdefault('image', modele['image'])
                 n.setdefault('knowsLanguage', modele['knowsLanguage'])
+                # Les autres profils sont déclarés sur la fiche de la personne et à l'accueil.
+                # La chaîne et la page de l'agence gardent leur propre entité.
+                if chemin in ('index.html', PROFIL[1:] + 'index.html'):
+                    modele['sameAs'].extend([
+                        'https://facebook.com/122139900939220041',
+                        'https://www.threads.com/@shawez_immo',
+                        'https://bsky.app/profile/shawez.bsky.social',
+                    ])
                 n['sameAs'] = list(dict.fromkeys(n.get('sameAs', []) + modele['sameAs']))
             elif n.get('@id') == AGENCE and n.get('@type') == 'RealEstateAgent':
                 _completer_reseaux(n)

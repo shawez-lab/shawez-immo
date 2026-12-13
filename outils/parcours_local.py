@@ -9,7 +9,7 @@ DEBUT='<!-- offre-locale -->'
 FIN='<!-- /offre-locale -->'
 PRESTIGE='Châteaux et propriétés à vendre en Bourgogne | Shawez Ali'
 TEXTES={
- '438':('Un château à Saint-Gervais-en-Vallière','Depuis le parc, la vue remonte vers les façades. Sur les quinze hectares du domaine, dix sont boisés.'),
+ '438':('Un château à Saint-Gervais-en-Vallière','Depuis le parc, la vue remonte vers les façades. Le parc comporte un étang. La superficie du domaine reste à confirmer sur les documents de propriété.'),
  '527':('Un hôtel particulier de 360 m² à Beaune','Autour de la cour se répartissent trois appartements indépendants et un local professionnel, réunis en monopropriété.'),
  '441':('Une maison d’architecte à Plombières-lès-Dijon','Le film permet de suivre le passage de la pièce de vie à la terrasse.'),
  '509':('Une propriété à Couchey','Deux maisons vendues ensemble et une cave voûtée sur la Côte des vins.')}

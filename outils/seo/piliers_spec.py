@@ -98,7 +98,7 @@ P.append(dict(
   sections=[
     ("en-vente", "En vente en ce moment",
      "<p>Au 22 octobre 2026, d'après les fiches du site (prix honoraires inclus, sauf mention contraire sur la fiche) :</p><ul>"
-     "<li><strong>Un château à Saint-Gervais-en-Vallière</strong>, à quinze minutes de Beaune : 520 m², 18 pièces dont 7 chambres, un domaine de 15 hectares dont 10 de bois, vue dégagée sur la Côte de Beaune. 1 600 000 €. " + L("/biens/438-chateau-saint-gervais-en-valliere/", "Voir la fiche du château") + ".</li>"
+     "<li><strong>Un château à Saint-Gervais-en-Vallière</strong>, à quinze minutes de Beaune : 520 m², 18 pièces dont 7 chambres, un parc avec un étang, vue dégagée sur la Côte de Beaune. 1 600 000 €. " + L("/biens/438-chateau-saint-gervais-en-valliere/", "Voir la fiche du château") + ".</li>"
      "<li><strong>Une maison d'architecte à Plombières-lès-Dijon</strong>, construite en 2023, 153 m², 770 m² de terrain, DPE A. 429 500 €. " + L("/biens/441-maison-plombieres-les-dijon/", "Voir la fiche") + ".</li>"
      "<li><strong>Une propriété avec parc et piscine à Allerey-sur-Saône</strong>, à vingt minutes de Beaune : 206 m², terrain clos et arboré de 5 039 m², grange aménagée. 415 000 €. " + L("/biens/500a-maison-allerey-sur-saone/", "Voir la fiche") + ".</li>"
      "<li><strong>Une propriété ancienne rénovée à Couchey</strong>, sur la Côte des vins : deux maisons vendues ensemble, 141 m², cave voûtée. 370 000 €. " + L("/biens/509-propriete-couchey/", "Voir la fiche") + ".</li>"
@@ -118,7 +118,7 @@ P.append(dict(
      "<p>La Côte de Nuits et la Côte de Beaune, les villages viticoles de la Route des Grands Crus, l'arrière-côte, la vallée de la Saône et l'Auxois. Les prix des communes proches de Dijon sont sur la page " + L("/prix-immobilier-cote-d-or/", "prix immobilier en Côte-d'Or") + " ; pour Beaune, " + L("/agent-immobilier-beaune/", "agent immobilier à Beaune") + " ; pour Nuits, " + L("/immobilier-nuits-saint-georges/", "immobilier à Nuits-Saint-Georges") + ".</p>"),
   ],
   faq=[
-    ("Quel est le prix d'un château en Bourgogne ?", "Il n'existe pas de prix moyen fiable : il s'en vend trop peu, et chacun est unique (surface, état, terrain, dépendances). À titre d'exemple, le château de Saint-Gervais-en-Vallière que je présente, 520 m² sur 15 hectares, est proposé à 1 600 000 € honoraires inclus (octobre 2026)."),
+    ("Quel est le prix d'un château en Bourgogne ?", "Il n'existe pas de prix moyen fiable : il s'en vend trop peu, et chacun est unique (surface, état, terrain, dépendances). À titre d'exemple, le château de 520 m² à Saint-Gervais-en-Vallière était proposé à 1 600 000 € en octobre 2026."),
     ("Peut-on vendre une demeure sans publicité ?", "Oui. Je peux la présenter uniquement à des acheteurs dont le projet et le financement sont vérifiés, sans annonce publique et sans adresse."),
     ("Puis-je visiter à distance avant de me déplacer ?", "Oui. Chaque bien que je vends est filmé : vous voyez la maison, le parc et les abords avant de vous déplacer, puis je vous fais visiter sur place."),
     ("L'estimation d'une propriété est-elle payante ?", "Non, elle est offerte. Je visite, puis je vous remets un avis de valeur écrit, appuyé sur des ventes comparables."),

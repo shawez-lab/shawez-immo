@@ -53,11 +53,11 @@ GUIDES = [
 BIENS = [
  ('438-chateau-saint-gervais-en-valliere','chateau-saint-gervais-en-valliere',520,'10 hectares de bois',
   'Château for sale in Saint-Gervais-en-Vallière',
-  'An 18-room château near Beaune with seven bedrooms, three reception rooms, a guest house and 15 hectares of grounds including woodland.',
+  'An 18-room château near Beaune with seven bedrooms, three reception rooms, a separate guest house, landscaped gardens and woodland.',
   [('facade-principale-pelouse','Main façade of the château seen from the lawn'),('densemble-chateau-jardin','The château and garden at Saint-Gervais-en-Vallière'),('miroir','Gilt mirror between blue curtains inside the château')],
   '/videos/438-chateau-saint-gervais-en-valliere/', EN_C,
   [('Inside the château','The entrance hall leads to a series of reception spaces. The house has three sitting rooms, a dining room, a boudoir and a kitchen. Look for the carved woodwork, mouldings, parquet and fireplaces in the interior photographs. The French count of 18 rooms includes living spaces. Seven are bedrooms.'),
-   ('The guest house and grounds','The separate guest house measures approximately 60 m² and has two bedrooms. The estate also includes a dovecote, barn, stables and cellars beneath the main building. Of the 15 hectares, 10 are woodland. Closer to the house, the garden has clipped topiary and a pond.'),
+   ('The guest house and grounds','The separate guest house measures approximately 60 m² and has two bedrooms. The estate also includes a dovecote, barn, stables and cellars beneath the main building. The land areas in the property description and the listing table differ. Ask for the parcel plan to establish exactly how much woodland and open land is included. Closer to the house, the garden has clipped topiary and a pond.'),
    ('Before travelling to Burgundy','Ask for a plan separating the main house from the guest accommodation and outbuildings. For a first remote viewing, follow the route from the arrival drive to the reception rooms, then ask to see the cellars and roof spaces. Request heating records for each occupied building.')]),
  ('527-immeuble-beaune','historic-townhouse-beaune',360,'139,18',
   'Historic townhouse for sale in central Beaune',

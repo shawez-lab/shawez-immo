@@ -146,7 +146,9 @@
     ],
     "largeur": 640,
     "hauteur": 1136,
-    "extrait": "Ça tourne. Ça peut partir vite. Ah, j’ai failli tomber. Ça tourne."
+    "transcription": "[Voix mêlées] — Redresse-toi un peu. — Ouais. Voilà, là, c’est bien. [Paroles indistinctes] Ça tourne. Ça peut partir vite. [Rire] Ah, j’ai failli tomber. Ça tourne. Ça peut partir vite. Alors, commentez « visite » et je vous envoie…",
+    "partiel": true,
+    "piste": "/assets/maison/tournage-visite-jardin-hamac.vtt"
   },
   "v34": {
     "slug": "maison-piscine-beaune",
@@ -369,7 +371,10 @@
       "Voir les biens disponibles"
     ],
     "largeur": 640,
-    "hauteur": 1136
+    "hauteur": 1136,
+    "transcription": "1 145 000, ici à Dijon, pour un immeuble entier. Huit appartements et un seul propriétaire. Chaque appartement est signé Alexandrine Vaure, l’une des […] architectes d’intérieur de la ville, et géré par la […] conciergerie de Dijon, Les Suites Indivio. On est censé être à Dijon, mais regarde l’ambiance. Marrakech, mais en plein centre-ville de Dijon, pour seulement 129 000 euros. Ici, l’ambiance Bali, mais en plein centre-ville de Dijon, pour un prix de 129 000 euros. On dirait qu’on a changé de pays. Ici, ambiance Sénégal, en plein centre-ville de Dijon et surtout pour 134 000 euros.",
+    "partiel": true,
+    "piste": "/assets/maison/immeuble-dijon-logements-meubles.vtt"
   },
   "v21": {
     "slug": "dijon-appartement-parquet",
@@ -721,7 +726,7 @@
   },
   "maison-525": {
     "slug": "neuilly-crimolois-dressing-cuisine",
-    "titre": "Dressing et cuisine cachés à Neuilly-Crimolois",
+    "titre": "Maison à Neuilly-Crimolois, dressing et cuisine",
     "description": "Dans cette maison de neuf pièces à Neuilly-Crimolois, un dressing se glisse sous la pente du toit. Une paroi coulissante blanche dissimule la cuisine.",
     "reperes": [
       [

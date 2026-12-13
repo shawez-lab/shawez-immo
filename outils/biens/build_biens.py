@@ -118,8 +118,20 @@ def lieu(a):
     return s + (', %s' % a['secteur'] if a.get('secteur') else '')
 
 
+def parcelle_a_confirmer(a):
+    # Ne pas trancher entre la description et les caractéristiques contradictoires.
+    ref = str(a.get('ref', '')).lower()
+    mesures = str(carac(a).get('surfterrn', '')).replace(' ', '').replace(',', '.')
+    texte = a.get('description_expurgee') or ''
+    return ((ref in ('469', 'mandat') and mesures in ('352', '352m²', '352m2')
+             and re.search(r'\b339\s*m[²2]', texte, re.I))
+            or (ref == '438' and mesures == '1.59ha' and re.search(r'\b15\s*hectares', texte, re.I)))
+
+
 def atouts(a):
     jardin = terrain_beze(a)
+    if parcelle_a_confirmer(a):
+        jardin = 'Surface du terrain à confirmer'
     if not jardin and a.get('atouts'):
         return list(a['atouts'])
     t, out = carac(a), []
@@ -158,7 +170,7 @@ def chiffres(a):
     if bains or douches:
         libelle = 'Salles de bains et d’eau' if bains and douches else "Salles d'eau"
         out.append((libelle, fr(bains + douches)))
-    if terrain_beze(a):
+    if terrain_beze(a) or parcelle_a_confirmer(a):
         out.append(('Surface du terrain', 'À confirmer'))
     elif val('surfterrn') and a['type'] not in TERRAINS and val('surfterrn') > 10:
         out.append(('Terrain', '%s m²' % fr(val('surfterrn'))))
@@ -193,7 +205,9 @@ def copro(a):
         return []
     out = []
     if t.get('copropriete_nb_lot'):
-        out.append('Copropriété de %s lots' % t['copropriete_nb_lot'])
+        incertain = (str(a.get('ref')) == '534' and str(t['copropriete_nb_lot']) == '10'
+                     and '5 lots' in (a.get('description_expurgee') or ''))
+        out.append('Copropriété de %s lots%s' % (t['copropriete_nb_lot'], ' selon la fiche technique, à confirmer' if incertain else ''))
     else:
         out.append('Bien en copropriété')
     if t.get('copropriete_quote_part'):
@@ -971,7 +985,13 @@ def fiche(a, ph, medias, base, voisins, taux):
     hon, hon_complet = honoraires(a)
     lettre, src_dpe = dpe(a)
     lg = ges(a)
-    desc_paras = description(a)
+    from lectures_biens import lecture_valide
+    ecriture = lecture_valide(a) if actif and ref not in _DOUBLONS else None
+    if actif and not ecriture and ref not in _DOUBLONS:
+        # Préserver les conditions inédites de vente, sans publier un texte périmé.
+        # Aucun appel externe : le journal local ne contient que la référence.
+        print("Descriptif à relire avant validation éditoriale", ref)
+    desc_paras = ecriture['complements'] if ecriture else description(a)
     at = atouts(a)
 
     # --- scène : vidéo + photos
@@ -1021,7 +1041,7 @@ def fiche(a, ph, medias, base, voisins, taux):
     # Les deux studios de même surface sont distingués par les mots de l'annonce.
     nom_fiche = t
     if a['type'] == 'Studio' and not a.get('titre_commercial'):
-        ambiance = re.search(r'\binspiration\s+(marrakech|bali)\b', ' '.join(desc_paras), re.I)
+        ambiance = re.search(r'\binspiration\s+(marrakech|bali)\b', ' '.join(ecriture['paragraphes'] if ecriture else desc_paras), re.I)
         if ambiance:
             nom_fiche += ', inspiration ' + ambiance[1].title()
     entete = ('<div class="bf-title"><div class="tags">%s</div><h1>%s</h1><p class="where">%s · Réf. %s</p></div><dl class="bf-keys">%s</dl>'
@@ -1058,9 +1078,9 @@ def fiche(a, ph, medias, base, voisins, taux):
         ges_bloc = (('<h3>Émissions de gaz à effet de serre (GES) : %s</h3>%s' % (lg, echelle(lg, GES_COUL, 'Climat')))
                     if lg else '<h3>Émissions de gaz à effet de serre (GES)</h3><p class="nd">%s : demandez le diagnostic, je vous l\'envoie.</p>' % ('Diagnostic ' + nd if a.get('manuel') else 'Non indiquées dans l\'annonce'))
         mesures = []
-        if a.get('diagnostic_note') and a.get('dpe_kwh_m2_an') is not None:
+        if lettre and a.get('dpe_kwh_m2_an') is not None:
             mesures.append('%s kWhEP/m²/an' % fr(a['dpe_kwh_m2_an']))
-        if a.get('diagnostic_note') and a.get('ges_kg_co2_m2_an') is not None:
+        if lg and a.get('ges_kg_co2_m2_an') is not None:
             mesures.append('%s kg CO₂/m²/an' % fr(a['ges_kg_co2_m2_an']))
         cout = ('<p class="bf-note">%s.</p>' % E(' · '.join(mesures))) if mesures else ''
         cout += ('<p class="bf-note" style="margin-top:18px">Montant estimé des dépenses annuelles d\'énergie pour un usage standard : %s.</p>' % E(a['energie'])) if a.get('energie') else ''
@@ -1136,7 +1156,7 @@ def fiche(a, ph, medias, base, voisins, taux):
     if prix:
         offre.update(price=prix, priceCurrency='EUR')
     annonce = {'@type': 'RealEstateListing', '@id': url + '#annonce', 'url': url, 'name': t, 'image': imgs, 'datePosted': a.get('first_seen'),
-               'description': (desc_paras[0][:300] if desc_paras else t), 'offers': offre, 'about': bien, 'inLanguage': 'fr-FR',
+               'description': (ecriture['paragraphes'][0] if ecriture else (desc_paras[0][:300] if desc_paras else t)), 'offers': offre, 'about': bien, 'inLanguage': 'fr-FR',
                'provider': {'@id': SITE + '/#shawez'}}
     if video:
         annonce['subjectOf'] = {'@type': 'VideoObject', 'name': 'Visite en vidéo : ' + t, 'description': 'Visite en vidéo : ' + t,
