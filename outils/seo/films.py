@@ -89,6 +89,13 @@ def page(modele,slug,ref,player,v,edition=None,actifs=None):
             legende='<p class="sa-muet">Film d’archive. La disponibilité et le prix du bien ont pu changer depuis le tournage.</p>'
         if ref in ('v10','v14','v32','v36'):
             legende='<p class="sa-muet">Les exemples et les chiffres cités dans le film illustrent le propos à la date du tournage.</p>'
+        if ref=='v18':
+            # L'ancien montant est incrusté dans le fichier, y compris en plein écran.
+            legende='<p class="sa-muet">Film d’archive. Les conditions de vente ont changé depuis le tournage.</p>'
+            repere=('<span style="position:absolute;inset:0 0 auto;z-index:2;pointer-events:none;'
+                    'padding:.45rem .2rem;text-align:center;background:#34161ff2;color:#fff;'
+                    'font:600 .78rem/1.3 var(--sans)">Archive · ancien prix</span>')
+            player=player.replace('</video>', '</video>'+repere,1)
         if edition.get('extrait'):
             legende+='<details class="sa-verbatim"><summary>Extrait de la transcription</summary><p>'+escape(edition['extrait'])+'</p></details>'
         if edition.get('transcription'):
@@ -156,7 +163,12 @@ def construire():
         sauver(sortie,page(modele,slug,ref,extract[0],video))
         action=bloc(f'<a class="sa-reperes" href="{cible}">Le film et ses repères <span aria-hidden="true">↗</span></a>')
         if ref=='527':
-            action=bloc(action[len(DEBUT):-len(FIN)]+' <a class="sa-reperes" href="/videos/beaune-hotel-particulier-anglais/" lang="en">Watch the English tour <span aria-hidden="true">↗</span></a>')
+            # Deux montages du même bien. Charger le second seulement sur demande.
+            version=bloc('<a lang="en" href="/videos/beaune-hotel-particulier-anglais/" '
+                         'style="position:absolute;top:8px;left:8px;z-index:3;display:grid;place-items:center;'
+                         'min-height:44px;padding:0 .7rem;border-radius:22px;background:#1a0d13d9;color:#fff;'
+                         'font:600 .78rem/1.2 var(--sans);text-decoration:none">English tour ↗</a>')
+            texte=texte.replace(extract[0],extract[0].replace('</video>','</video>'+version,1),1)
         sauver(fiche,texte.replace('</p></div><dl class="bf-keys">','</p>'+action+'</div><dl class="bf-keys">',1))
         if SITE+cible+'<' not in plan:
             plan=plan.replace('</urlset>',f'  <url><loc>{SITE+cible}</loc><lastmod>2026-12-13</lastmod></url>\n</urlset>')

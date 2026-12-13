@@ -1,4 +1,5 @@
 """Adapter les galeries de l'accueil et de la page Vidéos, sans toucher aux autres lecteurs."""
+import re
 
 _CIBLES = ('index.html', 'videos-immobilier-dijon/index.html')
 _TITRES = (
@@ -177,6 +178,15 @@ def appliquer(s, chemin):
         chemin += 'index.html'
     if chemin not in _CIBLES:
         return s
+    # Les anciens montants de Plombières et du T3 de Dijon restent audibles
+    # ou visibles dans ces fichiers. Seule la page d'archive avertit le visiteur.
+    s = re.sub(r"(?m)^ \{f:'(?:v18|v2)',t:.*?\},?\n", '', s)
+    s = s.replace("var pick=['v2','v40','v3','v31','v4','v21','v33','v18']",
+                  "var pick=['v45','v40','v3','v31','v4','v21','v33','v44']")
+    def chenove(m):
+        return m[0].replace('/v18.', '/v44.').replace('/v18-', '/v44-').replace(
+            'T3 avec balcon, cave et parking', 'T4 avec deux terrasses à Chenôve')
+    s = re.sub(r'<figure class="reel bien d-only" data-src="/v18\.mp4">.*?</figure>', chenove, s)
     for ancien, nouveau in _TITRES:
         s = s.replace(ancien, nouveau)
     if _MARQUE in s:

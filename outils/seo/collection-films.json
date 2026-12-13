@@ -30,7 +30,7 @@
     ],
     "largeur": 720,
     "hauteur": 1280,
-    "extrait": "Et voici la deuxième terrasse avec cette vue exceptionnelle."
+    "transcription": "Quartier des Grands Crus, un T4 avec deux terrasses et une vue magnifique sur les vignes, ça, c’est rare. Et voici la deuxième terrasse avec cette vue exceptionnelle."
   },
   "v45": {
     "slug": "chenove-restaurant-salle-cuisine",
@@ -58,7 +58,8 @@
       "Voir les biens disponibles"
     ],
     "largeur": 720,
-    "hauteur": 1280
+    "hauteur": 1280,
+    "extrait": "Derrière cette porte, il y a un restaurant de 135 places."
   },
   "v46": {
     "slug": "dijon-fleuriste",
@@ -198,7 +199,8 @@
       "Voir les biens disponibles"
     ],
     "largeur": 640,
-    "hauteur": 1136
+    "hauteur": 1136,
+    "extrait": "Jusqu’ici, c’est un bel hôtel, mais ce que je vais te montrer maintenant, ça change tout."
   },
   "v29": {
     "slug": "appartement-immeuble-ancien",
@@ -230,7 +232,8 @@
       "Voir les biens disponibles"
     ],
     "largeur": 640,
-    "hauteur": 1136
+    "hauteur": 1136,
+    "extrait": "Vous n’avez jamais vu une vue pareille."
   },
   "v22": {
     "slug": "dijon-appartement-vendu",
@@ -290,7 +293,8 @@
       "Voir les biens disponibles"
     ],
     "largeur": 640,
-    "hauteur": 1136
+    "hauteur": 1136,
+    "extrait": "Là, tout ce que tu viens de voir, c’était juste l’entrée."
   },
   "v31": {
     "slug": "dijon-antiquaires-sous-les-toits",
@@ -386,8 +390,8 @@
   },
   "v18": {
     "slug": "t3-balcon-cave-parking",
-    "titre": "Un T3 avec balcon à Dijon",
-    "description": "L’accès à la résidence précède la visite du séjour, ouvert sur le balcon. La caméra passe ensuite par la chambre puis revient vers la pièce de vie pour montrer la circulation.",
+    "titre": "T3 avec balcon à Dijon, visite d’archive",
+    "description": "Le prix affiché dans cette archive n’est plus en vigueur. La visite montre l’entrée de la résidence, le séjour et son balcon, puis la chambre de cet appartement de 53,62 m² à Dijon.",
     "reperes": [
       [
         4,
@@ -406,8 +410,8 @@
     "fichier": "/v18.mp4",
     "image": "/v18-poster.webp",
     "lien": [
-      "/prix-immobilier-dijon/",
-      "Consulter les prix à Dijon"
+      "/biens/501-appartement-dijon/",
+      "Consulter le prix actualisé et la visite du bien"
     ],
     "largeur": 640,
     "hauteur": 1136
@@ -493,9 +497,9 @@
       "/estimer/",
       "Demander une estimation"
     ],
-    "extrait": "Vendre votre bien, ce n’est pas seulement de le mettre en ligne. Nous ne nous contentons pas de mettre les biens en ligne, nous les présentons de manière professionnelle. Cela attire des acheteurs sérieux, capables de percevoir le véritable potentiel de votre bien.",
     "largeur": 640,
-    "hauteur": 1136
+    "hauteur": 1136,
+    "transcription": "Vendre votre bien, ce n’est pas seulement de le mettre en ligne. Nous nous contentons pas de mettre les biens en ligne, nous les présentons de manière professionnelle. Cela attire des acheteurs sérieux, capables de percevoir le véritable potentiel de votre bien. Alors, ne tardez pas, montrez votre bien comme il mérite d’être vu. Alors, si vous voulez une estimation gratuite, contactez-moi."
   },
   "v10": {
     "slug": "budget-avant-achat",
@@ -526,9 +530,9 @@
       "/biens-a-vendre-dijon/",
       "Voir les biens disponibles"
     ],
-    "extrait": "Première chose, connaissez vos chiffres. Pas seulement ce que la banque accepte de vous prêter, mais la mensualité avec laquelle vous êtes vraiment à l’aise. Deuxième chose, un achat immobilier, ce n’est pas juste un crédit. C’est aussi les taxes, l’assurance habitation et les entretiens, bien sûr. Troisième chose, posez des questions le plus tôt possible. Les délais de vente, les taux de crédit, les options, les aides disponibles.",
     "largeur": 640,
-    "hauteur": 1136
+    "hauteur": 1136,
+    "extrait": "Première chose, connaissez vos chiffres. Pas seulement ce que la banque accepte de vous prêter, mais la mensualité avec laquelle vous êtes vraiment à l’aise. Deuxième chose, un achat immobilier, ce n’est pas juste un crédit. C’est aussi les taxes, l’assurance habitation et les entretiens, bien sûr. Troisième chose, posez des questions le plus tôt possible. Les délais de vente, les taux de crédit, les options, les aides disponibles. Il n’y a aucune mauvaise question à se poser quand on achète un bien, parce que le but, ce n’est pas seulement d’acheter un bien. Le but, c’est d’acheter votre futur chez-vous avec clarté et confiance. Et le bon bien doit être excitant, pas stressant."
   },
   "v14": {
     "slug": "offre-refusee-prix-depart",
@@ -613,7 +617,7 @@
       "/prix-immobilier-dijon/",
       "Consulter les ventes à Dijon"
     ],
-    "extrait": "Il existe une base de données gouvernementale gratuite qui te montre le prix exact de chaque vente dans la rue qui t’intéresse. Avant de visiter, vérifie DVF sur Google, ça prend trente secondes.",
+    "extrait": "Avant de visiter, vérifie DVF sur Google…",
     "largeur": 640,
     "hauteur": 1136
   },
