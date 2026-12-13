@@ -36,6 +36,20 @@ class SearchReponses(unittest.TestCase):
                     self.assertNotRegex(reponse.lower(), r'\bmandataire\b|gratuit|realadvisor|\bia\b')
                 self.assertEqual(sr.appliquer(s, chemin, ROOT), s)
 
+    def test_ouvertures_adaptees_au_type_de_vente(self):
+        from search_services import specifications
+        pages = [s for s in specifications() if s['id'] in ('vendre-appartement', 'vendre-immeuble', 'vendre-maison')]
+        self.assertEqual(len(pages), 3)
+        debuts = []
+        for s in pages:
+            self.assertIn(s['id'].split('-')[1], s['lede'].lower())
+            self.assertIn(s['lede'], (ROOT / s['path'].strip('/') / 'index.html').read_text())
+            debuts.append(s['lede'])
+        infos = sr.reponses(ROOT)
+        for cle in ('/agent-immobilier-dijon/', '/conseils-vendeurs/choisir-agent-immobilier-dijon/'):
+            debuts.append(infos[cle][0][1])
+        self.assertEqual(len(set(debuts)), 5)
+
     def test_identite_et_video_inchangee(self):
         video = {'@type': 'VideoObject', 'name': 'Film', 'contentUrl': '/film.mp4'}
         graph = [

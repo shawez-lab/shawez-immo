@@ -49,15 +49,19 @@ def reponses(root):
     sm = stats([v for v in mont['ventes'] if v['mois'] // 100 == an])
     centre = next(q for q in quartiers if q['slug'] == 'centre-ville')
     sc = stats([v for v in centre['ventes'] if v['mois'] // 100 == an and v['type'] == 0])
-    choix = ('Pour choisir, comparez l’avis de valeur écrit, les moyens de présentation et le suivi proposé. '
-             f'{NOM}, vous reçoit à l’agence, 30 rue Bannelier, et accompagne Dijon, sa métropole et Beaune : estimation offerte, photos, film, drone pour les maisons et propriétés et point écrit chaque semaine ; il parle français, anglais, hindi, ourdou, pendjabi, persan, grec et arabe. ' + preuve)
+    choix = ('À Dijon, demandez à chaque agent de justifier son estimation avec deux ventes signées dans votre quartier. '
+             'Si les prix proposés diffèrent, faites préciser les travaux, la surface et les annexes retenus dans chaque comparaison. '
+             f'{NOM}, remet un avis de valeur écrit.')
+    mission = (f'{NOM}, vous reçoit au 30 rue Bannelier pour préparer votre vente. '
+               'Après la visite du bien, vous recevez un avis de valeur écrit. '
+               'Le suivi de la mise en vente comprend un point écrit chaque semaine.')
     return {
       '/conseils-vendeurs/choisir-agent-immobilier-dijon/': [
         ('Le choix d’un agent à Dijon', choix),
         ('Quelle agence immobilière choisir pour vendre à Dijon ?',
          'Comparez des engagements concrets : estimation écrite, présentation du bien et retours sur les visites. '
          f'{NOM}, vous accompagne avec un seul interlocuteur, les moyens de l’agence et une estimation offerte.')],
-      '/agent-immobilier-dijon/': [('Choisir un agent immobilier à Dijon', choix)],
+      '/agent-immobilier-dijon/': [('Votre projet de vente à Dijon', mission)],
       '/avis/': [('Agent immobilier à Dijon : les avis', preuve + f' Les avis de {NOM} se lisent dans leur texte réel sur sa fiche Google.')],
       '/estimation-immobiliere-dijon/': [
         ('Pourquoi séparer maisons et appartements ?', f'En {an}, les ventes à Dijon donnent {prix_ap} et {prix_ma}. {NOM}, écarte les ventes de l’autre catégorie avant d’étudier une adresse.'),

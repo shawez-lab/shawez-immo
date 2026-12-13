@@ -15,6 +15,11 @@ def specifications():
     honoraires = ('<p>L’estimation est offerte et sans engagement. Les honoraires suivent le '
                   '<a class="link" href="/honoraires/">barème de l’agence GRAVELIN IMMO</a> '
                   'et ne sont dus que si la vente se réalise.</p>')
+    ouvertures = {
+        'maison': 'Pour vendre une maison à Dijon, partez des ventes signées dans les rues voisines. Un jardin en pente, un garage accessible depuis la rue ou une toiture à reprendre peuvent expliquer un écart de prix entre deux maisons de même surface.',
+        'appartement': 'Pour estimer un appartement à Dijon, comparez les ventes du même immeuble, puis celles de la rue. À surface égale, le troisième étage sans ascenseur et les travaux votés en copropriété peuvent peser sur le prix proposé.',
+        'immeuble': 'Pour vendre un immeuble à Dijon, préparez un tableau par lot avec la surface, le loyer hors charges et la date de fin du bail. Distinguez les loyers encaissés des loyers espérés pour les locaux vacants.',
+    }
     sujets = [
       ('maison', 'Vendre sa maison à Dijon', 'Vendre votre maison <em>à Dijon.</em>',
        '<p>Le terrain, l’état, les travaux et le DPE complètent la comparaison des ventes réelles. '
@@ -40,7 +45,7 @@ def specifications():
             id='vendre-' + type_, path=path, date='2026-11-18', date_fr='18 novembre 2026',
             title=titre + ' | Shawez Ali', description=titre + ' : estimation offerte par Shawez Ali, dossier de vente, photos et film, mandat exclusif et suivi jusqu’au notaire.',
             label=titre, h1=h1, h1_plain=titre,
-            lede='Je suis Shawez Ali, agent immobilier chez GRAVELIN IMMO à Dijon. Je vous accompagne à Dijon, dans la métropole et à Beaune : estimation offerte, préparation du dossier, photos, film et suivi de la vente.',
+            lede=ouvertures[type_],
             image='/assets/shawez-ali-portrait-sourire-720.webp', image_alt='Shawez Ali, agent immobilier à Dijon', img_w=720, img_h=900,
             crumbs=[('Vendre à Dijon', '/vendre-bien-immobilier-dijon/'), (titre, path)],
             intro='Un prix argumenté commence par les ventes signées et par la visite de votre bien. Vous recevez un avis de valeur écrit.',
