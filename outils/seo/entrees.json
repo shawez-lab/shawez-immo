@@ -73,7 +73,7 @@
   },
   "/conseils-vendeurs/acheteur-americain-traduction-avant-signature/": {
     "titre": "Achat en Bourgogne depuis les États-Unis, que traduire ?",
-    "debut": "Avant de signer en français, listez les documents à traduire et leur date. Vérifiez que la traduction porte sur la version qui sera présentée à la signature.",
+    "debut": "Faites traduire en priorité le projet de contrat et les annexes qui précisent vos engagements. Vérifiez que la version traduite correspond au document à signer.",
     "avant": "Acheteur américain : traduire avant de signer en français",
     "ancien_debut": "Organiser les traductions d’un achat en Bourgogne : documents décisifs, versions, questions au notaire et différence entre résumé et acte.",
     "h1": "Acheteur américain : faire relire une traduction avant de signer en français",
@@ -263,7 +263,7 @@
   },
   "/conseils-vendeurs/copropriete-charges-vente-acheteur-britannique/": {
     "titre": "Achat en copropriété à Dijon, qui paie les travaux ?",
-    "debut": "Avant d’acheter un appartement à Dijon, comparez les dates des appels de fonds à celle de la vente. Vérifiez aussi l’accord entre vendeur et acquéreur sur les travaux votés.",
+    "debut": "Pour les travaux hors budget prévisionnel, c’est le propriétaire du lot à chaque échéance qui doit régler la somme au syndic. Vendeur et acheteur peuvent convenir entre eux d’une autre répartition.",
     "avant": "Achat en copropriété : qui paie les travaux ?",
     "ancien_debut": "Un vote de travaux antérieur à votre achat ne règle pas tout : distinguez échéances, accord vendeur-acquéreur et fonds travaux en copropriété.",
     "h1": "Copropriété : qui paie les travaux après votre achat ?",
@@ -778,5 +778,35 @@
       "d3d25c9d80834a601971ef3c92380f6d3e6f84576f67becde4e5fb1a8f4c1118": "Un acheteur éloigné peut demander une vue du seuil, du passage entre deux pièces ou du paysage depuis une fenêtre. Notez les détails qui resteront à vérifier sur place."
     },
     "carte": "Visiter un bien à distance : ma méthode"
+  },
+  "/conseils-vendeurs/daix-village-champmoron-bonvaux/": {
+    "titre": "Daix, situer une maison entre le village et Champmoron",
+    "debut": "À Daix, le centre du village, Champmoron et Bonvaux sont trois repères utiles pour situer une maison. Précisez le lieu-dit et le chemin qui mène à la propriété.",
+    "avant": "Daix : du village à Champmoron et Bonvaux",
+    "ancien_debut": "Champmoron, Bonvaux et le Plain Saint-Laurent racontent des situations différentes. Découvrez Daix avant de choisir comment présenter votre adresse.",
+    "h1": "Daix : du village à Champmoron et Bonvaux",
+    "carte": "Daix : du village à Champmoron et Bonvaux",
+    "ancienne_desc": "Champmoron, Bonvaux et le Plain Saint-Laurent racontent des situations différentes. Découvrez Daix avant de choisir comment présenter votre adresse.",
+    "desc": "À Daix, le centre du village, Champmoron et Bonvaux sont trois repères utiles pour situer une maison."
+  },
+  "/conseils-vendeurs/aignay-le-duc-lumiere-pierre/": {
+    "titre": "Aignay-le-Duc, le lavoir de la Margelle et les remparts",
+    "debut": "À Aignay-le-Duc, le lavoir de la Margelle et les vestiges des remparts offrent deux repères pour découvrir le village de Côte-d’Or.",
+    "avant": "Aignay-le-Duc : la lumière et la pierre",
+    "ancien_debut": "Le lavoir de la Margelle, son œuvre lumineuse et les anciens remparts invitent à découvrir plusieurs visages du patrimoine d’Aignay-le-Duc.",
+    "h1": "Aignay-le-Duc : quand la lumière raconte la pierre",
+    "carte": "Aignay-le-Duc : quand la lumière raconte la pierre",
+    "ancienne_desc": "Le lavoir de la Margelle, son œuvre lumineuse et les anciens remparts invitent à découvrir plusieurs visages du patrimoine d’Aignay-le-Duc.",
+    "desc": "À Aignay-le-Duc, le lavoir de la Margelle et les vestiges des remparts offrent deux repères pour découvrir le village de Côte-d’Or."
+  },
+  "/conseils-vendeurs/aisey-sur-seine-ecole-entraide-grande-rue/": {
+    "titre": "Aisey-sur-Seine, la mairie-école et la maison Huguenin",
+    "debut": "À Aisey-sur-Seine, la Grande Rue relie deux lieux de la vie du village, la mairie-école et la maison Huguenin.",
+    "avant": "Aisey-sur-Seine : la mémoire de la Grande Rue",
+    "ancien_debut": "La mairie-école et la maison Huguenin racontent l’école et l’entraide à Aisey-sur-Seine. Une lecture humaine de deux bâtiments de la Grande Rue.",
+    "h1": "Aisey-sur-Seine : l’école et l’entraide dans la Grande Rue",
+    "carte": "Aisey-sur-Seine : l’école et l’entraide dans la Grande Rue",
+    "ancienne_desc": "La mairie-école et la maison Huguenin racontent l’école et l’entraide à Aisey-sur-Seine. Une lecture humaine de deux bâtiments de la Grande Rue.",
+    "desc": "À Aisey-sur-Seine, la Grande Rue relie deux lieux de la vie du village, la mairie-école et la maison Huguenin."
   }
 }

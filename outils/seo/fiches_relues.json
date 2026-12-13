@@ -81,11 +81,177 @@
         "L'écart entre les annonces et les ventes, quartier par quartier.",
         "Comparez le prix demandé aux ventes de trois-pièces dans trois secteurs de Dijon."
       ]
+    ],
+    "conseils-vendeurs/location-meublee-ou-vide-dijon/index.html": [
+      [
+        "<p class=\"lede\">Ce n'est pas qu'une question de meubles. Le choix change la durée du bail, le préavis, le dépôt de garantie, vos impôts et le type de locataire qui va vous appeler.</p>",
+        "<p class=\"lede\">À Dijon, le meublé convient au locataire qui arrive sans mobilier. La location vide laisse à celui qui possède déjà ses meubles la liberté d’aménager le logement.</p>"
+      ]
+    ],
+    "conseils-vendeurs/copropriete-charges-vente-acheteur-britannique/index.html": [
+      [
+        "<p class=\"lede\">Avant d’acheter un appartement à Dijon, comparez les dates des appels de fonds à celle de la vente. Vérifiez aussi l’accord entre vendeur et acquéreur sur les travaux votés.</p>",
+        "<p class=\"lede\">Pour les travaux hors budget prévisionnel, c’est le propriétaire du lot à chaque échéance qui doit régler la somme au syndic. Vendeur et acheteur peuvent convenir entre eux d’une autre répartition.</p>"
+      ]
+    ],
+    "en/french-flat-purchase-next-works-payment/index.html": [
+      [
+        "Buying a Dijon flat from the UK? Separate the works vote, payment due dates, the sale agreement and the building’s fonds travaux.",
+        "For work outside the regular building budget, the owner of the flat on each due date owes that instalment to the co-ownership."
+      ]
+    ],
+    "conseils-vendeurs/acheteur-americain-traduction-avant-signature/index.html": [
+      [
+        "<p class=\"lede\">Avant de signer en français, listez les documents à traduire et leur date. Vérifiez que la traduction porte sur la version qui sera présentée à la signature.</p>",
+        "<p class=\"lede\">Faites traduire en priorité le projet de contrat et les annexes qui précisent vos engagements. Vérifiez que la version traduite correspond au document à signer.</p>"
+      ]
+    ],
+    "conseils-vendeurs/pension-britannique-france-quatre-semaines-budget/index.html": [
+      [
+        "Pour votre maison en Bourgogne, rapprochez le rythme réel de la UK State Pension des dépenses mensuelles et annuelles du logement.",
+        "En France, la pension publique britannique peut être versée toutes les quatre ou treize semaines."
+      ],
+      [
+        "<p class=\"lede\">En France, la pension publique britannique peut être versée toutes les quatre ou treize semaines.</p>",
+        "<p class=\"lede\">En France, la pension publique britannique peut être versée toutes les quatre ou treize semaines. En dessous de 5 livres par semaine, le versement est annuel, en décembre.</p>"
+      ]
+    ],
+    "en/who-buys-property-in-france-by-nationality/index.html": [
+      [
+        "<p class=\"lede\">Some studies count overseas residents, while others group buyers by nationality. The distinction matters for French citizens living abroad.</p>",
+        "<p class=\"lede\">In 2022, Belgian buyers accounted for 19% and British buyers for 17% of purchases of existing homes by foreign non-residents in metropolitan France.</p>"
+      ],
+      [
+        "https://www.notaires.fr/fr/article/les-etrangers-non-residents-acquereurs-de-logements-en-france-metropolitaine",
+        "https://www.immobilier.notaires.fr/documents/NotesImmobili%C3%A8res/note_de_conjoncture_ndeg60_juillet_2023-20230727.pdf#page=4"
+      ],
+      [
+        "Notaires de France study on non-resident buyers, published in 2024",
+        "Notaires de France, July 2023, p. 4"
+      ],
+      [
+        "Belgians 19%, British 17%, Germans 11%, Dutch 10%. It was the first time the British share fell below 20%",
+        "Belgian buyers led with 19%. The British share first fell below 20% in 2021 and then rose by two percentage points in 2022 to reach 17%"
+      ],
+      [
+        "Yes, but less than before: their share among non-resident buyers has fallen since 2016, and fell below 20% in 2022.",
+        "Yes. British buyers accounted for 17% of purchases of existing homes by foreign non-residents in metropolitan France in 2022, up two percentage points from 2021."
+      ]
+    ],
+    "conseils-vendeurs/acheter-en-bourgogne-depuis-la-belgique/index.html": [
+      [
+        "https://www.notaires.fr/fr/article/les-etrangers-non-residents-acquereurs-de-logements-en-france-metropolitaine",
+        "https://www.immobilier.notaires.fr/documents/NotesImmobili%C3%A8res/note_de_conjoncture_ndeg60_juillet_2023-20230727.pdf#page=4"
+      ],
+      [
+        "étude des Notaires de France publiée en 2024",
+        "Notaires de France, juillet 2023, p. 4"
+      ],
+      [
+        "En 2022, les Belges représentaient 19 % des achats des étrangers non-résidents en France, devant les Britanniques",
+        "En 2022, les Belges représentaient 19 % des achats de logements anciens par les étrangers non-résidents en France métropolitaine, devant les Britanniques"
+      ]
+    ],
+    "en/buying-in-burgundy-from-benelux-and-germany/index.html": [
+      [
+        "https://www.notaires.fr/fr/article/les-etrangers-non-residents-acquereurs-de-logements-en-france-metropolitaine",
+        "https://www.immobilier.notaires.fr/documents/NotesImmobili%C3%A8res/note_de_conjoncture_ndeg60_juillet_2023-20230727.pdf#page=4"
+      ],
+      [
+        "Notaires de France, 2024",
+        "Notaires de France, July 2023, p. 4"
+      ],
+      [
+        "In 2022, Belgians made 19% of the purchases by non-resident foreigners in France, Germans 11% and the Dutch 10%",
+        "In 2022, Belgians accounted for 19% of purchases of existing homes by foreign non-residents in metropolitan France"
+      ]
+    ],
+    "en/buying-in-burgundy-from-the-uk/index.html": [
+      [
+        "https://www.notaires.fr/fr/article/les-etrangers-non-residents-acquereurs-de-logements-en-france-metropolitaine",
+        "https://www.immobilier.notaires.fr/documents/NotesImmobili%C3%A8res/note_de_conjoncture_ndeg60_juillet_2023-20230727.pdf#page=4"
+      ],
+      [
+        "Notaires de France, 2024",
+        "Notaires de France, July 2023, p. 4"
+      ],
+      [
+        "British buyers have long loved France, and they remain among the main foreign buyers, even if their share has fallen since 2016",
+        "In 2022, British buyers accounted for 17% of purchases of existing homes by foreign non-residents in metropolitan France"
+      ]
+    ],
+    "en/where-foreigners-buy-in-france/index.html": [
+      [
+        "https://www.notaires.fr/fr/article/les-etrangers-non-residents-acquereurs-de-logements-en-france-metropolitaine",
+        "https://www.immobilier.notaires.fr/documents/NotesImmobili%C3%A8res/note_de_conjoncture_ndeg60_juillet_2023-20230727.pdf#page=4"
+      ],
+      [
+        "Notaires de France study on non-resident buyers, published in 2024",
+        "Notaires de France, July 2023, p. 4"
+      ],
+      [
+        "<strong>Provence and the Côte d'Azur</strong>: 3.8% of the sales of existing homes went to non-residents in 2022, against 5.2% in 2015",
+        "In <strong>Provence-Alpes-Côte d’Azur</strong>, foreign non-residents accounted for 3.8% of existing home purchases in 2022, down from 5.2% in 2015"
+      ]
     ]
   },
   "images": {
     "La première photo décide en deux secondes": "Choisir la première photo d’une annonce immobilière",
     "Pourquoi la première photo d'une annonce décide en deux secondes.": "Comment choisir la première image à montrer aux acheteurs.",
     "The first photograph decides in two seconds": "Choosing the first photo for a property listing"
+  },
+  "revisions": {
+    "conseils-vendeurs/acheter-en-bourgogne-depuis-la-belgique/index.html": [
+      "<time datetime=\"2026-12-13T16:16:05+01:00\">Mis à jour le 13 décembre 2026</time>",
+      "2026-12-13T16:32:31+01:00"
+    ],
+    "conseils-vendeurs/acheteur-americain-traduction-avant-signature/index.html": [
+      "<time datetime=\"2026-12-13T16:16:05+01:00\">Mis à jour le 13 décembre 2026</time>",
+      "2026-12-13T16:32:31+01:00"
+    ],
+    "conseils-vendeurs/aignay-le-duc-lumiere-pierre/index.html": [
+      "Écrit le 2026-10-29",
+      "2026-12-13T16:32:31+01:00"
+    ],
+    "conseils-vendeurs/aisey-sur-seine-ecole-entraide-grande-rue/index.html": [
+      "Écrit le 2026-10-29",
+      "2026-12-13T16:32:31+01:00"
+    ],
+    "conseils-vendeurs/copropriete-charges-vente-acheteur-britannique/index.html": [
+      "<time datetime=\"2026-12-13T16:16:05+01:00\">Mis à jour le 13 décembre 2026</time>",
+      "2026-12-13T16:32:31+01:00"
+    ],
+    "conseils-vendeurs/daix-village-champmoron-bonvaux/index.html": [
+      "Écrit le 2026-10-29",
+      "2026-12-13T16:32:31+01:00"
+    ],
+    "conseils-vendeurs/location-meublee-ou-vide-dijon/index.html": [
+      "Mis à jour le 21 octobre 2026",
+      "2026-12-13T16:32:31+01:00"
+    ],
+    "conseils-vendeurs/pension-britannique-france-quatre-semaines-budget/index.html": [
+      "Écrit le 2026-10-29",
+      "2026-12-13T16:32:31+01:00"
+    ],
+    "en/buying-in-burgundy-from-benelux-and-germany/index.html": [
+      "Updated 28 October 2026",
+      "2026-12-13T16:32:31+01:00"
+    ],
+    "en/buying-in-burgundy-from-the-uk/index.html": [
+      "Updated 28 October 2026",
+      "2026-12-13T16:32:31+01:00"
+    ],
+    "en/french-flat-purchase-next-works-payment/index.html": [
+      "Written on 2026-10-29",
+      "2026-12-13T16:32:31+01:00"
+    ],
+    "en/where-foreigners-buy-in-france/index.html": [
+      "Updated 28 October 2026",
+      "2026-12-13T16:32:31+01:00"
+    ],
+    "en/who-buys-property-in-france-by-nationality/index.html": [
+      "Updated 28 October 2026",
+      "2026-12-13T16:32:31+01:00"
+    ]
   }
 }

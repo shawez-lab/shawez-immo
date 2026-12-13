@@ -344,6 +344,7 @@ def traiter(s, chemin):
     s=aligner(s,chemin)
     s=dates_redaction(s,chemin)
     s=dates_verifiees(s,chemin)
+    s=fiches_relues.revision(s, chemin, _SCRIPT)
     if chemin in ('index.html','estimation-immobiliere-dijon/index.html','estimer/index.html'):
         def actualiser(m):
             fichier=medias_site.ROOT/m[1].split('?')[0][1:]
