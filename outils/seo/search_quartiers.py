@@ -99,10 +99,11 @@ def passage(q, an):
         prix = stats(selection)['median_m2']
         if prix is not None:
             surface = statistics.median(v['surface'] for v in selection)
-            chiffres.append(f'<strong>{fr(prix)} €/m²</strong> pour les {fr(len(selection))} {nom} '
-                            f'(surface bâtie médiane de {fr(surface)} m²)')
+            chiffres.append(f'Pour les {fr(len(selection))} {nom}, le prix médian atteint '
+                            f'<strong>{fr(prix)} €/m²</strong> et la surface bâtie médiane {fr(surface)} m².')
     if chiffres:
-        intro = f'En {an}, le prix médian au m² dans le secteur {e(q["nom"])} à Dijon était de ' + ' et de '.join(chiffres) + '.'
+        intro = (f'Les ventes DVF de {an} permettent de comparer les logements du secteur {e(q["nom"])} à Dijon. '
+                 + ' '.join(chiffres))
     else:
         intro = f'En {an}, les ventes DVF de ce quartier sont trop peu nombreuses pour publier un prix médian par type de logement.'
 
