@@ -96,12 +96,21 @@ def traiter(s, chemin):
                      'style="object-fit:cover;border-radius:50%" decoding="async" fetchpriority="high">'
                      'Shawez Ali · Agent immobilier à Dijon</a>')
         s=re.sub(r'(<div class="page-head shell">.*?</p></div>)',lambda m:m[1][:-6]+signature+'</div>',s,1,re.S)
-    if chemin in ('biens-a-vendre-dijon/index.html','estimation-immobiliere-dijon/index.html'):
+    if chemin in ('biens-a-vendre-dijon/index.html','estimation-immobiliere-dijon/index.html') or 'class="ga-signature"' in s:
         def differer(m):
             if 'loading=' in m[0] or 'fetchpriority=' in m[0]:
                 return m[0]
             return m[0].replace('<img ','<img loading="lazy" ',1)
-        s=re.sub(r'<img [^>]+src="/assets/(?:biens/(?:CHATEAU|TEMPLE)/|shawez-ali-portrait-fond-bleu\.webp)[^>]*>',differer,s)
+        s=re.sub(r'<img [^>]*?src="/assets/(?:biens/(?:CHATEAU/|TEMPLE/|shawez-ali-96\.webp)|shawez-ali-portrait-fond-bleu\.webp)[^>]*>',differer,s)
+    if chemin in ('acheter-a-dijon/index.html','vendre-bien-immobilier-dijon/index.html',
+                  'lexique-immobilier/index.html','conseils-vendeurs/index.html') and 'id="guides-pratiques"' not in s:
+        bloc = ('<nav id="guides-pratiques" class="shell" aria-label="Guides pratiques à Dijon" '
+                'style="display:flex;flex-wrap:wrap;gap:6px 26px;padding-block:22px 48px">'
+                '<a class="link" style="line-height:44px" href="/frais-acquisition-dijon/">Frais d’acquisition</a>'
+                '<a class="link" style="line-height:44px" href="/plus-value-immobiliere-dijon/">Plus-value immobilière</a>'
+                '<a class="link" style="line-height:44px" href="/viager-dijon/">Viager</a>'
+                '<a class="link" style="line-height:44px" href="/vente-divorce-dijon/">Vente et divorce</a></nav>')
+        s=s.replace('</main>',bloc+'</main>',1)
     s=extraits(s,chemin)
     s=titres(s,chemin)
     s=aligner(s,chemin)

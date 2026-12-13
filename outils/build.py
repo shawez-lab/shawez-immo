@@ -240,7 +240,9 @@ if __name__ == '__main__':
     try:
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'seo'))
         import nav_piliers, plan_du_site, maillage, guides_achat
+        import guides_pratiques
         guides_achat.construire(ROOT)
+        guides_pratiques.construire(ROOT)
         import videos_en   # vidéos anglaises de Shawez sur les pages /en/ (avant le sitemap vidéo)
         print('vidéos anglaises :', videos_en.poser(), 'pages mises à jour')
         import films, sitemap_videos

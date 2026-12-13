@@ -164,7 +164,9 @@ def graphe(modele,slug):
             'author':auteur,'publisher':auteur,'datePublished':DATE,'dateModified':DATE,'inLanguage':'fr-FR',
             'mainEntityOfPage':{'@id':url+'#page'},'citation':[DVF,SITE+PRIX,SITE+PIECES,SITE+MONT]}
     if entity['@type']=='Article':
-        entity.update(headline=h1,image=SITE+PHOTO)
+        # Heure de la première publication effective sur Cloudflare Pages.
+        entity.update(headline=h1,image=SITE+PHOTO,datePublished='2026-12-13T10:54:33+01:00',
+                      dateModified='2026-12-13T10:54:33+01:00')
         entity['citation'].append(SITE+CENTRE)
     else:
         entity['hasDefinedTerm']=[{'@type':'DefinedTerm','@id':url+'#'+k,'name':t,'description':d,'inDefinedTermSet':{'@id':entity['@id']}} for k,t,d,*_ in TERMES]

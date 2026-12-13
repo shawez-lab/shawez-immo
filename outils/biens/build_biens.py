@@ -756,6 +756,15 @@ SCHEMA = {'Appartement': 'Apartment', 'Duplex': 'Apartment', 'Studio': 'Apartmen
 def dimensions_logement(bien, a, fiche=False):
     """Les champs propres à Accommodation ne décrivent ni un terrain ni un immeuble entier."""
     if bien['@type'] not in ('Apartment', 'SingleFamilyResidence'):
+        # Les terrains et immeubles sont des lieux. Leurs mesures ne désignent pas
+        # une surface habitable et ne relèvent donc pas du champ floorSize.
+        details = []
+        if a.get('surface'):
+            details.append({'@type': 'PropertyValue', 'name': 'Surface', 'value': a['surface'], 'unitCode': 'MTK'})
+        if a.get('pieces') and a['type'] not in TERRAINS:
+            details.append({'@type': 'PropertyValue', 'name': 'Pièces', 'value': a['pieces']})
+        if details:
+            bien['additionalProperty'] = details
         return
     if fiche and a.get('pieces'):
         bien['numberOfRooms'] = a['pieces']
