@@ -196,6 +196,12 @@
     },
     "potentiel": {
       "ref": "507"
+    },
+    "maison": {
+      "ref": "535"
+    },
+    "balcons": {
+      "ref": "519"
     }
   },
   "commentaires_manychat": [

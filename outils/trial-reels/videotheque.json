@@ -104,7 +104,7 @@
    "famille": "course",
    "duree_s": 40,
    "prix_ecran": null,
-   "prix_du_jour": 139000,
+   "prix_du_jour": 119000,
    "reel": "Del8q6GtmLp",
    "vues_reel": 3132,
    "definition": "1080x1920",
@@ -118,7 +118,7 @@
    "famille": "sketch",
    "duree_s": 20,
    "prix_ecran": null,
-   "prix_du_jour": 419000,
+   "prix_du_jour": 399000,
    "reel": "De_2l5lNFiG",
    "vues_reel": 5271,
    "definition": "1080x1920",
@@ -139,6 +139,19 @@
    "fichier_depot": "assets/biens/520/video-hd.mp4",
    "fichier_mac": "~/TrialReels-Studio/inputs/Del2B4OtNOJ.mp4",
    "note": "Il parle : garder son fichier avec le son."
+  },
+  {
+   "cle": "montchapet-course",
+   "ref": "535",
+   "famille": "course",
+   "duree_s": 43.6,
+   "prix_ecran": null,
+   "prix_du_jour": 450000,
+   "reel": null,
+   "definition": "1080x1920",
+   "fichier_depot": "assets/biens/535/maison-dijon-six-pieces.mp4",
+   "fichier_mac": null,
+   "note": "13/12 : Shawez autorise la diffusion (« le deuxième homme, on s'en fout »). Course de Shawez, sans son, sans texte."
   }
  ],
  "a_recuperer": [
@@ -250,13 +263,6 @@
    "reel": "DcmAYGDN_sX",
    "vues_reel": 5774,
    "point": "T3 annoncé à 149 000 € à l'écran : retrouver de quel bien il s'agit et comparer au prix du jour avant toute reprise."
-  },
-  {
-   "ref": "535",
-   "fichier_depot": "assets/biens/535/visite-decembre.mp4",
-   "duree_s": 43.6,
-   "definition": "1080x1920",
-   "point": "Vue le 13/12 7h35 image par image : vraie course de Shawez (costume gris, entrée par la porte en fer forgé, première seconde), aucun texte ni prix à l'écran, mais un autre homme (veste bleu marine, lunettes) apparaît dans la plupart des pièces de 5 à 32 s : à faire confirmer par Shawez (qui est-il, accord pour la diffusion). Fichier sans piste son, ajouté par l'agent du site le 13/12. Prix du jour 450 000 €."
   }
  ],
  "ecartees": [
