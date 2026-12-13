@@ -200,7 +200,7 @@ def exemple_montchapet(quartiers):
     q = next((q for q in quartiers if q['slug'] == 'montchapet'), None)
     if not q:
         return ''
-    apparts = [v for v in dernieres_ventes(q) if v['type'] == 0]
+    apparts = [v for v in dernieres_ventes(q) if v['type'] == 0 and v['surface'] > 0 and v['prix'] > 0]
     for i, a in enumerate(apparts):
         for b in apparts[i + 1:]:
             if a['mois'] != b['mois'] or a['prix'] == b['prix']:
@@ -214,8 +214,12 @@ def exemple_montchapet(quartiers):
                     f'<p>En {noms[mois - 1]} {an}, un appartement de <strong>{fr(a["surface"])} m²</strong> '
                     f's’est vendu <strong>{fr(a["prix"])} €</strong> et un autre de <strong>{fr(b["surface"])} m²</strong>, '
                     f'<strong>{fr(b["prix"])} €</strong>.</p>'
-                    '<p>Pour savoir lequel de ces biens ressemble au vôtre, je regarde aussi la lumière, '
-                    'l’étage, les travaux et les charges de copropriété.</p>'
+                    f'<p>L’écart entre les deux prix de vente atteint <strong>{fr(abs(a["prix"] - b["prix"]))} €</strong>. '
+                    f'Une fois divisés par la surface bâtie, ces prix correspondent à '
+                    f'{fr(a["prix"] / a["surface"])} et {fr(b["prix"] / b["surface"])} €/m². '
+                    'Pour choisir la vente la plus comparable, vérifiez aussi l’étage, la lumière, '
+                    'les travaux et les charges de copropriété. Les données DVF seules ne permettent pas '
+                    'd’attribuer cet écart à l’un de ces critères.</p>'
                     f'<a class="link" href="{url(q)}#ventes">Voir les ventes à Montchapet (DVF)</a></section>')
     return ''
 
