@@ -25,7 +25,8 @@ ANNONCES = os.path.join(DEPOT, 'annonces.json')
 FORMAT = 'scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30'
 PLAFOND_OCTETS = 23 * 1024 * 1024  # Cloudflare Pages refuse un fichier de plus de 25 Mio
 # débit vidéo minimal d'une source 1080x1920 pour qu'elle ne sorte pas floue après la recompression des réseaux
-SEUILS_KBPS = {'h264': 4000, 'hevc': 2500, 'vp9': 2500, 'av1': 2000}
+# 13/12 : h264 abaissé de 4000 à 2000 kb/s, la source du dépôt de Beaune (527, 2 055 kb/s) est celle du Reel à 23 100 vues ; à 4000 seuls 4 biens passaient et le Monteur tournait en boucle.
+SEUILS_KBPS = {'h264': 2000, 'hevc': 2500, 'vp9': 2500, 'av1': 2000}
 
 
 def qualite(f):
