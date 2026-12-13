@@ -335,14 +335,16 @@ def photos(a, medias):
         if tailles:
             out.append((n, tailles))
     og = chemin_media(ref, 'og.jpg')
-    if out and not os.path.exists(og):
-        # Une vue de partage nommée peut différer de la première vue de la galerie.
-        # Si elle existe toujours, conserver cette sélection malgré un changement d’ordre.
+    if out:
+        # Faire correspondre la couverture de la galerie à la photo de partage retenue.
+        # Conserver l’ordre relatif de toutes les autres vues et les fichiers source.
         def selectionnee(vue):
             n, tailles = vue
             source = chemin_media(ref, '%d-%d.webp' % (n, tailles[-1][0]))
             return source == og.removesuffix('-partage.jpg') + '-%02d-%d.webp' % (n, tailles[-1][0])
-        n, t = next((v for v in out if selectionnee(v)), out[0])
+        out.sort(key=lambda vue: not selectionnee(vue))
+    if out and not os.path.exists(og):
+        n, t = out[0]
         im = Image.open(chemin_media(ref, '%d-%d.webp' % (n, t[-1][0]))).convert('RGB')
         w, h = im.size
         r = 1200 / 630
@@ -1407,6 +1409,8 @@ def construire(etat=None):
     ecrire(P('biens-a-vendre-dijon', 'index.html'), page_liste(base, [(a, ph[a['ref']]) for a in visibles], [(a, ph[a['ref']]) for a in vendus], medias))
     ecrire(P('biens-a-vendre', 'index.html'), REDIR % json.dumps(dict(_IDS)))
     sitemap(plan)
+    from prestige import construire as lier_prestige
+    lier_prestige(P(), biens_seuls=True)
     n = liens_site()
     print('Fiches : %d (dont %d en ligne) · photos : %d biens · vidéos : %d · pages du site mises à jour : %d'
           % (len(faites), len(plan), len(ph), sum(1 for a in tous if a_video(a['ref'], medias)), n))

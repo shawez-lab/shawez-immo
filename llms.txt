@@ -216,3 +216,7 @@ Médianes DVF de 2023 à 2025 par type de logement, à partir de dix ventes dans
 - [Podcast](https://shawez-immo.com/podcast/)
 - [Mentions légales](https://shawez-immo.com/mentions-legales/)
 - [Images des pages et des annonces](https://shawez-immo.com/sitemap-images.xml)
+
+## Investir à Dijon
+
+- [Ventes et rendement locatif par quartier](https://shawez-immo.com/investir-a-dijon/) — Comparaison sur les ventes DVF d’appartements. Les loyers sont saisis par le lecteur, aucun rendement observé n’est déduit des ventes.

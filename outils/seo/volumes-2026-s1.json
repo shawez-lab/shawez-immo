@@ -1,0 +1,458 @@
+{
+  "prix-immobilier-ahuy/index.html": {
+    "commune": "Ahuy",
+    "code": "21003",
+    "appartements": 1,
+    "maisons": 4
+  },
+  "prix-immobilier-aiserey/index.html": {
+    "commune": "Aiserey",
+    "code": "21005",
+    "appartements": 2,
+    "maisons": 8
+  },
+  "prix-immobilier-arc-sur-tille/index.html": {
+    "commune": "Arc-sur-Tille",
+    "code": "21021",
+    "appartements": 8,
+    "maisons": 8
+  },
+  "prix-immobilier-arnay-le-duc/index.html": {
+    "commune": "Arnay-le-Duc",
+    "code": "21023",
+    "appartements": 0,
+    "maisons": 9
+  },
+  "prix-immobilier-asnieres-les-dijon/index.html": {
+    "commune": "Asnières-lès-Dijon",
+    "code": "21027",
+    "appartements": 1,
+    "maisons": 3
+  },
+  "prix-immobilier-auxonne/index.html": {
+    "commune": "Auxonne",
+    "code": "21038",
+    "appartements": 23,
+    "maisons": 18
+  },
+  "prix-immobilier-beaune/index.html": {
+    "commune": "Beaune",
+    "code": "21054",
+    "appartements": 100,
+    "maisons": 55
+  },
+  "prix-immobilier-beire-le-chatel/index.html": {
+    "commune": "Beire-le-Châtel",
+    "code": "21056",
+    "appartements": 0,
+    "maisons": 1
+  },
+  "prix-immobilier-belleneuve/index.html": {
+    "commune": "Belleneuve",
+    "code": "21060",
+    "appartements": 0,
+    "maisons": 7
+  },
+  "prix-immobilier-bligny-les-beaune/index.html": {
+    "commune": "Bligny-lès-Beaune",
+    "code": "21086",
+    "appartements": 1,
+    "maisons": 2
+  },
+  "prix-immobilier-bligny-sur-ouche/index.html": {
+    "commune": "Bligny-sur-Ouche",
+    "code": "21087",
+    "appartements": 0,
+    "maisons": 6
+  },
+  "prix-immobilier-brazey-en-plaine/index.html": {
+    "commune": "Brazey-en-Plaine",
+    "code": "21103",
+    "appartements": 0,
+    "maisons": 10
+  },
+  "prix-immobilier-chatillon-sur-seine/index.html": {
+    "commune": "Châtillon-sur-Seine",
+    "code": "21154",
+    "appartements": 13,
+    "maisons": 18
+  },
+  "prix-immobilier-chenove/index.html": {
+    "commune": "Chenôve",
+    "code": "21166",
+    "appartements": 43,
+    "maisons": 19
+  },
+  "prix-immobilier-chevigny-saint-sauveur/index.html": {
+    "commune": "Chevigny-Saint-Sauveur",
+    "code": "21171",
+    "appartements": 54,
+    "maisons": 23
+  },
+  "prix-immobilier-collonges-les-premieres/index.html": {
+    "commune": "Collonges-et-Premières",
+    "code": "21183",
+    "appartements": 0,
+    "maisons": 4
+  },
+  "prix-immobilier-corcelles-les-monts/index.html": {
+    "commune": "Corcelles-les-Monts",
+    "code": "21192",
+    "appartements": 0,
+    "maisons": 5
+  },
+  "prix-immobilier-corgoloin/index.html": {
+    "commune": "Corgoloin",
+    "code": "21194",
+    "appartements": 0,
+    "maisons": 4
+  },
+  "prix-immobilier-couchey/index.html": {
+    "commune": "Couchey",
+    "code": "21200",
+    "appartements": 0,
+    "maisons": 1
+  },
+  "prix-immobilier-couternon/index.html": {
+    "commune": "Couternon",
+    "code": "21209",
+    "appartements": 0,
+    "maisons": 6
+  },
+  "prix-immobilier-daix/index.html": {
+    "commune": "Daix",
+    "code": "21223",
+    "appartements": 0,
+    "maisons": 5
+  },
+  "prix-immobilier-esbarres/index.html": {
+    "commune": "Esbarres",
+    "code": "21249",
+    "appartements": 0,
+    "maisons": 5
+  },
+  "prix-immobilier-fenay/index.html": {
+    "commune": "Fénay",
+    "code": "21263",
+    "appartements": 1,
+    "maisons": 10
+  },
+  "prix-immobilier-fleurey-sur-ouche/index.html": {
+    "commune": "Fleurey-sur-Ouche",
+    "code": "21273",
+    "appartements": 2,
+    "maisons": 3
+  },
+  "prix-immobilier-fontaine-francaise/index.html": {
+    "commune": "Fontaine-Française",
+    "code": "21277",
+    "appartements": 0,
+    "maisons": 7
+  },
+  "prix-immobilier-fontaine-les-dijon/index.html": {
+    "commune": "Fontaine-lès-Dijon",
+    "code": "21278",
+    "appartements": 41,
+    "maisons": 23
+  },
+  "prix-immobilier-genlis/index.html": {
+    "commune": "Genlis",
+    "code": "21292",
+    "appartements": 12,
+    "maisons": 22
+  },
+  "prix-immobilier-gevrey-chambertin/index.html": {
+    "commune": "Gevrey-Chambertin",
+    "code": "21295",
+    "appartements": 7,
+    "maisons": 13
+  },
+  "prix-immobilier-is-sur-tille/index.html": {
+    "commune": "Is-sur-Tille",
+    "code": "21317",
+    "appartements": 4,
+    "maisons": 15
+  },
+  "prix-immobilier-labergement-les-seurre/index.html": {
+    "commune": "Labergement-lès-Seurre",
+    "code": "21332",
+    "appartements": 0,
+    "maisons": 4
+  },
+  "prix-immobilier-ladoix-serrigny/index.html": {
+    "commune": "Ladoix-Serrigny",
+    "code": "21606",
+    "appartements": 0,
+    "maisons": 6
+  },
+  "prix-immobilier-lamarche-sur-saone/index.html": {
+    "commune": "Lamarche-sur-Saône",
+    "code": "21337",
+    "appartements": 0,
+    "maisons": 9
+  },
+  "prix-immobilier-longchamp/index.html": {
+    "commune": "Longchamp",
+    "code": "21351",
+    "appartements": 0,
+    "maisons": 7
+  },
+  "prix-immobilier-longeault-pluvault/index.html": {
+    "commune": "Longeault-Pluvault",
+    "code": "21352",
+    "appartements": 0,
+    "maisons": 6
+  },
+  "prix-immobilier-longecourt-en-plaine/index.html": {
+    "commune": "Longecourt-en-Plaine",
+    "code": "21353",
+    "appartements": 0,
+    "maisons": 5
+  },
+  "prix-immobilier-longvic/index.html": {
+    "commune": "Longvic",
+    "code": "21355",
+    "appartements": 23,
+    "maisons": 17
+  },
+  "prix-immobilier-losne/index.html": {
+    "commune": "Losne",
+    "code": "21356",
+    "appartements": 1,
+    "maisons": 4
+  },
+  "prix-immobilier-magny-sur-tille/index.html": {
+    "commune": "Magny-sur-Tille",
+    "code": "21370",
+    "appartements": 0,
+    "maisons": 2
+  },
+  "prix-immobilier-marcilly-sur-tille/index.html": {
+    "commune": "Marcilly-sur-Tille",
+    "code": "21383",
+    "appartements": 2,
+    "maisons": 8
+  },
+  "prix-immobilier-marsannay-la-cote/index.html": {
+    "commune": "Marsannay-la-Côte",
+    "code": "21390",
+    "appartements": 1,
+    "maisons": 36
+  },
+  "prix-immobilier-messigny-et-vantoux/index.html": {
+    "commune": "Messigny-et-Vantoux",
+    "code": "21408",
+    "appartements": 0,
+    "maisons": 9
+  },
+  "prix-immobilier-meursault/index.html": {
+    "commune": "Meursault",
+    "code": "21412",
+    "appartements": 0,
+    "maisons": 9
+  },
+  "prix-immobilier-mirebeau-sur-beze/index.html": {
+    "commune": "Mirebeau-sur-Bèze",
+    "code": "21416",
+    "appartements": 0,
+    "maisons": 4
+  },
+  "prix-immobilier-montbard/index.html": {
+    "commune": "Montbard",
+    "code": "21425",
+    "appartements": 10,
+    "maisons": 27
+  },
+  "prix-immobilier-neuilly-crimolois/index.html": {
+    "commune": "Neuilly-Crimolois",
+    "code": "21452",
+    "appartements": 4,
+    "maisons": 15
+  },
+  "prix-immobilier-nolay/index.html": {
+    "commune": "Nolay",
+    "code": "21461",
+    "appartements": 0,
+    "maisons": 9
+  },
+  "prix-immobilier-nuits-saint-georges/index.html": {
+    "commune": "Nuits-Saint-Georges",
+    "code": "21464",
+    "appartements": 16,
+    "maisons": 17
+  },
+  "prix-immobilier-perrigny-les-dijon/index.html": {
+    "commune": "Perrigny-lès-Dijon",
+    "code": "21481",
+    "appartements": 8,
+    "maisons": 7
+  },
+  "prix-immobilier-perrigny-sur-l-ognon/index.html": {
+    "commune": "Perrigny-sur-l'Ognon",
+    "code": "21482",
+    "appartements": 0,
+    "maisons": 6
+  },
+  "prix-immobilier-plombieres-les-dijon/index.html": {
+    "commune": "Plombières-lès-Dijon",
+    "code": "21485",
+    "appartements": 6,
+    "maisons": 9
+  },
+  "prix-immobilier-pontailler-sur-saone/index.html": {
+    "commune": "Pontailler-sur-Saône",
+    "code": "21496",
+    "appartements": 1,
+    "maisons": 12
+  },
+  "prix-immobilier-pouilly-en-auxois/index.html": {
+    "commune": "Pouilly-en-Auxois",
+    "code": "21501",
+    "appartements": 0,
+    "maisons": 9
+  },
+  "prix-immobilier-quetigny/index.html": {
+    "commune": "Quetigny",
+    "code": "21515",
+    "appartements": 21,
+    "maisons": 15
+  },
+  "prix-immobilier-remilly-sur-tille/index.html": {
+    "commune": "Remilly-sur-Tille",
+    "code": "21521",
+    "appartements": 0,
+    "maisons": 4
+  },
+  "prix-immobilier-ruffey-les-echirey/index.html": {
+    "commune": "Ruffey-lès-Echirey",
+    "code": "21535",
+    "appartements": 1,
+    "maisons": 4
+  },
+  "prix-immobilier-saint-apollinaire/index.html": {
+    "commune": "Saint-Apollinaire",
+    "code": "21540",
+    "appartements": 23,
+    "maisons": 22
+  },
+  "prix-immobilier-saint-jean-de-losne/index.html": {
+    "commune": "Saint-Jean-de-Losne",
+    "code": "21554",
+    "appartements": 5,
+    "maisons": 3
+  },
+  "prix-immobilier-saint-julien/index.html": {
+    "commune": "Saint-Julien",
+    "code": "21555",
+    "appartements": 2,
+    "maisons": 5
+  },
+  "prix-immobilier-saint-usage/index.html": {
+    "commune": "Saint-Usage",
+    "code": "21577",
+    "appartements": 0,
+    "maisons": 7
+  },
+  "prix-immobilier-sainte-marie-la-blanche/index.html": {
+    "commune": "Sainte-Marie-la-Blanche",
+    "code": "21558",
+    "appartements": 2,
+    "maisons": 3
+  },
+  "prix-immobilier-saulieu/index.html": {
+    "commune": "Saulieu",
+    "code": "21584",
+    "appartements": 0,
+    "maisons": 8
+  },
+  "prix-immobilier-savigny-le-sec/index.html": {
+    "commune": "Savigny-le-Sec",
+    "code": "21591",
+    "appartements": 0,
+    "maisons": 7
+  },
+  "prix-immobilier-savigny-les-beaune/index.html": {
+    "commune": "Savigny-lès-Beaune",
+    "code": "21590",
+    "appartements": 0,
+    "maisons": 7
+  },
+  "prix-immobilier-selongey/index.html": {
+    "commune": "Selongey",
+    "code": "21599",
+    "appartements": 1,
+    "maisons": 11
+  },
+  "prix-immobilier-semur-en-auxois/index.html": {
+    "commune": "Semur-en-Auxois",
+    "code": "21603",
+    "appartements": 2,
+    "maisons": 10
+  },
+  "prix-immobilier-sennecey-les-dijon/index.html": {
+    "commune": "Sennecey-lès-Dijon",
+    "code": "21605",
+    "appartements": 0,
+    "maisons": 11
+  },
+  "prix-immobilier-seurre/index.html": {
+    "commune": "Seurre",
+    "code": "21607",
+    "appartements": 2,
+    "maisons": 12
+  },
+  "prix-immobilier-talant/index.html": {
+    "commune": "Talant",
+    "code": "21617",
+    "appartements": 39,
+    "maisons": 23
+  },
+  "prix-immobilier-tart/index.html": {
+    "commune": "Tart",
+    "code": "21623",
+    "appartements": 0,
+    "maisons": 3
+  },
+  "prix-immobilier-thorey-en-plaine/index.html": {
+    "commune": "Thorey-en-Plaine",
+    "code": "21632",
+    "appartements": 0,
+    "maisons": 4
+  },
+  "prix-immobilier-til-chatel/index.html": {
+    "commune": "Til-Châtel",
+    "code": "21638",
+    "appartements": 0,
+    "maisons": 5
+  },
+  "prix-immobilier-varois-et-chaignot/index.html": {
+    "commune": "Varois-et-Chaignot",
+    "code": "21657",
+    "appartements": 1,
+    "maisons": 12
+  },
+  "prix-immobilier-velars-sur-ouche/index.html": {
+    "commune": "Velars-sur-Ouche",
+    "code": "21661",
+    "appartements": 2,
+    "maisons": 5
+  },
+  "prix-immobilier-venarey-les-laumes/index.html": {
+    "commune": "Venarey-les-Laumes",
+    "code": "21663",
+    "appartements": 1,
+    "maisons": 8
+  },
+  "prix-immobilier-villers-les-pots/index.html": {
+    "commune": "Villers-les-Pots",
+    "code": "21699",
+    "appartements": 0,
+    "maisons": 6
+  },
+  "prix-immobilier-vitteaux/index.html": {
+    "commune": "Vitteaux",
+    "code": "21710",
+    "appartements": 0,
+    "maisons": 6
+  }
+}

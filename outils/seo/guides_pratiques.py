@@ -13,7 +13,22 @@ SP = 'https://www.service-public.gouv.fr/particuliers/vosdroits/'
 DROIT = ('https://cdad-cotedor.justice.fr/les-points-justice/', 'Trouver un point-justice en Côte-d’Or')
 PRIX = ('/prix-immobilier-dijon/#ventes-semestre', 'Consulter les ventes à Dijon')
 ESTIM = ('/estimation-immobiliere-dijon/', 'Estimer un logement à Dijon')
+ANIL = 'https://www.anil.org/outil-mise-en-location-simulation-investissement-immobilier-rendement/'
+DVF = 'https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees'
 GUIDES = {
+'investir-a-dijon': (
+    'Investir à Dijon | Rendement locatif par quartier',
+    'Comparez les prix de vente des appartements dans neuf quartiers de Dijon et simulez le rendement brut avec votre loyer et vos frais.',
+    'Investir à Dijon',
+    'Au premier semestre 2026, le prix médian d’un appartement vendu à Dijon atteint <strong>130 000 €</strong> sur 1 151 ventes retenues dans les <a href="'+DVF+'">données DVF</a>. Pour calculer un rendement brut, il manque une information que les actes de vente ne donnent pas : le loyer hors charges.',
+    'Quel loyer retenir ?',
+    'Pour un logement occupé, relevez le loyer hors charges sur le bail à jour et la dernière quittance. Pour un logement vide, comparez des appartements de même surface, dans le même secteur et avec le même équipement.',
+    [
+        ('choix','Comparer deux appartements', 'À Montchapet et dans le secteur Maladière, Drapeau et Clemenceau, la surface médiane des deux-pièces vendus de janvier à juin 2026 est identique : 45,5 m². Le prix médian atteint 130 650 € pour les 62 ventes de Montchapet et 122 500 € pour les 30 ventes du second secteur. Le montant des travaux peut changer la comparaison.',1),
+        ('calcul','Du loyer au rendement brut', 'Multipliez le loyer mensuel hors charges par douze. Divisez ce total par le coût du projet, puis multipliez par cent. Le coût inclut le prix, les frais d’acquisition et les travaux que vous indiquez. Ne comptez chaque dépense qu’une fois.',0),
+        ('charges','Ce que le taux brut laisse de côté', 'Le calcul suppose douze mois loués. Il ne déduit ni la taxe foncière, ni les frais de gestion, ni les charges non récupérables, les intérêts ou la fiscalité. Vérifiez le dernier décompte de copropriété et les travaux votés avant de comparer deux projets.',0)
+    ],
+    [(ANIL,'Approfondir la simulation avec l’ANIL'),(DVF,'Consulter les données de vente de la DGFiP')], [('/estimation-loyer-dijon/','Estimer un loyer'),('/frais-acquisition-dijon/','Calculer les frais d’acquisition'),PRIX,ESTIM]),
 'frais-acquisition-dijon': (
     'Frais d’acquisition à Dijon | Simuler son budget',
     'Comment estimer les frais d’un achat en Côte-d’Or ? Choix du département, nature du bien et dépenses à ajouter au prix de vente.',
@@ -92,6 +107,12 @@ def pages(root):
         ld=json.dumps(g,ensure_ascii=False).replace('</','<\\/')
         s=base.LD.sub(lambda m:'<script type="application/ld+json">'+ld+'</script>',s,count=1)
         body=''.join(base.partie(k,t,'<p>'+p+'</p>'+a(*sources[i])) for k,t,p,i in sections)
+        if slug=='investir-a-dijon':
+            if __package__:
+                from .investissement import simulateur
+            else:
+                from investissement import simulateur
+            body=simulateur()+body
         if len(sources)>2:
             body+=base.partie('dijon','Où poser vos questions à Dijon ?',a(*DROIT))
         nav=''.join(a(*l) for l in liens)

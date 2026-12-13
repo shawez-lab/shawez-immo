@@ -236,6 +236,7 @@ def traiter(s, chemin):
     s=medias_site.appliquer(s,chemin)
     if 'class="lede"' in s or 'class="sq-repere"' in s:
         s=contenu_local.applicable(s,chemin)
+        s=contenu_local.semestre_local(s,chemin)
     s=entites.appliquer(s,chemin)
     if chemin.endswith('index.html'):
         s=fraicheur.appliquer_page(s,'/'+chemin[:-10],medias_site.ROOT)
@@ -267,6 +268,14 @@ def traiter(s, chemin):
                 '<a class="link" style="line-height:44px" href="/viager-dijon/">Viager</a>'
                 '<a class="link" style="line-height:44px" href="/vente-divorce-dijon/">Vente et divorce</a></nav>')
         s=s.replace('</main>',bloc+'</main>',1)
+    if (chemin in ('acheter-a-dijon/index.html','estimation-loyer-dijon/index.html','prix-immobilier-dijon/index.html',
+                   'location-etudiante-dijon/index.html','location-meublee-dijon/index.html')
+            or chemin.startswith('estimation-immobiliere-dijon/') and chemin.count('/')==2):
+        if 'href="/investir-a-dijon/"' not in s:
+            lien=('<nav class="shell" aria-label="Investissement locatif" style="padding-block:20px 36px">'
+                  '<a class="link" style="line-height:2" href="/investir-a-dijon/">'
+                  'Investir à Dijon · Simuler un rendement par quartier</a></nav>')
+            s=s.replace('</main>',lien+'</main>',1)
     s=presentation(s,chemin)
     s=film_article(s,chemin)
     s=film_annonce(s,chemin)
@@ -284,6 +293,8 @@ def traiter(s, chemin):
 def finaliser(root):
     root=Path(root)
     if not (root/'sitemap.xml').exists():return
+    from .prestige import construire as lier_prestige
+    lier_prestige(root)
     medias_site.plan_images(root)
     flux=root/'conseils/feed.xml'
     if flux.is_file():

@@ -108,3 +108,29 @@ def applicable(s,chemin):
     m=re.fullmatch(r'estimation-immobiliere-dijon/([^/]+)/index.html',chemin)
     if m and m[1] in SECTEURS:return _quartier(s,m[1])
     return s
+
+# Livraison DGFiP / Etalab du 20 octobre 2026. Totaux communaux uniquement.
+SEMESTRE=json.loads((BASE/'volumes-2026-s1.json').read_text(encoding='utf-8'))
+
+def semestre_local(s,chemin):
+    d=SEMESTRE.get(chemin)
+    if not d or 'id="ventes-semestre"' in s:
+        return s
+    na,nm=d['appartements'],d['maisons']
+    if max(na,nm)>=30:
+        raise ValueError('Tableau semestriel manquant '+chemin)
+    def chiffre(n,nom):
+        return str(n)+' '+nom+('s' if n>1 else '')
+    v=[chiffre(n,nom) for n,nom in [(na,'appartement'),(nm,'maison')] if n]
+    lieu=html.escape(d['commune'])
+    message=(f'<p class="lede" id="ventes-semestre"><strong>De janvier à juin 2026.</strong> '
+             f'À {lieu}, les actes retenus dans la base {SOURCE} portent sur {" et ".join(v)}. '
+             'En dessous de 30 ventes par type de logement sur six mois, la médiane serait trop sensible aux particularités des biens. '
+             'Les prix affichés ici portent donc sur 2023 à 2025.</p>')
+    if na+nm==1:
+        message=message.replace('les actes retenus dans la base '+SOURCE+' portent sur 1 ', 'le seul acte retenu dans la base '+SOURCE+' porte sur '+('une ' if nm else 'un '))
+    motif=r'(<p class="lede"[^>]*>.*?</p>)'
+    cible,n=re.subn(motif,lambda m:m[1]+message,s,count=1,flags=re.S)
+    if n!=1:
+        raise ValueError('Introduction absente '+chemin)
+    return cible
