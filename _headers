@@ -14,7 +14,11 @@
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 /favicon.ico
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=3600, must-revalidate
+/favicon.png
+  Cache-Control: public, max-age=3600, must-revalidate
+/site.webmanifest
+  Cache-Control: public, max-age=3600, must-revalidate
 /estimation-en-ligne/*
   ! Content-Security-Policy
   ! Permissions-Policy

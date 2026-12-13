@@ -226,6 +226,12 @@ def construire(root,biens_seuls=False):
         return f.read_text(encoding='utf-8') if f.exists() else ''
     def write(path,s,new=False):
         old=read(path)
+        if new:
+            if __package__:
+                from .icones import appliquer as icones_site
+            else:
+                from icones import appliquer as icones_site
+            s=icones_site(s)
         # Preserve the versioned assistant injected by build.py --chat-only.
         if new:
             chat=re.search(r'<script src="/assets/chat/chat\.js(?:\?v=[0-9a-f]{12})?" defer></script>',old)

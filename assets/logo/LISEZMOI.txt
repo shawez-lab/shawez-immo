@@ -1,29 +1,15 @@
-LOGO SHAWEZ ALI IMMOBILIER
-Refait en vectoriel le 6 novembre 2026, à partir des fichiers du site.
+SHAWEZ ALI · IMMOBILIER EN BOURGOGNE
+Identité du 13 décembre 2026
 
-QUOI PRENDRE, SELON L'USAGE
+Utiliser la porte inspirée des arcades de Beaune.
+Logo sur fond clair    https://shawez-immo.com/assets/maison/shawez-encre.svg
+Logo sur fond sombre   https://shawez-immo.com/assets/maison/shawez-ivoire.svg
+Icône seule            https://shawez-immo.com/assets/maison/icone.svg
+Grand format carré     https://shawez-immo.com/assets/icon-512.png
+Aperçu de partage      https://shawez-immo.com/assets/maison/shawez-bourgogne.jpg
 
-  Imprimeur, enseigne, kakémono, flocage      ->  PDF/  (vectoriel, s'agrandit sans limite)
-  Site, Canva, PowerPoint, Word, mail          ->  SVG/  (vectoriel aussi, net partout)
-  Réseaux sociaux, photo de profil, montage    ->  PNG/  (3000 px de large, fond transparent)
-
-LES QUATRE VERSIONS
-
-  vertical                   le logo complet, monogramme au-dessus du nom. Le principal.
-  horizontal                 monogramme à gauche, nom à droite, avec IMMOBILIER.
-                             Pour un bandeau, un en-tête de document, une signature de mail.
-  horizontal-sans-baseline   le même, sans IMMOBILIER. Quand la place manque en hauteur.
-  monogramme                 le SA seul. Photo de profil, tampon, filigrane, favicon.
-
-LES TROIS TEINTES
-
-  encre    #14140F   sur fond clair. C'est la version par défaut.
-  ivoire   #F7F4EF   sur fond sombre. Légèrement chaud, pas un blanc d'écran.
-  blanc    #FFFFFF   sur photo ou fond coloré, quand il faut du contraste pur.
-
-Les PNG ont un fond transparent : le logo blanc n'apparaît pas sur une page blanche,
-c'est normal, posez-le sur une image ou un aplat sombre.
-
-Le fichier d'origine était en 1030 px de large, ce qui ne suffisait pas pour l'impression.
-Le tracé a été refait à partir de ce fichier, sans rien redessiner : les contours sont
-maintenant des courbes, donc utilisables en grand format.
+Le bordeaux #641E32, la nuit #30151E, le papier #FAF7F1 et l’encre #251E1A sont les couleurs du site.
+Newsreader pour les titres et Manrope pour le texte. Préserver les proportions des fichiers d’origine.
+Le portrait reste la signature des profils personnels. La porte sert aux petits formats et aux bandeaux.
+Les anciens dossiers PDF, SVG et PNG du 6 novembre sont conservés pour les liens historiques.
+L’identité de GRAVELIN IMMO demeure celle de l’agence.

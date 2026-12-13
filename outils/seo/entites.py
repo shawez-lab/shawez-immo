@@ -110,7 +110,7 @@ def appliquer(s, chemin):
                 # La chaîne et la page de l'agence gardent leur propre entité.
                 if chemin in ('index.html', PROFIL[1:] + 'index.html'):
                     modele['sameAs'].extend([
-                        'https://facebook.com/122139900939220041',
+                        'https://www.facebook.com/Shawez.ali.immobilier',
                         'https://www.threads.com/@shawez_immo',
                         'https://bsky.app/profile/shawez.bsky.social',
                         'https://fr.pinterest.com/shawez0180/',

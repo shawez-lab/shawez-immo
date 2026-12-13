@@ -351,7 +351,8 @@ def traiter(s, chemin):
             return m[1]+hashlib.sha256(fichier.read_bytes()).hexdigest()[:12]
         s=_SOURCES.sub(actualiser,s)
     from .optimisation import appliquer as optimiser
-    return optimiser(s, chemin)
+    from .icones import appliquer as icones_site
+    return optimiser(icones_site(s), chemin)
 
 def finaliser(root):
     root=Path(root)
