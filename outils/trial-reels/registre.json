@@ -13856,7 +13856,15 @@
    "legende": "Un studio inspiration Marrakech à 129 000 €, rénové par architecte, avec baignoire balnéo et rétroprojecteur intégré. Tu",
    "media": "https://47feab5d.shawez-immo.pages.dev/trial/2026-11-29/styles/studio-marrakech-meilleur.mp4",
    "statut": "publie",
-   "instagram": false
+   "instagram": false,
+   "diffusions": {
+    "linkedin": {
+     "uuid": "1609828394552541389",
+     "url": "",
+     "date": "2026-12-13",
+     "heure": "13:10"
+    }
+   }
   },
   {
    "id": "TR-2911-studio-marrakech-duel",
@@ -14359,6 +14367,12 @@
      "url": "https://linkedin.com/feed/update/urn:li:ugcPost:7537489157435285504",
      "date": "2026-12-12",
      "heure": "13:10"
+    },
+    "threads": {
+     "uuid": "-9002224151726044461",
+     "url": "",
+     "date": "2026-12-13",
+     "heure": "12:20"
     }
    },
    "reseaux": {
@@ -16411,7 +16425,15 @@
     "instagram": "en_cours"
    },
    "vues_total": 3,
-   "verdict": "en_cours"
+   "verdict": "en_cours",
+   "diffusions": {
+    "bluesky": {
+     "uuid": "-2433790257824249313",
+     "url": "",
+     "date": "2026-12-13",
+     "heure": "17:40"
+    }
+   }
   },
   {
    "id": "TR-0712-studio-bali-fort-soir",
@@ -16875,7 +16897,15 @@
    "instagram": true,
    "uuid": "-3052674736430955578",
    "publication_instagram": "2026-12-16T12:30",
-   "note": "Fabriqué le 11/12 19h35 : vidéo entière (30 s), consigne du Chef d'orchestre (chateau-visite originale après les forts). Programmé le 16/12 12h30 et non le 15/12 pour ne pas sortir deux fois le château le même jour. Studio-bali et loft-sauna laissés de côté (file encore chargée, consigne). Musique Miami In Madrid (Fellow Travelers), 165 s. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire). Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier."
+   "note": "Fabriqué le 11/12 19h35 : vidéo entière (30 s), consigne du Chef d'orchestre (chateau-visite originale après les forts). Programmé le 16/12 12h30 et non le 15/12 pour ne pas sortir deux fois le château le même jour. Studio-bali et loft-sauna laissés de côté (file encore chargée, consigne). Musique Miami In Madrid (Fellow Travelers), 165 s. Beaune et Chevigny refusés par styles.py (source trop compressée, fichier du Mac nécessaire). Adresse non joignable depuis ce passage (proxy) : mise en ligne vérifiée par le déploiement Cloudflare réussi et par Metricool qui a récupéré le fichier.",
+   "diffusions": {
+    "pinterest": {
+     "uuid": "-2115299623475394413",
+     "url": "",
+     "date": "2026-12-13",
+     "heure": "18:20"
+    }
+   }
   }
  ]
 }
