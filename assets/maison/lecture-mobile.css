@@ -1,0 +1,17 @@
+/* Couleurs fixes sur les fonds fixes. Les variables de l'en-tête dépendent de la largeur. */
+body.dq footer.dq-footer { background:#30151e; color:#fff5e7 }
+body.dq footer.dq-footer :is(a,p,nav) { color:inherit }
+body .acq-est .acq-est-title { color:#34151f }
+body .article h2#biens { background:transparent; color:#251e1a; padding-top:0 }
+body main :is(.article table, .acc-equipe):focus-visible {
+  outline:3px solid #6b2035; outline-offset:3px;
+  scroll-margin-block:100px;
+}
+body main .article table[tabindex="0"] { scrollbar-color:#865866 #ece4d9 }
+@media (max-width:760px) {
+  #r-prix .article table td[colspan] { white-space:normal; text-align:left; line-height:1.55 }
+  #r-prix .article table thead th { line-height:1.45 }
+  #r-prix .article table :is(th,td):first-child { text-align:left }
+  #r-prix .article table td:first-child { white-space:normal; hyphens:auto }
+  body main .acc-equipe:focus-visible { outline-offset:-4px }
+}

@@ -93,8 +93,13 @@ def appliquer(s, chemin):
     s = parcours_local.appliquer(s,chemin)
     s = concordance.appliquer(s,chemin)
     if chemin.startswith('prix-immobilier-'):
+        if __package__:
+            from .seo.dates_prix import appliquer as dater_prix
+        else:
+            from seo.dates_prix import appliquer as dater_prix
         s = villages.appliquer(s,chemin)
         s = semestre.appliquer(s,chemin)
+        s = dater_prix(s, chemin)
         if 'class="sa-semestre"' in s:
             styles.append('semestre')
         if 'class="sa-village"' in s:
@@ -152,6 +157,14 @@ def appliquer(s, chemin):
         js.append('visites')
     if any(x in s for x in ('class="route sa-cinema"', 'class="sa-index"', 'class="sa-reperes"')):
         styles.append('cinema')
+    if chemin == 'index.html':
+        s = s.replace('<div class="acc-equipe">', '<div class="acc-equipe" role="group" aria-label="Les étapes du tournage">')
+    tableaux = '<table' in s and chemin.startswith(('prix-immobilier-', 'conseils-vendeurs/'))
+    if tableaux or chemin == 'index.html':
+        js.append('lecture-mobile')
+    if (tableaux or chemin in ('index.html','vendre-bien-immobilier-dijon/index.html','vendre-commerce-dijon/index.html')
+            or 'class="dq-shell dq-footer"' in s or '<h2 id="biens">' in s):
+        styles.append('lecture-mobile')
     bloc=['<!-- maison-bourgogne -->','<link rel="icon" type="image/svg+xml" href="'+_BASE+'icone.svg">']
     for police in ('newsreader','manrope'):
         bloc.append(f'<link rel="preload" href="{_BASE}{police}.woff2" as="font" type="font/woff2" crossorigin>')
