@@ -1,0 +1,782 @@
+{
+  "/conseils-vendeurs/achat-logement-deja-loue-touristes-droits-reprise/": {
+    "titre": "Acheter un meublé de tourisme déjà réservé à Beaune",
+    "debut": "Avant d’acheter un logement proposé à la nuitée, vérifiez quels espaces sont inclus dans la vente. Demandez aussi le détail des autorisations obtenues et le sort des réservations en cours.",
+    "avant": "Logement déjà loué aux touristes : que reprend-on ?",
+    "ancien_debut": "Une annonce touristique existante ne suffit pas : distinguer le logement acheté, les autorisations, les réservations et votre propre projet.",
+    "h1": "Logement déjà loué aux touristes : que reprend-on ?",
+    "carte": "Logement déjà loué aux touristes : que reprend-on ?"
+  },
+  "/conseils-vendeurs/acheter-beaune-visite-hors-saison-usages/": {
+    "titre": "Acheter à Beaune : organiser une visite hors saison",
+    "debut": "À Beaune, refaites le trajet jusqu’au logement un jour de marché puis un jour ordinaire. Comparez les possibilités de stationnement et revenez dans les pièces à une autre saison.",
+    "avant": "Acheter à Beaune : organiser une visite hors saison",
+    "ancien_debut": "Après une découverte estivale, testez votre futur quotidien à Beaune : jour de marché, trajet ordinaire et logement à une autre période.",
+    "h1": "Acheter à Beaune : organiser une visite hors saison",
+    "carte": "Acheter à Beaune : organiser une visite hors saison"
+  },
+  "/conseils-vendeurs/acheter-dijon-decider-famille-etats-unis/": {
+    "titre": "Acheter à Dijon : décider en famille depuis les États-Unis",
+    "debut": "Pour choisir un logement à Dijon depuis les États-Unis, consignez séparément les faits vérifiés, les préférences de chacun et les décisions prises en famille.",
+    "avant": "Acheter à Dijon : décider en famille depuis les États-Unis",
+    "ancien_debut": "Un document commun pour séparer les faits, les préférences et les décisions lorsque les futurs acheteurs vivent aux États-Unis.",
+    "h1": "Acheter à Dijon : décider en famille depuis les États-Unis",
+    "carte": "Acheter à Dijon : décider en famille depuis les États-Unis"
+  },
+  "/conseils-vendeurs/acheter-en-bourgogne-depuis-la-belgique/": {
+    "titre": "Acheter en Bourgogne quand on vit en Belgique",
+    "debut": "Pour une maison près de Beaune, évaluez le trajet depuis votre domicile en Belgique et ajoutez au prix les frais d’acquisition et les impôts à prévoir en France.",
+    "avant": "Acheter en Bourgogne quand on vit en Belgique",
+    "ancien_debut": "Une maison de pierre près de Beaune, à une journée de route de Bruxelles : beaucoup de Belges en rêvent, et beaucoup le font.",
+    "h1": "Acheter en Bourgogne quand on vit en Belgique.",
+    "desc": "Acheter une maison en Bourgogne depuis la Belgique. Préparer le budget, les déplacements et les échanges avec le notaire.",
+    "ancienne_desc": "Les Belges sont les premiers acheteurs étrangers en France. Notaire, rétractation, impôts, distances : le guide pour acheter en Bourgogne.",
+    "carte": "Acheter en Bourgogne depuis la Belgique",
+    "paragraphes": {
+      "9fc693756c16df6ae05e9164aee56d5564868b1c1997bf3e6cca2f839de58363": "Depuis la Belgique, commencez par une visite vidéo des biens retenus. Pour les visites sur place, calculez le temps de trajet entre les communes et vérifiez les horaires de retour."
+    }
+  },
+  "/conseils-vendeurs/acheter-en-bourgogne-depuis-la-suisse/": {
+    "titre": "Acheter en Bourgogne quand on vit en Suisse",
+    "debut": "Si vos revenus sont en francs suisses, calculez le budget d’achat en euros. Comparez aussi les trajets depuis Genève ou Lausanne vers les communes de Bourgogne que vous envisagez.",
+    "avant": "Acheter en Bourgogne quand on vit en Suisse",
+    "ancien_debut": "De Genève ou de Lausanne, la Bourgogne est à quelques heures. Pour une résidence secondaire ou un projet de vie, voici l'essentiel.",
+    "h1": "Acheter en Bourgogne quand on vit en Suisse.",
+    "carte": "Acheter en Bourgogne depuis la Suisse",
+    "paragraphes": {
+      "cc956bdb0c38839300d4767cc0fe60d8604942402079cc017a56dccf74de736b": "Depuis la Suisse, demandez à voir les accès et les pièces en vidéo avant de fixer un déplacement. Regroupez les visites compatibles avec vos trajets."
+    }
+  },
+  "/conseils-vendeurs/acheter-maison-poele-dossier-equipement/": {
+    "titre": "Acheter une maison avec un poêle en Bourgogne",
+    "debut": "Pour le poêle visible sur les photos d’une maison en Bourgogne, demandez si l’appareil est inclus dans la vente. Vérifiez ensuite les documents d’installation et d’entretien.",
+    "avant": "Acheter une maison avec un poêle : quel dossier ?",
+    "ancien_debut": "Avant l’achat d’une maison en Bourgogne, distinguez le poêle photographié, son installation documentée et le chauffage adapté à votre usage.",
+    "h1": "Acheter une maison avec un poêle : quel dossier ?",
+    "carte": "Acheter une maison avec un poêle : quel dossier ?"
+  },
+  "/conseils-vendeurs/acheter-murs-commerciaux-dijon/": {
+    "titre": "Acheter des murs commerciaux à Dijon et les financer",
+    "debut": "Pour un local loué à Dijon, comparez le loyer prévu au bail aux sommes encaissées. Déduisez ensuite les charges et les travaux qui restent au propriétaire pour évaluer le rendement.",
+    "avant": "Murs commerciaux à Dijon, financement et points à vérifier",
+    "ancien_debut": "Un local commercial loué peut rapporter plus qu'un appartement, mais il ne se finance pas et ne se juge pas de la même façon. L'essentiel avant d'acheter.",
+    "h1": "Acheter des murs commerciaux à Dijon : financement et pièges.",
+    "carte": "Acheter des murs commerciaux à Dijon : financement et pièges"
+  },
+  "/conseils-vendeurs/acheter-societe-americaine-pouvoirs-signature/": {
+    "titre": "Achat en Côte-d’Or par une société américaine, qui signe ?",
+    "debut": "Avant l’offre sur une maison en Côte-d’Or, identifiez la société américaine qui achète et la personne habilitée à signer. Réunissez les documents qui établissent ses pouvoirs.",
+    "avant": "Acheter via une société américaine : qui signe quoi ?",
+    "ancien_debut": "Identifier la société, ses pouvoirs et ses documents avant une offre sur une maison bourguignonne, sans assimiler LLC et SCI.",
+    "h1": "Acheter via une société américaine : qui signe quoi ?",
+    "carte": "Acheter via une société américaine : qui signe quoi ?"
+  },
+  "/conseils-vendeurs/acheteur-americain-traduction-avant-signature/": {
+    "titre": "Achat en Bourgogne depuis les États-Unis, que traduire ?",
+    "debut": "Avant de signer en français, listez les documents à traduire et leur date. Vérifiez que la traduction porte sur la version qui sera présentée à la signature.",
+    "avant": "Acheteur américain : traduire avant de signer en français",
+    "ancien_debut": "Organiser les traductions d’un achat en Bourgogne : documents décisifs, versions, questions au notaire et différence entre résumé et acte.",
+    "h1": "Acheteur américain : faire relire une traduction avant de signer en français",
+    "carte": "Acheteur américain : faire relire une traduction avant de signer en français"
+  },
+  "/conseils-vendeurs/acheteur-belgique-justificatifs-deux-adresses/": {
+    "titre": "Acheter en Bourgogne depuis la Belgique, quelles adresses ?",
+    "debut": "Vos justificatifs belges et les documents d’achat en Bourgogne mentionnent deux adresses différentes ? Indiquez à quel logement et à quelle période correspond chaque pièce.",
+    "avant": "Acheter en France : des justificatifs entre deux adresses",
+    "ancien_debut": "Vous habitez en Belgique et préparez un achat en Bourgogne : expliquer les adresses différentes de vos justificatifs sans modifier les documents.",
+    "h1": "Acheter en France : des justificatifs entre deux adresses",
+    "carte": "Acheter en France : des justificatifs entre deux adresses"
+  },
+  "/conseils-vendeurs/acheteurs-etrangers-chiffres-cles/": {
+    "titre": "Achats immobiliers en France par des étrangers",
+    "debut": "Pour lire les chiffres des achats immobiliers en France, vérifiez l’année et le territoire étudiés. Une statistique fondée sur la nationalité et une autre sur le pays de résidence ne comptent pas les mêmes acheteurs.",
+    "avant": "Acheteurs étrangers en France : les chiffres clés",
+    "ancien_debut": "On entend beaucoup de chiffres sur les acheteurs étrangers. Voici ceux qui ont une source, avec leur date, et ce que j'en retiens comme agent immobilier à Dijon.",
+    "h1": "Acheteurs étrangers en France : les chiffres clés.",
+    "carte": "Acheteurs étrangers : les chiffres clés",
+    "paragraphes": {
+      "fc52f723160bda88ca7a2c71af3d533a1a76ff2df398aee44a841d4e743b0a68": "Pour répondre à une demande de l’étranger, joignez au descriptif le plan du logement et les photos disponibles. Convenez d’une langue pour la visite et les échanges écrits."
+    }
+  },
+  "/conseils-vendeurs/agent-immobilier-qui-parle-anglais-dijon/": {
+    "titre": "Visites immobilières en anglais à Dijon",
+    "debut": "À Dijon, Shawez Ali peut présenter un logement en anglais et répondre aux questions des acquéreurs anglophones pendant la visite.",
+    "avant": "Agent immobilier qui parle anglais à Dijon",
+    "ancien_debut": "Je m'appelle Shawez Ali, agent immobilier à Dijon. Je parle plusieurs langues, et j'en ai fait une partie de mon métier.",
+    "h1": "Un agent immobilier qui parle anglais, et six autres langues.",
+    "desc": "Préparer une visite de logement en anglais à Dijon, examiner le plan, poser les questions au vendeur et retrouver les guides en anglais.",
+    "ancienne_desc": "Anglais, hindi, ourdou, pendjabi, persan, grec, arabe : pourquoi je me spécialise dans la clientèle internationale à Dijon, et ce que ça change.",
+    "paragraphes": {
+      "8f201fdc522a24ab903cf98ff952a2288ac7a152096f84b015dd2f5d695a5098": "Avant la visite, repérez sur le plan le séjour, les chambres et les annexes. Une annonce française peut indiquer un nombre de pièces différent du nombre de chambres.",
+      "99898926369504136169d28d58cfaa8e379ad61288d3a4bfa28fe6c601d7ed45": "En français comme en anglais, commencez par situer les pièces sur le plan. Pour une expression technique, gardez le terme français à côté de son explication afin de le retrouver dans le diagnostic ou le procès-verbal de copropriété.",
+      "23969e05624bb92152e6a8ee1ed4d3835b94612cf778d9e0630e34cc00c034fa": "Indiquez les travaux réalisés et les documents disponibles. En présence de plusieurs devis, précisez lesquels ont été acceptés et quels travaux restent à faire.",
+      "dd4bb650b5cd8dad58e69f906616c7a4cfeb52ab844233d30a9b06b810e6b6ff": "Après la visite, notez les questions de chaque personne dans la langue de son choix. Pour une clause de l’acte, demandez au notaire de préciser sa portée et les modalités de traduction.",
+      "196205dc27dff6ec3974cf910ca2779fae3c09ffcc7a685e28733c3f7befcb1d": "Les guides en anglais accompagnent la préparation d’un achat en Bourgogne. Retrouvez-les dans la rubrique {}."
+    },
+    "faq": {
+      "Je travaille tous les jours en français et en anglais. Je parle aussi couramment le hindi, l'ourdou et le pendjabi, très bien le persan, et bien le grec et l'arabe.": "La visite peut se dérouler en français ou en anglais. Précisez la langue souhaitée au moment de prendre rendez-vous.",
+      "Oui, ligne par ligne, et je vous en rends compte en français.": "La visite permet de relever les points à éclaircir. Pour la portée des clauses du compromis et leur traduction, adressez-vous au notaire.",
+      "Oui : films, visites vidéo en direct, signature électronique et procuration pour l'acte.": "Une visite vidéo en direct permet de découvrir un logement depuis l’étranger et de demander des précisions avant le déplacement."
+    },
+    "inter": {
+      "Mes langues": "Les termes de la visite en anglais",
+      "Pourquoi je me spécialise": "Guides en anglais pour acheter en Bourgogne",
+      "Mes langues, et pourquoi je me spécialise dans la clientèle internationale.": "Préparer une visite de logement en anglais à Dijon, examiner le plan, poser les questions au vendeur et retrouver les guides en anglais."
+    },
+    "carte": "Un agent immobilier qui parle anglais à Dijon"
+  },
+  "/conseils-vendeurs/anciennes-photos-annonce-recuperer-fichiers-droits/": {
+    "titre": "Vente en Bourgogne, peut-on réutiliser les photos ?",
+    "debut": "Pour republier depuis la Belgique les photos d’un bien en Bourgogne, vérifiez les usages déjà autorisés. Précisez au photographe les images, les supports et la durée de diffusion souhaités.",
+    "avant": "Réutiliser des photos immobilières : fichiers et droits",
+    "ancien_debut": "Vous vendez depuis la Belgique un bien en Bourgogne ? Préparez la demande au photographe ou à l’ancienne agence avant de réutiliser leurs images.",
+    "h1": "Anciennes photos d’annonce : récupérer les fichiers et les droits",
+    "carte": "Anciennes photos d’annonce : récupérer les fichiers et les droits"
+  },
+  "/conseils-vendeurs/annonce-francaise-pieces-chambres-dependances/": {
+    "titre": "Maison en Bourgogne, lexique français-néerlandais",
+    "debut": "Pour lire une annonce en français, distinguez le nombre de pièces du nombre de chambres. Vérifiez séparément les dépendances indiquées sur le plan de la maison.",
+    "avant": "Annonce française : pièces, chambres et dépendances",
+    "ancien_debut": "Un lexique français-néerlandais pour comparer les espaces d’une maison en Bourgogne sans transformer une dépendance en chambre.",
+    "h1": "Annonce française : pièces, chambres et dépendances",
+    "carte": "Annonce française : pièces, chambres et dépendances"
+  },
+  "/conseils-vendeurs/appartement-libre-loue-comparer-deux-projets/": {
+    "titre": "Appartement libre ou loué en Bourgogne, que comparer ?",
+    "debut": "Si vous envisagez d’occuper un appartement en Bourgogne, comparez la date de disponibilité d’un bien libre aux conditions du bail d’un logement occupé. Demandez les documents avant de planifier vos déplacements depuis la Belgique.",
+    "avant": "Appartement libre ou loué : comparer deux projets",
+    "ancien_debut": "Depuis la Belgique, comparez un appartement libre et un bien loué en Bourgogne : disponibilité réelle, bail, loyers et documents à examiner.",
+    "h1": "Appartement libre ou loué : comparer deux projets",
+    "carte": "Appartement libre ou loué : comparer deux projets"
+  },
+  "/conseils-vendeurs/assurer-maison-francaise-au-dela-prix/": {
+    "titre": "Assurer une maison en Bourgogne, que couvrent les devis ?",
+    "debut": "Pour comparer deux devis, vérifiez que les mêmes bâtiments et le même mobilier sont déclarés. Relevez les plafonds, les franchises et les exclusions de chaque contrat.",
+    "avant": "Assurer une maison française : lire au-delà du prix",
+    "ancien_debut": "Comparer des assurances pour le même logement : bâtiments déclarés, mobilier, exclusions, plafonds, franchises et date de prise d’effet.",
+    "h1": "Assurer une maison française : lire au-delà du prix",
+    "carte": "Assurer une maison française : lire au-delà du prix"
+  },
+  "/conseils-vendeurs/avant-offre-cadrer-inspection-technique-distance/": {
+    "titre": "Inspection à distance avant un achat en Côte-d’Or",
+    "debut": "Avant de confier l’inspection d’une maison à un professionnel, précisez le défaut à examiner. Faites indiquer par écrit les parties accessibles et les limites de son intervention.",
+    "avant": "Avant l’offre : cadrer une inspection technique à distance",
+    "ancien_debut": "Transformer une inquiétude sur une maison en mission technique précise : accès, compétence, livrable, exclusions et suite à donner au rapport.",
+    "h1": "Avant l’offre : cadrer une inspection technique à distance",
+    "carte": "Avant l’offre : cadrer une inspection technique à distance"
+  },
+  "/conseils-vendeurs/beaune-camp-americain-histoire-maison-vente/": {
+    "titre": "Vendre une maison au Camp Américain à Beaune",
+    "debut": "À Beaune, l’histoire du Camp Américain renseigne sur le quartier. Pour dater une maison ou retracer ses transformations, cherchez les plans et les documents propres au bâtiment.",
+    "avant": "Camp Américain à Beaune : histoire et vente de maison",
+    "ancien_debut": "Au Camp Américain, distinguer mémoire du quartier et histoire de la propriété pour préparer une vente documentée et une vidéo fidèle.",
+    "h1": "Au Camp Américain de Beaune, raconter l’histoire du quartier sans inventer celle de votre maison",
+    "carte": "Au Camp Américain de Beaune, raconter l’histoire du quartier sans inventer celle de votre maison"
+  },
+  "/conseils-vendeurs/beaune-hotel-particulier-histoire-vie-actuelle/": {
+    "titre": "Vendre un hôtel particulier à Beaune",
+    "debut": "Pour présenter un hôtel particulier à Beaune, partez de la cour et situez chaque bâtiment sur un plan. Précisez les espaces occupés et ceux qui seront disponibles à la vente.",
+    "avant": "Beaune : présenter l’histoire d’un hôtel particulier",
+    "ancien_debut": "À Beaune, préparer la vente d’un hôtel particulier en reliant histoire, distribution, occupation et images, sans confondre caractère et possibilités.",
+    "h1": "Beaune : raconter un hôtel particulier sans effacer sa vie actuelle",
+    "carte": "Beaune : raconter un hôtel particulier sans effacer sa vie actuelle"
+  },
+  "/conseils-vendeurs/belgique-achat-plusieurs-maison-vacances-bourgogne/": {
+    "titre": "Acheter à plusieurs une maison de vacances en Bourgogne",
+    "debut": "Avant d’acheter ensemble depuis la Belgique, fixez les règles de partage des vacances et des dépenses. Discutez aussi de ce qui se passerait si un acheteur souhaitait se retirer.",
+    "avant": "Acheter à plusieurs : organiser la maison de vacances",
+    "ancien_debut": "À plusieurs depuis la Belgique, discuter de l’usage, des dépenses et d’une éventuelle sortie avant d’acheter une maison de vacances en Bourgogne.",
+    "h1": "Acheter à plusieurs : organiser la maison de vacances",
+    "carte": "Acheter à plusieurs : organiser la maison de vacances"
+  },
+  "/conseils-vendeurs/belgique-comparer-deux-exercices-charges-copropriete/": {
+    "titre": "Comparer deux années de charges en Bourgogne",
+    "debut": "Pour un appartement en Bourgogne, comparez les deux décomptes de charges poste par poste. Relevez les dépenses exceptionnelles avant de calculer le budget annuel.",
+    "avant": "Acheteur belge : comparer deux années de charges",
+    "ancien_debut": "Deux années de charges ne se comparent pas par leur seul total. Une méthode pour repérer les écarts et préparer vos questions sur un appartement français.",
+    "h1": "Copropriété : comprendre deux années de charges avant d’acheter",
+    "carte": "Copropriété : comprendre deux années de charges avant d’acheter"
+  },
+  "/conseils-vendeurs/bien-france-preparer-rendez-vous-fiscal-americain/": {
+    "titre": "Achat en Bourgogne et fiscalité américaine",
+    "debut": "Pour préparer un rendez-vous fiscal franco-américain, présentez séparément le projet immobilier en Bourgogne, vos revenus, vos comptes et les sociétés concernées.",
+    "avant": "Bien en France et rendez-vous fiscal américain",
+    "ancien_debut": "Maison, revenus, comptes et société : préparer des faits distincts pour une consultation fiscale franco-américaine avant l’achat.",
+    "h1": "Bien en France : préparer votre rendez-vous fiscal américain",
+    "carte": "Bien en France : préparer votre rendez-vous fiscal américain"
+  },
+  "/conseils-vendeurs/bourroches-port-canal-valendons-montagne-sainte-anne-vendre/": {
+    "titre": "Dijon, vendre aux Bourroches, au Canal ou aux Valendons",
+    "debut": "Au Port du Canal à Dijon, montrez la vue depuis le logement. Aux Bourroches ou aux Valendons, suivez le trajet de la rue à la maison pour présenter les accès et le terrain.",
+    "avant": "Vendre aux Bourroches, au Canal ou aux Valendons",
+    "ancien_debut": "Canal, rues des Bourroches, Valendons ou Montagne Sainte-Anne : construire une présentation précise du logement et de ses abords à Dijon.",
+    "h1": "Bourroches, Port du Canal, Valendons : raconter les abords de votre logement",
+    "carte": "Bourroches, Port du Canal, Valendons : raconter les abords de votre logement"
+  },
+  "/conseils-vendeurs/budget-immobilier-dollars-euros-date/": {
+    "titre": "Acheter en Bourgogne avec un budget en dollars",
+    "debut": "Pour comparer deux biens en Bourgogne, chiffrez en euros le prix et les frais de chacun. Convertissez les deux budgets en dollars avec le même taux de change et notez la date du calcul.",
+    "avant": "Dollars et euros : préparer son budget immobilier daté",
+    "ancien_debut": "Construire un budget d’achat en Bourgogne à partir d’un bien précis, en séparant prix, frais documentés, change et réserves disponibles.",
+    "h1": "Dollars et prix en euros : construire un budget daté pour un bien précis",
+    "carte": "Dollars et prix en euros : construire un budget daté pour un bien précis"
+  },
+  "/conseils-vendeurs/bureau-britannique-prises-maison-bourgogne/": {
+    "titre": "Télétravail en Bourgogne avec du matériel britannique",
+    "debut": "Dans votre futur bureau en Bourgogne, repérez les prises et le passage des câbles. Vérifiez la compatibilité des alimentations de chaque appareil apporté du Royaume-Uni.",
+    "avant": "Votre bureau britannique dans une maison en Bourgogne",
+    "ancien_debut": "Avant d’installer votre bureau britannique en Bourgogne, vérifiez appareils, alimentations, prises et emplacement sans improviser de branchements.",
+    "h1": "Votre bureau britannique dans une maison en Bourgogne",
+    "carte": "Votre bureau britannique dans une maison en Bourgogne"
+  },
+  "/conseils-vendeurs/change-livres-euros-protection-fonds/": {
+    "titre": "Achat en Bourgogne, changer des livres en euros",
+    "debut": "Avant de transférer vos livres sterling pour un achat en Bourgogne, identifiez l’entreprise qui recevra les fonds. Vérifiez ses autorisations et demandez comment l’argent sera protégé pendant le transfert.",
+    "avant": "Changer des livres en euros : qui protège les fonds ?",
+    "ancien_debut": "Avant un achat en Bourgogne, identifier le prestataire britannique, ses permissions et la protection des fonds, au-delà du taux de change.",
+    "h1": "Changer des livres en euros : qui protège les fonds ?",
+    "carte": "Changer des livres en euros : qui protège les fonds ?"
+  },
+  "/conseils-vendeurs/chateau-protection-partielle-perimetre/": {
+    "titre": "Château en Côte-d’Or, quelles parties sont protégées ?",
+    "debut": "Pour présenter un château en Côte-d’Or, reportez sur les plans les parties citées dans l’arrêté de protection. Précisez les bâtiments et les pièces auxquels il fait référence.",
+    "avant": "Château protégé : préciser les parties concernées",
+    "ancien_debut": "Avant de vendre un château en Côte-d’Or, rapprocher arrêté, plans et pièces pour décrire précisément sa protection patrimoniale.",
+    "h1": "Château protégé en partie : dessiner le bon périmètre",
+    "carte": "Château protégé en partie : dessiner le bon périmètre"
+  },
+  "/conseils-vendeurs/chevreul-parc-jardin-balcon-cour-vendre-dijon/": {
+    "titre": "Dijon, vendre un logement avec extérieur à Chevreul-Parc",
+    "debut": "Aux Allées du Parc ou au Petit-Cîteaux, montrez comment on passe du logement au jardin ou à la cour. Précisez quelle partie de cet extérieur est réservée aux occupants.",
+    "avant": "Chevreul-Parc : vendre en montrant le vrai extérieur",
+    "ancien_debut": "Allées du Parc, Petit-Cîteaux, Jardin des Maraîchers : distinguer le paysage du quartier et les qualités réelles de votre extérieur.",
+    "h1": "Chevreul-Parc : votre jardin, votre balcon ou votre cour méritent mieux qu’une photo de parc",
+    "carte": "Chevreul-Parc : votre jardin, votre balcon ou votre cour méritent mieux qu’une photo de parc"
+  },
+  "/conseils-vendeurs/civil-partnership-britannique-achat-couple-france/": {
+    "titre": "Achat en Bourgogne avec un civil partnership britannique",
+    "debut": "Avant un achat en couple en Bourgogne, présentez au notaire les documents de votre civil partnership britannique. Demandez quelles informations seront reprises dans l’acte.",
+    "avant": "Civil partnership britannique : préparer l’achat en couple",
+    "ancien_debut": "Avant un achat en Bourgogne, présentez votre civil partnership britannique au notaire sans confondre statut du couple et propriété du logement.",
+    "h1": "Civil partnership britannique : préparer l’achat en couple",
+    "carte": "Civil partnership britannique : préparer l’achat en couple"
+  },
+  "/conseils-vendeurs/copropriete-charges-vente-acheteur-britannique/": {
+    "titre": "Achat en copropriété à Dijon, qui paie les travaux ?",
+    "debut": "Avant d’acheter un appartement à Dijon, comparez les dates des appels de fonds à celle de la vente. Vérifiez aussi l’accord entre vendeur et acquéreur sur les travaux votés.",
+    "avant": "Achat en copropriété : qui paie les travaux ?",
+    "ancien_debut": "Un vote de travaux antérieur à votre achat ne règle pas tout : distinguez échéances, accord vendeur-acquéreur et fonds travaux en copropriété.",
+    "h1": "Copropriété : qui paie les travaux après votre achat ?",
+    "carte": "Copropriété : qui paie les travaux après votre achat ?"
+  },
+  "/conseils-vendeurs/copropriete-suivre-chantier-trois-ans-pv/": {
+    "titre": "Copropriété à Dijon, suivre les travaux sur trois ans",
+    "debut": "Dans les procès-verbaux des trois dernières années, retrouvez la première proposition de travaux, le vote et le financement. Vérifiez ensuite ce qui a été réalisé et ce qui concerne le lot à vendre.",
+    "avant": "Copropriété : suivre un chantier dans trois ans de PV",
+    "ancien_debut": "Lire les procès-verbaux comme une chronologie : projet, vote, financement et réalisation, puis rapprocher les informations du lot acheté.",
+    "h1": "Copropriété : suivre un chantier dans trois ans de PV",
+    "carte": "Copropriété : suivre un chantier dans trois ans de PV"
+  },
+  "/conseils-vendeurs/couchey-choisir-ventes-comparables-maison/": {
+    "titre": "Couchey : quelles ventes comparer à votre maison ?",
+    "debut": "À Couchey, comparez une maison du bourg ancien à des ventes de bâtis similaires. Pour un pavillon, tenez aussi compte de la taille de la parcelle et des accès.",
+    "avant": "Couchey : quelles ventes comparer à votre maison ?",
+    "ancien_debut": "Ancien bourg, pavillon, proximité de Dijon : choisir des références cohérentes pour estimer une maison à Couchey, sans mélanger les marchés.",
+    "h1": "Couchey : quelles ventes comparer à votre maison ?",
+    "carte": "Couchey : quelles ventes comparer à votre maison ?"
+  },
+  "/conseils-vendeurs/devis-francais-traduire-sans-perdre-perimetre/": {
+    "titre": "Travaux en Bourgogne, comment traduire un devis ?",
+    "debut": "Gardez le texte français de chaque ligne à côté de sa traduction. Avant de comparer les montants, vérifiez les prestations incluses et les exclusions.",
+    "avant": "Devis français : traduire sans perdre le périmètre",
+    "ancien_debut": "Une relecture bilingue des devis de travaux : conserver les lignes françaises, clarifier les exclusions et comparer les mêmes prestations.",
+    "h1": "Devis français : traduire sans perdre le périmètre",
+    "carte": "Devis français : traduire sans perdre le périmètre"
+  },
+  "/conseils-vendeurs/dossier-video-anglais-bien-exception-visite/": {
+    "titre": "Préparer une visite vidéo en anglais en Bourgogne",
+    "debut": "Pour présenter une propriété de Bourgogne en anglais, numérotez les pièces sur le plan et reprenez ces repères dans les légendes du film. L’acheteur pourra situer chaque séquence avant la visite.",
+    "avant": "Dossier vidéo en anglais : préparer une visite",
+    "ancien_debut": "Organiser les légendes, plans et documents d’une propriété en Bourgogne pour qu’un acheteur anglophone prépare une visite sans ambiguïté.",
+    "h1": "Préparer un dossier vidéo en anglais avant la visite d’un acheteur éloigné",
+    "carte": "Préparer un dossier vidéo en anglais avant la visite d’un acheteur éloigné"
+  },
+  "/conseils-vendeurs/emprunt-maison-royaume-uni-achat-bourgogne/": {
+    "titre": "Emprunter au Royaume-Uni pour acheter en Bourgogne",
+    "debut": "Si vous empruntez sur votre logement britannique, déduisez les frais et les sommes à rembourser avant de convertir le solde en euros. Vérifiez à quelle date ces fonds seront disponibles.",
+    "avant": "Financer la Bourgogne avec un emprunt sur sa maison UK",
+    "ancien_debut": "Further advance ou remortgage : distinguez nouvelle dette, frais et argent réellement disponible pour un achat immobilier en Bourgogne.",
+    "h1": "Financer la Bourgogne avec un emprunt sur sa maison UK",
+    "carte": "Financer la Bourgogne avec un emprunt sur sa maison UK"
+  },
+  "/conseils-vendeurs/escrow-americain-notaire-francais-interlocuteurs/": {
+    "titre": "Achat en Bourgogne, escrow américain et notaire français",
+    "debut": "Pour acheter en Bourgogne depuis les États-Unis, identifiez qui reçoit les fonds, vérifie les pièces et organise la signature. Demandez au notaire de préciser son rôle à chaque étape.",
+    "avant": "Escrow américain et notaire français : qui fait quoi ?",
+    "ancien_debut": "Identifier les rôles dans un achat en Bourgogne lorsqu’on connaît l’escrow américain, sans supposer une équivalence entre professionnels.",
+    "h1": "De l’escrow américain au notaire français : les interlocuteurs à distinguer",
+    "carte": "De l’escrow américain au notaire français : les interlocuteurs à distinguer"
+  },
+  "/conseils-vendeurs/film-longere-pierre-analyse-plans/": {
+    "titre": "Filmer une longère en pierre de la cour au séjour",
+    "debut": "Dans cette visite filmée, la cour et les façades situent les bâtiments les uns par rapport aux autres. À l’intérieur, la cheminée sert de repère pour découvrir la pièce de vie.",
+    "avant": "Film immobilier : l’exemple d’une longère en pierre",
+    "ancien_debut": "Cour, façades, cheminée et pièce de vie : quatre plans d’un film réel pour préparer la présentation vidéo de votre maison de caractère.",
+    "h1": "Cour, pierre, volumes : regarder le film d’une longère",
+    "carte": "Cour, pierre, volumes : regarder le film d’une longère"
+  },
+  "/conseils-vendeurs/filmer-demeure-sequences-volumes-circulation/": {
+    "titre": "Filmer les volumes d’une demeure en Bourgogne",
+    "debut": "Pour montrer la disposition d’une demeure en Bourgogne, filmez le passage d’une pièce à l’autre. Cadrez le départ et l’arrivée de l’escalier pour situer les étages.",
+    "avant": "Filmer les volumes d’une demeure de caractère",
+    "ancien_debut": "Préparer le film d’une maison de caractère en Bourgogne : montrer les circulations, les niveaux et les détails sans déformer les volumes.",
+    "h1": "Filmer une belle demeure : quelles séquences permettent de comprendre ses volumes ?",
+    "carte": "Filmer une belle demeure : quelles séquences permettent de comprendre ses volumes ?"
+  },
+  "/conseils-vendeurs/fontaine-ouche-larrey-raines-motte-giron-vendre/": {
+    "titre": "Vendre à Dijon, de Fontaine d’Ouche à Motte-Giron",
+    "debut": "À Dijon, dans le faubourg Raines ou à Larrey, montrez le parcours depuis la rue jusqu’à la porte du logement. À Motte-Giron, indiquez les dénivelés et les accès à chaque niveau.",
+    "avant": "Fontaine d’Ouche, Larrey, Raines : présenter son bien",
+    "ancien_debut": "De Fontaine d’Ouche à Motte-Giron, expliquer les accès, les niveaux et le paysage réel de votre maison ou appartement à Dijon.",
+    "h1": "Fontaine d’Ouche, Larrey, Raines, Motte-Giron : vendre sans confondre quatre paysages",
+    "carte": "Fontaine d’Ouche, Larrey, Raines, Motte-Giron : vendre sans confondre quatre paysages"
+  },
+  "/conseils-vendeurs/fosse-assainissement-bourgogne-acheteur-anglais/": {
+    "titre": "Fosse septique en Côte-d’Or et contrôle du SPANC",
+    "debut": "Pour acheter une maison en Bourgogne depuis l’Angleterre, demandez le rapport français de contrôle de l’assainissement individuel. Relevez les défauts constatés et les travaux mentionnés avant de comparer les devis.",
+    "avant": "Fosse en Bourgogne : quitter les réflexes anglais",
+    "ancien_debut": "Acheter une maison rurale depuis l’Angleterre : distinguer les règles anglaises, le rapport SPANC français et les travaux réellement à prévoir.",
+    "h1": "Fosse en Bourgogne : quitter les réflexes anglais",
+    "carte": "Fosse en Bourgogne : quitter les réflexes anglais"
+  },
+  "/conseils-vendeurs/freehold-leasehold-copropriete-traduction-droits/": {
+    "titre": "Freehold et leasehold face à la copropriété à Dijon",
+    "debut": "Pour comparer un appartement français à un bien britannique, identifiez les droits acquis, leur durée et les parties communes. Vérifiez ensuite qui prend les décisions sur l’entretien du bâtiment.",
+    "avant": "Freehold ou copropriété : traduire sans changer les droits",
+    "ancien_debut": "Un appartement français n’est pas un leasehold traduit. Comprendre durée, propriété et gestion avant de comparer les termes anglais et français.",
+    "h1": "Freehold ou copropriété : traduire sans changer les droits",
+    "carte": "Freehold ou copropriété : traduire sans changer les droits"
+  },
+  "/conseils-vendeurs/home-report-ecossais-dossier-vente-francais/": {
+    "titre": "Acheter en Bourgogne après une vente en Écosse",
+    "debut": "Le dossier de diagnostics français ne reprend pas toutes les rubriques du Home Report écossais. Pour une maison en Bourgogne, recherchez séparément les informations sur son état, sa consommation et sa valeur.",
+    "avant": "Du Home Report écossais au dossier de vente français",
+    "ancien_debut": "Acheter en Bourgogne après une vente en Écosse : retrouvez les bonnes pièces sans prendre le dossier de diagnostics pour un Home Report.",
+    "h1": "Du Home Report écossais au dossier de vente français",
+    "carte": "Du Home Report écossais au dossier de vente français"
+  },
+  "/conseils-vendeurs/independant-etats-unis-dossier-acquisition/": {
+    "titre": "Achat en Bourgogne pour un indépendant aux États-Unis",
+    "debut": "Si vos revenus américains varient, présentez séparément le chiffre d’affaires, le résultat de l’activité et la trésorerie. Identifiez la somme disponible pour l’achat en Bourgogne.",
+    "avant": "Indépendant aux États-Unis : un dossier d’achat lisible",
+    "ancien_debut": "Présenter des revenus professionnels américains variables sans confondre chiffre d’affaires, résultat, trésorerie et fonds mobilisables pour un achat.",
+    "h1": "Revenus d’indépendant aux États-Unis : préparer un dossier d’acquisition lisible",
+    "carte": "Revenus d’indépendant aux États-Unis : préparer un dossier d’acquisition lisible"
+  },
+  "/conseils-vendeurs/installation-royaume-uni-bourgogne-s1-ghic/": {
+    "titre": "S1 ou GHIC pour une installation en Bourgogne ?",
+    "debut": "Pour préparer un déménagement en Bourgogne, distinguez la couverture d’un séjour temporaire des démarches liées à l’installation. Vérifiez auprès de votre organisme quelle pièce correspond à votre situation.",
+    "avant": "S’installer depuis le Royaume-Uni : S1 ou GHIC ?",
+    "ancien_debut": "Pour une installation en Bourgogne, distinguez couverture de séjour, formulaire S1 et inscription à la CPAM avant de compter sur une carte.",
+    "h1": "S’installer depuis le Royaume-Uni : S1 ou GHIC ?",
+    "carte": "S’installer depuis le Royaume-Uni : S1 ou GHIC ?"
+  },
+  "/conseils-vendeurs/internet-verifier-adresse-maison-commune/": {
+    "titre": "Vérifier la connexion internet d’une maison en Bourgogne",
+    "debut": "Avant l’achat, vérifiez les offres disponibles à l’adresse de la maison et l’état du raccordement. Testez la connexion dans les pièces où vous comptez travailler.",
+    "avant": "Internet : vérifier la maison, pas seulement la commune",
+    "ancien_debut": "Distinguer couverture, offre commerciale, raccordement et usage dans les pièces avant d’acheter une maison en Bourgogne depuis l’étranger.",
+    "h1": "Internet : vérifier la maison, pas seulement la commune",
+    "carte": "Internet : vérifier la maison, pas seulement la commune"
+  },
+  "/conseils-vendeurs/is-sur-tille-maison-trajet-gare/": {
+    "titre": "Is-sur-Tille et la gare de Marcilly-sur-Tille",
+    "debut": "La gare d’Is-sur-Tille se trouve à Marcilly-sur-Tille. Pour présenter une maison à un acheteur qui prend le train, vérifiez le trajet jusqu’au quai à l’heure de son départ.",
+    "avant": "Is-sur-Tille : présenter le trajet maison-gare",
+    "ancien_debut": "Préparez une fiche porte-à-quai pour vendre à Is-sur-Tille : la gare se trouve à Marcilly-sur-Tille, et chaque trajet mérite une vérification.",
+    "h1": "Is-sur-Tille : expliquer le trajet de la maison au train",
+    "carte": "Is-sur-Tille : expliquer le trajet de la maison au train"
+  },
+  "/conseils-vendeurs/jardin-puits-absences-secheresse-bourgogne/": {
+    "titre": "Maison avec puits en Bourgogne, prévoir les absences",
+    "debut": "Avant de compter sur le puits pour arroser un jardin en Bourgogne, vérifiez les usages autorisés et l’eau disponible. Prévoyez l’entretien entre deux séjours.",
+    "avant": "Jardin avec puits : prévoir vos absences et la sécheresse",
+    "ancien_debut": "Pour une maison occupée par séjours, distinguer eau disponible, arrosage autorisé et entretien réellement possible pendant vos absences.",
+    "h1": "Jardin avec puits : prévoir vos absences et la sécheresse",
+    "carte": "Jardin avec puits : prévoir vos absences et la sécheresse"
+  },
+  "/conseils-vendeurs/les-suites-indivio-conciergerie-dijon/": {
+    "titre": "Les Suites Indivio, conciergerie à Dijon et Beaune",
+    "debut": "Avant de confier un logement en location de courte durée à Dijon ou près de Beaune, demandez le détail des prestations de conciergerie et des frais à la charge du propriétaire.",
+    "avant": "Les Suites Indivio : conciergerie à Dijon et Beaune",
+    "ancien_debut": "Quand un propriétaire veut louer en courte durée à Dijon ou autour de Beaune, je l'envoie chez Rolf et Virginie. Voici pourquoi.",
+    "h1": "la conciergerie à qui je confie mes propriétaires",
+    "desc": "Comparer les prestations de conciergerie de courte durée à Dijon et près de Beaune, du ménage au décompte d’un séjour, avec Les Suites Indivio.",
+    "ancienne_desc": "Location courte durée à Dijon et Beaune : pourquoi je confie mes propriétaires à Les Suites Indivio, la conciergerie de Rolf et Virginie.",
+    "paragraphes": {
+      "211aa510a96d67d36cfb40ce0742aed0d49357d0c941b202923afb64769cf25c": "Pour comparer une location à l’année et des séjours de courte durée, établissez deux budgets sur douze mois. Dans le second, intégrez les périodes sans réservation.",
+      "463641308d831e8c6cb5cc484710f1d6195d4d05e8ebb7cfbc5f69b2e1a67fdc": "Pour un logement à Dijon ou près de Beaune, demandez quelles interventions sont possibles entre deux séjours. Le site du partenaire présente son activité de gestion de courte durée. {}.",
+      "77f4768d281f550b27835e59618405df74c8b982aaebc47540aa22d55abb2fb7": "Dans le devis, séparez la préparation du logement et le suivi de chaque réservation. Les photos et la rédaction de l’annonce sont-elles incluses dès le départ ?",
+      "555543324d6873d1a3367e9f73fce70eaf6607cc0441170460b58405f6d52fad": "Précisez qui valide les tarifs et les disponibilités. Si vous gardez le logement pour certains week-ends, vérifiez comment bloquer ces dates.",
+      "646fff22b5f485dbabea26a93f7991f1087917c99eee6f890f2bb3844e5276ff": "Demandez ensuite comment sont organisés la remise des clés, le changement de linge et le contrôle de l’état du logement après le départ des voyageurs.",
+      "9211e54bc415e8bf9ddf538537e5a63c68bd5f257445b6bfe0a9eb4825e9a474": "Comparez les recettes et les dépenses sur la même période. Un montant par nuit ne permet pas de déduire le revenu annuel du propriétaire.",
+      "a44b5cb7cfc4287a628da66248fab737e7e311e8d3a116cf31143647b90caf10": "Pour une maison de famille près de Beaune, chiffrez par exemple la préparation de chaque chambre et le renouvellement du linge. Vérifiez si ces coûts dépendent du nombre de personnes ou du nombre de lits utilisés.",
+      "043344d5b6801ee45fec494d3e9181e3467953915ceda357a97ecb03b42c3705": "Avant de prendre une décision, comparez le montant net prévu en location de courte durée au loyer annuel et aux frais de chaque formule.",
+      "0f6362046508ce32ca1861e06b428eeb17ce249576d9219c16d35b42ec7216f3": "Les Suites Indivio présentent leur collaboration avec Shawez Ali dans {}.",
+      "f168b29ef63a89dd5366869976e0e01043a9eebe75845ce61ba111c074721353": "Si vous envisagez aussi une vente, précisez la date à laquelle le logement pourrait être disponible et recensez les réservations déjà acceptées."
+    },
+    "faq": {
+      "Elle gère la location courte durée à la place du propriétaire. Mise en valeur du logement, photos, annonces, prix ajustés chaque jour, accueil des voyageurs, ménage et linge.": "Les prestations peuvent comprendre la préparation de l’annonce, l’accueil des voyageurs, le ménage et le linge. Vérifiez le détail du devis.",
+      "À Dijon, à Beaune, en Côte-d'Or, sur la route des Grands Crus et au Cap Corse.": "Pour un logement à Dijon ou autour de Beaune, demandez confirmation de la zone desservie et des conditions d’intervention.",
+      "Par leur site les-suites-indivio.com, qui propose une consultation offerte et sans engagement. Je peux aussi vous mettre en relation directement.": "Le site les-suites-indivio.com permet de prendre contact avec la conciergerie et de préciser la commune ainsi que le type de logement."
+    },
+    "inter": {
+      "La question qu'on me pose souvent": "Location à l’année ou séjours de courte durée ?",
+      "Rolf et Virginie": "Les prestations à distinguer",
+      "Des résultats qu'on peut vérifier": "Comment lire une estimation de revenus",
+      "Comment on travaille ensemble": "Comparer la gestion et la vente",
+      "Pourquoi je confie mes propriétaires en location courte durée à Rolf et Virginie.": "Comparer les prestations de conciergerie de courte durée à Dijon et près de Beaune, du ménage au décompte d’un séjour, avec Les Suites Indivio."
+    },
+    "carte": "Les Suites Indivio : conciergerie à Dijon et Beaune"
+  },
+  "/conseils-vendeurs/local-velos-copropriete-droits-achat/": {
+    "titre": "Local à vélos à Dijon ou Beaune, quels droits d’accès ?",
+    "debut": "Lors de la visite d’un appartement à Dijon ou à Beaune, suivez le trajet de la rue au local à vélos. Consultez le règlement pour vérifier les droits d’accès et de rangement attachés au lot.",
+    "avant": "Local à vélos : ce que l’achat vous permet réellement",
+    "ancien_debut": "Un vélo dans une cour ne prouve pas un droit de rangement. Examinez le local, le règlement et l’accès réellement attaché au lot acheté.",
+    "h1": "Local à vélos : ce que l’achat vous permet réellement",
+    "carte": "Local à vélos : ce que l’achat vous permet réellement"
+  },
+  "/conseils-vendeurs/location-gerance-clause-exploitation-personnelle-bail/": {
+    "titre": "Location-gérance à Dijon, quelles clauses du bail relire ?",
+    "debut": "Avant de proposer un fonds en location-gérance à Dijon, recherchez dans le bail la clause d’exploitation personnelle. Vérifiez quels accords sont nécessaires et les activités qu’ils couvrent.",
+    "avant": "Location-gérance : relire le bail avant de proposer",
+    "ancien_debut": "Repérer la clause d’exploitation personnelle, les accords à obtenir et leur périmètre avant de présenter un fonds en location-gérance à Dijon.",
+    "h1": "Location-gérance à Dijon : relire la clause d’exploitation personnelle du bail",
+    "carte": "Location-gérance à Dijon : relire la clause d’exploitation personnelle du bail"
+  },
+  "/conseils-vendeurs/location-gerance-commerce-saisonnier-calendrier/": {
+    "titre": "Location-gérance saisonnière en Côte-d’Or",
+    "debut": "Avant de confier un fonds saisonnier en Côte-d’Or, inscrivez au calendrier les dates d’ouverture et de fermeture. Détaillez les frais qui continuent hors saison et le coût de la remise en service.",
+    "avant": "Location-gérance : organiser une activité saisonnière",
+    "ancien_debut": "Un calendrier annuel pour distinguer ouverture, fermeture, dépenses et remise en service avant de confier un fonds saisonnier.",
+    "h1": "Commerce saisonnier : préparer l’année avant la location-gérance",
+    "carte": "Commerce saisonnier : préparer l’année avant la location-gérance"
+  },
+  "/conseils-vendeurs/location-gerance-couple-consentement-propriete-fonds/": {
+    "titre": "Location-gérance en couple en Côte-d’Or, qui signe ?",
+    "debut": "Pour un fonds exploité en couple en Côte-d’Or, identifiez le propriétaire et le rôle de chaque conjoint. Vérifiez les pouvoirs de signature avant de préparer la location-gérance.",
+    "avant": "Location-gérance en couple : quels accords réunir ?",
+    "ancien_debut": "Identifier le propriétaire du fonds, la participation du conjoint et les pouvoirs de signature avant de préparer une location-gérance en Côte-d’Or.",
+    "h1": "Fonds détenu en couple : qui doit consentir à la location-gérance ?",
+    "carte": "Fonds détenu en couple : qui doit consentir à la location-gérance ?"
+  },
+  "/conseils-vendeurs/location-gerance-fonds-murs-materiel/": {
+    "titre": "Location-gérance en Côte-d’Or, le fonds et les murs",
+    "debut": "Pour présenter une location-gérance en Côte-d’Or, rassemblez les pièces relatives au fonds de commerce et au local. Dressez séparément la liste du matériel compris dans le projet.",
+    "avant": "Location-gérance : distinguer le fonds et les murs",
+    "ancien_debut": "Avant de proposer une location-gérance en Côte-d’Or, identifier le fonds, les murs, le matériel et les documents qui permettent de qualifier le projet.",
+    "h1": "Un fonds exploitable ou un local vide : ce que vous mettez réellement en location",
+    "carte": "Un fonds exploitable ou un local vide : ce que vous mettez réellement en location"
+  },
+  "/conseils-vendeurs/louer-appartement-dijon-guide-proprietaire/": {
+    "titre": "Louer son appartement à Dijon : guide du propriétaire",
+    "debut": "Pour louer un appartement à Dijon, commencez par choisir entre location vide et meublée. Préparez ensuite les assurances, le bail et ses annexes avant la remise des clés.",
+    "avant": "Louer son appartement à Dijon : guide du propriétaire",
+    "ancien_debut": "Vous avez décidé de louer. Voici, dans l'ordre, ce qu'il faut préparer, ce qu'il faut signer, et ce qui vous revient une fois le locataire installé.",
+    "h1": "Louer son appartement à Dijon : le guide du propriétaire.",
+    "carte": "Louer son appartement à Dijon : le guide du propriétaire"
+  },
+  "/conseils-vendeurs/maison-bourgogne-vacances-scolaires-britanniques/": {
+    "titre": "Vacances à Dijon et calendrier scolaire britannique",
+    "debut": "Comparez les congés de votre école britannique au calendrier des vacances à Dijon. Pour chaque séjour envisagé, vérifiez les horaires des services dont votre famille aura besoin.",
+    "avant": "Vacances britanniques : la maison au bon moment",
+    "ancien_debut": "Comparez les dates de votre école britannique aux vacances de Dijon et aux services ouverts pour choisir une maison vraiment utilisable.",
+    "h1": "Vacances britanniques : la maison au bon moment",
+    "carte": "Vacances britanniques : la maison au bon moment"
+  },
+  "/conseils-vendeurs/maison-inoccupee-calendrier-absence-clause-assurance/": {
+    "titre": "Assurer une maison inoccupée en Bourgogne",
+    "debut": "Avant de repartir au Royaume-Uni, confrontez votre calendrier réel d’absence aux conditions d’assurance de votre maison bourguignonne.",
+    "avant": "Maison inoccupée : faire préciser la clause d’assurance",
+    "ancien_debut": "Avant de repartir au Royaume-Uni, confrontez votre calendrier réel d’absence aux conditions d’assurance de votre maison bourguignonne.",
+    "h1": "Maison inoccupée : faire préciser la clause d’assurance",
+    "carte": "Maison inoccupée : faire préciser la clause d’assurance"
+  },
+  "/conseils-vendeurs/maison-week-end-couts-fixes-absences/": {
+    "titre": "Maison de week-end en Bourgogne, quel budget annuel ?",
+    "debut": "Pour chiffrer le coût annuel d’une maison de week-end en Bourgogne, séparez les frais fixes des consommations liées à vos séjours. Ajoutez les interventions nécessaires en votre absence.",
+    "avant": "Maison de week-end : les coûts qui restent sans vous",
+    "ancien_debut": "Construisez le budget d’une maison utilisée certains week-ends : dépenses annuelles, consommation réelle et interventions liées aux absences.",
+    "h1": "Maison de week-end : les coûts qui restent sans vous",
+    "carte": "Maison de week-end : les coûts qui restent sans vous"
+  },
+  "/conseils-vendeurs/maison-week-end-dechets-retour-belgique/": {
+    "titre": "Maison de week-end en Côte-d’Or et collecte des déchets",
+    "debut": "À Dijon ou à Beaune, vérifiez le jour de collecte à l’adresse de la maison. Si vous repartez avant la collecte, prévoyez qui pourra sortir et rentrer les bacs.",
+    "avant": "Maison de week-end : organiser les déchets avant le départ",
+    "ancien_debut": "À Dijon, Beaune ou ailleurs en Côte-d’Or, confronter la collecte à vos départs : bacs, tri, aide ponctuelle et premiers encombrants.",
+    "h1": "Maison de week-end : organiser les déchets avant le départ",
+    "carte": "Maison de week-end : organiser les déchets avant le départ"
+  },
+  "/conseils-vendeurs/maladiere-drapeau-clemenceau-trois-histoires-vendre/": {
+    "titre": "Vendre à Dijon, Maladière, Drapeau et Clemenceau",
+    "debut": "À la Maladière, rassemblez les plans et les dates des transformations de la maison. Au Drapeau et à Clemenceau, situez le logement dans son bâtiment et précisez ses accès.",
+    "avant": "Maladière, Drapeau, Clemenceau : préparer sa vente",
+    "ancien_debut": "Maison de la Maladière, adresse du Drapeau ou appartement à Clemenceau : choisir les documents et les images adaptés au bâtiment.",
+    "h1": "Maladière, Drapeau, Clemenceau : trois histoires, trois façons de préparer une vente",
+    "carte": "Maladière, Drapeau, Clemenceau : trois histoires, trois façons de préparer une vente"
+  },
+  "/conseils-vendeurs/marsannay-champagne-haute-maison-jumelee/": {
+    "titre": "Marsannay-la-Côte, vendre une maison à la Champagne Haute",
+    "debut": "À la Champagne Haute, les maisons jumelées ont une histoire collective. Pour vendre, expliquez aussi les transformations et la situation propres à votre maison.",
+    "avant": "Marsannay : vendre une maison de la Champagne Haute",
+    "ancien_debut": "À la Champagne Haute, les maisons jumelées ont une histoire collective. Pour vendre, expliquez aussi les transformations et la situation propres à votre maison.",
+    "h1": "Marsannay : vendre une maison de la Champagne Haute",
+    "carte": "Marsannay : vendre une maison de la Champagne Haute"
+  },
+  "/conseils-vendeurs/montchapet-marmuzots-estimation-maison-differences/": {
+    "titre": "Estimer un bien à Dijon, Montchapet et les Marmuzots",
+    "debut": "À Dijon, entre Jouvence et l’avenue Victor-Hugo, comparez votre bien à des logements de même type. Relevez les différences de construction et les travaux documentés avant de rapprocher les prix.",
+    "avant": "Montchapet–Marmuzots : préparer une estimation précise",
+    "ancien_debut": "Jouvence, Victor-Hugo, Marmuzots : comprendre les différences de bâti et réunir les éléments utiles à l’estimation de votre bien à Dijon.",
+    "h1": "Montchapet–Marmuzots : une adresse ne suffit pas à expliquer la valeur d’une maison",
+    "carte": "Montchapet–Marmuzots : une adresse ne suffit pas à expliquer la valeur d’une maison"
+  },
+  "/conseils-vendeurs/mur-mitoyen-travaux-documents-avant-achat/": {
+    "titre": "Mur mitoyen en Bourgogne, vérifier les travaux en cours",
+    "debut": "Avant d’acheter une maison en Bourgogne, consultez les titres et les accords relatifs au mur en limite de jardin. Demandez les devis et les justificatifs des réparations déjà engagées.",
+    "avant": "Mur mitoyen : vérifier les travaux avant d’acheter",
+    "ancien_debut": "Un mur en limite de jardin ne dit pas qui doit payer sa réparation. Rassemblez titres, accords et travaux en cours avant votre achat en Bourgogne.",
+    "h1": "Mur partagé : les travaux à éclaircir avant l’achat",
+    "carte": "Mur partagé : les travaux à éclaircir avant l’achat"
+  },
+  "/conseils-vendeurs/plombieres-les-dijon-jardin-non-attenant/": {
+    "titre": "Plombières-lès-Dijon, vendre avec un jardin non attenant",
+    "debut": "À Plombières-lès-Dijon, montrez le trajet entre la maison et le jardin séparé. Précisez l’accès, les limites de la parcelle et les droits de passage.",
+    "avant": "Plombières : vendre avec un jardin non attenant",
+    "ancien_debut": "À Plombières-lès-Dijon, montrez le trajet entre la maison et le jardin séparé. Précisez l’accès, les limites de la parcelle et les droits de passage.",
+    "h1": "Plombières : vendre avec un jardin non attenant",
+    "carte": "Plombières : vendre avec un jardin non attenant"
+  },
+  "/conseils-vendeurs/portails-immobiliers-acheteurs-etrangers/": {
+    "titre": "Diffuser son annonce sur les portails étrangers",
+    "debut": "Avant de publier une annonce immobilière sur plusieurs portails, recherchez les versions déjà visibles à l’étranger. Vérifiez qu’elles indiquent toutes le même prix, la même surface et les mêmes prestations.",
+    "avant": "Les portails immobiliers des acheteurs étrangers",
+    "ancien_debut": "Un acheteur anglais ou suisse ne cherche pas forcément sur les mêmes sites qu'un Dijonnais. Voici où il cherche, et ce qu'il regarde.",
+    "h1": "Les portails des acheteurs étrangers, et ce qui fait la différence.",
+    "paragraphes": {
+      "c0521190a2a9b5781f63089ce910ee57df6e01ee8b3bec66283615a9e6f14b80": "Pour repérer les annonces visibles depuis l’étranger, recherchez la commune et le type de logement dans la langue de l’acheteur. Vérifiez à quelle fiche renvoie chaque résultat.",
+      "36f9c32354c8196117cabb34aaf7c59baaef3d2f0d87bf15fdfe8feb78bf339a": "Ouvrez l’annonce sur un téléphone, puis vérifiez les liens vers les photos et le film du bien. Précisez dans quelles langues la visite est possible."
+    },
+    "carte": "Les portails des acheteurs étrangers"
+  },
+  "/conseils-vendeurs/pourquoi-les-etrangers-achetent-en-bourgogne/": {
+    "titre": "Vendre en Bourgogne à des acheteurs de l’étranger",
+    "debut": "Pour présenter une maison de Bourgogne à distance, situez-la par rapport aux voies d’accès et aux vignobles. Distinguez les vues depuis le logement des paysages photographiés dans les environs.",
+    "avant": "Pourquoi les étrangers achètent en Bourgogne",
+    "ancien_debut": "Moins connue à l'étranger que la Provence, la Bourgogne attire pourtant des acheteurs du monde entier. Voici pourquoi, et ce que ça change pour vendre.",
+    "h1": "Pourquoi les étrangers achètent en Bourgogne.",
+    "paragraphes": {
+      "0c5e0db536e4761222ce5a1a3b83b88aa856a5d9b4c29880854c95d652549140": "Pour une maison près d’un vignoble, indiquez les accès, la situation du terrain et les bâtiments compris dans la vente. Un acquéreur qui découvre la région peut ainsi replacer les photos dans leur contexte.",
+      "5855165c343376fd79b268ca1e705993927576d8541d3eeb1685ae32e1003857": "Pour un acheteur éloigné, indiquez la gare ou l’axe routier qui dessert la commune. Laissez-lui vérifier les horaires correspondant aux dates de son séjour."
+    },
+    "carte": "Pourquoi les étrangers achètent en Bourgogne"
+  },
+  "/conseils-vendeurs/premiere-photo-annonce-immobiliere/": {
+    "titre": "Choisir la première photo d’une annonce immobilière",
+    "debut": "La première photo doit permettre de reconnaître le bien proposé. Comparez une vue de la façade à une vue de la pièce principale et choisissez celle qui montre le plus clairement son atout principal.",
+    "avant": "Photo d'annonce immobilière : ce qui se joue en 2 secondes",
+    "ancien_debut": "Un acheteur fait défiler des dizaines d'annonces. Chacune a le temps d'un regard. Voici ce que ce regard décide, et comment le gagner.",
+    "h1": "La première photo décide en deux secondes.",
+    "desc": "Façade, séjour ou terrasse ? Comparez la lumière, les proportions et le cadrage des photos d’un bien avant de publier votre annonce immobilière à Dijon.",
+    "ancienne_desc": "Ce qu'un acheteur décide en deux secondes devant une annonce immobilière, et comment préparer la première photo pour vendre à Dijon.",
+    "paragraphes": {
+      "c55e94876d7024226a9dd21265bc760945a02c55a23bfc6cfb935904c24d4ac8": "Sur un téléphone, regardez la photo au format d’une vignette. Peut-on encore distinguer le passage entre le séjour et la terrasse ou l’entrée de la maison depuis la cour ?",
+      "86af6b6f2aef528109e9f55251aa15805e8e78a4cbba0a77891cca3ccd9e81b9": "Vérifiez les lignes verticales, la lumière et les reflets. Une fenêtre surexposée peut masquer la vue et un angle trop large peut exagérer la profondeur de la pièce.",
+      "fa86148ea0af4e84c987b12126928e3f418234e179f0e92af6da3b27d108109e": "Après la vue d’ensemble, montrez la pièce attenante puis le passage vers l’extérieur. Si une terrasse est accessible par la cuisine, une image prise depuis le seuil explique cette disposition.",
+      "a6a4fa2150b94c099d9fb41d8a9be332637d050ae0886a6f34b29a6e8492ed6f": "Source de l’exemple photographique, vidéo de Shawez Ali « La photo, elle vend le bien »."
+    },
+    "inter": {
+      "Ce que le cerveau décide en deux secondes": "Les détails à vérifier sur la photo",
+      "Comment je fais": "Dans quel ordre montrer les pièces ?",
+      "La première photo décide en deux secondes": "Choisir la première photo d’une annonce immobilière",
+      "Ce qui se passe dans la tête d'un acheteur qui fait défiler des annonces, et ce que ça change pour la vôtre.": "Façade, séjour ou terrasse ? Comparez la lumière, les proportions et le cadrage des photos d’un bien avant de publier votre annonce immobilière à Dijon."
+    },
+    "carte": "La première photo décide en deux secondes"
+  },
+  "/conseils-vendeurs/puligny-montrachet-blagny-bourg-situer-maison/": {
+    "titre": "Situer sa maison à Puligny-Montrachet ou à Blagny",
+    "debut": "Pour situer une maison à Puligny-Montrachet, précisez si elle se trouve dans le bourg ou à Blagny. Distinguez le terrain vendu des vignes visibles depuis la propriété.",
+    "avant": "De Blagny aux places de Puligny : situer votre maison",
+    "ancien_debut": "Bourg de Puligny, Blagny, places et chemins : donnez des repères précis à l’acquéreur pour qu’il comprenne où se trouve réellement votre maison.",
+    "h1": "De Blagny aux places de Puligny : situer votre maison",
+    "carte": "De Blagny aux places de Puligny : situer votre maison"
+  },
+  "/conseils-vendeurs/right-of-way-servitude-passage-achat-bourgogne/": {
+    "titre": "Droit de passage en Bourgogne et right of way britannique",
+    "debut": "Avant d’acheter une maison en Bourgogne, recherchez dans les actes qui peut emprunter le chemin visible lors de la visite. Vérifiez le tracé du passage et les usages prévus.",
+    "avant": "Droit de passage : le faux ami de right of way",
+    "ancien_debut": "Un chemin visible ne dit pas qui peut l’utiliser. Acheteurs britanniques : vérifiez bénéficiaires et usages d’un passage avant d’acheter en Bourgogne.",
+    "h1": "Droit de passage : le faux ami de right of way",
+    "carte": "Droit de passage : le faux ami de right of way"
+  },
+  "/conseils-vendeurs/salarie-etats-unis-justificatifs-banque-francaise/": {
+    "titre": "Achat en Bourgogne avec un salaire américain",
+    "debut": "Demandez à la banque quelles périodes de salaire justifier et quelles pièces traduire. Distinguez le montant fixe de la rémunération variable pour chaque période.",
+    "avant": "Salarié aux États-Unis : préparer un dossier bancaire",
+    "ancien_debut": "Préparer un dossier immobilier avec des revenus salariés américains : demandes de la banque, périodes, rémunération variable et traductions.",
+    "h1": "Acheteur américain salarié : préparer les justificatifs que demande une banque française",
+    "carte": "Acheteur américain salarié : préparer les justificatifs que demande une banque française"
+  },
+  "/conseils-vendeurs/societe-britannique-achat-france-companies-house/": {
+    "titre": "Acheter en Bourgogne avec une société britannique",
+    "debut": "Pour un achat en Bourgogne par une société britannique, comparez les informations de Companies House aux pièces demandées par le notaire. Vérifiez qui peut signer pour la société.",
+    "avant": "Société britannique : lire son dossier Companies House",
+    "ancien_debut": "Avant un achat en Bourgogne par une société britannique, distinguez registre public, vérification du dirigeant et code personnel confidentiel.",
+    "h1": "Société britannique : lire son dossier Companies House",
+    "carte": "Société britannique : lire son dossier Companies House"
+  },
+  "/conseils-vendeurs/solicitor-notaire-definir-mission-conseil/": {
+    "titre": "Achat en Bourgogne, missions du solicitor et du notaire",
+    "debut": "Avant d’accepter le devis d’un solicitor britannique, demandez quels documents et quel droit il examinera. Comparez cette mission avec celle du notaire chargé de l’achat en Bourgogne.",
+    "avant": "Solicitor et notaire : définir la mission avant de payer",
+    "ancien_debut": "Pour un achat en Bourgogne depuis le Royaume-Uni, lire la mission du solicitor : droit couvert, livrable, interlocuteur et coût du conseil.",
+    "h1": "Solicitor et notaire : définir la mission avant de payer",
+    "carte": "Solicitor et notaire : définir la mission avant de payer"
+  },
+  "/conseils-vendeurs/terrain-assainissement-collectif-spanc-projet/": {
+    "titre": "Terrain en Côte-d’Or, quel assainissement prévoir ?",
+    "debut": "Pour un terrain à vendre en Côte-d’Or, précisez si le dossier porte sur un raccordement au réseau collectif ou sur une installation autonome. Indiquez les études disponibles et les points encore à vérifier.",
+    "avant": "Terrain et assainissement : quelle solution est étudiée ?",
+    "ancien_debut": "Réseau collectif ou installation autonome : les vérifications d’assainissement à réunir pour présenter un terrain en Côte-d’Or avec précision.",
+    "h1": "Terrain et assainissement : quelle solution est étudiée ?",
+    "carte": "Terrain et assainissement : quelle solution est étudiée ?"
+  },
+  "/conseils-vendeurs/terrain-eau-potable-raccordement-distance-capacite/": {
+    "titre": "Raccorder un terrain à l’eau potable en Côte-d’Or",
+    "debut": "En Côte-d’Or, la présence d’une canalisation près du terrain ne confirme pas son raccordement. Indiquez la parcelle et le projet au service d’eau pour demander une étude.",
+    "avant": "Eau potable : faire étudier le raccordement du terrain",
+    "ancien_debut": "Une canalisation proche ne suffit pas à établir le raccordement. Préparer une demande précise pour une parcelle à vendre en Côte-d’Or.",
+    "h1": "Eau potable : faire étudier le raccordement du terrain",
+    "carte": "Eau potable : faire étudier le raccordement du terrain"
+  },
+  "/conseils-vendeurs/terrain-etude-sol-mission-g1-g2/": {
+    "titre": "Vendre un terrain en Côte-d’Or avec une étude de sol",
+    "debut": "Si votre terrain a déjà fait l’objet d’une étude de sol, vérifiez quelle partie de la parcelle et quel projet elle couvrait.",
+    "avant": "Étude de sol : lire la mission avant de vendre le terrain",
+    "ancien_debut": "Une étude de sol existe pour votre terrain : vérifiez la mission, le périmètre et le projet étudié avant d’en tirer une conclusion sur la construction.",
+    "h1": "Étude de sol : lire la mission avant de vendre le terrain",
+    "carte": "Étude de sol : lire la mission avant de vendre le terrain"
+  },
+  "/conseils-vendeurs/title-insurance-verifications-achat-france/": {
+    "titre": "Achat en Bourgogne et title insurance américaine",
+    "debut": "Si vous connaissez la title insurance américaine, demandez au notaire français quels contrôles seront effectués sur le titre de propriété et quelles garanties s’appliquent à votre achat.",
+    "avant": "Title insurance : les questions pour un achat en France",
+    "ancien_debut": "Transformer ses attentes de protection américaines en questions précises au notaire français, sans supposer une couverture d’assurance équivalente.",
+    "h1": "Habitué à la title insurance : quelles vérifications demander en France ?",
+    "carte": "Habitué à la title insurance : quelles vérifications demander en France ?"
+  },
+  "/conseils-vendeurs/titre-propriete-france-perdu-royaume-uni/": {
+    "titre": "Retrouver son acte en Bourgogne depuis le Royaume-Uni",
+    "debut": "Si vous avez perdu votre acte de propriété en Bourgogne et résidez au Royaume-Uni, identifiez le notaire qui a reçu l’acte. Rassemblez les références de la vente pour demander une copie.",
+    "avant": "Titre français perdu : le retrouver depuis le Royaume-Uni",
+    "ancien_debut": "Vous vendez en Bourgogne depuis le Royaume-Uni et ne retrouvez plus votre acte ? Identifiez le notaire ou le service qui peut délivrer une copie.",
+    "h1": "Titre français perdu : le retrouver depuis le Royaume-Uni",
+    "carte": "Titre français perdu : le retrouver depuis le Royaume-Uni"
+  },
+  "/conseils-vendeurs/trouver-bon-locataire/": {
+    "titre": "Location, comment examiner un dossier de candidature",
+    "debut": "Pour examiner plusieurs candidatures à la location, appliquez les mêmes critères à chaque dossier. Vérifiez la cohérence des justificatifs fournis et les garanties proposées.",
+    "avant": "Trouver un bon locataire : la méthode",
+    "ancien_debut": "Un bon locataire, ce n'est pas seulement un gros salaire. C'est un dossier cohérent, un projet qui tient, et une personne qui va prendre soin du logement.",
+    "h1": "Trouver un bon locataire : la méthode.",
+    "carte": "Trouver un bon locataire : la méthode"
+  },
+  "/conseils-vendeurs/venarey-les-laumes-maison-equipements-acces/": {
+    "titre": "Venarey-les-Laumes : accès et équipements d’une maison",
+    "debut": "À Venarey-les-Laumes, pour une maison accolée, précisez si l’entrée, les passages et les équipements sont indépendants ou partagés. Reliez chaque indication au plan ou au document qui la confirme.",
+    "avant": "Venarey-les-Laumes : accès et équipements d’une maison",
+    "ancien_debut": "Pour vendre à Venarey-les-Laumes, préparez une matrice des accès et équipements d’une maison accolée, avec les documents disponibles.",
+    "h1": "Venarey-les-Laumes : préciser accès et équipements",
+    "desc": "Pour vendre une maison accolée à Venarey-les-Laumes, indiquez quels accès et équipements sont communs et lesquels sont réservés au logement.",
+    "ancienne_desc": "Pour vendre à Venarey-les-Laumes, préparez une matrice des accès et équipements d’une maison accolée, avec les documents disponibles.",
+    "carte": "Venarey-les-Laumes : préciser accès et équipements"
+  },
+  "/conseils-vendeurs/vendre-a-un-acheteur-etranger/": {
+    "titre": "Vendre à un acheteur étranger : ce qui change",
+    "debut": "Quand un acheteur réside à l’étranger, vérifiez avec le notaire les pièces nécessaires pour justifier les fonds et organiser la signature. Prévoyez le temps de les réunir avant de fixer une date.",
+    "avant": "Vendre à un acheteur étranger : ce qui change",
+    "ancien_debut": "Un acheteur belge, suisse ou américain s'intéresse à votre maison. Bonne nouvelle. Voici ce qui change, et ce qui ne change pas.",
+    "h1": "Vendre à un acheteur étranger : ce qui change pour vous.",
+    "carte": "Vendre à un acheteur étranger",
+    "paragraphes": {
+      "2d359d0afb9f18313d324a59689e18ca6159c3fc08d7955cb4fb7aec5db61e6a": "Adressez au notaire la liste des points à traduire et convenez avec l’acquéreur de la langue des échanges."
+    }
+  },
+  "/conseils-vendeurs/vendre-bien-bourgogne-depuis-belgique-actes-travaux/": {
+    "titre": "Vente en Bourgogne depuis la Belgique, retracer les travaux",
+    "debut": "Pour vendre votre maison de Bourgogne depuis la Belgique, comparez la description de l’acte aux aménagements actuels. Pour chaque transformation, réunissez les plans, les factures et les autorisations disponibles.",
+    "avant": "Vendre depuis la Belgique : retrouver les travaux du bien",
+    "ancien_debut": "Avant de vendre votre maison en Bourgogne depuis la Belgique, rapprocher le titre, les transformations visibles et les pièces de chaque chantier.",
+    "h1": "Vendre depuis la Belgique : retrouver les travaux du bien",
+    "carte": "Vendre depuis la Belgique : retrouver les travaux du bien"
+  },
+  "/conseils-vendeurs/vendre-chateau-dossier-aides-restauration/": {
+    "titre": "Vendre un château en Côte-d’Or après des travaux aidés",
+    "debut": "Pour chaque chantier du château, relevez les aides demandées, les décisions reçues et les montants versés. Distinguez les travaux terminés de ceux qui restent à réaliser.",
+    "avant": "Vente de château : examiner les aides de restauration",
+    "ancien_debut": "Aides demandées, accordées ou versées : préparer leur rapprochement avec les travaux avant la vente d’un château en Côte-d’Or.",
+    "h1": "Vendre un château : que devient le dossier des aides ?",
+    "carte": "Vendre un château : que devient le dossier des aides ?"
+  },
+  "/conseils-vendeurs/vendre-local-commercial-surfaces-vente-reserve/": {
+    "titre": "Vendre un local en Côte-d’Or, quelle surface annoncer ?",
+    "debut": "Sur le plan du local commercial, distinguez l’espace accessible aux clients, la réserve et les passages. Présentez ces surfaces avec celle du lot pour expliquer la répartition des mètres carrés.",
+    "avant": "Vendre un local : quels mètres carrés sont utilisables ?",
+    "ancien_debut": "Surface du lot, espace clients, réserve et circulation : présenter un local commercial avec un plan qui explique vraiment son fonctionnement.",
+    "h1": "Vendre un local : quels mètres carrés sont utilisables ?",
+    "carte": "Vendre un local : quels mètres carrés sont utilisables ?"
+  },
+  "/conseils-vendeurs/vendre-son-bien-en-vivant-a-l-etranger/": {
+    "titre": "Vendre son bien à Dijon quand on vit à l'étranger",
+    "debut": "Pour vendre un logement à Dijon depuis l’étranger, organisez l’accès au bien et les visites. Vérifiez avec le notaire les modalités de signature à distance et les démarches fiscales liées à votre résidence.",
+    "avant": "Vendre son bien à Dijon quand on vit à l'étranger",
+    "ancien_debut": "Vous êtes parti vivre ailleurs, et votre appartement ou votre maison est resté en Bourgogne. Voici comment je le vends pour vous, sans que vous ayez à revenir.",
+    "h1": "Vendre son bien à Dijon en vivant à l'étranger.",
+    "carte": "Vendre son bien en vivant à l'étranger",
+    "paragraphes": {
+      "cf91802fe68e0ea2f01054227b0aae91eeabba81d2b0f46fbb17c753e365f23a": "Demandez au notaire un décompte de vente précisant les sommes à régler, le solde éventuel du crédit et le montant à recevoir."
+    }
+  },
+  "/conseils-vendeurs/vente-americaine-origine-fonds-notaire/": {
+    "titre": "Financer un achat en Bourgogne après une vente américaine",
+    "debut": "Pour retracer l’origine des fonds, rapprochez le formulaire 1099-S du décompte final de la vente américaine. Montrez sur le relevé bancaire la somme reçue pour financer l’achat en Bourgogne.",
+    "avant": "Vente américaine : expliquer l’origine des fonds au notaire",
+    "ancien_debut": "1099-S, décompte final et relevé bancaire : relier le produit d’une vente américaine aux fonds de votre achat en Bourgogne.",
+    "h1": "Vente américaine : expliquer l’origine des fonds au notaire",
+    "carte": "Vente américaine : expliquer l’origine des fonds au notaire"
+  },
+  "/conseils-vendeurs/vente-angleterre-achat-france-engagement/": {
+    "titre": "Vendre en Angleterre avant d’acheter en Bourgogne",
+    "debut": "Placez sur un même calendrier l’acceptation de l’offre, l’échange des contrats anglais et le compromis en Bourgogne. Vérifiez à quel moment chaque partie s’engage dans chaque pays.",
+    "avant": "Vente anglaise et achat français : quand êtes-vous engagé ?",
+    "ancien_debut": "Offre acceptée, exchange of contracts et compromis : comprendre les engagements avant de relier une vente anglaise à un achat en Bourgogne.",
+    "h1": "Vente anglaise et achat français : quand êtes-vous engagé ?",
+    "carte": "Vente anglaise et achat français : quand êtes-vous engagé ?"
+  },
+  "/conseils-vendeurs/visiter-un-bien-a-distance-video/": {
+    "titre": "Visite immobilière à distance en vidéo",
+    "debut": "Le film présente les pièces et leurs accès. Pendant une visite en direct, demandez à revoir les détails qui vous intéressent et comparez les images aux documents du bien avant de vous décider.",
+    "avant": "Visiter un bien à distance : ma méthode en vidéo",
+    "ancien_debut": "La plupart de mes acheteurs de l'étranger ne se déplacent qu'une fois, pour le bien qu'ils ont déjà choisi. Voici comment ils choisissent depuis chez eux.",
+    "h1": "Visiter un bien à distance : ma méthode.",
+    "desc": "Préparer une visite vidéo depuis l’étranger, demander des vues en direct et rapprocher les images des plans et diagnostics du bien.",
+    "ancienne_desc": "Film, drone, visite WhatsApp en direct, documents envoyés avant : comment je fais visiter un bien à un acheteur qui vit à l'étranger.",
+    "paragraphes": {
+      "5b993c5744414725405526d496a0ae4497c8e821dedb84c4941b9123eaaff591": "Un plan numéroté permet de suivre le parcours de la caméra, de vérifier les accès et de retrouver une pièce pendant une visite en direct.",
+      "d3d25c9d80834a601971ef3c92380f6d3e6f84576f67becde4e5fb1a8f4c1118": "Un acheteur éloigné peut demander une vue du seuil, du passage entre deux pièces ou du paysage depuis une fenêtre. Notez les détails qui resteront à vérifier sur place."
+    },
+    "carte": "Visiter un bien à distance : ma méthode"
+  }
+}

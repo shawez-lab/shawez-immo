@@ -20,7 +20,62 @@ EDITION = re.compile(r'<meta property="og:image" content="https://shawez-immo\.c
 SITEMAP = '{http://www.sitemaps.org/schemas/sitemap/0.9}loc'
 PHOTO = re.compile(r'/(assets/biens/[^/]+/[^/"?]+)-\d+\.webp')
 GALERIE = re.compile(r'(<template id="bf-lb-t">)(.*?)(</template>)', re.S)
-VUE = re.compile(r'<figure>(<picture>.*?</picture>)(?:<figcaption aria-hidden="true">[^<]*</figcaption>)?</figure>', re.S)
+VUE = re.compile(r'<figure>(<picture>.*?</picture>)(?:<figcaption(?: aria-hidden="true")?>[^<]*</figcaption>)?</figure>', re.S)
+
+
+
+# Vues réutilisées entre plusieurs annonces. Une modification de l’image
+# invalide sa légende spécifique, même si le nom du fichier est inchangé.
+VUES_VERIFIEES = {
+    'assets/biens/461/studio-dijon-piece-principale-lit-coin-cuisine-01-640.webp':
+        ('abea2162cf542b8188574e4aa26ae814207aac40fdbbac68b8b8c15e58236047', 'Lit et coin cuisine · Photo aussi publiée sur la fiche 463'),
+    'assets/biens/463/immeuble-3-pieces-dijon-lit-coin-cuisine-05-640.webp':
+        ('abea2162cf542b8188574e4aa26ae814207aac40fdbbac68b8b8c15e58236047', 'Lit et coin cuisine · Photo aussi publiée sur la fiche 461'),
+    'assets/biens/461BALI/studio-dijon-piece-principale-lit-cuisine-bois-01-640.webp':
+        ('f32750215b04cd6371eafd1c03b97e8f3313513fba37857bd1119bd4da08876b', 'Lit et cuisine en bois · Photo aussi publiée sur la fiche 463'),
+    'assets/biens/463/immeuble-3-pieces-dijon-logement-lit-kitchenette-bois-03-640.webp':
+        ('f32750215b04cd6371eafd1c03b97e8f3313513fba37857bd1119bd4da08876b', 'Lit et cuisine en bois · Photo aussi publiée sur la fiche 461BALI'),
+    'assets/biens/474/appartement-2-pieces-dijon-escalier-sol-damier-02-640.webp':
+        ('c25a619df5f2caafcbd84168becba47c0bc9e65e8c694125f641377b0fc3620f', 'Escalier de l’immeuble et sol en damier'),
+    'assets/biens/533/appartement-2-pieces-dijon-escalier-sol-damier-03-640.webp':
+        ('c25a619df5f2caafcbd84168becba47c0bc9e65e8c694125f641377b0fc3620f', 'Escalier de l’immeuble et sol en damier'),
+    'assets/biens/474/appartement-2-pieces-dijon-piece-vide-cloisons-ouvertes-04-640.webp':
+        ('9d9359edbabfb5963ac28fe216e4476692a15d0164aa15b8f91ed9cba215c603', 'Cloisons ouvertes · Lot à confirmer sur plan'),
+    'assets/biens/533/appartement-2-pieces-dijon-piece-vide-cloisons-ouvertes-02-640.webp':
+        ('9d9359edbabfb5963ac28fe216e4476692a15d0164aa15b8f91ed9cba215c603', 'Cloisons ouvertes · Lot à confirmer sur plan'),
+    'assets/biens/474/appartement-2-pieces-dijon-passage-deux-pieces-travaux-05-640.webp':
+        ('298228c4aac1c5c5c9de7620228b5da4c4207c17baf8461b89b326dbfda35944', 'Passage entre deux pièces · Lot à confirmer sur plan'),
+    'assets/biens/533/appartement-2-pieces-dijon-passage-deux-pieces-travaux-04-640.webp':
+        ('298228c4aac1c5c5c9de7620228b5da4c4207c17baf8461b89b326dbfda35944', 'Passage entre deux pièces · Lot à confirmer sur plan'),
+    'assets/biens/474/appartement-2-pieces-dijon-piece-travaux-fenetres-06-640.webp':
+        ('167a638463c8da7b10ef166740d72244cffcccf99d2f8288d63658d43914a9e4', 'Pièce en travaux, côté fenêtres · Lot à confirmer sur plan'),
+    'assets/biens/533/appartement-2-pieces-dijon-piece-travaux-fenetres-01-640.webp':
+        ('167a638463c8da7b10ef166740d72244cffcccf99d2f8288d63658d43914a9e4', 'Pièce en travaux, côté fenêtres · Lot à confirmer sur plan'),
+    'assets/biens/474/appartement-2-pieces-dijon-facade-limmeuble-rue-07-640.webp':
+        ('ed706446337e5dd23af20476b2d7fd803ca7cb4388743eaf4d7e06d85622f03e', 'L’immeuble côté rue'),
+    'assets/biens/533/appartement-2-pieces-dijon-facade-limmeuble-rue-05-640.webp':
+        ('ed706446337e5dd23af20476b2d7fd803ca7cb4388743eaf4d7e06d85622f03e', 'L’immeuble côté rue'),
+    'assets/biens/474/appartement-2-pieces-dijon-facade-interieure-cour-08-640.webp':
+        ('18beb1b1e9c097de27e9e11ebdbde9b428e48cd34b5b0bd8a54269cc5529c794', 'Façade de l’immeuble vue depuis la cour'),
+    'assets/biens/533/appartement-2-pieces-dijon-facade-interieure-cour-06-640.webp':
+        ('18beb1b1e9c097de27e9e11ebdbde9b428e48cd34b5b0bd8a54269cc5529c794', 'Façade de l’immeuble vue depuis la cour'),
+    'assets/biens/474/appartement-2-pieces-dijon-cour-facades-claires-09-640.webp':
+        ('73121d5c697998042ceedb554b698e1611491d68670f15c46393753c5b349c59', 'Cour de l’immeuble · Droits d’usage à vérifier'),
+    'assets/biens/533/appartement-2-pieces-dijon-cour-facades-claires-07-640.webp':
+        ('73121d5c697998042ceedb554b698e1611491d68670f15c46393753c5b349c59', 'Cour de l’immeuble · Droits d’usage à vérifier'),
+}
+
+
+def legende_verifiee(src):
+    import hashlib
+    entree = VUES_VERIFIEES.get(src)
+    if not entree:
+        return ''
+    empreinte, texte = entree
+    photo = ROOT / src
+    if not photo.is_file() or hashlib.sha256(photo.read_bytes()).hexdigest() != empreinte:
+        return ''
+    return texte
 
 
 def urls(s):
@@ -81,6 +136,9 @@ def appliquer(s, chemin):
                 texte = ALT.get(src[1].lstrip('/'), '') if src else ''
                 court = texte.rsplit(', ', 1)[0].strip()
                 caption = '<figcaption aria-hidden="true">'+escape(court)+'</figcaption>' if court else ''
+                precision = legende_verifiee(src[1].lstrip('/')) if src else ''
+                if precision:
+                    caption = '<figcaption>'+escape(precision)+'</figcaption>'
                 return '<figure>'+m[1]+caption+'</figure>'
             s = GALERIE.sub(lambda m: m[1]+VUE.sub(legende, m[2])+m[3], s)
     if 'function reelHTML(' in s:

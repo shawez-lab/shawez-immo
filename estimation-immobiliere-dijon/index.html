@@ -1287,7 +1287,7 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
         </div>
         <div class="row2">
           <div class="field"><label for="f-email">E-mail</label><input type="email" id="f-email" name="email" autocomplete="email" placeholder="vous@exemple.fr" required><span class="msg">Cette adresse e-mail ne semble pas complète.</span></div>
-          <div class="field"><label for="f-tel">Téléphone <span class="hint">(facultatif, si vous préférez un appel)</span></label><input type="tel" id="f-tel" name="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78"><span class="msg">Il manque un chiffre dans le numéro.</span></div>
+          <div class="field"><label for="f-tel">Téléphone <span class="hint">(facultatif, si vous préférez un appel)</span></label><input type="tel" id="f-tel" name="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" aria-describedby="f-tel-msg"><span class="msg" id="f-tel-msg">Vérifiez votre numéro (9 à 15 chiffres, indicatif compris) ou laissez ce champ vide.</span></div>
         </div>
         <div class="field"><span class="lab">Si vous souhaitez un appel, à quel moment ?</span>
           <div class="pills" id="f-creneau" role="group" aria-label="Créneau"><button type="button" class="pill" data-v="Matin">Matin</button><button type="button" class="pill" data-v="Midi">Midi</button><button type="button" class="pill" data-v="Après-midi">Après-midi</button><button type="button" class="pill" data-v="Soir">Soir</button></div>
@@ -1391,7 +1391,7 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
 </section>
 </section>
 <!-- maillage --><nav class="shell maillage" aria-label="Pages liées" style="padding-block:clamp(32px,5vw,64px);"><p class="label">Pages liées</p><ul style="list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px;"><li><a class="link" href="/agent-immobilier-dijon/">Agent immobilier à Dijon</a></li><li><a class="link" href="/prix-immobilier-dijon/">Prix immobilier à Dijon</a></li><li><a class="link" href="/vendre-bien-immobilier-dijon/">Vendre un bien à Dijon</a></li><li><a class="link" href="/chateau-a-vendre-bourgogne/">Châteaux et biens de prestige</a></li><li><a class="link" href="/estimation-loyer-dijon/">Estimer le loyer</a></li></ul></nav><!-- /maillage -->
-</main>
+<nav class="shell" id="lecture-marche" aria-label="Évolution du marché" style="padding-block:14px 28px"><a class="link" style="display:inline-block;line-height:1.55;padding-block:12px" href="/marche-immobilier-dijon/#appartements">Appartements à Dijon, quelle évolution des prix par trimestre ?</a></nav></main>
 <footer>
   <div class="shell">
     <div class="ft">
@@ -1723,7 +1723,7 @@ buildMap($('#map-home')); buildMap($('#map-page'));
       /* surface facultative, mais pas négative, nulle ni farfelue : 5 à 2 000 m², ou vide */
       var sf=$('#f-surface'), sv=String(state.surface||'').trim().replace(',','.'); ok=err('#f-surface',(sf&&sf.validity&&sf.validity.badInput)||(sv!==''&&!(+sv>=5&&+sv<=2000)))&&ok; }
     if(n===3){ ok=err('#f-prenom',!(state.prenom||'').trim())&&ok; ok=err('#f-nom',!(state.nom||'').trim())&&ok;
-      var tel=(state.tel||'').replace(/\s/g,''); ok=err('#f-tel',tel!==''&&!/^(?:\+33|0033|0)[1-9](?:[.\-]?\d{2}){4}$/.test(tel))&&ok;
+      var tel=(state.tel||'').replace(/\s/g,''), chiffres=tel.replace(/\D/g,'').length; ok=err('#f-tel',tel!==''&&(tel.length>30||!/^[+\d][\d.\-()]+$/.test(tel)||chiffres<9||chiffres>15))&&ok;
       var em=(state.email||'').trim(); ok=err('#f-email',!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))&&ok;
       var c=$('#f-consent').checked; $('#f-consent-msg').style.display=c?'none':'block'; ok=c&&ok; }
     if(!ok){

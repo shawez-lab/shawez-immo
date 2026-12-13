@@ -59,6 +59,28 @@ def titre_visite(ref, fiche, variante=None):
                 return titre+' · '+montant+' €'
     return titre
 
+def titre_page(ref, titre):
+    """Le prix provient exclusivement de titre_visite et reste lié à la fiche."""
+    sujet, sep, prix = titre.rpartition(' · ')
+    if sep and prix.endswith(' €'):
+        court = re.sub(r'^(?:Un |Une |Le )', '', sujet)
+        court = court[0].upper() + court[1:]
+        court = court.replace('de neuf pièces', '9 pièces').replace('de six pièces', '6 pièces')
+        court = court.replace('visite en anglais', 'en anglais')
+        # Conserver la commune et distinguer les secondes visites du même bien.
+        court = {
+            '441': 'Maison à Plombières-lès-Dijon',
+            'maison-525': 'Maison à Neuilly-Crimolois, dressing',
+            'loft-483': 'Loft à Dijon, baignoire et cheminée',
+        }.get(ref, court)
+        libelle = court + sep + prix
+        return ('Vidéo · ' + libelle) if len(libelle) <= 51 else libelle
+    if titre.endswith('?'):
+        return 'Vidéo · ' + titre
+    libelle = titre + ' en vidéo'
+    return libelle + ' | Shawez Ali' if len(libelle + ' | Shawez Ali') < 60 else libelle
+
+
 def page(modele,slug,ref,player,v,edition=None,actifs=None,fiche=''):
     if edition:
         titre,desc,cues = edition['titre'],edition['description'],edition['reperes']
@@ -73,9 +95,11 @@ def page(modele,slug,ref,player,v,edition=None,actifs=None,fiche=''):
         if bien.startswith(('/videos/','/biens/')) and not any(bien.endswith('/'+x+'/') for x in (actifs or ())):
             bien,cta = '/biens-a-vendre-dijon/', 'Voir les biens disponibles'
     url = SITE+chemin
-    nom = titre+(' en vidéo | Shawez Ali' if len(titre + ' en vidéo | Shawez Ali') < 60 else ' en vidéo')
     if fiche:
         titre=titre_visite(ref,fiche,titre)
+        if not edition and not titre.endswith(' €'):
+            cta = 'Voir la fiche du bien'
+    nom = titre_page(ref, titre)
     duree = secondes(v['duration'])
     poster = miniature(v['thumbnailUrl'])
     graphe = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',modele,re.S)[1])
@@ -104,7 +128,7 @@ def page(modele,slug,ref,player,v,edition=None,actifs=None,fiche=''):
     audio=SON.get(ref,{})
     if edition:
         legende=''
-        if edition['categorie'] in ('Visites','Commerces') and ref!='v7':
+        if not fiche and edition['categorie'] in ('Visites','Commerces') and ref!='v7':
             legende='<p class="sa-muet">Film d’archive. La disponibilité et le prix du bien ont pu changer depuis le tournage.</p>'
         if ref in ('v10','v14','v32','v36'):
             legende='<p class="sa-muet">Les chiffres et les exemples sont ceux du film à la date du tournage. Pour les prix actuels, consultez les ventes enregistrées dans la commune.</p>'
@@ -151,6 +175,8 @@ def page(modele,slug,ref,player,v,edition=None,actifs=None,fiche=''):
             legende+='<p><a class="link" href="/videos/choisir-premiere-photo-annonce/">Choisir la première photo de son annonce</a></p>'
         if ref=='v21':
             legende+='<p class="sa-muet">Bande musicale sans commentaire de visite.</p>'
+        if ref=='v22':
+            legende+='<p class="sa-muet">Film sans commentaire de visite. Les repères décrivent les images.</p>'
     elif audio['type']=='parole':
         transcription=audio['texte']
         player=player.replace('</video>','<track kind="captions" srclang="fr" label="Français" src="/assets/maison/neuilly-469.vtt" default></video>')
@@ -161,6 +187,7 @@ def page(modele,slug,ref,player,v,edition=None,actifs=None,fiche=''):
     else:
         note='Film sans bande-son.' if audio['type']=='muet' else 'Bande musicale sans commentaire de visite.'
         legende='<p class="sa-muet">'+note+' Les repères décrivent les images.</p>'
+    player=re.sub(r'(<video\b[^>]*? aria-label=")[^"]*"',lambda m: m[1]+escape(titre)+'"',player,count=1)
     video['publisher']={'@id': SITE+'/#gravelin'}
     ajuster(video)
     if edition:
@@ -173,6 +200,14 @@ def page(modele,slug,ref,player,v,edition=None,actifs=None,fiche=''):
     liste = ''.join(f'<li><a href="?t={t}#visite-film" data-debut="{t}"><time datetime="PT{t}S">{t//60:02d}:{t%60:02d}</time>{escape(c)}</a></li>' for t,c in cues)
     if edition and edition.get('langue')=='en':
         legende=legende.replace('<summary>Extrait de la transcription</summary><p>', '<summary>Extrait de la transcription anglaise</summary><p lang="en">')
+    # Date de mise à disposition du film, indépendante de la vente et du tournage.
+    jour=video['uploadDate'][:10]
+    an,mois,num=jour.split('-')
+    mois_fr=('janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre')
+    libelle=f"{int(num)} {mois_fr[int(mois)-1]} {an}"
+    origine=f'Vidéo publiée le <time datetime="{jour}">{libelle}</time>.'
+    if fiche and titre.endswith(' €'):
+        origine+=f' Prix affiché sur <a class="link" href="{bien}">la fiche du bien</a>.'
     retour = ('/videos-immobilier-dijon/#collection','Tous les films') if edition else ('/videos-immobilier-dijon/#visites','Les films de visite')
     contenu = f'''<main id="main">
 <section class="route sa-cinema" data-route="{chemin}" aria-labelledby="titre-film">
@@ -182,6 +217,7 @@ def page(modele,slug,ref,player,v,edition=None,actifs=None,fiche=''):
     <a class="sa-retour" href="{retour[0]}">← {retour[1]}</a>
     <h1 id="titre-film">{escape(titre)}</h1>
     <p>{escape(desc)}</p>
+    <p class="sa-muet" data-origine-film>{origine}</p>
     <ol aria-label="Aller à un moment du film">{liste}</ol>
     {legende}<a class="sa-voir" href="{bien}">{escape(cta)} <span aria-hidden="true">→</span></a>
     <p data-film-direct><a href="{escape(urlsplit(video['contentUrl']).path)}">Ouvrir directement la vidéo (MP4)</a></p>
@@ -212,6 +248,13 @@ def construire():
         sortie=ROOT/'videos'/slug/'index.html'
         sauver(sortie,page(modele,slug,ref,extract[0],video,fiche=texte))
         action=bloc(f'<a class="sa-reperes" href="{cible}">Le film et ses repères <span aria-hidden="true">↗</span></a>')
+        if ref=='469' and SON[ref]['type']=='parole':
+            # Les marqueurs retirent ces ajouts avant de régénérer le lecteur de visite.
+            piste=bloc('<track kind="captions" srclang="fr" label="Français" src="/assets/maison/neuilly-469.vtt" default>')
+            texte=texte.replace(extract[0],extract[0].replace('</video>',piste+'</video>',1),1)
+            action+=bloc('<details class="sa-verbatim" data-texte-visite>'
+                         '<summary>Transcription de la visite</summary><p lang="fr">'
+                         +escape(SON[ref]['texte'])+'</p></details>')
         variantes={'483':('loft-483','36 s'), '525':('maison-525','18 s')}
         if ref in variantes:
             cle,temps=variantes[ref]

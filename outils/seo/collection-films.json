@@ -125,7 +125,7 @@
   },
   "equipe-v1": {
     "slug": "coulisses-tournage-hamac",
-    "titre": "Le tournage de la visite au jardin",
+    "titre": "Le tournage du plan du hamac à Dijon",
     "description": "Le cadre s’élargit pour montrer la caméra et le vidéaste face à Shawez Ali. On voit comment le plan du hamac a été tourné pour la visite de la maison à Dijon.",
     "reperes": [
       [
@@ -279,7 +279,7 @@
   },
   "v7": {
     "slug": "maison-poutres-billard",
-    "titre": "Un hébergement avec salle de billard",
+    "titre": "Maison Chevêche, gîte à Corcelles-les-Arts",
     "description": "Cet hébergement de séjour n’est pas à vendre. La visite passe de la cour au salon, puis montre la salle de billard, la salle d’eau et la chambre à deux lits sous les poutres.",
     "reperes": [
       [
@@ -313,7 +313,7 @@
   },
   "v31": {
     "slug": "dijon-antiquaires-sous-les-toits",
-    "titre": "Sous les toits du quartier des Antiquaires à Dijon",
+    "titre": "Appartement mansardé aux Antiquaires à Dijon",
     "description": "Le film situe l’immeuble dans le quartier des Antiquaires, puis montre l’implantation du coin repas et la manière dont la salle d’eau occupe la partie mansardée.",
     "reperes": [
       [
@@ -431,7 +431,7 @@
     "image": "/t3-dijon-balcon-cave-parking-poster.webp",
     "lien": [
       "/biens/501-appartement-dijon/",
-      "Consulter le prix actualisé et la visite du bien"
+      "Voir la fiche et la visite du bien"
     ],
     "largeur": 640,
     "hauteur": 1136,
@@ -441,8 +441,8 @@
   },
   "v1": {
     "slug": "trois-maisons-portail",
-    "titre": "Trois maisons autour d’une cour",
-    "description": "Un portail rouge marque l’entrée de cet ensemble de trois maisons. Les plans intérieurs montrent les poutres au plafond puis la disposition des chambres.",
+    "titre": "Le Presbytère de Culètre, gîte de dix places",
+    "description": "Un portail rouge ouvre sur les trois bâtiments du Presbytère de Culètre. La visite montre les poutres au plafond et la disposition des chambres.",
     "reperes": [
       [
         3,
@@ -471,7 +471,7 @@
   },
   "v40": {
     "slug": "maison-jardin-fenetres",
-    "titre": "Une maison avec jardin et fenêtres en longueur",
+    "titre": "Une maison de 230 m² avec jardin",
     "description": "Les fenêtres en longueur éclairent le salon. La visite montre ensuite les rangements de la cuisine et les aménagements des chambres, dont un bureau sous la fenêtre.",
     "reperes": [
       [

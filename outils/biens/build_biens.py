@@ -719,9 +719,11 @@ if(form){
   form.addEventListener('submit',function(e){ e.preventDefault();
     var manque=[]; ['prenom','nom','email'].forEach(function(k){ if(!val(k))manque.push(k); });
     if(val('email')&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email')))manque.push('email');
+    var tel=val('telephone').replace(/\s/g,''), chiffres=tel.replace(/\D/g,'').length;
+    if(tel!==''&&(tel.length>30||!/^[+\d][\d.\-()]+$/.test(tel)||chiffres<9||chiffres>15))manque.push('telephone');
     if(!val('consent'))manque.push('consent');
     $$('.field',form).forEach(function(f){ f.classList.remove('err'); });
-    if(manque.length){ manque.forEach(function(k){ var el=form.elements[k]; if(el){ var f=el.closest('.field'); if(f)f.classList.add('err'); } }); etat('ko','Merci de compléter : prénom, nom, e-mail valide et accord pour être recontacté.'); var el=form.elements[manque[0]]; if(el)el.focus(); return; }
+    if(manque.length){ manque.forEach(function(k){ var el=form.elements[k]; if(el){ var f=el.closest('.field'); if(f)f.classList.add('err'); } }); etat('ko',manque.length===1&&manque[0]==='telephone'?'Vérifiez votre numéro (9 à 15 chiffres, indicatif compris) ou laissez ce champ vide.':'Vérifiez les champs signalés et votre accord pour être recontacté.'); var el=form.elements[manque[0]]; if(el)el.focus(); return; }
     var b=$('button[type=submit]',form); b.disabled=true; etat('','Envoi de votre demande…');
     var corps={formulaire:'visite-bien',bien_ref:form.dataset.ref,bien_titre:form.dataset.titre,bien_url:location.href.split('#')[0].split('?')[0],type:form.dataset.type,commune:form.dataset.commune,
       prenom:val('prenom'),nom:val('nom'),email:val('email'),telephone:val('telephone').replace(/\s/g,''),creneau:val('creneau'),message:val('message'),
@@ -1015,7 +1017,98 @@ def galeries_communes(actifs, ph):
     return resultats
 
 
+def fiche_retiree(a, ph, medias, base, voisins):
+    """Un retrait du catalogue ne renseigne ni sur la vente ni sur son montant."""
+    ref, commune = a['ref'], a['commune']
+    route, nom = chemin_fiche(a), titre(a)
+    url = SITE + route
+    titre_archive = 'Archive · %s · Réf. %s' % (titre_court(a), ref)
+    description = '%s. Annonce retirée du catalogue. Réf. %s. Consulter les biens disponibles en Bourgogne.' % (nom, ref)
+    date = a.get('status_changed') or ''
+    try:
+        date_affichee = dt.date.fromisoformat(date).strftime('%d/%m/%Y')
+    except (ValueError, TypeError):
+        date_affichee = ''
+    historique = ('Annonce retirée de ce site le %s.' % date_affichee
+                  if date_affichee else 'Annonce retirée de ce site.')
+    if a.get('prix'):
+        historique += ' Le dernier prix affiché était de <strong>%s €</strong>.' % fr(a['prix'])
+    historique += ' Le retrait de l’annonce ne permet pas de confirmer une vente ni son montant.'
+    codes = {('Allerey-sur-Saône', '71350'): '71003', ('Bragny-sur-Saône', '71350'): '71054',
+             ('Saint-Vallier', '71230'): '71486', ('Arceau', '21310'): '21016', ('Bèze', '21310'): '21071'}
+    code = codes.get((commune, str(a.get('cp') or '')))
+    local = ('<p><a class="link" href="https://www.insee.fr/fr/statistiques/2011101?geo=COM-%s">'
+             'Logement et population à %s sur le site de l’Insee</a></p>' % (code, E(commune))) if code else ''
+    # parcours_local complète la rubrique Localisation si le guide de prix de la commune existe.
+    actifs = [(b, photos) for b, photos in voisins if b['status'] == 'en vente' and b['ref'] not in _DOUBLONS]
+    ici = [item for item in actifs if item[0]['commune'] == commune]
+    lien = '/biens-a-vendre-dijon/' + ('?commune=' + urllib.parse.quote(commune, safe='') if ici else '')
+    action = 'Voir les annonces de la commune' if ici else 'Voir les annonces disponibles'
+    lien_html = '<a class="btn btn-primary" href="%s">%s</a>' % (E(lien), action)
+    autres = ''
+    if actifs:
+        autres = ('<section class="bf-sec" aria-labelledby="h-sim2"><h2 id="h-sim2">%s</h2>'
+                  '<ul class="bf-sims bl-grid">%s</ul></section>'
+                  % ('Autres biens à ' + E(commune) if ici else 'Autres biens en Bourgogne',
+                     ''.join('<li class="bl-card">%s</li>' % carte(b, bp, medias) for b, bp in (ici or actifs))))
+    if commune == 'Dijon':
+        local += '<p><a class="link" href="/estimation-immobiliere-dijon/#quartiers">Comparer les neuf quartiers de Dijon</a></p>'
+    photo, images = '', []
+    if ph:
+        n, tailles = ph[0]
+        photo = '<div class="bf-archive-image">%s</div>' % picture(ref, n, tailles, nom, '(max-width:820px) 100vw, 43vw', eager=True)
+        images = ['%s/assets/biens/%s/%d-%d.webp' % (SITE, urllib.parse.quote(ref), n, tailles[-1][0])]
+    chiffres_html = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (E(k), E(v)) for k, v in chiffres(a))
+    # Conserver les données techniques connues à la date du retrait, sans offre ni invitation à visiter.
+    releve = list(details(a))
+    for label, classe in (('Classe énergie', dpe(a)[0]), ('Émissions de gaz à effet de serre', ges(a))):
+        if classe:
+            releve.append((label, classe))
+    notes = list(copro(a))
+    if a.get('energie'):
+        notes.append('Dépenses annuelles estimées à cette date, ' + a['energie'])
+    lignes = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (E(k), E(v)) for k, v in releve)
+    precisions = '<p>%s.</p>' % E(' · '.join(notes)) if notes else ''
+    dossier = ('<details class="bf-sec"><summary>Caractéristiques indiquées dans l’annonce d’origine</summary>'
+               '<dl class="bf-dl">%s</dl>%s</details>' % (lignes, precisions)) if lignes or notes else ''
+    local += ('<p class="bf-note">Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques '
+              '<a class="link" href="https://www.georisques.gouv.fr" target="_blank" rel="noopener">www.georisques.gouv.fr</a>.</p>')
+    main = ('<section class="route bf" data-route="%s" id="bf"><div class="shell">'
+            '<ol class="bi-crumb bf-crumbs"><li><a href="/">Accueil</a></li><li><a href="/biens-a-vendre-dijon/">Biens à vendre</a></li>'
+            '<li aria-current="page">Réf. %s</li></ol></div><div class="shell"><div class="bf-archive">'
+            '<div class="bf-title"><div class="tags"><span class="bi-st off">%s</span></div>'
+            '<h1>%s</h1><p class="where">%s · Réf. %s</p><p>%s</p><div id="visite">%s</div></div>%s</div>'
+            '<dl class="bf-keys">%s</dl>%s<section class="bf-sec" aria-labelledby="h-loc">'
+            '<h2 id="h-loc">Localisation</h2><p>%s.</p>%s</section>%s</div></section>'
+            % (E(route), E(ref), E(statut(a)), E(nom).replace(' m²', '&nbsp;m²'), E(lieu(a)), E(ref),
+               historique, lien_html, photo, chiffres_html, dossier, E(lieu(a)), local, autres))
+    bien = {'@type': SCHEMA.get(a['type'], 'Place'), 'name': nom,
+            'address': {'@type': 'PostalAddress', 'addressLocality': commune, 'postalCode': a.get('cp') or '', 'addressCountry': 'FR'}}
+    dimensions_logement(bien, a, fiche=True)
+    graph = [
+        {'@type': 'RealEstateListing', '@id': url + '#annonce', 'url': url, 'name': titre_archive,
+         'description': description, 'image': images, 'datePosted': a.get('first_seen'), 'inLanguage': 'fr-FR',
+         'about': bien, 'offers': {'@type': 'Offer', 'url': url, 'availability': disponibilite(a)}},
+        {'@type': 'WebPage', '@id': url + '#page', 'url': url, 'name': titre_archive,
+         'inLanguage': 'fr-FR', 'isPartOf': {'@id': SITE + '/#site'}, 'mainEntity': {'@id': url + '#annonce'}},
+        {'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Accueil', 'item': SITE + '/'},
+            {'@type': 'ListItem', 'position': 2, 'name': 'Biens à vendre', 'item': SITE + '/biens-a-vendre-dijon/'},
+            {'@type': 'ListItem', 'position': 3, 'name': 'Réf. %s' % ref, 'item': url}]}]
+    css = ('.bf-archive{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,5vw,70px);align-items:center}'
+           '.bf-archive>*{min-width:0}.bf-archive-image img{display:block;width:100%;height:auto;border-radius:var(--r-l)}'
+           '.bf-archive .btn{white-space:normal;text-align:center}.bf-archive .bf-title p{margin:0}'
+           '#bf{padding-bottom:110px}@media(max-width:820px){.bf-archive{grid-template-columns:1fr}}')
+    sticky = (lien_html + '<a class="btn ico" href="tel:%s" aria-label="Appeler Shawez">%s</a>' % (TEL, ICO['tel'])
+              + '<a class="btn ico" href="https://wa.me/%s" aria-label="Écrire sur WhatsApp">%s</a>' % (WA, ICO['wa']))
+    return page_html(base, route=route, titre_page=titre_archive, desc=description, canonical=url,
+                     image='%s/assets/biens/%s/og.jpg' % (SITE, urllib.parse.quote(ref)), image_alt=nom, main=main, graph=graph,
+                     css=CSS_FICHE + CSS_LISTE_SEUL + css, js='', sticky=sticky, robots='noindex,follow')
+
+
 def fiche(a, ph, medias, base, voisins, taux, partages=()):
+    if a['status'] == 'retirée':
+        return fiche_retiree(a, ph, medias, base, voisins)
     ref, m = a['ref'], medias.get(a['ref']) or {}
     url = SITE + chemin_fiche(a)
     canon = SITE + chemin_fiche(_DOUBLONS[ref]) if ref in _DOUBLONS else url
@@ -1133,12 +1226,11 @@ def fiche(a, ph, medias, base, voisins, taux, partages=()):
                     '<iframe src="%s" title="Visite virtuelle du bien" loading="lazy" allow="fullscreen; xr-spatial-tracking" allowfullscreen></iframe></div></section>' % E(tour))
     # énergie
     if a['type'] not in TERRAINS:
-        nd = 'pas encore reçu' if a.get('manuel') else 'Non indiquée dans l\'annonce'
         dpe_bloc = (('<h3>Classe énergie (DPE) : %s</h3>%s%s' % (lettre, echelle(lettre, DPE_COUL, 'Énergie'),
                      '<p class="bf-note" style="margin-top:8px">Classe indiquée dans la description de l\'annonce.</p>' if src_dpe == 'description' else ''))
-                    if lettre else '<h3>Classe énergie (DPE)</h3><p class="nd">%s : demandez le diagnostic, je vous l\'envoie.</p>' % ('Diagnostic ' + nd if a.get('manuel') else nd))
+                    if lettre else '<h3>Classe énergie (DPE)</h3><p class="nd">Classe non confirmée pour ce bien.</p>')
         ges_bloc = (('<h3>Émissions de gaz à effet de serre (GES) : %s</h3>%s' % (lg, echelle(lg, GES_COUL, 'Climat')))
-                    if lg else '<h3>Émissions de gaz à effet de serre (GES)</h3><p class="nd">%s : demandez le diagnostic, je vous l\'envoie.</p>' % ('Diagnostic ' + nd if a.get('manuel') else 'Non indiquées dans l\'annonce'))
+                    if lg else '<h3>Émissions de gaz à effet de serre (GES)</h3><p class="nd">Classe climat non confirmée pour ce bien.</p>')
         mesures = []
         if lettre and a.get('dpe_kwh_m2_an') is not None:
             mesures.append('%s kWhEP/m²/an' % fr(a['dpe_kwh_m2_an']))
@@ -1146,6 +1238,9 @@ def fiche(a, ph, medias, base, voisins, taux, partages=()):
             mesures.append('%s kg CO₂/m²/an' % fr(a['ges_kg_co2_m2_an']))
         cout = ('<p class="bf-note">%s.</p>' % E(' · '.join(mesures))) if mesures else ''
         cout += ('<p class="bf-note" style="margin-top:18px">Montant estimé des dépenses annuelles d\'énergie pour un usage standard : %s.</p>' % E(a['energie'])) if a.get('energie') else ''
+        if not lettre or not lg:
+            cout += ('<p class="bf-note">Avant de comparer les dépenses de chauffage, demandez la date du diagnostic, '
+                     'la surface prise en compte et le document correspondant au bien.</p>')
         if a.get('diagnostic_note'):
             cout += '<p class="bf-note">%s</p>' % E(a['diagnostic_note'])
         secs.append('<section class="bf-sec" aria-labelledby="h-nrg"><h2 id="h-nrg">Performance énergétique</h2><div class="bf-nrg"><div>%s</div><div>%s</div></div>%s'
@@ -1183,7 +1278,7 @@ def fiche(a, ph, medias, base, voisins, taux, partages=()):
                 '<div class="row"><div class="field"><label for="fv-prenom">Prénom</label><input type="text" id="fv-prenom" name="prenom" autocomplete="given-name" required></div>'
                 '<div class="field"><label for="fv-nom">Nom</label><input type="text" id="fv-nom" name="nom" autocomplete="family-name" required></div></div>'
                 '<div class="row"><div class="field"><label for="fv-email">E-mail</label><input type="email" id="fv-email" name="email" autocomplete="email" required></div>'
-                '<div class="field"><label for="fv-tel">Téléphone</label><input type="tel" id="fv-tel" name="telephone" autocomplete="tel" inputmode="tel"></div></div>'
+                '<div class="field"><label for="fv-tel">Téléphone (facultatif)</label><input type="tel" id="fv-tel" name="telephone" autocomplete="tel" inputmode="tel" aria-describedby="fv-tel-msg"><span class="msg" id="fv-tel-msg">Vérifiez votre numéro (9 à 15 chiffres, indicatif compris) ou laissez ce champ vide.</span></div></div>'
                 '<div class="field"><label for="fv-cr">Vos disponibilités</label><input type="text" id="fv-cr" name="creneau" maxlength="30" placeholder="ex. samedi matin"></div>'
                 '<div class="field"><label for="fv-msg">Message (facultatif)</label><textarea id="fv-msg" name="message" rows="3" maxlength="1500"></textarea></div>'
                 '<div class="hp" aria-hidden="true"><label for="fv-web">Ne pas remplir</label><input type="text" id="fv-web" name="website" tabindex="-1" autocomplete="off"></div>'

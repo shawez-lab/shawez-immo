@@ -1,0 +1,284 @@
+{
+  "publication": "2026-10-20",
+  "source": "https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees",
+  "fichiers": [
+    {
+      "url_figee": "https://static.data.gouv.fr/resources/demandes-de-valeurs-foncieres-geolocalisees/20261020-114721/full-2025.csv.gz",
+      "sha256": "85854e21f21151e94748e6bf11657f801951854179f381b7f6abfeb9d80040a9",
+      "taille_octets": 116267867,
+      "mutations_21_s1": 6080
+    },
+    {
+      "url_figee": "https://static.data.gouv.fr/resources/demandes-de-valeurs-foncieres-geolocalisees/20261020-114825/full-2026-s1.csv.gz",
+      "sha256": "18f4c6a2e7cfe333e3561a6415389099b20d274a7cce5522227f2c9ab8c8afd9",
+      "taille_octets": 51711646,
+      "mutations_21_s1": 6014
+    }
+  ],
+  "series": [
+    {
+      "an": 2025,
+      "periode": "M01",
+      "zone": "Dijon",
+      "nature": "Appartement",
+      "pieces": 0,
+      "n": 161,
+      "m2": 2571,
+      "surface": 52,
+      "prix": 128000
+    },
+    {
+      "an": 2025,
+      "periode": "M02",
+      "zone": "Dijon",
+      "nature": "Appartement",
+      "pieces": 0,
+      "n": 188,
+      "m2": 2759.0,
+      "surface": 51.5,
+      "prix": 125000.0
+    },
+    {
+      "an": 2025,
+      "periode": "M03",
+      "zone": "Dijon",
+      "nature": "Appartement",
+      "pieces": 0,
+      "n": 247,
+      "m2": 2561,
+      "surface": 55,
+      "prix": 124800
+    },
+    {
+      "an": 2025,
+      "periode": "M04",
+      "zone": "Dijon",
+      "nature": "Appartement",
+      "pieces": 0,
+      "n": 160,
+      "m2": 2490.0,
+      "surface": 53.0,
+      "prix": 127500.0
+    },
+    {
+      "an": 2025,
+      "periode": "M05",
+      "zone": "Dijon",
+      "nature": "Appartement",
+      "pieces": 0,
+      "n": 184,
+      "m2": 2618.5,
+      "surface": 53.0,
+      "prix": 125000.0
+    },
+    {
+      "an": 2025,
+      "periode": "M06",
+      "zone": "Dijon",
+      "nature": "Appartement",
+      "pieces": 0,
+      "n": 277,
+      "m2": 2685,
+      "surface": 53,
+      "prix": 124500
+    },
+    {
+      "an": 2025,
+      "periode": "S1",
+      "zone": "Dijon",
+      "nature": "Appartement",
+      "pieces": 0,
+      "n": 1217,
+      "m2": 2625,
+      "surface": 53,
+      "prix": 125900
+    },
+    {
+      "an": 2025,
+      "periode": "S1",
+      "zone": "Dijon",
+      "nature": "Maison",
+      "pieces": 0,
+      "n": 173,
+      "m2": 3214,
+      "surface": 86,
+      "prix": 273580
+    },
+    {
+      "an": 2025,
+      "periode": "T1",
+      "zone": "Dijon",
+      "nature": "Appartement",
+      "pieces": 0,
+      "n": 596,
+      "m2": 2650.0,
+      "surface": 53.0,
+      "prix": 126250.0
+    },
+    {
+      "an": 2025,
+      "periode": "T1",
+      "zone": "Dijon",
+      "nature": "Maison",
+      "pieces": 0,
+      "n": 95,
+      "m2": 3159,
+      "surface": 93,
+      "prix": 279800
+    },
+    {
+      "an": 2025,
+      "periode": "T2",
+      "zone": "Dijon",
+      "nature": "Appartement",
+      "pieces": 0,
+      "n": 621,
+      "m2": 2606,
+      "surface": 53,
+      "prix": 125000
+    },
+    {
+      "an": 2025,
+      "periode": "T2",
+      "zone": "Dijon",
+      "nature": "Maison",
+      "pieces": 0,
+      "n": 78,
+      "m2": 3319.0,
+      "surface": 83.5,
+      "prix": 265700.0
+    },
+    {
+      "an": 2026,
+      "periode": "M01",
+      "zone": "Dijon",
+      "nature": "Appartement",
+      "pieces": 0,
+      "n": 192,
+      "m2": 2712.0,
+      "surface": 51.0,
+      "prix": 119900.0
+    },
+    {
+      "an": 2026,
+      "periode": "M02",
+      "zone": "Dijon",
+      "nature": "Appartement",
+      "pieces": 0,
+      "n": 170,
+      "m2": 2621.5,
+      "surface": 53.0,
+      "prix": 124920.0
+    },
+    {
+      "an": 2026,
+      "periode": "M03",
+      "zone": "Dijon",
+      "nature": "Appartement",
+      "pieces": 0,
+      "n": 199,
+      "m2": 2778,
+      "surface": 55,
+      "prix": 133000
+    },
+    {
+      "an": 2026,
+      "periode": "M04",
+      "zone": "Dijon",
+      "nature": "Appartement",
+      "pieces": 0,
+      "n": 202,
+      "m2": 2676.5,
+      "surface": 54.5,
+      "prix": 127800.0
+    },
+    {
+      "an": 2026,
+      "periode": "M05",
+      "zone": "Dijon",
+      "nature": "Appartement",
+      "pieces": 0,
+      "n": 170,
+      "m2": 2705.0,
+      "surface": 52.5,
+      "prix": 131000.0
+    },
+    {
+      "an": 2026,
+      "periode": "M06",
+      "zone": "Dijon",
+      "nature": "Appartement",
+      "pieces": 0,
+      "n": 218,
+      "m2": 2702.5,
+      "surface": 56.5,
+      "prix": 137818.0
+    },
+    {
+      "an": 2026,
+      "periode": "S1",
+      "zone": "Dijon",
+      "nature": "Appartement",
+      "pieces": 0,
+      "n": 1151,
+      "m2": 2687,
+      "surface": 53,
+      "prix": 130000
+    },
+    {
+      "an": 2026,
+      "periode": "S1",
+      "zone": "Dijon",
+      "nature": "Maison",
+      "pieces": 0,
+      "n": 156,
+      "m2": 2972.5,
+      "surface": 87.0,
+      "prix": 263010.0
+    },
+    {
+      "an": 2026,
+      "periode": "T1",
+      "zone": "Dijon",
+      "nature": "Appartement",
+      "pieces": 0,
+      "n": 561,
+      "m2": 2686,
+      "surface": 53,
+      "prix": 124840
+    },
+    {
+      "an": 2026,
+      "periode": "T1",
+      "zone": "Dijon",
+      "nature": "Maison",
+      "pieces": 0,
+      "n": 78,
+      "m2": 3066.0,
+      "surface": 85.0,
+      "prix": 263010.0
+    },
+    {
+      "an": 2026,
+      "periode": "T2",
+      "zone": "Dijon",
+      "nature": "Appartement",
+      "pieces": 0,
+      "n": 590,
+      "m2": 2687.0,
+      "surface": 55.0,
+      "prix": 133000.0
+    },
+    {
+      "an": 2026,
+      "periode": "T2",
+      "zone": "Dijon",
+      "nature": "Maison",
+      "pieces": 0,
+      "n": 78,
+      "m2": 2922.5,
+      "surface": 88.5,
+      "prix": 265000.0
+    }
+  ]
+}

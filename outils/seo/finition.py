@@ -276,10 +276,31 @@ def traiter(s, chemin):
                   '<a class="link" style="line-height:2" href="/investir-a-dijon/">'
                   'Investir à Dijon · Simuler un rendement par quartier</a></nav>')
             s=s.replace('</main>',lien+'</main>',1)
+    if chemin in ('prix-immobilier-dijon/index.html','estimation-immobiliere-dijon/index.html',
+                  'prix-immobilier-cote-d-or/index.html','investir-a-dijon/index.html',
+                  'acheter-a-dijon/index.html','vendre-appartement-dijon/index.html',
+                  'vendre-maison-dijon/index.html','conseils-vendeurs/index.html'):
+        if 'id="lecture-marche"' not in s:
+            cible = 'maisons' if chemin.startswith('vendre-maison-') else 'appartements'
+            if chemin in ('prix-immobilier-dijon/index.html','prix-immobilier-cote-d-or/index.html'):
+                cible = 'mois'
+            labels = {'maisons': 'Maisons à Dijon, comparer les prix et les surfaces vendues',
+                      'appartements': 'Appartements à Dijon, quelle évolution des prix par trimestre ?',
+                      'mois': 'À Dijon, comparer les ventes mois par mois en 2025 et 2026'}
+            lien = ('<nav class="shell" id="lecture-marche" aria-label="Évolution du marché" style="padding-block:14px 28px">'
+                    '<a class="link" style="display:inline-block;line-height:1.55;padding-block:12px" '
+                    'href="/marche-immobilier-dijon/#'+cible+'">'+labels[cible]+'</a></nav>')
+            ancre = '<nav id="guides-acheteur"'
+            if ancre in s:
+                s=s.replace(ancre,lien+ancre,1)
+            else:
+                s=s.replace('</main>',lien+'</main>',1)
     s=presentation(s,chemin)
     s=film_article(s,chemin)
     s=film_annonce(s,chemin)
     s=extraits(s,chemin)
+    from . import entrees
+    s=entrees.appliquer(s,chemin)
     s=titres(s,chemin)
     s=aligner(s,chemin)
     s=dates_redaction(s,chemin)
@@ -301,4 +322,6 @@ def finaliser(root):
     if flux.is_file():
         source=flux.read_text(encoding='utf-8')
         cible=medias_site.urls(source)
+        from . import entrees
+        cible=entrees.flux(cible)
         if cible!=source:flux.write_text(cible,encoding='utf-8')

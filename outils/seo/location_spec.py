@@ -71,7 +71,7 @@ L_LOCAT = ("Louer un appartement à Dijon (locataires)", "/louer-appartement-dij
 L_A1 = ("Louer son appartement : le guide du propriétaire", "/conseils-vendeurs/louer-appartement-dijon-guide-proprietaire/")
 L_A2 = ("Location meublée ou vide : que choisir", "/conseils-vendeurs/location-meublee-ou-vide-dijon/")
 L_A3 = ("Les documents obligatoires pour louer", "/conseils-vendeurs/documents-obligatoires-location/")
-L_A4 = ("Trouver un bon locataire : la méthode", "/conseils-vendeurs/trouver-bon-locataire/")
+L_A4 = ("Location, comment examiner un dossier de candidature", "/conseils-vendeurs/trouver-bon-locataire/")
 L_HONO = ("Le barème des honoraires", "/honoraires/")
 
 COMMUNES = [  # slug, nom
@@ -757,9 +757,9 @@ P.append(article(
 
 P.append(article(
   "trouver-bon-locataire", "Trouver un bon locataire",
-  title="Trouver un bon locataire : la méthode",
+  title="Location, comment examiner un dossier de candidature",
   description="Annonce, premier appel, visite, dossier, garant ou Visale, choix final : la méthode de Shawez Ali, agent immobilier à Dijon, pour trouver un bon locataire.",
-  h1="Trouver un bon locataire : <em>la méthode.</em>", h1_plain="Trouver un bon locataire : la méthode",
+  h1="Trouver un bon locataire : <em>la méthode.</em>", h1_plain="Location, comment examiner un dossier de candidature",
   lede="Un bon locataire, ce n'est pas seulement un gros salaire. C'est un dossier cohérent, un projet qui tient, et une personne qui va prendre soin du logement.",
   image="/assets/shawez-ali-telephone-costume-bleu.webp", image_alt="Shawez Ali au téléphone avec un candidat locataire", img_w=1200, img_h=1500,
   intro="Choisir un locataire, c'est la décision la plus importante d'une location. Une erreur se paie pendant des mois ; un bon choix vous fait oublier la location pendant des années. Voici la méthode que j'applique à chaque mise en location.",

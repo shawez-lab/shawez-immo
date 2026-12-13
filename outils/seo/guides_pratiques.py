@@ -127,6 +127,11 @@ def pages(root):
         if s.count('href="'+url+'"')<3 or f'id="r-{slug}"' not in s or len(titre)>=60 or len(desc)>=155:
             raise ValueError('Gabarit du guide à vérifier '+slug)
         result[slug+'/index.html']=s
+    if __package__:
+        from . import marche
+    else:
+        import marche
+    result[marche.SLUG+'/index.html'] = marche.produire(root, modele, base)
     return result
 
 
