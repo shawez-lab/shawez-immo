@@ -974,7 +974,37 @@ def contact_fiche(s, a):
     return s
 
 
-def fiche(a, ph, medias, base, voisins, taux):
+def galeries_communes(actifs, ph):
+    """Signaler les vues identiques sans déduire une adresse ou une identité de lots."""
+    import hashlib
+    groupes, resultats = {}, {}
+    for a in actifs:
+        if (a['ref'] not in _DOUBLONS and a['status'] in ACTIFS
+                and a.get('surface') and len(ph.get(a['ref'], [])) >= 3):
+            groupes.setdefault((a['type'], a['commune']), []).append(a)
+    for groupe in groupes.values():
+        if len(groupe) < 2:
+            continue
+        vues = {}
+        for a in groupe:
+            ref = a['ref']
+            vues[ref] = set()
+            for n, tailles in ph[ref]:
+                fichier = chemin_media(ref, '%d-%d.webp' % (n, tailles[0][0]))
+                with open(fichier, 'rb') as f:
+                    vues[ref].add(hashlib.sha256(f.read()).digest())
+        for a in groupe:
+            ref = a['ref']
+            for b in groupe:
+                if a['surface'] == b['surface'] or ref == b['ref']:
+                    continue
+                total = len(vues[ref] & vues[b['ref']])
+                if total >= 3 and total * 2 > max(len(vues[ref]), len(vues[b['ref']])):
+                    resultats.setdefault(ref, []).append((total, b))
+    return resultats
+
+
+def fiche(a, ph, medias, base, voisins, taux, partages=()):
     ref, m = a['ref'], medias.get(a['ref']) or {}
     url = SITE + chemin_fiche(a)
     canon = SITE + chemin_fiche(_DOUBLONS[ref]) if ref in _DOUBLONS else url
@@ -1048,6 +1078,18 @@ def fiche(a, ph, medias, base, voisins, taux):
             nom_fiche += ', inspiration ' + ambiance[1].title()
     entete = ('<div class="bf-title"><div class="tags">%s</div><h1>%s</h1><p class="where">%s · Réf. %s</p></div><dl class="bf-keys">%s</dl>'
               % (tags, E(nom_fiche).replace(' m²','&nbsp;m²'), E(lieu(a)), E(ref), keys)) + card.replace('{cls}', 'bf-mob')
+
+    if partages:
+        liens = ''.join(
+            '<p class="bf-note">%d photos de cette galerie figurent aussi sur la '
+            '<a class="link" href="%s">fiche de %s&nbsp;m² (réf. %s)</a>.</p>'
+            % (nombre, E(chemin_fiche(autre)), E(fr(autre['surface'], True)), E(autre['ref']))
+            for nombre, autre in partages)
+        entete += ('<aside class="bf-sec" aria-labelledby="h-galerie-commune">'
+                   '<h2 id="h-galerie-commune">Repérer le bon lot</h2>%s'
+                   '<p>Cette annonce concerne le lot de %s&nbsp;m². Demandez son plan coté '
+                   'pour vérifier les dimensions et la disposition des pièces avant la visite.</p></aside>'
+                   % (liens, E(fr(a['surface'], True))))
 
     # --- sections
     secs = []
@@ -1400,6 +1442,7 @@ def construire(etat=None):
     _TITRES.clear()
     _DOUBLONS.clear()
     _DOUBLONS.update(doublons(visibles))
+    partages = galeries_communes(actifs, ph)
     faites, plan = set(), []
     for a in tous:
         proches = [b for b in actifs if b['ref'] != a['ref'] and (b['commune'] == a['commune'] or b['type'] == a['type'])]
@@ -1420,7 +1463,7 @@ def construire(etat=None):
                 return False
             proches = [b for b in actifs if comparable(b)]
         proches.sort(key=lambda b: (b['type'] != a['type'], b['commune'] != a['commune'], abs((b.get('prix') or 0) - (a.get('prix') or 0))))
-        ecrire(P(chemin_fiche(a).strip('/'), 'index.html'), fiche(a, ph[a['ref']], medias, base, [(b, ph[b['ref']]) for b in proches[:3]], taux))
+        ecrire(P(chemin_fiche(a).strip('/'), 'index.html'), fiche(a, ph[a['ref']], medias, base, [(b, ph[b['ref']]) for b in proches[:3]], taux, partages.get(a['ref'], ())))
         faites.add(chemin_fiche(a))
         if en_ligne(a) and a['ref'] not in _DOUBLONS:
             plan.append((chemin_fiche(a), max(a.get('status_changed') or a['first_seen'], a['first_seen'])))

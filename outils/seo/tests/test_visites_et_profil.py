@@ -11,6 +11,26 @@ from outils.seo import films, finition
 
 
 class VisitesEtProfil(unittest.TestCase):
+    def test_galeries_communes(self):
+        import tempfile
+        from unittest.mock import patch
+        from outils.biens import build_biens as biens
+        def annonce(ref, surface, commune='Dijon', status='en vente'):
+            return dict(ref=ref, surface=surface, commune=commune, type='Appartement', status=status)
+        a, b = annonce('x', 25), annonce('y', 40)
+        photos = {ref: [(i, [(640, 427)]) for i in range(4)] for ref in ('x', 'y')}
+        with tempfile.TemporaryDirectory() as d:
+            for i in range(8):
+                (Path(d) / str(i)).write_text(str(i))
+            def fichier(ref, nom):
+                return Path(d) / str(int(nom.split('-')[0]))
+            with patch.object(biens, 'chemin_media', fichier):
+                self.assertEqual(biens.galeries_communes([a, b], photos), {'x': [(4, b)], 'y': [(4, a)]})
+                for autre in [annonce('y', 40, 'Chenôve'), annonce('y', 25), annonce('y', 40, status='retirée')]:
+                    self.assertFalse(biens.galeries_communes([a, autre], photos))
+                photos['x'] = [(i, [(640, 427)]) for i in range(2, 6)]
+                self.assertFalse(biens.galeries_communes([a, b], photos))
+
     def test_prix_de_la_visite(self):
         def titre(prix, etat='InStock', devise='EUR'):
             offre = {'price': prix, 'priceCurrency': devise, 'availability': 'https://schema.org/' + etat}
