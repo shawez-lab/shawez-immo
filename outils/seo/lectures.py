@@ -10,7 +10,7 @@ VE='en/buying-property-in-france-from-abroad/index.html'
 DONNEES={
 FR:(
 'En France métropolitaine, les acquéreurs étrangers résidant hors de France ont réalisé 1,8 % des transactions de logements anciens en 2022, selon les Notaires de France.',
-'Quelle part des ventes de logements anciens revient aux acheteurs étrangers non résidents ? Comprendre les données notariales et leurs limites en Bourgogne.',
+'Achats de logements anciens par les étrangers non résidents en France en 2022. Comment lire les chiffres des notaires depuis la Bourgogne ?',
 'Un ressortissant belge installé à Dijon et un ressortissant belge vivant à Bruxelles ont la même nationalité. Seul le second relève ici de la catégorie des acquéreurs étrangers non résidents.',
 [
 ('part','À quelles ventes le chiffre se rapporte-t-il ?', 'Le taux de 1,8 % porte sur les ventes de logements anciens en France métropolitaine. La note des notaires publiée en juillet 2023 décrit les achats de 2022. Elle ne donne pas une estimation du marché actuel de Dijon.'),
