@@ -875,7 +875,7 @@ def carte(a, ph, medias, eager=False):
 
 
 # ------------------------------------------------------------------------------------------------ SEO des fiches
-# Titres ≤ 60 caractères et uniques, descriptions ≤ 160 ; une annonce publiée deux fois (même bien, deux références)
+# Titres ≤ 59 caractères et uniques, descriptions ≤ 154 ; une annonce publiée deux fois (même bien, deux références)
 # pointe sa canonical vers la première et sort du sitemap (contenu dupliqué).
 _TITRES, _DOUBLONS = set(), {}
 
@@ -907,9 +907,11 @@ def desc_seo(t, prix, at, ref):
     for n in (3, 2, 1, 0):
         d = '%s%s. %s Visite avec Shawez Ali, agent immobilier à Dijon. Réf. %s.' % (t, px, (', '.join(at[:n]) + '.') if at and n else '', ref)
         d = d.replace('.  ', '. ')
-        if len(d) <= 160:
+        if len(d) <= 154:
             return d
-    return ('%s%s. Visite avec Shawez Ali, agent immobilier. Réf. %s.' % (t, px, ref))[:160]
+        if len(d) <= 160:
+            return d.replace(', agent immobilier à Dijon. Réf.', '. Réf.')
+    return ('%s%s. Visite avec Shawez Ali, agent immobilier. Réf. %s.' % (t, px, ref))[:154]
 
 
 def doublons(annonces):

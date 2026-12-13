@@ -32,6 +32,19 @@ class VisitesEtProfil(unittest.TestCase):
             fiche = '<script type="application/ld+json">' + json.dumps(doc) + '</script>'
             self.assertEqual(films.titre_visite('loft-483', fiche, 'Loft à Dijon'), 'Loft à Dijon'+attendu)
 
+    def test_longueurs_des_pages_indexables(self):
+        from html import unescape
+        from urllib.parse import urlsplit
+        from xml.etree import ElementTree as ET
+        for loc in ET.parse(ROOT / 'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc'):
+            page = ROOT / urlsplit(loc.text).path.strip('/') / 'index.html'
+            source = page.read_text(encoding='utf-8')
+            titre = re.search(r'<title>(.*?)</title>',source,re.S|re.I)
+            desc = re.search(r'<meta\s+name="description"\s+content="([^"]*)"',source,re.I)
+            for valeur,limite in ((titre,60),(desc,155)):
+                self.assertIsNotNone(valeur,loc.text)
+                self.assertLess(len(' '.join(unescape(valeur[1]).split())),limite,loc.text)
+
     def test_questions_du_profil_et_de_l_accueil(self):
         for k, nb in [('index.html',6), ('shawez-ali-agent-immobilier-dijon/index.html',5)]:
             s=(ROOT/k).read_text(encoding='utf-8')
