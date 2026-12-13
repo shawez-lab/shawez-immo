@@ -50,6 +50,31 @@ class SearchReponses(unittest.TestCase):
             debuts.append(infos[cle][0][1])
         self.assertEqual(len(set(debuts)), 5)
 
+    def test_termes_publics_des_articles(self):
+        from html.parser import HTMLParser
+
+        class Texte(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.ignorer, self.texte = False, []
+            def handle_starttag(self, tag, attrs):
+                if tag in ('script', 'style'):
+                    self.ignorer = True
+                self.texte.extend(v for k, v in attrs if k in ('alt', 'title') and v)
+            def handle_endtag(self, tag):
+                if tag in ('script', 'style'):
+                    self.ignorer = False
+            def handle_data(self, data):
+                if not self.ignorer:
+                    self.texte.append(data)
+
+        interdit = re.compile(r'\bmeilleur(?:e|es|s)?\b|\bn\s*[°º]\s*1\b|\bia\b', re.I)
+        for chemin in (ROOT / 'conseils-vendeurs').glob('*/index.html'):
+            extracteur = Texte()
+            extracteur.feed(chemin.read_text())
+            extracteur.close()
+            self.assertIsNone(interdit.search(' '.join(extracteur.texte)), chemin.name + ' ' + chemin.parent.name)
+
     def test_identite_et_video_inchangee(self):
         video = {'@type': 'VideoObject', 'name': 'Film', 'contentUrl': '/film.mp4'}
         graph = [
