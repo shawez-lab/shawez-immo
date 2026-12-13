@@ -179,7 +179,13 @@ class Accueil(unittest.TestCase):
     def test_images_presentes_et_dimensionnees(self):
         corps = self.page[self.page.index('<main'):self.page.index('</main>')]
         for img in re.findall(r'<img\b[^>]*>', corps):
-            src = re.search(r'\bsrc="(/[^"?]+)', img).group(1)
+            if 'class="ma-vue"' in img:
+                # Les autres photos de l’arche attendent le premier geste du visiteur.
+                src = re.search(r'\bdata-image="(/[^"?]+)', img).group(1)
+                self.assertIn('data-image-set="',img)
+                self.assertNotIn(' src=',img)
+            else:
+                src = re.search(r'\bsrc="(/[^"?]+)', img).group(1)
             with self.subTest(image=src):
                 self.assertTrue((ROOT / src.lstrip('/')).is_file())
                 self.assertRegex(img, r'\bwidth="\d+"')

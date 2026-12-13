@@ -1104,7 +1104,7 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
 <link rel="preload" href="/assets/maison/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/maison/identite.css?v=d0646a1475c6">
 <link rel="stylesheet" href="/assets/maison/visites.css?v=503b2958a3be">
-<script defer src="/assets/maison/visites.js?v=3b1f33f10928"></script>
+<script defer src="/assets/maison/visites.js?v=e9a46b15215f"></script>
 <!-- /maison-bourgogne -->
 <style id="marque-v1">:root{color-scheme:light;--font-serif:Newsreader,Georgia,serif;--font-text:Manrope,Arial,sans-serif;--font-display:var(--font-text);--font-note:var(--font-text)}</style>
 </head>
@@ -1406,7 +1406,7 @@ $$('.film').forEach(function(box){
 /* ---------- ROUTEUR ---------- */
 var routes={}; $$('.route').forEach(function(r){routes[r.getAttribute('data-route')]=r;});
 var ALIAS={'/methode':'/vendre','/histoire':'/a-propos','/films':'/videos','/realisations':'/videos'};
-var TITLES={'/':'Agent immobilier à Dijon','/estimation':'Estimer mon bien','/vendre':'Vendre à Dijon','/commerces':'Commerces','/conseils':'Conseils aux vendeurs','/conseils/choisir-agent-immobilier-dijon':'Choisir le meilleur agent immobilier à Dijon','/conseils/prix-affiche-prix-signe-dijon':'Prix affiché, prix signé','/conseils/trois-premieres-semaines-vente':'Les trois premières semaines','/conseils/vendre-un-commerce-dijon':'Vendre un commerce à Dijon','/conseils/premiere-photo-annonce-immobiliere':'La première photo de votre annonce','/a-propos':'À propos','/videos':'Vidéos','/podcast':'Podcast','/territoire':'Territoire','/avis':'Avis','/contact':'Contact','/honoraires':'Honoraires','/mentions-legales':'Mentions légales','/confidentialite':'Confidentialité','/cookies':'Cookies','/merci':'Merci','/simulateur':'Simulateur de prêt','/404':'Mauvaise adresse'};
+var TITLES={'/':'Agent immobilier à Dijon','/estimation':'Estimer mon bien','/vendre':'Vendre à Dijon','/commerces':'Commerces','/conseils':'Conseils aux vendeurs','/conseils/choisir-agent-immobilier-dijon':'Choisir son agent immobilier à Dijon','/conseils/prix-affiche-prix-signe-dijon':'Prix affiché, prix signé','/conseils/trois-premieres-semaines-vente':'Les trois premières semaines','/conseils/vendre-un-commerce-dijon':'Vendre un commerce à Dijon','/conseils/premiere-photo-annonce-immobiliere':'La première photo de votre annonce','/a-propos':'À propos','/videos':'Vidéos','/podcast':'Podcast','/territoire':'Territoire','/avis':'Avis','/contact':'Contact','/honoraires':'Honoraires','/mentions-legales':'Mentions légales','/confidentialite':'Confidentialité','/cookies':'Cookies','/merci':'Merci','/simulateur':'Simulateur de prêt','/404':'Mauvaise adresse'};
 function parseHash(){var h=location.hash||'#/';return h.replace(/^#/,'');}
 function show(path,scrollTop){
   path=ALIAS[path]||path; if(!routes[path]){path='/404';}

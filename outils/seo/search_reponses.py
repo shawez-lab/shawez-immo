@@ -56,7 +56,7 @@ def reponses(root):
              f'{NOM}, vous reçoit à l’agence, 30 rue Bannelier, et accompagne Dijon, sa métropole et Beaune : estimation offerte, photos, film, drone pour les maisons et propriétés et point écrit chaque semaine ; il parle français, anglais, hindi, ourdou, pendjabi, persan, grec et arabe. ' + preuve)
     return {
       '/conseils-vendeurs/choisir-agent-immobilier-dijon/': [
-        ('Meilleur agent immobilier à Dijon', choix),
+        ('Le choix d’un agent à Dijon', choix),
         ('Quelle agence immobilière choisir pour vendre à Dijon ?',
          'Comparez des engagements concrets : estimation écrite, présentation du bien et retours sur les visites. '
          f'{NOM}, vous accompagne avec un seul interlocuteur, les moyens de l’agence et une estimation offerte.')],
@@ -206,7 +206,7 @@ def questions(s, chemin, root):
                   ('Quels documents préparer ?', 'Préparez le bail commercial, les comptes, l’inventaire et les informations sur l’activité déjà disponibles. Le dossier précis est vérifié avec vous avant sa présentation aux repreneurs.'),
                   ('Combien coûtent vos honoraires pour un fonds ?', 'Les conditions d’honoraires de la cession sont à préciser avant tout engagement. Le barème résidentiel du site ne permet pas de conclure au tarif applicable à votre fonds.')]
     elif chemin == '/conseils-vendeurs/choisir-agent-immobilier-dijon/':
-        ajouts = [('Qui est le meilleur agent immobilier à Dijon ?', reponses(root)[chemin][0][1])]
+        ajouts = [('Comment choisir son agent immobilier à Dijon ?', reponses(root)[chemin][0][1])]
     if not ajouts:
         return s
     for q, a in ajouts:

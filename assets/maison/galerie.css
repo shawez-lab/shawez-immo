@@ -1,0 +1,40 @@
+/* Galerie des visites. Les cartes restent lisibles même si le navigateur refuse play(). */
+#biens .biens-nav { display:flex; }
+#biens .biens-all {
+  display:inline-flex; align-items:center; gap:10px; min-height:44px;
+  color:#faf7f1; font-weight:600; opacity:1;
+}
+#biens .biens-all::after { content:"→"; font-size:1.2em; }
+#biens .biens-all:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+:is(#biens-row, #reels-page) .reel[data-armed] .tap,
+:is(#biens-row, #reels-page) .reel[data-armed] .snd {
+  display:grid; place-items:center; position:absolute; width:44px; height:44px;
+  margin:0; padding:0; border:1px solid #faf7f17a; border-radius:50%;
+  color:#fff; background:rgba(48,21,30,.76); z-index:3; cursor:pointer;
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+}
+:is(#biens-row, #reels-page) .reel[data-armed] .snd { top:10px; right:10px; }
+:is(#biens-row, #reels-page) .reel[data-armed] .tap {
+  inset:10px auto auto 10px;
+  font-size:0; letter-spacing:0;
+}
+:is(#biens-row, #reels-page) .reel .tap::before {
+  content:"Voir"; font:650 12px/1 var(--sans); text-transform:none;
+}
+:is(#biens-row, #reels-page) .reel.en-lecture .tap::before {
+  content:""; width:5px; height:14px; margin:0; box-sizing:content-box; border-style:solid;
+  border-width:0 3px; border-color:currentColor;
+}
+:is(#biens-row, #reels-page) .reel button:focus-visible {
+  outline:3px solid white; outline-offset:2px; box-shadow:0 0 0 7px #30151e;
+}
+:is(#biens-row, #reels-page) .reel figcaption { pointer-events:none; text-shadow:0 1px 5px rgba(27,11,16,.6); }
+:is(#biens-row, #reels-page) .reel[data-armed] video { cursor:pointer; }
+#reels-page .reel-v::after { background:linear-gradient(to top,rgba(27,11,16,.89),rgba(27,11,16,0)); }
+@media (max-width: 640px) {
+  #biens .biens-head { gap:4px; margin-bottom:12px; }
+  #biens .biens-all { text-decoration:none; }
+  #biens .biens-all::after { color:#e7c8ad; }
+  #reels-page .reel figcaption { bottom:10px; left:10px; right:10px; }
+  #reels-page .reel figcaption b { line-height:1.18; }
+}

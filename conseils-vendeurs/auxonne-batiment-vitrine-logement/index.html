@@ -1115,6 +1115,7 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
 <link rel="preload" href="/assets/maison/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/maison/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/maison/identite.css?v=d0646a1475c6">
+<link rel="stylesheet" href="/assets/maison/liaisons.css?v=157551f3a1ba">
 <link rel="stylesheet" href="/assets/maison/journal.css?v=845ef9afbe7d">
 <link rel="stylesheet" href="/assets/maison/partage.css?v=9fc5dd68cb91">
 <script defer src="/assets/maison/partage.js?v=f26aebd98145"></script>
@@ -1201,6 +1202,7 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
 <h2 id="section-5">Une synthèse que l’on peut vraiment utiliser</h2>
 <p>Réunissez la fiche des portes, les plans et une courte liste des pièces manquantes. Utilisez des noms constants dans l’ensemble du dossier : un même espace ne doit pas devenir « réserve », « studio » puis « chambre » selon le support. Lorsque son statut n’est pas établi, conservez une désignation descriptive et une question explicite.</p>
 <p>Pour vendre votre bien à Auxonne, vous pouvez <a href="https://shawez-immo.com/estimer/">solliciter une estimation offerte</a> auprès de Shawez Ali, agent immobilier chez GRAVELIN IMMO. Une présentation précise des accès et des usages permettra d’aborder ensuite le positionnement du bâtiment, sans confondre son caractère, son occupation et les possibilités qui restent à étudier.</p>
+<!-- lectures-locales --><div class="sa-local"><span>Le marché local</span><a href="/prix-immobilier-auxonne/">Consulter les prix de vente à Auxonne</a></div><!-- /lectures-locales -->
 <section aria-label="Sources et références"><h2>Sources et références</h2><ul><li><a href="https://www.auxonne.fr/static/663a3b0e4e693cd64f9cfb17ad16e5ad/--0918-1428-urbanisme-exposition-spr-1-le-patrimoine-architectural-et-urbain1.pdf" rel="noopener">Ville d’Auxonne — Le patrimoine architectural et urbain, panneau SPR</a></li></ul></section>
 <div class="card" style="margin-top:32px"><h2>Parlons de votre bien</h2><a class="btn btn-primary" href="/estimer/">Demander une estimation offerte <span aria-hidden="true">→</span></a></div>
 <!-- partage-article --><section class="sa-partage" id="partager" aria-labelledby="titre-partage">
@@ -1433,7 +1435,7 @@ $$('.film').forEach(function(box){
 /* ---------- ROUTEUR ---------- */
 var routes={}; $$('.route').forEach(function(r){routes[r.getAttribute('data-route')]=r;});
 var ALIAS={'/methode':'/vendre','/histoire':'/a-propos','/films':'/videos','/realisations':'/videos'};
-var TITLES={'/':'Agent immobilier à Dijon','/estimation':'Estimer mon bien','/vendre':'Vendre à Dijon','/commerces':'Commerces','/conseils':'Conseils aux vendeurs','/conseils/choisir-agent-immobilier-dijon':'Choisir le meilleur agent immobilier à Dijon','/conseils/prix-affiche-prix-signe-dijon':'Prix affiché, prix signé','/conseils/trois-premieres-semaines-vente':'Les trois premières semaines','/conseils/vendre-un-commerce-dijon':'Vendre un commerce à Dijon','/conseils/premiere-photo-annonce-immobiliere':'La première photo de votre annonce','/a-propos':'À propos','/videos':'Vidéos','/podcast':'Podcast','/territoire':'Territoire','/avis':'Avis','/contact':'Contact','/honoraires':'Honoraires','/mentions-legales':'Mentions légales','/confidentialite':'Confidentialité','/cookies':'Cookies','/merci':'Merci','/simulateur':'Simulateur de prêt','/404':'Mauvaise adresse'};
+var TITLES={'/':'Agent immobilier à Dijon','/estimation':'Estimer mon bien','/vendre':'Vendre à Dijon','/commerces':'Commerces','/conseils':'Conseils aux vendeurs','/conseils/choisir-agent-immobilier-dijon':'Choisir son agent immobilier à Dijon','/conseils/prix-affiche-prix-signe-dijon':'Prix affiché, prix signé','/conseils/trois-premieres-semaines-vente':'Les trois premières semaines','/conseils/vendre-un-commerce-dijon':'Vendre un commerce à Dijon','/conseils/premiere-photo-annonce-immobiliere':'La première photo de votre annonce','/a-propos':'À propos','/videos':'Vidéos','/podcast':'Podcast','/territoire':'Territoire','/avis':'Avis','/contact':'Contact','/honoraires':'Honoraires','/mentions-legales':'Mentions légales','/confidentialite':'Confidentialité','/cookies':'Cookies','/merci':'Merci','/simulateur':'Simulateur de prêt','/404':'Mauvaise adresse'};
 function parseHash(){var h=location.hash||'#/';return h.replace(/^#/,'');}
 function show(path,scrollTop){
   path=ALIAS[path]||path; if(!routes[path]){path='/404';}

@@ -7,8 +7,10 @@ from pathlib import Path
 
 if __package__:
     from .profil import appliquer as accorder_profil
+    from . import galerie, liaisons, parcours_local, quartiers, villages
 else:
     from profil import appliquer as accorder_profil
+    import galerie, liaisons, parcours_local, quartiers, villages
 
 _BASE = '/assets/maison/'
 _DOSSIER = Path(__file__).resolve().parents[1] / 'assets' / 'maison'
@@ -77,6 +79,21 @@ def appliquer(s, chemin):
     s = re.sub(r'(<meta name="theme-color" content=")[^"]+',r'\1#FAF7F1',s)
     styles = ['identite']
     js = []
+    s = liaisons.appliquer(s,chemin)
+    if 'class="sa-local"' in s:
+        styles.append('liaisons')
+    s = parcours_local.appliquer(s,chemin)
+    if chemin.startswith('prix-immobilier-'):
+        s = villages.appliquer(s,chemin)
+        if 'class="sa-village"' in s:
+            styles.append('villages')
+    if chemin.startswith('estimation-immobiliere-dijon/'):
+        s = quartiers.appliquer(s,chemin)
+        if 'class="sa-q-vie"' in s:
+            styles.append('quartiers')
+    if chemin in ('index.html','videos-immobilier-dijon/index.html'):
+        s = galerie.appliquer(s,chemin)
+        styles.append('galerie')
     if chemin == 'index.html':
         # La synchronisation quotidienne retire les fiches sorties du catalogue.
         def adresse(m):
@@ -105,6 +122,8 @@ def appliquer(s, chemin):
     if 'class="sa-film' in s or 'id="film-longere"' in s:
         styles.append('visites')
         js.append('visites')
+    if any(x in s for x in ('class="route sa-cinema"', 'class="sa-index"', 'class="sa-reperes"')):
+        styles.append('cinema')
     bloc=['<!-- maison-bourgogne -->','<link rel="icon" type="image/svg+xml" href="'+_BASE+'icone.svg">']
     for police in ('newsreader','manrope'):
         bloc.append(f'<link rel="preload" href="{_BASE}{police}.woff2" as="font" type="font/woff2" crossorigin>')

@@ -241,7 +241,8 @@ if __name__ == '__main__':
         import nav_piliers, plan_du_site, maillage
         import videos_en   # vidéos anglaises de Shawez sur les pages /en/ (avant le sitemap vidéo)
         print('vidéos anglaises :', videos_en.poser(), 'pages mises à jour')
-        import sitemap_videos
+        import films, sitemap_videos
+        print('visites avec repères :', len(films.construire()))
         print('sitemap vidéos :', sitemap_videos.construire())
         print('pied de page :', nav_piliers.tout(), 'pages mises à jour')
         print('plan du site :', 'mis à jour' if plan_du_site.construire() else 'inchangé')

@@ -1115,6 +1115,7 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
 <link rel="preload" href="/assets/maison/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/maison/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/maison/identite.css?v=d0646a1475c6">
+<link rel="stylesheet" href="/assets/maison/liaisons.css?v=157551f3a1ba">
 <link rel="stylesheet" href="/assets/maison/journal.css?v=845ef9afbe7d">
 <link rel="stylesheet" href="/assets/maison/partage.css?v=9fc5dd68cb91">
 <script defer src="/assets/maison/partage.js?v=f26aebd98145"></script>
@@ -1190,6 +1191,7 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
 <p>Avant d’arrêter le descriptif, rapprochez la parcelle cultivée des documents de propriété. Est-elle bien comprise dans ce que vous vendez ? Son accès traverse-t-il un autre terrain ? Si vous utilisez un jardin loué ou prêté, son usage ne devient pas automatiquement une composante de la maison mise en vente. Le notaire pourra clarifier le périmètre et les droits à transmettre avant toute formulation engageante.</p>
 <p>Pensez aussi aux choses qui se déplacent : bacs, outils, réserve d’eau mobile, meubles de jardin. Décidez de ce qui restera, puis dites-le. Pour un acquéreur, découvrir après la visite que l’équipement montré doit disparaître change la perception du lieu, même lorsque le terrain lui-même ne pose aucune difficulté.</p>
 <p>Vous n’avez pas à transformer un potager en espace de réception pour qu’il plaise. Une présentation nette, une saison précisée pour les photos et une distinction claire entre terrain et équipement suffisent à montrer ce qui existe. Pour préparer la vente d’une maison avec un jardin séparé à Plombières, <a href="/estimer/">je peux vous proposer une estimation offerte</a> en prenant en compte cet ensemble particulier.</p>
+<!-- lectures-locales --><div class="sa-local"><span>Le marché local</span><a href="/prix-immobilier-plombieres-les-dijon/">Consulter les prix de vente à Plombières-lès-Dijon</a></div><!-- /lectures-locales -->
 <section aria-label="Sources et références"><h2>Sources et références</h2><ul><li><a href="https://www.dijon-metropole.fr/la-vie-metropolitaine/les-23-communes/plombieres-les-dijon/" rel="noopener">Dijon métropole : Plombières-lès-Dijon, jardins et promenade du Vallon</a></li></ul></section>
 <div class="card" style="margin-top:32px"><h2>Parlons de votre bien</h2><a class="btn btn-primary" href="/estimer/">Demander une estimation offerte <span aria-hidden="true">→</span></a></div>
 <!-- partage-article --><section class="sa-partage" id="partager" aria-labelledby="titre-partage">
@@ -1422,7 +1424,7 @@ $$('.film').forEach(function(box){
 /* ---------- ROUTEUR ---------- */
 var routes={}; $$('.route').forEach(function(r){routes[r.getAttribute('data-route')]=r;});
 var ALIAS={'/methode':'/vendre','/histoire':'/a-propos','/films':'/videos','/realisations':'/videos'};
-var TITLES={'/':'Agent immobilier à Dijon','/estimation':'Estimer mon bien','/vendre':'Vendre à Dijon','/commerces':'Commerces','/conseils':'Conseils aux vendeurs','/conseils/choisir-agent-immobilier-dijon':'Choisir le meilleur agent immobilier à Dijon','/conseils/prix-affiche-prix-signe-dijon':'Prix affiché, prix signé','/conseils/trois-premieres-semaines-vente':'Les trois premières semaines','/conseils/vendre-un-commerce-dijon':'Vendre un commerce à Dijon','/conseils/premiere-photo-annonce-immobiliere':'La première photo de votre annonce','/a-propos':'À propos','/videos':'Vidéos','/podcast':'Podcast','/territoire':'Territoire','/avis':'Avis','/contact':'Contact','/honoraires':'Honoraires','/mentions-legales':'Mentions légales','/confidentialite':'Confidentialité','/cookies':'Cookies','/merci':'Merci','/simulateur':'Simulateur de prêt','/404':'Mauvaise adresse'};
+var TITLES={'/':'Agent immobilier à Dijon','/estimation':'Estimer mon bien','/vendre':'Vendre à Dijon','/commerces':'Commerces','/conseils':'Conseils aux vendeurs','/conseils/choisir-agent-immobilier-dijon':'Choisir son agent immobilier à Dijon','/conseils/prix-affiche-prix-signe-dijon':'Prix affiché, prix signé','/conseils/trois-premieres-semaines-vente':'Les trois premières semaines','/conseils/vendre-un-commerce-dijon':'Vendre un commerce à Dijon','/conseils/premiere-photo-annonce-immobiliere':'La première photo de votre annonce','/a-propos':'À propos','/videos':'Vidéos','/podcast':'Podcast','/territoire':'Territoire','/avis':'Avis','/contact':'Contact','/honoraires':'Honoraires','/mentions-legales':'Mentions légales','/confidentialite':'Confidentialité','/cookies':'Cookies','/merci':'Merci','/simulateur':'Simulateur de prêt','/404':'Mauvaise adresse'};
 function parseHash(){var h=location.hash||'#/';return h.replace(/^#/,'');}
 function show(path,scrollTop){
   path=ALIAS[path]||path; if(!routes[path]){path='/404';}

@@ -1115,6 +1115,7 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
 <link rel="preload" href="/assets/maison/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/maison/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/maison/identite.css?v=d0646a1475c6">
+<link rel="stylesheet" href="/assets/maison/liaisons.css?v=157551f3a1ba">
 <link rel="stylesheet" href="/assets/maison/journal.css?v=845ef9afbe7d">
 <link rel="stylesheet" href="/assets/maison/partage.css?v=9fc5dd68cb91">
 <script defer src="/assets/maison/partage.js?v=f26aebd98145"></script>
@@ -1194,6 +1195,7 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
 <h2 id="section-5">Habiter aujourd’hui, dans un territoire qui se lit encore</h2>
 <p>Pour une personne qui envisage un achat à Pouilly-en-Auxois, ces repères donnent une manière d’entrer dans la ville. Ils ne remplacent pas la visite du logement, ses caractéristiques techniques ou l’examen de son environnement immédiat. Une maison peut appartenir à ce territoire sans avoir de lien direct avec l’administration du canal.</p>
 <p>Je suis Shawez Ali, agent immobilier chez GRAVELIN IMMO. Pour <a href="/estimer/">préparer une vente à Pouilly-en-Auxois</a>, je souhaite présenter le bien avec sa propre histoire et sa place réelle dans la ville, en laissant au canal ce qu’il raconte si bien : le lien entre habiter, travailler et faire circuler.</p>
+<!-- lectures-locales --><div class="sa-local"><span>Le marché local</span><a href="/prix-immobilier-pouilly-en-auxois/">Consulter les prix de vente à Pouilly-en-Auxois</a></div><!-- /lectures-locales -->
 <section aria-label="Sources et références"><h2>Sources et références</h2><ul><li><a href="https://canaux.bourgognefranchecomte.fr/bourgogne/ouvrages-dart/maisons/insolites/les-maisons-de-pouilly-en-auxois/" rel="noopener">Région Bourgogne-Franche-Comté — Les maisons de Pouilly-en-Auxois</a></li><li><a href="https://pop.culture.gouv.fr/notice/merimee/IA21003635" rel="noopener">Inventaire régional — Port de Pouilly-en-Auxois</a></li><li><a href="https://pop.culture.gouv.fr/notice/merimee/IA21003634" rel="noopener">Inventaire régional — Halle du toueur</a></li></ul></section>
 <div class="card" style="margin-top:32px"><h2>Parlons de votre bien</h2><a class="btn btn-primary" href="/estimer/">Demander une estimation offerte <span aria-hidden="true">→</span></a></div>
 <!-- partage-article --><section class="sa-partage" id="partager" aria-labelledby="titre-partage">
@@ -1426,7 +1428,7 @@ $$('.film').forEach(function(box){
 /* ---------- ROUTEUR ---------- */
 var routes={}; $$('.route').forEach(function(r){routes[r.getAttribute('data-route')]=r;});
 var ALIAS={'/methode':'/vendre','/histoire':'/a-propos','/films':'/videos','/realisations':'/videos'};
-var TITLES={'/':'Agent immobilier à Dijon','/estimation':'Estimer mon bien','/vendre':'Vendre à Dijon','/commerces':'Commerces','/conseils':'Conseils aux vendeurs','/conseils/choisir-agent-immobilier-dijon':'Choisir le meilleur agent immobilier à Dijon','/conseils/prix-affiche-prix-signe-dijon':'Prix affiché, prix signé','/conseils/trois-premieres-semaines-vente':'Les trois premières semaines','/conseils/vendre-un-commerce-dijon':'Vendre un commerce à Dijon','/conseils/premiere-photo-annonce-immobiliere':'La première photo de votre annonce','/a-propos':'À propos','/videos':'Vidéos','/podcast':'Podcast','/territoire':'Territoire','/avis':'Avis','/contact':'Contact','/honoraires':'Honoraires','/mentions-legales':'Mentions légales','/confidentialite':'Confidentialité','/cookies':'Cookies','/merci':'Merci','/simulateur':'Simulateur de prêt','/404':'Mauvaise adresse'};
+var TITLES={'/':'Agent immobilier à Dijon','/estimation':'Estimer mon bien','/vendre':'Vendre à Dijon','/commerces':'Commerces','/conseils':'Conseils aux vendeurs','/conseils/choisir-agent-immobilier-dijon':'Choisir son agent immobilier à Dijon','/conseils/prix-affiche-prix-signe-dijon':'Prix affiché, prix signé','/conseils/trois-premieres-semaines-vente':'Les trois premières semaines','/conseils/vendre-un-commerce-dijon':'Vendre un commerce à Dijon','/conseils/premiere-photo-annonce-immobiliere':'La première photo de votre annonce','/a-propos':'À propos','/videos':'Vidéos','/podcast':'Podcast','/territoire':'Territoire','/avis':'Avis','/contact':'Contact','/honoraires':'Honoraires','/mentions-legales':'Mentions légales','/confidentialite':'Confidentialité','/cookies':'Cookies','/merci':'Merci','/simulateur':'Simulateur de prêt','/404':'Mauvaise adresse'};
 function parseHash(){var h=location.hash||'#/';return h.replace(/^#/,'');}
 function show(path,scrollTop){
   path=ALIAS[path]||path; if(!routes[path]){path='/404';}

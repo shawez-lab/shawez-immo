@@ -1115,6 +1115,7 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
 <link rel="preload" href="/assets/maison/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/maison/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/maison/identite.css?v=d0646a1475c6">
+<link rel="stylesheet" href="/assets/maison/liaisons.css?v=157551f3a1ba">
 <link rel="stylesheet" href="/assets/maison/journal.css?v=845ef9afbe7d">
 <link rel="stylesheet" href="/assets/maison/partage.css?v=9fc5dd68cb91">
 <script defer src="/assets/maison/partage.js?v=f26aebd98145"></script>
@@ -1190,6 +1191,7 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
 <h2 id="section-3">Faire comprendre le dessin avant d’imaginer une rénovation</h2>
 <p>Un acquéreur peut aimer l’organisation existante tout en souhaitant modifier des équipements. Il peut aussi découvrir qu’un projet d’ouverture effacerait une séparation utile. Durant la visite, laissez-lui le temps de faire fonctionner mentalement le plan : recevoir, dormir, ranger, rejoindre le jardin. Cela vaut davantage qu’une succession de suggestions de travaux destinées à rendre la maison conforme à une mode.</p>
 <p>Je peux vous aider à choisir les éléments à montrer et à formuler cette singularité avec des mots accessibles. Pour une transformation envisagée, l’étude appartient aux professionnels compétents et aux règles applicables. La vente, elle, commence par une lecture honnête du bien présent. <a href="https://shawez-immo.com/estimer/">Parlons de votre maison et de son estimation offerte</a>, en prenant le temps de comprendre ce qui la distingue dans Quetigny.</p>
+<!-- lectures-locales --><div class="sa-local"><span>Le marché local</span><a href="/prix-immobilier-quetigny/">Consulter les prix de vente à Quetigny</a></div><!-- /lectures-locales -->
 <section aria-label="Sources et références"><h2>Sources et références</h2><ul><li><a href="https://admin.caue21.fr/wp-content/uploads/2023/10/Larchitecture-au-fil-du-tram-ligne-1-basse-def.pdf" rel="noopener">CAUE de Côte-d’Or — L’architecture au fil du tram, ligne T1, entrée Parc du château</a></li></ul></section>
 <div class="card" style="margin-top:32px"><h2>Parlons de votre bien</h2><a class="btn btn-primary" href="/estimer/">Demander une estimation offerte <span aria-hidden="true">→</span></a></div>
 <!-- partage-article --><section class="sa-partage" id="partager" aria-labelledby="titre-partage">
@@ -1422,7 +1424,7 @@ $$('.film').forEach(function(box){
 /* ---------- ROUTEUR ---------- */
 var routes={}; $$('.route').forEach(function(r){routes[r.getAttribute('data-route')]=r;});
 var ALIAS={'/methode':'/vendre','/histoire':'/a-propos','/films':'/videos','/realisations':'/videos'};
-var TITLES={'/':'Agent immobilier à Dijon','/estimation':'Estimer mon bien','/vendre':'Vendre à Dijon','/commerces':'Commerces','/conseils':'Conseils aux vendeurs','/conseils/choisir-agent-immobilier-dijon':'Choisir le meilleur agent immobilier à Dijon','/conseils/prix-affiche-prix-signe-dijon':'Prix affiché, prix signé','/conseils/trois-premieres-semaines-vente':'Les trois premières semaines','/conseils/vendre-un-commerce-dijon':'Vendre un commerce à Dijon','/conseils/premiere-photo-annonce-immobiliere':'La première photo de votre annonce','/a-propos':'À propos','/videos':'Vidéos','/podcast':'Podcast','/territoire':'Territoire','/avis':'Avis','/contact':'Contact','/honoraires':'Honoraires','/mentions-legales':'Mentions légales','/confidentialite':'Confidentialité','/cookies':'Cookies','/merci':'Merci','/simulateur':'Simulateur de prêt','/404':'Mauvaise adresse'};
+var TITLES={'/':'Agent immobilier à Dijon','/estimation':'Estimer mon bien','/vendre':'Vendre à Dijon','/commerces':'Commerces','/conseils':'Conseils aux vendeurs','/conseils/choisir-agent-immobilier-dijon':'Choisir son agent immobilier à Dijon','/conseils/prix-affiche-prix-signe-dijon':'Prix affiché, prix signé','/conseils/trois-premieres-semaines-vente':'Les trois premières semaines','/conseils/vendre-un-commerce-dijon':'Vendre un commerce à Dijon','/conseils/premiere-photo-annonce-immobiliere':'La première photo de votre annonce','/a-propos':'À propos','/videos':'Vidéos','/podcast':'Podcast','/territoire':'Territoire','/avis':'Avis','/contact':'Contact','/honoraires':'Honoraires','/mentions-legales':'Mentions légales','/confidentialite':'Confidentialité','/cookies':'Cookies','/merci':'Merci','/simulateur':'Simulateur de prêt','/404':'Mauvaise adresse'};
 function parseHash(){var h=location.hash||'#/';return h.replace(/^#/,'');}
 function show(path,scrollTop){
   path=ALIAS[path]||path; if(!routes[path]){path='/404';}

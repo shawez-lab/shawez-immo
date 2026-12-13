@@ -1,8 +1,4 @@
-"""Sitemap vidéo (sitemap-videos.xml) : une entrée par page qui porte une vidéo (JSON-LD VideoObject).
-
-Google ne reconnaissait que 2 vidéos du site (Search Console, 23/10/2026) alors que 180 pages en ont une.
-Ce fichier lui donne la liste complète : titre, vignette, fichier, durée, date. Relancé par outils/build.py.
-"""
+"""Sitemap vidéo des pages de lecture. Les articles et annonces restent dans le sitemap du site."""
 import glob, html, json, os, re
 from urllib.parse import urlsplit
 
@@ -52,7 +48,7 @@ def construire():
     blocs = []
     for f in sorted(glob.glob(os.path.join(ROOT, '**', 'index.html'), recursive=True)):
         rel = os.path.relpath(f, ROOT).replace(os.sep, '/')
-        if rel.startswith(EXCLUS):
+        if rel.startswith(EXCLUS) or not rel.startswith('videos/'):
             continue
         s = open(f, encoding='utf-8').read()
         if re.search(r'<meta name="robots" content="[^"]*noindex', s):

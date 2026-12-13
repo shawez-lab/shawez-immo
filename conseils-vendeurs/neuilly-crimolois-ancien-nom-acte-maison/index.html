@@ -1115,6 +1115,7 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
 <link rel="preload" href="/assets/maison/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/maison/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/maison/identite.css?v=d0646a1475c6">
+<link rel="stylesheet" href="/assets/maison/liaisons.css?v=157551f3a1ba">
 <link rel="stylesheet" href="/assets/maison/journal.css?v=845ef9afbe7d">
 <link rel="stylesheet" href="/assets/maison/partage.css?v=9fc5dd68cb91">
 <script defer src="/assets/maison/partage.js?v=f26aebd98145"></script>
@@ -1191,6 +1192,7 @@ body{font-family:var(--font-text);font-kerning:normal;text-rendering:optimizeLeg
 <p>Vérifiez également le point choisi sur la carte. Un repère placé au centre administratif d’une commune ne décrit pas nécessairement l’environnement de votre maison. Pour protéger votre vie privée, l’adresse publique peut rester approximative ; elle ne doit pas pour autant déplacer le logement dans un autre cadre. L’emplacement exact sera expliqué aux acquéreurs dans les conditions convenues avec vous.</p>
 <p>Cette précision est particulièrement utile pour quelqu’un qui connaît Dijon mais pas encore les deux anciens villages. Il comprendra mieux où se trouve la maison, tout en retrouvant sans confusion les documents nécessaires à son projet. Il n’est pas utile d’effacer les anciens noms : il faut les relier correctement au présent.</p>
 <p>Je peux vous accompagner dans la préparation de cette présentation et du dossier à transmettre au notaire. <a href="https://shawez-immo.com/estimer/">Demandez une estimation offerte</a> en m’indiquant dès le départ les noms qui figurent sur vos documents et le secteur où se situe votre maison.</p>
+<!-- lectures-locales --><div class="sa-local"><span>Le marché local</span><a href="/prix-immobilier-neuilly-crimolois/">Consulter les prix de vente à Neuilly-Crimolois</a></div><!-- /lectures-locales -->
 <section aria-label="Sources et références"><h2>Sources et références</h2><ul><li><a href="https://www.insee.fr/fr/metadonnees/geographie/commune/21452-neuilly-crimolois" rel="noopener">Insee — Neuilly-Crimolois, Code officiel géographique 2026</a></li><li><a href="https://www.dijon-metropole.fr/la-vie-metropolitaine/les-23-communes/neuilly-crimolois/" rel="noopener">Dijon métropole — Neuilly-Crimolois, mise à jour 18 février 2025</a></li></ul></section>
 <div class="card" style="margin-top:32px"><h2>Parlons de votre bien</h2><a class="btn btn-primary" href="/estimer/">Demander une estimation offerte <span aria-hidden="true">→</span></a></div>
 <!-- partage-article --><section class="sa-partage" id="partager" aria-labelledby="titre-partage">
@@ -1423,7 +1425,7 @@ $$('.film').forEach(function(box){
 /* ---------- ROUTEUR ---------- */
 var routes={}; $$('.route').forEach(function(r){routes[r.getAttribute('data-route')]=r;});
 var ALIAS={'/methode':'/vendre','/histoire':'/a-propos','/films':'/videos','/realisations':'/videos'};
-var TITLES={'/':'Agent immobilier à Dijon','/estimation':'Estimer mon bien','/vendre':'Vendre à Dijon','/commerces':'Commerces','/conseils':'Conseils aux vendeurs','/conseils/choisir-agent-immobilier-dijon':'Choisir le meilleur agent immobilier à Dijon','/conseils/prix-affiche-prix-signe-dijon':'Prix affiché, prix signé','/conseils/trois-premieres-semaines-vente':'Les trois premières semaines','/conseils/vendre-un-commerce-dijon':'Vendre un commerce à Dijon','/conseils/premiere-photo-annonce-immobiliere':'La première photo de votre annonce','/a-propos':'À propos','/videos':'Vidéos','/podcast':'Podcast','/territoire':'Territoire','/avis':'Avis','/contact':'Contact','/honoraires':'Honoraires','/mentions-legales':'Mentions légales','/confidentialite':'Confidentialité','/cookies':'Cookies','/merci':'Merci','/simulateur':'Simulateur de prêt','/404':'Mauvaise adresse'};
+var TITLES={'/':'Agent immobilier à Dijon','/estimation':'Estimer mon bien','/vendre':'Vendre à Dijon','/commerces':'Commerces','/conseils':'Conseils aux vendeurs','/conseils/choisir-agent-immobilier-dijon':'Choisir son agent immobilier à Dijon','/conseils/prix-affiche-prix-signe-dijon':'Prix affiché, prix signé','/conseils/trois-premieres-semaines-vente':'Les trois premières semaines','/conseils/vendre-un-commerce-dijon':'Vendre un commerce à Dijon','/conseils/premiere-photo-annonce-immobiliere':'La première photo de votre annonce','/a-propos':'À propos','/videos':'Vidéos','/podcast':'Podcast','/territoire':'Territoire','/avis':'Avis','/contact':'Contact','/honoraires':'Honoraires','/mentions-legales':'Mentions légales','/confidentialite':'Confidentialité','/cookies':'Cookies','/merci':'Merci','/simulateur':'Simulateur de prêt','/404':'Mauvaise adresse'};
 function parseHash(){var h=location.hash||'#/';return h.replace(/^#/,'');}
 function show(path,scrollTop){
   path=ALIAS[path]||path; if(!routes[path]){path='/404';}

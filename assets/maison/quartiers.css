@@ -1,0 +1,40 @@
+/* Compléments aux pages de quartiers de Dijon. */
+body.dq .sa-q-vente,
+body.dq .sa-q-vie {color:#302720;font:450 1rem/1.72 Manrope,sans-serif}
+body.dq .sa-q-vente {
+  margin:16px 0 0;
+  max-width:76ch;
+  border-inline-start:2px solid #a87b56;
+  padding-inline-start:clamp(14px,1.5vw,22px);
+}
+body.dq :is(.sa-q-vente,.sa-q-vie) strong {font-weight:730;color:#641e32}
+body.dq :is(.sa-q-vente,.sa-q-vie) a {
+  color:#641e32;
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:.2em;
+}
+body.dq :is(.sa-q-vente,.sa-q-vie) a:hover {text-decoration-thickness:2px}
+body.dq .sa-q-vente a {font-size:.875rem;white-space:nowrap}
+body.dq .sa-q-vie {
+  display:grid;
+  grid-template-columns:minmax(0,.82fr) minmax(0,1.34fr);
+  gap:20px clamp(36px,6.5vw,90px);
+  border-top:1px solid #d8cdbf;
+  margin-top:clamp(32px,4.5vw,64px);
+  padding-top:clamp(28px,4.5vw,56px);
+}
+body.dq .sa-q-vie p {margin:0;max-width:65ch}
+body.dq .sa-q-vie p+p {margin-top:14px}
+body.dq .sa-q-vie h2 {
+  margin:13px 0 0;
+  max-width:19ch;
+  font-size:clamp(1.95rem,3.35vw,3rem);
+  line-height:1.04;
+  text-wrap:balance;
+}
+body.dq .sa-q-vie sup {line-height:0}
+@media (max-width:800px) {
+  body.dq .sa-q-vie {grid-template-columns:minmax(0,1fr)}
+  body.dq .sa-q-vie h2 {max-width:26ch}
+}

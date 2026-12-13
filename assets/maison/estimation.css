@@ -388,3 +388,46 @@ body:is([data-route="/estimation"], [data-route="/estimer"]) .sec-ouvrir span { 
   }
   html body:is([data-route="/estimation"], [data-route="/estimer"]) #nav .brand { max-width: calc(100vw - 222px); }
 }
+/* Ajouter à la fin de assets/maison/estimation.css. */
+#r-estimation #estimation-texte.estim-maison {
+  display:grid;
+  grid-template-columns:minmax(0, .87fr) minmax(0, 1.13fr);
+  gap:clamp(34px,4.2vw,70px) clamp(36px,6vw,104px);
+  padding-block:clamp(50px,7vw,112px);
+  scroll-margin-top:var(--nav-h,80px);
+  font-size:1rem;
+  line-height:1.75;
+}
+.estim-maison .em-entree h2 {margin-bottom:20px}
+.estim-maison .em-entree p:last-child {max-width:52ch}
+.estim-maison .em-entree strong {color:#641e32;font-weight:720}
+.estim-maison .em-reperes {min-width:0;align-self:center}
+.estim-maison .em-reperes table {border-collapse:collapse;table-layout:fixed;width:100%;font-size:clamp(.9rem,1.25vw,1.06rem);line-height:1.45;font-variant-numeric:tabular-nums}
+.estim-maison .em-reperes caption {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.estim-maison .em-reperes :is(th,td) {border-block:1px solid #d5c9ba;text-align:right;padding:17px 0;vertical-align:middle}
+.estim-maison .em-reperes th {font-size:.92em;font-weight:560}
+.estim-maison .em-reperes th:first-child {text-align:left;width:35%;padding-right:8px}
+.estim-maison .em-reperes a {color:#641e32;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.estim-maison .em-reperes a:hover {text-decoration-thickness:2px}
+.estim-maison .em-reperes thead th {font-weight:700}
+.estim-maison .em-reperes td strong {display:block;color:#641e32;font:440 clamp(1.48rem,2.25vw,2.25rem)/1.08 Newsreader,Georgia,serif;letter-spacing:-.035em}
+.estim-maison .em-reperes small {display:block;font-size:.85em;color:#675b52;margin-top:3px}
+.estim-maison .em-source {margin-top:15px;color:#675b52;font-size:.86rem;line-height:1.6}
+.estim-maison .em-visite {grid-column:1/-1;display:grid;grid-template-columns:1fr 2fr;gap:14px 5vw;border-top:1px solid #b8a99a;padding-top:clamp(22px,3vw,42px)}
+.estim-maison .em-visite h3 {color:#641e32;text-wrap:balance;font-size:clamp(1.65rem,2.6vw,2.5rem)}
+.estim-maison .em-visite p {max-width:72ch}
+.estim-maison .em-visite p+p {margin-top:12px}
+.estim-maison .em-visite .btn-row {display:flex;flex-wrap:wrap;gap:16px 26px;align-items:center;margin-top:24px}
+@media (max-width:960px) {
+  #r-estimation #estimation-texte.estim-maison {grid-template-columns:minmax(0,1fr);row-gap:30px}
+  .estim-maison .em-entree p:last-child {max-width:68ch}
+  .estim-maison .em-visite {grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px) {
+  .estim-maison .em-reperes table {font-size:clamp(.84rem,3.8vw,1rem)}
+  .estim-maison .em-reperes th:first-child {width:32%;padding-right:5px}
+  .estim-maison .em-reperes :is(th,td) {padding-block:14px}
+  .estim-maison .em-reperes td strong {font-size:clamp(1.14rem,5.1vw,1.5rem)}
+  .estim-maison .em-visite .btn-row {gap:12px 20px}
+  .estim-maison .em-visite .btn-row .btn {padding-inline:10px;white-space:normal;width:100%;text-align:center}
+}

@@ -214,6 +214,12 @@
     autoPossible = false;
     arreter(true);
     index = (index + delta + vues.length) % vues.length;
+    const image = vues[index];
+    if (image.dataset.image && !image.hasAttribute('src')) {
+      image.loading = 'eager';
+      image.srcset = image.dataset.imageSet;
+      image.src = image.dataset.image;
+    }
     vues.forEach((v,i) => {
       v.classList.toggle('ma-active', i === index);
       v.setAttribute('aria-hidden',String(i !== index));

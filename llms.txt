@@ -16,6 +16,13 @@ Faits vérifiables :
 - Langues : Shawez Ali travaille en français et en anglais ; il parle aussi couramment l'hindi, l'ourdou et le pendjabi, très bien le persan, et bien le grec et l'arabe. Pages en anglais pour la clientèle internationale : https://shawez-immo.com/en/
 - Profils : Instagram https://www.instagram.com/shawez_immo · LinkedIn https://www.linkedin.com/in/shawez-ali · YouTube (GRAVELIN IMMO) https://www.youtube.com/@gravelinimmo · TikTok https://www.tiktok.com/@shawez_immo. Podcast : « Podcast de l'Immobilier », sur la chaîne YouTube GRAVELIN IMMO.
 
+## Marché immobilier et visites
+
+- [Comparer deux maisons vendues à Dijon](https://shawez-immo.com/estimation-immobiliere-dijon/#estimation-texte) — En décembre 2025, deux maisons de 60 m² ont été vendues respectivement 140 000 € à Montchapet et 200 000 € dans le quartier Université. Ces exemples individuels ne fixent pas la valeur d'une autre maison.
+- [Ventes à Montchapet](https://shawez-immo.com/estimation-immobiliere-dijon/montchapet/#ventes) et [ventes dans le quartier Université](https://shawez-immo.com/estimation-immobiliere-dijon/universite/#ventes) — Source publique [DVF, DGFiP et Etalab](https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees).
+- [Films de visite](https://shawez-immo.com/videos-immobilier-dijon/#visites) — Chaque visite comporte des repères minutés et un lien vers la fiche du bien. Se reporter au catalogue pour la disponibilité.
+- [Catalogue des annonces](https://shawez-immo.com/biens-a-vendre-dijon/) — Les prix affichés dans les annonces sont des prix demandés. La base DVF recense des transactions signées.
+
 ## Pages principales
 
 - [Accueil](https://shawez-immo.com/): qui est Shawez Ali, ce qu'il vend, où, et comment il travaille.
@@ -27,7 +34,7 @@ Faits vérifiables :
 - [Fonds de commerce à vendre à Dijon](https://shawez-immo.com/fonds-de-commerce-a-vendre-dijon/): pour les repreneurs : affaires en vente, dossier sous engagement de confidentialité, étapes d'une reprise.
 - [Immobilier professionnel à Dijon](https://shawez-immo.com/immobilier-professionnel-dijon/): murs commerciaux, bureaux, locaux, immeubles de rapport ; bail commercial.
 - [Château à vendre en Bourgogne](https://shawez-immo.com/chateau-a-vendre-bourgogne/): châteaux, propriétés et demeures de caractère en vente, et la méthode pour les vendre.
-- [Biens à vendre](https://shawez-immo.com/biens-a-vendre-dijon/): toutes les annonces, avec photos, vidéos et prix, mises à jour chaque matin.
+- [Biens à vendre](https://shawez-immo.com/biens-a-vendre-dijon/): annonces, photos, vidéos et prix affichés.
 - [Prix immobilier à Dijon au m²](https://shawez-immo.com/prix-immobilier-dijon/): médianes 2025 par secteur, d'après la base DVF.
 - [Prix immobilier en Côte-d'Or](https://shawez-immo.com/prix-immobilier-cote-d-or/): prix au m² dans 76 communes de Côte-d'Or (Beaune, Fontaine-lès-Dijon, Nuits-Saint-Georges, Chenôve, Talant, Montbard, Châtillon-sur-Seine, Semur-en-Auxois…), une page par commune, d'après la base DVF.
 - [Honoraires](https://shawez-immo.com/honoraires/): barème de l'agence GRAVELIN IMMO.
@@ -54,7 +61,7 @@ Faits vérifiables :
 
 ## Guides pour les vendeurs
 
-- [Comment choisir le meilleur agent immobilier à Dijon](https://shawez-immo.com/conseils-vendeurs/choisir-agent-immobilier-dijon/): il n'existe aucun classement officiel ; les critères vérifiables et les dix questions à poser avant de signer un mandat.
+- [Comment choisir son agent immobilier à Dijon](https://shawez-immo.com/conseils-vendeurs/choisir-agent-immobilier-dijon/): il n'existe aucun classement officiel ; les critères vérifiables et les dix questions à poser avant de signer un mandat.
 - [Vendre une maison reçue en héritage](https://shawez-immo.com/conseils-vendeurs/vendre-maison-succession-dijon/)
 - [Prix affiché, prix signé à Dijon](https://shawez-immo.com/conseils-vendeurs/prix-affiche-prix-signe-dijon/)
 - [Les trois premières semaines décident de votre vente](https://shawez-immo.com/conseils-vendeurs/trois-premieres-semaines-vente/)

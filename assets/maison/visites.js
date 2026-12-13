@@ -104,6 +104,39 @@
       else { manuel = true; arreter(); }
     }
     bascule.addEventListener('click',action);
+    if (v.id === 'visite-film') {
+      function aller(t, geste) {
+        if (!Number.isFinite(t) || t < 0 || !Number.isFinite(v.duration) || t >= v.duration) return;
+        v.currentTime = t;
+        if (geste) {
+          manuel = false;
+          visible = true;
+          v.scrollIntoView({block:'center',behavior:'instant'});
+          lire();
+        }
+      }
+      const t = new URLSearchParams(location.search).get('t');
+      if (t !== null) {
+        if (v.readyState) aller(Number(t),false);
+        else v.addEventListener('loadedmetadata',() => aller(Number(t),false),{once:true});
+        v.preload = 'metadata';
+      }
+      document.querySelectorAll('.sa-cartel [data-debut]').forEach(a => a.addEventListener('click',e => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        const cible = Number(a.dataset.debut);
+        if (v.readyState) aller(cible,true);
+        else {
+          v.addEventListener('loadedmetadata',() => aller(cible,true),{once:true});
+          v.scrollIntoView({block:'center',behavior:'instant'});
+          manuel = false;
+          visible = true;
+          lire();
+        }
+        bascule.focus({preventScroll:true});
+        history.replaceState(null,'',a.href);
+      }));
+    }
     v.addEventListener('click',action);
     volume.addEventListener('click',() => {
       v.muted = !v.muted;
