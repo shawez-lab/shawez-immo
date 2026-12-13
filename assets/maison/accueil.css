@@ -19,9 +19,11 @@ html body #hero{display:block;min-height:0;padding:0;overflow:visible;background
 .ma-vues>img,.ma-vues>video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;max-width:none;transform:scale(1.055);opacity:0;transition:opacity .68s,transform 1.65s var(--courbe)}
 .ma-vues>.ma-active{opacity:1;transform:none}
 .ma-vues>.ma-portrait{object-position:49% 29%}
-.ma-vues>video{object-position:50% 46%;pointer-events:none;clip-path:inset(0 50% round 44% 44% 0 0);transition:clip-path 1.1s var(--courbe),opacity .72s,transform 1.6s var(--courbe)}
-.ma-projection .ma-vues>video{clip-path:inset(0 round 0);opacity:1;transform:none}
-.ma-projection .ma-portrait{transform:scale(1.13)}
+/* Le portrait couvre la vidéo jusqu’à playing, sans masquer le lecteur à WebKit. */
+.ma-vues>video{object-position:50% 46%;pointer-events:none;opacity:1;transform:none;transition:none}
+.ma-vues>img{z-index:1}
+.ma-projection .ma-vues>.ma-portrait{opacity:0;transform:scale(1.13)}
+.ma-vues.ma-manuel::after{content:"Toucher pour voir le film";position:absolute;z-index:2;bottom:14px;left:12px;padding:8px 12px;color:#fffbef;background:#351720e6;border-radius:20px;font:550 .77rem var(--sans);pointer-events:none}
 .ma-vues:has(.ma-portrait.ma-active){cursor:pointer}
 #hero .ma-volume{position:absolute;bottom:12px;right:12px;z-index:2;display:grid;place-items:center;width:44px;height:44px;padding:0;color:#fffbef;background:rgb(37 15 19 / .74);border:1px solid #fff4;border-radius:50%;backdrop-filter:blur(8px);cursor:pointer}
 #hero .ma-volume svg{width:21px;height:21px}
@@ -205,7 +207,7 @@ body.ma-lecture-recit #stickybar,body.ma-lecture-recit .sec-ouvrir:not(:focus){v
 .ma-recit>.shell{display:grid;grid-template-columns:1fr .87fr;align-items:center;gap:8vw;padding-block:clamp(72px,8.5vw,150px)}
 .ma-recit p.ma-folio{color:#f4d0aa}
 .ma-folio::before{content:"";width:45px;height:1px;background:currentColor}
-html body #hero .ma-histoire h2{color:inherit;font:350 clamp(3rem,6.1vw,6.4rem)/.97 var(--serif);letter-spacing:-.043em;margin:0 0 .45em}
+html body #hero .ma-histoire h2{color:inherit;font:350 clamp(2.6rem,4.5vw,5.25rem)/1.01 var(--serif);letter-spacing:-.043em;margin:0 0 .45em}
 #hero .ma-histoire h2 em{color:#f3cda9}
 .ma-feuillets{counter-reset:folios;border-bottom:1px solid #f4d0aa61}
 .ma-feuillets details{border-top:1px solid #f4d0aa61;counter-increment:folios}
@@ -222,6 +224,8 @@ html body #hero .ma-histoire h2{color:inherit;font:350 clamp(3rem,6.1vw,6.4rem)/
 .ma-planches{isolation:isolate;width:95%;position:relative;margin:0 auto 0 0;aspect-ratio:4/5.15;background:#512132}
 .ma-planches::before{content:"";position:absolute;inset:1.55vw -1.55vw -1.55vw 1.55vw;border:1px solid #f3cda982;z-index:-1}
 .ma-planches img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;clip-path:inset(0 0 0 100%);transition:clip-path .78s cubic-bezier(.27,.63,.24,1), opacity .62s}
+.ma-planches .ma-vers-film{position:absolute;inset:0;z-index:2}
+.ma-planches .ma-vers-film:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .ma-planches img.ma-visible{opacity:1;clip-path:inset(0);z-index:1}
 .ma-planches figcaption{position:absolute;display:flex;right:calc(-1.55vw - 5px);top:1.4vw;align-items:center;gap:12px;writing-mode:vertical-rl;font:520 .71rem var(--sans);letter-spacing:.14em;color:#ffdfbd;background:#391421;padding-block:0;padding-inline:0 14px}
 .ma-planches figcaption i{display:block;height:35px;width:1px;background:#d3b897}
@@ -234,13 +238,13 @@ html body #hero .ma-histoire h2{color:inherit;font:350 clamp(3rem,6.1vw,6.4rem)/
  .ma-recit>.shell{display:flex;flex-direction:column-reverse;gap:44px;padding-block:48px}
  .ma-planches{width:93%;margin:0 auto 0 0;aspect-ratio:1.41}
  .ma-planches img{object-position:center 36%}
- .ma-planches img:first-child{object-position:center 7%}
- .ma-planches img:last-of-type{object-position:center 14%}
+
+
  .ma-planches::before{inset:13px -13px -13px 13px}
  .ma-planches figcaption{right:-19px;top:11px}
  .ma-histoire{width:100%}
  .ma-recit p.ma-folio{margin-bottom:20px;font-size:.64rem}
- html body #hero .ma-histoire h2{font-size:clamp(2.85rem,13.3vw,4.2rem)}
+ html body #hero .ma-histoire h2{font-size:clamp(2.3rem,10vw,3.8rem);text-wrap:balance}
  .ma-feuillets summary{font-size:clamp(1.2rem,5.5vw,1.6rem)}
  .ma-feuillets details div{padding:0 0 18px 0}
  .ma-feuillets details a{font-size:.875rem}

@@ -1,4 +1,4 @@
-/* Carnet de visites · L’affiche est une image prioritaire. Le film n’est chargé
+/* Visites vidéo · L’affiche est une image prioritaire. Le film n’est chargé
    qu’une fois le portrait affiché, ou sur demande explicite. */
 (() => {
   const cadre = document.querySelector('.ma-scene');
@@ -7,7 +7,7 @@
   const detail = cadre.querySelector('.ma-detail');
   const boutons = cadre.querySelector('.ma-pager');
   const adresses = [...document.querySelectorAll('.ma-galerie a')];
-  const entrees = ['Carnet de visites', 'La cour de Beaune', 'Les toits de Dijon', 'Saint-Gervais-en-Vallière'];
+  const entrees = ['Visites vidéo', 'La cour de Beaune', 'Les toits de Dijon', 'Saint-Gervais-en-Vallière'];
   const salle = cadre.querySelector('.ma-vues');
   const commande = cadre.querySelector('.ma-sceau');
   const cercle = commande.querySelector('.ma-temps');
@@ -52,16 +52,15 @@
     ["chateau", "Face au château", "Près de Beaune", 7],
     ["immeuble", "Huit appartements", "Dans la cour, à Dijon", 8],
     ["loft", "Le loft avec spa", "Dijon", 7],
-    ["chevigny", "Une vraie visite", "Chevigny-Saint-Sauveur", 8],
+    ["chevigny", "Appartement avec terrasse", "Chevigny-Saint-Sauveur", 8],
     ["hamac", "Du jardin au hamac", "Dijon", 7],
     ["hotel-dijon", "Les 21 chambres", "Dijon", 6],
     ["portail", "Derrière le portail", "Trois maisons", 4],
     ["cheveche", "Maison Chevêche", "Bourgogne", 9],
     ["objectif", "Derrière l’objectif", "La photo immobilière", 9],
-    ["escalier", "En haut des marches", "Les toits de Dijon", 8],
-    ["parcours", "Mon parcours", "De la photo à l’immobilier", 6]
+    ["parcours", "Shawez Ali", "De la photo à l’immobilier", 6]
   ];
-  const [numero, titre, lieu, secondes] = suivant('sa.visites.2', visites);
+  const [numero, titre, lieu, secondes] = suivant('sa.visites.3', visites);
   const portrait = document.querySelector('.ma-valeur figure img');
   if (portrait) {
     const ref = suivant('sa.portraits.1', ['s6188','s1328','film-02','s8823','film-03','g06']);
@@ -75,6 +74,7 @@
   const secours = commande.href;
   let index = 0, film, minuterie, fin, demande = 0, enAttente = false;
   let visible = false, autoPossible = automatique;
+  let attenteLecture;
   const volume = document.createElement('button');
   volume.type = 'button';
   volume.className = 'ma-volume';
@@ -113,10 +113,16 @@
   function arreter(effacer = false) {
     ++demande;
     clearTimeout(minuterie);
+    clearTimeout(attenteLecture);
     enAttente = false;
-    if (film) film.pause();
+    if (film) {
+      // Une pause ou un refus doit aussi annuler l’autoplay natif en attente.
+      film.autoplay = false;
+      film.pause();
+    }
     if (effacer) {
       clearTimeout(fin);
+      salle.classList.remove('ma-manuel');
       volume.hidden = true;
       if (film) film.muted = true;
       cadre.classList.remove('ma-projection');
@@ -131,10 +137,18 @@
   function preparer() {
     const v = document.createElement('video');
     v.setAttribute('aria-hidden','true');
-    v.muted = v.defaultMuted = v.playsInline = true;
+    // Configurer le lecteur avant de lui affecter la source, y compris sur iPhone.
+    v.poster = vues[0].currentSrc || vues[0].src;
+    v.defaultMuted = v.muted = true;
+    v.playsInline = true;
+    v.setAttribute('webkit-playsinline','');
+    v.autoplay = automatique && !reduire.matches;
+    v.loop = true;
+    v.controls = false;
     v.disablePictureInPicture = true;
     v.addEventListener('playing', () => {
-      if (index || document.hidden || !enAttente) return;
+      if (index || document.hidden || !enAttente) { v.pause(); return; }
+      clearTimeout(attenteLecture);
       cadre.classList.add('ma-projection');
       son();
       volume.hidden = false;
@@ -142,6 +156,8 @@
     });
     v.addEventListener('timeupdate', () => {
       if (!v.duration || !cadre.classList.contains('ma-projection')) return;
+      // Rendre la main à ended avant la fin pour retrouver le portrait après un extrait.
+      if (v.loop && v.duration - v.currentTime < .65) v.loop = false;
       cercle.setAttribute('stroke-dashoffset',100 - Math.round(v.currentTime * 1000 / v.duration) / 10);
       const partie = v.currentTime < v.duration / 2 ? 0 : 1;
       if (salle.dataset.plan === String(partie)) return;
@@ -174,12 +190,22 @@
     const action = ++demande;
     if (!film) film = preparer();
     else if (!cadre.classList.contains('ma-projection') || film.ended) film.currentTime = 0;
+    salle.classList.remove('ma-manuel');
     enAttente = true;
+    film.loop = true;
     afficher('Mettre la visite en pause',true);
+    // Garder le portrait si le navigateur exige un geste ou ne répond pas.
+    // Le prochain toucher du portrait ou du sceau relance play() dans ce geste.
+    function manuel() {
+      if (demande !== action) return;
+      arreter(true);
+      salle.classList.add('ma-manuel');
+    }
+    attenteLecture = setTimeout(manuel, 8000);
     try {
       await film.play();
     } catch {
-      if (demande === action) arreter(true);
+      manuel();
     }
   }
   commande.addEventListener('click', e => {
@@ -191,7 +217,7 @@
   });
   function lancer() {
     if (!autoPossible || !visible || document.hidden || index || reduire.matches ||
-        document.readyState !== 'complete' || document.body.classList.contains('menu-open')) return;
+        !vues[0].complete || document.body.classList.contains('menu-open')) return;
     clearTimeout(minuterie);
     minuterie = setTimeout(() => {
       if (!autoPossible || !visible || document.hidden || reduire.matches || document.body.classList.contains('menu-open')) return;
@@ -199,7 +225,9 @@
       lire();
     },2900);
   }
-  window.addEventListener('load',lancer,{once:true});
+  // Le délai part du portrait visible, sans attendre les autres médias de la page.
+  vues[0].addEventListener('load',lancer,{once:true});
+  vues[0].addEventListener('error',lancer,{once:true});
   document.addEventListener('visibilitychange',() => {
     if (document.hidden) arreter();
     else lancer();
@@ -258,6 +286,9 @@
       photo.classList.toggle('ma-visible',i === j);
       photo.setAttribute('aria-hidden',String(j !== i));
     });
+    const filmLie = document.querySelector('.ma-vers-film');
+    filmLie.href = page.querySelector('a').href;
+    filmLie.setAttribute('aria-label','Voir la visite vidéo · ' + page.querySelector('summary').textContent);
     document.querySelector('.ma-planches span').textContent = String(i+1).padStart(2,'0');
   }));
   if ('IntersectionObserver' in window) {
