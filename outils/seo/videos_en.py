@@ -19,8 +19,8 @@ VIDEOS = [{
     'id': 'beaune',
     'mp4': '/assets/videos/en-beaune-2-5-million.mp4',
     'poster': '/assets/videos/en-beaune-2-5-million-poster.jpg',
-    'name': '€2.5 million in Burgundy: same building, two completely different lives',
-    'description': ('Shawez Ali, real estate agent in Dijon, films both floors of a townhouse for sale in the heart of '
+    'name': 'A townhouse in Beaune with a timber gallery',
+    'description': ('Shawez Ali presents two floors of a townhouse in the centre of '
                     'Beaune: a private courtyard with a timber gallery on old stone columns, then beams, light and '
                     'parquet upstairs.'),
     'upload': '2026-10-28T19:36:45+01:00',
@@ -32,13 +32,13 @@ VIDEOS = [{
     'pages': [
         # (fichier, ancre avant laquelle poser le bloc, légende)
         ('en/index.html', '<h2 id="what-i-sell">',
-         'A townhouse I filmed in Beaune, presented in English: same building, two completely different lives.'),
+         'An English tour of a townhouse in Beaune, from its courtyard to the rooms upstairs.'),
         ('en/buying-a-house-in-beaune/index.html', '<h2 id="what-is-for-sale">',
-         'A townhouse for sale in the heart of Beaune, filmed floor by floor: a private courtyard with a timber '
-         'gallery, then beams, light and parquet upstairs. <a class="link" href="/biens/527-immeuble-beaune/">'
+         'In central Beaune, the tour starts in a courtyard with a timber '
+         'gallery and continues upstairs to rooms with exposed beams and parquet floors. <a class="link" href="/biens/527-immeuble-beaune/">'
          'The listing, in French</a>.'),
         ('en/guides/index.html', '<h2 class="display d-m" id="market"',
-         'Before the guides, a home I filmed in Beaune and presented in English.'),
+         'A tour in English of a townhouse in Beaune with a timber gallery around the courtyard.'),
     ],
 }]
 
@@ -51,7 +51,7 @@ def bloc(v, legende):
             '<button type="button" class="film-play" aria-label="Play the video with sound"><i aria-hidden="true">▶</i>'
             '<span>Play · %d s, with sound</span></button></figure>\n'
             '<p class="body" style="text-align:center;font-size:.92rem;max-width:560px;margin:0 auto 28px;">%s '
-            'Also on <a class="link" href="%s" rel="noopener">Instagram</a> and '
+            '<a class="link" href="/videos/beaune-hotel-particulier-anglais/">Watch the English tour with chapters</a>. Also on <a class="link" href="%s" rel="noopener">Instagram</a> and '
             '<a class="link" href="%s" rel="noopener">YouTube</a>.</p>\n<!-- /video-en:%s -->\n'
             % (d, v['poster'], html.escape(v['name'], quote=True), v['mp4'], v['secondes'], legende,
                v['instagram'], v['youtube'], d))

@@ -43,3 +43,20 @@ html body .sa-index h2{color:inherit;font:400 clamp(2rem,4vw,3.8rem)/1.06 var(--
  .sa-cinema .sa-cartel h1{margin-top:16px}
  .sa-index ul{display:block}
 }
+
+.sa-index.sa-selection li a{display:grid;grid-template-columns:clamp(54px,7vw,72px) 1fr auto;gap:clamp(12px,1.65vw,24px);min-height:110px}
+.sa-index.sa-selection li img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:3px}
+.sa-index.sa-selection li span{font:460 clamp(1.3rem,1.85vw,1.7rem)/1.13 var(--serif);text-wrap:pretty}
+.sa-index.sa-selection li time{font-size:.77rem;letter-spacing:.03em}
+.sa-index.sa-selection li a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+/* Archives publiques */
+.sa-archives{scroll-margin:100px 0 0}
+.sa-archives p{max-width:68ch;margin-bottom:1.75rem;line-height:1.6}
+.sa-archives details{border-top:1px solid currentColor}
+.sa-archives summary{cursor:pointer;list-style:none;padding:1.1rem 0;font:430 clamp(1.5rem,3vw,2.25rem)/1.16 var(--serif);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sa-archives summary::-webkit-details-marker{display:none}
+.sa-archives summary::after{content:"+";font:400 1.4rem var(--sans)}
+.sa-archives details[open] summary::after{content:"−"}
+.sa-archives a small{white-space:nowrap;font-size:.81rem;font-variant-numeric:tabular-nums}
+.sa-archives .link{margin:1rem 0}

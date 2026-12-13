@@ -59,6 +59,12 @@ def appliquer(s, chemin):
         return s
     if 'id="nav"' not in s and 'class="dq-header"' not in s:
         return s
+    # L’ancien montage de l’escalier et la seconde copie de la boutique Darcy
+    # n’ont plus leur place dans les sélections proposées par les anciens modèles.
+    s = re.sub(r"(?m)^ \{f:'(?:v35|v5)',t:.*?\},?\n", '', s)
+    s = s.replace("s:'Mandat exclusif · en vente'", "s:'Visite d’archive'")
+    s = s.replace("t:'La première photo décide en deux secondes'", "t:'Choisir la première photo d’une annonce'")
+    s = s.replace("t:'Une maison de 230 m² avec jardin'", "t:'Une maison avec jardin'")
     s = accorder_profil(s)
     s = dates_films.appliquer(s,chemin)
     if chemin=='cookies/index.html':

@@ -31,6 +31,7 @@ FILMS = {
  '461bali': ('Le studio Bali à Dijon', 'Dans le studio Bali à Dijon, le lit, la kitchenette et le coin repas occupent la même pièce. La vidéo se termine devant le meuble en bois et le miroir rond.', [(1,'Le lit'),(2,'La kitchenette et la table'),(4,'Le meuble et le miroir rond')]),
  '403': ('Un terrain de 375 m² à Arceau', 'Shawez Ali présente un terrain à bâtir de 375 m² à Arceau. La superficie apparaît à l’écran à mi-parcours. La fiche du bien donne les caractéristiques de la parcelle et son prix.', [(1,'La présentation du terrain'),(5,'La surface de la parcelle')]),
 }
+COLLECTION = json.loads(Path(__file__).with_name('collection-films.json').read_text(encoding='utf-8'))
 DEBUT, FIN = '<!-- films-actifs -->','<!-- /films-actifs -->'
 def bloc(t):
     return DEBUT+t+FIN if t else ''
@@ -41,10 +42,19 @@ def sauver(p,s):
         p.parent.mkdir(parents=True,exist_ok=True)
         p.write_text(s,encoding='utf-8')
 
-def page(modele,slug,ref,player,v):
-    titre,desc,cues = FILMS[ref]
+def page(modele,slug,ref,player,v,edition=None,actifs=None):
+    if edition:
+        titre,desc,cues = edition['titre'],edition['description'],edition['reperes']
+    else:
+        titre,desc,cues = FILMS[ref]
     chemin = '/videos/'+slug+'/'
     bien = '/biens/'+slug+'/'
+    cta = 'Voir l’annonce et le prix'
+    if edition:
+        bien,cta = edition['lien']
+        # Un bien retiré depuis la date de tournage ne doit pas laisser de lien mort.
+        if bien.startswith(('/videos/','/biens/')) and not any(bien.endswith('/'+x+'/') for x in (actifs or ())):
+            bien,cta = '/biens-a-vendre-dijon/', 'Voir les biens disponibles'
     url = SITE+chemin
     nom = titre+(' en vidéo | Shawez Ali' if len(titre) <= 38 else ' en vidéo')
     duree = secondes(v['duration'])
@@ -72,8 +82,20 @@ def page(modele,slug,ref,player,v):
     s = s.replace(re.search('<meta name="description" content="(.*?)"',s)[1],escape(desc))
     s = s.replace(SITE+'/film-equipe-poster.webp?v=5',poster).replace('property="og:type" content="website"','property="og:type" content="video.other"')
     player = player.replace('class="sa-film bf-video"','class="sa-film sa-ecran"').replace('id="bf-v"','id="visite-film"').replace('preload="metadata"','preload="none"')
-    audio=SON[ref]
-    if audio['type']=='parole':
+    audio=SON.get(ref,{})
+    if edition:
+        legende=''
+        if edition['categorie'] in ('Visites','Commerces') and ref!='v7':
+            legende='<p class="sa-muet">Film d’archive. La disponibilité et le prix du bien ont pu changer depuis le tournage.</p>'
+        if ref in ('v10','v14','v32','v36'):
+            legende='<p class="sa-muet">Les exemples et les chiffres cités dans le film illustrent le propos à la date du tournage.</p>'
+        if edition.get('extrait'):
+            legende+='<details class="sa-verbatim"><summary>Extrait de la transcription</summary><p>'+escape(edition['extrait'])+'</p></details>'
+        if edition.get('transcription'):
+            assert not edition.get('extrait')
+            video['transcript']=edition['transcription']
+            legende+='<details class="sa-verbatim"><summary>Transcription</summary><p>'+escape(video['transcript'])+'</p></details>'
+    elif audio['type']=='parole':
         transcription=audio['texte']
         player=player.replace('</video>','<track kind="captions" srclang="fr" label="Français" src="/assets/maison/neuilly-469.vtt" default></video>')
         legende='<details class="sa-verbatim"><summary>Transcription de la visite</summary><p>'+escape(transcription)+'</p></details>'
@@ -85,21 +107,26 @@ def page(modele,slug,ref,player,v):
         legende='<p class="sa-muet">'+note+' Les repères décrivent les images.</p>'
     video['publisher']={'@id': SITE+'/#gravelin'}
     ajuster(video)
+    if edition:
+        video['inLanguage']=edition.get('langue','fr-FR')
+        video['width'],video['height']=edition['largeur'],edition['hauteur']
     ld = json.dumps({'@context':'https://schema.org','@graph':site+[doc,fil,video]},ensure_ascii=False).replace('</','<\\/')
     s = re.sub(r'(<script type="application/ld\+json">).*?(</script>)',lambda m:m[1]+ld+m[2],s,1,re.S)
     w,h = re.search(r'width="(\d+)" height="(\d+)"',player).groups()
     liste = ''.join(f'<li><a href="?t={t}#visite-film" data-debut="{t}"><time datetime="PT{t}S">{t//60:02d}:{t%60:02d}</time>{escape(c)}</a></li>' for t,c in cues)
+    if edition and edition.get('langue')=='en':
+        legende=legende.replace('<summary>Extrait de la transcription</summary><p>', '<summary>Extrait de la transcription anglaise</summary><p lang="en">')
+    retour = ('/videos-immobilier-dijon/#collection','Tous les films') if edition else ('/videos-immobilier-dijon/#visites','Les films de visite')
     contenu = f'''<main id="main">
 <section class="route sa-cinema" data-route="{chemin}" aria-labelledby="titre-film">
 <div class="sa-copie">
   <div class="sa-ecrin" style="--format:{int(w)/int(h):.5f}">{player}</div>
   <div class="sa-cartel">
-    <a class="sa-retour" href="/videos-immobilier-dijon/#visites">← Les films de visite</a>
+    <a class="sa-retour" href="{retour[0]}">← {retour[1]}</a>
     <h1 id="titre-film">{escape(titre)}</h1>
     <p>{escape(desc)}</p>
     <ol aria-label="Aller à un moment du film">{liste}</ol>
-    {legende}
-    <a class="sa-voir" href="{bien}">Voir l’annonce et le prix <span aria-hidden="true">→</span></a>
+    {legende}<a class="sa-voir" href="{bien}">{escape(cta)} <span aria-hidden="true">→</span></a>
     <p data-film-direct><a href="{escape(urlsplit(video['contentUrl']).path)}">Ouvrir directement la vidéo (MP4)</a></p>
   </div>
 </div>
@@ -128,13 +155,34 @@ def construire():
         sortie=ROOT/'videos'/slug/'index.html'
         sauver(sortie,page(modele,slug,ref,extract[0],video))
         action=bloc(f'<a class="sa-reperes" href="{cible}">Le film et ses repères <span aria-hidden="true">↗</span></a>')
+        if ref=='527':
+            action=bloc(action[len(DEBUT):-len(FIN)]+' <a class="sa-reperes" href="/videos/beaune-hotel-particulier-anglais/" lang="en">Watch the English tour <span aria-hidden="true">↗</span></a>')
         sauver(fiche,texte.replace('</p></div><dl class="bf-keys">','</p>'+action+'</div><dl class="bf-keys">',1))
         if SITE+cible+'<' not in plan:
             plan=plan.replace('</urlset>',f'  <url><loc>{SITE+cible}</loc><lastmod>2026-12-13</lastmod></url>\n</urlset>')
         liens[ref]=(titre,cible,secondes(video['duration']))
+    films_archives={}
+    for cle,edition in COLLECTION.items():
+        slug=edition['slug']
+        source=edition['fichier']
+        w,h=edition['largeur'],edition['hauteur']
+        titre=edition['titre']
+        affiche=edition['image']
+        video={'@type':'VideoObject','contentUrl':SITE+source,'thumbnailUrl':[SITE+affiche]}
+        if not ajuster(video):
+            raise ValueError(f'Pas de date ou de durée vérifiée pour {source}')
+        assert re.fullmatch(r'[a-z][a-z0-9-]+',slug) and slug not in films_archives
+        lecteur=(f'<div class="sa-film sa-ecran"><video controls id="visite-film" poster="{escape(affiche)}" '
+                 f'width="{w}" height="{h}" muted autoplay playsinline loop preload="metadata" disablepictureinpicture '
+                 f'aria-label="{escape(titre)}" src="{escape(source)}"></video></div>')
+        cible='/videos/'+slug+'/'
+        sauver(ROOT/'videos'/slug/'index.html',page(modele,slug,cle,lecteur,video,edition,slugs.values()))
+        if SITE+cible+'<' not in plan:
+            plan=plan.replace('</urlset>',f'  <url><loc>{SITE+cible}</loc><lastmod>2026-12-13</lastmod></url>\n</urlset>')
+        films_archives[slug]=(edition,cible,secondes(video['duration']))
     # Une visite sortie du catalogue ne doit jamais laisser de lien d'annonce périmé.
     for p in (ROOT/'videos').glob('*/index.html'):
-        if p.parent.name=='longere-en-pierre' or any('/videos/'+p.parent.name+'/'==x[1] for x in liens.values()): continue
+        if not re.match(r'^\d',p.parent.name) or any('/videos/'+p.parent.name+'/'==x[1] for x in liens.values()): continue
         if 'class="route sa-cinema"' not in p.read_text(encoding='utf-8'): continue
         ancien=SITE+'/videos/'+p.parent.name+'/'
         plan=re.sub(r' *<url><loc>'+re.escape(ancien)+r'</loc>.*?</url>\n?', '',plan)
@@ -144,7 +192,27 @@ def construire():
     s=sans_bloc(liste.read_text(encoding='utf-8'))
     contenu=''.join(f'<li><a href="{cible}"><span>{escape(titre)}</span><time datetime="PT{d}S">{d//60}:{d%60:02d}</time></a></li>' for titre,cible,d in liens.values())
     repertoire='<section class="sa-index" id="visites"><h2>Choisir une visite filmée</h2><ul>'+contenu+'</ul></section>' if contenu else ''
-    repere='<div class="pills reel-filter"'
+    repere='<!-- collection-video -->'
+    if s.count(repere)!=1:
+        raise ValueError('Emplacement de la collection vidéo introuvable')
+    for categorie,nom in [('Conseils','Acheter et vendre'),('Visites','Appartements et maisons'),('Commerces','Commerces et hôtellerie'),('Coulisses','Les coulisses du tournage')]:
+        cartes=[]
+        for f,cible,d in films_archives.values():
+            if f['categorie']!=categorie: continue
+            cartes.append(f'<li><a href="{cible}"><img loading="lazy" decoding="async" width="72" height="96" alt="" src="{f["image"]}"><span>{escape(f["titre"])}</span><time datetime="PT{d}S">{d//60}:{d%60:02d}</time></a></li>')
+        if cartes:
+            ancre=' id="collection"' if categorie=='Conseils' else ''
+            repertoire+=f'<section class="sa-index sa-selection"{ancre}><h2>{nom}</h2><ul>{"".join(cartes)}</ul></section>'
+    # Les vidéos sont décrites sur leurs pages de lecture. La galerie renvoie à ces pages.
+    def schema(m):
+        objet=json.loads(m[2])
+        graphe=objet['@graph']
+        liste=next(x for x in graphe if x['@type']=='ItemList')
+        films=[(n,u) for n,u,_ in liens.values()]+[('Une longère en pierre','/videos/longere-en-pierre/')]
+        films.extend((f['titre'],u) for f,u,_ in films_archives.values())
+        liste.update(name='Visites et conseils en vidéo',itemListElement=[{'@type':'ListItem','position':i,'name':n,'url':SITE+u} for i,(n,u) in enumerate(films,1)])
+        return m[1]+json.dumps(objet,ensure_ascii=False).replace('</','<\\/')+m[3]
+    s=re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)',schema,s,1,re.S)
     sauver(liste,s.replace(repere,bloc(repertoire)+repere,1))
     return liens
 

@@ -155,6 +155,160 @@
     </video:video>
   </url>
   <url>
+    <loc>https://shawez-immo.com/videos/appartement-immeuble-ancien/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://shawez-immo.com/v29-poster.webp</video:thumbnail_loc>
+      <video:title>La distribution d’un appartement ancien</video:title>
+      <video:description>La façade et ses ouvertures donnent un premier aperçu de l’immeuble. La visite passe du salon à la table installée près des fenêtres puis à la salle de bains.</video:description>
+      <video:content_loc>https://shawez-immo.com/v29.mp4</video:content_loc>
+      <video:duration>55</video:duration>
+      <video:publication_date>2026-09-23T13:48:26+02:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://shawez-immo.com/videos/beaune-hotel-particulier-anglais/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://shawez-immo.com/assets/videos/en-beaune-2-5-million-poster.jpg</video:thumbnail_loc>
+      <video:title>Hôtel particulier à Beaune, visite en anglais</video:title>
+      <video:description>Shawez Ali traverse la cour et sa galerie en bois, puis présente les salons à deux niveaux de l’hôtel particulier. La visite en anglais montre le parquet, les poutres et les ouvertures sur le jardin.</video:description>
+      <video:content_loc>https://shawez-immo.com/assets/videos/en-beaune-2-5-million.mp4</video:content_loc>
+      <video:duration>52</video:duration>
+      <video:publication_date>2026-10-28T19:36:45+01:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://shawez-immo.com/videos/budget-avant-achat/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://shawez-immo.com/v10-poster.webp</video:thumbnail_loc>
+      <video:title>Quel budget prévoir avant les visites ?</video:title>
+      <video:description>La mensualité supportable, les charges qui viennent s’ajouter au crédit et les questions à poser au premier rendez-vous sont les trois points abordés dans cette vidéo.</video:description>
+      <video:content_loc>https://shawez-immo.com/v10.mp4</video:content_loc>
+      <video:duration>51</video:duration>
+      <video:publication_date>2026-09-23T13:49:02+02:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://shawez-immo.com/videos/chenove-grands-crus-vue/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://shawez-immo.com/v44-poster.webp</video:thumbnail_loc>
+      <video:title>Un T4 dans le quartier des Grands Crus à Chenôve</video:title>
+      <video:description>Dans cet appartement de quatre pièces à Chenôve, la visite passe de la cuisine à la salle à manger puis à la terrasse au garde-corps rouge. Le dernier plan montre la vue sur le quartier.</video:description>
+      <video:content_loc>https://shawez-immo.com/v44.mp4</video:content_loc>
+      <video:duration>32</video:duration>
+      <video:publication_date>2026-10-21T20:32:05+02:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://shawez-immo.com/videos/chenove-restaurant-salle-cuisine/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://shawez-immo.com/v45-poster.webp</video:thumbnail_loc>
+      <video:title>Un restaurant de 135 places à Chenôve</video:title>
+      <video:description>Comment la salle communique-t-elle avec les cuisines ? Le film montre les tables le long des fenêtres, le matériel en inox et le comptoir côté service.</video:description>
+      <video:content_loc>https://shawez-immo.com/v45.mp4</video:content_loc>
+      <video:duration>39</video:duration>
+      <video:publication_date>2026-10-21T20:32:05+02:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://shawez-immo.com/videos/choisir-premiere-photo-annonce/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://shawez-immo.com/v32-poster.webp</video:thumbnail_loc>
+      <video:title>Choisir la première photo d’une annonce</video:title>
+      <video:description>Deux vues d’un même appartement illustrent l’effet du cadrage et de la lumière. La vidéo compare ce que l’on distingue sur chacune avant de décider de visiter.</video:description>
+      <video:content_loc>https://shawez-immo.com/v32.mp4</video:content_loc>
+      <video:duration>51</video:duration>
+      <video:publication_date>2026-09-23T13:47:38+02:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://shawez-immo.com/videos/coulisses-tournage-hamac/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://shawez-immo.com/equipe-v1-poster.webp</video:thumbnail_loc>
+      <video:title>Le tournage de la visite au jardin</video:title>
+      <video:description>Le cadre s’élargit pour montrer la caméra et le vidéaste face à Shawez Ali. On voit comment le plan du hamac a été tourné pour la visite de la maison à Dijon.</video:description>
+      <video:content_loc>https://shawez-immo.com/equipe-v1.mp4</video:content_loc>
+      <video:duration>14</video:duration>
+      <video:publication_date>2026-09-25T22:22:59Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://shawez-immo.com/videos/dijon-antiquaires-sous-les-toits/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://shawez-immo.com/v31-poster.webp</video:thumbnail_loc>
+      <video:title>Sous les toits du quartier des Antiquaires à Dijon</video:title>
+      <video:description>Le film situe l’immeuble dans le quartier des Antiquaires, puis montre l’implantation du coin repas et la manière dont la salle d’eau occupe la partie mansardée.</video:description>
+      <video:content_loc>https://shawez-immo.com/v31.mp4</video:content_loc>
+      <video:duration>50</video:duration>
+      <video:publication_date>2026-09-23T13:47:38+02:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://shawez-immo.com/videos/dijon-appartement-parquet/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://shawez-immo.com/v21-poster.webp</video:thumbnail_loc>
+      <video:title>Un appartement sur parquet dans le centre de Dijon</video:title>
+      <video:description>Après les façades du centre historique, le film entre dans le séjour sur parquet. La visite passe ensuite dans deux chambres, dont l’une conserve une cheminée.</video:description>
+      <video:content_loc>https://shawez-immo.com/v21.mp4</video:content_loc>
+      <video:duration>58</video:duration>
+      <video:publication_date>2026-09-23T13:48:26+02:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://shawez-immo.com/videos/dijon-appartement-vendu/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://shawez-immo.com/v22-poster.webp</video:thumbnail_loc>
+      <video:title>Un appartement vendu dans le centre de Dijon</video:title>
+      <video:description>Dans cet appartement vendu du centre de Dijon, le film passe de la cuisine au salon. Shawez Ali ouvre ensuite les rangements qui longent le dégagement.</video:description>
+      <video:content_loc>https://shawez-immo.com/v22.mp4</video:content_loc>
+      <video:duration>46</video:duration>
+      <video:publication_date>2026-09-23T13:49:02+02:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://shawez-immo.com/videos/dijon-boutique-darcy/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://shawez-immo.com/v47-poster.webp</video:thumbnail_loc>
+      <video:title>Une boutique près de la place Darcy à Dijon</video:title>
+      <video:description>La porte Guillaume sert de point de départ. Le film entre ensuite dans une boutique de prêt-à-porter et montre la circulation entre les portants et le comptoir.</video:description>
+      <video:content_loc>https://shawez-immo.com/v47.mp4</video:content_loc>
+      <video:duration>32</video:duration>
+      <video:publication_date>2026-10-21T20:32:05+02:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://shawez-immo.com/videos/dijon-fleuriste/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://shawez-immo.com/v46-poster.webp</video:thumbnail_loc>
+      <video:title>Une boutique de fleurs à Dijon</video:title>
+      <video:description>Depuis le trottoir, on distingue l’étalage de fleurs devant la boutique. La visite montre les bouquets et les rangements des fleurs coupées contre le mur.</video:description>
+      <video:content_loc>https://shawez-immo.com/v46.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-10-21T20:32:05+02:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://shawez-immo.com/videos/dijon-hotel-21-chambres/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://shawez-immo.com/v13-poster.webp</video:thumbnail_loc>
+      <video:title>Un hôtel de 21 chambres à Dijon</video:title>
+      <video:description>La visite commence devant l’entrée de l’hôtel. Les plans intérieurs montrent la chambre et sa salle de bains, puis la caméra revient dans la cour.</video:description>
+      <video:content_loc>https://shawez-immo.com/v13.mp4</video:content_loc>
+      <video:duration>38</video:duration>
+      <video:publication_date>2026-09-23T13:49:02+02:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://shawez-immo.com/videos/immeuble-appartements-meubles/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://shawez-immo.com/v4-poster.webp</video:thumbnail_loc>
+      <video:title>Un immeuble avec logements meublés à Dijon</video:title>
+      <video:description>Le film commence devant l’immeuble puis passe d’un logement à l’autre. On peut comparer l’emplacement des lits, les salles d’eau et les décors choisis pour chaque espace.</video:description>
+      <video:content_loc>https://shawez-immo.com/v4.mp4</video:content_loc>
+      <video:duration>47</video:duration>
+      <video:publication_date>2026-09-23T13:46:46+02:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://shawez-immo.com/videos/longere-en-pierre/</loc>
     <video:video>
       <video:thumbnail_loc>https://shawez-immo.com/film-equipe-poster.webp?v=5</video:thumbnail_loc>
@@ -163,6 +317,94 @@
       <video:content_loc>https://shawez-immo.com/film-equipe.mp4</video:content_loc>
       <video:duration>41</video:duration>
       <video:publication_date>2026-09-25T22:22:59Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://shawez-immo.com/videos/maison-jardin-fenetres/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://shawez-immo.com/v40-poster.webp</video:thumbnail_loc>
+      <video:title>Une maison avec jardin et fenêtres en longueur</video:title>
+      <video:description>Les fenêtres en longueur éclairent le salon. La visite montre ensuite les rangements de la cuisine et les aménagements des chambres, dont un bureau sous la fenêtre.</video:description>
+      <video:content_loc>https://shawez-immo.com/v40.mp4</video:content_loc>
+      <video:duration>81</video:duration>
+      <video:publication_date>2026-09-23T13:49:02+02:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://shawez-immo.com/videos/maison-piscine-beaune/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://shawez-immo.com/v34-poster.webp</video:thumbnail_loc>
+      <video:title>Une maison en pierre avec piscine près de Beaune</video:title>
+      <video:description>Après le séjour et les rangements de la cuisine, la visite passe par une pièce aux murs en pierre. La vue aérienne situe la piscine par rapport aux bâtiments voisins.</video:description>
+      <video:content_loc>https://shawez-immo.com/v34.mp4</video:content_loc>
+      <video:duration>80</video:duration>
+      <video:publication_date>2026-09-23T13:47:38+02:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://shawez-immo.com/videos/maison-poutres-billard/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://shawez-immo.com/v7-poster.webp</video:thumbnail_loc>
+      <video:title>Un hébergement avec salle de billard</video:title>
+      <video:description>Cet hébergement de séjour n’est pas à vendre. La visite passe de la cour au salon, puis montre la salle de billard, la salle d’eau et la chambre à deux lits sous les poutres.</video:description>
+      <video:content_loc>https://shawez-immo.com/v7.mp4</video:content_loc>
+      <video:duration>46</video:duration>
+      <video:publication_date>2026-09-23T13:47:38+02:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://shawez-immo.com/videos/offre-refusee-prix-depart/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://shawez-immo.com/v14-poster.webp</video:thumbnail_loc>
+      <video:title>Que regarder avant de refuser une offre ?</video:title>
+      <video:description>À partir d’un exemple de négociation, Shawez Ali explique comment comparer le prix de départ à une offre reçue et aux montants des transactions déjà réalisées.</video:description>
+      <video:content_loc>https://shawez-immo.com/v14.mp4</video:content_loc>
+      <video:duration>58</video:duration>
+      <video:publication_date>2026-09-23T13:48:26+02:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://shawez-immo.com/videos/preparer-mise-en-vente/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://shawez-immo.com/v6-poster.webp</video:thumbnail_loc>
+      <video:title>Préparer la présentation d’un bien à vendre</video:title>
+      <video:description>Que faut-il montrer avant la première visite ? Shawez Ali explique comment la présentation du bien aide les acheteurs à se faire une idée des lieux dès la publication.</video:description>
+      <video:content_loc>https://shawez-immo.com/v6.mp4</video:content_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-09-23T13:47:38+02:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://shawez-immo.com/videos/questions-avant-de-visiter/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://shawez-immo.com/v36-poster.webp</video:thumbnail_loc>
+      <video:title>Trois vérifications avant de visiter un bien</video:title>
+      <video:description>Shawez Ali aborde les ventes enregistrées dans la rue, les frais à prévoir lors de l’achat et la date de première diffusion de l’annonce.</video:description>
+      <video:content_loc>https://shawez-immo.com/v36.mp4</video:content_loc>
+      <video:duration>78</video:duration>
+      <video:publication_date>2026-09-23T13:49:02+02:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://shawez-immo.com/videos/t3-balcon-cave-parking/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://shawez-immo.com/v18-poster.webp</video:thumbnail_loc>
+      <video:title>Un T3 avec balcon à Dijon</video:title>
+      <video:description>L’accès à la résidence précède la visite du séjour, ouvert sur le balcon. La caméra passe ensuite par la chambre puis revient vers la pièce de vie pour montrer la circulation.</video:description>
+      <video:content_loc>https://shawez-immo.com/v18.mp4</video:content_loc>
+      <video:duration>48</video:duration>
+      <video:publication_date>2026-09-23T13:47:38+02:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://shawez-immo.com/videos/trois-maisons-portail/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://shawez-immo.com/v1-poster.webp</video:thumbnail_loc>
+      <video:title>Trois maisons autour d’une cour</video:title>
+      <video:description>Un portail rouge marque l’entrée de cet ensemble de trois maisons. Les plans intérieurs montrent les poutres au plafond puis la disposition des chambres.</video:description>
+      <video:content_loc>https://shawez-immo.com/v1.mp4</video:content_loc>
+      <video:duration>36</video:duration>
+      <video:publication_date>2026-09-23T13:49:02+02:00</video:publication_date>
     </video:video>
   </url>
 </urlset>

@@ -581,8 +581,8 @@ def poster_pour(mp4, poster):
 def banque_videos():
     out = []
     for cle, nfr, nen, nnl, lfr, len_, lnl, tags, d in VIDEOS:
-        # Repères de prix non datés et caractéristiques du château devenues incohérentes.
-        if cle in {'v20', 'v38'}:
+        # Écarter les anciens prix, les doublons, le film retiré et les données obsolètes.
+        if cle in {'v2', 'v5', 'v20', 'v35', 'v38'}:
             continue
         src, poster = '/%s.mp4' % cle, '/%s-poster.webp' % cle
         if not os.path.exists(os.path.join(ROOT, src.lstrip('/'))):

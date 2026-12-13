@@ -1,0 +1,650 @@
+{
+  "v44": {
+    "slug": "chenove-grands-crus-vue",
+    "titre": "Un T4 dans le quartier des Grands Crus à Chenôve",
+    "description": "Dans cet appartement de quatre pièces à Chenôve, la visite passe de la cuisine à la salle à manger puis à la terrasse au garde-corps rouge. Le dernier plan montre la vue sur le quartier.",
+    "reperes": [
+      [
+        8,
+        "La cuisine"
+      ],
+      [
+        13,
+        "La salle à manger"
+      ],
+      [
+        19,
+        "La terrasse au garde-corps rouge"
+      ],
+      [
+        29,
+        "La vue sur le quartier"
+      ]
+    ],
+    "categorie": "Visites",
+    "fichier": "/v44.mp4",
+    "image": "/v44-poster.webp",
+    "lien": [
+      "/prix-immobilier-chenove/",
+      "Consulter les prix à Chenôve"
+    ],
+    "largeur": 720,
+    "hauteur": 1280,
+    "extrait": "Et voici la deuxième terrasse avec cette vue exceptionnelle."
+  },
+  "v45": {
+    "slug": "chenove-restaurant-salle-cuisine",
+    "titre": "Un restaurant de 135 places à Chenôve",
+    "description": "Comment la salle communique-t-elle avec les cuisines ? Le film montre les tables le long des fenêtres, le matériel en inox et le comptoir côté service.",
+    "reperes": [
+      [
+        8,
+        "Les tables en salle"
+      ],
+      [
+        16,
+        "Les cuisines"
+      ],
+      [
+        29,
+        "Le comptoir"
+      ]
+    ],
+    "categorie": "Commerces",
+    "fichier": "/v45.mp4",
+    "image": "/v45-poster.webp",
+    "lien": [
+      "/biens-a-vendre-dijon/",
+      "Voir les biens disponibles"
+    ],
+    "largeur": 720,
+    "hauteur": 1280
+  },
+  "v46": {
+    "slug": "dijon-fleuriste",
+    "titre": "Une boutique de fleurs à Dijon",
+    "description": "Depuis le trottoir, on distingue l’étalage de fleurs devant la boutique. La visite montre les bouquets et les rangements des fleurs coupées contre le mur.",
+    "reperes": [
+      [
+        6,
+        "La devanture"
+      ],
+      [
+        10,
+        "Les bouquets"
+      ],
+      [
+        19,
+        "Les fleurs coupées"
+      ]
+    ],
+    "categorie": "Commerces",
+    "fichier": "/v46.mp4",
+    "image": "/v46-poster.webp",
+    "lien": [
+      "/biens-a-vendre-dijon/",
+      "Voir les biens disponibles"
+    ],
+    "largeur": 720,
+    "hauteur": 1280
+  },
+  "v47": {
+    "slug": "dijon-boutique-darcy",
+    "titre": "Une boutique près de la place Darcy à Dijon",
+    "description": "La porte Guillaume sert de point de départ. Le film entre ensuite dans une boutique de prêt-à-porter et montre la circulation entre les portants et le comptoir.",
+    "reperes": [
+      [
+        3,
+        "La porte Guillaume"
+      ],
+      [
+        13,
+        "Les portants de chaque côté"
+      ],
+      [
+        24,
+        "Le comptoir"
+      ]
+    ],
+    "categorie": "Commerces",
+    "fichier": "/v47.mp4",
+    "image": "/v47-poster.webp",
+    "lien": [
+      "/biens-a-vendre-dijon/",
+      "Voir les biens disponibles"
+    ],
+    "largeur": 720,
+    "hauteur": 1280
+  },
+  "equipe-v1": {
+    "slug": "coulisses-tournage-hamac",
+    "titre": "Le tournage de la visite au jardin",
+    "description": "Le cadre s’élargit pour montrer la caméra et le vidéaste face à Shawez Ali. On voit comment le plan du hamac a été tourné pour la visite de la maison à Dijon.",
+    "reperes": [
+      [
+        1,
+        "Le cadrage du jardin"
+      ],
+      [
+        8,
+        "La caméra face au hamac"
+      ]
+    ],
+    "categorie": "Coulisses",
+    "fichier": "/equipe-v1.mp4",
+    "image": "/equipe-v1-poster.webp",
+    "lien": [
+      "/videos/506-maison-dijon/",
+      "Voir le film de la maison"
+    ],
+    "largeur": 640,
+    "hauteur": 1136
+  },
+  "v34": {
+    "slug": "maison-piscine-beaune",
+    "titre": "Une maison en pierre avec piscine près de Beaune",
+    "description": "Après le séjour et les rangements de la cuisine, la visite passe par une pièce aux murs en pierre. La vue aérienne situe la piscine par rapport aux bâtiments voisins.",
+    "reperes": [
+      [
+        20,
+        "La pièce de vie"
+      ],
+      [
+        33,
+        "La cuisine"
+      ],
+      [
+        60,
+        "Les murs de pierre"
+      ],
+      [
+        73,
+        "La piscine vue du ciel"
+      ]
+    ],
+    "categorie": "Visites",
+    "fichier": "/v34.mp4",
+    "image": "/v34-poster.webp",
+    "lien": [
+      "/prix-immobilier-beaune/",
+      "Consulter les prix à Beaune"
+    ],
+    "largeur": 640,
+    "hauteur": 1136
+  },
+  "v13": {
+    "slug": "dijon-hotel-21-chambres",
+    "titre": "Un hôtel de 21 chambres à Dijon",
+    "description": "La visite commence devant l’entrée de l’hôtel. Les plans intérieurs montrent la chambre et sa salle de bains, puis la caméra revient dans la cour.",
+    "reperes": [
+      [
+        9,
+        "L’entrée de l’hôtel"
+      ],
+      [
+        28,
+        "La salle de bains"
+      ],
+      [
+        35,
+        "La cour intérieure"
+      ]
+    ],
+    "categorie": "Commerces",
+    "fichier": "/v13.mp4",
+    "image": "/v13-poster.webp",
+    "lien": [
+      "/biens-a-vendre-dijon/",
+      "Voir les biens disponibles"
+    ],
+    "largeur": 640,
+    "hauteur": 1136
+  },
+  "v29": {
+    "slug": "appartement-immeuble-ancien",
+    "titre": "La distribution d’un appartement ancien",
+    "description": "La façade et ses ouvertures donnent un premier aperçu de l’immeuble. La visite passe du salon à la table installée près des fenêtres puis à la salle de bains.",
+    "reperes": [
+      [
+        4,
+        "La façade"
+      ],
+      [
+        13,
+        "Le séjour"
+      ],
+      [
+        32,
+        "La table près des fenêtres"
+      ],
+      [
+        50,
+        "La salle de bains"
+      ]
+    ],
+    "categorie": "Visites",
+    "fichier": "/v29.mp4",
+    "image": "/v29-poster.webp",
+    "lien": [
+      "/biens-a-vendre-dijon/",
+      "Voir les biens disponibles"
+    ],
+    "largeur": 640,
+    "hauteur": 1136
+  },
+  "v22": {
+    "slug": "dijon-appartement-vendu",
+    "titre": "Un appartement vendu dans le centre de Dijon",
+    "description": "Dans cet appartement vendu du centre de Dijon, le film passe de la cuisine au salon. Shawez Ali ouvre ensuite les rangements qui longent le dégagement.",
+    "reperes": [
+      [
+        4,
+        "La cuisine"
+      ],
+      [
+        11,
+        "Le salon"
+      ],
+      [
+        26,
+        "Le dégagement et les rangements"
+      ]
+    ],
+    "categorie": "Visites",
+    "fichier": "/v22.mp4",
+    "image": "/v22-poster.webp",
+    "lien": [
+      "/biens-a-vendre-dijon/",
+      "Voir les biens disponibles"
+    ],
+    "largeur": 640,
+    "hauteur": 1136
+  },
+  "v7": {
+    "slug": "maison-poutres-billard",
+    "titre": "Un hébergement avec salle de billard",
+    "description": "Cet hébergement de séjour n’est pas à vendre. La visite passe de la cour au salon, puis montre la salle de billard, la salle d’eau et la chambre à deux lits sous les poutres.",
+    "reperes": [
+      [
+        3,
+        "La cour"
+      ],
+      [
+        19,
+        "Le billard"
+      ],
+      [
+        34,
+        "La salle d’eau"
+      ],
+      [
+        42,
+        "Les deux lits sous la charpente"
+      ]
+    ],
+    "categorie": "Visites",
+    "fichier": "/v7.mp4",
+    "image": "/v7-poster.webp",
+    "lien": [
+      "/biens-a-vendre-dijon/",
+      "Voir les biens disponibles"
+    ],
+    "largeur": 640,
+    "hauteur": 1136
+  },
+  "v31": {
+    "slug": "dijon-antiquaires-sous-les-toits",
+    "titre": "Sous les toits du quartier des Antiquaires à Dijon",
+    "description": "Le film situe l’immeuble dans le quartier des Antiquaires, puis montre l’implantation du coin repas et la manière dont la salle d’eau occupe la partie mansardée.",
+    "reperes": [
+      [
+        12,
+        "La rue"
+      ],
+      [
+        21,
+        "Le coin repas"
+      ],
+      [
+        45,
+        "La douche sous pente"
+      ]
+    ],
+    "categorie": "Visites",
+    "fichier": "/v31.mp4",
+    "image": "/v31-poster.webp",
+    "lien": [
+      "/biens-a-vendre-dijon/",
+      "Voir les biens disponibles"
+    ],
+    "largeur": 640,
+    "hauteur": 1136
+  },
+  "v4": {
+    "slug": "immeuble-appartements-meubles",
+    "titre": "Un immeuble avec logements meublés à Dijon",
+    "description": "Le film commence devant l’immeuble puis passe d’un logement à l’autre. On peut comparer l’emplacement des lits, les salles d’eau et les décors choisis pour chaque espace.",
+    "reperes": [
+      [
+        4,
+        "La façade"
+      ],
+      [
+        27,
+        "La première chambre"
+      ],
+      [
+        35,
+        "Le meuble vasque"
+      ],
+      [
+        42,
+        "La chambre aux murs sombres"
+      ]
+    ],
+    "categorie": "Visites",
+    "fichier": "/v4.mp4",
+    "image": "/v4-poster.webp",
+    "lien": [
+      "/biens-a-vendre-dijon/",
+      "Voir les biens disponibles"
+    ],
+    "largeur": 640,
+    "hauteur": 1136
+  },
+  "v21": {
+    "slug": "dijon-appartement-parquet",
+    "titre": "Un appartement sur parquet dans le centre de Dijon",
+    "description": "Après les façades du centre historique, le film entre dans le séjour sur parquet. La visite passe ensuite dans deux chambres, dont l’une conserve une cheminée.",
+    "reperes": [
+      [
+        4,
+        "Les façades du centre"
+      ],
+      [
+        14,
+        "Le salon sur parquet"
+      ],
+      [
+        34,
+        "La première chambre"
+      ],
+      [
+        53,
+        "La chambre avec cheminée"
+      ]
+    ],
+    "categorie": "Visites",
+    "fichier": "/v21.mp4",
+    "image": "/v21-poster.webp",
+    "lien": [
+      "/biens-a-vendre-dijon/",
+      "Voir les biens disponibles"
+    ],
+    "largeur": 640,
+    "hauteur": 1136
+  },
+  "v18": {
+    "slug": "t3-balcon-cave-parking",
+    "titre": "Un T3 avec balcon à Dijon",
+    "description": "L’accès à la résidence précède la visite du séjour, ouvert sur le balcon. La caméra passe ensuite par la chambre puis revient vers la pièce de vie pour montrer la circulation.",
+    "reperes": [
+      [
+        4,
+        "L’accès à la résidence"
+      ],
+      [
+        12,
+        "Le séjour côté balcon"
+      ],
+      [
+        28,
+        "La chambre"
+      ]
+    ],
+    "categorie": "Visites",
+    "fichier": "/v18.mp4",
+    "image": "/v18-poster.webp",
+    "lien": [
+      "/prix-immobilier-dijon/",
+      "Consulter les prix à Dijon"
+    ],
+    "largeur": 640,
+    "hauteur": 1136
+  },
+  "v1": {
+    "slug": "trois-maisons-portail",
+    "titre": "Trois maisons autour d’une cour",
+    "description": "Un portail rouge marque l’entrée de cet ensemble de trois maisons. Les plans intérieurs montrent les poutres au plafond puis la disposition des chambres.",
+    "reperes": [
+      [
+        3,
+        "Le portail rouge"
+      ],
+      [
+        9,
+        "Les poutres apparentes"
+      ],
+      [
+        21,
+        "La chambre"
+      ]
+    ],
+    "categorie": "Visites",
+    "fichier": "/v1.mp4",
+    "image": "/v1-poster.webp",
+    "lien": [
+      "/biens-a-vendre-dijon/",
+      "Voir les biens disponibles"
+    ],
+    "largeur": 640,
+    "hauteur": 1136
+  },
+  "v40": {
+    "slug": "maison-jardin-fenetres",
+    "titre": "Une maison avec jardin et fenêtres en longueur",
+    "description": "Les fenêtres en longueur éclairent le salon. La visite montre ensuite les rangements de la cuisine et les aménagements des chambres, dont un bureau sous la fenêtre.",
+    "reperes": [
+      [
+        20,
+        "Le salon et ses fenêtres"
+      ],
+      [
+        34,
+        "La cuisine"
+      ],
+      [
+        47,
+        "Une chambre"
+      ],
+      [
+        60,
+        "La pièce avec bureau"
+      ]
+    ],
+    "categorie": "Visites",
+    "fichier": "/v40.mp4",
+    "image": "/v40-poster.webp",
+    "lien": [
+      "/biens-a-vendre-dijon/",
+      "Voir les biens disponibles"
+    ],
+    "largeur": 640,
+    "hauteur": 1136
+  },
+  "v6": {
+    "slug": "preparer-mise-en-vente",
+    "titre": "Préparer la présentation d’un bien à vendre",
+    "description": "Que faut-il montrer avant la première visite ? Shawez Ali explique comment la présentation du bien aide les acheteurs à se faire une idée des lieux dès la publication.",
+    "reperes": [
+      [
+        0,
+        "La mise en ligne"
+      ],
+      [
+        6,
+        "La présentation du bien"
+      ]
+    ],
+    "categorie": "Conseils",
+    "fichier": "/v6.mp4",
+    "image": "/v6-poster.webp",
+    "lien": [
+      "/estimer/",
+      "Demander une estimation"
+    ],
+    "extrait": "Vendre votre bien, ce n’est pas seulement de le mettre en ligne. Nous ne nous contentons pas de mettre les biens en ligne, nous les présentons de manière professionnelle. Cela attire des acheteurs sérieux, capables de percevoir le véritable potentiel de votre bien.",
+    "largeur": 640,
+    "hauteur": 1136
+  },
+  "v10": {
+    "slug": "budget-avant-achat",
+    "titre": "Quel budget prévoir avant les visites ?",
+    "description": "La mensualité supportable, les charges qui viennent s’ajouter au crédit et les questions à poser au premier rendez-vous sont les trois points abordés dans cette vidéo.",
+    "reperes": [
+      [
+        0,
+        "La préparation de l’achat"
+      ],
+      [
+        9,
+        "Le choix de la mensualité"
+      ],
+      [
+        16,
+        "Les dépenses à prévoir"
+      ],
+      [
+        23,
+        "Les questions à poser"
+      ]
+    ],
+    "categorie": "Conseils",
+    "fichier": "/v10.mp4",
+    "image": "/v10-poster.webp",
+    "lien": [
+      "/biens-a-vendre-dijon/",
+      "Voir les biens disponibles"
+    ],
+    "extrait": "Première chose, connaissez vos chiffres. Pas seulement ce que la banque accepte de vous prêter, mais la mensualité avec laquelle vous êtes vraiment à l’aise. Deuxième chose, un achat immobilier, ce n’est pas juste un crédit. C’est aussi les taxes, l’assurance habitation et les entretiens, bien sûr. Troisième chose, posez des questions le plus tôt possible. Les délais de vente, les taux de crédit, les options, les aides disponibles.",
+    "largeur": 640,
+    "hauteur": 1136
+  },
+  "v14": {
+    "slug": "offre-refusee-prix-depart",
+    "titre": "Que regarder avant de refuser une offre ?",
+    "description": "À partir d’un exemple de négociation, Shawez Ali explique comment comparer le prix de départ à une offre reçue et aux montants des transactions déjà réalisées.",
+    "reperes": [
+      [
+        0,
+        "Le montant de l’offre"
+      ],
+      [
+        31,
+        "La durée de mise en vente"
+      ],
+      [
+        47,
+        "La comparaison avec les ventes réalisées"
+      ]
+    ],
+    "categorie": "Conseils",
+    "fichier": "/v14.mp4",
+    "image": "/v14-poster.webp",
+    "lien": [
+      "/estimation-immobiliere-dijon/",
+      "Comprendre l’estimation à Dijon"
+    ],
+    "extrait": "Si vous pensez à vendre, commencez par une estimation basée sur les vraies transactions, surtout pas ce que vous voulez entendre.",
+    "largeur": 640,
+    "hauteur": 1136
+  },
+  "v32": {
+    "slug": "choisir-premiere-photo-annonce",
+    "titre": "Choisir la première photo d’une annonce",
+    "description": "Deux vues d’un même appartement illustrent l’effet du cadrage et de la lumière. La vidéo compare ce que l’on distingue sur chacune avant de décider de visiter.",
+    "reperes": [
+      [
+        0,
+        "Deux photos du même appartement"
+      ],
+      [
+        21,
+        "La photo sombre"
+      ],
+      [
+        30,
+        "Le choix du cadrage"
+      ]
+    ],
+    "categorie": "Conseils",
+    "fichier": "/v32.mp4",
+    "image": "/v32-poster.webp",
+    "lien": [
+      "/estimer/",
+      "Demander une estimation"
+    ],
+    "extrait": "Si la première photo est sombre, mal cadrée, prise avec un téléphone dans une pièce en désordre, son cerveau dit « ce bien ne vaut pas mon temps ». Il passe et il ne revient jamais. Si la première photo est bien cadrée, lumineuse, avec des bons angles, et là son cerveau dit « ce bien mérite une visite ». Il clique, il l’appelle et là, il visite.",
+    "largeur": 640,
+    "hauteur": 1136
+  },
+  "v36": {
+    "slug": "questions-avant-de-visiter",
+    "titre": "Trois vérifications avant de visiter un bien",
+    "description": "Shawez Ali aborde les ventes enregistrées dans la rue, les frais à prévoir lors de l’achat et la date de première diffusion de l’annonce.",
+    "reperes": [
+      [
+        0,
+        "Les questions avant la visite"
+      ],
+      [
+        18,
+        "Les transactions publiées dans DVF"
+      ],
+      [
+        33,
+        "Les frais d’achat"
+      ]
+    ],
+    "categorie": "Conseils",
+    "fichier": "/v36.mp4",
+    "image": "/v36-poster.webp",
+    "lien": [
+      "/prix-immobilier-dijon/",
+      "Consulter les ventes à Dijon"
+    ],
+    "extrait": "Il existe une base de données gouvernementale gratuite qui te montre le prix exact de chaque vente dans la rue qui t’intéresse. Avant de visiter, vérifie DVF sur Google, ça prend trente secondes.",
+    "largeur": 640,
+    "hauteur": 1136
+  },
+  "beaune-en": {
+    "slug": "beaune-hotel-particulier-anglais",
+    "titre": "Hôtel particulier à Beaune, visite en anglais",
+    "description": "Shawez Ali traverse la cour et sa galerie en bois, puis présente les salons à deux niveaux de l’hôtel particulier. La visite en anglais montre le parquet, les poutres et les ouvertures sur le jardin.",
+    "categorie": "Visites",
+    "fichier": "/assets/videos/en-beaune-2-5-million.mp4",
+    "image": "/assets/videos/en-beaune-2-5-million-poster.jpg",
+    "largeur": 720,
+    "hauteur": 1280,
+    "langue": "en",
+    "lien": [
+      "/biens/527-immeuble-beaune/",
+      "Voir la fiche de l’hôtel particulier"
+    ],
+    "reperes": [
+      [
+        12,
+        "La cour et la galerie en bois"
+      ],
+      [
+        23,
+        "Le salon côté jardin"
+      ],
+      [
+        37,
+        "Le parquet sous les poutres"
+      ]
+    ],
+    "extrait": "What does 2.5 million euros buy you in Burgundy, France? Behind this door in the heart of Beaune, you might be surprised. So come inside and let me show you. Think you have seen it all? No, let’s go upstairs. Same building, a completely different style. Let me show you and then you can tell me. Which floor would you choose? Your own place in Burgundy. Can you just picture it?"
+  }
+}

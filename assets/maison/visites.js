@@ -91,6 +91,8 @@
       } catch (e) {
         if (n === demande) {
           bloque = e.name === 'NotAllowedError';
+          // Sur iPhone, le premier toucher peut relancer la vidéo avant le clic.
+          if (bloque) v.autoplay = false;
           etat();
         }
       }
@@ -100,7 +102,7 @@
       if (!manuel && auto() && v.paused && !bloque) { v.muted = true; v.autoplay = true; lire(); }
     }
     function action() {
-      if (v.paused) { manuel = false; visible = true; lire(); }
+      if (v.paused || bloque) { manuel = false; visible = true; lire(); }
       else { manuel = true; arreter(); }
     }
     bascule.addEventListener('click',action);

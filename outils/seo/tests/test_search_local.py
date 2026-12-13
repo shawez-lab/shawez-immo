@@ -39,14 +39,19 @@ class SearchLocal(unittest.TestCase):
             for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
                 inspecte(json.loads(m[1]))
             return out
-        self.assertTrue(videos(actuel))
-        self.assertNotEqual(videos(actuel), videos(gabarit))
+        # Une illustration complémentaire peut être un lecteur ou un lien vers
+        # sa propre page de lecture. Elle ne doit pas produire Article.video.
+        def illustrations(s):
+            return re.findall(r'<!--illu-video-->.*?<!--/illu-video-->|<div data-reel="[^"]*"[^>]*></div>', s, re.S)
+        self.assertEqual(videos(actuel), [])
+        self.assertEqual(len(illustrations(actuel)), 1)
+        self.assertRegex(illustrations(actuel)[0], r'(?:data-reel="v34"|data-film-article="/v34\.mp4")')
+        self.assertNotEqual(illustrations(actuel), illustrations(gabarit))
         with patch.object(pc, 'open', create=True) as writer:
             pc.ecrire(stats, p, gabarit)
         produit = writer.return_value.write.call_args[0][0]
-        self.assertEqual(videos(produit), videos(actuel))
-        self.assertEqual(re.search(r'<div data-reel="[^"]*"[^>]*></div>', produit)[0],
-                         re.search(r'<div data-reel="[^"]*"[^>]*></div>', actuel)[0])
+        self.assertEqual(videos(produit), [])
+        self.assertEqual(illustrations(produit), illustrations(actuel))
 
     def test_talant_sans_video_ne_recoit_pas_celle_du_gabarit(self):
         import statistics
@@ -58,11 +63,12 @@ class SearchLocal(unittest.TestCase):
         p = pc.page(stats, [], [], idx['annees'])
         actuel = (ROOT / 'prix-immobilier-talant/index.html').read_text()
         gabarit = (ROOT / 'prix-immobilier-fenay/index.html').read_text()
-        self.assertIn('data-reel="v6"', gabarit)
+        self.assertRegex(gabarit, r'(?:data-reel="v6"|data-film-article="/v6\.mp4")')
         with patch.object(pc, 'open', create=True) as writer:
             pc.ecrire(stats, p, gabarit)
         produit = writer.return_value.write.call_args[0][0]
         self.assertNotIn('<div data-reel=', produit)
+        self.assertNotIn('data-film-article=', produit)
         self.assertNotIn('"@type": "VideoObject"', produit)
         self.assertNotIn('/v20.mp4', produit)
 
