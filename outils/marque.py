@@ -162,4 +162,6 @@ def _reecrire(chemin, transformer):
 
 
 if __name__ == '__main__':
+    from seo.optimisation import preparer
+    preparer()
     print('marque :', tout(), 'fichiers mis à jour')

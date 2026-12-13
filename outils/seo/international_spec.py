@@ -16,8 +16,7 @@ L = lambda href, txt: '<a class="link" href="%s">%s</a>' % (href, txt)
 X = lambda href, txt: '<a class="link" href="%s" target="_blank" rel="noopener">%s</a>' % (href, txt)
 
 LANGUES = ["en", "fr", "hi", "ur", "pa", "fa", "el", "ar"]
-LANGUES_EN = ("I work in English and French every day. I also speak Hindi, Urdu and Punjabi fluently, "
-              "Persian (Farsi) very well, and good Greek and Arabic.")
+LANGUES_EN = ("You can discuss your property search in English, French, Hindi, Urdu, Punjabi, Persian (Farsi), Greek or Arabic.")
 CTA_EN = ('<div class="btn-row" style="margin-top:32px;"><a class="btn btn-primary btn-lg" '
           'href="https://wa.me/33767579228">Message me on WhatsApp <span class="arw">→</span></a>'
           '<a class="btn" href="/estimation-immobiliere-dijon/">Request a valuation</a></div>')

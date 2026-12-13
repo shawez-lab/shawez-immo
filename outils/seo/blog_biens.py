@@ -315,8 +315,7 @@ en(
   card_desc="The business and the premises, the lease, the licence, the staff, the permit.",
   h1="Buying a restaurant or a hotel <em>in France.</em>",
   h1_plain="Buying a restaurant or a hotel in France",
-  lede="Burgundy lives from food, wine and tourism. Buying a business here follows French rules that surprise many "
-       "foreign buyers. Here they are.",
+  lede="When a restaurant or hotel in Burgundy comes up for sale, does the price cover the business, the premises or both? Start by checking what the listing includes.",
   image="/assets/shawez-ali-hotel-commerce-dijon.webp", image_alt="Shawez Ali in a hotel business in Dijon",
   intro="I sell businesses as well as homes: restaurants, hotels, bars and shops in Dijon and Burgundy. The first thing "
         "to understand is what you are actually buying.",

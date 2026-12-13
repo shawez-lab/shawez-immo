@@ -352,8 +352,7 @@ en(
   card_desc="Buying in Burgundy with an agent who speaks your language: steps, documents, funds.",
   h1="Buying in Burgundy, <em>in Arabic or in Persian.</em>",
   h1_plain="Buying in Burgundy, in Arabic or in Persian",
-  lede="I speak Persian very well and good Arabic, along with English and French. Here is how I work with buyers from "
-       "the Gulf, the Middle East and Iran.",
+  lede="Planning a viewing in Burgundy? You can discuss the property in Arabic or Persian. This guide covers the questions to ask about the home, the paperwork and the purchase budget.",
   image="/assets/shawez-ali-portrait-costume-bleu.webp", image_alt="Shawez Ali, real estate agent in Dijon",
   img_w=560, img_h=700,
   intro="Buyers from the Gulf and the Arab world made 5% of the sales to foreign buyers in a 2025 barometer (" + CAPI
@@ -382,7 +381,7 @@ en(
   ],
   faq=[
     ("Do you speak Arabic and Persian?",
-     "Yes: Persian very well and good Arabic, along with English and French."),
+     "Yes. You can discuss your property search in Arabic, Persian, English or French."),
     ("Can I buy a property in France without a mortgage?",
      "Yes. The notaire still checks the origin of the funds, which must arrive by bank transfer."),
     ("Can you show me châteaux discreetly?",

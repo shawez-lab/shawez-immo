@@ -13,8 +13,10 @@ SELOGER = X("https://edito.seloger.com/actualites/france/immobilier-en-france-le
             "chiffres des Notaires de France repris par SeLoger, janvier 2019")
 PV_NR = X("https://www.impots.gouv.fr/international-particulier/questions/je-vends-un-bien-immobilier-comment-et-quel-taux-suis-je-impose",
           "impots.gouv.fr, page mise à jour le 27 janvier 2026")
-NR_FICHE = X("https://www.impots.gouv.fr/sites/default/files/media/1_metier/5_international/actualite/fiches-relais/fiche_les-particularites-de-la-fiscalite-des-nr_vd_03-2026.pdf",
-             "fiche impots.gouv.fr sur les non-résidents, mars 2026")
+RESIDENCE = X("https://www.impots.gouv.fr/particulier/suis-je-bien-non-resident", "critères de résidence fiscale")
+TAUX_NR = X("https://www.impots.gouv.fr/particulier/le-calcul-de-votre-impot", "calcul de l’impôt des non-résidents")
+SOCIAUX_NR = X("https://www.impots.gouv.fr/international-particulier/questions/je-suis-non-resident-suis-je-redevable-des-contributions",
+               "prélèvements sociaux sur les revenus immobiliers")
 WA = '<a class="link" href="https://wa.me/33767579228">WhatsApp, 07 67 57 92 28</a>'
 
 # --------------------------------------------------------------------------------------------- 1. CHIFFRES CLÉS
@@ -315,8 +317,13 @@ fr(
      "<p>Villages viticoles de la Côte de Nuits et de la Côte de Beaune, maisons de maître, châteaux, appartements de "
      "caractère à Dijon et à Beaune. " + L("/chateau-a-vendre-bourgogne/", "Châteaux et biens de prestige") + ".</p>"),
     ("moi", "Avec moi",
-     "<p>Films, visites vidéo en direct, et une journée de visites organisée pour un seul aller-retour. "
-     + LANGUES_FR + "</p>"),
+     "<p>Demandez une visite en direct pour vérifier le trajet de la rue à l’entrée, les vues depuis les fenêtres "
+     "et les parties communes. Demandez ensuite au notaire si une procuration est nécessaire. "
+     + L("/conseils-vendeurs/visiter-un-bien-a-distance-video/", "Préparer une visite à distance") + ".</p>"),
+    ("dijon", "Comparer les prix à Dijon",
+     "<p>Comparez les ventes du même quartier pour des surfaces proches. Pour un appartement, relevez aussi "
+     "l’étage, la présence d’un ascenseur et les travaux votés. " + L("/prix-immobilier-dijon/", "Consulter les prix à Dijon")
+     + ".</p>"),
   ],
   faq=[
     ("Un Suisse peut-il acheter en France ?",
@@ -344,22 +351,25 @@ fr(
   card_desc="Crédit, impôts, procuration et visites vidéo pour les Français de l'étranger.",
   h1="Français de l'étranger : <em>acheter à Dijon sans être là.</em>",
   h1_plain="Français de l'étranger : acheter à Dijon sans être là",
-  lede="Vous vivez à Londres, Montréal ou Dubaï et vous préparez votre retour, ou un investissement. Voici comment "
-       "acheter à Dijon à distance.",
+  lede="Vous pouvez acheter à Dijon depuis l’étranger. Avant de faire une offre, vérifiez votre financement "
+       "et demandez au notaire quelles signatures peuvent se faire à distance.",
   image="/assets/appartement-ancien-salon-lumineux.webp", image_alt="Salon lumineux d'un appartement ancien à Dijon",
-  intro="Pour l'administration fiscale, un Français qui vit à l'étranger est un non-résident. Cela change le crédit et "
-        "les impôts, pas le droit d'acheter.",
+  intro="Vivre à l’étranger ne suffit pas à déterminer votre résidence fiscale. Votre foyer, votre activité et vos "
+        "intérêts économiques comptent. Vérifiez les " + RESIDENCE + " et la convention fiscale applicable.",
   sections=[
     ("credit", "Le crédit de non-résident",
-     "<p>Les banques françaises prêtent aux Français de l'étranger, en général avec un apport plus important et des "
-     "revenus vérifiés avec prudence quand ils sont en devises. Un courtier habitué aux expatriés fait gagner du temps. "
-     "Pour une première idée des mensualités : " + L("/simulateur-pret-immobilier-dijon/", "mon simulateur de prêt")
-     + ".</p>"),
+     "<p>Demandez à la banque quelle part de vos revenus en devises elle retient, quel apport elle attend "
+     "et quels justificatifs elle accepte. Pour tester une durée ou une mensualité, utilisez le "
+     + L("/simulateur-pret-immobilier-dijon/", "simulateur de prêt") + ".</p>"),
     ("impots", "Les impôts si vous louez",
-     "<p>Les loyers d'un bien en France sont imposés en France, à un taux minimum de 20 % jusqu'à 29 579 euros de revenus "
-     "perçus en 2025, puis 30 %, sauf si le taux moyen calculé sur vos revenus mondiaux est plus favorable (" + NR_FICHE
-     + "). S'y ajoutent les prélèvements sociaux, réduits à 7,5 % si vous êtes affilié à la sécurité sociale d'un pays "
-     "de l'Union européenne, de l'Espace économique européen ou de Suisse.</p>"),
+     "<p>Si vous êtes non-résident fiscal, les loyers d’un logement à Dijon sont en principe imposables en France. "
+     "Pour les revenus de 2025 en métropole, le taux minimum de droit commun est de 20 % sur la fraction du revenu "
+     "net imposable jusqu’à 29 579 €, puis de 30 % au-delà. Le loyer brut du logement ne suffit donc pas pour calculer l’impôt.</p>"
+     "<p>Vous pouvez demander le taux moyen calculé sur vos revenus mondiaux s’il est plus avantageux. "
+     "Consultez les règles et les exceptions du " + TAUX_NR + ".</p>"
+     "<p>Votre régime de sécurité sociale peut aussi modifier le montant dû. En cas d’exonération de CSG et de CRDS, "
+     "le prélèvement de solidarité de 7,5 % reste applicable. La fiche des impôts sur les " + SOCIAUX_NR +
+     " détaille les conditions pour l’Espace économique européen, la Suisse et le Royaume-Uni.</p>"),
     ("retour", "Si vous comptez revenir",
      "<p>Acheter avant le retour permet de choisir sans urgence. Le bien deviendra votre résidence principale quand vous "
      "y habiterez. À la revente d'un bien en France, des exonérations existent pour les anciens résidents, sous "
@@ -374,14 +384,13 @@ fr(
   ],
   faq=[
     ("Un Français expatrié peut-il obtenir un crédit en France ?",
-     "Oui, en général avec un apport plus important. Un courtier habitué aux expatriés aide beaucoup."),
+     "Oui, sous réserve de l’accord de la banque. Faites préciser les justificatifs demandés pour vos revenus étrangers."),
     ("Comment sont imposés les loyers d'un expatrié ?",
-     "En France, à un taux minimum de 20 % puis 30 %, ou au taux moyen s'il est plus favorable, plus les prélèvements "
-     "sociaux."),
+     "La résidence fiscale et la convention applicable déterminent les règles. Pour un logement à Dijon, vérifiez le revenu net imposable en France et les prélèvements sociaux."),
     ("Peut-on tout faire depuis l'étranger ?",
-     "Oui : visite vidéo, compromis électronique, acte par procuration."),
+     "Le notaire peut vous préciser quels actes sont signables à distance et dans quels cas une procuration est nécessaire."),
     ("Que se passe-t-il quand je reviens habiter le bien ?",
-     "Il devient votre résidence principale. Faites le point avec le notaire sur les règles qui s'appliqueront."),
+     "Avant le retour, vérifiez la date de libération des lieux et les conséquences fiscales de votre installation avec le notaire."),
   ],
   links=[("Visiter à distance : ma méthode", "/conseils-vendeurs/visiter-un-bien-a-distance-video/"),
          ("Vendre son bien depuis l'étranger", "/conseils-vendeurs/vendre-son-bien-en-vivant-a-l-etranger/"),

@@ -2,7 +2,8 @@
 
 Les sources lisibles sont dans sources-web. Les sorties versionnées permettent à
 Cloudflare et au Mac de servir les mêmes fichiers sans installer de dépendances.
-Pour refaire les sorties : python3 outils/seo/optimisation.py --compiler /chemin/esbuild
+À chaque publication, les sources modifiées sont recompilées avec esbuild et Pillow.
+Pour refaire toutes les sorties : python3 outils/seo/optimisation.py --compiler /chemin/esbuild
 Pour ajouter de nouveaux visuels fixes : python3 outils/seo/tailles_web.py (Pillow).
 Les galeries des nouvelles annonces sont traitées par le générateur des biens.
 """
@@ -11,6 +12,8 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import os
+import shutil
 import subprocess
 import sys
 
@@ -45,9 +48,32 @@ def compiler(executable):
         sortie = subprocess.check_output([executable, *OPTIONS, '--loader=' + f.suffix[1:]], input=code)
         if not sortie:
             raise ValueError(nom)
-        (ROOT / 'assets' / nom).write_bytes(sortie)
+        cible = ROOT / 'assets' / nom
+        cible.parent.mkdir(parents=True, exist_ok=True)
+        cible.write_bytes(sortie)
         manifeste[nom] = [empreinte(code), empreinte(sortie)]
     CACHE.write_text(json.dumps(manifeste, indent=1, sort_keys=True) + '\n', encoding='utf-8')
+
+
+def preparer():
+    """Ne solliciter les outils de compilation que si la source a changé."""
+    versions = json.loads(CACHE.read_text(encoding='utf-8'))
+    fichiers = sources()
+    if versions.keys() - fichiers.keys():
+        raise ValueError('Suppression de source à vérifier avant publication')
+    if any(nom not in versions or empreinte(f.read_bytes()) != versions[nom][0]
+           for nom, f in fichiers.items()):
+        exe = os.environ.get('ESBUILD_BINARY_PATH') or shutil.which('esbuild')
+        if not exe and sys.platform == 'darwin':
+            local = Path.home() / 'Library/Application Support/Shawez-Immo/dependances/node_modules/.bin/esbuild'
+            if local.is_file():
+                exe = str(local)
+        if not exe:
+            raise ValueError('esbuild ' + VERSION + ' requis pour ces nouvelles sources')
+        compiler(exe)
+    tailles_web.actualiser()
+    verifier.cache_clear()
+    return verifier()
 
 
 @lru_cache(maxsize=1)

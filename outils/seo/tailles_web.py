@@ -72,7 +72,7 @@ def variantes(entree):
         return nom, [empreinte, resultats]
 
 
-def generer():
+def usages_publics():
     usages = {}
     for loc in ET.parse(ROOT / 'sitemap.xml').iterfind('.//{*}loc'):
         chemin = loc.text.removeprefix('https://shawez-immo.com/')
@@ -83,6 +83,38 @@ def generer():
             data = attributs(element[0])
             if data:
                 usages.setdefault(data[0], set()).add(data[1])
+    return usages
+
+
+def actualiser():
+    """Compléter les tailles des nouveaux visuels et remplacer les déclinaisons obsolètes."""
+    inventaire = json.loads(MANIFESTE.read_text(encoding='utf-8'))
+    travaux = []
+    for nom, largeurs in sorted(usages_publics().items()):
+        # Les photos d’annonce ont leur propre générateur. L’avatar est déjà à sa taille finale.
+        if nom.startswith('annonces/') or nom == 'assets/biens/shawez-ali-96.webp':
+            continue
+        fichier = ROOT / nom
+        if not fichier.is_file():
+            continue  # Les extractions partielles sont contrôlées par optimisation.verifier.
+        if fichier.resolve() != fichier:
+            raise ValueError(f'Original indirect {nom}')
+        if nom not in inventaire or hashlib.sha256(fichier.read_bytes()).hexdigest() != inventaire[nom][0]:
+            travaux.append((nom, largeurs))
+    if not travaux:
+        return
+    (ROOT / 'assets/apercus').mkdir(exist_ok=True)
+    for entree in travaux:
+        resultat = variantes(entree)
+        if resultat:
+            inventaire[resultat[0]] = resultat[1]
+        else:
+            inventaire.pop(entree[0], None)
+    MANIFESTE.write_text(json.dumps(inventaire, indent=1, sort_keys=True)+'\n', encoding='utf-8')
+
+
+def generer():
+    usages = usages_publics()
     (ROOT / 'assets/apercus').mkdir(exist_ok=True)
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
         resultats = dict(x for x in pool.map(variantes, sorted(usages.items())) if x)

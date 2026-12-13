@@ -198,6 +198,9 @@ def patch_chat(s, f=''):
     return s
 
 if __name__ == '__main__':
+    if os.path.isfile(P('outils', 'seo', 'optimisation.py')):
+        from seo.optimisation import preparer
+        preparer()
     # Cloudflare Pages peut activer la bulle sans dépendre du workflow GitHub Actions.
     # Ce mode ne régénère ni contenu éditorial ni flux.
     if sys.argv[1:] == ['--chat-only']:

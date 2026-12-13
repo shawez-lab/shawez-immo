@@ -7,9 +7,9 @@ CYLEX = 'https://www.cylex-locale.fr/entreprises/shawez-ali-%E2%80%94-agent-immo
 # Profil Cylex vérifié le 18/11/2026 : même nom, téléphone et site. Aucun autre
 # annuaire n’est ajouté sans adresse de profil publiée et vérifiée.
 PRESTIGE = 'Châteaux et propriétés à vendre en Bourgogne | Shawez Ali'
-HONORAIRES = ('Pour une vente, le barème publié va de 5,5 % à 7 % TTC selon la tranche, avec un forfait de '
-              '4 500 € sous 70 000 € et un forfait de 3 500 € pour un garage ou une cave. Les honoraires de vente '
-              'ne sont dus que si la vente se réalise ; consultez le barème complet pour votre bien.')
+HONORAIRES = ('Le barème de vente de GRAVELIN IMMO prévoit 4 500 € TTC sous 70 000 €, puis de 7 % à 5,5 % '
+              'selon le prix de vente. Pour un garage seul ou une cave seule, demandez à l’agence de confirmer le montant '
+              'applicable. Les honoraires de vente ne sont dus que si la vente se réalise.')
 
 
 def appliquer(s, chemin):

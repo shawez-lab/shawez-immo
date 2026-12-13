@@ -221,8 +221,7 @@ en(
   card_desc="Power of attorney, apostille, remote signing by video: how to sign from abroad.",
   h1="Signing a French purchase <em>without travelling.</em>",
   h1_plain="Signing a French purchase without travelling",
-  lede="Many of my buyers abroad come once, to see the property. For the rest, a power of attorney does the travelling "
-       "for them.",
+  lede="If you cannot travel to France for signing, ask the notaire which documents you can sign remotely and whether someone can sign on your behalf.",
   image="/assets/shawez-ali-portrait-costume-bleu.webp", image_alt="Shawez Ali, real estate agent in Dijon",
   img_w=560, img_h=700,
   intro="A power of attorney (procuration) allows someone to sign in your name, usually a member of the notaire's "

@@ -75,12 +75,8 @@ en(
      "Saône-et-Loire, the southern department of Burgundy (" + CAPI + "). More in "
      + L("/en/where-foreigners-buy-in-france/", "where foreigners buy in France") + ".</p>"),
     ("burgundy", "What it means if you buy in Burgundy",
-     "<p>Burgundy is a small market where good village houses and well-placed apartments do not stay long on sale. "
-     "Buyers from Switzerland, Belgium or Paris often visit the same properties as you. Two things make the difference: "
-     "knowing the real prices before you visit, and being able to decide quickly.</p>"
-     "<p>That is how I work with buyers abroad: you tell me what you are looking for, I send you the film of each "
-     "property as soon as it comes in, I show it to you live on a WhatsApp video call, and I tell you what the sales "
-     "around it really fetched. " + LANGUES_EN + "</p>"),
+     "<p>A village house outside Beaune and a flat in central Dijon need different comparisons. Look for recent sales of similar homes in the same area, then check whether the floor area, outdoor space and condition are comparable.</p>"
+     "<p>Before booking a trip, ask for a floor plan and a video, if one is available. If you arrange a live viewing, ask to see the route from the street to the front door and the view from each bedroom. " + LANGUES_EN + "</p>"),
     ("sources", "Sources",
      "<ul><li>" + N_2024 + ".</li><li>" + CCF + ".</li><li>" + CAPI + ".</li><li>" + SELOGER + ".</li><li>" + JDA
      + ".</li></ul>"),
@@ -117,11 +113,9 @@ en(
   card_desc="The ranking by nationality, and what each group of buyers tends to look for.",
   h1="Who buys property in France? <em>The top nationalities.</em>",
   h1_plain="Who buys property in France? The top nationalities",
-  lede="Each nationality has its habits: some want a big country house, others a flat in town. Knowing them helps you "
-       "understand the market you are entering, as a buyer or as a seller.",
+  lede="Some studies count overseas residents, while others group buyers by nationality. The distinction matters for French citizens living abroad.",
   image="/assets/st-village.webp", image_alt="Stone village street in Burgundy", img_w=720, img_h=1280,
-  intro="The ranking of foreign buyers changes slowly, but it changes. For years the British led; today Belgians and "
-        "Swiss are often at the top, and Americans are back. Here is what the studies say, and how it shows in Burgundy.",
+  intro="The national figures and the sales recorded by one estate agency network cover different groups. Check the year and the group counted before comparing the percentages.",
   sections=[
     ("ranking", "The ranking, study by study",
      "<ul>"
@@ -142,14 +136,11 @@ en(
      "mountains; the Americans in Brittany, the Dordogne and around Paris, with rising interest in Haute-Savoie and the "
      "Saône-et-Loire; buyers from Asia in Paris, Bordeaux and Nice (" + CAPI + ").</p>"),
     ("burgundy", "In Burgundy",
-     "<p>What draws buyers from abroad to my area is usually one of three things: the wine villages of the Côte de "
-     "Nuits and the Côte de Beaune, a stone house or a château with character, or an apartment in the historic centre "
-     "of Dijon, an hour and a half from Paris by train. The guides "
+     "<p>Compare a flat in central Dijon with a house in the Côte de Nuits or Côte de Beaune. Check the journey to the station, the nearest shops and the cost of looking after a garden from abroad. The guides "
      + L("/en/buying-a-house-in-beaune/", "buying a house in Beaune") + " and "
      + L("/en/buying-a-chateau-in-burgundy/", "buying a château in Burgundy") + " go into the details.</p>"),
     ("language", "Being served in your language",
-     "<p>Whatever your nationality, the process and the costs are exactly the same as for a French buyer. What changes "
-     "is the comfort of understanding every step. " + LANGUES_EN + " There are also guides written for "
+     "<p>Ask the notaire for a written breakdown of the purchase costs and a list of the documents needed for your circumstances. " + LANGUES_EN + " There are also guides written for "
      + L("/en/buying-in-burgundy-from-the-uk/", "buyers from the UK") + ", "
      + L("/en/buying-property-in-france-as-an-american/", "American buyers") + ", "
      + L("/en/buying-in-burgundy-from-benelux-and-germany/", "buyers from Belgium, the Netherlands and Germany") + ", "
@@ -169,8 +160,7 @@ en(
      "Yes: they made 11% of the sales to foreign buyers in the 2025 Capifrance barometer, with an average budget of "
      "about 400,000 euros."),
     ("Do foreigners pay the same taxes when they buy?",
-     "Yes. The buying costs are the same whatever your nationality; your tax situation afterwards depends on where you "
-     "live."),
+     "Ask the notaire which taxes apply to this purchase. If you live abroad, also check with a tax adviser in your country of residence."),
   ],
   links=[("Foreign buyers: the key figures", "/en/foreign-buyers-in-france-key-figures/"),
          ("Where foreigners buy in France", "/en/where-foreigners-buy-in-france/"),
