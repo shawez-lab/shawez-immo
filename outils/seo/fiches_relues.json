@@ -74,6 +74,10 @@
       [
         "30 € TTC le dossier complet, en paiement unique. Le panneau d'affichage, la permission de voirie et la DAACT sont préremplis à partir du dossier.",
         "Le prestataire indique son tarif avant la commande. Vérifiez ce que le prix comprend, en particulier la préparation des plans et les corrections éventuelles."
+      ],
+      [
+        "À Dijon, une piscine enterrée et non couverte de plus de 10 m² et jusqu’à 100 m² nécessite en principe une déclaration préalable. Vérifiez le secteur et le projet de couverture auprès de la mairie avant de déposer le dossier.",
+        "À Dijon, hors secteur protégé, un bassin enterré non couvert de plus de 10 m² et jusqu’à 100 m² nécessite en principe une déclaration préalable."
       ]
     ],
     "index.html": [
@@ -193,6 +197,512 @@
         "<strong>Provence and the Côte d'Azur</strong>: 3.8% of the sales of existing homes went to non-residents in 2022, against 5.2% in 2015",
         "In <strong>Provence-Alpes-Côte d’Azur</strong>, foreign non-residents accounted for 3.8% of existing home purchases in 2022, down from 5.2% in 2015"
       ]
+    ],
+    "conseils-vendeurs/acheter-societe-americaine-pouvoirs-signature/index.html": [
+      [
+        "Avant l’offre sur une maison en Côte-d’Or, identifiez la société américaine qui achète et la personne habilitée à signer. Réunissez les documents qui établissent ses pouvoirs.",
+        "Le représentant habilité par la société américaine pour cet achat en Côte-d’Or signe en son nom. Ses pouvoirs se vérifient sur pièces."
+      ]
+    ],
+    "conseils/feed.xml": [
+      [
+        "Avant l’offre sur une maison en Côte-d’Or, identifiez la société américaine qui achète et la personne habilitée à signer. Réunissez les documents qui établissent ses pouvoirs.",
+        "Le représentant habilité par la société américaine pour cet achat en Côte-d’Or signe en son nom. Ses pouvoirs se vérifient sur pièces."
+      ],
+      [
+        "Vos justificatifs belges et les documents d’achat en Bourgogne mentionnent deux adresses différentes ? Indiquez à quel logement et à quelle période correspond chaque pièce.",
+        "Indiquez votre domicile actuel et expliquez les écarts avec vos justificatifs belges, par exemple si une facture date d’avant votre déménagement."
+      ],
+      [
+        "Pour republier depuis la Belgique les photos d’un bien en Bourgogne, vérifiez les usages déjà autorisés. Précisez au photographe les images, les supports et la durée de diffusion souhaités.",
+        "Pour réutiliser les photos d’un bien en Bourgogne, vérifiez que les droits couvrent la nouvelle annonce, ses supports et sa durée de diffusion."
+      ],
+      [
+        "Si vous envisagez d’occuper un appartement en Bourgogne, comparez la date de disponibilité d’un bien libre aux conditions du bail d’un logement occupé. Demandez les documents avant de planifier vos déplacements depuis la Belgique.",
+        "Comparez la date de remise des clés du logement libre aux conditions du bail du logement loué, puis vérifiez les loyers perçus et les charges."
+      ],
+      [
+        "Pour comparer deux devis, vérifiez que les mêmes bâtiments et le même mobilier sont déclarés. Relevez les plafonds, les franchises et les exclusions de chaque contrat.",
+        "Vérifiez si chaque devis couvre la maison, ses dépendances et leur mobilier. Pour un même sinistre, comparez plafonds, franchises et exclusions."
+      ],
+      [
+        "La proximité du château de Bressey ne classe pas votre maison. Préparez les documents utiles pour examiner les projets de travaux.",
+        "Près du château de Bressey-sur-Tille, réunissez les références cadastrales, les plans et les autorisations des travaux déjà réalisés."
+      ],
+      [
+        "Construire une journée de visite depuis Bruxelles en partant du retour : trajets locaux, temps sur place et critères pour prévoir une nuit.",
+        "L’aller-retour Bruxelles–Dijon tient dans la journée si les horaires laissent une marge pour les trajets locaux et la visite complète du bien."
+      ],
+      [
+        "Tableaux, décors ou mobilier protégés : rapprocher les pièces, les intentions de vente et les démarches avant de promettre ce qui restera.",
+        "Pour savoir quels objets resteront au château, comparez l’inventaire de vente aux décisions de protection et aux obligations de maintien sur place."
+      ],
+      [
+        "Pour présenter un château en Côte-d’Or, reportez sur les plans les parties citées dans l’arrêté de protection. Précisez les bâtiments et les pièces auxquels il fait référence.",
+        "L’arrêté de protection précise si tout le château est protégé ou seulement certaines parties, comme une façade, un escalier ou un décor."
+      ],
+      [
+        "À Couchey, comparez une maison du bourg ancien à des ventes de bâtis similaires. Pour un pavillon, tenez aussi compte de la taille de la parcelle et des accès.",
+        "À Couchey, comparez les maisons mitoyennes du vieux bourg entre elles. Pour un pavillon, privilégiez les ventes avec terrain et annexes similaires."
+      ],
+      [
+        "Gardez le texte français de chaque ligne à côté de sa traduction. Avant de comparer les montants, vérifiez les prestations incluses et les exclusions.",
+        "Traduisez chaque ligne du devis en regard du texte français. Distinguez la fourniture, la pose, la dépose et l’évacuation."
+      ],
+      [
+        "À Genlis, décrivez le parcours et le rangement d’un vélo : passages, encombrement et usages qui restent possibles dans la maison.",
+        "À Genlis, mesurez le passage le plus étroit entre la rue et le rangement du vélo. Vérifiez si vous pouvez le sortir sans déplacer la voiture."
+      ],
+      [
+        "À Gevrey-Chambertin, situer une maison entre vieux bourg, vignoble et secteur de la gare pour présenter son cadre réel aux futurs acquéreurs.",
+        "À Gevrey-Chambertin, le vieux bourg viticole et le quartier de la gare ont des histoires distinctes. Situez la maison sur ce parcours."
+      ],
+      [
+        "Pour préparer un déménagement en Bourgogne, distinguez la couverture d’un séjour temporaire des démarches liées à l’installation. Vérifiez auprès de votre organisme quelle pièce correspond à votre situation.",
+        "La GHIC sert lors de séjours temporaires. Pour vivre en Bourgogne, vérifiez auprès du NHS si vous pouvez obtenir le formulaire S1."
+      ],
+      [
+        "Lors de la visite d’un appartement à Dijon ou à Beaune, suivez le trajet de la rue au local à vélos. Consultez le règlement pour vérifier les droits d’accès et de rangement attachés au lot.",
+        "À Dijon ou à Beaune, le règlement de copropriété permet de vérifier si votre lot donne accès au local à vélos et à quelles conditions."
+      ],
+      [
+        "Un registre pour préparer les logiciels, la ligne téléphonique et le site du commerce, sans confondre mot de passe et droit d’utilisation.",
+        "Pour chaque service du commerce, identifiez le titulaire du contrat et les utilisateurs autorisés, puis testez leurs accès avant la reprise."
+      ],
+      [
+        "Avant de proposer un fonds en location-gérance à Dijon, recherchez dans le bail la clause d’exploitation personnelle. Vérifiez quels accords sont nécessaires et les activités qu’ils couvrent.",
+        "À Dijon, relisez la clause d’exploitation personnelle du fonds, les activités prévues au bail et les éventuels avenants."
+      ],
+      [
+        "Pour un fonds exploité en couple en Côte-d’Or, identifiez le propriétaire et le rôle de chaque conjoint. Vérifiez les pouvoirs de signature avant de préparer la location-gérance.",
+        "Les signatures à prévoir dépendent de la propriété du fonds, du statut du couple et de la participation de chaque conjoint à l’activité."
+      ],
+      [
+        "Préparer un plan de transmission limité aux besoins réels : réservations en cours, finalités, accès, information et responsabilités à clarifier.",
+        "Distinguez les commandes et réservations en cours des anciens contacts. Repérez les données utiles à la reprise avant tout transfert."
+      ],
+      [
+        "Avant de retenir une redevance variable, définir la base de calcul, les périodes, les justificatifs et la façon de traiter les écarts.",
+        "Pour vérifier la redevance, précisez le montant fixe ou la base de calcul de la part variable, la période et les justificatifs à consulter."
+      ],
+      [
+        "Jardin, terrasse, cour ou accès : relier chaque espace à son statut documentaire, sans importer les habitudes d’un condominium américain.",
+        "En copropriété, le jardin peut être privatif ou commun avec un usage réservé. Vérifiez le titre de propriété et le règlement de copropriété."
+      ],
+      [
+        "Inventorié, inscrit, classé ou situé en secteur protégé : comprendre le vocabulaire avant de déduire des droits de travaux.",
+        "La mention « listed » ne suffit pas à identifier la protection d’une maison en France. Vérifiez si elle est inscrite ou classée."
+      ],
+      [
+        "Pour chiffrer le coût annuel d’une maison de week-end en Bourgogne, séparez les frais fixes des consommations liées à vos séjours. Ajoutez les interventions nécessaires en votre absence.",
+        "En Bourgogne, le budget annuel d’une maison de week-end inclut les frais fixes, les consommations et l’entretien entre les séjours."
+      ],
+      [
+        "Avant un achat en Bourgogne, distinguez apostille britannique, copie certifiée et traduction pour les pièces demandées par le notaire.",
+        "Pour une pièce britannique, le notaire précise s’il attend une copie certifiée, une traduction, une apostille ou plusieurs de ces formalités."
+      ],
+      [
+        "À Dijon, une piscine enterrée et non couverte de plus de 10 m² et jusqu’à 100 m² nécessite en principe une déclaration préalable. Vérifiez le secteur et le projet de couverture auprès de la mairie avant de déposer le dossier.",
+        "À Dijon, hors secteur protégé, un bassin enterré non couvert de plus de 10 m² et jusqu’à 100 m² nécessite en principe une déclaration préalable."
+      ],
+      [
+        "Lire une proposition de prix en séparant les éléments du fonds, le stock et les dépenses de reprise, sans compter deux fois le matériel.",
+        "Le prix du fonds peut inclure la clientèle et le matériel détaillé dans l’offre. Le stock peut faire l’objet d’un inventaire séparé."
+      ],
+      [
+        "À Recey-sur-Ource, reliez chaque date à un élément et à sa source. Une fiche aide à présenter l’histoire de la maison sans certitude inventée.",
+        "À Recey-sur-Ource, une date gravée sur une porte ne suffit pas à dater la maison entière. Datez chaque élément à partir de sa source."
+      ],
+      [
+        "Avant de retirer un enduit pour vendre à Sainte-Marie-la-Blanche, regardez la composition de la façade et les prescriptions patrimoniales du bien.",
+        "À Sainte-Marie-la-Blanche, conserver l’enduit peut préserver le caractère de la maison. Les façades enduites font partie du patrimoine du village."
+      ],
+      [
+        "Un chemin visible ne répond pas à toutes les questions. Reliez l’accès utilisé, les documents et les besoins du futur projet avant la vente.",
+        "L’accès de l’acquéreur dépend du passage prévu dans les titres. Comparez son tracé sur le plan au chemin utilisé depuis la voie publique."
+      ],
+      [
+        "Pour un terrain à vendre en Côte-d’Or, précisez si le dossier porte sur un raccordement au réseau collectif ou sur une installation autonome. Indiquez les études disponibles et les points encore à vérifier.",
+        "En Côte-d’Or, le service local précise si le terrain peut être raccordé au réseau collectif ou si une installation autonome est à étudier."
+      ],
+      [
+        "Toiture, accès et jardin changent le parcours de l’eau. Préparer les questions d’infiltration et d’exutoire avant de présenter un terrain à bâtir.",
+        "Selon le sol et la pente, les eaux de pluie peuvent s’infiltrer sur la parcelle ou rejoindre un point de rejet autorisé."
+      ],
+      [
+        "Coffret en limite, branchement réalisé, installation prête : distinguer les étapes de viabilisation et les travaux restant à prévoir sur un terrain.",
+        "Les réseaux peuvent s’arrêter en limite de parcelle. Un coffret en bord de route ne prouve pas que le branchement est terminé."
+      ],
+      [
+        "Expliquer les horaires d’un commerce à vendre, les moyens nécessaires pour les élargir et les limites d’un scénario de recettes supplémentaires.",
+        "Des horaires élargis sont rentables si la marge sur les ventes supplémentaires couvre le temps de travail et les frais d’ouverture."
+      ],
+      [
+        "Sur le plan du local commercial, distinguez l’espace accessible aux clients, la réserve et les passages. Présentez ces surfaces avec celle du lot pour expliquer la répartition des mètres carrés.",
+        "En Côte-d’Or, annoncez la surface totale du local et détaillez les mètres carrés consacrés à la vente, aux réserves et aux passages."
+      ],
+      [
+        "Faire apparaître le travail du dirigeant et son coût dans la lecture du résultat, avant de comparer deux commerces ou de discuter un prix.",
+        "La rémunération du dirigeant réduit le résultat si elle figure dans les charges. Chiffrez aussi le coût de son remplacement."
+      ],
+      [
+        "Avant la vente du fonds, relier chaque réservation à son contrat, aux sommes reçues et à la personne qui exécutera la prestation.",
+        "Le vendeur et le repreneur précisent ensemble qui assurera chaque prestation après la vente, selon le contrat et les acomptes reçus."
+      ],
+      [
+        "Retrouver la clause, les indices et l’historique avant de chiffrer une indexation non appliquée ou de présenter un revenu révisé.",
+        "Présentez la clause d’indexation du bail, les indices applicables et le relevé des loyers demandés et encaissés année par année."
+      ],
+      [
+        "Avant de vendre des murs occupés, qualifier le local et l’opération, préparer les notifications utiles et distinguer les droits de préemption.",
+        "La priorité d’achat du locataire dépend de l’usage du local et du type de vente. Certaines opérations en sont exclues."
+      ],
+      [
+        "Préparer la cession d’un restaurant en séparant ventes livrées, frais de plateforme, emballages et travail nécessaire à chaque canal.",
+        "La marge sur une livraison dépend du prix de la commande, des commissions, des ingrédients, de l’emballage et du temps de travail."
+      ]
+    ],
+    "conseils-vendeurs/acheteur-belgique-justificatifs-deux-adresses/index.html": [
+      [
+        "Vos justificatifs belges et les documents d’achat en Bourgogne mentionnent deux adresses différentes ? Indiquez à quel logement et à quelle période correspond chaque pièce.",
+        "Indiquez votre domicile actuel et expliquez les écarts avec vos justificatifs belges, par exemple si une facture date d’avant votre déménagement."
+      ]
+    ],
+    "conseils-vendeurs/anciennes-photos-annonce-recuperer-fichiers-droits/index.html": [
+      [
+        "Pour republier depuis la Belgique les photos d’un bien en Bourgogne, vérifiez les usages déjà autorisés. Précisez au photographe les images, les supports et la durée de diffusion souhaités.",
+        "Pour réutiliser les photos d’un bien en Bourgogne, vérifiez que les droits couvrent la nouvelle annonce, ses supports et sa durée de diffusion."
+      ]
+    ],
+    "conseils-vendeurs/appartement-libre-loue-comparer-deux-projets/index.html": [
+      [
+        "Si vous envisagez d’occuper un appartement en Bourgogne, comparez la date de disponibilité d’un bien libre aux conditions du bail d’un logement occupé. Demandez les documents avant de planifier vos déplacements depuis la Belgique.",
+        "Comparez la date de remise des clés du logement libre aux conditions du bail du logement loué, puis vérifiez les loyers perçus et les charges."
+      ]
+    ],
+    "conseils-vendeurs/assurer-maison-francaise-au-dela-prix/index.html": [
+      [
+        "Pour comparer deux devis, vérifiez que les mêmes bâtiments et le même mobilier sont déclarés. Relevez les plafonds, les franchises et les exclusions de chaque contrat.",
+        "Vérifiez si chaque devis couvre la maison, ses dépendances et leur mobilier. Pour un même sinistre, comparez plafonds, franchises et exclusions."
+      ]
+    ],
+    "conseils-vendeurs/bressey-sur-tille-maison-abords-chateau/index.html": [
+      [
+        "La proximité du château de Bressey ne classe pas votre maison. Préparez les documents utiles pour examiner les projets de travaux.",
+        "Près du château de Bressey-sur-Tille, réunissez les références cadastrales, les plans et les autorisations des travaux déjà réalisés."
+      ]
+    ],
+    "conseils-vendeurs/bruxelles-visite-bourgogne-retour-meme-jour/index.html": [
+      [
+        "Construire une journée de visite depuis Bruxelles en partant du retour : trajets locaux, temps sur place et critères pour prévoir une nuit.",
+        "L’aller-retour Bruxelles–Dijon tient dans la journée si les horaires laissent une marge pour les trajets locaux et la visite complète du bien."
+      ]
+    ],
+    "conseils-vendeurs/chateau-objets-proteges-transmission/index.html": [
+      [
+        "Tableaux, décors ou mobilier protégés : rapprocher les pièces, les intentions de vente et les démarches avant de promettre ce qui restera.",
+        "Pour savoir quels objets resteront au château, comparez l’inventaire de vente aux décisions de protection et aux obligations de maintien sur place."
+      ]
+    ],
+    "conseils-vendeurs/chateau-protection-partielle-perimetre/index.html": [
+      [
+        "Pour présenter un château en Côte-d’Or, reportez sur les plans les parties citées dans l’arrêté de protection. Précisez les bâtiments et les pièces auxquels il fait référence.",
+        "L’arrêté de protection précise si tout le château est protégé ou seulement certaines parties, comme une façade, un escalier ou un décor."
+      ]
+    ],
+    "conseils-vendeurs/couchey-choisir-ventes-comparables-maison/index.html": [
+      [
+        "À Couchey, comparez une maison du bourg ancien à des ventes de bâtis similaires. Pour un pavillon, tenez aussi compte de la taille de la parcelle et des accès.",
+        "À Couchey, comparez les maisons mitoyennes du vieux bourg entre elles. Pour un pavillon, privilégiez les ventes avec terrain et annexes similaires."
+      ]
+    ],
+    "conseils-vendeurs/devis-francais-traduire-sans-perdre-perimetre/index.html": [
+      [
+        "Gardez le texte français de chaque ligne à côté de sa traduction. Avant de comparer les montants, vérifiez les prestations incluses et les exclusions.",
+        "Traduisez chaque ligne du devis en regard du texte français. Distinguez la fourniture, la pose, la dépose et l’évacuation."
+      ]
+    ],
+    "conseils-vendeurs/genlis-maison-velo-rangement/index.html": [
+      [
+        "À Genlis, décrivez le parcours et le rangement d’un vélo : passages, encombrement et usages qui restent possibles dans la maison.",
+        "À Genlis, mesurez le passage le plus étroit entre la rue et le rangement du vélo. Vérifiez si vous pouvez le sortir sans déplacer la voiture."
+      ]
+    ],
+    "conseils-vendeurs/gevrey-chambertin-vieux-bourg-gare-histoire-maison/index.html": [
+      [
+        "À Gevrey-Chambertin, situer une maison entre vieux bourg, vignoble et secteur de la gare pour présenter son cadre réel aux futurs acquéreurs.",
+        "À Gevrey-Chambertin, le vieux bourg viticole et le quartier de la gare ont des histoires distinctes. Situez la maison sur ce parcours."
+      ]
+    ],
+    "conseils-vendeurs/installation-royaume-uni-bourgogne-s1-ghic/index.html": [
+      [
+        "Pour préparer un déménagement en Bourgogne, distinguez la couverture d’un séjour temporaire des démarches liées à l’installation. Vérifiez auprès de votre organisme quelle pièce correspond à votre situation.",
+        "La GHIC sert lors de séjours temporaires. Pour vivre en Bourgogne, vérifiez auprès du NHS si vous pouvez obtenir le formulaire S1."
+      ]
+    ],
+    "conseils-vendeurs/local-velos-copropriete-droits-achat/index.html": [
+      [
+        "Lors de la visite d’un appartement à Dijon ou à Beaune, suivez le trajet de la rue au local à vélos. Consultez le règlement pour vérifier les droits d’accès et de rangement attachés au lot.",
+        "À Dijon ou à Beaune, le règlement de copropriété permet de vérifier si votre lot donne accès au local à vélos et à quelles conditions."
+      ]
+    ],
+    "conseils-vendeurs/location-gerance-acces-logiciels-telephone-site/index.html": [
+      [
+        "Un registre pour préparer les logiciels, la ligne téléphonique et le site du commerce, sans confondre mot de passe et droit d’utilisation.",
+        "Pour chaque service du commerce, identifiez le titulaire du contrat et les utilisateurs autorisés, puis testez leurs accès avant la reprise."
+      ]
+    ],
+    "conseils-vendeurs/location-gerance-clause-exploitation-personnelle-bail/index.html": [
+      [
+        "Avant de proposer un fonds en location-gérance à Dijon, recherchez dans le bail la clause d’exploitation personnelle. Vérifiez quels accords sont nécessaires et les activités qu’ils couvrent.",
+        "À Dijon, relisez la clause d’exploitation personnelle du fonds, les activités prévues au bail et les éventuels avenants."
+      ]
+    ],
+    "conseils-vendeurs/location-gerance-couple-consentement-propriete-fonds/index.html": [
+      [
+        "Pour un fonds exploité en couple en Côte-d’Or, identifiez le propriétaire et le rôle de chaque conjoint. Vérifiez les pouvoirs de signature avant de préparer la location-gérance.",
+        "Les signatures à prévoir dépendent de la propriété du fonds, du statut du couple et de la participation de chaque conjoint à l’activité."
+      ]
+    ],
+    "conseils-vendeurs/location-gerance-fichier-clients-donnees/index.html": [
+      [
+        "Préparer un plan de transmission limité aux besoins réels : réservations en cours, finalités, accès, information et responsabilités à clarifier.",
+        "Distinguez les commandes et réservations en cours des anciens contacts. Repérez les données utiles à la reprise avant tout transfert."
+      ]
+    ],
+    "conseils-vendeurs/location-gerance-redevance-variable-donnees-controle/index.html": [
+      [
+        "Avant de retenir une redevance variable, définir la base de calcul, les périodes, les justificatifs et la façon de traiter les écarts.",
+        "Pour vérifier la redevance, précisez le montant fixe ou la base de calcul de la part variable, la période et les justificatifs à consulter."
+      ]
+    ],
+    "conseils-vendeurs/maison-copropriete-quels-espaces-achetez-vous/index.html": [
+      [
+        "Jardin, terrasse, cour ou accès : relier chaque espace à son statut documentaire, sans importer les habitudes d’un condominium américain.",
+        "En copropriété, le jardin peut être privatif ou commun avec un usage réservé. Vérifiez le titre de propriété et le règlement de copropriété."
+      ]
+    ],
+    "conseils-vendeurs/maison-historique-listed-inventorie-inscrit-classe/index.html": [
+      [
+        "Inventorié, inscrit, classé ou situé en secteur protégé : comprendre le vocabulaire avant de déduire des droits de travaux.",
+        "La mention « listed » ne suffit pas à identifier la protection d’une maison en France. Vérifiez si elle est inscrite ou classée."
+      ]
+    ],
+    "conseils-vendeurs/maison-week-end-couts-fixes-absences/index.html": [
+      [
+        "Pour chiffrer le coût annuel d’une maison de week-end en Bourgogne, séparez les frais fixes des consommations liées à vos séjours. Ajoutez les interventions nécessaires en votre absence.",
+        "En Bourgogne, le budget annuel d’une maison de week-end inclut les frais fixes, les consommations et l’entretien entre les séjours."
+      ]
+    ],
+    "conseils-vendeurs/pieces-britanniques-apostille-copie-traduction/index.html": [
+      [
+        "Avant un achat en Bourgogne, distinguez apostille britannique, copie certifiée et traduction pour les pièces demandées par le notaire.",
+        "Pour une pièce britannique, le notaire précise s’il attend une copie certifiée, une traduction, une apostille ou plusieurs de ces formalités."
+      ]
+    ],
+    "conseils-vendeurs/prix-fonds-commerce-clientele-materiel-stock/index.html": [
+      [
+        "Lire une proposition de prix en séparant les éléments du fonds, le stock et les dépenses de reprise, sans compter deux fois le matériel.",
+        "Le prix du fonds peut inclure la clientèle et le matériel détaillé dans l’offre. Le stock peut faire l’objet d’un inventaire séparé."
+      ]
+    ],
+    "conseils-vendeurs/recey-sur-ource-age-maison-preuves/index.html": [
+      [
+        "À Recey-sur-Ource, reliez chaque date à un élément et à sa source. Une fiche aide à présenter l’histoire de la maison sans certitude inventée.",
+        "À Recey-sur-Ource, une date gravée sur une porte ne suffit pas à dater la maison entière. Datez chaque élément à partir de sa source."
+      ]
+    ],
+    "conseils-vendeurs/sainte-marie-la-blanche-facade-enduit-avant-vente/index.html": [
+      [
+        "Avant de retirer un enduit pour vendre à Sainte-Marie-la-Blanche, regardez la composition de la façade et les prescriptions patrimoniales du bien.",
+        "À Sainte-Marie-la-Blanche, conserver l’enduit peut préserver le caractère de la maison. Les façades enduites font partie du patrimoine du village."
+      ]
+    ],
+    "conseils-vendeurs/terrain-acces-passage-titre-vente/index.html": [
+      [
+        "Un chemin visible ne répond pas à toutes les questions. Reliez l’accès utilisé, les documents et les besoins du futur projet avant la vente.",
+        "L’accès de l’acquéreur dépend du passage prévu dans les titres. Comparez son tracé sur le plan au chemin utilisé depuis la voie publique."
+      ]
+    ],
+    "conseils-vendeurs/terrain-assainissement-collectif-spanc-projet/index.html": [
+      [
+        "Pour un terrain à vendre en Côte-d’Or, précisez si le dossier porte sur un raccordement au réseau collectif ou sur une installation autonome. Indiquez les études disponibles et les points encore à vérifier.",
+        "En Côte-d’Or, le service local précise si le terrain peut être raccordé au réseau collectif ou si une installation autonome est à étudier."
+      ]
+    ],
+    "conseils-vendeurs/terrain-eaux-pluviales-infiltration-exutoire/index.html": [
+      [
+        "Toiture, accès et jardin changent le parcours de l’eau. Préparer les questions d’infiltration et d’exutoire avant de présenter un terrain à bâtir.",
+        "Selon le sol et la pente, les eaux de pluie peuvent s’infiltrer sur la parcelle ou rejoindre un point de rejet autorisé."
+      ]
+    ],
+    "conseils-vendeurs/terrain-viabilise-limite-reseaux-branchements/index.html": [
+      [
+        "Coffret en limite, branchement réalisé, installation prête : distinguer les étapes de viabilisation et les travaux restant à prévoir sur un terrain.",
+        "Les réseaux peuvent s’arrêter en limite de parcelle. Un coffret en bord de route ne prouve pas que le branchement est terminé."
+      ]
+    ],
+    "conseils-vendeurs/vendre-commerce-horaires-fermeture-potentiel/index.html": [
+      [
+        "Expliquer les horaires d’un commerce à vendre, les moyens nécessaires pour les élargir et les limites d’un scénario de recettes supplémentaires.",
+        "Des horaires élargis sont rentables si la marge sur les ventes supplémentaires couvre le temps de travail et les frais d’ouverture."
+      ]
+    ],
+    "conseils-vendeurs/vendre-local-commercial-surfaces-vente-reserve/index.html": [
+      [
+        "Sur le plan du local commercial, distinguez l’espace accessible aux clients, la réserve et les passages. Présentez ces surfaces avec celle du lot pour expliquer la répartition des mètres carrés.",
+        "En Côte-d’Or, annoncez la surface totale du local et détaillez les mètres carrés consacrés à la vente, aux réserves et aux passages."
+      ]
+    ],
+    "conseils-vendeurs/vente-fonds-remuneration-dirigeant-resultat/index.html": [
+      [
+        "Faire apparaître le travail du dirigeant et son coût dans la lecture du résultat, avant de comparer deux commerces ou de discuter un prix.",
+        "La rémunération du dirigeant réduit le résultat si elle figure dans les charges. Chiffrez aussi le coût de son remplacement."
+      ]
+    ],
+    "conseils-vendeurs/vente-fonds-reservations-acomptes-prestations-futures/index.html": [
+      [
+        "Avant la vente du fonds, relier chaque réservation à son contrat, aux sommes reçues et à la personne qui exécutera la prestation.",
+        "Le vendeur et le repreneur précisent ensemble qui assurera chaque prestation après la vente, selon le contrat et les acomptes reçus."
+      ]
+    ],
+    "conseils-vendeurs/vente-murs-indexation-loyer-oubliee/index.html": [
+      [
+        "Retrouver la clause, les indices et l’historique avant de chiffrer une indexation non appliquée ou de présenter un revenu révisé.",
+        "Présentez la clause d’indexation du bail, les indices applicables et le relevé des loyers demandés et encaissés année par année."
+      ]
+    ],
+    "conseils-vendeurs/vente-murs-loues-priorite-locataire/index.html": [
+      [
+        "Avant de vendre des murs occupés, qualifier le local et l’opération, préparer les notifications utiles et distinguer les droits de préemption.",
+        "La priorité d’achat du locataire dépend de l’usage du local et du type de vente. Certaines opérations en sont exclues."
+      ]
+    ],
+    "conseils-vendeurs/vente-restaurant-livraison-marge-par-canal/index.html": [
+      [
+        "Préparer la cession d’un restaurant en séparant ventes livrées, frais de plateforme, emballages et travail nécessaire à chaque canal.",
+        "La marge sur une livraison dépend du prix de la commande, des commissions, des ingrédients, de l’emballage et du temps de travail."
+      ]
+    ],
+    "en/american-escrow-french-notary-roles/index.html": [
+      [
+        "Identify the roles in a Burgundy purchase when you know American escrow, without assuming equivalent duties or protections.",
+        "US escrow agents may hold funds at closing. In France, the notaire checks the ownership records and prepares the deed of sale."
+      ]
+    ],
+    "en/buying-through-us-entity-signing-authority/index.html": [
+      [
+        "Identify the entity, decision-making authority and necessary documents before an offer on a Burgundy home. An LLC is not automatically a French SCI.",
+        "The person authorised by the US company to sign an offer may need separate approval to sign the mortgage or the deed."
+      ]
+    ],
+    "en/filming-character-home-space-circulation/index.html": [
+      [
+        "Plan a film of a character property in Burgundy: show circulation, levels and architectural details without distorting the space.",
+        "A wide shot shows the shape of a room. Views through open doors and from the foot of the stairs to the landing show how rooms connect."
+      ]
+    ],
+    "en/french-home-condo-spaces-ownership-use/index.html": [
+      [
+        "Match gardens, terraces, courtyards and access to the actual ownership documents instead of importing assumptions from a familiar US condominium.",
+        "Check the deed and building rules. A garden or terrace can belong to all the owners even when only one flat has the right to use it."
+      ]
+    ],
+    "en/french-right-of-way-private-access-burgundy/index.html": [
+      [
+        "A visible track does not explain the rights over it. Identify the beneficiary, route and permitted use before buying a Burgundy property.",
+        "Check the deed to see which property benefits from the right of way, the route it follows and who can use it."
+      ]
+    ],
+    "en/historic-french-home-listed-inventoried-protected/index.html": [
+      [
+        "Distinguish heritage documentation, monument protection and protected surroundings before drawing conclusions about alterations.",
+        "The word “listed” alone does not tell you how a historic home is protected in France. Check the French designation and which parts it covers."
+      ]
+    ],
+    "en/how-long-does-it-take-to-buy-a-house-in-france/index.html": [
+      [
+        "Count about three months from the accepted offer to the keys, sometimes four. Here is where the time goes.",
+        "Allow about three months from acceptance of the offer to handover of the keys in France. Some purchases take four months or longer."
+      ]
+    ],
+    "en/inherited-a-property-in-france/index.html": [
+      [
+        "A parent's house in Burgundy, and you live far away. Here are the steps, in order, without pressure.",
+        "Start by contacting a French notaire to identify the heirs and list the estate’s assets, including the property in Burgundy."
+      ]
+    ],
+    "en/lost-french-property-deed-copy-from-uk/index.html": [
+      [
+        "Selling a Burgundy home from the UK with a missing deed? Identify the notaire or land publication service that can provide the right copy.",
+        "Ask the notaire who handled the sale or the office that registered it for a copy of your French property deed."
+      ]
+    ],
+    "en/moving-uk-burgundy-s1-ghic-healthcare/index.html": [
+      [
+        "Distinguish temporary-visit cover, a possible UK-issued S1 and French CPAM registration before relying on a card for your move to Burgundy.",
+        "A GHIC covers eligible care on temporary visits. If you move to Burgundy, you may qualify for a UK-issued S1 to register for healthcare."
+      ]
+    ],
+    "en/pounds-euros-who-protects-property-funds/index.html": [
+      [
+        "Identify a UK payment provider, its permissions and the protection of your funds before comparing currency services for a Burgundy purchase.",
+        "Eligible UK bank deposits have FSCS cover. With a non-bank transfer service, check how the provider safeguards your money."
+      ]
+    ],
+    "en/selling-england-buying-france-when-bound/index.html": [
+      [
+        "Distinguish an accepted offer, exchange of contracts and the French preliminary contract before linking your sale to a Burgundy purchase.",
+        "In England, contracts usually bind you at exchange. In France, check the terms of the offer and preliminary agreement before signing."
+      ]
+    ],
+    "en/title-insurance-questions-buying-france/index.html": [
+      [
+        "Turn expectations from an American purchase into precise questions for the French notary, without assuming equivalent insurance coverage.",
+        "A French notaire checks ownership and mortgage records. These checks do not provide the same cover as a US title insurance policy."
+      ]
+    ],
+    "en/uk-documents-french-purchase-apostille-translation/index.html": [
+      [
+        "Distinguish a UK apostille, certified copy and translation before ordering documents for your notaire and a Burgundy property purchase.",
+        "A UK apostille authenticates a signature, stamp or seal. A French translation makes the document readable in French."
+      ]
+    ],
+    "en/uk-school-holidays-burgundy-home-real-dates/index.html": [
+      [
+        "Match your school’s holiday dates with Dijon’s calendar and actual activity opening times before choosing a family home in Burgundy.",
+        "UK school breaks can fall during term time in Dijon. Check pool opening hours and planned closures for the exact dates of your stay."
+      ]
+    ],
+    "nl/bestaande-vakantiewoning-kopen-wat-neemt-u-over/index.html": [
+      [
+        "Een bestaande verhuuradvertentie bewijst niet wat u overneemt. Onderzoek de woning, toelatingen, boekingen en uw eigen verhuurplan afzonderlijk.",
+        "U koopt de woning en de bijgebouwen die in de verkoop zijn opgenomen. Controleer apart wat er met de boekingen en vergunningen gebeurt."
+      ]
+    ],
+    "nl/fietsenberging-welk-gebruik-koopt-u/index.html": [
+      [
+        "Een fiets in de binnenplaats bewijst geen gebruiksrecht. Controleer de berging, de mede-eigendomsregels en de toegang die bij uw appartement hoort.",
+        "Het reglement van mede-eigendom vermeldt welke bewoners de fietsenberging mogen gebruiken en onder welke voorwaarden."
+      ]
+    ],
+    "nl/huis-houtkachel-welk-dossier/index.html": [
+      [
+        "Een houtkachel op de foto zegt niet alles. Bekijk vóór de aankoop in Bourgondië de installatie, het onderhoud en het gebruik dat u voor ogen hebt.",
+        "Vraag bij aankoop van een huis met houtkachel naar de modelgegevens, de handleiding, de plaatsingsfactuur en het laatste veegattest."
+      ]
+    ],
+    "nl/weekendhuis-kosten-tijdens-afwezigheid/index.html": [
+      [
+        "Maak een budget voor een huis dat u slechts sommige weekends gebruikt: jaarlijkse lasten, werkelijk verbruik en kosten door afwezigheid.",
+        "Ook als uw weekendhuis in Bourgondië leegstaat, lopen vaste kosten door voor abonnementen, verzekeringen en onderhoudscontracten."
+      ]
+    ],
+    "simulateur-pret-immobilier-dijon/index.html": [
+      [
+        "Deux calculs, un résultat en direct&nbsp;: ce que vous pouvez emprunter avec vos revenus, ou la mensualité d'un montant que vous avez déjà en tête, assurance comprise. Le calcul se fait dans votre navigateur&nbsp;: rien n'est envoyé, rien n'est enregistré.",
+        "Votre capacité d’emprunt dépend des revenus, des charges, du taux et de la durée du prêt. Le simulateur tient compte de l’assurance. Le calcul reste dans votre navigateur, sans envoi ni enregistrement."
+      ]
     ]
   },
   "images": {
@@ -252,6 +762,238 @@
     "en/who-buys-property-in-france-by-nationality/index.html": [
       "Updated 28 October 2026",
       "2026-12-13T16:32:31+01:00"
+    ],
+    "conseils-vendeurs/acheter-societe-americaine-pouvoirs-signature/index.html": [
+      "<time datetime=\"2026-12-13T16:16:05+01:00\">Mis à jour le 13 décembre 2026</time>",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/acheteur-belgique-justificatifs-deux-adresses/index.html": [
+      "<time datetime=\"2026-12-13T16:16:05+01:00\">Mis à jour le 13 décembre 2026</time>",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/anciennes-photos-annonce-recuperer-fichiers-droits/index.html": [
+      "<time datetime=\"2026-12-13T16:16:05+01:00\">Mis à jour le 13 décembre 2026</time>",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/appartement-libre-loue-comparer-deux-projets/index.html": [
+      "<time datetime=\"2026-12-13T16:16:05+01:00\">Mis à jour le 13 décembre 2026</time>",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/assurer-maison-francaise-au-dela-prix/index.html": [
+      "<time datetime=\"2026-12-13T16:16:05+01:00\">Mis à jour le 13 décembre 2026</time>",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/bressey-sur-tille-maison-abords-chateau/index.html": [
+      "Écrit le 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/bruxelles-visite-bourgogne-retour-meme-jour/index.html": [
+      "Écrit le 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/chateau-objets-proteges-transmission/index.html": [
+      "Écrit le 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/chateau-protection-partielle-perimetre/index.html": [
+      "<time datetime=\"2026-12-13T16:16:05+01:00\">Mis à jour le 13 décembre 2026</time>",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/couchey-choisir-ventes-comparables-maison/index.html": [
+      "<time datetime=\"2026-12-13T16:16:05+01:00\">Mis à jour le 13 décembre 2026</time>",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/devis-francais-traduire-sans-perdre-perimetre/index.html": [
+      "<time datetime=\"2026-12-13T16:16:05+01:00\">Mis à jour le 13 décembre 2026</time>",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/genlis-maison-velo-rangement/index.html": [
+      "Écrit le 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/gevrey-chambertin-vieux-bourg-gare-histoire-maison/index.html": [
+      "Écrit le 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/installation-royaume-uni-bourgogne-s1-ghic/index.html": [
+      "<time datetime=\"2026-12-13T16:16:05+01:00\">Mis à jour le 13 décembre 2026</time>",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/local-velos-copropriete-droits-achat/index.html": [
+      "<time datetime=\"2026-12-13T16:16:05+01:00\">Mis à jour le 13 décembre 2026</time>",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/location-gerance-acces-logiciels-telephone-site/index.html": [
+      "Écrit le 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/location-gerance-clause-exploitation-personnelle-bail/index.html": [
+      "<time datetime=\"2026-12-13T16:16:05+01:00\">Mis à jour le 13 décembre 2026</time>",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/location-gerance-couple-consentement-propriete-fonds/index.html": [
+      "<time datetime=\"2026-12-13T16:16:05+01:00\">Mis à jour le 13 décembre 2026</time>",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/location-gerance-fichier-clients-donnees/index.html": [
+      "Écrit le 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/location-gerance-redevance-variable-donnees-controle/index.html": [
+      "Écrit le 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/maison-copropriete-quels-espaces-achetez-vous/index.html": [
+      "Écrit le 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/maison-historique-listed-inventorie-inscrit-classe/index.html": [
+      "Écrit le 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/maison-week-end-couts-fixes-absences/index.html": [
+      "<time datetime=\"2026-12-13T16:16:05+01:00\">Mis à jour le 13 décembre 2026</time>",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/pieces-britanniques-apostille-copie-traduction/index.html": [
+      "Écrit le 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/piscine-dijon-declaration-prealable/index.html": [
+      "<time datetime=\"2026-12-13T16:16:05+01:00\">Mis à jour le 13 décembre 2026</time>",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/prix-fonds-commerce-clientele-materiel-stock/index.html": [
+      "Écrit le 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/recey-sur-ource-age-maison-preuves/index.html": [
+      "Écrit le 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/sainte-marie-la-blanche-facade-enduit-avant-vente/index.html": [
+      "Écrit le 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/terrain-acces-passage-titre-vente/index.html": [
+      "Écrit le 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/terrain-assainissement-collectif-spanc-projet/index.html": [
+      "<time datetime=\"2026-12-13T16:16:05+01:00\">Mis à jour le 13 décembre 2026</time>",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/terrain-eaux-pluviales-infiltration-exutoire/index.html": [
+      "Écrit le 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/terrain-viabilise-limite-reseaux-branchements/index.html": [
+      "Écrit le 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/vendre-commerce-horaires-fermeture-potentiel/index.html": [
+      "Écrit le 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/vendre-local-commercial-surfaces-vente-reserve/index.html": [
+      "<time datetime=\"2026-12-13T16:16:05+01:00\">Mis à jour le 13 décembre 2026</time>",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/vente-fonds-remuneration-dirigeant-resultat/index.html": [
+      "Écrit le 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/vente-fonds-reservations-acomptes-prestations-futures/index.html": [
+      "Écrit le 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/vente-murs-indexation-loyer-oubliee/index.html": [
+      "Écrit le 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/vente-murs-loues-priorite-locataire/index.html": [
+      "Écrit le 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "conseils-vendeurs/vente-restaurant-livraison-marge-par-canal/index.html": [
+      "Écrit le 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "en/american-escrow-french-notary-roles/index.html": [
+      "Written on 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "en/buying-through-us-entity-signing-authority/index.html": [
+      "Written on 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "en/filming-character-home-space-circulation/index.html": [
+      "Written on 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "en/french-home-condo-spaces-ownership-use/index.html": [
+      "Written on 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "en/french-right-of-way-private-access-burgundy/index.html": [
+      "Written on 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "en/historic-french-home-listed-inventoried-protected/index.html": [
+      "Written on 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "en/how-long-does-it-take-to-buy-a-house-in-france/index.html": [
+      "Updated 28 October 2026",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "en/inherited-a-property-in-france/index.html": [
+      "Updated 28 October 2026",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "en/lost-french-property-deed-copy-from-uk/index.html": [
+      "Written on 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "en/moving-uk-burgundy-s1-ghic-healthcare/index.html": [
+      "Written on 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "en/pounds-euros-who-protects-property-funds/index.html": [
+      "Written on 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "en/selling-england-buying-france-when-bound/index.html": [
+      "Written on 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "en/title-insurance-questions-buying-france/index.html": [
+      "Written on 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "en/uk-documents-french-purchase-apostille-translation/index.html": [
+      "Written on 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "en/uk-school-holidays-burgundy-home-real-dates/index.html": [
+      "Written on 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "nl/bestaande-vakantiewoning-kopen-wat-neemt-u-over/index.html": [
+      "Geschreven op 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "nl/fietsenberging-welk-gebruik-koopt-u/index.html": [
+      "Geschreven op 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "nl/huis-houtkachel-welk-dossier/index.html": [
+      "Geschreven op 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
+    ],
+    "nl/weekendhuis-kosten-tijdens-afwezigheid/index.html": [
+      "Geschreven op 2026-10-29",
+      "2026-12-13T16:38:25+01:00"
     ]
   }
 }
