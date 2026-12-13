@@ -1,0 +1,266 @@
+{
+  "Bèze": {
+    "code": "21071",
+    "equip": {
+      "EQUIP_T1": [
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "EQUIP_T3": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "texte": "En 2025, l’Insee recensait à Bèze une école, une bibliothèque et une boulangerie-pâtisserie. Pour aller à Dijon en car, la ligne 105 dessert notamment l’arrêt Bèze Centre. Les horaires diffèrent pendant les vacances scolaires.",
+    "url": "https://www.viamobigo.fr/ftp/document/mobigo-lr105-gray-fontaine-francaise-dijon.pdf",
+    "ancre": "Horaires du car Mobigo 105"
+  },
+  "Arceau": {
+    "code": "21016",
+    "equip": {
+      "EQUIP_T1": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "EQUIP_T3": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "texte": "Arceau comptait en 2025 une école, une bibliothèque et un commerce de type épicerie ou supérette. La ligne Mobigo 105 vers Dijon distingue les arrêts Fouchanges, Village et Arcelot Les Charmes. Vérifiez celui que dessert le car choisi.",
+    "url": "https://www.viamobigo.fr/ftp/document/mobigo-lr105-gray-fontaine-francaise-dijon.pdf",
+    "ancre": "Horaires du car Mobigo 105"
+  },
+  "Saulon-la-Rue": {
+    "code": "21586",
+    "equip": {
+      "EQUIP_T1": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "EQUIP_T3": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "texte": "L’Insee comptait une école à Saulon-la-Rue en 2025. Il ne recensait ni épicerie, ni supérette, ni boulangerie-pâtisserie dans la commune. Pour les courses et les trajets vers Dijon, la fiche du car 112 distingue les arrêts de Saulon-la-Rue et de Saulon-la-Chapelle.",
+    "url": "https://www.viamobigo.fr/ftp/document/mobigo-lr112-seurre-corcelles-les-citeaux-dijon.pdf",
+    "ancre": "Horaires du car Mobigo 112"
+  },
+  "Saint-Gervais-en-Vallière": {
+    "code": "71423",
+    "equip": {
+      "EQUIP_T1": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "EQUIP_T3": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "texte": "En 2025, l’Insee ne recensait ni école, ni épicerie, ni supérette, ni boulangerie-pâtisserie à Saint-Gervais-en-Vallière. Prévoyez les trajets vers les communes voisines. Pour la scolarité, vérifiez l’établissement avec la mairie avant de consulter les circuits régionaux.",
+    "url": "https://www.bourgognefranchecomte.fr/transport-scolaire-saone-et-loire",
+    "ancre": "Transports scolaires en Saône-et-Loire"
+  },
+  "Dijon": {
+    "code": "21231",
+    "equip": {
+      "EQUIP_T1": [
+        34,
+        85,
+        117,
+        13,
+        42
+      ],
+      "EQUIP_T3": [
+        88,
+        19,
+        14,
+        2,
+        10
+      ]
+    },
+    "texte": "À l’échelle de Dijon, l’Insee dénombrait 88 écoles, 19 collèges et 117 boulangeries-pâtisseries en 2025. Pour comparer les trajets dans le centre, les tramways T1 et T2 ont plusieurs arrêts en commun, dont Darcy et Godrans Les Halles.",
+    "url": "https://static.divia.fr/pdf/thermo-lignes/thermo-t2.pdf",
+    "ancre": "Plan du tram T2 et correspondances Divia"
+  },
+  "Plombières-lès-Dijon": {
+    "code": "21485",
+    "equip": {
+      "EQUIP_T1": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "EQUIP_T3": [
+        2,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "texte": "Plombières-lès-Dijon comptait deux écoles, une grande surface et un commerce de type épicerie ou supérette en 2025. La ligne B12 relie notamment Plombières Mairie à la gare de Dijon et au square Darcy.",
+    "url": "https://static.divia.fr/pdf/thermo-lignes/thermo-b12.pdf",
+    "ancre": "Plan du bus Divia B12"
+  },
+  "Neuilly-Crimolois": {
+    "code": "21452",
+    "equip": {
+      "EQUIP_T1": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "EQUIP_T3": [
+        3,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    "texte": "En 2025, l’Insee recensait trois écoles, deux bibliothèques, une grande surface et une boulangerie-pâtisserie à Neuilly-Crimolois. Le bus B16 rejoint Quetigny. Une correspondance avec le tram T1 est indiquée à Grand Marché.",
+    "url": "https://static.divia.fr/pdf/thermo-lignes/thermo-b16.pdf",
+    "ancre": "Plan du bus Divia B16"
+  },
+  "Couchey": {
+    "code": "21200",
+    "equip": {
+      "EQUIP_T1": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "EQUIP_T3": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "texte": "Couchey comptait une école et une bibliothèque en 2025. L’Insee n’y recensait alors ni épicerie, ni supérette, ni boulangerie-pâtisserie. La ligne 113 dessert Couchey sur l’axe Beaune, Nuits-Saint-Georges et Dijon.",
+    "url": "https://www.viamobigo.fr/ftp/document/mobigo-lr113-beaune-nuits-st-georges-dijon.pdf",
+    "ancre": "Horaires du car Mobigo 113"
+  },
+  "Chevigny-Saint-Sauveur": {
+    "code": "21171",
+    "equip": {
+      "EQUIP_T1": [
+        4,
+        2,
+        5,
+        2,
+        2
+      ],
+      "EQUIP_T3": [
+        8,
+        1,
+        1,
+        0,
+        1
+      ]
+    },
+    "texte": "À Chevigny-Saint-Sauveur, l’Insee recensait huit écoles, un collège et cinq boulangeries-pâtisseries en 2025. Le bus L7 passe par Chevigny Mairie et rejoint Quetigny, avec une correspondance pour le tram T1 à Grand Marché.",
+    "url": "https://static.divia.fr/pdf/thermo-lignes/thermo-l7.pdf",
+    "ancre": "Plan du bus Divia L7"
+  },
+  "Beaune": {
+    "code": "21054",
+    "equip": {
+      "EQUIP_T1": [
+        8,
+        8,
+        33,
+        7,
+        28
+      ],
+      "EQUIP_T3": [
+        15,
+        3,
+        3,
+        1,
+        2
+      ]
+    },
+    "texte": "Beaune comptait 15 écoles, trois collèges et huit commerces de type épicerie ou supérette en 2025. Pour préparer les trajets dans l’agglomération, consultez les lignes du réseau Côte & Bus.",
+    "url": "https://www.beaunecoteetsud.com/vos-services/transports/cote-bus-le-reseau-de-transports-publics-de-lagglomeration/",
+    "ancre": "Réseau Côte & Bus de l’agglomération de Beaune"
+  },
+  "Chenôve": {
+    "code": "21166",
+    "equip": {
+      "EQUIP_T1": [
+        9,
+        4,
+        9,
+        2,
+        10
+      ],
+      "EQUIP_T3": [
+        13,
+        2,
+        0,
+        1,
+        1
+      ]
+    },
+    "texte": "En 2025, Chenôve comptait 13 écoles, deux collèges et neuf boulangeries-pâtisseries. Depuis Chenôve Centre, le tram T2 dessert notamment Foch Gare et Darcy à Dijon.",
+    "url": "https://static.divia.fr/pdf/thermo-lignes/thermo-t2.pdf",
+    "ancre": "Plan du tram Divia T2"
+  },
+  "Bligny-sur-Ouche": {
+    "code": "21087",
+    "equip": {
+      "EQUIP_T1": [
+        1,
+        0,
+        2,
+        3,
+        6
+      ],
+      "EQUIP_T3": [
+        1,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    "texte": "L’Insee recensait à Bligny-sur-Ouche une école, un collège, deux boulangeries-pâtisseries et une grande surface en 2025. La ligne 117 rejoint Dijon. Les arrêts École et Collège ne figurent que sur certains trajets.",
+    "url": "https://www.viamobigo.fr/ftp/document/mobigo-lr117-bligny-sur-ouche-dijon.pdf",
+    "ancre": "Horaires du car Mobigo 117"
+  }
+}

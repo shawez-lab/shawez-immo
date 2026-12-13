@@ -29,5 +29,6 @@ def introduction(annonce):
         chemin, label = article['lien']
         if re.fullmatch(r'/(?:estimation-immobiliere-dijon/[a-z0-9-]+|prix-immobilier-[a-z-]+|acheter-un-chateau-en-bourgogne)/', chemin):
             contenu += '<p><a class="link" href="'+chemin+'">'+texte(label)+'</a></p>'
+    from reperes_communes import reperes
     return ('<section class="bf-sec" aria-labelledby="h-lecture-bien">'
-            '<h2 id="h-lecture-bien">'+texte(article['titre'])+'</h2>'+contenu+'</section>')
+            '<h2 id="h-lecture-bien">'+texte(article['titre'])+'</h2>'+contenu+'</section>') + reperes(annonce)
