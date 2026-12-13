@@ -123,6 +123,14 @@ def page(fr,en,title,desc,photos,sections,actions,details='',listing=None):
     if english:
         graph[0]['mainEntity']={'@id':url+'#listing'}
         graph.append(listing)
+    if __package__:
+        from . import entites
+    else:
+        import entites
+    graph.extend([entites._agence(),entites._personne(),{
+        '@type':'WebSite','@id':SITE+'/#site','url':SITE+'/',
+        'name':'Shawez Ali — Agent immobilier à Dijon et en Bourgogne',
+        'inLanguage':['fr-FR','en'],'publisher':{'@id':entites.PERSONNE}}])
     ld=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('<',r'\u003c')
     imgs=''
     for i,(src,alt) in enumerate(photos):
@@ -150,7 +158,7 @@ def page(fr,en,title,desc,photos,sections,actions,details='',listing=None):
 <link rel="preload" href="/assets/maison/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{ld}</script>
 <style>{CSS}</style></head>
-<body><header><a href="{crumb[0][0]}"><img src="/assets/maison/shawez-encre.svg" width="573" height="118" alt="Shawez Ali"></a><a href="{other}" lang="{label[:2].lower()}">{label} ↗</a></header>
+<body><header><a href="{crumb[0][0]}"><img src="/assets/maison/shawez-encre.svg" width="573" height="118" alt="Shawez Ali"></a><a href="{other}" lang="{"fr" if english else "en"}">{label} ↗</a></header>
 <main id="main"><nav aria-label="{'Breadcrumb' if english else 'Fil d’Ariane'}"><ol>{trail}</ol></nav>
 <p class="eyebrow">{intro}</p><h1>{escape(title)}</h1>{cover}<p class="intro">{escape(desc)}</p>
 {details}<div class="links"><a href="/contact/">{cta}</a>{links}</div>
@@ -246,7 +254,9 @@ def construire(root,biens_seuls=False):
         s=re.sub(r'<!--prestige-links-->.*?<!--/prestige-links-->', '', s,flags=re.S)
         if activate:
             s=re.sub(r'<link rel="alternate" hreflang="(?:fr-FR|en|x-default)" href="[^"]+">','',s)
-            s=s.replace('</head>','<!--prestige-lang-->'+alternates(fr,en)+'<!--/prestige-lang--></head>',1)
+            canonical=f'<link rel="canonical" href="{SITE}{path}">'
+            if s.count(canonical)!=1: raise ValueError('Canonique à vérifier '+path)
+            s=s.replace(canonical,canonical+'<!--prestige-lang-->'+alternates(fr,en)+'<!--/prestige-lang-->',1)
             label,l=('English version','en') if path==fr else ('Version française','fr')
             a=f'<!--prestige-links--><a lang="{l}" hreflang="{l}" href="{other}" style="display:inline-block;font-size:16px;text-decoration:underline;text-underline-offset:4px;padding-block:10px;color:#611b31">{label} ↗</a><!--/prestige-links-->'
             anchor='</p>' if path==fr and '<p class="where">' in s else '</h1>'
