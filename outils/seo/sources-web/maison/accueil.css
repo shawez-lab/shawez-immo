@@ -287,3 +287,4 @@ html body #hero .ma-histoire h2{color:inherit;font:350 clamp(2.6rem,4.5vw,5.25re
  @keyframes ma-tirage{from{clip-path:inset(0 0 47%);transform:translateY(21px)}to{clip-path:inset(-9%);transform:none}}
 }
 html[data-perf="accessible"] body #r-home *,html[data-perf="accessible"] body #r-home *::after,html[data-perf="accessible"] body #r-home *::before{animation:none!important;transition:none!important}
+.ma-pied .ma-detail{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 20px;align-items:center}.ma-pied .ma-detail svg{grid-column:2;grid-row:1}.ma-pied .ma-detail span{grid-row:1;grid-column:1;overflow-wrap:anywhere}

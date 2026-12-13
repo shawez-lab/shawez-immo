@@ -32,6 +32,14 @@ class Publication(unittest.TestCase):
         picture = '<picture><source srcset="/a.avif">'+image+'</picture>'
         self.assertEqual(tailles_web.adapter(picture, variantes), picture)
 
+    def test_invalidation_du_cache(self):
+        for chemin in ('dijon-quartiers.css', 'estimation-provenance.js', 'oai-mesure.js',
+                       'origine-publique.js', 'search-reponses.css'):
+            tag = f'src="/assets/{chemin}"'
+            apres = optimisation.appliquer(tag, 'index.html')
+            self.assertIn('?v=', apres)
+            self.assertEqual(apres, optimisation.appliquer(apres, 'index.html'))
+
     def test_version_compilee(self):
         tag = '<script src="/assets/chat/chat.js?v=000000000000"></script>'
         resultat = optimisation.appliquer(tag, 'index.html')

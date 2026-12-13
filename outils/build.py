@@ -137,6 +137,8 @@ def pages():
             if not f.startswith(('de-claude/', 'cahier', 'outils/')) and os.path.isfile(os.path.join(ROOT, f))]
 
 def patch(s, f=''):
+    # Neutraliser uniquement la version des balises générées avant les règles de consentement.
+    s = re.sub(r'(<script src="/assets/oai-mesure\.js)\?v=[0-9a-f]{12}(" defer></script>)', r'\1\2', s)
     if f.startswith(PRIVEES):
         s = s.replace(METRICOOL_SANS_PARAM + '\n', '').replace(METRICOOL + '\n', '').replace(METRICOOL_SANS_PARAM, '').replace(METRICOOL, '')
     elif f.startswith(SANS_PARAM):
@@ -169,6 +171,7 @@ def patch(s, f=''):
 
 def patch_provenance(s, f=''):
     """Conserve l'origine de campagne jusqu'au formulaire personnel d'estimation."""
+    s = re.sub(r'(<script src="/assets/estimation-provenance\.js)\?v=[0-9a-f]{12}(" defer></script>)', r'\1\2', s)
     if f.startswith(PRIVEES + ('estimer/', 'merci/', 'visite/')):
         return s.replace(PROVENANCE + '\n', '').replace(PROVENANCE, '')
     if PROVENANCE not in s and re.search(r'''(?:href|action)=["']/estimation-immobiliere-dijon/''', s):

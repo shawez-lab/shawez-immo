@@ -282,7 +282,7 @@ def bloc(s, ident, contenu, avant='</main>'):
 
 
 def css(s):
-    return s if CSS in s else s.replace('</head>', CSS + '\n</head>', 1)
+    return s if '/assets/dijon-quartiers.css' in s else s.replace('</head>', CSS + '\n</head>', 1)
 
 
 def ecrire(path, contenu):

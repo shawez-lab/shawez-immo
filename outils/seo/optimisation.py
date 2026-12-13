@@ -24,7 +24,7 @@ SOURCES = Path(__file__).with_name('sources-web')
 CACHE = SOURCES.with_name('ressources-web.json')
 VERSION = '0.28.1'
 OPTIONS = ['--minify-whitespace', '--charset=utf8', '--legal-comments=inline']
-LIEN = re.compile(r'((?:href|src)="/assets/([a-zA-Z0-9_./-]+\.(?:css|js))\?v=)[0-9a-f]{12}(?=")')
+LIEN = re.compile(r'((?:href|src)="/assets/([a-zA-Z0-9_./-]+\.(?:css|js)))(?:\?v=[0-9a-f]{12})?(?=")')
 
 
 def empreinte(donnees):
@@ -84,7 +84,7 @@ def appliquer(s, chemin):
         return s
     versions, images = verifier()
     def lien(m):
-        return m[1]+versions[m[2]][1][:12] if m[2] in versions else m[0]
+        return m[1]+'?v='+versions[m[2]][1][:12] if m[2] in versions else m[0]
     return tailles_web.adapter(LIEN.sub(lien, s), images)
 
 
