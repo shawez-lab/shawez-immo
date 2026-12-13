@@ -178,8 +178,8 @@ export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&a
 
 /* Habillage des e-mails selon le site d'où vient la demande. */
 const MARQUES = {
-  shawez: { surtitre: 'Shawez Ali, agent immobilier', pied: 'Shawez Ali, agent immobilier chez GRAVELIN IMMO, 30 rue Bannelier, 21000 Dijon. shawez-immo.com', fond: '#F5F7FC', filet: '#DAE2F2', accent: '#1C54CA', sombre: '#0E1A4F', clair: '#FFFFFF', texte: '#0E1A4F',
-    logo: '/assets/pdf/logo-courriel.png' },
+  shawez: { surtitre: 'Shawez Ali, agent immobilier', pied: 'Shawez Ali, agent immobilier chez GRAVELIN IMMO, 30 rue Bannelier, 21000 Dijon. shawez-immo.com', fond: '#FAF7F1', filet: '#DED2C4', accent: '#641E32', sombre: '#641E32', clair: '#FFFFFF', texte: '#251E1A',
+    logo: '/assets/pdf/logo-courriel.png?v=porte' },
   gravelin: { surtitre: 'GRAVELIN IMMO · Estimation', pied: 'GRAVELIN IMMO — 30 rue Bannelier, 21000 Dijon · gravelin-immo.com', fond: '#F6F3EC', filet: '#D3CCBC', accent: '#955C28', sombre: '#0F1320', clair: '#F2EEE4', texte: '#14161C' },
 };
 const marque = (site) => MARQUES[site] || MARQUES.shawez;
@@ -187,14 +187,14 @@ const marque = (site) => MARQUES[site] || MARQUES.shawez;
 /* Gabarit commun, sobre, aux couleurs du site. */
 /* Sur shawez-immo.com, les teintes d'avant la marque (ivoire, encre, moutarde) qui traînent dans un bloc passent aux
    couleurs du site : tous les e-mails se ressemblent, quel que soit l'endroit du code qui les écrit. */
-const TEINTES = { '#6B655C': '#566089', '#3A3630': '#2C3766', '#ECE8E0': '#E8EDF8', '#E1DCD2': '#DAE2F2', '#8A6614': '#1C54CA', '#0F0E0C': '#0E1A4F', '#F7F6F2': '#F5F7FC' };
+const TEINTES = { '#6B655C': '#65584F', '#3A3630': '#251E1A', '#ECE8E0': '#F3EEE6', '#E1DCD2': '#DED2C4', '#8A6614': '#641E32', '#0F0E0C': '#30151E', '#F7F6F2': '#FAF7F1' };
 const teinter = (html) => String(html).replace(/#(?:6B655C|3A3630|ECE8E0|E1DCD2|8A6614|0F0E0C|F7F6F2)\b/gi, (c) => TEINTES[c.toUpperCase()] || c);
 
 export function gabarit(titre, blocs, site) {
   const m = marque(site);
   if (m.logo) blocs = teinter(blocs);
   const tete = m.logo
-    ? `<tr><td style="padding:26px 24px 6px;"><img src="${ORIGINE_IMAGES}${m.logo}" width="190" height="27" alt="Shawez Ali Immobilier" style="display:block;border:0;width:190px;height:auto;"></td></tr>
+    ? `<tr><td style="padding:26px 24px 6px;"><img src="${ORIGINE_IMAGES}${m.logo}" width="200" height="41" alt="Shawez Ali Immobilier" style="display:block;border:0;width:200px;max-width:100%;height:auto;"></td></tr>
 <tr><td style="padding:14px 24px 2px;font-size:13px;font-style:italic;color:${m.accent};">${m.surtitre}</td></tr>`
     : `<tr><td style="padding:24px 24px 8px;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:${m.accent};font-weight:bold;">${m.surtitre}</td></tr>`;
   return `<!doctype html><html lang="fr"><body style="margin:0;background:${m.fond};font-family:Arial,Helvetica,sans-serif;color:${m.texte};">

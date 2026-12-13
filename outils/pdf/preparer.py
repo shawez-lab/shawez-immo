@@ -6,9 +6,9 @@ une fois, et rangé dans un seul fichier que le site lit d'un trait.
 
   - polices de la marque (Instrument Sans 400, 600 et 700, Instrument Serif italique, Montserrat 300 italique) :
     contours prêts à être incorporés (déjà compressés), largeurs, table des caractères, crénage ;
-  - logo « Shawez Ali Immobilier » en tracé vectoriel (assets/logo/SVG/horizontal-encre.svg) ;
+  - logo « Shawez Ali Immobilier » en tracé vectoriel (assets/maison/shawez-encre.svg) ;
   - logo GRAVELIN IMMO (assets/logo-gravelin-navy.webp) : sa transparence, colorée à la demande ;
-  - couverture : fond nuit, halo ciel et portrait détouré de Shawez (une seule image, sans raccord) ;
+  - couverture : fond bordeaux, halo clair et portrait détouré de Shawez (une seule image, sans raccord) ;
   - portrait serré pour la page « Votre agent immobilier ».
   - vignettes des films de biens (page « Votre bien, en film ») : une image par film, au format 9:16.
 
@@ -22,16 +22,21 @@ import re
 import struct
 import sys
 import zlib
+from xml.etree import ElementTree
 
+from fontTools.misc.transform import Transform
+from fontTools.pens.basePen import BasePen
+from fontTools.pens.transformPen import TransformPen
 from fontTools.subset import Options, Subsetter
+from fontTools.svgLib.path import parse_path
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 from PIL import Image, ImageDraw, ImageFilter
 
 RACINE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SORTIE = os.path.join(RACINE, 'assets', 'pdf', 'gabarit.bin')
-NUIT = (0x0E, 0x1A, 0x4F)
-CIEL = (0x8E, 0xC5, 0xFF)
+NUIT = (0x30, 0x15, 0x1E)
+CIEL = (0xF0, 0xD7, 0xB6)
 
 # Caractères du français courant : c'est entre eux que le crénage est gardé.
 FRANCAIS = set(range(0x20, 0x7F)) | {ord(c) for c in 'àâäçéèêëîïôöùûüÿœæÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆ«»’‘“”…–—€·°\u00a0'}
@@ -222,25 +227,59 @@ def vers_unicode(car, tnum=None):
     return '\n'.join(lignes).encode('ascii')
 
 
+class TracePDF(BasePen):
+    """BasePen convertit aussi les courbes quadratiques du SVG en cubiques PDF."""
+
+    def __init__(self):
+        super().__init__(None)
+        self.ops = []
+
+    def _tracer(self, commande, *points):
+        coords = ' '.join(('%.3f' % v).rstrip('0').rstrip('.') for point in points for v in point)
+        self.ops.append(coords + ' ' + commande)
+
+    def _moveTo(self, point):
+        self._tracer('m', point)
+
+    def _lineTo(self, point):
+        self._tracer('l', point)
+
+    def _curveToOne(self, p1, p2, p3):
+        self._tracer('c', p1, p2, p3)
+
+    def _closePath(self):
+        self.ops.append('h')
+
+
 def logo_vectoriel():
-    """Le tracé du logo, en opérateurs PDF (repère PDF : l'axe vertical monte)."""
-    svg = open(os.path.join(RACINE, 'assets', 'logo', 'SVG', 'horizontal-encre.svg'), encoding='utf-8').read()
-    larg, haut = [float(x) for x in re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg).groups()]
-    d = re.search(r' d="([^"]+)"', svg).group(1)
-    ops = []
-    f = lambda v: ('%.2f' % v).rstrip('0').rstrip('.')
-    for cmd, args in re.findall(r'([MLCZ])([^MLCZ]*)', d):
-        n = [float(x) for x in re.findall(r'-?\d+(?:\.\d+)?', args)]
-        if cmd == 'Z':
-            ops.append('h')
-            continue
-        pas = {'M': 2, 'L': 2, 'C': 6}[cmd]
-        for i in range(0, len(n), pas):
-            pts = n[i:i + pas]
-            xy = ' '.join(f(v if k % 2 == 0 else haut - v) for k, v in enumerate(pts))
-            ops.append(xy + ' ' + ({'M': 'm', 'L': 'l', 'C': 'c'}[cmd] if not (cmd == 'M' and i > 0) else 'l'))
-    ops.append('f*')
-    return {'l': larg, 'h': haut}, '\n'.join(ops).encode('ascii')
+    """La porte est dessinée au trait, les lettres par leurs contours remplis."""
+    svg = ElementTree.parse(os.path.join(RACINE, 'assets', 'maison', 'shawez-encre.svg')).getroot()
+    x, y, larg, haut = map(float, svg.attrib['viewBox'].split())
+    pdf = Transform(1, 0, 0, -1, -x, haut + y)
+    trace = TracePDF()
+
+    def matrice(element, base):
+        # Le logo utilise une translation puis une échelle par groupe et une translation par lettre.
+        t = element.get('transform', '')
+        if not t:
+            return base
+        m = re.fullmatch(r'translate\(([^)]+)\)(?:\s*scale\(([^)]+)\))?', t)
+        if not m:
+            raise ValueError('Transformation inconnue dans le logo : ' + t)
+        base = base.translate(*map(float, m[1].split()))
+        return base.scale(*map(float, m[2].split())) if m[2] else base
+
+    for groupe in svg:
+        repere = matrice(groupe, pdf)
+        trait = groupe.get('stroke') == 'currentColor'
+        if trait:
+            trace.ops.append('q %s w 2 J 0 j' % groupe.attrib['stroke-width'])
+        for chemin in groupe:
+            parse_path(chemin.attrib['d'], TransformPen(trace, matrice(chemin, repere)))
+            trace.ops.append('S' if trait else 'f')
+        if trait:
+            trace.ops.append('Q')
+    return {'l': larg, 'h': haut}, '\n'.join(trace.ops).encode('ascii')
 
 
 def halo(taille, centre, rayons, force):
@@ -313,19 +352,15 @@ def gravelin():
 
 
 def images_courriel():
-    """Le logo des e-mails (les messageries ne lisent ni le WebP ni le vectoriel) : en nuit, sur fond transparent."""
-    dossier = os.path.join(RACINE, 'assets', 'pdf')
-    logo = Image.open(os.path.join(RACINE, 'assets', 'logo', 'PNG', 'horizontal-encre.png')).convert('RGBA')
-    alpha = logo.getchannel('A')
-    nuit = Image.new('RGBA', logo.size, NUIT + (255,))
-    nuit.putalpha(alpha)
-    larg = 570
-    nuit = nuit.resize((larg, round(logo.height * larg / logo.width)), Image.LANCZOS)
-    nuit.save(os.path.join(dossier, 'logo-courriel.png'), optimize=True)
-    print('image des e-mails : logo %d x %d' % (nuit.width, nuit.height))
+    """Vérifie le logo PNG versionné sans le reconstruire ni le modifier."""
+    with Image.open(os.path.join(RACINE, 'assets', 'pdf', 'logo-courriel.png')) as logo:
+        if logo.size != (573, 118):
+            raise ValueError('Le logo des courriels doit mesurer 573 × 118 pixels.')
+        print('image des e-mails : logo %d x %d' % logo.size)
 
 
 def main():
+    images_courriel()
     blocs, entete = [], {'version': 1, 'polices': {}, 'images': {}}
 
     def ranger(octets):
@@ -372,7 +407,6 @@ def main():
         for b in blocs:
             f.write(b)
     print('%s : %.0f ko (en-tête %.0f ko)' % (os.path.relpath(SORTIE, RACINE), os.path.getsize(SORTIE) / 1024, len(j) / 1024))
-    images_courriel()
 
 
 if __name__ == '__main__':

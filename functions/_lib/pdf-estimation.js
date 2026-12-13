@@ -15,9 +15,10 @@
 const LARGEUR = 595.28, HAUTEUR = 841.89, MARGE = 48, UTILE = LARGEUR - 2 * MARGE, BAS = 70;
 
 const COULEURS = {
-  nuit: '0E1A4F', ciel: '8EC5FF', azur: '1C54CA', azurVif: '2B6BE6', blanc: 'FFFFFF', brume: 'F5F7FC',
-  texte: '2C3766', gris: '566089', grisClair: '7882A6', filet: 'DAE2F2', filetFort: 'C3CDE8', voile: 'E8EDF8', voileCiel: 'E3EEFF',
-  etoile: 'F5B301', nuitTexte: 'DCE4FA', nuitGris: 'B3BFE8', nuitFilet: '2F3D7E', alerte: '8A3B12', alerteFond: 'FFF4E8',
+  nuit: '30151E', ciel: 'F0D7B6', azur: '641E32', azurVif: '79293F', blanc: 'FFFFFF', brume: 'FAF7F1',
+  texte: '453A32', gris: '675B52', grisClair: '74665E', filet: 'DED5C9', filetFort: 'B8A99A', voile: 'F1EBE0', voileCiel: 'EFE0DE',
+  etoile: 'F5B301', nuitTexte: 'FFF9F0', nuitGris: 'E6D6C6', nuitFilet: '815663', alerte: '8A3B12', alerteFond: 'FFF4E8',
+  signature: '571B2D', agence: '0E1A4F', repere: '1C54CA', // Respecter le logo de l’agence et la légende du graphique.
 };
 
 /* ---------------------------------------------------------------------------------------------------------------
@@ -319,12 +320,18 @@ class Document {
     if (o.rayon) ops += this.cheminArrondi(x, y, w, h, o.rayon) + ' W n ';
     this.p.ops.push(ops + `${n2(w)} 0 0 ${n2(h)} ${n2(x)} ${n2(y)} cm /${nom} Do Q`);
   }
-  logo(x, y, w, couleur = 'nuit') { const e = w / this.G.logo.l; this.p.ops.push(`q ${rgb(couleur)} rg ${n2(e)} 0 0 ${n2(e)} ${n2(x)} ${n2(y)} cm /Logo Do Q`); return (this.G.logo.h * w) / this.G.logo.l; }
+  logo(x, centreY, w, couleur = 'signature') {
+    // Une seule échelle pour la porte et les lettres. La même couleur s’applique au trait et au remplissage.
+    const e = w / this.G.logo.l, facteur = e.toFixed(6), teinte = rgb(couleur);
+    const y = centreY - this.G.logo.h * e / 2;
+    this.p.ops.push(`q ${teinte} rg ${teinte} RG ${facteur} 0 0 ${facteur} ${n2(x)} ${n2(y)} cm /Logo Do Q`);
+  }
   agence(x, y, w, clair = false) { const g = this.G.images.gravelin, h = (w * g.h) / g.l; this.image(clair ? 'AgenceClair' : 'AgenceNuit', x, y, w, h); return h; }
 
   /* ---------- habillage des pages intérieures ---------- */
   entete() {
-    const h = this.logo(MARGE, HAUTEUR - 44 - 15, 108);
+    const h = 108 * 176 / 1259; // Hauteur typographique historique, indépendante des proportions du logo.
+    this.logo(MARGE, HAUTEUR - 44 - h / 2, 108);
     this.texte(this.titreCourant || '', MARGE + UTILE, HAUTEUR - 44 - h + 4.5, { police: 'note', taille: 9, couleur: 'grisClair', droite: true });
     this.y = HAUTEUR - 44 - h - 42;
   }
@@ -515,9 +522,9 @@ function couverture(D, x) {
   D.page('image');
   D.image('Couverture', 0, 0, LARGEUR, HAUTEUR);
   if (x.vue) vueCouverture(D, x);
-  const hl = D.logo(MARGE, HAUTEUR - 52 - 22, 158, 'blanc');
-  D.agence(MARGE + UTILE - 104, HAUTEUR - 52 - 22 - 2, 104, true);
-  void hl;
+  const piedAgence = HAUTEUR - 52 - 22 - 2;
+  const hauteurAgence = D.agence(MARGE + UTILE - 104, piedAgence, 104, true);
+  D.logo(MARGE, piedAgence + hauteurAgence / 2, 158, 'blanc');
   let y = 652;
   D.texte(x.avis ? 'Avis de valeur' : fr('Estimation de votre bien'), MARGE, y, { police: 'note', taille: 14, couleur: 'ciel' });
   y -= 62;
@@ -692,10 +699,10 @@ function nuage(D, x, hauteur = 196) {
     const t = fr(`Votre bien, ${nombre(bien)} € le m²`), lt = D.mesure(t, { police: 'demi', taille: 9 }) + 20;
     let xb = px(bien) - lt / 2; xb = Math.max(MARGE, Math.min(MARGE + UTILE - lt, xb));
     const yb = D.y - 20;
-    D.trait(px(bien), yAxe, px(bien), yb, { couleur: 'azur', ep: 1.2, pointille: true });
-    D.arrondi(xb, yb, lt, 20, 10, { fond: 'azur' });
+    D.trait(px(bien), yAxe, px(bien), yb, { couleur: 'repere', ep: 1.2, pointille: true });
+    D.arrondi(xb, yb, lt, 20, 10, { fond: 'repere' });
     D.texte(t, xb + lt / 2, yb + 6.4, { police: 'demi', taille: 9, couleur: 'blanc', centre: true });
-    D.disque(px(bien), yAxe, 3.6, { fond: 'azur', bord: 'blanc', ep: 1.2 });
+    D.disque(px(bien), yAxe, 3.6, { fond: 'repere', bord: 'blanc', ep: 1.2 });
   }
   D.y -= hauteur + 4;
 }
@@ -1450,7 +1457,7 @@ export async function ecrirePdf(G, donnees) {
   }
   const masque = F.ajouter(`/Type/XObject/Subtype/Image/Width ${im.gravelin.l}/Height ${im.gravelin.h}/ColorSpace/DeviceGray/BitsPerComponent 8/Filter/FlateDecode`, im.gravelin.octets);
   const aplat = (hexa) => F.ajouter(`/Type/XObject/Subtype/Image/Width 1/Height 1/ColorSpace/DeviceRGB/BitsPerComponent 8/SMask ${masque} 0 R`, new Uint8Array([parseInt(hexa.slice(0, 2), 16), parseInt(hexa.slice(2, 4), 16), parseInt(hexa.slice(4, 6), 16)]));
-  objets.push(`/AgenceNuit ${aplat(COULEURS.nuit)} 0 R`, `/AgenceClair ${aplat(COULEURS.blanc)} 0 R`);
+  objets.push(`/AgenceNuit ${aplat(COULEURS.agence)} 0 R`, `/AgenceClair ${aplat(COULEURS.blanc)} 0 R`);
   objets.push(`/Logo ${F.ajouter(`/Type/XObject/Subtype/Form/BBox[0 0 ${n2(G.logo.l)} ${n2(G.logo.h)}]/Filter/FlateDecode`, G.logo.octets)} 0 R`);
   const ressources = F.ajouter(`<</Font<<${refsPolices.join('')}>>/XObject<<${objets.join('')}>>/ExtGState<</Voile<</ca 0.62>>/Plein<</ca 1/CA 1>>/Halo<</CA 0.42>>/Teinte<</ca 0.16>>/Ombre<</ca 0.22>>${etats.join('')}>>>>`);
   // pages
