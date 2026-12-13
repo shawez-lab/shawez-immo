@@ -33,6 +33,26 @@ class CatalogueEtFilms(unittest.TestCase):
                 self.assertEqual(finition.dates_redaction(ancien, chemin), nouveau, url)
                 self.assertEqual(finition.dates_redaction(ancien, 'autre/index.html'), ancien)
 
+    def test_liens_medias_et_organisations(self):
+        plan = ET.parse(ROOT / 'sitemap.xml')
+        chemins = {urlsplit(u.text).path[1:] + 'index.html' for u in plan.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
+        for chemin in chemins:
+            page = (ROOT / chemin).read_text(encoding='utf-8')
+            graphe = [o for m in finition._SCRIPT.finditer(page) for o in json.loads(m[2]).get('@graph', [])]
+            sites = [o for o in graphe if o.get('@type') == 'WebSite']
+            self.assertEqual(len(sites), 1, chemin)
+            self.assertEqual(sites[0]['@id'], finition.entites.SITE + '/#site')
+            agence, = [o for o in graphe if o.get('@id') == finition.entites.AGENCE and o.get('@type') == 'RealEstateAgent']
+            self.assertEqual(agence.get('logo'), finition.entites.LOGO_AGENCE, chemin)
+        for chemin in (ROOT / 'biens').glob('*/index.html'):
+            page = chemin.read_text(encoding='utf-8')
+            if 'noindex,follow' not in page:
+                continue
+            self.assertNotIn(chemin.relative_to(ROOT).as_posix(), chemins)
+            for url in re.findall(r'/(assets/biens/[a-zA-Z0-9]+/[a-zA-Z0-9-]+[.](?:webp|avif|jpg))', page):
+                self.assertNotIn(url, finition.medias_site.NOMS, chemin)
+            self.assertNotRegex(page, r'alt="[^"]+, photo 1(?: sur 1)?"')
+
     def test_portee_des_filtres(self):
         motifs = re.findall(r'^Disallow: (.+)$', (ROOT/'robots.txt').read_text(), re.M)
         def bloque(url):

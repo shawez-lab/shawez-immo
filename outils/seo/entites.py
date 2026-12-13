@@ -12,6 +12,8 @@ PROFIL = '/shawez-ali-agent-immobilier-dijon/'
 PERSONNE = SITE + '/#shawez'
 AGENCE = SITE + '/#gravelin'
 ACTIVITE = SITE + '/#agent'
+# Source déclarée par l’agence sur /notre-agence, vérifiée le 13 décembre 2026.
+LOGO_AGENCE = 'https://www.gravelin-immo.com/images/logoSite.png'
 RESEAUX_AGENCE = (
     'https://www.youtube.com/@gravelinimmo',
     'https://www.instagram.com/gravelin_immo',
@@ -61,7 +63,7 @@ def _agence():
         'url': 'https://www.gravelin-immo.com/', 'telephone': '+33345343531',
         'address': {'@type': 'PostalAddress', 'streetAddress': '30 rue Bannelier',
                     'postalCode': '21000', 'addressLocality': 'Dijon', 'addressCountry': 'FR'},
-        'sameAs': list(RESEAUX_AGENCE),
+        'logo': LOGO_AGENCE, 'sameAs': list(RESEAUX_AGENCE),
     }
 
 
@@ -102,6 +104,7 @@ def appliquer(s, chemin):
                 n['sameAs'] = list(dict.fromkeys(n.get('sameAs', []) + modele['sameAs']))
             elif n.get('@id') == AGENCE and n.get('@type') == 'RealEstateAgent':
                 _completer_reseaux(n)
+                n.setdefault('logo', LOGO_AGENCE)
         if special and isinstance(data, dict) and isinstance(data.get('@graph'), list) and any(
                 isinstance(n, dict) and n.get('@type') == 'WebPage'
                 and n.get('@id') == SITE + '/' + chemin[:-len('index.html')] + '#page'
@@ -112,6 +115,13 @@ def appliquer(s, chemin):
                 if ident not in presents:
                     noeuds.append(fabrique())
                     presents.add(ident)
+            if quartier and SITE + '/#site' not in presents:
+                noeuds.append({
+                    '@type': 'WebSite', '@id': SITE + '/#site', 'url': SITE + '/',
+                    'name': 'Shawez Ali — Agent immobilier à Dijon et en Bourgogne',
+                    'inLanguage': 'fr-FR', 'publisher': {'@id': PERSONNE},
+                })
+                presents.add(SITE + '/#site')
         apres = json.dumps(data, ensure_ascii=False)
         return m[0] if apres == avant else m[1] + apres.replace('</', '<\\/') + m[3]
 
