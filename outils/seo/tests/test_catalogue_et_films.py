@@ -13,6 +13,26 @@ from outils.seo import finition
 
 
 class CatalogueEtFilms(unittest.TestCase):
+    def test_dates_publication(self):
+        editions = finition._ARTICLES['editions']
+        pages = finition._ARTICLES['pages']
+        self.assertEqual(len(editions), 17)
+        self.assertEqual(len(pages), 402)
+        for url, ident in pages.items():
+            instant = editions[ident]['heure']
+            jour = instant[:10]
+            chemin = url[1:] + 'index.html'
+            self.assertRegex(instant, r'T\d\d:\d\d:\d\d(?:Z|[+-]\d\d:\d\d)$')
+            def script(date, modif):
+                article = {'@type': 'Article', 'datePublished': date, 'dateModified': modif}
+                return '<script type="application/ld+json">' + json.dumps({'@graph': [article]}) + '</script>'
+            for ancien, nouveau in [(script(jour, jour), script(instant, instant)),
+                                    (script(jour, '2026-12-01'), script(instant, '2026-12-01')),
+                                    (script(instant, instant), script(instant, instant)),
+                                    (script('2020-12-01', jour), script('2020-12-01', jour))]:
+                self.assertEqual(finition.dates_redaction(ancien, chemin), nouveau, url)
+                self.assertEqual(finition.dates_redaction(ancien, 'autre/index.html'), ancien)
+
     def test_portee_des_filtres(self):
         motifs = re.findall(r'^Disallow: (.+)$', (ROOT/'robots.txt').read_text(), re.M)
         def bloque(url):

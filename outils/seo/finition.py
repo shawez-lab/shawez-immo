@@ -196,6 +196,40 @@ def film_article(s, chemin):
     return _SCRIPT.sub(ajouter, s)
 
 
+_ARTICLES = json.loads(Path(__file__).with_name('publications-articles.json').read_text(encoding='utf-8'))
+
+
+def dates_redaction(s, chemin):
+    """Heure de première publication éditoriale sur main, si le jour publié concorde.
+
+    L’heure de déploiement technique n’est pas une mise à jour éditoriale.
+    Une correction ultérieure ou une date déjà précise reste prioritaire.
+    """
+    if not chemin.endswith('/index.html'):
+        return s
+    url = '/' + chemin[:-10]
+    edition = _ARTICLES['pages'].get(url)
+    if not edition:
+        return s
+    instant = _ARTICLES['editions'][edition]['heure']
+    jour = instant[:10]
+    def dater(m):
+        bloc = json.loads(m[2])
+        graphe = bloc.get('@graph', []) if isinstance(bloc, dict) else []
+        change = False
+        for article in graphe:
+            if article.get('@type') != 'Article' or article.get('datePublished') != jour:
+                continue
+            article['datePublished'] = instant
+            if article.get('dateModified') == jour:
+                article['dateModified'] = instant
+            change = True
+        if not change:
+            return m[0]
+        return m[1]+json.dumps(bloc, ensure_ascii=False).replace('</','<\\/')+m[3]
+    return _SCRIPT.sub(dater, s)
+
+
 def traiter(s, chemin):
     if chemin.startswith(('admin/','mon-espace/','outils/','trial/','assets/','de-claude/','merci/')):
         return s
@@ -239,6 +273,7 @@ def traiter(s, chemin):
     s=extraits(s,chemin)
     s=titres(s,chemin)
     s=aligner(s,chemin)
+    s=dates_redaction(s,chemin)
     if chemin in ('index.html','estimation-immobiliere-dijon/index.html','estimer/index.html'):
         def actualiser(m):
             fichier=medias_site.ROOT/m[1].split('?')[0][1:]
