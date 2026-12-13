@@ -350,6 +350,8 @@ def traiter(s, chemin):
             fichier=medias_site.ROOT/m[1].split('?')[0][1:]
             return m[1]+hashlib.sha256(fichier.read_bytes()).hexdigest()[:12]
         s=_SOURCES.sub(actualiser,s)
+    from . import partages_conseils
+    s=partages_conseils.appliquer(s,chemin)
     from .optimisation import appliquer as optimiser
     from .icones import appliquer as icones_site
     return optimiser(icones_site(s), chemin)
