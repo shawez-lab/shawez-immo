@@ -8,6 +8,11 @@ quartier vérifiées le 13 décembre 2026, dépliants Divia de la rentrée 2026.
 from html import unescape
 import re
 
+if __package__:
+    from . import reperes_semestre
+else:
+    import reperes_semestre
+
 
 _DVF = 'https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees'
 _VILLE = 'https://patrimoine.dijon.fr/le-patrimoine-dijonnais-en-ligne/123-quartiers/quartier-'
@@ -231,6 +236,7 @@ def appliquer(s, chemin):
     if not match or match[1] not in _REPERES:
         return s
     slug = match[1]
+    s = reperes_semestre.retirer(s)
     s = _AJOUT.sub('', s)
     debut, fin = s.find('<main'), s.find('</main>')
     if debut < 0 or fin < debut:
@@ -247,4 +253,5 @@ def appliquer(s, chemin):
     entete = s[:intro.end()]
     if slug == 'centre-ville':
         entete = _sans_doublon_centre(entete, intro[0])
-    return entete + _vente(s, slug) + s[intro.end():point] + bloc + s[point:]
+    page = entete + _vente(s, slug) + s[intro.end():point] + bloc + s[point:]
+    return reperes_semestre.appliquer(page, slug)
