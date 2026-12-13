@@ -16913,6 +16913,22 @@
      "heure": "18:20"
     }
    }
+  },
+  {
+   "id": "TR-1312-beaune-course-originale",
+   "date": "2026-12-13",
+   "heure": "18:30",
+   "ref": "527",
+   "cle": "beaune-course",
+   "forme": "originale",
+   "source": "videotheque",
+   "mot": "BEAUNE",
+   "legende": "2 500 000 € : un hôtel particulier du XVIIe en plein cœur de Beaune, avec sa cour intérieure, sa galerie en pierre et trois a",
+   "media": "https://shawez-immo.com/assets/biens/527/video-hd.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "1191092683811604591",
+   "note": "Programmé à la main le 13/12 par le fil croissance Instagram. Les 10 Reels d'essai château/studios/loft encore en file (créés 08-11/12) ont été passés en brouillon le même jour : ne jamais les remettre en ligne."
   }
  ]
 }
