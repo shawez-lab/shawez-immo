@@ -23,9 +23,9 @@ FILMS = {
  '441': ('Une maison avec terrasse à Plombières-lès-Dijon', 'À Plombières-lès-Dijon, la terrasse de cette maison se trouve au-dessus du garage. La vidéo montre le plan de travail de la cuisine puis les baies vitrées qui donnent sur la terrasse.', [(2,'La façade et le garage'),(12,'Le plan de travail de la cuisine'),(18,'La terrasse et les baies vitrées')]),
  '535': ('Une maison de six pièces à Dijon', 'À Dijon, la visite de cette maison de six pièces commence par le séjour sur parquet. Un couloir dessert plusieurs chambres. Les derniers plans montrent la cuisine avec ses placards en bois.', [(5,'Le séjour sur parquet'),(14,'La douche vitrée'),(22,'Une chambre sur parquet'),(38,'Les placards en bois de la cuisine')]),
  '525': ('Une maison de neuf pièces à Neuilly-Crimolois', 'À Neuilly-Crimolois, une table prend place sous la terrasse couverte, le long de la baie vitrée. La visite passe par le séjour, les chambres et le dressing avant de revenir dans la cuisine avec îlot central.', [(3,'La terrasse couverte'),(9,'Le séjour'),(19,'Le dressing'),(35,'L’îlot de la cuisine')]),
- '520': ('Une terrasse couverte à Chevigny-Saint-Sauveur', 'Cet appartement de 61 m² à Chevigny-Saint-Sauveur dispose d’une terrasse couverte. La vidéo montre la cuisine aménagée en U, la table du séjour et le salon de jardin sous la terrasse couverte.', [(6,'La cuisine en U'),(11,'La terrasse couverte'),(15,'Le coin repas'),(22,'Le salon de jardin')]),
- '519': ('Un quatre-pièces avec deux balcons à Dijon', 'Un balcon donne sur les arbres et l’autre sur la rue. Dans les dernières secondes, les deux vues apparaissent côte à côte pour comparer les perspectives depuis ce quatre-pièces à Dijon.', [(9,'La cuisine'),(20,'Le balcon côté arbres'),(27,'Le balcon côté rue'),(34,'Les deux vues côte à côte')]),
- '501': ('Trois pièces et un balcon à Dijon', 'Le séjour de cet appartement à Dijon donne sur un balcon côté rue. Après la cuisine et la chambre, la visite montre la pièce aménagée en bureau, avec une table devant la fenêtre.', [(3,'Le séjour'),(6,'La vue du balcon'),(13,'La cuisine'),(19,'La chambre'),(24,'Le bureau devant la fenêtre')]),
+ '520': ('Appartement à Chevigny-Saint-Sauveur', 'Cet appartement de 61 m² à Chevigny-Saint-Sauveur dispose d’une terrasse couverte. La vidéo montre la cuisine aménagée en U, la table du séjour et le salon de jardin sous la terrasse couverte.', [(6,'La cuisine en U'),(11,'La terrasse couverte'),(15,'Le coin repas'),(22,'Le salon de jardin')]),
+ '519': ('Appartement avec deux balcons à Dijon', 'Un balcon donne sur les arbres et l’autre sur la rue. Dans les dernières secondes, les deux vues apparaissent côte à côte pour comparer les perspectives depuis ce quatre-pièces à Dijon.', [(9,'La cuisine'),(20,'Le balcon côté arbres'),(27,'Le balcon côté rue'),(34,'Les deux vues côte à côte')]),
+ '501': ('Appartement de trois pièces à Dijon', 'Le séjour de cet appartement à Dijon donne sur un balcon côté rue. Après la cuisine et la chambre, la visite montre la pièce aménagée en bureau, avec une table devant la fenêtre.', [(3,'Le séjour'),(6,'La vue du balcon'),(13,'La cuisine'),(19,'La chambre'),(24,'Le bureau devant la fenêtre')]),
  '506': ('Une maison de 84 m² avec jardin à Dijon', 'À Dijon, la visite de cette maison de 84 m² commence par les marches de l’entrée. Après le séjour et la chambre avec un lit en hauteur, la vidéo montre le jardin et son coin repas.', [(1,'Les marches de l’entrée'),(4,'Le séjour'),(7,'La chambre avec bureau'),(17,'Le jardin')]),
  '461': ('Le studio Marrakech à Dijon', 'Dans le studio Marrakech à Dijon, la kitchenette fait face au lit. Un écran de projection se déroule devant les rangements de la cuisine. La baie vitrée apparaît dans la dernière partie de la visite.', [(2,'La kitchenette'),(6,'Le lit et la salle d’eau'),(10,'L’écran de projection'),(23,'La baie vitrée')]),
  '461bali': ('Le studio Bali à Dijon', 'Dans le studio Bali à Dijon, le lit, la kitchenette et le coin repas occupent la même pièce. La vidéo se termine devant le meuble en bois et le miroir rond.', [(1,'Le lit'),(2,'La kitchenette et la table'),(4,'Le meuble et le miroir rond')]),
@@ -42,7 +42,24 @@ def sauver(p,s):
         p.parent.mkdir(parents=True,exist_ok=True)
         p.write_text(s,encoding='utf-8')
 
-def page(modele,slug,ref,player,v,edition=None,actifs=None):
+def titre_visite(ref, fiche):
+    """Associer uniquement un prix public disponible, recalculé avec l’annonce."""
+    titre=FILMS[ref][0]
+    for bloc in re.findall(r'<script type="application/ld\+json">(.*?)</script>',fiche,re.S):
+        doc=json.loads(bloc)
+        for entite in doc.get('@graph',[doc]) if isinstance(doc,dict) else doc:
+            if entite.get('@type')!='RealEstateListing':
+                continue
+            offre=entite.get('offers',{})
+            if offre.get('availability')!='https://schema.org/InStock':
+                return titre
+            prix=offre.get('price')
+            if offre.get('priceCurrency')=='EUR' and isinstance(prix,(int,float)) and prix>0 and int(prix)==prix:
+                montant=f'{int(prix):,}'.replace(',', '\u202f')
+                return titre+' · '+montant+' €'
+    return titre
+
+def page(modele,slug,ref,player,v,edition=None,actifs=None,fiche=''):
     if edition:
         titre,desc,cues = edition['titre'],edition['description'],edition['reperes']
     else:
@@ -57,6 +74,8 @@ def page(modele,slug,ref,player,v,edition=None,actifs=None):
             bien,cta = '/biens-a-vendre-dijon/', 'Voir les biens disponibles'
     url = SITE+chemin
     nom = titre+(' en vidéo | Shawez Ali' if len(titre) <= 38 else ' en vidéo')
+    if fiche and not edition:
+        titre=titre_visite(ref,fiche)
     duree = secondes(v['duration'])
     poster = miniature(v['thumbnailUrl'])
     graphe = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',modele,re.S)[1])
@@ -88,7 +107,7 @@ def page(modele,slug,ref,player,v,edition=None,actifs=None):
         if edition['categorie'] in ('Visites','Commerces') and ref!='v7':
             legende='<p class="sa-muet">Film d’archive. La disponibilité et le prix du bien ont pu changer depuis le tournage.</p>'
         if ref in ('v10','v14','v32','v36'):
-            legende='<p class="sa-muet">Les exemples et les chiffres cités dans le film illustrent le propos à la date du tournage.</p>'
+            legende='<p class="sa-muet">Les chiffres et les exemples sont ceux du film à la date du tournage. Pour les prix actuels, consultez les ventes enregistrées dans la commune.</p>'
         if ref=='v18':
             # L'ancien montant est incrusté dans le fichier, y compris en plein écran.
             legende='<p class="sa-muet">Film d’archive. Les conditions de vente ont changé depuis le tournage.</p>'
@@ -101,12 +120,22 @@ def page(modele,slug,ref,player,v,edition=None,actifs=None):
         if edition.get('transcription'):
             assert not edition.get('extrait')
             video['transcript']=edition['transcription']
-            piste = {'v6':'preparer-bien-vente','v44':'t4-chenove-grands-crus-terrasses'}.get(ref)
-            if piste and edition.get('fichier') == '/'+piste+'.mp4':
-                vtt='/assets/maison/'+piste+'.vtt'
-                player=player.replace('</video>',f'<track kind="captions" srclang="fr" label="Français" src="{vtt}"></video>',1)
-                video['caption']={'@type':'MediaObject','contentUrl':SITE+vtt,'encodingFormat':'text/vtt','inLanguage':'fr'}
-            legende+='<details class="sa-verbatim"><summary>Transcription</summary><p>'+escape(video['transcript'])+'</p></details>'
+            vtt=edition.get('piste')
+            langue=edition.get('langue','fr')
+            if vtt:
+                if not re.fullmatch(r'/assets/maison/[a-z0-9-]+\.vtt',vtt) or langue not in ('fr','en'):
+                    raise ValueError(f'Piste non valide pour {ref}')
+                label='Anglais' if langue=='en' else 'Français'
+                player=player.replace('</video>',f'<track kind="captions" srclang="{langue}" label="{label}" src="{vtt}"></video>',1)
+                video['caption']={'@type':'MediaObject','contentUrl':SITE+vtt,'encodingFormat':'text/vtt','inLanguage':langue}
+            titre_texte='Transcription en anglais' if langue=='en' else 'Transcription'
+            if edition.get('partiel'):
+                titre_texte='Transcription des passages audibles'
+                # Une ellipse signale la réplique initiale ou finale couverte par la musique.
+                video.pop('transcript',None)
+            legende+=f'<details class="sa-verbatim"><summary>{titre_texte}</summary><p lang="{langue}">'+escape(edition['transcription'])+'</p></details>'
+        if ref=='v21':
+            legende+='<p class="sa-muet">Bande musicale sans commentaire de visite.</p>'
     elif audio['type']=='parole':
         transcription=audio['texte']
         player=player.replace('</video>','<track kind="captions" srclang="fr" label="Français" src="/assets/maison/neuilly-469.vtt" default></video>')
@@ -166,7 +195,7 @@ def construire():
         if not video or secondes(video['duration']) <= cues[-1][0]: continue
         cible='/videos/'+slug+'/'
         sortie=ROOT/'videos'/slug/'index.html'
-        sauver(sortie,page(modele,slug,ref,extract[0],video))
+        sauver(sortie,page(modele,slug,ref,extract[0],video,fiche=texte))
         action=bloc(f'<a class="sa-reperes" href="{cible}">Le film et ses repères <span aria-hidden="true">↗</span></a>')
         if ref=='527':
             # Deux montages du même bien. Charger le second seulement sur demande.
@@ -178,7 +207,7 @@ def construire():
         sauver(fiche,texte.replace('</p></div><dl class="bf-keys">','</p>'+action+'</div><dl class="bf-keys">',1))
         if SITE+cible+'<' not in plan:
             plan=plan.replace('</urlset>',f'  <url><loc>{SITE+cible}</loc><lastmod>2026-12-13</lastmod></url>\n</urlset>')
-        liens[ref]=(titre,cible,secondes(video['duration']))
+        liens[ref]=(titre_visite(ref,texte),cible,secondes(video['duration']))
     films_archives={}
     for cle,edition in COLLECTION.items():
         slug=edition['slug']

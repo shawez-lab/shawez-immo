@@ -1,0 +1,58 @@
+"""Contrôles des repères publics, des pistes de voix et des questions visibles."""
+import json
+from pathlib import Path
+import re
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+from outils.seo import films, finition
+
+
+class VisitesEtProfil(unittest.TestCase):
+    def test_prix_de_la_visite(self):
+        def titre(prix, etat='InStock', devise='EUR'):
+            offre = {'price': prix, 'priceCurrency': devise, 'availability': 'https://schema.org/' + etat}
+            doc = {'@graph': [{'@type': 'RealEstateListing', 'offers': offre}]}
+            fiche = '<script type="application/ld+json">' + json.dumps(doc) + '</script>'
+            return films.titre_visite('469', fiche)
+
+        self.assertIn('235\u202f000 €', titre(235000))
+        self.assertNotIn('235', titre(225000))
+        for nom in [titre(None), titre(0), titre(235000,'LimitedAvailability'),
+                    titre(235000,'OutOfStock'), titre(235000,devise='USD')]:
+            self.assertNotIn('€', nom)
+
+    def test_questions_du_profil_et_de_l_accueil(self):
+        for k, nb in [('index.html',6), ('shawez-ali-agent-immobilier-dijon/index.html',5)]:
+            s=(ROOT/k).read_text(encoding='utf-8')
+            self.assertEqual(s, finition.presentation(s,k))
+            questions = [n for m in finition._SCRIPT.finditer(s)
+                         for n in json.loads(m[2]).get('@graph',[]) if n.get('@type')=='FAQPage']
+            self.assertEqual(len(questions),1)
+            paires=questions[0]['mainEntity']
+            self.assertEqual(len(paires),nb)
+            contenu = finition.simple(s.partition('<main')[2].partition('</main>')[0])
+            for q in paires:
+                self.assertIn(q['name'],contenu)
+                self.assertIn(q['acceptedAnswer']['text'],contenu)
+
+    def test_pistes_publiees(self):
+        for f in films.COLLECTION.values():
+            if not f.get('piste'):
+                continue
+            with self.subTest(film=f['slug']):
+                p = (ROOT/f['piste'].lstrip('/')).read_text(encoding='utf-8')
+                self.assertTrue(p.startswith('WEBVTT'))
+                self.assertIn('-->',p)
+                s = (ROOT/'videos'/f['slug']/'index.html').read_text(encoding='utf-8')
+                self.assertIn('src="'+f['piste']+'"',s)
+                self.assertIn('srclang="'+f.get('langue','fr')+'"',s)
+                v = next(n for m in finition._SCRIPT.finditer(s) for n in json.loads(m[2])['@graph']
+                         if n.get('@type')=='VideoObject')
+                self.assertEqual(v['caption']['contentUrl'],films.SITE+f['piste'])
+                if f.get('partiel'):
+                    self.assertNotIn('transcript',v)
+                else:
+                    self.assertEqual(v['transcript'],f['transcription'])

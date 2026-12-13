@@ -30,7 +30,8 @@
     ],
     "largeur": 720,
     "hauteur": 1280,
-    "transcription": "Quartier des Grands Crus, un T4 avec deux terrasses et une vue magnifique sur les vignes, ça, c’est rare. Et voici la deuxième terrasse avec cette vue exceptionnelle."
+    "transcription": "Quartier des Grands Crus, un T4 avec deux terrasses et une vue magnifique sur les vignes, ça, c’est rare. Et voici la deuxième terrasse avec cette vue exceptionnelle.",
+    "piste": "/assets/maison/t4-chenove-grands-crus-terrasses.vtt"
   },
   "v45": {
     "slug": "chenove-restaurant-salle-cuisine",
@@ -59,7 +60,8 @@
     ],
     "largeur": 720,
     "hauteur": 1280,
-    "extrait": "Derrière cette porte, il y a un restaurant de 135 places."
+    "transcription": "Derrière cette porte, il y a un restaurant de 135 places et son propriétaire le vend. Et là, tu penses, le plus fort, c’est la salle ? Non, attends voir la cuisine. 135 couverts, je te laisse faire le calcul. Il y aura qu’un seul repreneur. Écris « SAFFRON » en commentaire et je t’envoie le dossier en privé.",
+    "piste": "/assets/maison/restaurant-chenove-salle-cuisines.vtt"
   },
   "v46": {
     "slug": "dijon-fleuriste",
@@ -87,7 +89,9 @@
       "Voir les biens disponibles"
     ],
     "largeur": 720,
-    "hauteur": 1280
+    "hauteur": 1280,
+    "transcription": "Et si votre prochain projet professionnel commençait par un bouquet ? Mon magasin fait partie du quotidien. Aujourd’hui, il est à vendre. Et… mais demain, il pourrait être à vous !",
+    "piste": "/assets/maison/fleuriste-dijon-boutique.vtt"
   },
   "v47": {
     "slug": "dijon-boutique-darcy",
@@ -115,7 +119,9 @@
       "Voir les biens disponibles"
     ],
     "largeur": 720,
-    "hauteur": 1280
+    "hauteur": 1280,
+    "transcription": "Cette porte derrière moi a 238 ans. Et à 30 secondes d’ici, il y a un commerce qui en a 46. Et il cherche son futur patron. Ça pourrait peut-être… toi. 1980. Depuis 46 ans, cette boutique habille les Dijonnaises. Trois générations sont passées dans cette boutique, et elles y viennent toujours.",
+    "piste": "/assets/maison/boutique-dijon-place-darcy.vtt"
   },
   "equipe-v1": {
     "slug": "coulisses-tournage-hamac",
@@ -139,7 +145,8 @@
       "Voir le film de la maison"
     ],
     "largeur": 640,
-    "hauteur": 1136
+    "hauteur": 1136,
+    "extrait": "Ça tourne. Ça peut partir vite. Ah, j’ai failli tomber. Ça tourne."
   },
   "v34": {
     "slug": "maison-piscine-beaune",
@@ -171,7 +178,9 @@
       "Consulter les prix à Beaune"
     ],
     "largeur": 640,
-    "hauteur": 1136
+    "hauteur": 1136,
+    "transcription": "À cinq minutes de Beaune, cette magnifique maison en pierre à 350 000 euros vous réserve des surprises.",
+    "piste": "/assets/maison/maison-pierre-piscine-pres-beaune.vtt"
   },
   "v13": {
     "slug": "dijon-hotel-21-chambres",
@@ -200,7 +209,9 @@
     ],
     "largeur": 640,
     "hauteur": 1136,
-    "extrait": "Jusqu’ici, c’est un bel hôtel, mais ce que je vais te montrer maintenant, ça change tout."
+    "transcription": "21 chambres en plein Dijon. Et ici, tout est à vendre. L’hôtel et les murs. Jusqu’ici, c’est un bel hôtel, mais ce que je vais te montrer maintenant, ça change tout. Ce bien-là partira très, très vite. Alors, écris « hôtel » dans les commentaires et je t’envoie…",
+    "piste": "/assets/maison/hotel-dijon-21-chambres.vtt",
+    "partiel": true
   },
   "v29": {
     "slug": "appartement-immeuble-ancien",
@@ -233,7 +244,8 @@
     ],
     "largeur": 640,
     "hauteur": 1136,
-    "extrait": "Vous n’avez jamais vu une vue pareille."
+    "transcription": "On n’a pas le droit de vous montrer ce genre de bien, normalement. Vous n’avez jamais vu une vue pareille.",
+    "piste": "/assets/maison/appartement-ancien-distribution.vtt"
   },
   "v22": {
     "slug": "dijon-appartement-vendu",
@@ -294,7 +306,8 @@
     ],
     "largeur": 640,
     "hauteur": 1136,
-    "extrait": "Là, tout ce que tu viens de voir, c’était juste l’entrée."
+    "transcription": "Cette maison n’est pas à vendre, mais ce soir, tu peux dormir dedans. Attends, attends, attends. Là, tout ce que tu viens de voir, c’était juste l’entrée. Elle se loue entière, jusqu’à 14 personnes. Envoie cette vidéo aux 13 autres personnes qui vont t’accompagner, et tu verras qui compte vraiment.",
+    "piste": "/assets/maison/maison-poutres-billard.vtt"
   },
   "v31": {
     "slug": "dijon-antiquaires-sous-les-toits",
@@ -322,7 +335,9 @@
       "Voir les biens disponibles"
     ],
     "largeur": 640,
-    "hauteur": 1136
+    "hauteur": 1136,
+    "transcription": "À Dijon, quartier des Antiquaires, ce type de bien part toujours trop vite. Prêt à louer, prêt à rapporter et surtout prêt maintenant. En plein cœur d’un quartier historique, dans un immeuble ancien, cet appartement va vous faire craquer.",
+    "piste": "/assets/maison/appartement-dijon-antiquaires-combles.vtt"
   },
   "v4": {
     "slug": "immeuble-appartements-meubles",
@@ -414,7 +429,10 @@
       "Consulter le prix actualisé et la visite du bien"
     ],
     "largeur": 640,
-    "hauteur": 1136
+    "hauteur": 1136,
+    "transcription": "… voulez voir un super T3 à Dijon ? Venez voir.",
+    "piste": "/assets/maison/t3-dijon-balcon-cave-parking.vtt",
+    "partiel": true
   },
   "v1": {
     "slug": "trois-maisons-portail",
@@ -442,7 +460,9 @@
       "Voir les biens disponibles"
     ],
     "largeur": 640,
-    "hauteur": 1136
+    "hauteur": 1136,
+    "transcription": "Derrière ce portail, il y en a pas une maison, il y en a trois. Dix personnes peuvent dormir ici cette nuit et personne se marche dessus. Ici vivait un curé. Maintenant, il y a piano, baby-foot, cheminée et 3 000 mètres carrés de jardin.",
+    "piste": "/assets/maison/trois-maisons-cour-portail.vtt"
   },
   "v40": {
     "slug": "maison-jardin-fenetres",
@@ -474,7 +494,9 @@
       "Voir les biens disponibles"
     ],
     "largeur": 640,
-    "hauteur": 1136
+    "hauteur": 1136,
+    "transcription": "230 m² habitables, 110 m² de pièces de vie, toutes les commodités à proximité. Une maison énorme !",
+    "piste": "/assets/maison/maison-jardin-fenetres-bandeau.vtt"
   },
   "v6": {
     "slug": "preparer-mise-en-vente",
@@ -499,7 +521,8 @@
     ],
     "largeur": 640,
     "hauteur": 1136,
-    "transcription": "Vendre votre bien, ce n’est pas seulement de le mettre en ligne. Nous nous contentons pas de mettre les biens en ligne, nous les présentons de manière professionnelle. Cela attire des acheteurs sérieux, capables de percevoir le véritable potentiel de votre bien. Alors, ne tardez pas, montrez votre bien comme il mérite d’être vu. Alors, si vous voulez une estimation gratuite, contactez-moi."
+    "transcription": "Vendre votre bien, ce n’est pas seulement de le mettre en ligne. Nous nous contentons pas de mettre les biens en ligne, nous les présentons de manière professionnelle. Cela attire des acheteurs sérieux, capables de percevoir le véritable potentiel de votre bien. Alors, ne tardez pas, montrez votre bien comme il mérite d’être vu. Alors, si vous voulez une estimation gratuite, contactez-moi.",
+    "piste": "/assets/maison/preparer-bien-vente.vtt"
   },
   "v10": {
     "slug": "budget-avant-achat",
@@ -532,7 +555,8 @@
     ],
     "largeur": 640,
     "hauteur": 1136,
-    "extrait": "Première chose, connaissez vos chiffres. Pas seulement ce que la banque accepte de vous prêter, mais la mensualité avec laquelle vous êtes vraiment à l’aise. Deuxième chose, un achat immobilier, ce n’est pas juste un crédit. C’est aussi les taxes, l’assurance habitation et les entretiens, bien sûr. Troisième chose, posez des questions le plus tôt possible. Les délais de vente, les taux de crédit, les options, les aides disponibles. Il n’y a aucune mauvaise question à se poser quand on achète un bien, parce que le but, ce n’est pas seulement d’acheter un bien. Le but, c’est d’acheter votre futur chez-vous avec clarté et confiance. Et le bon bien doit être excitant, pas stressant."
+    "transcription": "90 % des acheteurs font encore ces trois erreurs avant d’acheter leur bien. Ils pensent que tout commence par trouver un bien, mais en réalité, ça commence bien avant. Première chose, connaissez vos chiffres. Pas seulement ce que la banque accepte de vous prêter, mais la mensualité avec laquelle vous êtes vraiment à l’aise. Deuxième chose, un achat immobilier, ce n’est pas juste un crédit. C’est aussi les taxes, l’assurance habitation et les entretiens, bien sûr. Troisième chose, posez des questions le plus tôt possible. Les délais de vente, les taux de crédit, les options, les aides disponibles. Il n’y a aucune mauvaise question à se poser quand on achète un bien, parce que le but, ce n’est pas seulement d’acheter un bien. Le but, c’est d’acheter votre futur chez-vous avec clarté et confiance. Et le bon bien doit être excitant, pas stressant. Alors, si vous réfléchissez à acheter ou à vendre votre bien immobilier, cliquez sur le lien ci-dessous pour organiser votre estimation, ou si vous avez besoin de parler de votre projet, vous pouvez me contacter. À très vite !",
+    "piste": "/assets/maison/budget-achat-immobilier.vtt"
   },
   "v14": {
     "slug": "offre-refusee-prix-depart",
@@ -559,9 +583,10 @@
       "/estimation-immobiliere-dijon/",
       "Comprendre l’estimation à Dijon"
     ],
-    "extrait": "Si vous pensez à vendre, commencez par une estimation basée sur les vraies transactions, surtout pas ce que vous voulez entendre.",
     "largeur": 640,
-    "hauteur": 1136
+    "hauteur": 1136,
+    "transcription": "Un propriétaire a refusé une offre à 280 000 € et six mois plus tard, son bien s’est vendu 241 000 €. Ce que l’agent ne lui avait jamais dit. Comment est-ce possible ? Son agent lui avait dit que son bien valait 290 000 €, peut-être 295 000 €. Alors quand l’offre à 280 000 € est arrivée, il a dit non. Il attendait mieux. Voilà ce que personne lui avait expliqué. Les trois premières semaines, un bien attire les acheteurs les plus sérieux. Ce sont eux qui ont de l’argent, qui ont déjà visité, qui sont prêts à signer. Si le prix est trop élevé, ils passent et ils ne reviennent jamais. Après un an sur le marché, les acheteurs voient que le bien ne part pas. Ils se demandent pourquoi. Ils négocient plus fort. Et pour vendre quand même, on baisse le prix, souvent en dessous de la première offre qu’on avait refusée. Le problème, ce n’était pas l’offre à 280 000 €. Le problème était l’estimation à 290 000 €. Si vous pensez à vendre, commencez par une estimation basée sur les vraies transactions. Surtout pas ce que vous voulez entendre. Commentez « estimation » et je vous réponds.",
+    "piste": "/assets/maison/offre-refusee-prix-vente.vtt"
   },
   "v32": {
     "slug": "choisir-premiere-photo-annonce",
@@ -588,9 +613,10 @@
       "/estimer/",
       "Demander une estimation"
     ],
-    "extrait": "Si la première photo est sombre, mal cadrée, prise avec un téléphone dans une pièce en désordre, son cerveau dit « ce bien ne vaut pas mon temps ». Il passe et il ne revient jamais. Si la première photo est bien cadrée, lumineuse, avec des bons angles, et là son cerveau dit « ce bien mérite une visite ». Il clique, il l’appelle et là, il visite.",
     "largeur": 640,
-    "hauteur": 1136
+    "hauteur": 1136,
+    "transcription": "Ces deux photos, c’est le même appartement. La différence de prix entre les deux au moment de la vente, parfois 15 000 €. Ce n’est pas une question d’esthétique, c’est une question de psychologie de l’acheteur. Voilà ce qui se passe dans la tête de quelqu’un qui cherche un bien en ligne. Un acheteur, en moyenne, passe deux secondes avant de cliquer ou passer. Si la première photo est sombre, mal cadrée, prise avec un téléphone dans une pièce en désordre, son cerveau dit « Ce bien ne vaut pas mon temps. » Il passe et il ne revient jamais. Si la première photo est bien cadrée, lumineuse, avec des bons angles, et là son cerveau dit « Ce bien mérite une visite. » Il clique, il l’appelle et là, il visite. Plus de visiteurs, plus d’offres. Plus d’offres, c’est des négociations en votre faveur. Et souvent un prix final plus élevé. La photo ne coûte pas de l’argent. Elle en fait gagner. Si vous avez un bien à vendre, commentez « photo » et je vous montre des exemples concrets de ce que ça change.",
+    "piste": "/assets/maison/photo-annonce-immobiliere.vtt"
   },
   "v36": {
     "slug": "questions-avant-de-visiter",
@@ -617,9 +643,10 @@
       "/prix-immobilier-dijon/",
       "Consulter les ventes à Dijon"
     ],
-    "extrait": "Avant de visiter, vérifie DVF sur Google…",
     "largeur": 640,
-    "hauteur": 1136
+    "hauteur": 1136,
+    "transcription": "Avant d’acheter un bien immobilier en France, il y a trois choses que ton agent immobilier te dira probablement jamais. Pas parce qu’il est malhonnête, parce que personne lui a jamais posé la question. Je suis agent immobilier et je pense que les acheteurs méritent de savoir ça. Donc, voilà les trois vérités. Vérité numéro un. Le prix affiché n’est jamais le prix réel du marché. Il existe une base de données gouvernementale gratuite qui te montre le prix exact de chaque vente dans la rue qui t’intéresse. Avant de visiter, vérifie DVF sur Google. Ça prend 30 secondes. Vérité numéro deux. Les frais de notaire ne sont jamais fixes. Sur un bien ancien, ils représentent environ 7 à 8 % du prix, et sur un bien neuf, 2 à 3 %. Si ton agent t’a jamais dit ça, tu as peut-être payé plus que le nécessaire. Vérité numéro trois. Les trois premières semaines sont les plus importantes pour un bien sur le marché. C’est là que les acheteurs les plus sérieux passent. Si le bien est mal présenté ou surestimé dès le départ, ces acheteurs ne reviendront jamais. Ces trois informations ne coûtent rien à connaître, mais elles peuvent te faire économiser des dizaines de milliers d’euros ou t’éviter de payer un bien bien au-dessus de sa valeur réelle. Sauvegarde cette vidéo avant ta prochaine visite. Et si t’as une question sur un bien précis, commente « question » et je te réponds.",
+    "piste": "/assets/maison/verifications-avant-visite.vtt"
   },
   "beaune-en": {
     "slug": "beaune-hotel-particulier-anglais",
@@ -649,6 +676,7 @@
         "Le parquet sous les poutres"
       ]
     ],
-    "extrait": "What does 2.5 million euros buy you in Burgundy, France? Behind this door in the heart of Beaune, you might be surprised. So come inside and let me show you. Think you have seen it all? No, let’s go upstairs. Same building, a completely different style. Let me show you and then you can tell me. Which floor would you choose? Your own place in Burgundy. Can you just picture it?"
+    "transcription": "What does two and a half million euros buy you in Burgundy, France? Behind this door, in the heart of Beaune, you might be surprised. So come inside and let me show you. Think you have seen it all? No, let’s go upstairs. Same building, a completely different style. Let me show you and then you can tell me. Which floor would you choose? Your own place in Burgundy. Can you just picture it? Comment “visit” and I will send you all property details in a private message.",
+    "piste": "/assets/maison/hotel-particulier-beaune-anglais.vtt"
   }
 }

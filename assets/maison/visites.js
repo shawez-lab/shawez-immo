@@ -51,9 +51,9 @@
     const volume = creer(barre,'sa-son','',muet);
     if (fiche) volume.id = 'bf-vs';
     if (v.hasAttribute('data-sans-son')) volume.hidden = true;
-    const cc = v.querySelector('track[kind="captions"][srclang="fr"]');
+    const cc = v.querySelector('track[kind="captions"][srclang]');
     if (cc && v.id === 'visite-film' && cc.track) {
-      const bouton = creer(barre,'sa-sous-titres',mot('Sous-titres français','French captions'),'CC');
+      const bouton = creer(barre,'sa-sous-titres',cc.srclang === 'en' ? mot('Sous-titres anglais','English captions') : mot('Sous-titres français','French captions'),'CC');
       const rafraichir = () => {
         const affiche = cc.track.mode === 'showing';
         bouton.setAttribute('aria-pressed',String(affiche));

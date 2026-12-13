@@ -74,6 +74,65 @@ def extraits(s,chemin):
         s = re.sub(motif,lambda m:m[1]+html.escape(redaction)+m[3] if " ".join(html.unescape(m[2]).split())==" ".join(original.split()) else m[0],s)
     return s
 
+
+def questions_visibles(s, chemin):
+    """Les questions de l’accueil et du profil suivent le texte des panneaux."""
+    if chemin not in ('index.html', 'shawez-ali-agent-immobilier-dijon/index.html'):
+        return s
+    corps = s.partition('<main')[2].partition('</main>')[0]
+    paires = re.findall(r'<details(?: open)?><summary>([^<]+\?)</summary><p>(.*?)</p></details>',corps,re.S)
+    questions = [{'@type':'Question','name':simple(q),
+                  'acceptedAnswer':{'@type':'Answer','text':simple(rep)}} for q,rep in paires]
+    url = entites.SITE + '/' + chemin[:-10]
+    def maj(m):
+        doc = json.loads(m[2])
+        graphe = doc.get('@graph', []) if isinstance(doc,dict) else []
+        if not any(n.get('@id')==url+'#page' for n in graphe):
+            return m[0]
+        faq = url+'#questions'
+        graphe[:] = [n for n in graphe if n.get('@id') != faq]
+        if questions and not any(n.get('@type')=='FAQPage' for n in graphe):
+            graphe.append({'@type':'FAQPage','@id':faq,'url':url,'mainEntity':questions})
+        return m[1]+json.dumps(doc,ensure_ascii=False).replace('</','<\\/')+m[3]
+    return _SCRIPT.sub(maj,s)
+
+def presentation(s, chemin):
+    if chemin == 'shawez-ali-agent-immobilier-dijon/index.html' and 'id="pt-profils"' not in s:
+        bloc = ('<nav id="pt-profils" aria-label="Profils de Shawez et de l’agence" class="shell" '
+                'style="padding-block:26px;line-height:1.55">'
+                '<h2 style="font-size:clamp(1.7rem,4vw,2.4rem)">Retrouver Shawez Ali</h2>'
+                '<p style="margin-top:12px">Shawez Ali exerce comme agent commercial auprès de GRAVELIN IMMO, '
+                'à Dijon. La carte professionnelle est celle de l’agence. '
+                '<a class="link" href="/mentions-legales/">Consulter les mentions légales et les garanties</a></p>')
+        for label,liens in [('Shawez Ali', [('Instagram','https://www.instagram.com/shawez_immo'),
+                ('LinkedIn','https://www.linkedin.com/in/shawez-ali'),('TikTok','https://www.tiktok.com/@shawez_immo')]),
+                ('GRAVELIN IMMO', [('YouTube',entites.RESEAUX_AGENCE[0]), ('Facebook',entites.RESEAUX_AGENCE[3])])]:
+            bloc += '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin-top:12px"><strong>'+label+'</strong>'
+            bloc += ''.join('<a class="link" style="line-height:44px" href="'+u+'">'+k+'</a>' for k,u in liens)+'</div>'
+        s=s.replace('<!-- maillage -->',bloc+'</nav><!-- maillage -->',1)
+    if chemin=='contact/index.html':
+        s=s.replace('<img src="/assets/biens/shawez-ali-96.webp" alt="" width="64" height="64" ',
+                    '<img src="/assets/shawez-ali-agent-immobilier-dijon.webp" '
+                    'srcset="/assets/shawez-ali-portrait-sourire-720.webp 720w, /assets/shawez-ali-agent-immobilier-dijon.webp 1280w" '
+                    'sizes="76px" alt="" width="76" height="76" ')
+    s=s.replace('<img class="logo-partenaire" src=', '<img class="logo-partenaire" loading="eager" src=')
+    if 'class="byline"' in s:
+        # Un portrait de signature seulement si l’article n’a pas déjà de portrait.
+        contenu=s.partition('<main')[2].partition('</main>')[0]
+        imgs=re.findall(r'<img\b[^>]+>',contenu)
+        if not any('shawez' in img.lower() and '/partages/' not in img for img in imgs):
+            s=s.replace('<div class="byline"><span>', '<div class="byline"><span>'
+                        '<img src="/assets/biens/shawez-ali-96.webp" alt="" width="36" height="36" '
+                        'style="display:inline-block;vertical-align:middle;border-radius:50%;margin-right:8px" '
+                        'loading="lazy" decoding="async">',1)
+    if chemin in ('conseils-vendeurs/index.html','en/guides/index.html','nl/gidsen/index.html'):
+        s=s.replace('.posts{grid-template-columns:1fr;}', '.posts{grid-template-columns:minmax(0,1fr);}.post{min-width:0;overflow-wrap:anywhere;}')
+        def premier(m):
+            tag=re.sub(r' (?:loading|fetchpriority)="[^"]+"','',m[2])
+            return m[1]+tag.replace('<img ','<img fetchpriority="high" ',1)
+        s=re.sub(r'(<div class="post-img">)(<img [^>]+>)',premier,s,count=1)
+    return questions_visibles(s, chemin)
+
 def traiter(s, chemin):
     if chemin.startswith(('admin/','mon-espace/','outils/','trial/','assets/','de-claude/','merci/')):
         return s
@@ -111,6 +170,7 @@ def traiter(s, chemin):
                 '<a class="link" style="line-height:44px" href="/viager-dijon/">Viager</a>'
                 '<a class="link" style="line-height:44px" href="/vente-divorce-dijon/">Vente et divorce</a></nav>')
         s=s.replace('</main>',bloc+'</main>',1)
+    s=presentation(s,chemin)
     s=extraits(s,chemin)
     s=titres(s,chemin)
     s=aligner(s,chemin)
