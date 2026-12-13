@@ -41,7 +41,14 @@
       "photo": "s1328",
       "titre": "Les Suites Indivio : conciergerie à Dijon et Beaune",
       "rubrique": "Location saisonnière",
-      "edition": "7f5ae3b99c7626"
+      "edition": "7f5ae3b99c7626",
+      "tete": {
+        "src": "/assets/conseils/les-suites-indivio-rolf-virginie.webp",
+        "carte": "/assets/conseils/les-suites-indivio-rolf-virginie-fondateurs-480.webp",
+        "alt": "Rolf et Virginie, fondateurs de la conciergerie Les Suites Indivio à Dijon",
+        "width": 1440,
+        "height": 1013
+      }
     },
     "piscine-dijon-declaration-prealable": {
       "photo": "s8866",

@@ -21,6 +21,12 @@ def ponctuer(texte):
     return re.sub(r' (?=[:!?;])','\u00a0',texte)
 
 def portrait(fiche, carte=False):
+    # Article sur un partenaire : sa photo passe en premier (règle de Shawez, 13/12/2026).
+    tete = fiche.get('tete')
+    if tete:
+        if carte:
+            return f'<img src="{tete["carte"]}" alt="" width="480" height="600" loading="lazy" decoding="async">'
+        return f'<img src="{tete["src"]}" alt="{ESC(tete["alt"])}" width="{tete["width"]}" height="{tete["height"]}" fetchpriority="high" decoding="async">'
     ref = fiche['photo']
     alt = '' if carte else ESC(DONNEES['portraits'][ref])
     source = '/assets/journal/portraits/' + ref
@@ -63,7 +69,7 @@ def partage(slug, fiche):
         </section><!-- /partage-article -->'''
 
 def article(s,slug,fiche):
-    photo = SITE + '/assets/journal/portraits/' + fiche['photo'] + '.webp'
+    photo = SITE + (fiche['tete']['src'] if fiche.get('tete') else '/assets/journal/portraits/' + fiche['photo'] + '.webp')
     apercu = SITE + '/assets/journal/editions/' + fiche['edition'] + '-lien.jpg'
     s = re.sub(r'(<meta (?:property|name)="(?:og:title|twitter:title)" content=")[^"]*(")',lambda m:m[1]+ESC(fiche['titre'])+m[2],s)
     s = re.sub(r'<img\b[^>]*fetchpriority="high"[^>]*>',lambda m:portrait(fiche),s,count=1)
