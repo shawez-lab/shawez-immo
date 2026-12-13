@@ -1,0 +1,33 @@
+"""Présentations relues par référence. En cas de changement, le générateur
+revient au descriptif usuel. Ne jamais actualiser les empreintes en bloc
+sans relire le fond de chaque annonce concernée."""
+from hashlib import sha256
+from html import escape
+import json
+from pathlib import Path
+import re
+
+_CATALOGUE = json.loads(Path(__file__).with_name('lectures-biens.json').read_text(encoding='utf-8'))
+
+def empreinte(annonce):
+    # Le passage quotidien ne change pas le fond d'une fiche.
+    etat = {k:v for k,v in annonce.items() if k != 'last_seen'}
+    return sha256(json.dumps(etat, sort_keys=True, ensure_ascii=False,
+                             separators=(',',':')).encode('utf-8')).hexdigest()
+
+def introduction(annonce):
+    ref = str(annonce.get('ref', ''))
+    article = _CATALOGUE.get(ref)
+    if not article or annonce.get('status') not in ('en vente', 'sous offre', 'sous compromis'):
+        return ''
+    if empreinte(annonce) != article['sha256']:
+        return ''
+    def texte(s):
+        return re.sub(r'(?<=\d) (?=m²|€|%)', '\u00a0', escape(s))
+    contenu = ''.join('<p>'+texte(p)+'</p>' for p in article['paragraphes'])
+    if article.get('lien'):
+        chemin, label = article['lien']
+        if re.fullmatch(r'/(?:estimation-immobiliere-dijon/[a-z0-9-]+|prix-immobilier-[a-z-]+|acheter-un-chateau-en-bourgogne)/', chemin):
+            contenu += '<p><a class="link" href="'+chemin+'">'+texte(label)+'</a></p>'
+    return ('<section class="bf-sec" aria-labelledby="h-lecture-bien">'
+            '<h2 id="h-lecture-bien">'+texte(article['titre'])+'</h2>'+contenu+'</section>')

@@ -134,6 +134,18 @@ def page(modele,slug,ref,player,v,edition=None,actifs=None,fiche=''):
                 # Une ellipse signale la réplique initiale ou finale couverte par la musique.
                 video.pop('transcript',None)
             legende+=f'<details class="sa-verbatim"><summary>{titre_texte}</summary><p lang="{langue}">'+escape(edition['transcription'])+'</p></details>'
+        if edition.get('muet'):
+            note=('Version muette. Les sous-titres reprennent les paroles du film original.' if ref=='loft-483'
+                  else 'Film muet. Les sous-titres reprennent les textes à l’écran.')
+            legende='<p class="sa-muet">'+note+' Le prix et la disponibilité sont à vérifier sur la fiche du bien.</p>'+legende
+            player=player.replace('<video controls ', '<video data-sans-son ',1).replace('<track kind="captions"', '<track default kind="captions"',1)
+            code=edition.get('reel','')
+            if not re.fullmatch(r'[A-Za-z0-9_-]{11}',code):
+                raise ValueError('Référence de publication non valide')
+            retour_reel=(f'<a class="sa-instagram" target="_blank" rel="noopener noreferrer" aria-label="Voir le montage original sur Instagram" href="https://www.instagram.com/reel/{code}/">'
+                         '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="20" height="20">'
+                         '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.5" cy="6.5" r=".65"/></svg></a>')
+            player=player.replace('</video>','</video>'+retour_reel,1)
         if ref=='v21':
             legende+='<p class="sa-muet">Bande musicale sans commentaire de visite.</p>'
     elif audio['type']=='parole':
@@ -197,6 +209,19 @@ def construire():
         sortie=ROOT/'videos'/slug/'index.html'
         sauver(sortie,page(modele,slug,ref,extract[0],video,fiche=texte))
         action=bloc(f'<a class="sa-reperes" href="{cible}">Le film et ses repères <span aria-hidden="true">↗</span></a>')
+        variantes={'483':('loft-483','Le loft','36 s'), '525':('maison-525','Les rangements','18 s')}
+        if ref in variantes:
+            cle,libelle,temps=variantes[ref]
+            autre=COLLECTION[cle]
+            if autre['lien'][0]!='/biens/'+slug+'/':
+                raise ValueError('Incohérence entre le montage et sa galerie')
+            # Le deuxième film a sa propre page. Il ne consomme aucun octet vidéo
+            # avant que le visiteur le choisisse dans la galerie de l’annonce.
+            version=bloc(f'<a href="/videos/{autre["slug"]}/" aria-label="{escape(autre["titre"])} · {temps}" '
+                         'style="position:absolute;top:8px;left:8px;z-index:3;display:grid;place-items:center;'
+                         'min-height:44px;padding:0 .7rem;border-radius:22px;background:#1a0d13e8;color:#fff;'
+                         f'font:600 .78rem/1.2 var(--sans);text-decoration:none">Autre visite · {temps} ↗</a>')
+            texte=texte.replace(extract[0],extract[0].replace('</video>','</video>'+version,1),1)
         if ref=='527':
             # Deux montages du même bien. Charger le second seulement sur demande.
             version=bloc('<a lang="en" href="/videos/beaune-hotel-particulier-anglais/" '

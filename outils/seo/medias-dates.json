@@ -298,5 +298,15 @@
     "date": "2026-09-23T13:47:38+02:00",
     "secondes": 46.511,
     "revision": "5b60d75"
+  },
+  "/assets/videos/loft-dijon-42-m2-baignoire-cheminee.mp4": {
+    "date": "2026-12-13T12:51:24+01:00",
+    "secondes": 36.0,
+    "revision": "01561e9"
+  },
+  "/assets/videos/maison-neuilly-crimolois-dressing-cuisine.mp4": {
+    "date": "2026-12-13T12:51:24+01:00",
+    "secondes": 18.0,
+    "revision": "01561e9"
   }
 }

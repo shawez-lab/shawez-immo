@@ -678,5 +678,81 @@
     ],
     "transcription": "What does two and a half million euros buy you in Burgundy, France? Behind this door, in the heart of Beaune, you might be surprised. So come inside and let me show you. Think you have seen it all? No, let’s go upstairs. Same building, a completely different style. Let me show you and then you can tell me. Which floor would you choose? Your own place in Burgundy. Can you just picture it? Comment “visit” and I will send you all property details in a private message.",
     "piste": "/assets/maison/hotel-particulier-beaune-anglais.vtt"
+  },
+  "loft-483": {
+    "slug": "loft-dijon-baignoire-cheminee",
+    "titre": "Loft à Dijon, baignoire à jets et cheminée",
+    "description": "Dans ce loft de 42 m² à Dijon, la baignoire à jets occupe une estrade près de la fenêtre. La visite passe aussi par la cuisine et la salle d’eau.",
+    "reperes": [
+      [
+        7,
+        "La cuisine et le comptoir"
+      ],
+      [
+        11,
+        "Le coin nuit près de la fenêtre"
+      ],
+      [
+        14,
+        "La baignoire à jets sur son estrade"
+      ],
+      [
+        28,
+        "La cheminée d’ambiance"
+      ],
+      [
+        31,
+        "La salle d’eau"
+      ]
+    ],
+    "lien": [
+      "/biens/483-loft-dijon/",
+      "Voir la fiche du loft à Dijon"
+    ],
+    "largeur": 1080,
+    "hauteur": 1920,
+    "categorie": "Visites",
+    "fichier": "/assets/videos/loft-dijon-42-m2-baignoire-cheminee.mp4",
+    "image": "/assets/videos/loft-dijon-42-m2-baignoire-cheminee-poster.jpg",
+    "transcription": "Tu crois que c’est une suite d’hôtel ? Non. C’est un 42 m² à Dijon. Et attends voir ce qu’il te cache. Et le plus fou, c’est que le jacuzzi n’est même pas l’élément le plus intéressant. 178 500 euros. Alors, tu achètes pour y vivre ou pour le faire travailler ?",
+    "piste": "/assets/maison/loft-dijon-42-m2-baignoire-cheminee.vtt",
+    "reel": "DcdccrltTNR",
+    "muet": true
+  },
+  "maison-525": {
+    "slug": "neuilly-crimolois-dressing-cuisine",
+    "titre": "Dressing et cuisine cachés à Neuilly-Crimolois",
+    "description": "Dans cette maison de neuf pièces à Neuilly-Crimolois, un dressing se glisse sous la pente du toit. Une paroi coulissante blanche dissimule la cuisine.",
+    "reperes": [
+      [
+        2,
+        "La porte du dressing"
+      ],
+      [
+        4,
+        "Les rangements sous la pente du toit"
+      ],
+      [
+        10,
+        "La paroi coulissante"
+      ],
+      [
+        14,
+        "La cuisine et son plan de travail noir"
+      ]
+    ],
+    "lien": [
+      "/biens/525-maison-neuilly-crimolois/",
+      "Voir la maison de neuf pièces à Neuilly-Crimolois"
+    ],
+    "largeur": 1080,
+    "hauteur": 1920,
+    "categorie": "Visites",
+    "fichier": "/assets/videos/maison-neuilly-crimolois-dressing-cuisine.mp4",
+    "image": "/assets/videos/maison-neuilly-crimolois-dressing-cuisine-poster.jpg",
+    "transcription": "Je cherchais un cintre. J’ai trouvé le magasin. Je cherchais une casserole. J’ai trouvé la cuisine.",
+    "piste": "/assets/maison/maison-neuilly-crimolois-dressing-cuisine.vtt",
+    "reel": "De_2l5lNFiG",
+    "muet": true
   }
 }

@@ -1032,6 +1032,10 @@ def fiche(a, ph, medias, base, voisins, taux):
     if st and not actif:
         secs.append('<section class="bf-sec"><p class="bf-note" style="font-size:1rem;color:var(--ink)"><b>%s.</b> Ce bien n\'est plus proposé à la vente. '
                     'Les biens disponibles : <a class="link" href="/biens-a-vendre-dijon/">tous les biens à vendre</a>.</p></section>' % E(st))
+    from lectures_biens import introduction
+    lecture = introduction(a) if actif and ref not in _DOUBLONS else ""
+    if lecture:
+        secs.append(lecture)
     if desc_paras or at:
         secs.append('<section class="bf-sec" aria-labelledby="h-bien"><h2 id="h-bien">Le bien</h2>%s%s</section>'
                     % (('<ul class="bf-atouts">%s</ul>' % ''.join('<li>%s</li>' % E(x) for x in at)) if at else '',

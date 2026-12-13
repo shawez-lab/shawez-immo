@@ -309,6 +309,17 @@
     </video:video>
   </url>
   <url>
+    <loc>https://shawez-immo.com/videos/loft-dijon-baignoire-cheminee/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://shawez-immo.com/assets/videos/loft-dijon-42-m2-baignoire-cheminee-poster.jpg</video:thumbnail_loc>
+      <video:title>Loft à Dijon, baignoire à jets et cheminée</video:title>
+      <video:description>Dans ce loft de 42 m² à Dijon, la baignoire à jets occupe une estrade près de la fenêtre. La visite passe aussi par la cuisine et la salle d’eau.</video:description>
+      <video:content_loc>https://shawez-immo.com/assets/videos/loft-dijon-42-m2-baignoire-cheminee.mp4</video:content_loc>
+      <video:duration>36</video:duration>
+      <video:publication_date>2026-12-13T12:51:24+01:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://shawez-immo.com/videos/longere-en-pierre/</loc>
     <video:video>
       <video:thumbnail_loc>https://shawez-immo.com/longere-pierre-cour-poster.webp?v=5</video:thumbnail_loc>
@@ -350,6 +361,17 @@
       <video:content_loc>https://shawez-immo.com/maison-poutres-billard.mp4</video:content_loc>
       <video:duration>46</video:duration>
       <video:publication_date>2026-09-23T13:47:38+02:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://shawez-immo.com/videos/neuilly-crimolois-dressing-cuisine/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://shawez-immo.com/assets/videos/maison-neuilly-crimolois-dressing-cuisine-poster.jpg</video:thumbnail_loc>
+      <video:title>Dressing et cuisine cachés à Neuilly-Crimolois</video:title>
+      <video:description>Dans cette maison de neuf pièces à Neuilly-Crimolois, un dressing se glisse sous la pente du toit. Une paroi coulissante blanche dissimule la cuisine.</video:description>
+      <video:content_loc>https://shawez-immo.com/assets/videos/maison-neuilly-crimolois-dressing-cuisine.mp4</video:content_loc>
+      <video:duration>18</video:duration>
+      <video:publication_date>2026-12-13T12:51:24+01:00</video:publication_date>
     </video:video>
   </url>
   <url>
