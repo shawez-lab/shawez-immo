@@ -214,6 +214,16 @@
         "chiffres": "environ 1,8 million d'euros encaissés par an en caisse, tabac, jeux et presse compris ; la plus grande partie est reversée à l'État et aux fournisseurs, le commerce garde une commission. Chiffre d'affaires comptable du dernier exercice : environ 208 000 €, surtout des commissions.",
         "documents": "bilans, relevés des Douanes et de la FDJ envoyés après signature de l'engagement de confidentialité et envoi d'une pièce d'identité"
       }
+    },
+    "corcelles": {
+      "manuel": {
+        "ref": "corcelles",
+        "type": "Grande maison avec piscine",
+        "commune": "Corcelles-les-Monts, près de Dijon",
+        "prix": "990 000 €",
+        "surface": "480 m²",
+        "details": "8 chambres, près de 30 couchages, une piscine invisible depuis la rue, 3 studios avec chacun sa cuisine et sa salle de bains, pierre, poutres, cheminée et une pièce voûtée aménagée en salon"
+      }
     }
   },
   "commentaires_manychat": [
