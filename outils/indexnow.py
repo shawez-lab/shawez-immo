@@ -13,6 +13,7 @@ pointe ailleurs. Une page supprimée est envoyée aussi (le moteur constate alor
     python3 outils/indexnow.py --sitemap                        # toutes les URL du sitemap (envoi manuel)
     ... --essai                                                 # affiche la liste, n'envoie rien
 """
+from pathlib import Path
 import argparse, json, os, re, subprocess, sys, urllib.error, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -29,10 +30,10 @@ def git(*a):
 
 
 def cle():
-    k = open(os.path.join(ROOT, 'outils', 'indexnow-key.txt'), encoding='utf-8').read().strip()
+    k = (Path(ROOT) / 'outils' / 'indexnow-key.txt').read_text(encoding='utf-8').strip()
     assert re.fullmatch(r'[A-Za-z0-9-]{8,128}', k), 'clé IndexNow invalide'
     f = os.path.join(ROOT, k + '.txt')
-    assert os.path.isfile(f) and open(f, encoding='utf-8').read().strip() == k, 'fichier %s.txt absent de la racine ou différent' % k
+    assert os.path.isfile(f) and Path(f).read_text(encoding='utf-8').strip() == k, 'fichier %s.txt absent de la racine ou différent' % k
     return k
 
 
@@ -43,7 +44,7 @@ def url_de(f):
     chemin = '/' + f[:-len('index.html')]
     p = os.path.join(ROOT, f)
     if os.path.isfile(p):  # page présente : on vérifie qu'elle est indexable
-        s = open(p, encoding='utf-8', errors='replace').read()
+        s = Path(p).read_text(encoding='utf-8', errors='replace')
         rob = re.search(r'<meta\s+name="robots"\s+content="([^"]*)"', s, re.I)
         if rob and 'noindex' in rob.group(1).lower():
             return None
@@ -67,7 +68,7 @@ def fichiers_changes(avant, apres):
 
 
 def urls_sitemap():
-    xml = open(os.path.join(ROOT, 'sitemap.xml'), encoding='utf-8').read()
+    xml = (Path(ROOT) / 'sitemap.xml').read_text(encoding='utf-8')
     out = []
     for u in re.findall(r'<loc>\s*(https://shawez-immo\.com/[^<\s]*)\s*</loc>', xml):
         chemin = u[len(SITE) + 1:]

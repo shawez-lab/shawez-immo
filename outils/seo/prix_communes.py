@@ -130,11 +130,14 @@ def mediane_unite(n, effectif, *, terrain=False):
 
 
 def charge():
-    idx = json.load(open(os.path.join(ROOT, 'donnees-dvf', 'index.json'), encoding='utf-8'))
+    with open(os.path.join(ROOT, 'donnees-dvf', 'index.json'), encoding='utf-8') as fichier:
+        idx = json.load(fichier)
     ventes = []
     for nom in idx['tuiles']:
-        t = json.load(open(os.path.join(ROOT, 'donnees-dvf', 't', nom + '.json')))
-        d = open(os.path.join(ROOT, 'donnees-dvf', 'd', nom + '.txt'), encoding='utf-8').read().split('\n')
+        with open(os.path.join(ROOT, 'donnees-dvf', 't', nom + '.json'), encoding='utf-8') as fichier:
+            t = json.load(fichier)
+        with open(os.path.join(ROOT, 'donnees-dvf', 'd', nom + '.txt'), encoding='utf-8') as fichier:
+            d = fichier.read().split('\n')
         assert len(t) == len(d), nom
         for v, l in zip(t, d):
             x = json.loads(l)
