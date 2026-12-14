@@ -17272,7 +17272,25 @@
    "publication_instagram": "2026-12-15T11:00",
    "debut": 19,
    "fin": 25,
-   "note": "Source : t4-deux-balcons originale. Première scène : Shawez ouvre la porte-fenêtre « Et les balcons ? » (19 s) puis la vue côté verdure (21-23 s), puis toute la visite. Musique Motivation Funk (bbox), 214 s. Prix non affiché à l'écran, 119 000 € en légende = prix du jour. Monteur 14/12 09h05 (relance du Chef d'orchestre : 15/12 n'avait qu'un Reel d'essai non brouillon). Seule variable testée de neuf : la forme meilleur (le plan le plus fort en ouverture, puis toute la visite) contre la meilleure version récente du Juge, t4-deux-balcons originale (1 073 vues, 8,5 s regardées). Public : acheteurs non abonnés. Critère à revoir : sortie avant 3 s et vues à 24 h contre la médiane Instagram (5,5) et contre l'originale. Media vérifié par la reprise Metricool (static.metricool.com), le proxy bloque curl vers pages.dev. Bien déjà sorti dans les 48 h : aucun autre bien hors 48 h disponible, choix de consigne_monteur."
+   "note": "Source : t4-deux-balcons originale. Première scène : Shawez ouvre la porte-fenêtre « Et les balcons ? » (19 s) puis la vue côté verdure (21-23 s), puis toute la visite. Musique Motivation Funk (bbox), 214 s. Prix non affiché à l'écran, 119 000 € en légende = prix du jour. Monteur 14/12 09h05 (relance du Chef d'orchestre : 15/12 n'avait qu'un Reel d'essai non brouillon). Seule variable testée de neuf : la forme meilleur (le plan le plus fort en ouverture, puis toute la visite) contre la meilleure version récente du Juge, t4-deux-balcons originale (1 073 vues, 8,5 s regardées). Public : acheteurs non abonnés. Critère à revoir : sortie avant 3 s et vues à 24 h contre la médiane Instagram (5,5) et contre l'originale. Media vérifié par la reprise Metricool (static.metricool.com), le proxy bloque curl vers pages.dev. Bien déjà sorti dans les 48 h : aucun autre bien hors 48 h disponible, choix de consigne_monteur.",
+   "diffusions": {
+    "tiktok": {
+     "uuid": "tiktokstudio-programme-14/12-18h35-son-Stop-The-Wedding-Ashe",
+     "url": "",
+     "date": "2026-12-14",
+     "heure": "18:35",
+     "via": "chrome",
+     "musique": "Stop The Wedding! - Ashe"
+    },
+    "youtube": {
+     "uuid": "https://youtube.com/shorts/loXF-EcEMUo",
+     "url": "",
+     "date": "2026-12-14",
+     "heure": "18:30",
+     "via": "chrome",
+     "musique": "Sunny Day (bibliothèque audio YouTube)"
+    }
+   }
   },
   {
    "id": "TR-1412-montchapet-course-meilleur",
@@ -17292,7 +17310,25 @@
    "publication_instagram": "2026-12-15T17:00",
    "debut": 3,
    "fin": 8,
-   "note": "Source : montchapet-course originale. Première scène : Shawez dans le grand séjour au lustre (3 s), salle à manger, puis toute la visite depuis la porte en fer forgé. Musique Catch The Spirit (Instrumental), 219 s. Prix en légende = prix du jour. Monteur 14/12 09h05 (relance du Chef d'orchestre : 15/12 n'avait qu'un Reel d'essai non brouillon). Seule variable testée de neuf : la forme meilleur (le plan le plus fort en ouverture, puis toute la visite) contre la meilleure version récente du Juge, t4-deux-balcons originale (1 073 vues, 8,5 s regardées). Public : acheteurs non abonnés. Critère à revoir : sortie avant 3 s et vues à 24 h contre la médiane Instagram (5,5) et contre l'originale. Media vérifié par la reprise Metricool (static.metricool.com), le proxy bloque curl vers pages.dev. Bien déjà sorti dans les 48 h : aucun autre bien hors 48 h disponible, choix de consigne_monteur."
+   "note": "Source : montchapet-course originale. Première scène : Shawez dans le grand séjour au lustre (3 s), salle à manger, puis toute la visite depuis la porte en fer forgé. Musique Catch The Spirit (Instrumental), 219 s. Prix en légende = prix du jour. Monteur 14/12 09h05 (relance du Chef d'orchestre : 15/12 n'avait qu'un Reel d'essai non brouillon). Seule variable testée de neuf : la forme meilleur (le plan le plus fort en ouverture, puis toute la visite) contre la meilleure version récente du Juge, t4-deux-balcons originale (1 073 vues, 8,5 s regardées). Public : acheteurs non abonnés. Critère à revoir : sortie avant 3 s et vues à 24 h contre la médiane Instagram (5,5) et contre l'originale. Media vérifié par la reprise Metricool (static.metricool.com), le proxy bloque curl vers pages.dev. Bien déjà sorti dans les 48 h : aucun autre bien hors 48 h disponible, choix de consigne_monteur.",
+   "diffusions": {
+    "tiktok": {
+     "uuid": "tiktokstudio-programme-14/12-19h40-son-Flower-In-A-Hurricane",
+     "url": "",
+     "date": "2026-12-14",
+     "heure": "19:40",
+     "via": "chrome",
+     "musique": "Flower In A Hurricane - Justice, Tame Impala, SZA"
+    },
+    "youtube": {
+     "uuid": "https://youtube.com/shorts/Ttqf1kTQLtY",
+     "url": "",
+     "date": "2026-12-14",
+     "heure": "19:45",
+     "via": "chrome",
+     "musique": "Les-ly (bibliothèque audio YouTube)"
+    }
+   }
   },
   {
    "id": "TR-1412-beaune-course-meilleur",
