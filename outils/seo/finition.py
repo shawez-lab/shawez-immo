@@ -98,12 +98,12 @@ def questions_visibles(s, chemin):
 
 def presentation(s, chemin):
     if chemin == 'shawez-ali-agent-immobilier-dijon/index.html':
-        references = ('GRAVELIN IMMO est titulaire de la carte professionnelle CPI 2102 2016 000 014 831.</p>'
+        references = ('GRAVELIN IMMO détient la carte professionnelle de transaction CPI 2102 2016 000 014 831, valable jusqu’au 6 décembre 2029. Le registre de la CCI indique Groupama comme assureur de l’agence.</p>'
                       '<p style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:8px">'
                       '<a class="link" style="display:inline-flex;align-items:center;min-height:44px" '
                       'href="/mentions-legales/">Statut de Shawez Ali</a>'
                       '<a class="link" style="display:inline-flex;align-items:center;min-height:44px" '
-                      'href="https://www.gravelin-immo.com/mentions-legales">Garantie financière de l’agence</a>')
+                      'href="https://www.gravelin-immo.com/mentions-legales">Mentions de l’agence</a><a class="link" style="display:inline-flex;align-items:center;min-height:44px" href="https://www.cci.fr/ressources/formalites-en-ligne/fichier-des-professionnels-de-limmobilier/recherche-dune-carte-dagent-immobilier">Vérifier la carte auprès de la CCI</a>')
         s = s.replace('La carte professionnelle est celle de l’agence. '
                       '<a class="link" href="/mentions-legales/">Consulter les mentions légales et les garanties</a>',
                       references, 1)
