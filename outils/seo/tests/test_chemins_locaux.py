@@ -48,3 +48,26 @@ class CheminsLocaux(unittest.TestCase):
             self.assertEqual(rendu, s.replace(repli, cible))
         with patch.object(liens_secteurs, '_existe', return_value=False):
             self.assertEqual(liens_secteurs.appliquer(rendu, quartier), s)
+
+    def test_visites_et_prix_reciproques(self):
+        for route, cible, repere, ancre in (
+            ('/prix-immobilier-chenove/', '/videos/chenove-grands-crus-vue/',
+             '<h2 id="la-fourchette">Prix</h2>', 'visite-film'),
+            ('/videos/469-maison-neuilly-crimolois/', '/prix-immobilier-neuilly-crimolois/',
+             '<p data-film-direct><a href="/film.mp4">MP4</a></p>', 'ventes-et-trajets'),
+        ):
+            with self.subTest(route=route):
+                original = '<main>' + repere + '</main>'
+                def rendu(source):
+                    return liens_secteurs.appliquer(source, route + 'index.html')
+                href = cible if ancre == 'visite-film' else cible + '#' + ancre
+                with patch.object(liens_secteurs, '_existe', return_value=True) as verification:
+                    page = rendu(original)
+                    verification.assert_called_once_with(cible, ancre)
+                    self.assertIn('href="' + href + '"', page)
+                    self.assertIn(repere, page)
+                    self.assertEqual(rendu(page), page)
+                    existant = original.replace('<main>', '<main><a href="' + cible + '">Accès</a>')
+                    self.assertEqual(rendu(existant), existant)
+                with patch.object(liens_secteurs, '_existe', return_value=False):
+                    self.assertEqual(rendu(page), original)

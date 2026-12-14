@@ -153,6 +153,19 @@ def _fiche(m, route, s):
 
 def _adapter(m, route):
     m = _ENCART.sub('', m)
+    if route == '/prix-immobilier-chenove/':
+        film = '/videos/chenove-grands-crus-vue/'
+        if _existe(film, 'visite-film') and not _deja(m, film):
+            point = '<h2 id="la-fourchette">'
+            lien = _lien(film, 'Visiter en vidéo un T4 avec deux terrasses aux Grands Crus')
+            bloc = _bloc('<p>' + lien + ' à Chenôve. La visite montre aussi la vue sur les vignes.</p>')
+            m = m.replace(point, bloc + point, 1)
+    if route == '/videos/469-maison-neuilly-crimolois/':
+        guide = '/prix-immobilier-neuilly-crimolois/'
+        if _existe(guide, 'ventes-et-trajets') and not _deja(m, guide):
+            point = '<p data-film-direct>'
+            lien = _lien(guide + '#ventes-et-trajets', 'Voir les ventes de maisons de cinq pièces ou plus à Neuilly-Crimolois')
+            m = m.replace(point, _bloc('<p><u>' + lien + '</u></p>') + point, 1)
     if route in _COMMUNES:
         return _commune(m, route)
     if route in (_GUIDE_B, _GUIDE_M):
