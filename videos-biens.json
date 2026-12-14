@@ -202,6 +202,18 @@
     },
     "balcons": {
       "ref": "519"
+    },
+    "tabac": {
+      "manuel": {
+        "ref": "tabac-521",
+        "lien": "https://shawez-immo.com/biens-a-vendre-dijon/",
+        "confidentialite": "https://shawez-immo.com/assets/docs/engagement-confidentialite.pdf",
+        "type": "Fonds de commerce tabac-presse - FDJ",
+        "commune": "Dijon",
+        "prix": "181 000 € le fonds seul, ou 286 000 € avec les murs",
+        "chiffres": "environ 1,8 million d'euros encaissés par an en caisse, tabac, jeux et presse compris ; la plus grande partie est reversée à l'État et aux fournisseurs, le commerce garde une commission. Chiffre d'affaires comptable du dernier exercice : environ 208 000 €, surtout des commissions.",
+        "documents": "bilans, relevés des Douanes et de la FDJ envoyés après signature de l'engagement de confidentialité et envoi d'une pièce d'identité"
+      }
     }
   },
   "commentaires_manychat": [
