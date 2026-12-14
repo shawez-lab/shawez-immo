@@ -17253,6 +17253,66 @@
      "heure": "17:20"
     }
    }
+  },
+  {
+   "id": "TR-1412-t4-deux-balcons-meilleur",
+   "date": "2026-12-14",
+   "heure": "09:05",
+   "ref": "519",
+   "cle": "t4-deux-balcons",
+   "forme": "meilleur",
+   "source": "videotheque",
+   "mot": "BALCONS",
+   "style": "chiffre_choc",
+   "legende": "119 000 € pour 68 m² à Dijon, et le premier balcon donne sur la verdure. 3 chambres, une cave, un grenier et un deuxième",
+   "media": "https://b887bb06.shawez-immo.pages.dev/trial/2026-12-14/styles/t4-deux-balcons-meilleur.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "-6323643162669462594",
+   "publication_instagram": "2026-12-15T11:00",
+   "debut": 19,
+   "fin": 25,
+   "note": "Source : t4-deux-balcons originale. Première scène : Shawez ouvre la porte-fenêtre « Et les balcons ? » (19 s) puis la vue côté verdure (21-23 s), puis toute la visite. Musique Motivation Funk (bbox), 214 s. Prix non affiché à l'écran, 119 000 € en légende = prix du jour. Monteur 14/12 09h05 (relance du Chef d'orchestre : 15/12 n'avait qu'un Reel d'essai non brouillon). Seule variable testée de neuf : la forme meilleur (le plan le plus fort en ouverture, puis toute la visite) contre la meilleure version récente du Juge, t4-deux-balcons originale (1 073 vues, 8,5 s regardées). Public : acheteurs non abonnés. Critère à revoir : sortie avant 3 s et vues à 24 h contre la médiane Instagram (5,5) et contre l'originale. Media vérifié par la reprise Metricool (static.metricool.com), le proxy bloque curl vers pages.dev. Bien déjà sorti dans les 48 h : aucun autre bien hors 48 h disponible, choix de consigne_monteur."
+  },
+  {
+   "id": "TR-1412-montchapet-course-meilleur",
+   "date": "2026-12-14",
+   "heure": "09:05",
+   "ref": "535",
+   "cle": "montchapet-course",
+   "forme": "meilleur",
+   "source": "videotheque",
+   "mot": "MAISON",
+   "style": "chiffre_choc",
+   "legende": "450 000 € pour 174 m² à Dijon : un séjour de plus de 36 m², 4 chambres au même niveau et 541 m² de terrain.",
+   "media": "https://b887bb06.shawez-immo.pages.dev/trial/2026-12-14/styles/montchapet-course-meilleur.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "-8522797761311519747",
+   "publication_instagram": "2026-12-15T17:00",
+   "debut": 3,
+   "fin": 8,
+   "note": "Source : montchapet-course originale. Première scène : Shawez dans le grand séjour au lustre (3 s), salle à manger, puis toute la visite depuis la porte en fer forgé. Musique Catch The Spirit (Instrumental), 219 s. Prix en légende = prix du jour. Monteur 14/12 09h05 (relance du Chef d'orchestre : 15/12 n'avait qu'un Reel d'essai non brouillon). Seule variable testée de neuf : la forme meilleur (le plan le plus fort en ouverture, puis toute la visite) contre la meilleure version récente du Juge, t4-deux-balcons originale (1 073 vues, 8,5 s regardées). Public : acheteurs non abonnés. Critère à revoir : sortie avant 3 s et vues à 24 h contre la médiane Instagram (5,5) et contre l'originale. Media vérifié par la reprise Metricool (static.metricool.com), le proxy bloque curl vers pages.dev. Bien déjà sorti dans les 48 h : aucun autre bien hors 48 h disponible, choix de consigne_monteur."
+  },
+  {
+   "id": "TR-1412-beaune-course-meilleur",
+   "date": "2026-12-14",
+   "heure": "09:05",
+   "ref": "527",
+   "cle": "beaune-course",
+   "forme": "meilleur",
+   "source": "videotheque",
+   "mot": "BEAUNE",
+   "style": "chiffre_choc",
+   "legende": "2 500 000 € : une terrasse sur la cour d'un hôtel particulier du XVIIe, au cœur historique de Beaune. Trois appartements",
+   "media": "https://b887bb06.shawez-immo.pages.dev/trial/2026-12-14/styles/beaune-course-meilleur.mp4",
+   "statut": "publie",
+   "instagram": true,
+   "uuid": "579860208363717351",
+   "publication_instagram": "2026-12-15T20:00",
+   "debut": 43,
+   "fin": 48,
+   "note": "Source : beaune-course originale. Première scène : Shawez bras ouverts sur la terrasse face à la tour et aux façades couvertes de vigne vierge (43 s), puis toute la visite. Musique Change The Game (Jumbo), 188 s. Prix 2 500 000 € à l'écran = prix du jour. Monteur 14/12 09h05 (relance du Chef d'orchestre : 15/12 n'avait qu'un Reel d'essai non brouillon). Seule variable testée de neuf : la forme meilleur (le plan le plus fort en ouverture, puis toute la visite) contre la meilleure version récente du Juge, t4-deux-balcons originale (1 073 vues, 8,5 s regardées). Public : acheteurs non abonnés. Critère à revoir : sortie avant 3 s et vues à 24 h contre la médiane Instagram (5,5) et contre l'originale. Media vérifié par la reprise Metricool (static.metricool.com), le proxy bloque curl vers pages.dev. Bien déjà sorti dans les 48 h : aucun autre bien hors 48 h disponible, choix de consigne_monteur."
   }
  ]
 }
