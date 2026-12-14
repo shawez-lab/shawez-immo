@@ -5,40 +5,13 @@
       "ref": "520"
     },
     "Dej6eibNLq9": {
-      "manuel": {
-        "ref": "blondel-t4",
-        "lien": "https://shawez-immo.com/biens/519-appartement-dijon/",
-        "type": "Appartement T4",
-        "commune": "Dijon, quartier des Bourroches (à 10 min du centre)",
-        "prix": "139 000 €",
-        "pieces": "4",
-        "exterieur": "2 balcons",
-        "atouts": "2e étage, lumineux, deux balcons"
-      }
+      "ref": "519"
     },
     "Del8q6GtmLp": {
-      "manuel": {
-        "ref": "blondel-t4",
-        "lien": "https://shawez-immo.com/biens/519-appartement-dijon/",
-        "type": "Appartement T4",
-        "commune": "Dijon, quartier des Bourroches (à 10 min du centre)",
-        "prix": "139 000 €",
-        "pieces": "4",
-        "exterieur": "2 balcons",
-        "atouts": "2e étage, lumineux, deux balcons"
-      }
+      "ref": "519"
     },
     "DegjteDts7n": {
-      "manuel": {
-        "ref": "blondel-t4",
-        "lien": "https://shawez-immo.com/biens/519-appartement-dijon/",
-        "type": "Appartement T4",
-        "commune": "Dijon, quartier des Bourroches (à 10 min du centre)",
-        "prix": "139 000 €",
-        "pieces": "4",
-        "exterieur": "2 balcons",
-        "atouts": "2e étage, lumineux, deux balcons"
-      }
+      "ref": "519"
     },
     "DeY_bQeoGA3": {
       "ref": "520"
@@ -216,6 +189,7 @@
       }
     },
     "corcelles": {
+      "hors_catalogue": true,
       "manuel": {
         "ref": "corcelles",
         "type": "Grande maison avec piscine",

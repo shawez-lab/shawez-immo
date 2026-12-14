@@ -45,8 +45,8 @@ def aligner(s,chemin):
         for obj in objets:
             if not isinstance(obj,dict):continue
             t=obj.get('@type')
-            if t=='ProfilePage' and chemin=='shawez-ali-agent-immobilier-dijon/index.html' and obj.get('dateModified','')<='2026-12-13':
-                obj['dateModified']='2026-12-13T10:22:43+01:00'
+            if t=='ProfilePage' and chemin=='shawez-ali-agent-immobilier-dijon/index.html' and obj.get('dateModified','')<'2026-12-14T17:33:10+01:00':
+                obj['dateModified']='2026-12-14T17:33:10+01:00'
             if t=='Article' and obj.get('headline') and obj['headline']!=h1:
                 obj['headline']=h1
             if t in ('WebPage','CollectionPage','ProfilePage') and obj.get('name'):
@@ -97,13 +97,22 @@ def questions_visibles(s, chemin):
     return _SCRIPT.sub(maj,s)
 
 def presentation(s, chemin):
+    if chemin == 'shawez-ali-agent-immobilier-dijon/index.html':
+        references = ('GRAVELIN IMMO est titulaire de la carte professionnelle CPI 2102 2016 000 014 831.</p>'
+                      '<p style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:8px">'
+                      '<a class="link" style="display:inline-flex;align-items:center;min-height:44px" '
+                      'href="/mentions-legales/">Statut de Shawez Ali</a>'
+                      '<a class="link" style="display:inline-flex;align-items:center;min-height:44px" '
+                      'href="https://www.gravelin-immo.com/mentions-legales">Garantie financière de l’agence</a>')
+        s = s.replace('La carte professionnelle est celle de l’agence. '
+                      '<a class="link" href="/mentions-legales/">Consulter les mentions légales et les garanties</a>',
+                      references, 1)
     if chemin == 'shawez-ali-agent-immobilier-dijon/index.html' and 'id="pt-profils"' not in s:
         bloc = ('<nav id="pt-profils" aria-label="Profils de Shawez et de l’agence" class="shell" '
                 'style="padding-block:26px;line-height:1.55">'
                 '<h2 style="font-size:clamp(1.7rem,4vw,2.4rem)">Retrouver Shawez Ali</h2>'
                 '<p style="margin-top:12px">Shawez Ali exerce comme agent commercial auprès de GRAVELIN IMMO, '
-                'à Dijon. La carte professionnelle est celle de l’agence. '
-                '<a class="link" href="/mentions-legales/">Consulter les mentions légales et les garanties</a></p>')
+                'à Dijon. ' + references + '</p>')
         for label,liens in [('Shawez Ali', [('Instagram','https://www.instagram.com/shawez_immo'),
                 ('LinkedIn','https://www.linkedin.com/in/shawez-ali'),('TikTok','https://www.tiktok.com/@shawez_immo')]),
                 ('GRAVELIN IMMO', [('YouTube',entites.RESEAUX_AGENCE[0]), ('Facebook',entites.RESEAUX_AGENCE[3])])]:

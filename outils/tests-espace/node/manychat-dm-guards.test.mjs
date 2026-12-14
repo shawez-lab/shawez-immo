@@ -1,4 +1,5 @@
 import {test} from 'node:test';
+import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {onRequest} from '../../../functions/api/manychat-dm.js';
@@ -221,4 +222,144 @@ test('diagnostic GET synthétique sans DB conservé, sans envoi externe', async 
   const response = await onRequest({env: {...f.env, DB: undefined}, request: new Request('https://site.example.invalid/api/manychat-dm?test=1&intention=vendre', {headers: {'X-Boss-Token': f.env.MANYCHAT_TOKEN}})});
   const result = await response.json(); assert.equal(response.status, 200); assert.equal(result.envoyer, 'oui');
   assert.ok(result.message); assert.equal(f.modelCalls, 0);
+});
+
+// Appels directs du gestionnaire avec des annonces synthétiques et un registre
+// lu sur disque. ASSETS et fetch sont simulés par la fixture, sans envoi.
+const registreFichier = JSON.parse(readFileSync(new URL('../../../videos-biens.json', import.meta.url), 'utf8'));
+const reels519 = ['Dej6eibNLq9', 'Del8q6GtmLp', 'DegjteDts7n'];
+function catalogue(t) {
+  const f = fixture(t);
+  const registre = structuredClone(registreFichier);
+  const actif = {type: 'Appartement', commune: 'Dijon', status: 'en vente', prix: 119000,
+    caracteristiques: {prix_honoraires_inclus: '119 000 €'}};
+  const annonces = {519: actif, 512: {...actif, status: 'retirée'}};
+  const jeu = {registre, annonces, ...f};
+  jeu.env.ASSETS = {async fetch(url) {
+    if (url.pathname === '/videos-biens.json') return Response.json(registre);
+    if (url.pathname === '/annonces.json') return jeu.erreurFlux
+      ? new Response(null, {status: 503}) : Response.json({annonces});
+    throw new Error('Chemin inattendu');
+  }};
+  return jeu;
+}
+
+for (const post of reels519) {
+  test('519 lit le prix publié et suit sa modification pour ' + post, async t => {
+    const f = catalogue(t);
+    assert.deepEqual(f.registre.videos[post], {ref: '519'});
+    const pub = {post: 'https://www.instagram.com/reel/' + post + '/', comment: 'Quel est le prix ?'};
+    const lire = async (id, prix) => {
+      const {body} = await f.call({...pub, contact_id: id, event_id: id});
+      assert.equal(body.bien_ref, '519');
+      assert.equal(body.fiche_url, 'https://shawez-immo.com/biens/519-appartement-dijon/');
+      assert.ok(body.message.includes(prix));
+      assert.equal(f.modelCalls, 0);
+    };
+    await lire('premier', '119 000 €');
+    f.annonces[519].prix = 111000;
+    f.annonces[519].caracteristiques = {prix_vente: '111 000 €'};
+    await lire('second', '111 000 €');
+  });
+}
+
+async function verifierIndisponibilite(f, data = {}) {
+  const {status, body} = await f.call({post: 'DdzDuf0uxln', comment: 'Quel est le prix ?', ...data},
+    {ANTHROPIC_API_KEY: 'synthetic-key'});
+  assert.equal(status, 200);
+  assert.equal(body.envoyer, 'non');
+  assert.equal(body.raison, 'bien_indisponible');
+  assert.equal(body.message, '');
+  assert.equal(body.fiche_url, '');
+  assert.equal(body.content, undefined);
+  assert.equal(f.modelCalls, 0);
+  assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM dm_fil WHERE sens='out'").get().n, 0);
+  assert.equal(f.sql.prepare('SELECT COUNT(*) n FROM dm_sorties').get().n, 0);
+}
+
+for (const [cas, data] of Object.entries({
+  direct: {},
+  muet: {comment: ''},
+  lien: {post: 'https://www.instagram.com/reel/DdzDuf0uxln/'},
+  ville: {source: 'dm', post: 'dm', comment: 'Je cherche le bien de Chenôve'},
+  budget: {comment: 'Deux balcons pour un budget de 200 000 euros'},
+})) {
+  test('512 retirée sans offre de remplacement, ' + cas, t => verifierIndisponibilite(catalogue(t), data));
+}
+
+for (const [cas, entree] of Object.entries({
+  numero: {manuel: {ref: 512}},
+  statut: {manuel: {ref: 'ancien-lot', statut: 'retirée'}},
+  slug: {manuel: {ref: '512-appartement-chenove'}},
+  alias: {manuel: {ref: 'ancien-t4', lien: 'https://shawez-immo.com/biens/512-appartement-chenove/?source=film'}},
+  relatif: {manuel: {lien: '/biens/512-appartement-chenove/'}},
+  mixte: {ref: '512', manuel: {prix: '1 €'}},
+  conflit: {ref: '519', manuel: {lien: '/biens/512-appartement-chenove/'}},
+  inverse: {ref: '512', manuel: {lien: '/biens/519-appartement-dijon/'}},
+  ancienne: {manuel: {ref: 'MANDAT', lien: '/biens/mandat-appartement-dijon/'}},
+})) {
+  test('Les champs manuels ne réactivent pas une annonce, ' + cas, async t => {
+    const f = catalogue(t);
+    f.annonces.Mandat = f.annonces[512];
+    f.registre.videos.ancien = entree;
+    await verifierIndisponibilite(f, {post: 'ancien'});
+  });
+}
+
+test('Mot-clé associé à une annonce retirée, Reel absent du registre', async t => {
+  const f = catalogue(t);
+  f.registre.motscles.exemple = {ref: '519'};
+  f.annonces[519].status = 'retirée';
+  await verifierIndisponibilite(f, {post: 'inconnu', comment: 'Exemple'});
+});
+for (const cas of ['absente', 'statut absent', 'flux indisponible']) {
+  test('Aucun prix de secours en cas de fiche ' + cas, async t => {
+    const f = catalogue(t);
+    if (cas === 'absente') delete f.annonces[519];
+    else if (cas === 'statut absent') delete f.annonces[519].status;
+    else f.erreurFlux = true;
+    await verifierIndisponibilite(f, {post: reels519[0]});
+  });
+}
+test('Offre manuelle hors catalogue avec lien général inchangée', async t => {
+  const f = catalogue(t);
+  const lien = 'https://shawez-immo.com/biens-a-vendre-dijon/';
+  f.registre.videos.horsCatalogue = {manuel: {ref: 'hors-catalogue', lien, type: 'Local', commune: 'Dijon'}};
+  f.erreurFlux = true;
+  const {body} = await f.call({post: 'horsCatalogue', comment: 'Quelle est la surface ?'});
+  assert.equal(body.bien_ref, 'hors-catalogue');
+  assert.equal(body.fiche_url, lien);
+  assert.equal(f.modelCalls, 0);
+});
+
+test('Reel identifié retiré, même si son mot-clé désigne un bien disponible', async t => {
+  const f = catalogue(t);
+  f.env.DB.batch = async items => Promise.all(items.map(item => item.run()));
+  f.sql.exec('CREATE TABLE reels_registre (id TEXT PRIMARY KEY, url TEXT, mot_cle TEXT)');
+  const id = '123456789012345';
+  f.sql.prepare('INSERT INTO reels_registre VALUES (?,?,?)')
+    .run(id, 'https://www.instagram.com/reel/DdzDuf0uxln/', 'balcons');
+  await verifierIndisponibilite(f, {source: 'reel_identifie', action: 'test_entree', media_id: id,
+    contact_id: 'codex-test-abcdefghijklmnop', ig_username: '__test_attribution__'});
+});
+
+test('Le STOP prévaut sur le contrôle de disponibilité', async t => {
+  const f = catalogue(t);
+  const {body} = await f.call({post: 'DdzDuf0uxln', comment: 'STOP'});
+  assert.equal(body.envoyer, 'non');
+  assert.equal(body.raison, 'stop');
+  assert.equal(f.modelCalls, 0);
+});
+
+test('La présentation indépendante de Corcelles conserve son lien général', async t => {
+  const f = catalogue(t);
+  const {body} = await f.call({post: 'mot:corcelles', comment: 'Quelle est la surface ?'});
+  assert.equal(body.bien_ref, 'corcelles');
+  assert.equal(body.fiche_url, 'https://shawez-immo.com/biens-a-vendre-dijon/');
+  assert.equal(f.modelCalls, 0);
+});
+test('Un statut de retrait reste prioritaire sur la présentation indépendante', async t => {
+  const f = catalogue(t);
+  f.registre.motscles.corcelles.manuel.statut = 'retirée';
+  await verifierIndisponibilite(f, {post: 'mot:corcelles'});
 });

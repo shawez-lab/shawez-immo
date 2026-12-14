@@ -47,8 +47,46 @@ class SearchFinitions(unittest.TestCase):
                         self.assertEqual(n['knowsLanguage'], sr.LANGUES, str(rel))
                         self.assertFalse(any('@gravelinimmo' in u for u in n['sameAs']), str(rel))
                     if n.get('@id') == sr.SITE + '/#gravelin':
-                        self.assertNotIn('openingHoursSpecification', n, str(rel))
                         self.assertNotIn('openingHours', n, str(rel))
+                        if rel.as_posix() != 'contact/index.html':
+                            self.assertNotIn('openingHoursSpecification', n, str(rel))
+                        else:
+                            self.assertEqual(n.get('openingHoursSpecification'), [{
+                                '@type': 'OpeningHoursSpecification',
+                                'dayOfWeek': ['Monday', 'Tuesday', 'Thursday', 'Friday'],
+                                'opens': '09:30', 'closes': '18:00',
+                            }])
+
+    def test_accueil_agence_distingue_des_disponibilites_personnelles(self):
+        import entites
+        texte = (ROOT / 'contact/index.html').read_text()
+        self.assertIn('GRAVELIN IMMO vous accueille les lundis, mardis, jeudis et vendredis de 9 h 30 à 18 h.', texte)
+        self.assertIn('L’agence est fermée le mercredi, le samedi et le dimanche.', texte)
+        self.assertIn('Pour me rencontrer à l’agence, prenez rendez-vous.', texte)
+        self.assertEqual(texte.count('<li data-horaires-agence>'), 1)
+        self.assertIn('<span>Mes horaires</span><span>Du lundi au vendredi, 9 h–19 h.', texte)
+        graphes = [json.loads(m[2]) for m in entites._SCRIPT.finditer(texte)]
+        agence = [n for g in graphes for n in entites._definitions(g) if n.get('@id') == entites.AGENCE]
+        self.assertEqual(len(agence), 1)
+        self.assertEqual(agence[0]['address']['streetAddress'], '30 rue Bannelier')
+        self.assertIn('openingHoursSpecification', agence[0])
+
+        exemple = '<li><span>Mes horaires</span><span>Du lundi au vendredi, 9 h–19 h.</span></li>'
+        ancien = {'@type': 'RealEstateAgent', '@id': entites.AGENCE,
+                  'openingHours': 'Mo-Fr 09:00-19:00'}
+        source = exemple + '<script type="application/ld+json">' + json.dumps(ancien) + '</script>'
+        for fonction, chemin in [(sr.balisage, '/contact/'), (entites.appliquer, 'contact/index.html')]:
+            rendu = fonction(source, chemin)
+            self.assertEqual(fonction(rendu, chemin), rendu)
+            self.assertIn('09:30', rendu)
+            self.assertNotIn('Mo-Fr', rendu)
+            self.assertNotIn('09:30', fonction(source, '/'))
+            self.assertNotIn('09:30', fonction(source.replace(exemple, ''), chemin))
+        for cible in [{'@id': entites.AGENCE}, {'@type': 'RealEstateAgent', '@id': entites.ACTIVITE},
+                      {'@type': 'Person', '@id': entites.PERSONNE}]:
+            copie = cible.copy()
+            entites.horaires_agence(copie, True)
+            self.assertEqual(copie, cible)
 
 
 if __name__ == '__main__':

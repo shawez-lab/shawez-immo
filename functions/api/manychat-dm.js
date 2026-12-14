@@ -200,22 +200,49 @@ async function videosDuMoment(env, request, jour) {
   } catch (e) { return ''; }
 }
 
+// Un Reel identifié sur une annonce indisponible ne doit pas retomber sur
+// un autre bien par mot-clé, budget ou réponse de secours.
+class BienIndisponible extends Error {}
+
 async function trouverBien(env, request, post) {
   const id = idReel(post);
-  let registre = {};
-  try { registre = await lireJson(env, request, '/videos-biens.json'); } catch (e) { console.log('registre', e.message); }
+  if (!id) return null;
+  let registre;
+  try { registre = await lireJson(env, request, '/videos-biens.json'); }
+  catch { throw new BienIndisponible(); }
+  if (!registre || typeof registre !== 'object') throw new BienIndisponible();
   const entree = /^mot:/.test(id)
     ? Object.entries(registre.motscles || {}).find(([k]) => `mot:${sansAccents(k)}` === id)?.[1]
     : (registre.videos || {})[id];
   if (!entree) return null;
   // Vidéo en anglais (« langue »: « en » dans le registre) : Claude répond en anglais, boutons en anglais
   const langue = entree.langue === 'en' ? { langue: 'anglais, la vidéo est en anglais' } : {};
-  if (entree.manuel) return { ...entree.manuel, ...langue, lien: entree.manuel.lien || BIENS };
-  try {
-    const d = await lireJson(env, request, '/annonces.json');
-    const a = (d.annonces || {})[entree.ref];
-    return a ? { ...ficheDepuisAnnonce(entree.ref, a), ...langue } : null;
-  } catch (e) { console.log('annonces', e.message); return null; }
+  // Un ancien bloc manuel peut désigner une fiche par son URL et un alias.
+  // Une offre indépendante, sans référence de catalogue, conserve ses champs.
+  const manuel = entree.manuel;
+  const etats = [manuel?.status, manuel?.statut, entree.status, entree.statut];
+  if (etats.some(e => /^(retiree?|vendue?|indisponible|archivee?)$/.test(slug(e)))) throw new BienIndisponible();
+  const chemin = String(manuel?.lien || '').split(/[?#]/, 1)[0];
+  const dansUrl = chemin.match(/(?:^|\/)biens\/([a-z0-9]+)(?:[-/]|$)/i)?.[1];
+  const refManuelle = String(manuel?.ref || '').trim();
+  const numero = refManuelle.match(/^(\d[a-z0-9]*)(?:[-/]|$)/i)?.[1];
+  // Une présentation indépendante peut porter un nom sans numéro d’annonce.
+  // Un numéro, une URL de fiche ou un statut de retrait restent prioritaires.
+  if (entree.hors_catalogue === true && !entree.ref && !chemin && /^[a-z]+$/i.test(refManuelle)) {
+    return { ...manuel, ...langue, lien: BIENS };
+  }
+  const refs = [entree.ref, dansUrl, numero || (/^[a-z0-9]+$/i.test(refManuelle) && refManuelle)].filter(Boolean);
+  if (!refs.length) {
+    if (/(?:^|\/)biens\//i.test(chemin)) throw new BienIndisponible();
+    return manuel ? { ...manuel, ...langue, lien: manuel.lien || BIENS } : null;
+  }
+  let annonces;
+  try { annonces = (await lireJson(env, request, '/annonces.json')).annonces; }
+  catch { throw new BienIndisponible(); }
+  const ref = Object.keys(annonces || {}).find(k => refs.every(r => slug(r) === slug(k)));
+  const a = ref && annonces[ref];
+  if (!a || !['en vente', 'sous offre', 'sous compromis'].includes(a.status)) throw new BienIndisponible();
+  return { ...ficheDepuisAnnonce(ref, a), ...langue };
 }
 
 const CONSIGNES = `Tu écris, au nom de Shawez Ali, agent immobilier chez Gravelin Immo à Dijon, un message privé Instagram
@@ -782,6 +809,8 @@ export async function onRequest({ request, env }) {
     // Seuls les flux par mot-clé disent ce que la personne a écrit (dm_comment : « CHÂTEAU », « Question sur le prix »…).
     const aveugle = !prive && source !== 'whatsapp' && intention !== 'vendre' && (!commentaire || COMMENTAIRE_INCONNU.test(commentaire));
     if (aveugle) {
+      // Ne pas demander de précisions si le Reel désigne déjà un bien retiré.
+      if (post) await trouverBien(env, request, post);
       // Décision de Shawez du 31/10/2026, qui remplace celle du 29/10 : plus personne ne reste sans réponse.
       // Instagram ne transmet ni le texte ni la vidéo, donc on n'affirme rien et on ne cite AUCUN bien : on demande
       // le mot, et la suite repart du mot reçu. C'est la réponse de secours sans bien, pas de rédaction, coût nul.
@@ -934,6 +963,7 @@ export async function onRequest({ request, env }) {
     if (intention === 'vendre') bloc.fiche_url = ESTIMER;
     return json(200, { ...attacherMedia(bloc,attributionToken), media_id_recu:mediaNatif, attribution:mediaNatif?'media_id_declare':'media_id_absent', envoyer: 'oui', origine, cout: Math.round(cout * 1e5) / 1e5, depense_jour: Math.round((depense + cout) * 1e4) / 1e4 });
   } catch (e) {
+    if (e instanceof BienIndisponible) return sansMessage('bien_indisponible', { a_reprendre: true });
     if (e instanceof EtatDmIndisponible) {
       console.log('manychat-dm attente_d1', e.etape);
       return sansMessage('attente_d1', { origine: 'attente_d1', a_reprendre: true, etape: e.etape });

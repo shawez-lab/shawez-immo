@@ -118,6 +118,11 @@ def bloc_reponses(s, chemin, root):
 
 def balisage(s, chemin=''):
     from search_finitions import CYLEX, PRESTIGE
+    if __package__:
+        from .entites import accueil_agence, horaires_agence
+    else:
+        from entites import accueil_agence, horaires_agence
+    s, accueil_visible = accueil_agence(s, chemin)
     def fix(match):
         data = json.loads(match[1])
         original = json.dumps(data, ensure_ascii=False)
@@ -142,8 +147,7 @@ def balisage(s, chemin=''):
                         for u in n['sameAs'] if '@gravelinimmo' not in u))
                 n['sameAs'] = list(dict.fromkeys(n.get('sameAs', []) + [CYLEX]))
             if ident == SITE + '/#gravelin':
-                n.pop('openingHoursSpecification', None)
-                n.pop('openingHours', None)
+                horaires_agence(n, accueil_visible)
             if n.get('@type') == 'WebPage':
                 if chemin == '/chateau-a-vendre-bourgogne/':
                     n['name'] = PRESTIGE

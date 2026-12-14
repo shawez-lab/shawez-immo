@@ -30,6 +30,43 @@ _SIGNATURE = re.compile(
 _QUARTIER = re.compile(r'estimation-immobiliere-dijon/[^/]+/index\.html')
 
 
+# Fiche Google de GRAVELIN IMMO, 30 rue Bannelier à Dijon, vérifiée le 14/12/2026.
+# Ces heures d'accueil de l'agence sont distinctes des disponibilités de Shawez.
+_ACCUEIL = (
+    '<li data-horaires-agence><span>Accueil de l’agence</span><span>'
+    'GRAVELIN IMMO vous accueille les lundis, mardis, jeudis et vendredis de 9 h 30 à 18 h. '
+    'L’agence est fermée le mercredi, le samedi et le dimanche. '
+    'Pour me rencontrer à l’agence, prenez rendez-vous.</span></li>'
+)
+
+
+def accueil_agence(s, chemin):
+    """Limiter le texte à la page Contact, près des horaires personnels déjà affichés."""
+    if str(chemin).lstrip('/') not in ('contact/', 'contact/index.html'):
+        return s, False
+    if '<li data-horaires-agence>' in s:
+        s = re.sub(r'<li data-horaires-agence>.*?</li>', lambda _: _ACCUEIL, s, count=1, flags=re.S)
+    else:
+        s = re.sub(r'<li><span>Mes horaires</span><span>[^<]+</span></li>',
+                   lambda m: m[0] + '\n      ' + _ACCUEIL, s, count=1)
+    return s, _ACCUEIL in s
+
+
+def horaires_agence(n, visible):
+    """Écarter les anciennes heures personnelles sans enrichir une simple référence."""
+    if n.get('@id') != AGENCE or n.get('@type') != 'RealEstateAgent':
+        return
+    n.pop('openingHours', None)
+    if visible:
+        n['openingHoursSpecification'] = [{
+            '@type': 'OpeningHoursSpecification',
+            'dayOfWeek': ['Monday', 'Tuesday', 'Thursday', 'Friday'],
+            'opens': '09:30', 'closes': '18:00',
+        }]
+    else:
+        n.pop('openingHoursSpecification', None)
+
+
 def _completer_reseaux(agence):
     """Éviter de dupliquer une URL existante simplement à cause du slash final."""
     liens = agence.get('sameAs', [])
@@ -53,6 +90,12 @@ def _personne():
             'https://www.tiktok.com/@shawez_immo',
             'https://www.linkedin.com/in/shawez-ali',
             'https://www.cylex-locale.fr/entreprises/shawez-ali-%E2%80%94-agent-immobilier-34684176.html',
+            # Profils de Shawez vérifiés le 14 décembre 2026, distincts des comptes de l’agence.
+            'https://www.facebook.com/Shawez.ali.immobilier',
+            'https://www.threads.com/@shawez_immo',
+            'https://bsky.app/profile/shawez.bsky.social',
+            'https://fr.pinterest.com/shawez0180/',
+            'https://www.twitch.tv/shawez_immo',
         ],
     }
 
@@ -76,6 +119,7 @@ def _definitions(bloc):
 def appliquer(s, chemin):
     """Transforme une page HTML en mémoire, sans modifier les références @id seules."""
     chemin = str(chemin).lstrip('/')
+    s, accueil_visible = accueil_agence(s, chemin)
     quartier = bool(_QUARTIER.fullmatch(chemin))
     special = quartier or chemin == 'estimer/index.html'
     blocs, presents = {}, set()
@@ -106,20 +150,11 @@ def appliquer(s, chemin):
                 modele = _personne()
                 n.setdefault('image', modele['image'])
                 n.setdefault('knowsLanguage', modele['knowsLanguage'])
-                # Les autres profils sont déclarés sur la fiche de la personne et à l'accueil.
-                # La chaîne et la page de l'agence gardent leur propre entité.
-                if chemin in ('index.html', PROFIL[1:] + 'index.html'):
-                    modele['sameAs'].extend([
-                        'https://www.facebook.com/Shawez.ali.immobilier',
-                        'https://www.threads.com/@shawez_immo',
-                        'https://bsky.app/profile/shawez.bsky.social',
-                        'https://fr.pinterest.com/shawez0180/',
-                        'https://www.twitch.tv/shawez_immo',
-                    ])
                 n['sameAs'] = list(dict.fromkeys(n.get('sameAs', []) + modele['sameAs']))
             elif n.get('@id') == AGENCE and n.get('@type') == 'RealEstateAgent':
                 _completer_reseaux(n)
                 n.setdefault('logo', LOGO_AGENCE)
+                horaires_agence(n, accueil_visible)
         if special and isinstance(data, dict) and isinstance(data.get('@graph'), list) and any(
                 isinstance(n, dict) and n.get('@type') == 'WebPage'
                 and n.get('@id') == SITE + '/' + chemin[:-len('index.html')] + '#page'
