@@ -14268,6 +14268,12 @@
      "url": "https://www.pinterest.es/pin/1143844005395209354",
      "date": "2026-12-05",
      "heure": "18:20"
+    },
+    "tiktok": {
+     "uuid": "tiktokstudio-programme-14/12-19h25-son-the-cure-Olivia-Rodrigo-voix-gardee",
+     "url": "",
+     "date": "2026-12-14",
+     "heure": "19:25"
     }
    },
    "reseaux": {
@@ -17107,7 +17113,15 @@
    "publication_instagram": "2026-12-14T21:30",
    "debut": 39,
    "fin": 57,
-   "note": "Monteur 13/12 16h46 (relance du Contrôleur : 14/12 vide). Nouveau moment fort : galerie à colombages sur cour (39 s), tour et cour, cuisine ; la fort du 29/11 était 0-18 s (porte cochère). Source : beaune-course fort TR-2911 (5 819 vues). Musique Don't Let Me Go (Instrumental). Test du passage : première seconde = plan le plus fort (porte/vue/pièce d'exception) au lieu du début de la visite. Public : acheteurs non abonnés. Critère à revoir : sortie avant 3 s et vues à 24 h contre médiane 111."
+   "note": "Monteur 13/12 16h46 (relance du Contrôleur : 14/12 vide). Nouveau moment fort : galerie à colombages sur cour (39 s), tour et cour, cuisine ; la fort du 29/11 était 0-18 s (porte cochère). Source : beaune-course fort TR-2911 (5 819 vues). Musique Don't Let Me Go (Instrumental). Test du passage : première seconde = plan le plus fort (porte/vue/pièce d'exception) au lieu du début de la visite. Public : acheteurs non abonnés. Critère à revoir : sortie avant 3 s et vues à 24 h contre médiane 111.",
+   "diffusions": {
+    "tiktok": {
+     "uuid": "tiktokstudio-programme-14/12-18h20-son-Babydoll-Jamie-Miller",
+     "url": "",
+     "date": "2026-12-14",
+     "heure": "18:20"
+    }
+   }
   },
   {
    "id": "TR-1312-chateau-visite-duel-portes",
