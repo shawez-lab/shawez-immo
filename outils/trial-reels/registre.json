@@ -17185,7 +17185,15 @@
    "publication_instagram": "2026-12-16T18:30",
    "debut": 0,
    "fin": 18,
-   "note": "Monteur 14/12 07h35. Source : t4-deux-balcons originale du 13/12 (1 073 vues, meilleure version récente). Première scène : Shawez dans le séjour vide sous « 1 appart. 2 balcons. » (0 s), façade, porte d'entrée, chambres. Seule variable testée : la même ouverture gagnante coupée en forme fort de 18 s au lieu de la visite entière de 40 s. Public : primo-accédants et investisseurs non abonnés. Musique Get Up Funk (bbox), 161 s. Critère à revoir : sortie avant 3 s et vues à 24 h contre la médiane Instagram (5,5) et contre t4-deux-balcons originale (1 073 vues, 8,5 s regardées à la mesure du 14/12 06h53, encore en cours). Media vérifié par la reprise Metricool (static.metricool.com), le proxy bloque curl vers pages.dev."
+   "note": "Monteur 14/12 07h35. Source : t4-deux-balcons originale du 13/12 (1 073 vues, meilleure version récente). Première scène : Shawez dans le séjour vide sous « 1 appart. 2 balcons. » (0 s), façade, porte d'entrée, chambres. Seule variable testée : la même ouverture gagnante coupée en forme fort de 18 s au lieu de la visite entière de 40 s. Public : primo-accédants et investisseurs non abonnés. Musique Get Up Funk (bbox), 161 s. Critère à revoir : sortie avant 3 s et vues à 24 h contre la médiane Instagram (5,5) et contre t4-deux-balcons originale (1 073 vues, 8,5 s regardées à la mesure du 14/12 06h53, encore en cours). Media vérifié par la reprise Metricool (static.metricool.com), le proxy bloque curl vers pages.dev.",
+   "diffusions": {
+    "threads": {
+     "uuid": "-6698500944603822181",
+     "url": "",
+     "date": "2026-12-14",
+     "heure": "12:40"
+    }
+   }
   },
   {
    "id": "TR-1412-montchapet-course-duel-bali",
@@ -17208,7 +17216,15 @@
    "note": "Monteur 14/12 07h35. Paire jamais sortie : maison de Montchapet au-dessus (0-20 s, Shawez ouvre la porte en fer forgé dès la 1re seconde), studio Bali en dessous (20-40 s, baignoire balnéo puis Shawez dans le miroir). Forme duel = forme gagnante du Juge. Public : familles et acheteurs non abonnés. Musique Shining Sun (Giulio Cercato), 126 s. Critère à revoir : sortie avant 3 s et vues à 24 h contre la médiane Instagram (5,5) et contre t4-deux-balcons originale (1 073 vues, 8,5 s regardées à la mesure du 14/12 06h53, encore en cours). Media vérifié par la reprise Metricool (static.metricool.com), le proxy bloque curl vers pages.dev.",
    "autre": "studio-bali",
    "debut2": 20,
-   "fin2": 40
+   "fin2": 40,
+   "diffusions": {
+    "pinterest": {
+     "uuid": "-5858325038353921142",
+     "url": "",
+     "date": "2026-12-14",
+     "heure": "18:10"
+    }
+   }
   },
   {
    "id": "TR-1412-beaune-course-fort-salons",
@@ -17228,7 +17244,15 @@
    "publication_instagram": "2026-12-16T21:30",
    "debut": 55,
    "fin": 73,
-   "note": "Monteur 14/12 07h35. Nouveau moment fort : Shawez dans la cuisine avec une grande bouteille (55 s), puis les salons à boiseries vertes et cheminées (59-73 s) ; les forts précédents étaient 0-18 (porte cochère) et 39-57 (galerie). Prix 2 500 000 € à l'écran = prix du jour. Public : acheteurs haut de gamme non abonnés. Musique Miami In Madrid (Fellow Travelers), 166 s. Critère à revoir : sortie avant 3 s et vues à 24 h contre la médiane Instagram (5,5) et contre t4-deux-balcons originale (1 073 vues, 8,5 s regardées à la mesure du 14/12 06h53, encore en cours). Media vérifié par la reprise Metricool (static.metricool.com), le proxy bloque curl vers pages.dev."
+   "note": "Monteur 14/12 07h35. Nouveau moment fort : Shawez dans la cuisine avec une grande bouteille (55 s), puis les salons à boiseries vertes et cheminées (59-73 s) ; les forts précédents étaient 0-18 (porte cochère) et 39-57 (galerie). Prix 2 500 000 € à l'écran = prix du jour. Public : acheteurs haut de gamme non abonnés. Musique Miami In Madrid (Fellow Travelers), 166 s. Critère à revoir : sortie avant 3 s et vues à 24 h contre la médiane Instagram (5,5) et contre t4-deux-balcons originale (1 073 vues, 8,5 s regardées à la mesure du 14/12 06h53, encore en cours). Media vérifié par la reprise Metricool (static.metricool.com), le proxy bloque curl vers pages.dev.",
+   "diffusions": {
+    "bluesky": {
+     "uuid": "9104089621807452054",
+     "url": "",
+     "date": "2026-12-14",
+     "heure": "17:20"
+    }
+   }
   }
  ]
 }
