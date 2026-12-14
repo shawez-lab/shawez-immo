@@ -124,6 +124,7 @@ en(
 # --------------------------------------------------------------------------------------------- 3. ROYAUME-UNI
 en(
   id="en-uk", path="/en/buying-in-burgundy-from-the-uk/", theme="you",
+  date_fr="14 December 2026", date_modified="2026-12-14",
   title="Buying in Burgundy from the UK after Brexit",
   description="The 90/180-day rule, long-stay visas, EES and ETIAS, money transfers, tax when you sell: what British "
               "buyers need to know before buying in Burgundy.",
@@ -154,9 +155,9 @@ en(
      "French banks lend to UK residents, usually with a larger deposit. "
      + L("/en/french-mortgage-for-non-residents/", "Mortgages for non-residents") + ".</p>"),
     ("selling", "When you sell",
-     "<p>As a UK resident, you pay 19% income tax on the gain plus the 7.5% solidarity levy, according to the tax "
-     "administration (" + PV_NR + "). As the UK is outside the EU, a fiscal representative is needed when the price "
-     "exceeds 150,000 euros per seller, unless the gain is fully exempt.</p>"),
+     '<p>For a non-resident individual selling a home in France, the income tax rate on the taxable gain is 19%. The standard rate of social levies is 17.2%. Holding periods and exemptions can affect the amounts due. See the <a class="link" href="https://www.impots.gouv.fr/international-particulier/questions/je-vends-un-bien-immobilier-comment-et-quel-taux-suis-je-impose" target="_blank" rel="noopener">French tax authority guidance of 27 January 2026</a>.</p>'
+     '<p>For the UK exemption from CSG and CRDS, all three conditions must be met. The seller must be covered by UK social security, be a national or legal resident of the UK or an EU country, and have no healthcare costs borne by a compulsory French social security scheme. The 7.5% solidarity levy still applies when CSG and CRDS are waived. See the <a class="link" href="https://www.impots.gouv.fr/sites/default/files/formulaires/2048-imm/2026/2048-imm_5458.pdf#page=11" target="_blank" rel="noopener">May 2026 tax notice 2048-IMM, page 11</a>.</p>'
+     '<p>The French tax authority lists automatic exemptions from appointing a fiscal representative. For a UK tax resident, these include a sale price of €150,000 or less per seller or a holding period that exempts the gain from both income tax and social levies.</p>'),
     ("travel", "Getting here",
      "<p>Eurostar to Paris, then about an hour and a half by TGV from the Gare de Lyon. By car, count five and a half to "
      "six hours from Calais. " + LANGUES_EN + "</p>"),
@@ -169,7 +170,7 @@ en(
     ("Do I need ETIAS to travel to France?",
      "It was expected from autumn 2026 but not yet in operation in October 2026. Check GOV.UK before travelling."),
     ("What tax do UK residents pay when selling?",
-     "19% on the gain plus the 7.5% solidarity levy, with allowances for the years of ownership."),
+     'The income tax rate is 19% on the taxable gain. Social levies are generally 17.2%. The 7.5% solidarity levy alone applies if the seller meets all three UK exemption conditions for CSG and CRDS, relating to UK social security, nationality or legal residence and French healthcare cover.'),
   ],
   links=[("Owning a second home in Burgundy", "/en/owning-a-second-home-in-burgundy/"),
          ("Capital gains tax for non-residents", "/en/selling-french-property-as-a-non-resident-tax/"),
@@ -180,6 +181,7 @@ en(
 # --------------------------------------------------------------------------------------------- 4. ÉTATS-UNIS
 en(
   id="en-us", path="/en/buying-property-in-france-as-an-american/", theme="you",
+  date_fr="14 December 2026", date_modified="2026-12-14",
   title="Buying property in France as an American",
   description="Visas, banks and US reporting rules, mortgages, tax treaties, selling: what American buyers should know "
               "before buying a home in Burgundy.",
@@ -207,9 +209,8 @@ en(
      "income and gains. Tax treaties between France and the US limit double taxation, including for estates. A "
      "cross-border tax adviser is worth the fee.</p>"),
     ("selling", "When you sell",
-     "<p>As a resident of the US, you pay 19% income tax on the gain plus 17.2% social charges, with allowances for the "
-     "years of ownership, and a fiscal representative is needed when the price exceeds 150,000 euros per seller, unless "
-     "the gain is fully exempt (" + PV_NR + ").</p>"),
+     '<p>For a non-resident individual selling a home in France, the income tax rate on the taxable gain is 19%. The standard rate of social levies is 17.2%. Holding periods and exemptions can affect the amounts due. See the <a class="link" href="https://www.impots.gouv.fr/sites/default/files/formulaires/2048-imm/2026/2048-imm_5458.pdf#page=11" target="_blank" rel="noopener">May 2026 tax notice 2048-IMM, page 11</a>.</p>'
+     '<p>The French tax authority lists automatic exemptions from appointing a fiscal representative. For a US tax resident, these include a sale price of €150,000 or less per seller or a holding period that exempts the gain from both income tax and social levies. See the <a class="link" href="https://www.impots.gouv.fr/international-particulier/questions/je-vends-un-bien-immobilier-comment-et-quel-taux-suis-je-impose" target="_blank" rel="noopener">French tax authority guidance of 27 January 2026</a>.</p>'),
     ("travel", "Getting here",
      "<p>Fly to Paris, then about an hour and a half by TGV; Lyon and Geneva are other options. "
      + L("/en/getting-to-dijon-trains-airports-roads/", "Getting to Dijon") + ". " + LANGUES_EN + "</p>"),
@@ -233,6 +234,7 @@ en(
 # --------------------------------------------------------------------------------------------- 5. BENELUX, ALLEMAGNE
 en(
   id="en-benelux", path="/en/buying-in-burgundy-from-benelux-and-germany/", theme="you",
+  date_fr="14 December 2026", date_modified="2026-12-14",
   title="Buying in Burgundy from Belgium, the Netherlands or Germany",
   description="Belgians, Dutch and German buyers in France: the figures, the distances, a notaire system you already "
               "know, and the points to check for tax.",
@@ -256,10 +258,8 @@ en(
      "<p>Luxembourg is around three and a half hours away by motorway, Brussels around five to six hours, and Germany "
      "is reached through Alsace or Lorraine. A weekend in Burgundy is easy, which suits a second home.</p>"),
     ("tax", "Tax: the points to check",
-     "<p>Under the tax treaties, rental income and gains from a French property are generally taxed in France, and your "
-     "country takes them into account under its own rules. As you live in the EU, no fiscal representative is needed "
-     "when you sell, and if you are covered by your country's social security, the reduced 7.5% levy applies instead "
-     "of 17.2%. " + L("/en/selling-french-property-as-a-non-resident-tax/", "Tax when you sell") + ".</p>"),
+     '<p>For sellers who are tax resident in Belgium, the Netherlands, Luxembourg or Germany, the <a class="link" href="https://www.impots.gouv.fr/international-particulier/questions/je-vends-un-bien-immobilier-comment-et-quel-taux-suis-je-impose" target="_blank" rel="noopener">French tax authority guidance of 27 January 2026</a> provides for an automatic exemption from appointing a fiscal representative in France.</p>'
+     '<p>For individuals covered by social security in one of these countries and unaffiliated with the compulsory French scheme, the 7.5% solidarity levy remains due on the taxable gain after exemption from CSG and CRDS. See the <a class="link" href="https://www.impots.gouv.fr/sites/default/files/formulaires/2048-imm/2026/2048-imm_5458.pdf#page=11" target="_blank" rel="noopener">May 2026 tax notice 2048-IMM, page 11</a> and <a class="link" href="/en/selling-french-property-as-a-non-resident-tax/">how France taxes a sale</a>.</p>'),
     ("houses", "The houses you like",
      "<p>The notaries observed that Belgian, Dutch and British buyers mainly buy houses, often large ones, half of them "
      "in the countryside. In Burgundy, that means village houses with land, farmhouses in the Hautes-Côtes or the "

@@ -81,12 +81,12 @@ def build(p):
     nodes = list(common) + [AGENT]
     nodes.append({"@type": "WebPage", "@id": url + "#page", "url": url, "name": title, "description": desc,
                   "inLanguage": "fr-FR", "isPartOf": {"@id": BASE + "/#site"}, "about": {"@id": BASE + "/#agent"},
-                  "dateModified": p['date']})
+                  "dateModified": p.get('date_modified', p['date'])})
     nodes.append({"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]})
     if p.get('article'):
         nodes.append({"@type": "Article", "@id": url + "#article", "headline": p['h1_plain'], "description": desc,
-                      "image": [BASE + p['image']], "datePublished": p['date'], "dateModified": p['date'],
+                      "image": [BASE + p['image']], "datePublished": p['date'], "dateModified": p.get('date_modified', p['date']),
                       "author": {"@id": BASE + "/#shawez"}, "publisher": {"@id": BASE + "/#shawez"},
                       "mainEntityOfPage": {"@id": url + "#page"}, "inLanguage": "fr-FR", "isAccessibleForFree": True})
     if p.get('service'):

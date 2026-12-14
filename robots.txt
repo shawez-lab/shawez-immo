@@ -19,6 +19,8 @@ User-agent: Meta-ExternalAgent
 User-agent: CCBot
 User-agent: *
 Allow: /
+# La protection des liens de courriel est un service technique de Cloudflare.
+Disallow: /cdn-cgi/l/email-protection
 Disallow: /merci/
 Disallow: /posts-images/
 Disallow: /annonces/

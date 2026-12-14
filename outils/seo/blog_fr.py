@@ -227,6 +227,7 @@ fr(
 # --------------------------------------------------------------------------------------------- 4. BELGIQUE
 fr(
   id="fr-belgique", path="/conseils-vendeurs/acheter-en-bourgogne-depuis-la-belgique/",
+  date_fr="14 décembre 2026", date_modified="2026-12-14",
   title="Acheter en Bourgogne quand on vit en Belgique",
   description='Les Belges sont les premiers acheteurs étrangers en France. Notaire, rétractation, impôts, distances : le guide pour acheter en Bourgogne.',
   label="Clientèle internationale", meta="Belgique", crumb="Acheter depuis la Belgique",
@@ -248,10 +249,8 @@ fr(
      "<p>En plus du prix, l'acheteur paie les frais de notaire, surtout des taxes : de l'ordre de 7 à 8 % pour un bien "
      "ancien, beaucoup moins dans le neuf. Les honoraires d'agence sont indiqués dans l'annonce.</p>"),
     ("impots", "Les impôts",
-     "<p>Les revenus et les plus-values d'un bien situé en France sont en principe imposés en France ; la Belgique en "
-     "tient compte selon ses propres règles et la convention fiscale. Votre conseiller belge vous dira comment. À la "
-     "revente, comme vous vivez dans l'Union européenne, pas besoin de représentant fiscal, et si vous êtes affilié à la "
-     "sécurité sociale belge, seul le prélèvement de solidarité de 7,5 % s'ajoute aux 19 % d'impôt (" + PV_NR + ").</p>"),
+     '<p>Pour un particulier domicilié fiscalement en Belgique, la dispense de représentant fiscal en France est automatique. En cas de revente, le taux de l’impôt français sur la plus-value imposable est de 19 %. Voir la <a class="link" href="https://www.impots.gouv.fr/international-particulier/questions/je-vends-un-bien-immobilier-comment-et-quel-taux-suis-je-impose" target="_blank" rel="noopener">fiche de la direction générale des Finances publiques du 27 janvier 2026</a>.</p>'
+     '<p>Les personnes qui relèvent de la sécurité sociale belge et qui ne sont pas affiliées au régime obligatoire français sont exonérées de CSG et de CRDS sur la plus-value. Le prélèvement de solidarité de 7,5 % reste dû. Voir la <a class="link" href="https://www.impots.gouv.fr/sites/default/files/formulaires/2048-imm/2026/2048-imm_5458.pdf#page=11" target="_blank" rel="noopener">notice 2048-IMM de mai 2026, page 11</a>.</p>'),
     ("distance", "Les distances",
      "<p>Comptez environ cinq à six heures de route depuis Bruxelles. La Bourgogne se prête bien à une résidence "
      "secondaire pour les week-ends prolongés et les vacances.</p>"),
@@ -283,6 +282,7 @@ fr(
 # --------------------------------------------------------------------------------------------- 5. SUISSE
 fr(
   id="fr-suisse", path="/conseils-vendeurs/acheter-en-bourgogne-depuis-la-suisse/",
+  date_fr="14 décembre 2026", date_modified="2026-12-14",
   title="Acheter en Bourgogne quand on vit en Suisse",
   description='Distances, francs suisses, crédit, impôts, revente et représentant fiscal : le guide pour acheter en Bourgogne quand on vit en Suisse.',
   label="Clientèle internationale", meta="Suisse", crumb="Acheter depuis la Suisse",
@@ -308,11 +308,8 @@ fr(
      "possibilités de votre banque. Un courtier fait gagner du temps. Le compromis prévoit une condition de prêt qui "
      "vous protège.</p>"),
     ("impots", "Les impôts et la revente",
-     "<p>Les revenus d'un bien en France sont en principe imposés en France, la Suisse en tenant compte selon la "
-     "convention fiscale. À la revente : 19 % d'impôt sur la plus-value, et seulement le prélèvement de solidarité de "
-     "7,5 % si vous êtes affilié à la sécurité sociale suisse. La Suisse ne fait pas partie des pays dispensés : un "
-     "représentant fiscal est nécessaire si le prix dépasse 150 000 euros par vendeur, sauf exonération totale "
-     "(" + PV_NR + ").</p>"),
+     '<p>À la revente, le taux de l’impôt français sur la plus-value imposable d’un particulier non-résident est de 19 %. Les personnes qui relèvent de la sécurité sociale suisse et qui ne sont pas affiliées au régime obligatoire français sont exonérées de CSG et de CRDS sur la plus-value. Le prélèvement de solidarité de 7,5 % reste dû. Voir la <a class="link" href="https://www.impots.gouv.fr/sites/default/files/formulaires/2048-imm/2026/2048-imm_5458.pdf#page=11" target="_blank" rel="noopener">notice 2048-IMM de mai 2026, page 11</a>.</p>'
+     '<p>La résidence fiscale en Suisse ne suffit pas pour obtenir une dispense de représentant fiscal. La dispense est automatique si le prix ne dépasse pas 150 000 € par vendeur ou si la durée de détention exonère la plus-value à la fois d’impôt sur le revenu et de prélèvements sociaux. Voir la <a class="link" href="https://www.impots.gouv.fr/international-particulier/questions/je-vends-un-bien-immobilier-comment-et-quel-taux-suis-je-impose" target="_blank" rel="noopener">fiche de la direction générale des Finances publiques du 27 janvier 2026</a>.</p>'),
     ("biens", "Ce que vous trouverez",
      "<p>Villages viticoles de la Côte de Nuits et de la Côte de Beaune, maisons de maître, châteaux, appartements de "
      "caractère à Dijon et à Beaune. " + L("/chateau-a-vendre-bourgogne/", "Châteaux et biens de prestige") + ".</p>"),
@@ -329,9 +326,9 @@ fr(
     ("Un Suisse peut-il acheter en France ?",
      "Oui, sans restriction, aux mêmes conditions qu'un Français."),
     ("Faut-il un représentant fiscal pour revendre depuis la Suisse ?",
-     "Oui si le prix dépasse 150 000 euros par vendeur, sauf si la plus-value est totalement exonérée."),
+     'La résidence fiscale en Suisse ne suffit pas pour obtenir une dispense de représentant fiscal. La dispense est automatique si le prix ne dépasse pas 150 000 € par vendeur ou si la durée de détention exonère la plus-value à la fois d’impôt sur le revenu et de prélèvements sociaux.'),
     ("Quels prélèvements sociaux à la revente ?",
-     "Seulement le prélèvement de solidarité de 7,5 % si vous êtes affilié à la sécurité sociale suisse."),
+     'Les personnes qui relèvent de la sécurité sociale suisse et qui ne sont pas affiliées au régime obligatoire français sont exonérées de CSG et de CRDS sur la plus-value. Le prélèvement de solidarité de 7,5 % reste dû.'),
     ("Combien de temps depuis Genève ?",
      "Environ deux heures et demie à trois heures de route jusqu'à Dijon."),
   ],
@@ -554,6 +551,7 @@ fr(
 # --------------------------------------------------------------------------------------------- 10. VENDRE DEPUIS L'ÉTRANGER
 fr(
   id="fr-vendre-depuis-etranger", path="/conseils-vendeurs/vendre-son-bien-en-vivant-a-l-etranger/",
+  date_fr="14 décembre 2026", date_modified="2026-12-14",
   title="Vendre son bien à Dijon quand on vit à l'étranger",
   description="Estimation, procuration, plus-value des non-résidents et représentant fiscal : comment vendre votre bien en Bourgogne en vivant à l'étranger.",
   label="Clientèle internationale", meta="Vendre", crumb="Vendre depuis l'étranger",
@@ -577,14 +575,11 @@ fr(
      "<li><strong>Le compromis</strong> signé électroniquement, puis <strong>l'acte</strong> par procuration.</li>"
      "</ol>"),
     ("impot", "L'impôt sur la plus-value",
-     "<p>Un non-résident paie 19 % d'impôt sur la plus-value, plus des prélèvements sociaux : 17,2 % hors Union "
-     "européenne, Espace économique européen et Suisse, ou seulement le prélèvement de solidarité de 7,5 % pour les "
-     "personnes affiliées à la sécurité sociale de ces pays. Des abattements s'appliquent selon la durée de détention : "
-     "exonération d'impôt après 22 ans et de prélèvements sociaux après 30 ans (" + PV_NR + ").</p>"),
+     '<p>Pour un particulier non-résident qui vend un logement en France, le taux de l’impôt sur la plus-value imposable est de 19 %. Les prélèvements sociaux s’élèvent en principe à 17,2 %. La durée de détention ouvre droit à une exonération d’impôt après 22 ans et de prélèvements sociaux après 30 ans. Voir la <a class="link" href="https://www.impots.gouv.fr/international-particulier/questions/je-vends-un-bien-immobilier-comment-et-quel-taux-suis-je-impose" target="_blank" rel="noopener">fiche de la direction générale des Finances publiques du 27 janvier 2026</a>.</p>'
+     '<p>L’exonération de CSG et de CRDS concerne les personnes qui relèvent d’un régime de sécurité sociale d’un autre État de l’Espace économique européen ou de la Suisse et qui ne sont pas affiliées au régime obligatoire français.</p>'
+     '<p>Pour le régime britannique, trois conditions se cumulent. Il faut relever de la sécurité sociale britannique, avoir la nationalité ou la résidence légale du Royaume-Uni ou d’un pays de l’Union européenne et ne pas être à la charge d’un régime obligatoire français de sécurité sociale. Le prélèvement de solidarité de 7,5 % reste dû dans ces cas d’exonération. Voir la <a class="link" href="https://www.impots.gouv.fr/sites/default/files/formulaires/2048-imm/2026/2048-imm_5458.pdf#page=11" target="_blank" rel="noopener">notice 2048-IMM de mai 2026, page 11</a>.</p>'),
     ("representant", "Le représentant fiscal",
-     "<p>Il n'est pas nécessaire si vous vivez dans l'Union européenne, en Islande ou en Norvège, si le prix ne dépasse "
-     "pas 150 000 euros par vendeur, ou si la plus-value est totalement exonérée. Sinon, le notaire vous orientera vers "
-     "un représentant accrédité.</p>"),
+     '<p>La dispense automatique de représentant fiscal concerne les vendeurs domiciliés fiscalement dans l’Union européenne, en Islande ou en Norvège. Elle s’applique aussi si le prix de vente ne dépasse pas 150 000 € par vendeur ou si la durée de détention exonère la plus-value à la fois d’impôt sur le revenu et de prélèvements sociaux. Le notaire peut vérifier les conditions avant la mise en vente.</p>'),
     ("exonerations", "Les exonérations pour les anciens résidents",
      "<p>Si le bien était votre résidence principale avant votre départ, ou dans certaines limites, des exonérations "
      "existent sous conditions strictes. Le notaire les vérifie avant la vente : posez-lui la question dès "
@@ -597,11 +592,9 @@ fr(
     ("Peut-on vendre sans revenir en France ?",
      "Oui : mandat et compromis signés électroniquement, acte par procuration."),
     ("Quel impôt paie un non-résident sur la plus-value ?",
-     "19 % plus 17,2 % de prélèvements sociaux, ou 7,5 % pour les affiliés à une sécurité sociale de l'Union européenne, "
-     "de l'Espace économique européen ou de Suisse, avec des abattements pour durée de détention."),
+     'Le taux est de 19 % sur la plus-value imposable d’un particulier. Les prélèvements sociaux s’élèvent en principe à 17,2 %. Si les conditions d’exonération de CSG et de CRDS pour l’Espace économique européen, la Suisse ou le Royaume-Uni sont réunies, seul le prélèvement de solidarité de 7,5 % reste dû au titre des prélèvements sociaux.'),
     ("Ai-je besoin d'un représentant fiscal ?",
-     "Pas si vous vivez dans l'Union européenne, en Islande ou en Norvège, si le prix est d'au plus 150 000 euros par "
-     "vendeur, ou si la plus-value est totalement exonérée."),
+     'La dispense automatique de représentant fiscal concerne les vendeurs domiciliés fiscalement dans l’Union européenne, en Islande ou en Norvège. Elle s’applique aussi si le prix de vente ne dépasse pas 150 000 € par vendeur ou si la durée de détention exonère la plus-value à la fois d’impôt sur le revenu et de prélèvements sociaux.'),
     ("L'estimation est-elle payante ?",
      "Non, elle est offerte et sans engagement."),
   ],

@@ -132,24 +132,24 @@ P.append(dict(
 
 # ---------------------------------------------------------------------------------------------- 3. FONDS DE COMMERCE À VENDRE
 P.append(dict(
-  id="fonds", path="/fonds-de-commerce-a-vendre-dijon/", date=DATE, date_fr=DATE_FR,
+  id="fonds", path="/fonds-de-commerce-a-vendre-dijon/", date="2026-12-14", date_fr="14 décembre 2026",
   service="Vente de fonds de commerce à Dijon", service_type="Cession de fonds de commerce", city="Dijon",
   title="Fonds de commerce à vendre à Dijon : reprendre une affaire",
   description="Restaurant, hôtel, boutique : les fonds de commerce à vendre à Dijon et la reprise avec Shawez Ali, agent immobilier. Dossier sous confidentialité.",
   label="Fonds de commerce",
   h1="Fonds de commerce à vendre <em>à Dijon.</em>",
   h1_plain="Fonds de commerce à vendre à Dijon",
-  lede="Vous voulez reprendre un restaurant, un hôtel ou une boutique à Dijon ? Les affaires en vente, et la façon dont je travaille avec les repreneurs : dossier complet sous confidentialité, visite discrète, offre financée.",
+  lede="Vous cherchez un restaurant, un hôtel ou une boutique à Dijon ? Avant de comparer les prix, vérifiez ce qui est inclus dans la cession et le loyer qui restera à payer.",
   image="/assets/shawez-ali-hotel-commerce-dijon.webp", image_alt="Shawez Ali dans la réception d'un hôtel à vendre à Dijon", img_w=720, img_h=900,
   crumbs=[("Fonds de commerce à vendre à Dijon", "/fonds-de-commerce-a-vendre-dijon/")],
   intro="Reprendre un commerce, c'est acheter une activité qui tourne déjà : un emplacement, une clientèle, un bail, souvent une équipe. Cette page s'adresse aux repreneurs. Si vous vendez votre affaire, c'est par ici : " + L("/vendre-commerce-dijon/", "céder votre commerce à Dijon") + ".",
   sections=[
-    ("les-affaires-en-vente", "Les affaires en vente",
-     "<p>En octobre 2026, à l'agence GRAVELIN IMMO :</p><ul>"
-     "<li><strong>Un hôtel de 21 chambres en plein Dijon</strong>, murs et fonds, en mandat exclusif : 892 500 € honoraires inclus. Présenté en vidéo sur la page " + L("/videos-immobilier-dijon/", "Vidéos") + ".</li>"
-     "<li><strong>Un restaurant bistronomique de 155 m²</strong> près de la place des Cordeliers : 99 000 €.</li>"
-     "<li><strong>Un commerce de trottinettes électriques de 120 m²</strong> : 120 000 €.</li></ul>"
-     "<p>D'autres affaires ne sont pas publiées : le vendeur ne veut pas que ses clients, ses salariés ou ses fournisseurs l'apprennent par une annonce. Dites-moi ce que vous cherchez (activité, budget, apport, secteur) et je vous les présente si elles correspondent. Les prix changent et les affaires partent vite : appelez-moi pour la liste du jour.</p>"),
+    ("les-affaires-en-vente", "Hôtel, restaurant ou boutique à Dijon, que comprend le prix ?",
+     '<p>Ces trois exemples présentés par GRAVELIN IMMO en octobre 2026 illustrent des projets de reprise différents. Leur disponibilité et leurs conditions restent à vérifier.</p>'
+     '<ul><li><strong>Hôtel de 21 chambres dans le centre de Dijon.</strong> Le projet réunissait les murs et le fonds. Pour le comparer avec une reprise du seul fonds, séparez la valeur du bâtiment de celle de l’activité. <a class="link" href="/videos/dijon-hotel-21-chambres/">Voir la visite de l’hôtel</a>.</li>'
+     '<li><strong>Restaurant près de la place des Cordeliers.</strong> Pour un fonds seul, demandez le bail et la liste du matériel compris dans le prix. Vérifiez notamment à qui appartiennent les équipements de cuisine.</li>'
+     '<li><strong>Boutique de trottinettes électriques.</strong> Distinguez le prix du fonds du montant du stock de pièces et d’accessoires à reprendre.</li></ul>'
+     '<p>Pour <a class="link" href="/contact/">vérifier les affaires disponibles à Dijon</a>, précisez votre activité, le secteur recherché, votre apport et votre budget, en indiquant si vous souhaitez aussi acheter les murs.</p>'),
     ("le-dossier", "Recevoir le dossier complet",
      "<p>Vous recevez tout de suite les informations publiques : activité, surface, prix, loyer. Pour les chiffres détaillés (bilans, chiffre d'affaires, bail, liste du personnel, inventaire), je vous envoie un engagement de confidentialité à signer, avec une copie de votre pièce d'identité. Dès qu'il me revient signé, je vous envoie le dossier, sans attendre.</p>"),
     ("comment-se-passe-une-reprise", "Comment se passe une reprise",

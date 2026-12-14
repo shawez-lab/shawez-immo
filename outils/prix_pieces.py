@@ -59,7 +59,7 @@ def bloc():
             '<p>Le trait vertical marque le prix médian entre le premier et le troisième quartile. Un quart des ventes se situe sous la borne basse et un quart au-dessus de la borne haute, à l’effet des ex æquo près. '
             'Le prix au m² est calculé vente par vente sur la surface bâtie, qui peut différer de la surface Carrez. Les médianes de prix et de surface sont calculées séparément. '
             'Ces repères décrivent les ventes passées. Vous pouvez aussi <a href="/prix-immobilier-dijon/#ventes-semestre">comparer les prix de janvier à juin en 2025 et 2026 à Dijon</a>.</p></details>'
-            '</section><!-- /dvf-pieces -->')
+            '</section>' + guide_t3() + '<!-- /dvf-pieces -->')
 
 def appliquer(s):
     s=re.sub(r'<!-- dvf-pieces -->.*?<!-- /dvf-pieces -->','',s,flags=re.S)
@@ -72,5 +72,60 @@ def appliquer(s):
     i = s.index('</p>', s.index(entree)) + 4
     return (s[:i]+'<!-- acces-pieces --><div class="est-reperes" role="group" aria-label="Accès direct">'
             '<a class="dp-acces" href="#prix-par-pieces">Prix par pièces</a>'
-            '<a href="#quartiers">Les 9 quartiers</a><a href="#faq">Questions</a>'
+            '<a href="#t3-dijon">T3 de 60&nbsp;m²</a><a href="#quartiers">Les 9 quartiers</a><a href="#faq">Questions</a>'
             '</div><!-- /acces-pieces -->'+s[i:])
+
+
+# Recoupe géographique sur les trois années civiles complètes. Ne pas mélanger
+# cette sélection à la série semestrielle, qui inclut toutes les surfaces.
+# Empreinte DVF ed0d77943c935cc01c9c2a7c6a16227c292b30af0fd466b56d22464001dfb64e
+TROIS_PIECES = (
+    ('Bourroches, Port du Canal, Valendons et Montagne Sainte-Anne', 'bourroches-port-du-canal-valendons-montagne-sainte-anne', 85, 145000),
+    ('Centre-ville', 'centre-ville', 121, 160000),
+    ('Chevreul et Parc', 'chevreul-parc', 125, 145000),
+    ('Fontaine d’Ouche, Faubourg Raines, Larrey et Motte Giron', 'fontaine-d-ouche-faubourg-raines-larrey-motte-giron', 92, 98775),
+    ('Grésilles', 'gresilles', 16, None),
+    ('Maladière, Drapeau et Clemenceau', 'maladiere-drapeau-clemenceau', 99, 143500),
+    ('Montchapet', 'montchapet', 140, 155000),
+    ('Université', 'universite', 79, 137890),
+    ('Varennes, Toison d’Or et Joffre', 'varennes-toison-d-or-joffre', 85, 180000),
+)
+
+
+def guide_t3():
+    if len({q[1] for q in TROIS_PIECES}) != 9 or sum(q[2] for q in TROIS_PIECES) != 842:
+        raise ValueError('Répartition des T3 à vérifier')
+    lignes = []
+    for nom, slug, n, prix in TROIS_PIECES:
+        if (n < 30) != (prix is None):
+            raise ValueError('Seuil de publication des T3 à vérifier')
+        valeur = chiffre(prix) + '&nbsp;€' if prix else '—'
+        lignes.append(f'<tr><th scope="row" style="white-space:normal;overflow-wrap:anywhere">'
+                      f'<a href="/estimation-immobiliere-dijon/{slug}/">{nom}</a></th>'
+                      f'<td>{n}</td><td>{valeur}</td></tr>')
+    return (
+        '<section class="shell dq dq-section" id="t3-dijon" aria-labelledby="titre-t3-dijon">'
+        '<p class="dq-kicker">Guide du 14 décembre 2026 · Dijon</p>'
+        '<h2 id="titre-t3-dijon">Combien se vend un T3 de 60&nbsp;m² à Dijon&nbsp;?</h2>'
+        '<p>À Dijon, le prix médian des trois-pièces de 55 à 65&nbsp;m² atteint <strong>148&#8239;000&nbsp;€</strong> '
+        'sur 842 ventes enregistrées de 2023 à 2025 dans les données DVF. À Montchapet, la médiane se situe '
+        'à 155&#8239;000&nbsp;€ pour 140 ventes, contre 137&#8239;890&nbsp;€ pour 79 ventes dans le quartier Université.</p>'
+        '<div class="dq-scroll" role="region" aria-label="Comparaison des trois-pièces par quartier" tabindex="0">'
+        '<table><caption>T3 de 55 à 65&nbsp;m² vendus à Dijon de 2023 à 2025. Prix total de vente.</caption>'
+        '<thead><tr><th scope="col">Quartier</th><th scope="col">Ventes</th><th scope="col">Médiane</th></tr></thead>'
+        '<tbody>' + ''.join(lignes) + '</tbody></table></div>'
+        '<p class="dq-note">Aux Grésilles, 16 ventes correspondent à ces critères. Pour cette comparaison par surface, '
+        'une médiane est publiée à partir de 30 ventes par secteur.</p>'
+        '<h3>Quel prix retenir pour votre appartement&nbsp;?</h3>'
+        '<p>Pour un T3 de 60&nbsp;m² à Chevreul, partez des 125 ventes du secteur Chevreul et Parc. '
+        'La moitié des prix se situe à 145&#8239;000&nbsp;€ ou moins. Avant de fixer un prix, vérifiez si les ventes '
+        'les plus proches comprenaient un garage ou une cave. Ces annexes peuvent être comprises dans le prix de l’acte.</p>'
+        '<p>Comparez ensuite l’étage, la présence d’un ascenseur et les travaux votés dans la copropriété. '
+        'Deux appartements de même surface peuvent laisser à l’acheteur des budgets de travaux très différents.</p>'
+        '<p>Les 331 T3 du <a href="#prix-par-pieces">premier semestre 2026</a> couvrent toutes les surfaces. '
+        'Comparer directement les deux médianes ne permet donc pas de mesurer une hausse des prix.</p>'
+        '<div class="dq-method"><p>Sources · <a href="' + SOURCE + '">Ventes DVF géolocalisées de la DGFiP et d’Etalab</a>, '
+        'années complètes 2023 à 2025, et <a href="https://api-carto.dijon.fr/arcgis/rest/services/OPENDATA/opendata/FeatureServer/66">'
+        'contours des quartiers de Dijon</a>. Sélection du 14 décembre 2026. Un seul logement par vente, '
+        'trois pièces principales et surface bâtie de 55 à 65&nbsp;m² inclus. La surface bâtie peut différer de la surface Carrez.</p></div>'
+        '<p><a class="dq-button" href="#formulaire">Demander un avis de valeur à Dijon →</a></p></section>')

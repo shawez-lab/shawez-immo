@@ -191,6 +191,7 @@ en(
 # --------------------------------------------------------------------------------------------- 4. LOCATION TOURISTIQUE
 en(
   id="en-holiday-let", path="/en/holiday-rental-rules-burgundy/", theme="homes",
+  date_fr="14 December 2026", date_modified="2026-12-14",
   title="Letting a holiday home in Burgundy: the rules",
   description="Registration, energy rating, tax allowances, town hall and copropriété rules: letting a furnished "
               "holiday home in Burgundy after the Le Meur law.",
@@ -214,10 +215,8 @@ en(
      "require a change-of-use authorisation, E from 2028, and every holiday let must be rated between A and D from "
      "2034. Check the rating before you buy with a letting plan.</p>"),
     ("tax", "The tax allowances",
-     "<p>For income from 2025, under the simplified regime, an unclassified holiday let gets a 30% allowance up to "
-     "15,000 euros of rent a year; a classified one, from one to five stars, gets 50% up to 77,700 euros. The tourist "
-     "tax is collected from guests. " + L("/en/renting-out-french-property-as-a-non-resident/",
-     "Rental income tax for non-residents") + ".</p>"),
+     '<p>For a classified furnished holiday let, the annual micro-BIC turnover threshold rose from €77,700 in 2025 to €83,600 in 2026. For an unclassified furnished holiday let, it stayed at €15,000 in both years. The thresholds exclude VAT. Eligibility generally depends on turnover in the previous year or the year before that.</p>'
+     '<p>For eligible 2025 income, the flat-rate allowance was 50% for classified lets and 30% for unclassified lets. The French tax authority lists the <a class="link" href="https://www.impots.gouv.fr/professionnel/questions/si-mon-chiffre-daffaires-augmente-est-ce-que-je-change-de-regime-juridique" target="_blank" rel="noopener">2025 and 2026 turnover thresholds</a> and the <a class="link" href="https://www.impots.gouv.fr/particulier/les-locations-meublees" target="_blank" rel="noopener">2025 allowances for furnished rentals</a>. See also <a class="link" href="/en/renting-out-french-property-as-a-non-resident/">rental income tax for non-residents</a>.</p>'),
     ("local", "Local rules",
      "<p>Communes can limit the letting of a main home to 90 days a year instead of 120, and those with many second "
      "homes can set quotas. In a copropriété, the rules may ban holiday lets, and a two-thirds majority can now add "
@@ -234,8 +233,7 @@ en(
      "The minimum rating rises over time: F in 2025 in some areas, E from 2028, and between A and D for every holiday "
      "let from 2034."),
     ("How is holiday rental income taxed?",
-     "Under the simplified regime, with a 30% allowance up to 15,000 euros for unclassified lets, or 50% up to 77,700 "
-     "euros for classified ones, for income from 2025."),
+     'For 2025 income under micro-BIC, the allowance was 50% for classified furnished holiday lets and 30% for unclassified ones. In 2026, the annual turnover thresholds excluding VAT are €83,600 and €15,000 respectively. Eligibility generally depends on turnover in the previous year or the year before that.'),
     ("Can my copropriété ban holiday lets?",
      "It can, depending on its rules, and a two-thirds majority can now add such a ban in some cases."),
   ],
@@ -248,6 +246,7 @@ en(
 # --------------------------------------------------------------------------------------------- 5. CHAMBRES D'HÔTES
 en(
   id="en-bnb", path="/en/running-a-b-and-b-in-burgundy/", theme="homes",
+  date_fr="14 December 2026", date_modified="2026-12-14",
   title="Running a B&B (chambres d'hôtes) in Burgundy",
   description="Five rooms and fifteen guests at most, declaration at the town hall, breakfast, tax and the house to "
               "look for: running chambres d'hôtes in Burgundy.",
@@ -272,9 +271,8 @@ en(
      "<p>Chambres d'hôtes must be declared at the town hall before opening. The tourist tax is collected from guests. "
      "Serving meals with alcohol, the table d'hôtes, requires a licence: ask the town hall.</p>"),
     ("tax", "Tax",
-     "<p>Under the simplified regime, income from chambres d'hôtes benefits from a 50% allowance up to 77,700 euros a "
-     "year, for income from 2025 (" + LE_MEUR + "). Above certain amounts, social contributions apply: an accountant "
-     "will set up the right status.</p>"),
+     '<p>For chambres d’hôtes, the annual micro-BIC turnover threshold, excluding VAT, rose from €77,700 in 2025 to €83,600 in 2026. Eligibility generally depends on turnover in the previous year or the year before that.</p>'
+     '<p>For 2025 income under micro-BIC, the flat-rate allowance for chambres d’hôtes was 50%. The French tax authority lists the <a class="link" href="https://www.impots.gouv.fr/professionnel/questions/si-mon-chiffre-daffaires-augmente-est-ce-que-je-change-de-regime-juridique" target="_blank" rel="noopener">2025 and 2026 turnover thresholds</a> and the <a class="link" href="https://www.impots.gouv.fr/particulier/les-locations-meublees" target="_blank" rel="noopener">2025 allowances for furnished rentals</a>.</p>'),
     ("house", "The house to look for",
      "<ul>"
      "<li>Rooms that can each have their own bathroom.</li>"
@@ -296,7 +294,7 @@ en(
     ("Do I need a licence to serve wine at dinner?",
      "Yes, serving alcohol with meals requires a licence. Ask the town hall."),
     ("How is the income taxed?",
-     "Under the simplified regime, with a 50% allowance up to 77,700 euros a year, for income from 2025."),
+     'For 2025 income from chambres d’hôtes under micro-BIC, the allowance was 50%. The annual turnover threshold excluding VAT rose from €77,700 in 2025 to €83,600 in 2026. Eligibility generally depends on turnover in the previous year or the year before that.'),
   ],
   links=[("Letting a holiday home", "/en/holiday-rental-rules-burgundy/"),
          ("Buying a château in Burgundy", "/en/buying-a-chateau-in-burgundy/"),

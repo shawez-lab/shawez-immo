@@ -340,13 +340,13 @@
     "sha256": "33b926ebf1fd7dac5a08096ef64db9fb966dc7b04f00747b8a6ac1c916d5e7c1",
     "titre": "Un trois-pièces de 49,08 m² Carrez entre rue et cour",
     "paragraphes": [
-      "Cet appartement à Dijon présente une exposition nord-sud. Il compte une chambre, une cuisine ouverte semi-équipée et une cave. Le chauffage électrique est individuel.",
+      "Cet appartement à Dijon présente une exposition nord-sud. Il compte une chambre, une cuisine semi-équipée et une cave. Le chauffage électrique est individuel.",
       "Certaines images proposent un aménagement virtuel. Pour vérifier ce qui existe sur place, rapprochez le plan des photos et relevez les dimensions de chaque pièce pendant la visite."
     ],
     "lien": null,
     "sha256_redaction": "9bd3cf6afa68e7e550bce4244818b3503b0255e34360221e76b31c4cdc5870cc",
     "complements": [
-      "Le logement comporte une salle d’eau. La cuisine est de type américain et les fenêtres donnent sur deux côtés, rue et cour. La fiche de copropriété indique quinze lots au total. Pour lire les charges, rapprochez le dernier appel de fonds de la quote-part mentionnée ci-dessous."
+      "Le logement comporte une salle d’eau. Les fenêtres donnent sur deux côtés, rue et cour. La fiche de copropriété indique quinze lots au total. Pour lire les charges, rapprochez le dernier appel de fonds de la quote-part mentionnée ci-dessous."
     ]
   },
   "513": {
@@ -366,13 +366,13 @@
     "sha256": "2d68e761dee38f0365dabbb7f698979b1d555b35e0ccf99d37da2cf73cd88a38",
     "titre": "Trois chambres au deuxième étage sans ascenseur",
     "paragraphes": [
-      "Le séjour de 17,1 m², les trois chambres, la cuisine et la salle de bains composent ce quatre-pièces de 68,36 m² à Dijon. Le logement dispose aussi d’un balcon, d’une cave et d’un grenier.",
+      "Le séjour de 17,1 m², les trois chambres, la cuisine et la salle de bains composent ce quatre-pièces de 68,36 m² à Dijon. Le logement comprend aussi deux balcons, une cave et un grenier.",
       "Un rafraîchissement est à prévoir. Le chauffage urbain est compris dans les charges de copropriété. Demandez le dernier relevé pour connaître leur détail."
     ],
     "lien": null,
     "sha256_redaction": "b4d5ee08de3c6d5248e14934eb2af26bbf04a93bcc1343c290a0b393111c39aa",
     "complements": [
-      "L’appartement se situe au deuxième étage. Le balcon et les deux espaces de stockage, l’un sous les toits et l’autre en sous-sol, complètent les pièces d’habitation. La cuisine est séparée du séjour."
+      "L’appartement se situe au deuxième étage. Les deux balcons et les deux espaces de stockage, l’un sous les toits et l’autre en sous-sol, complètent les pièces d’habitation. La cuisine est séparée du séjour."
     ]
   },
   "520": {
@@ -430,9 +430,9 @@
   },
   "529": {
     "sha256": "fae073b143337d1f47a759f0de848230b0ae02ff1c4accad2e23509cef17abd4",
-    "titre": "Un accès à la terrasse sud depuis la cuisine",
+    "titre": "Une chambre et une salle de bains au rez-de-chaussée",
     "paragraphes": [
-      "À Chenôve, la cuisine donne directement sur la terrasse et permet aussi de descendre au sous-sol. Le double séjour traversant, une chambre et une salle de bains occupent le même niveau.",
+      "À Chenôve, la cuisine permet de rejoindre directement le sous-sol. Le double séjour traversant, une chambre et une salle de bains occupent le même niveau.",
       "Trois autres chambres, une mansarde et une seconde salle de bains se trouvent à l’étage. La maison dispose également d’un terrain clos de 312 m² et d’un garage."
     ],
     "lien": [
@@ -516,7 +516,7 @@
     "sha256": "01e5a10d407a56dd5b4ff7592d238f5026159eacb60997ccd55a799b502e805a",
     "titre": "Des parcelles viabilisées à Bligny-sur-Ouche",
     "paragraphes": [
-      "Le lotissement propose des terrains raccordés à l’eau et à l’électricité. La surface de 1 500 m² correspond au maximum annoncé pour l’opération. Demandez le plan des lots encore disponibles et leur superficie individuelle.",
+      "Le lotissement de Bligny-sur-Ouche propose des terrains viabilisés. La surface de 1 500 m² correspond au maximum annoncé pour l’opération. Demandez le plan des lots encore disponibles et leur superficie individuelle.",
       "Avant de choisir une parcelle, repérez l’accès depuis la voie de desserte et la position des branchements par rapport à l’implantation envisagée."
     ],
     "lien": [
@@ -525,7 +525,7 @@
     ],
     "sha256_redaction": "529028dbf0ec1fea044d3e9d60a96f3effe53a6d67b3acaa2e5f7e2a797b63d6",
     "complements": [
-      "Les terrains constructibles sont proposés en lotissement dans la vallée de l’Ouche. La viabilisation comprend les branchements d’eau et d’électricité. Vérifiez l’emprise disponible pour le projet sur le plan du lot choisi.",
+      "Les terrains constructibles sont proposés en lotissement dans la vallée de l’Ouche. Demandez le détail des raccordements pour chaque parcelle. Vérifiez l’emprise disponible pour le projet sur le plan du lot choisi.",
       "Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : www.georisques.gouv.fr."
     ]
   },

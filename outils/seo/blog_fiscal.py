@@ -71,6 +71,7 @@ en(
 # --------------------------------------------------------------------------------------------- 2. REVENUS LOCATIFS
 en(
   id="en-rental-tax", path="/en/renting-out-french-property-as-a-non-resident/", theme="money",
+  date_fr="14 December 2026", date_modified="2026-12-14",
   title="Renting out your French property from abroad: tax",
   description="How rental income from a French property is taxed when you live abroad: the declaration, the minimum "
               "rates, social charges, furnished or unfurnished lets.",
@@ -94,15 +95,11 @@ en(
      "euros for the income received in 2025, and 30% above it. You can ask for the average rate instead, calculated on "
      "your worldwide income, when it is lower; it is then applied only to the French income (" + NR_FICHE + ").</p>"),
     ("social", "Social charges",
-     "<p>Rental income also bears social charges: 17.2% for unfurnished lets. The 2026 social security law raised the "
-     "rate on furnished rental income to 18.6% (" + CSG + "). If you are covered by the social security of a country of "
-     "the European Union, the European Economic Area or Switzerland, a reduced 7.5% solidarity levy applies instead: "
-     "check your own case.</p>"),
+     '<p>In its guidance updated on 17 July 2026, the French tax authority lists <a class="link" href="https://www.impots.gouv.fr/particulier/questions/je-donne-un-bien-en-location-dois-je-payer-des-prelevements-sociaux" target="_blank" rel="noopener">social levies on rental income</a> of 17.2% for unfurnished lettings and 18.6% for non-professional furnished lettings. These rates apply to net taxable rental income where the levies on income from assets are due.</p>'
+     '<p>Non-residents covered by a compulsory health insurance scheme in the EEA, the UK or Switzerland can qualify for an exemption from CSG and CRDS if a compulsory French scheme does not cover their healthcare costs. The 7.5% solidarity levy still applies in that case. See the <a class="link" href="https://www.impots.gouv.fr/international-particulier/questions/je-suis-non-resident-suis-je-redevable-des-contributions" target="_blank" rel="noopener">exemption conditions for non-residents</a>.</p>'),
     ("furnished", "Furnished or unfurnished, long or short term",
-     "<p>A long-term furnished let often gives a better allowance on the income. Short-term holiday lets follow "
-     "stricter rules since the Le Meur law of 2024: for income from 2025, the simplified regime gives a 30% allowance "
-     "up to 15,000 euros for unclassified holiday lets, and 50% up to 77,700 euros for classified ones (" + LE_MEUR
-     + "). See " + L("/en/holiday-rental-rules-burgundy/", "letting a holiday home in Burgundy") + ".</p>"),
+     '<p>For long-term furnished lettings and classified furnished holiday lets, the annual micro-BIC turnover threshold rose from €77,700 in 2025 to €83,600 in 2026. For unclassified furnished holiday lets, it stayed at €15,000. These amounts exclude VAT. Eligibility generally depends on turnover in the previous year or the year before that.</p>'
+     '<p>For eligible 2025 income under micro-BIC, the flat-rate allowance was 50% for long-term furnished lettings and classified furnished holiday lets, and 30% for unclassified furnished holiday lets. The French tax authority lists the <a class="link" href="https://www.impots.gouv.fr/professionnel/questions/si-mon-chiffre-daffaires-augmente-est-ce-que-je-change-de-regime-juridique" target="_blank" rel="noopener">2025 and 2026 turnover thresholds</a> and the <a class="link" href="https://www.impots.gouv.fr/particulier/les-locations-meublees" target="_blank" rel="noopener">2025 allowances for furnished rentals</a>. See also <a class="link" href="/en/holiday-rental-rules-burgundy/">the rules for holiday lets in Burgundy</a>.</p>'),
     ("advice", "Get the right advice",
      "<p>These rules change often. A French accountant who works with non-residents will choose the most suitable regime with "
      "you. My role is to find the property and the tenant: I find tenants, prepare the lease and do the check-in, then "
@@ -116,8 +113,7 @@ en(
      "20% up to 29,579 euros of income received in 2025, and 30% above, unless the average rate on your worldwide "
      "income is lower."),
     ("Do non-residents pay French social charges on rental income?",
-     "Yes: 17.2% for unfurnished lets, 18.6% for furnished lets since 2026, or a 7.5% levy for people covered by an EU, "
-     "EEA or Swiss social security scheme."),
+     'The July 2026 guidance gives rates of 17.2% for unfurnished and 18.6% for non-professional furnished lettings on net taxable income subject to these levies. Non-residents covered by a compulsory EEA, UK or Swiss health insurance scheme whose healthcare costs are not covered by a compulsory French scheme may qualify for exemption from CSG and CRDS. The 7.5% solidarity levy then remains due.'),
     ("Do you manage rental properties?",
      "No. I find the tenant, prepare the lease and do the check-in; the management stays with you."),
   ],
@@ -130,6 +126,7 @@ en(
 # --------------------------------------------------------------------------------------------- 3. PLUS-VALUE NON-RÉSIDENT
 en(
   id="en-cgt", path="/en/selling-french-property-as-a-non-resident-tax/", theme="money",
+  date_fr="14 December 2026", date_modified="2026-12-14",
   title="Selling a French property as a non-resident: the tax",
   description="Capital gains tax for non-residents in France: the 19% rate, social charges, the holding-period "
               "allowances, the fiscal representative, and who pays at the sale.",
@@ -147,11 +144,9 @@ en(
         "from the tax administration (" + PV_NR + ").",
   sections=[
     ("rate", "The rate",
-     "<p>Non-residents pay income tax of 19% on the gain, plus social charges. The social charges are 17.2% for people "
-     "living outside the European Union, the European Economic Area and Switzerland. People covered by the social "
-     "security of an EU or EEA country or of Switzerland do not pay the CSG and CRDS, only the 7.5% solidarity levy; "
-     "the administration states that the levy still applies to residents of the United Kingdom. A surtax applies to "
-     "gains above 50,000 euros.</p>"),
+     '<p>For a non-resident individual selling a home in France, the income tax rate on the taxable gain is 19%. The standard rate of social levies is 17.2%. Holding periods and exemptions can affect the amounts due. A separate tax can apply to net taxable gains above €50,000 after allowances.</p>'
+     '<p>Individuals covered by a compulsory social security scheme in another EEA country or Switzerland and unaffiliated with the compulsory French scheme are exempt from CSG and CRDS.</p>'
+     '<p>For the UK exemption from CSG and CRDS, all three conditions must be met. The seller must be covered by UK social security, be a national or legal resident of the UK or an EU country, and have no healthcare costs borne by a compulsory French social security scheme. The 7.5% solidarity levy still applies when CSG and CRDS are waived. See the <a class="link" href="https://www.impots.gouv.fr/sites/default/files/formulaires/2048-imm/2026/2048-imm_5458.pdf#page=11" target="_blank" rel="noopener">May 2026 tax notice 2048-IMM, page 11</a> and page 12 for the additional tax.</p>'),
     ("allowances", "The allowances for holding time",
      "<p>For the income tax, the gain is reduced by 6% a year from the sixth to the twenty-first year of ownership, and "
      "4% in the twenty-second: after 22 years, it is exempt. For the social charges, the allowance is slower, and the "
@@ -160,10 +155,7 @@ en(
      "<p>Two exemptions can concern people who once lived in France: the sale of their former main home, and an "
      "exemption up to 150,000 euros of gain. Both have strict conditions, which the notaire checks.</p>"),
     ("representative", "The fiscal representative",
-     "<p>A non-resident seller must usually appoint an accredited fiscal representative in France, who answers for the "
-     "tax. No representative is needed if you live in the European Union, Iceland or Norway, if the price is 150,000 "
-     "euros or less per seller, or if the gain is fully exempt. Otherwise, the notaire will point you to accredited "
-     "companies.</p>"),
+     '<p>A seller who is tax resident in the EU, Iceland or Norway is automatically exempt from appointing a fiscal representative in France. The exemption also applies if the sale price is €150,000 or less per seller, or if the holding period exempts the gain from both income tax and social levies. See the <a class="link" href="https://www.impots.gouv.fr/international-particulier/questions/je-vends-un-bien-immobilier-comment-et-quel-taux-suis-je-impose" target="_blank" rel="noopener">French tax authority guidance of 27 January 2026</a>.</p>'),
     ("payment", "Who pays, and when",
      "<p>The notaire calculates the tax, files the return and pays it out of the sale price at the signing. You receive "
      "the net amount. If you have other French income, the gain is also mentioned on your income tax return.</p>"),
@@ -174,14 +166,12 @@ en(
   ],
   faq=[
     ("What is the capital gains tax rate for non-residents in France?",
-     "19% income tax plus social charges: 17.2%, or 7.5% for people covered by an EU, EEA or Swiss social security "
-     "scheme. A surtax applies above 50,000 euros of gain."),
+     'For individuals, the rate is 19% on the taxable gain. The usual social levies are 17.2%. If the EEA, Swiss or UK conditions for exemption from CSG and CRDS are met, the 7.5% solidarity levy remains due. A separate tax may apply above €50,000 of net taxable gain.'),
     ("When is a gain exempt?",
      "After 22 years of ownership for the income tax and 30 years for the social charges, or under the specific "
      "exemptions for former residents."),
     ("Do I need a fiscal representative?",
-     "Not if you live in the EU, Iceland or Norway, if the price is 150,000 euros or less per seller, or if the gain is "
-     "fully exempt. Otherwise, yes."),
+     'A seller who is tax resident in the EU, Iceland or Norway is automatically exempt from appointing a fiscal representative in France. The exemption also applies if the sale price is €150,000 or less per seller, or if the holding period exempts the gain from both income tax and social levies.'),
     ("Who pays the tax?",
      "The notaire pays it out of the sale price at the signing."),
   ],

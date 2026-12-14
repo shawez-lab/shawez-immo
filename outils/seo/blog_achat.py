@@ -685,6 +685,7 @@ en(
 # --------------------------------------------------------------------------------------------- 12. VEFA
 en(
   id="en-vefa", path="/en/buying-off-plan-vefa-france/", theme="buying",
+  date_fr="14 December 2026", date_modified="2026-12-14",
   title="Buying a new-build off-plan (VEFA) in France",
   description="Reservation contract, staged payments set by law, lower notaire costs, handover and builders' liability: "
               "how buying off-plan works in France.",
@@ -699,7 +700,7 @@ en(
         "frames each step, from the reservation to the handover.",
   sections=[
     ("reservation", "The reservation contract",
-     "<p>If the developer asks for a reservation deposit, check the date planned for the final deed. The cap is 5% of the price for a wait of less than one year and 2% for one to two years. No deposit may be requested for a longer wait. As a private buyer, you have the "
+     "<p>If the developer asks for a reservation deposit, check the date planned for the final deed. Under <a class=\"link\" href=\"https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039041555\" hreflang=\"fr\">Article R261-28 of the French Construction and Housing Code</a>, the deposit is capped at 5% of the estimated sale price if the sale is due within one year, including exactly one year. The cap falls to 2% for a period of more than one year and up to two years. No deposit can be required beyond two years. As a private buyer, you have the "
      "10-day cooling-off period.</p>"),
     ("payments", "Staged payments set by law",
      "<p>You pay as the building progresses, with caps set by law: up to 35% when the foundations are finished, 70% "
@@ -718,7 +719,7 @@ en(
   ],
   faq=[
     ("How much deposit for an off-plan reservation?",
-     "Up to 5% if the final deed is scheduled in less than a year, 2% from one to two years, and no deposit beyond two years."),
+     "The cap is 5% of the estimated sale price for a period of one year or less, and 2% for more than one year up to and including two years. No deposit can be required beyond two years."),
     ("When do I pay for an off-plan home?",
      "Cumulative limits are 35% at foundation completion, 70% when weather-tight and 95% on completion. The final 5% is due at handover if the property conforms to the deed."),
     ("Are the notaire's costs lower for a new build?",

@@ -391,7 +391,8 @@ def page(S, voisins, annonces, annees):
     faq.append(('Combien de logements se vendent à %s chaque année ?' % N,
                 'D\'après la base DVF, %d ventes de logements à %s sur trois ans : %s. Ce sont les ventes d\'un seul appartement ou d\'une seule maison ; '
                 'les ventes en bloc, les terrains et les locaux professionnels ne sont pas comptés.' % (n, N, vol)))
-    faq.append(('D\'où viennent les prix de %s ?' % N,
+    commune = ('d’' if N[:1].lower() in 'aàâeéèêëiîïoôuùûü' else 'de ') + N
+    faq.append(('D\'où viennent les prix %s ?' % commune,
                 'Des %d ventes de logements à %s publiées dans la base « Demandes de valeurs foncières » (DVF géolocalisées, Etalab, DGFiP), '
                 'qui recense les ventes enregistrées par les services fiscaux, jusqu\'au %s. Les ventes atypiques (moins de 9 m², prix au m² anormal) sont écartées.'
                 % (n, N, S['derniere_fr'])))

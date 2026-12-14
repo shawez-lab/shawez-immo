@@ -195,6 +195,14 @@ def details(a):
     for k, lib in L:
         v = t.get(k)
         if v and v.upper() not in ('NON', 'SANS', 'AUTRE'):
+            # Les flux d'annonces peuvent omettre les accents en début de mot.
+            # Harmoniser les deux champs affichés, sans toucher aux données sources.
+            if k == 'type_cuisine':
+                v = {'equipée': 'Équipée', 'equipee': 'Équipée',
+                     'semi-equipee': 'Semi-équipée', 'semi-equipée': 'Semi-équipée',
+                     'semi-équipée': 'Semi-équipée'}.get(v.lower(), v)
+            elif k == 'mode_chauffage':
+                v = re.sub(r'(?<!\w)electrique(?!\w)', 'Électrique', v, flags=re.I)
             out.append((lib, v[0].upper() + v[1:]))
     return out
 

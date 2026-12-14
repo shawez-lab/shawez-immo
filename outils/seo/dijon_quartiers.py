@@ -332,7 +332,7 @@ def mailler(root, quartiers, an):
         if not path.exists():
             continue
         q = par_slug.get(cible)
-        lien = f'<a href="{url(q)}">Les ventes DVF de {e(q["nom"])}</a> · ' if q else ''
+        lien = f'<a href="{url(q)}">Les ventes DVF du quartier « {e(q["nom"])} »</a> · ' if q else ''
         avis = lien_avis(f'/conseils-vendeurs/{article}/')
         contenu = f'<nav class="shell dq dq-section" aria-label="Prix et estimation à Dijon"><h2>Du conseil aux ventes réelles.</h2><p>{lien}<a href="{PILIER}#quartiers">Prix et évolution dans tous les quartiers de Dijon</a></p><a class="dq-button" href="{avis}">Demander mon avis de valeur</a></nav>'
         ecrire(path, bloc(css(path.read_text()), 'dijon-quartiers-article', contenu))

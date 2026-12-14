@@ -354,6 +354,8 @@ def traiter(s, chemin):
     s=partages_conseils.appliquer(s,chemin)
     from .optimisation import appliquer as optimiser
     from .icones import appliquer as icones_site
+    from . import introductions
+    s=introductions.appliquer(s,chemin)
     return optimiser(icones_site(s), chemin)
 
 def finaliser(root):
