@@ -15599,7 +15599,25 @@
    "media": "https://2e11b6d9.shawez-immo.pages.dev/trial/2026-12-02/styles/t4-deux-balcons-originale.mp4",
    "statut": "publie",
    "instagram": false,
-   "note": "Pas sur Instagram : le bien 519 n'a pas de mot dans motscles de videos-biens.json."
+   "note": "Pas sur Instagram : le bien 519 n'a pas de mot dans motscles de videos-biens.json.",
+   "diffusions": {
+    "tiktok": {
+     "uuid": "tiktokstudio-programme-15/12-18h40-son-the-cure-Olivia-Rodrigo",
+     "url": "https://www.tiktok.com/@shawez_immo/video/7719474298510970134",
+     "date": "2026-12-15",
+     "heure": "18:40",
+     "via": "chrome",
+     "musique": "the cure - Olivia Rodrigo"
+    },
+    "youtube": {
+     "uuid": "https://youtube.com/shorts/2qanudWxrt4",
+     "url": "https://youtube.com/shorts/2qanudWxrt4",
+     "date": "2026-12-15",
+     "heure": "19:30",
+     "via": "chrome",
+     "musique": "Sunny Day (bibliothèque audio YouTube)"
+    }
+   }
   },
   {
    "id": "TR-0212-estimation-x",
@@ -18101,6 +18119,22 @@
      "url": "",
      "date": "2026-12-15",
      "heure": "13:10"
+    },
+    "tiktok": {
+     "uuid": "tiktokstudio-programme-15/12-12h00-son-Flower-In-A-Hurricane",
+     "url": "https://www.tiktok.com/@shawez_immo/video/7719473859677703427",
+     "date": "2026-12-15",
+     "heure": "12:00",
+     "via": "chrome",
+     "musique": "Flower In A Hurricane - Justice, Tame Impala, SZA"
+    },
+    "youtube": {
+     "uuid": "https://youtube.com/shorts/2gC8lewqqm4",
+     "url": "https://youtube.com/shorts/2gC8lewqqm4",
+     "date": "2026-12-15",
+     "heure": "18:30",
+     "via": "chrome",
+     "musique": "Journeyman (bibliothèque audio YouTube)"
     }
    }
   },
