@@ -6,8 +6,12 @@ name: Tâches à heure fixe (rappels de visite, e-mails du matin)
 # Chaque heure de 8 h à 22 h, cette action appelle la route : elle envoie ce qui est dû, une seule fois chacun, et ne
 # fait rien d'autre (aucune donnée n'est rendue). Les horaires sont en UTC : 6 h 07 à 20 h 07 couvre 8 h à Paris été
 # comme hiver. Le site le fait aussi de lui-même au passage des visiteurs ; ceci est la garantie.
-# Déclenchement manuel uniquement. Les fréquences historiques sont suspendues.
+# Rallumé le 15/12/2026 (décision consignée dans DECISIONS-SHAWEZ.md) : seulement les e-mails aux vendeurs qui ont
+# eux-mêmes demandé une estimation ; chaque envoi est réservé en base avant de partir, il ne peut pas partir deux fois.
+# Le suivi des particuliers (/api/prospects) n'est plus appelé ici : il écrit à des gens qui n'ont rien demandé.
 on:
+  schedule:
+    - cron: '7 6-20 * * *'
   workflow_dispatch: {}
 
 permissions: {}
@@ -19,7 +23,3 @@ jobs:
     steps:
       - name: Rappels de visite et e-mails dus
         run: curl -sS -m 30 --retry 2 --retry-delay 20 https://shawez-immo.com/api/espace/taches
-      - name: Suivi des vendeurs particuliers autorisés
-        run: curl --fail-with-body -sS -m 90 --retry 2 --retry-delay 20 'https://shawez-immo.com/api/prospects?job=1'
-
-
