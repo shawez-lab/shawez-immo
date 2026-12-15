@@ -17579,6 +17579,22 @@
      "url": "",
      "date": "2026-12-15",
      "heure": "12:20"
+    },
+    "tiktok": {
+     "uuid": "tiktokstudio-programme-15/12-19h20-son-Stop-The-Wedding-Ashe",
+     "url": "https://www.tiktok.com/@shawez_immo/video/7719566197523598614",
+     "date": "2026-12-15",
+     "heure": "19:20",
+     "via": "chrome",
+     "musique": "Stop The Wedding! - Ashe"
+    },
+    "youtube": {
+     "uuid": "https://youtube.com/shorts/xP7fF4FcmjU",
+     "url": "https://youtube.com/shorts/xP7fF4FcmjU",
+     "date": "2026-12-15",
+     "heure": "19:00",
+     "via": "chrome",
+     "musique": "Statement (bibliothèque audio YouTube)"
     }
    },
    "url": "https://www.instagram.com/reel/Dg7MqAfCZpe/",
@@ -17730,7 +17746,25 @@
     "instagram": "en_cours"
    },
    "vues_total": 157,
-   "verdict": "en_cours"
+   "verdict": "en_cours",
+   "diffusions": {
+    "tiktok": {
+     "uuid": "tiktokstudio-programme-15/12-19h55-son-Babydoll-Jamie-Miller",
+     "url": "https://www.tiktok.com/@shawez_immo/video/7719566829336775958",
+     "date": "2026-12-15",
+     "heure": "19:55",
+     "via": "chrome",
+     "musique": "Babydoll - Jamie Miller"
+    },
+    "youtube": {
+     "uuid": "https://youtube.com/shorts/B7hfqiympzA",
+     "url": "https://youtube.com/shorts/B7hfqiympzA",
+     "date": "2026-12-15",
+     "heure": "20:00",
+     "via": "chrome",
+     "musique": "Desert Rhythms (bibliothèque audio YouTube)"
+    }
+   }
   },
   {
    "id": "TR-1312-studio-bali-duel-loft-miroir",
