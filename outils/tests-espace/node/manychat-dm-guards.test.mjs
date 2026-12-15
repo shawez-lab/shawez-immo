@@ -363,3 +363,34 @@ test('Un statut de retrait reste prioritaire sur la présentation indépendante'
   f.registre.motscles.corcelles.manuel.statut = 'retirée';
   await verifierIndisponibilite(f, {post: 'mot:corcelles'});
 });
+
+// Dossier du moment : « Commente VISITE » sur l'appartement vue Notre-Dame (15/12/2026), avec le vrai registre public.
+const registreReel = JSON.parse(readFileSync(new URL('../../../videos-biens.json', import.meta.url), 'utf8'));
+const LIEN_ND = 'https://shawez-immo.com/dossier/appartement-vue-notre-dame-dijon/';
+const avecRegistre = (f, changes = {}) => { f.env.ASSETS = {async fetch() { return Response.json({...registreReel, annonces: {},
+  dossier_du_moment: {...registreReel.dossier_du_moment, depuis: '2026-01-01', jusqu_au: '2099-01-01', ...changes}}); }}; };
+
+test('dossier du moment : le mot-clé général envoie le dossier au conditionnel', async t => {
+  const f = fixture(t); avecRegistre(f);
+  const r = await f.call();
+  assert.equal(r.body.envoyer, 'oui'); assert.equal(r.body.fiche_url, LIEN_ND);
+  assert.match(r.body.message, /Si c'est pour l'appartement avec vue sur Notre-Dame/);
+  assert.match(r.body.message, /autre bien/);
+});
+test('dossier du moment expiré : réponse générale inchangée', async t => {
+  const f = fixture(t); avecRegistre(f, {jusqu_au: '2026-01-02'});
+  const r = await f.call();
+  assert.equal(r.body.envoyer, 'oui'); assert.notEqual(r.body.fiche_url, LIEN_ND);
+  assert.match(r.body.message, /Dis-moi quel bien/);
+});
+for (const ordre of ['Reel puis général', 'général puis Reel']) {
+  test(`dossier du moment : un seul message, ${ordre}`, async t => {
+    const f = fixture(t); avecRegistre(f);
+    f.modelReply = "Salut Test 👋 merci pour ton message !\nLe dossier de l'appartement avec vue sur Notre-Dame est juste en dessous.\nTu veux le visiter ou je t'appelle ?";
+    const reel = {source: 'reel', post: 'mot:notredame', comment: 'VISITE', event_id: 'ev-reel'};
+    const suite = ordre === 'Reel puis général' ? [reel, {event_id: 'ev-gen'}] : [{event_id: 'ev-gen'}, reel];
+    const a = await f.call(suite[0]), b = await f.call(suite[1]);
+    assert.equal(a.body.envoyer, 'oui'); assert.equal(a.body.fiche_url, LIEN_ND);
+    assert.equal(b.body.envoyer, 'non');
+  });
+}

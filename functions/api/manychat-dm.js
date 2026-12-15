@@ -200,6 +200,18 @@ async function videosDuMoment(env, request, jour) {
   } catch (e) { return ''; }
 }
 
+// Vidéos « Commente VISITE » en cours : ManyChat ne dit pas quel Reel est commenté. La réponse générale propose ce dossier
+// au conditionnel, sans rien affirmer (demande de Shawez du 15/12/2026 : le mot-clé doit donner un dossier tout de suite).
+// Absente, expirée, illisible ou bien indisponible : null, et la réponse générale reste celle du 31/10.
+async function dossierDuMoment(env, request, jour) {
+  try {
+    const m = (await lireJson(env, request, '/videos-biens.json')).dossier_du_moment;
+    if (!m || !m.mot || !m.libelle || (m.depuis && m.depuis > jour) || !m.jusqu_au || m.jusqu_au < jour) return null;
+    const bien = await trouverBien(env, request, 'mot:' + sansAccents(m.mot));
+    return bien && bien.ref && bien.lien ? { bien, libelle: m.libelle } : null;
+  } catch { return null; }
+}
+
 // Un Reel identifié sur une annonce indisponible ne doit pas retomber sur
 // un autre bien par mot-clé, budget ou réponse de secours.
 class BienIndisponible extends Error {}
@@ -820,14 +832,24 @@ export async function onRequest({ request, env }) {
           .bind(contact, jour).first());
         if (dejaDemande) return muet('inconnu_deja_demande');
       }
-      const tp = dejaEcrit ? sansSalut(secours(prenom, null)) : secours(prenom, null);
+      const moment = await dossierDuMoment(env, request, jour);
+      if (moment && base && !test) {
+        // Le déclencheur propre au Reel a déjà envoyé ce dossier aujourd'hui : même commentaire, pas de second message
+        const dejaDossier = await etatDm('lecture_doublon', () => base.prepare(`SELECT 1 FROM dm_instagram WHERE contact = ?1 AND ref = ?2 AND jour = ?3 AND ${ENVOYE} LIMIT 1`)
+          .bind(contact, String(moment.bien.ref), jour).first());
+        if (dejaDossier) return sansMessage('doublon_bien');
+      }
+      const brutTp = moment
+        ? `Salut${prenom ? ` ${prenom}` : ''} 👋 merci pour ton message !\nC'est Shawez, agent immobilier à Dijon.\nSi c'est pour ${moment.libelle}, le dossier est juste en dessous.\nSi c'est pour un autre bien, dis-moi lequel et je te réponds moi-même.\nWhatsApp : ${WHATSAPP}`
+        : secours(prenom, null);
+      const tp = dejaEcrit ? sansSalut(brutTp) : brutTp;
       if (!await reserverSortie()) return sansMessage('doublon');
       if (base && !test) {
         await ecritureDm('ecriture_journal', () => base.prepare('INSERT OR IGNORE INTO dm_instagram VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)')
-          .bind(evenement, contact, compte, mediaNatif||idReel(post), '', jour, 'preciser', 0, 0, 0, new Date().toISOString()).run());
+          .bind(evenement, contact, compte, mediaNatif||idReel(post), moment ? String(moment.bien.ref) : '', jour, 'preciser', 0, 0, 0, new Date().toISOString()).run());
         await noter('out', tp, '');
       }
-      return json(200, { ...attacherMedia(blocManyChat(tp, null, true),attributionToken), envoyer: 'oui', origine: 'preciser', cout: 0 });
+      return json(200, { ...attacherMedia(blocManyChat(tp, moment ? moment.bien : null, true),attributionToken), envoyer: 'oui', origine: 'preciser', cout: 0 });
     }
     if (/^(story|dm|wa)$/i.test(post || '')) {
       const c = commentaire || '';
