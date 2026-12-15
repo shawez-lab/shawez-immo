@@ -181,3 +181,7 @@ Chaque passage de `outils/sync_annonces.py` ajoute ici les changements constaté
 ## 2026-12-10
 
 - Annonce 425 : statut « retirée » → « en vente » (mention de l'agence : Coup de coeur).
+
+## 2026-12-15
+
+- Nouvelle annonce 516 : Studio à Dijon, 54 900 €.

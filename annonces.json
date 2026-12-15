@@ -3113,6 +3113,64 @@
    "type": "Studio",
    "visite_virtuelle": null
   },
+  "516": {
+   "caracteristiques": {
+    "copropriete": "OUI",
+    "copropriete_quote_part": "480 €",
+    "cp": "21000",
+    "cuisine": "Kitchenette",
+    "format_chauffage": "Individuel",
+    "mode_chauffage": "Electrique",
+    "nbetage": "1",
+    "nbpiecees": "1",
+    "nbse": "1",
+    "prix_vente": "54 900 €",
+    "type_chauffage": "Convecteur"
+   },
+   "chemin": "/vente/1-dijon/studio/802-bien",
+   "commune": "Dijon",
+   "compo_agence": "1 pièces - 11,98 m²",
+   "cp": "21000",
+   "description_expurgee": "À Dijon, entre la gare et le centre-ville, studio de 11,98 m² (loi Carrez) au 1er étage d'un immeuble ancien. Pièce de vie avec kitchenette, salle d'eau, WC. Chauffage électrique. Libre de toute occupation : à habiter tout de suite, ou à louer dans un quartier où les petites surfaces partent vite. Charges de copropriété : 120 € par trimestre. Taxe foncière : 510 €. Prix : 54 900 €. DPE F (568 kWh/m²/an) - GES C (22 kg CO2/m²/an). Montant estimé des dépenses annuelles d'énergie pour un usage standard : entre 550 € et 780 € par an (prix moyens des énergies indexés au 1er janvier 2021, abonnements compris). Contact : Shawez Ali - Gravelin Immo.",
+   "dpe": "F",
+   "dpe_kwh_m2_an": 568,
+   "energie": "entre 550 € et 780 €",
+   "first_seen": "2026-12-15",
+   "ges": "C",
+   "ges_kg_co2_m2_an": 22,
+   "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
+   "id": "802",
+   "last_seen": "2026-12-15",
+   "mentions_agence": [
+    "Exclusivité"
+   ],
+   "photos": {
+    "fichiers": [
+     "1.jpg",
+     "2.jpg",
+     "3.jpg",
+     "4.jpg",
+     "5.jpg",
+     "6.jpg"
+    ],
+    "sources": {
+     "1/6036a39659ce48de97241300bc6168de/photo_3424dc7c525ff71e723527ff956a001f.jpg": "4.jpg",
+     "1/6036a39659ce48de97241300bc6168de/photo_4240650c7b14dcbcd22a2a13f359cd04.jpg": "6.jpg",
+     "1/6036a39659ce48de97241300bc6168de/photo_6f7ede2533f74f7cfcedbdab46dd28a4.jpg": "1.jpg",
+     "1/6036a39659ce48de97241300bc6168de/photo_78cd8636d69436801d04893df8b0dfeb.jpg": "2.jpg",
+     "1/6036a39659ce48de97241300bc6168de/photo_ae6dc7c8a0f0704736444579abc4a10f.jpg": "5.jpg",
+     "1/6036a39659ce48de97241300bc6168de/photo_ccf8ae4e65a78b557f3f6e185ea4c0c6.jpg": "3.jpg"
+    }
+   },
+   "pieces": 1,
+   "prix": 54900.0,
+   "ref": "516",
+   "status": "en vente",
+   "status_changed": "2026-12-15",
+   "surface": 11.98,
+   "type": "Studio",
+   "visite_virtuelle": null
+  },
   "519": {
    "caracteristiques": {
     "balcon": "OUI",
@@ -4207,7 +4265,7 @@
    "visite_virtuelle": null
   }
  },
- "maj": "2026-12-13",
+ "maj": "2026-12-15",
  "posts": [
   {
    "action": "publier",
