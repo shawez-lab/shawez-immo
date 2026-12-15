@@ -17555,6 +17555,12 @@
      "url": "https://linkedin.com/feed/update/urn:li:ugcPost:7538213933371781120",
      "date": "2026-12-14",
      "heure": "13:10"
+    },
+    "threads": {
+     "uuid": "2295630655137596629",
+     "url": "",
+     "date": "2026-12-15",
+     "heure": "12:20"
     }
    },
    "url": "https://www.instagram.com/reel/Dg7MqAfCZpe/",
@@ -17612,7 +17618,15 @@
     "instagram": "en_cours"
    },
    "vues_total": 208,
-   "verdict": "en_cours"
+   "verdict": "en_cours",
+   "diffusions": {
+    "bluesky": {
+     "uuid": "-8399620242435980399",
+     "url": "",
+     "date": "2026-12-15",
+     "heure": "17:40"
+    }
+   }
   },
   {
    "id": "TR-1312-beaune-course-fort",
@@ -17894,6 +17908,12 @@
      "heure": "18:30",
      "via": "chrome",
      "musique": "Sunny Day (bibliothèque audio YouTube)"
+    },
+    "pinterest": {
+     "uuid": "-3693583311119169310",
+     "url": "",
+     "date": "2026-12-15",
+     "heure": "18:20"
     }
    },
    "reseaux": {
@@ -18074,7 +18094,15 @@
    "debut": 26.5,
    "fin": 41.5,
    "musique": "Living Loud (Instrumental) - Ella Joy Meir",
-   "note": "Source : beaune-course fort galerie (1 375 vues, 5,9 s regardées). Première scène : Shawez passe la porte vitrée et court bras ouverts dans la cour, puis escalier à vis et galerie en bois, 15 s. Seule variable testée : le moment d'ouverture (la cour), jamais sorti. Prix à l'écran 2 500 000 € = prix du jour. Public : acheteurs haut de gamme non abonnés. Musique 184 s. Media vérifié par la reprise Metricool (static.metricool.com), le proxy bloque curl vers pages.dev et WebFetch n'a pas pu ouvrir l'adresse. Monteur 15/12 07h35. Critère à revoir : sortie avant 3 s, durée regardée et vues à 24 h contre la médiane Instagram (5) et contre t4-deux-balcons originale (1 819 vues, 9,3 s)."
+   "note": "Source : beaune-course fort galerie (1 375 vues, 5,9 s regardées). Première scène : Shawez passe la porte vitrée et court bras ouverts dans la cour, puis escalier à vis et galerie en bois, 15 s. Seule variable testée : le moment d'ouverture (la cour), jamais sorti. Prix à l'écran 2 500 000 € = prix du jour. Public : acheteurs haut de gamme non abonnés. Musique 184 s. Media vérifié par la reprise Metricool (static.metricool.com), le proxy bloque curl vers pages.dev et WebFetch n'a pas pu ouvrir l'adresse. Monteur 15/12 07h35. Critère à revoir : sortie avant 3 s, durée regardée et vues à 24 h contre la médiane Instagram (5) et contre t4-deux-balcons originale (1 819 vues, 9,3 s).",
+   "diffusions": {
+    "linkedin": {
+     "uuid": "5090111505798154223",
+     "url": "",
+     "date": "2026-12-15",
+     "heure": "13:10"
+    }
+   }
   },
   {
    "id": "TR-1512-t4-deux-balcons-duel-loft",
