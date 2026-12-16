@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-15T06:51",
+ "maj": "2026-12-16T06:51",
  "regles": {
   "fenetre": "Trial Reels publiés depuis 14 jours, jugés 24 h après publication",
   "gagnant": "au moins 3 fois la médiane du réseau (plancher 30 vues sur Instagram), ou au moins 2 réactions",
@@ -9,28 +9,28 @@
   "quota_du_jour": "au moins 80 % des versions du jour dans un style gagnant, au plus 20 % dans un style à tester, zéro dans un style interdit ; cadence et budget selon CONSIGNE-VIDEO.md et le plafond explicite max_par_jour"
  },
  "seuils": {
-  "mediane_vues": 5,
-  "gagnant_des": 30,
-  "perdant_sous": 2.5,
-  "versions_jugees": 61,
-  "versions_en_cours": 9,
-  "versions_donnees_insuffisantes": 2,
+  "mediane_vues": 117.0,
+  "gagnant_des": 351.0,
+  "perdant_sous": 58.5,
+  "versions_jugees": 53,
+  "versions_en_cours": 3,
+  "versions_donnees_insuffisantes": 0,
   "par_reseau": {
    "instagram": {
-    "mediane_vues": 5,
-    "gagnant_des": 30,
-    "perdant_sous": 2.5,
-    "versions_mures_mesurees": 53,
+    "mediane_vues": 117.0,
+    "gagnant_des": 351.0,
+    "perdant_sous": 58.5,
+    "versions_mures_mesurees": 40,
     "baseline_valide": true,
-    "versions_mesurees": 59
+    "versions_mesurees": 44
    },
    "tiktok": {
-    "mediane_vues": 223,
-    "gagnant_des": 669,
-    "perdant_sous": 111.5,
-    "versions_mures_mesurees": 11,
+    "mediane_vues": 240.0,
+    "gagnant_des": 720.0,
+    "perdant_sous": 120.0,
+    "versions_mures_mesurees": 14,
     "baseline_valide": true,
-    "versions_mesurees": 14
+    "versions_mesurees": 15
    },
    "youtube": {
     "mediane_vues": 264,
@@ -49,20 +49,20 @@
     "versions_mesurees": 0
    },
    "threads": {
-    "mediane_vues": null,
-    "gagnant_des": null,
-    "perdant_sous": null,
-    "versions_mures_mesurees": 2,
-    "baseline_valide": false,
-    "versions_mesurees": 3
+    "mediane_vues": 4.5,
+    "gagnant_des": 300,
+    "perdant_sous": 20,
+    "versions_mures_mesurees": 4,
+    "baseline_valide": true,
+    "versions_mesurees": 5
    },
    "linkedin": {
-    "mediane_vues": null,
-    "gagnant_des": null,
-    "perdant_sous": null,
-    "versions_mures_mesurees": 3,
-    "baseline_valide": false,
-    "versions_mesurees": 4
+    "mediane_vues": 9.0,
+    "gagnant_des": 300,
+    "perdant_sous": 20,
+    "versions_mures_mesurees": 4,
+    "baseline_valide": true,
+    "versions_mesurees": 5
    },
    "pinterest": {
     "mediane_vues": 0,
@@ -91,10 +91,10 @@
   }
  },
  "styles_gagnants": [
-  "chiffre_choc",
   "detail_surprenant"
  ],
  "styles_a_tester": [
+  "chiffre_choc",
   "defi_1pourcent",
   "business"
  ],
@@ -148,22 +148,22 @@
  "styles": {
   "chiffre_choc": {
    "definition": "le prix ou un chiffre fort dès le premier mot (« 2 500 000 € derrière cette porte », « 18 pièces, 520 m², un étang »)",
-   "statut": "gagnant",
-   "versions_jugees": 38,
-   "gagnants": 23,
-   "perdants": 8,
-   "mediane_vues": 117.0,
+   "statut": "neutre",
+   "versions_jugees": 42,
+   "gagnants": 7,
+   "perdants": 13,
+   "mediane_vues": 123,
    "meilleure": {
-    "id": "TR-1312-t4-deux-balcons-originale",
-    "vues": 1819
+    "id": "TR-1312-beaune-course-fort",
+    "vues": 2374
    }
   },
   "lieu_exception": {
    "definition": "le bien d'exception annoncé d'emblée, en une phrase courte (« Château du XVIIIe à 15 min de Beaune », « Marrakech, en plein centre de Dijon »)",
    "statut": "interdit",
    "versions_jugees": 4,
-   "gagnants": 2,
-   "perdants": 0,
+   "gagnants": 1,
+   "perdants": 1,
    "mediane_vues": 59.5,
    "meilleure": {
     "id": "TR-0312-studio-bali-fort-1935",
@@ -191,14 +191,11 @@
   "question": {
    "definition": "l'accroche est une question posée au spectateur (« Tu choisis quoi ? », « Un week-end ici, tu dis oui ? »)",
    "statut": "interdit",
-   "versions_jugees": 2,
+   "versions_jugees": 0,
    "gagnants": 0,
-   "perdants": 2,
-   "mediane_vues": 0.0,
-   "meilleure": {
-    "id": "TR-0112-podcast-x2",
-    "vues": 0
-   }
+   "perdants": 0,
+   "mediane_vues": null,
+   "meilleure": null
   },
   "detail_surprenant": {
    "definition": "un équipement inattendu (« Une baignoire balnéo dans 19 m², oui c'est possible »)",
@@ -251,88 +248,112 @@
   "autre": {
    "definition": "rien de ce qui précède",
    "statut": "interdit",
-   "versions_jugees": 14,
+   "versions_jugees": 4,
    "gagnants": 1,
-   "perdants": 13,
-   "mediane_vues": 0.0,
+   "perdants": 3,
+   "mediane_vues": 0.5,
    "meilleure": {
-    "id": "TR-0112-estimation-x",
-    "vues": 120
+    "id": "TR-1412-tabac-521-x",
+    "vues": 24359
    }
   }
  },
  "biens": {
   "438": {
-   "versions_jugees": 11,
-   "gagnants": 7,
+   "versions_jugees": 12,
+   "gagnants": 1,
    "messages_prives": 1,
-   "mediane_vues": 124.0,
+   "mediane_vues": 133.0,
    "statut": "fort"
   },
   "461": {
-   "versions_jugees": 10,
-   "gagnants": 9,
+   "versions_jugees": 9,
+   "gagnants": 3,
    "messages_prives": null,
-   "mediane_vues": 121.5,
+   "mediane_vues": 117,
    "statut": "fort"
   },
   "461BALI": {
-   "versions_jugees": 8,
-   "gagnants": 4,
+   "versions_jugees": 9,
+   "gagnants": 1,
    "messages_prives": null,
    "mediane_vues": 116,
    "statut": "fort"
   },
   "483": {
-   "versions_jugees": 10,
-   "gagnants": 3,
+   "versions_jugees": 9,
+   "gagnants": 0,
    "messages_prives": null,
-   "mediane_vues": 5.0,
-   "statut": "fort"
+   "mediane_vues": 3,
+   "statut": "actif"
   },
   "519": {
-   "versions_jugees": 1,
+   "versions_jugees": 4,
    "gagnants": 1,
    "messages_prives": null,
-   "mediane_vues": 1819,
+   "mediane_vues": 1057.0,
    "statut": "fort"
   },
   "527": {
    "versions_jugees": 2,
    "gagnants": 1,
    "messages_prives": null,
-   "mediane_vues": 271.0,
+   "mediane_vues": 1052.5,
    "statut": "fort"
   },
   "535": {
-   "versions_jugees": 1,
-   "gagnants": 1,
+   "versions_jugees": 3,
+   "gagnants": 2,
    "messages_prives": null,
-   "mediane_vues": 933,
+   "mediane_vues": 730.0,
    "statut": "fort"
   },
   "estimation": {
-   "versions_jugees": 13,
-   "gagnants": 1,
-   "messages_prives": null,
-   "mediane_vues": 0,
-   "statut": "fort"
-  },
-  "podcast": {
-   "versions_jugees": 5,
+   "versions_jugees": 4,
    "gagnants": 0,
    "messages_prives": null,
-   "mediane_vues": 0,
+   "mediane_vues": 0.0,
    "statut": "actif"
+  },
+  "tabac-521": {
+   "versions_jugees": 1,
+   "gagnants": 1,
+   "messages_prives": null,
+   "mediane_vues": 24359,
+   "statut": "fort"
   }
  },
  "gagnants_recents": [
   {
+   "id": "TR-1412-tabac-521-x",
+   "ref": "tabac-521",
+   "style": "autre",
+   "vues": 24359,
+   "vues_total": 24359,
+   "gagnant_sur": [
+    "instagram"
+   ],
+   "url": "https://www.instagram.com/reel/Dg7hYorKwpK/",
+   "date": "2026-12-14"
+  },
+  {
+   "id": "TR-1312-beaune-course-fort",
+   "ref": "527",
+   "style": "chiffre_choc",
+   "vues": 2100,
+   "vues_total": 2374,
+   "gagnant_sur": [
+    "instagram"
+   ],
+   "url": "https://www.instagram.com/reel/Dg8USBehGhr/",
+   "date": "2026-12-13"
+  },
+  {
    "id": "TR-1312-t4-deux-balcons-originale",
    "ref": "519",
    "style": "chiffre_choc",
-   "vues": 1819,
-   "vues_total": 1819,
+   "vues": 1827,
+   "vues_total": 1827,
    "gagnant_sur": [
     "instagram"
    ],
@@ -340,23 +361,11 @@
    "date": "2026-12-13"
   },
   {
-   "id": "TR-1112-studio-marrakech-fort-chambre",
-   "ref": "461",
-   "style": "chiffre_choc",
-   "vues": null,
-   "vues_total": 1264,
-   "gagnant_sur": [
-    "youtube"
-   ],
-   "url": null,
-   "date": "2026-12-11"
-  },
-  {
    "id": "TR-1312-montchapet-course-originale",
    "ref": "535",
    "style": "chiffre_choc",
-   "vues": 933,
-   "vues_total": 933,
+   "vues": 945,
+   "vues_total": 945,
    "gagnant_sur": [
     "instagram"
    ],
@@ -364,28 +373,16 @@
    "date": "2026-12-13"
   },
   {
-   "id": "TR-0512-chateau-visite-fort-drone",
-   "ref": "438",
-   "style": "lieu_exception",
-   "vues": 136,
-   "vues_total": 701,
+   "id": "TR-1312-montchapet-course-fort",
+   "ref": "535",
+   "style": "chiffre_choc",
+   "vues": 515,
+   "vues_total": 529,
    "gagnant_sur": [
     "instagram"
    ],
-   "url": "https://www.instagram.com/reel/Dg2eL-attmF/",
-   "date": "2026-12-12"
-  },
-  {
-   "id": "TR-1112-chateau-visite-fort-escalier",
-   "ref": "438",
-   "style": "chiffre_choc",
-   "vues": null,
-   "vues_total": 304,
-   "gagnant_sur": [
-    "tiktok"
-   ],
-   "url": null,
-   "date": "2026-12-11"
+   "url": "https://www.instagram.com/reel/Dg7MqAfCZpe/",
+   "date": "2026-12-13"
   }
  ],
  "consigne_monteur": "Du 08 au 14/12, les 30 Reels d'essai de la vidéothèque ont fait 6 727 vues (médiane 117, 11 partages), dont 4 812 pour les 6 versions des trois nouvelles vidéos : t4-deux-balcons originale (1 819 vues, 57 % de sortie avant 3 s, 9,3 s regardées, 4 partages), beaune-course fort galerie (1 375 vues en moins d'un jour, 46 % de sortie, 5,9 s, 4 partages), montchapet-course originale (933) puis fort (472), alors que les duels plafonnent entre 115 et 264 vues et que les meilleur (tous tirés des quatre anciennes vidéos) vont de 0 à 130 ; les trois chiffres ne tiennent pas (77 % de sortie, 3,8 s regardées, 0,16 partage pour 100 vues), donc 4 Reels d'essai par jour au plus, pas 5. À refaire en premier : sur Instagram, n'ajoute plus rien au 15/12 ni au 16/12 (déjà 6 programmés chacun, toutes origines) et complète le 17/12 jusqu'à 4 au plus avec montchapet-course fort ouvert sur la vue la plus profonde du bien au lieu de la porte (même durée, même musique, pour tester l'idée du Juge), puis le 18/12 un duel chateau-visite et beaune-course (paire jamais sortie) et t4-deux-balcons fort ouvert sur une vue profonde, en attendant les chiffres des trois meilleur du 15/12 avant d'en fabriquer d'autres ; sur TikTok, t4-deux-balcons et montchapet-course originales puis fort, et beaune-course fort cour (beaune-course fort y tient le record, 2 005 vues) ; sur YouTube, beaune-course fort galerie, t4-deux-balcons et montchapet-course fort, puis un nouveau moment de studio-marrakech fort, la vidéo la plus vue là-bas (1 019 à 1 675 vues). Mis de côté sur Instagram : toute nouvelle reprise originale, fort ou meilleur de loft-sauna, studio-bali, chateau-visite et studio-marrakech (un créneau vide vaut mieux qu'une reprise usée), les brouillons du 14 au 16/12 de ces quatre vidéos, à ne pas remettre en ligne, plus d'un duel par jour, et ce qui demande le fichier du Mac (chateau-3-pieces-paris, neuilly-cuisine-cachee) ; aucun bien en pause (aucune vidéo n'a ses quatre formes sous la moitié de la médiane), aucune interdiction touchée.",
