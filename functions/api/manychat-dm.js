@@ -248,7 +248,11 @@ async function dossierVisite(env, request, { jour, post, commentaire, aveugle, r
   if (candidats.length !== 1 || (nomme && !demande && !parNom.length)) return ambigu;
   const [ref, d] = candidats[0];
   if (parNom.some(([r]) => r !== ref)) return ambigu;
-  if (!d.jusqu_au || d.jusqu_au < jour || (d.depuis && d.depuis > jour)) throw new BienIndisponible();
+  // Un bien au catalogue suit son statut en temps réel. Sans fiche catalogue,
+  // garder une fin de campagne explicite pour ne pas diffuser un dossier périmé.
+  const suivi = d.suivi_catalogue === true && registre.motscles?.[d.mot]?.ref === ref;
+  if ((!d.jusqu_au && !suivi) || (d.jusqu_au && d.jusqu_au < jour) ||
+      (d.depuis && d.depuis > jour)) throw new BienIndisponible();
   // Refuser aussi une configuration contradictoire ou le retrait de l'alias canonique.
   const bien = await trouverBien(env, request, 'mot:' + d.mot, true);
   if (!bien || String(bien.ref) !== ref || bien.lien !== d.fiche || !d.prix_eur ||

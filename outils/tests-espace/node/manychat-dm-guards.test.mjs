@@ -595,7 +595,6 @@ function visiteMaison(t) {
   const f = visite(t);
   const campagne = f.registre.dossiers_visite['525'];
   campagne.depuis = '2000-01-01';
-  campagne.jusqu_au = '2099-12-31';
   f.annonces['525'] = {type:'Maison', commune:'Neuilly-Crimolois', status:'en vente',
     caracteristiques:{prix_vente:'399 000 €'}};
   return f;
@@ -643,4 +642,12 @@ test('Le lien complet d’une visite précise le bien dans le premier DM', async
   const r = await f.call({post:'dm', source:'dm', comment:'Visite https://instagram.com/reel/' + MAISON_525 + '/'});
   assert.equal(r.body.fiche_url, PDF_525);
   assert.equal(f.modelCalls, 0);
+});
+
+test('Sans catalogue, une date de fin reste nécessaire', async t => {
+  const f = visite(t);
+  const c = f.registre.dossiers_visite['notre-dame'];
+  c.suivi_catalogue = true;
+  delete c.jusqu_au;
+  await verifierIndisponibilite(f, VISITE_ND);
 });
