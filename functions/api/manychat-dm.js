@@ -200,16 +200,83 @@ async function videosDuMoment(env, request, jour) {
   } catch (e) { return ''; }
 }
 
-// Vidéos « Commente VISITE » en cours : ManyChat ne dit pas quel Reel est commenté. La réponse générale propose ce dossier
-// au conditionnel, sans rien affirmer (demande de Shawez du 15/12/2026 : le mot-clé doit donner un dossier tout de suite).
-// Absente, expirée, illisible ou bien indisponible : null, et la réponse générale reste celle du 31/10.
-async function dossierDuMoment(env, request, jour) {
-  try {
-    const m = (await lireJson(env, request, '/videos-biens.json')).dossier_du_moment;
-    if (!m || !m.mot || !m.libelle || (m.depuis && m.depuis > jour) || !m.jusqu_au || m.jusqu_au < jour) return null;
-    const bien = await trouverBien(env, request, 'mot:' + sansAccents(m.mot));
-    return bien && bien.ref && bien.lien ? { bien, libelle: m.libelle } : null;
-  } catch { return null; }
+// Une demande VISITE ne doit jamais hériter du dernier bien d'un contact.
+// Seul le registre public associe le Reel ou le mot de l'automatisation à un PDF validé.
+const PRECISION_VISITE = 'Pouvez-vous me renvoyer la vidéo ou me dire de quel bien il s’agit ? Je pourrai vous envoyer le bon dossier et voir avec vous quand le visiter.';
+const motsVisite = s => sansAccents(s).replace(/[^a-z0-9]+/g, ' ').trim();
+async function dossierVisite(env, request, { jour, post, commentaire, aveugle, reelEntree, precisionDemandee }) {
+  const id = idReel(post);
+  const texte = motsVisite(commentaire);
+  const mot = /^mot:/.test(id) ? motsVisite(id.slice(4)) : '';
+  const anglais = texte === 'visit';
+  const demande = /^(?:bonjour |bonsoir )?(?:visite|je souhaite visiter|je veux visiter|pour une visite|demande de visite|question sur la visite)(?: svp| merci| s il vous plait)?$/.test(texte);
+  const cible = texte.replace(/^(?:bonjour |bonsoir )?visite (?:de |du |le |la |l )?/, '').replace(/ (?:svp|merci)$/, '');
+  const nomme = precisionDemandee || (cible !== texte && /^(?:bonjour |bonsoir )?visite /.test(texte));
+  if (!demande && !nomme && !aveugle && !anglais && mot !== 'visite') return null;
+  let registre;
+  try { registre = await lireJson(env, request, '/videos-biens.json'); }
+  catch { throw new BienIndisponible(); }
+  const options = Object.entries(registre.dossiers_visite || {});
+  if (anglais && !options.some(([, d]) => d.reels?.[id] === 'en')) return null;
+  const termes = d => [d.mot, ...(d.alias || [])].map(motsVisite);
+  const parReel = options.filter(([, d]) => Object.hasOwn(d.reels || {}, id));
+  const parMot = options.filter(([, d]) => mot && termes(d).includes(mot));
+  const parNom = options.filter(([, d]) => nomme && termes(d).includes(cible));
+  // En DM sans bien indiqué, demander la vidéo. Un commentaire associé à un autre bien
+  // reste traité par son propre flux sans rabattement sur une campagne du moment.
+  const generique = !id || /^(dm|story|mot:infos|mot:visite)$/i.test(id);
+  const candidats = parReel.length ? parReel : parMot.length ? parMot : generique ? parNom : [];
+  const ambigu = { preciser: true };
+  if (!candidats.length) {
+    if (reelEntree) return null;
+    if (aveugle) {
+      if (!generique) await trouverBien(env, request, post);
+      return ambigu;
+    }
+    if (!demande && mot !== 'visite') {
+      if (nomme && !precisionDemandee && generique) return ambigu;
+      return null;
+    }
+    if (!generique && await trouverBien(env, request, post)) return null;
+    return ambigu;
+  }
+  if (candidats.length !== 1 || (nomme && !demande && !parNom.length)) return ambigu;
+  const [ref, d] = candidats[0];
+  if (parNom.some(([r]) => r !== ref)) return ambigu;
+  if (!d.jusqu_au || d.jusqu_au < jour || (d.depuis && d.depuis > jour)) throw new BienIndisponible();
+  // Refuser aussi une configuration contradictoire ou le retrait de l'alias canonique.
+  const bien = await trouverBien(env, request, 'mot:' + d.mot);
+  if (!bien || String(bien.ref) !== ref || bien.lien !== d.fiche) throw new BienIndisponible();
+  if (parMot.length || Object.hasOwn(registre.videos || {}, id)) {
+    const explicite = await trouverBien(env, request, post);
+    if (!explicite || String(explicite.ref) !== ref || explicite.lien !== d.fiche) throw new BienIndisponible();
+  }
+  // Une fiche ou un engagement de confidentialité ne tient jamais lieu de PDF de vente.
+  const dossier = String(d.pdf || '').match(/^https:\/\/shawez-immo\.com\/dossier\/([a-z0-9-]+)\/\1\.pdf$/);
+  if (!dossier || !d.message || d.video !== d.pdf.slice(0, d.pdf.lastIndexOf('/') + 1) ||
+      (!d.fiche.startsWith('https://shawez-immo.com/biens/') && d.video !== d.fiche)) throw new BienIndisponible();
+  const en = d.reels?.[id] === 'en' && !!d.message_en;
+  return { bien, pdf: d.pdf, video: d.video, en, texte: en ? d.message_en : d.message, cle: 'mot:' + d.mot };
+}
+
+function reponseVisite(d, prenom, dejaEcrit, fil, publicIg) {
+  const nom = /^[\p{L}][\p{L}'’ -]{0,25}$/u.test(prenom || '') ? ' ' + prenom : '';
+  const salut = dejaEcrit ? '' : (d.en ? 'Hi' : 'Bonjour') + nom + ',\n';
+  if (d.preciser) {
+    const texte = salut + PRECISION_VISITE;
+    return { ...blocManyChat(texte, null, false), fiche_url: '' };
+  }
+  const question = d.en ? 'Which days and times would work for you to come and see it?' :
+    'Quels jours et à quelles heures pourriez-vous venir pour la visite ?';
+  const debut = avecRappelAbo(salut + d.texte, fil, { commentairePublic: publicIg, en: d.en });
+  const texte = debut + '\n' + question;
+  if (texte.length > 640) throw new BienIndisponible();
+  const buttons = [
+    { type: 'url', caption: d.en ? 'Open the PDF' : 'Ouvrir le PDF', url: d.pdf },
+    { type: 'url', caption: d.en ? 'Watch the tour' : 'Visite en vidéo', url: d.video },
+  ];
+  return { version: 'v2', content: { type: 'instagram', messages: [{ type: 'text', text: texte, buttons }] },
+    message: texte, fiche_url: d.pdf, video_url: d.video, bien_ref: d.bien.ref };
 }
 
 // Un Reel identifié sur une annonce indisponible ne doit pas retomber sur
@@ -797,6 +864,39 @@ export async function onRequest({ request, env }) {
       await noter('out', t, '');
       return json(200, { ...blocManyChat(t, null, false), envoyer: 'oui', origine: 'cloture', cout: 0 });
     }
+    // VISITE avant le raccourci par media_id, la mémoire du fil et tout appel au modèle.
+    // Les exclusions, le STOP, la limite de messages et les contrôles D1 précèdent ce point.
+    const aveugle = !prive && source !== 'whatsapp' && intention !== 'vendre' && (!commentaire || COMMENTAIRE_INCONNU.test(commentaire));
+    const dernierEnvoi = fil.findLast(m => m.sens === 'out');
+    const precisionDemandee = prive && dernierEnvoi?.texte?.endsWith(PRECISION_VISITE) &&
+      Date.parse(dernierEnvoi.cree) >= Date.now() - 864e5;
+    const visite = source !== 'whatsapp' && intention !== 'vendre'
+      ? await dossierVisite(env, request, { jour, post, commentaire, aveugle, reelEntree, precisionDemandee }) : null;
+    if (visite) {
+      const ref = visite.bien?.ref || '';
+      const origine = visite.preciser ? 'preciser' : 'dossier_visite';
+      if (base && !test && !testEntree) {
+        const deja = await etatDm('lecture_doublon', () => base.prepare(ref
+          ? `SELECT 1 FROM dm_instagram WHERE contact=?1 AND jour=?2 AND ref=?3 AND ${ENVOYE} LIMIT 1`
+          : `SELECT 1 FROM dm_instagram WHERE contact=?1 AND jour=?2 AND origine=?3 LIMIT 1`)
+          .bind(contact, jour, ref || origine).first());
+        if (deja) return sansMessage(ref ? 'doublon_bien' : 'commentaire_inconnu_deja_demande');
+      }
+      const bloc = reponseVisite(visite, prenom, dejaEcrit, fil, !prive && !testEntree);
+      if (!await reserverSortie()) return sansMessage('doublon');
+      if (base && !test && !testEntree) {
+        // Deux événements ManyChat distincts peuvent arriver en même temps pour le même Reel.
+        const cle = await sha256(JSON.stringify(['visite', contact, jour, ref || origine]));
+        const pris = await etatDm('reservation_visite', () => base.prepare('INSERT OR IGNORE INTO dm_sorties (cle) VALUES (?) RETURNING cle').bind(cle).first());
+        if (!pris) return sansMessage('doublon_bien');
+        await ecritureDm('ecriture_journal', () => base.prepare('INSERT OR IGNORE INTO dm_instagram VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)')
+          .bind(evenement, contact, compte, source === 'dm' ? 'dm' : mediaNatif || idReel(post), ref, jour, origine, 0, 0, 0, new Date().toISOString()).run());
+        if (!aveugle) await noter('in', commentaire, visite.cle);
+        await noter('out', bloc.message, visite.cle);
+      }
+      return json(200, { ...attacherMedia(bloc, attributionToken), envoyer: testEntree ? 'non' : 'oui', origine, cout: 0,
+        ...(reelEntree ? {test_reponse: testEntree, message_envoye: false, media_id_recu: mediaNatif, attribution: 'media_id_verifie'} : {}) });
+    }
     if(reelEntree){
       let bien=await trouverBien(env,request,reelEntree.url);
       if(!bien&&reelEntree.mot_cle)bien=await trouverBien(env,request,'mot:'+sansAccents(reelEntree.mot_cle));
@@ -807,50 +907,6 @@ export async function onRequest({ request, env }) {
       return json(200,{...attacherMedia(blocManyChat(texte,bien,true),attributionToken),envoyer:testEntree?'non':'oui',test_reponse:testEntree,message_envoye:false,origine:testEntree?'reel_identifie_test':'reel_identifie',media_id_recu:mediaNatif,attribution:'media_id_verifie',cout:0});
     }
 
-    // Commentaire « à l'aveugle » : Instagram ne transmet à ManyChat ni le texte du commentaire ni la vidéo commentée.
-    // Impossible d'y répondre de façon logique, donc AUCUN message : ni question au hasard sur les biens du moment, ni défi,
-    // ni bien d'une conversation précédente. Décision de Shawez du 29/10/2026, après des DM hors sujet
-    // (« Toujours pas vendu… » sous le château → message sur la vidéo skate). Seuls les déclencheurs par mot-clé répondent :
-    // ManyChat « Mot-clé CHÂTEAU — tous les Reels » (dm_post = mot:chateau), boutons par vidéo (prix, quartier, visite), VISIT en anglais.
-    const muet = async (motif) => {
-      if (base && !test) await base.prepare('INSERT OR IGNORE INTO dm_instagram VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)')
-        .bind(evenement, contact, compte, mediaNatif||idReel(post), '', jour, `muet_${motif}`, 0, 0, 0, new Date().toISOString()).run().catch(() => {});
-      return sansMessage(`commentaire_${motif}`);
-    };
-    // Commentaire sans texte : le flux « tous les Reels » (texte fixe) ou un flux « Autres » d'une vidéo (dm_comment vidé).
-    // Seuls les flux par mot-clé disent ce que la personne a écrit (dm_comment : « CHÂTEAU », « Question sur le prix »…).
-    const aveugle = !prive && source !== 'whatsapp' && intention !== 'vendre' && (!commentaire || COMMENTAIRE_INCONNU.test(commentaire));
-    if (aveugle) {
-      // Ne pas demander de précisions si le Reel désigne déjà un bien retiré.
-      if (post) await trouverBien(env, request, post);
-      // Décision de Shawez du 31/10/2026, qui remplace celle du 29/10 : plus personne ne reste sans réponse.
-      // Instagram ne transmet ni le texte ni la vidéo, donc on n'affirme rien et on ne cite AUCUN bien : on demande
-      // le mot, et la suite repart du mot reçu. C'est la réponse de secours sans bien, pas de rédaction, coût nul.
-      // Une seule demande de ce type par contact et par jour, pour ne jamais tourner en boucle sur ses commentaires.
-      if (base && !test) {
-        const dejaDemande = await etatDm('lecture_doublon', () => base.prepare("SELECT 1 FROM dm_instagram WHERE contact = ?1 AND jour = ?2 AND origine = 'preciser' LIMIT 1")
-          .bind(contact, jour).first());
-        if (dejaDemande) return muet('inconnu_deja_demande');
-      }
-      const moment = await dossierDuMoment(env, request, jour);
-      if (moment && base && !test) {
-        // Le déclencheur propre au Reel a déjà envoyé ce dossier aujourd'hui : même commentaire, pas de second message
-        const dejaDossier = await etatDm('lecture_doublon', () => base.prepare(`SELECT 1 FROM dm_instagram WHERE contact = ?1 AND ref = ?2 AND jour = ?3 AND ${ENVOYE} LIMIT 1`)
-          .bind(contact, String(moment.bien.ref), jour).first());
-        if (dejaDossier) return sansMessage('doublon_bien');
-      }
-      const brutTp = moment
-        ? `Salut${prenom ? ` ${prenom}` : ''} 👋 merci pour ton message !\nC'est Shawez, agent immobilier à Dijon.\nSi c'est pour ${moment.libelle}, le dossier est juste en dessous.\nSi c'est pour un autre bien, dis-moi lequel et je te réponds moi-même.\nWhatsApp : ${WHATSAPP}`
-        : secours(prenom, null);
-      const tp = dejaEcrit ? sansSalut(brutTp) : brutTp;
-      if (!await reserverSortie()) return sansMessage('doublon');
-      if (base && !test) {
-        await ecritureDm('ecriture_journal', () => base.prepare('INSERT OR IGNORE INTO dm_instagram VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)')
-          .bind(evenement, contact, compte, mediaNatif||idReel(post), moment ? String(moment.bien.ref) : '', jour, 'preciser', 0, 0, 0, new Date().toISOString()).run());
-        await noter('out', tp, '');
-      }
-      return json(200, { ...attacherMedia(blocManyChat(tp, moment ? moment.bien : null, true),attributionToken), envoyer: 'oui', origine: 'preciser', cout: 0 });
-    }
     if (/^(story|dm|wa)$/i.test(post || '')) {
       const c = commentaire || '';
       post = /tabac|bilan|chiffre|\bca\b|\bebe\b|compta|fdj|presse|fonds|1[,.]8|million/i.test(c) ? 'story-tabac'
@@ -994,5 +1050,3 @@ export async function onRequest({ request, env }) {
     return json(500, { error: 'serveur' });
   }
 }
-
-

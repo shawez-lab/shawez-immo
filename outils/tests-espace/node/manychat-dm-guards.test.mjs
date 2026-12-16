@@ -234,7 +234,8 @@ function catalogue(t) {
   const actif = {type: 'Appartement', commune: 'Dijon', status: 'en vente', prix: 119000,
     caracteristiques: {prix_honoraires_inclus: '119 000 €'}};
   const annonces = {519: actif, 512: {...actif, status: 'retirée'}};
-  const jeu = {registre, annonces, ...f};
+  // Les espions de fixture modifient f.modelCalls. Garder la même instance pour observer les appels.
+  const jeu = Object.assign(f, {registre, annonces});
   jeu.env.ASSETS = {async fetch(url) {
     if (url.pathname === '/videos-biens.json') return Response.json(registre);
     if (url.pathname === '/annonces.json') return jeu.erreurFlux
@@ -364,33 +365,226 @@ test('Un statut de retrait reste prioritaire sur la présentation indépendante'
   await verifierIndisponibilite(f, {post: 'mot:corcelles'});
 });
 
-// Dossier du moment : « Commente VISITE » sur l'appartement vue Notre-Dame (15/12/2026), avec le vrai registre public.
-const registreReel = JSON.parse(readFileSync(new URL('../../../videos-biens.json', import.meta.url), 'utf8'));
+// VISITE sur les Reels Notre-Dame du 15 décembre 2026. Identifiants relevés dans mesure.json,
+// indépendants du registre testé pour détecter la disparition ou la mauvaise affectation d'un Reel.
 const LIEN_ND = 'https://shawez-immo.com/dossier/appartement-vue-notre-dame-dijon/';
-const avecRegistre = (f, changes = {}) => { f.env.ASSETS = {async fetch() { return Response.json({...registreReel, annonces: {},
-  dossier_du_moment: {...registreReel.dossier_du_moment, depuis: '2026-01-01', jusqu_au: '2099-01-01', ...changes}}); }}; };
+const PDF_ND = LIEN_ND + 'appartement-vue-notre-dame-dijon.pdf';
+const REELS_ND = [
+  'Dg-0wm3tXIJ', 'Dg-1NZhtiSU', 'Dg-1tubtaWM', 'Dg-2pGotsml',
+  'Dg-3S4ot48s', 'Dg-4C5otgTD', 'Dg-4bWxN4ou', 'Dg-40dDNadM',
+  'Dg-5NiYt7zA', 'Dg-5oGQt7je', 'Dg-6AnEtaei', 'Dg-9N_2N7Wy',
+];
+const VISITE_ND = {source: 'reel', post: 'mot:notredame', comment: 'VISITE', event_id: 'ev-reel'};
+const GENERAL = {source: 'reel_tous', post: 'mot:infos', comment: "Demande d'informations sur un reel", event_id: 'ev-gen'};
 
-test('dossier du moment : le mot-clé général envoie le dossier au conditionnel', async t => {
-  const f = fixture(t); avecRegistre(f);
-  const r = await f.call();
-  assert.equal(r.body.envoyer, 'oui'); assert.equal(r.body.fiche_url, LIEN_ND);
-  assert.match(r.body.message, /Si c'est pour l'appartement avec vue sur Notre-Dame/);
-  assert.match(r.body.message, /autre bien/);
-});
-test('dossier du moment expiré : réponse générale inchangée', async t => {
-  const f = fixture(t); avecRegistre(f, {jusqu_au: '2026-01-02'});
-  const r = await f.call();
-  assert.equal(r.body.envoyer, 'oui'); assert.notEqual(r.body.fiche_url, LIEN_ND);
-  assert.match(r.body.message, /Dis-moi quel bien/);
-});
-for (const ordre of ['Reel puis général', 'général puis Reel']) {
-  test(`dossier du moment : un seul message, ${ordre}`, async t => {
-    const f = fixture(t); avecRegistre(f);
-    f.modelReply = "Salut Test 👋 merci pour ton message !\nLe dossier de l'appartement avec vue sur Notre-Dame est juste en dessous.\nTu veux le visiter ou je t'appelle ?";
-    const reel = {source: 'reel', post: 'mot:notredame', comment: 'VISITE', event_id: 'ev-reel'};
-    const suite = ordre === 'Reel puis général' ? [reel, {event_id: 'ev-gen'}] : [{event_id: 'ev-gen'}, reel];
-    const a = await f.call(suite[0]), b = await f.call(suite[1]);
-    assert.equal(a.body.envoyer, 'oui'); assert.equal(a.body.fiche_url, LIEN_ND);
-    assert.equal(b.body.envoyer, 'non');
+function visite(t) {
+  const f = catalogue(t);
+  const campagne = f.registre.dossiers_visite['notre-dame'];
+  campagne.depuis = '2000-01-01';
+  campagne.jusqu_au = '2099-12-31';
+  // Toute tentative d'appel au modèle incrémente le compteur du simulacre local, même en cas de secours.
+  f.env.ANTHROPIC_API_KEY = 'synthetic-key';
+  return f;
+}
+
+function verifierPDF(f, {status, body}, anglais = false) {
+  assert.equal(status, 200);
+  assert.equal(f.modelCalls, 0);
+  assert.equal(body.envoyer, 'oui');
+  assert.equal(body.bien_ref, 'notre-dame');
+  assert.equal(body.fiche_url, PDF_ND);
+  assert.equal(body.content.type, 'instagram');
+  assert.equal(body.content.messages.length, 1);
+  const [bloc] = body.content.messages;
+  assert.equal(bloc.type, 'text');
+  assert.equal(bloc.text, body.message);
+  assert.deepEqual(bloc.buttons.map(b => [b.type, b.url]), [['url', PDF_ND], ['url', LIEN_ND]]);
+  assert.match(bloc.text, anglais ? /\b(days?|dates?)\b/i : /\b(jours?|dates?)\b/i);
+  assert.match(bloc.text, anglais ? /\b(times?|hours?|timeslots?)\b/i : /\b(heures?|horaires?|créneaux?)\b/i);
+}
+
+function verifierPrecision(f, {status, body}) {
+  assert.equal(status, 200);
+  assert.equal(f.modelCalls, 0);
+  assert.equal(body.envoyer, 'oui');
+  assert.equal(body.origine, 'preciser');
+  assert.equal(body.bien_ref, '');
+  assert.equal(body.fiche_url, '');
+  assert.match(body.message, /vid[ée]o|reel/i);
+  assert.doesNotMatch(body.message, /notre[ -]?dame|329\s*900|119\s*000|https?:\/\//i);
+  assert.equal(body.content.messages.length, 1);
+  assert.equal(body.content.messages[0].text, body.message);
+  assert.equal(body.content.messages[0].buttons?.length || 0, 0);
+}
+
+for (const post of REELS_ND) {
+  for (const [mode, data] of [
+    ['VISITE', {post, comment: 'VISITE'}],
+    ['commentaire générique', {post: 'https://www.instagram.com/reel/' + post + '/', comment: GENERAL.comment}],
+  ]) {
+    test(`Notre-Dame ${post} avec ${mode} donne le PDF puis la vidéo`, async t => {
+      const f = visite(t);
+      verifierPDF(f, await f.call({source: 'reel', ...data}), post === 'Dg-4C5otgTD');
+    });
+  }
+}
+
+for (const [cas, data] of Object.entries({
+  'mot ciblé et VISITE': VISITE_ND,
+  'mot ciblé et commentaire générique': {...VISITE_ND, comment: GENERAL.comment},
+  'Reel connu sans texte': {...VISITE_ND, post: REELS_ND[0], comment: ''},
+  'message privé explicite': {source: 'dm', post: 'dm', comment: 'visite Notre-Dame'},
+})) {
+  test(`Notre-Dame, ${cas} donne le PDF sans modèle`, async t => {
+    const f = visite(t);
+    verifierPDF(f, await f.call(data));
   });
 }
+
+for (const [cas, data] of Object.entries({
+  'mot:infos générique': GENERAL,
+  'commentaire vide': {...GENERAL, comment: ''},
+  'VISITE seul': {...GENERAL, comment: 'VISITE'},
+  'Reel inconnu': {source: 'reel', post: 'reel-inconnu', comment: 'VISITE'},
+  'message privé sans cible': {source: 'dm', post: 'dm', comment: 'VISITE'},
+})) {
+  test(`Origine inconnue, ${cas} demande la vidéo sans fournir de bien`, async t => {
+    const f = visite(t);
+    verifierPrecision(f, await f.call(data));
+  });
+}
+
+for (const [etat, fin] of [['actif', '2099-01-01'], ['expiré', '2001-01-01']]) {
+  test(`Un ancien dossier du moment ${etat} ne suffit jamais à attribuer un commentaire`, async t => {
+    const f = visite(t);
+    f.registre.dossier_du_moment = {mot: 'notredame', libelle: 'Notre-Dame', depuis: '2000-01-01', jusqu_au: fin};
+    verifierPrecision(f, await f.call(GENERAL));
+  });
+}
+
+test('VISITE en privé ne reprend pas un bien discuté dans les dernières 24 heures', async t => {
+  const f = visite(t);
+  f.seedResponses(1);
+  f.sql.prepare('UPDATE dm_fil SET cle = ?').run('mot:notredame');
+  verifierPrecision(f, await f.call({source: 'dm', post: 'dm', comment: 'VISITE'}));
+});
+
+test('Le déclencheur général retardé se tait après le PDF envoyé par le Reel', async t => {
+  const f = visite(t);
+  verifierPDF(f, await f.call(VISITE_ND));
+  const {body} = await f.call(GENERAL);
+  assert.equal(body.envoyer, 'non');
+  assert.equal(body.fiche_url, '');
+  assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM dm_fil WHERE sens='out'").get().n, 1);
+  assert.equal(f.modelCalls, 0);
+});
+
+test('Une première demande de précision ne bloque pas ensuite le PDF du Reel identifié', async t => {
+  const f = visite(t);
+  verifierPrecision(f, await f.call(GENERAL));
+  verifierPDF(f, await f.call(VISITE_ND));
+  assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM dm_fil WHERE sens='out'").get().n, 2);
+});
+
+test('Deux déclencheurs concurrents pour le même contact et le même bien donnent un seul PDF', async t => {
+  const f = visite(t);
+  const sorties = await Promise.all([
+    f.call(VISITE_ND),
+    f.call({...VISITE_ND, post: REELS_ND[0], event_id: 'ev-par-id'}),
+  ]);
+  assert.deepEqual(sorties.map(r => r.body.envoyer).sort(), ['non', 'oui']);
+  verifierPDF(f, sorties.find(r => r.body.envoyer === 'oui'));
+  assert.equal(sorties.find(r => r.body.envoyer === 'non').body.fiche_url, '');
+  assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM dm_fil WHERE sens='out'").get().n, 1);
+});
+
+test('VISITE sur un autre bien ne fournit jamais le PDF de Notre-Dame', async t => {
+  const f = catalogue(t);
+  const {body} = await f.call({...VISITE_ND, post: reels519[0]});
+  assert.equal(body.envoyer, 'oui');
+  assert.equal(body.bien_ref, '519');
+  assert.equal(body.fiche_url, 'https://shawez-immo.com/biens/519-appartement-dijon/');
+  assert.doesNotMatch(JSON.stringify(body.content), /notre[ -]?dame/i);
+});
+
+test('VISITE sur un Reel retiré reste sans dossier de remplacement', async t => {
+  await verifierIndisponibilite(visite(t), {...VISITE_ND, post: 'DdzDuf0uxln'});
+});
+
+test('Le retrait de Notre-Dame interdit le PDF du mot ciblé', async t => {
+  const f = visite(t);
+  f.registre.motscles.notredame.manuel.statut = 'retirée';
+  await verifierIndisponibilite(f, VISITE_ND);
+});
+
+test('STOP sur le Reel Notre-Dame reste prioritaire et interdit aussi la demande suivante', async t => {
+  const f = visite(t);
+  for (const data of [{...VISITE_ND, post: REELS_ND[0], comment: 'STOP', event_id: 'ev-stop'}, VISITE_ND]) {
+    const {body} = await f.call(data);
+    assert.equal(body.envoyer, 'non');
+    assert.equal(body.raison, 'stop');
+    assert.equal(body.fiche_url, '');
+  }
+  assert.equal(f.modelCalls, 0);
+  assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM dm_fil WHERE sens='out'").get().n, 0);
+});
+
+test('Une précision Notre-Dame après une demande sans cible fournit le bon PDF', async t => {
+  const f = visite(t);
+  const dm = {post:'dm', source:'dm', comment:'VISITE'};
+  verifierPrecision(f, await f.call(dm));
+  const result = await f.call({...dm, comment:'Notre-Dame', event_id:'suite'});
+  verifierPDF(f, result);
+  assert.doesNotMatch(result.body.message, /Bonjour|@shawez_immo/);
+});
+
+for (const [motif, patch] of Object.entries({
+  'campagne expirée': {jusqu_au:'2000-01-01'},
+  'campagne à venir': {depuis:'2098-01-01'},
+  'lien étranger': {pdf:'https://example.invalid/dossier/a/a.pdf'},
+  'dossier différent': {pdf:'https://shawez-immo.com/dossier/autre/autre.pdf'},
+  'lien privé': {pdf:PDF_ND + '?token=exemple'},
+  'aucune vidéo': {video:''},
+  'fiche différente': {fiche:'https://shawez-immo.com/dossier/autre/'},
+})) {
+  test('Pas de PDF de remplacement, ' + motif, async t => {
+    const f = visite(t);
+    Object.assign(f.registre.dossiers_visite['notre-dame'], patch);
+    await verifierIndisponibilite(f, VISITE_ND);
+  });
+}
+
+test('Le déclencheur avec un media_id validé peut renvoyer le PDF en mode test sans envoi', async t => {
+  const f = visite(t);
+  f.env.DB.batch = async items => Promise.all(items.map(item => item.run()));
+  f.sql.exec('CREATE TABLE reels_registre (id TEXT PRIMARY KEY, url TEXT, mot_cle TEXT)');
+  const id = '123456789012345';
+  f.sql.prepare('INSERT INTO reels_registre VALUES (?,?,?)')
+    .run(id, 'https://www.instagram.com/reel/' + REELS_ND[0] + '/', 'VISITE');
+  const {body} = await f.call({source:'reel_identifie', action:'test_entree', media_id:id,
+    contact_id:'codex-test-abcdefghijklmnop', ig_username:'__test_attribution__'});
+  assert.equal(body.envoyer, 'non');
+  assert.equal(body.test_reponse, true);
+  assert.equal(body.fiche_url, PDF_ND);
+  assert.equal(f.sql.prepare('SELECT COUNT(*) n FROM dm_fil').get().n, 0);
+});
+
+test('Le mot anglais VISIT sur le Reel anglais ne déclenche pas la fiche de Beaune', async t => {
+  const f = visite(t);
+  verifierPDF(f, await f.call({...VISITE_ND, post:'Dg-4C5otgTD', comment:'Visit'}), true);
+});
+
+test('Un échec de réservation pour le bien interdit le PDF', async t => {
+  const f = visite(t);
+  let i = 0;
+  f.fault = x => x.query.startsWith('INSERT OR IGNORE INTO dm_sorties') && ++i === 2 ? unavailable() : null;
+  blocked(await f.call(VISITE_ND), 'reservation_visite');
+});
+
+test('Une seconde demande sur une autre publication du même bien ne renvoie pas le PDF', async t => {
+  const f = visite(t);
+  verifierPDF(f, await f.call({...VISITE_ND, comment:'Visite 🙌'}));
+  const {body} = await f.call({...VISITE_ND, post:REELS_ND[1], event_id:'autre-reel'});
+  assert.equal(body.envoyer, 'non');
+  assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM dm_fil WHERE sens='out'").get().n, 1);
+});

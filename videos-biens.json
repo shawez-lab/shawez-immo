@@ -1,5 +1,5 @@
 {
-  "_lisezmoi": "Registre vidéo → bien pour /api/manychat-dm. Clé = identifiant du Reel Instagram (instagram.com/reel/<id>). « ref » = référence dans annonces.json ; « manuel » = bien sans annonce publique (jamais d'adresse exacte ni de nom de vendeur ici, ce fichier est public). Clé « story-… » : réponses aux stories (le flux ManyChat envoie post=story-<sujet>). « motscles » : mot-clé des vidéos (« Commente CHÂTEAU ») → bien, sans accents et en minuscules ; sert quand le Reel n'est pas dans « videos » (Trial Reels, nouvelles versions) et pour WhatsApp. « en_essai » : biens des Trial Reels en cours (jusqu_au inclus). « commentaires_manychat » : mots-clés qui ont leur automatisation ManyChat « Mot-clé MOT — tous les Reels » (dm_post = mot:<mot>) ; ManyChat ne transmet ni le texte d'un commentaire ni la vidéo, donc une vidéo ne peut dire « Commente MOT » que si MOT est dans cette liste, sinon elle dit « Écris-moi MOT en privé » (fabriquer.py, \"appel\": \"prive\"). Un commentaire sans mot-clé ne reçoit aucun message (décision de Shawez du 29/10/2026). « dossier_du_moment » : bien des vidéos « Commente VISITE » en cours ; quand ManyChat ne dit pas quel Reel est commenté, la réponse propose ce dossier au conditionnel et demande le bien si c'est une autre vidéo (demande de Shawez du 15/12/2026 ; retirer l'entrée ou la date dès que le bien est vendu ou retiré).",
+  "_lisezmoi": "Registre vidéo → bien pour /api/manychat-dm. Clé = identifiant du Reel Instagram (instagram.com/reel/<id>). « ref » = référence dans annonces.json ; « manuel » = bien sans annonce publique (jamais d'adresse exacte ni de nom de vendeur ici, ce fichier est public). Clé « story-… » : réponses aux stories (le flux ManyChat envoie post=story-<sujet>). « motscles » : mot-clé des vidéos (« Commente CHÂTEAU ») → bien, sans accents et en minuscules ; sert quand le Reel n'est pas dans « videos » (Trial Reels, nouvelles versions) et pour WhatsApp. « en_essai » : biens des Trial Reels en cours (jusqu_au inclus). « commentaires_manychat » : mots-clés qui ont leur automatisation ManyChat « Mot-clé MOT — tous les Reels » (dm_post = mot:<mot>) ; ManyChat ne transmet ni le texte d'un commentaire ni la vidéo, donc une vidéo ne peut dire « Commente MOT » que si MOT est dans cette liste, sinon elle dit « Écris-moi MOT en privé » (fabriquer.py, \"appel\": \"prive\"). Un commentaire sans mot-clé ne reçoit aucun message (décision de Shawez du 29/10/2026). « dossier_du_moment » : repère de campagne uniquement. « dossiers_visite » : PDF public vérifié de chaque bien, son lien vidéo, mot précis, alias, Reels et période de validité. Retirer la campagne dès la vente ou le retrait. En cas de doute, demander quelle vidéo sans fournir de lien.",
   "videos": {
     "test-chevigny": {
       "ref": "520"
@@ -225,6 +225,35 @@
         "chambres": "2",
         "dpe": "D",
         "atouts": "Vue sur la flèche de Notre-Dame depuis le séjour, premier étage, pièce de vie de 48 m² avec cuisine ouverte équipée, poutres d'origine et mur en pierre, salle d'eau avec douche, cave, grenier et bûcher, libre. Centre de Dijon, en copropriété."
+      }
+    }
+  },
+  "dossiers_visite": {
+    "notre-dame": {
+      "mot": "notredame",
+      "alias": [
+        "notre dame"
+      ],
+      "depuis": "2026-12-15",
+      "jusqu_au": "2027-01-15",
+      "fiche": "https://shawez-immo.com/dossier/appartement-vue-notre-dame-dijon/",
+      "pdf": "https://shawez-immo.com/dossier/appartement-vue-notre-dame-dijon/appartement-vue-notre-dame-dijon.pdf",
+      "video": "https://shawez-immo.com/dossier/appartement-vue-notre-dame-dijon/",
+      "message": "Voici le dossier de l’appartement avec vue sur Notre-Dame à Dijon. Vous trouverez les surfaces de chaque pièce en deuxième page.",
+      "message_en": "Here’s the brochure for the apartment overlooking Notre-Dame in Dijon. You’ll find the room sizes on the second page.",
+      "reels": {
+        "Dg-9N_2N7Wy": "fr",
+        "Dg-6AnEtaei": "fr",
+        "Dg-5oGQt7je": "fr",
+        "Dg-5NiYt7zA": "fr",
+        "Dg-40dDNadM": "fr",
+        "Dg-4bWxN4ou": "fr",
+        "Dg-4C5otgTD": "en",
+        "Dg-3S4ot48s": "fr",
+        "Dg-2pGotsml": "fr",
+        "Dg-1tubtaWM": "fr",
+        "Dg-1NZhtiSU": "fr",
+        "Dg-0wm3tXIJ": "fr"
       }
     }
   },
