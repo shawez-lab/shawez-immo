@@ -205,8 +205,13 @@ async function videosDuMoment(env, request, jour) {
 const PRECISION_VISITE = 'Pouvez-vous me renvoyer la vidéo ou me dire de quel bien il s’agit ? Je pourrai vous envoyer le bon dossier et voir avec vous quand le visiter.';
 const motsVisite = s => sansAccents(s).replace(/[^a-z0-9]+/g, ' ').trim();
 async function dossierVisite(env, request, { jour, post, commentaire, aveugle, reelEntree, precisionDemandee }) {
-  const id = idReel(post);
-  const texte = motsVisite(commentaire);
+  const origine = idReel(post);
+  // Une personne peut préciser le logement en collant le lien demandé dans son DM.
+  // Restreindre aux vrais permaliens Instagram, sans déduire le bien d'une URL arbitraire.
+  const partage = /^(?:dm|story|mot:infos|mot:visite)?$/i.test(origine) &&
+    String(commentaire || '').match(/^(?:(visite)\s+)?https:\/\/(?:www\.)?instagram\.com\/(?:reels?|p)\/([\w-]{6,})\/?(?:\?[^\s]*)?$/i);
+  const id = partage && (precisionDemandee || partage[1]) ? partage[2] : origine;
+  const texte = id !== origine ? 'visite' : motsVisite(commentaire);
   const mot = /^mot:/.test(id) ? motsVisite(id.slice(4)) : '';
   const anglais = texte === 'visit';
   const demande = /^(?:bonjour |bonsoir )?(?:visite|je souhaite visiter|je veux visiter|pour une visite|demande de visite|question sur la visite)(?: svp| merci| s il vous plait)?$/.test(texte);
@@ -237,7 +242,7 @@ async function dossierVisite(env, request, { jour, post, commentaire, aveugle, r
       if (nomme && !precisionDemandee && generique) return ambigu;
       return null;
     }
-    if (!generique && await trouverBien(env, request, post)) return null;
+    if (id === origine && !generique && await trouverBien(env, request, post)) return null;
     return ambigu;
   }
   if (candidats.length !== 1 || (nomme && !demande && !parNom.length)) return ambigu;
@@ -249,7 +254,7 @@ async function dossierVisite(env, request, { jour, post, commentaire, aveugle, r
   if (!bien || String(bien.ref) !== ref || bien.lien !== d.fiche || !d.prix_eur ||
       prixEnNombre(bien.prix) !== d.prix_eur) throw new BienIndisponible();
   if (parMot.length || Object.hasOwn(registre.videos || {}, id)) {
-    const explicite = await trouverBien(env, request, post);
+    const explicite = await trouverBien(env, request, id);
     if (!explicite || String(explicite.ref) !== ref || explicite.lien !== d.fiche) throw new BienIndisponible();
   }
   // Une fiche ou un engagement de confidentialité ne tient jamais lieu de PDF de vente.
@@ -898,7 +903,7 @@ export async function onRequest({ request, env }) {
         if (!pris) return sansMessage('doublon_bien');
         await ecritureDm('ecriture_journal', () => base.prepare('INSERT OR IGNORE INTO dm_instagram VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)')
           .bind(evenement, contact, compte, source === 'dm' ? 'dm' : mediaNatif || idReel(post), ref, jour, origine, 0, 0, 0, new Date().toISOString()).run());
-        if (!aveugle) await noter('in', commentaire, visite.cle);
+        if (!aveugle) await noter('in', commentaire.split('?igsh=')[0], visite.cle);
         await noter('out', bloc.message, visite.cle);
       }
       return json(200, { ...attacherMedia(bloc, attributionToken), envoyer: testEntree ? 'non' : 'oui', origine, cout: 0,

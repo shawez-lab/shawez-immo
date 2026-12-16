@@ -628,3 +628,19 @@ for (const [motif, patch] of Object.entries({
     await verifierIndisponibilite(f, {...VISITE_ND, post:MAISON_525});
   });
 }
+
+test('Le lien du Reel renvoyé en privé après une précision ouvre directement son propre dossier', async t => {
+  const f = visite(t);
+  const dm = {post:'dm', source:'dm', comment:'VISITE'};
+  verifierPrecision(f, await f.call(dm));
+  const result = await f.call({...dm, comment:'https://www.instagram.com/reel/' + REELS_ND[0] + '/?igsh=test', event_id:'suite-lien'});
+  verifierPDF(f, result);
+  assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM dm_fil WHERE texte LIKE '%igsh=%'").get().n, 0);
+});
+
+test('Le lien complet d’une visite précise le bien dans le premier DM', async t => {
+  const f = visiteMaison(t);
+  const r = await f.call({post:'dm', source:'dm', comment:'Visite https://instagram.com/reel/' + MAISON_525 + '/'});
+  assert.equal(r.body.fiche_url, PDF_525);
+  assert.equal(f.modelCalls, 0);
+});
