@@ -693,6 +693,34 @@ function blocManyChat(texte, bien, avecBoutons = true, wa = false, en = false) {
   };
 }
 
+// Le flux général de ManyChat arrive en parallèle du flux propre au logement.
+// Il ne connaît ni le Reel ni le texte. Seul cet appel vide passe par le Smart Delay.
+// Une seule ligne par contact haché. La décision et la réservation sont atomiques,
+// même entre deux requêtes sans event_id distinctes sur des serveurs différents.
+async function prioriteReel(base, contact, general) {
+  const cle = await sha256(JSON.stringify(['commentaire_ig', contact]));
+  await ecritureDm('initialisation_priorite', () => base.prepare(`CREATE TABLE IF NOT EXISTS dm_priorite_ig (
+    cle TEXT PRIMARY KEY NOT NULL, voie TEXT NOT NULL, instant INTEGER NOT NULL)`).run());
+  const maintenant = Date.now();
+  if (!general) {
+    // Réserver dès l'arrivée, avant la rédaction. Plusieurs biens différents restent possibles.
+    // Si la clarification est déjà partie, ne pas ajouter un DM sur le même commentaire tardif.
+    const r = await etatDm('priorite_reel', () => base.prepare(`INSERT INTO dm_priorite_ig VALUES (?1,'dedie',?2)
+      ON CONFLICT(cle) DO UPDATE SET voie='dedie',instant=excluded.instant
+      WHERE voie IN ('attente','dedie') OR instant < ?3 RETURNING voie`)
+      .bind(cle, maintenant, maintenant - 60000).first());
+    return r?.voie === 'dedie' ? 'dedie' : 'silence';
+  }
+  // Un seul appel programme le rappel. Un rejeu immédiat ne peut ni délivrer
+  // la précision ni prolonger indéfiniment le délai. Un rappel tardif est borné.
+  const r = await etatDm('priorite_reel', () => base.prepare(`INSERT INTO dm_priorite_ig VALUES (?1,'attente',?2)
+    ON CONFLICT(cle) DO UPDATE SET voie=CASE WHEN voie='attente' THEN 'general' ELSE 'attente' END,
+      instant=excluded.instant
+    WHERE (voie='attente' AND instant <= ?3) OR (voie IN ('general','dedie') AND instant < ?4)
+    RETURNING voie`).bind(cle, maintenant, maintenant - 45000, maintenant - 15 * 60000).first());
+  return r?.voie || 'silence';
+}
+
 export async function onRequest({ request, env }) {
   try {
     if (!egal(request.headers.get('X-Boss-Token') || '', env.MANYCHAT_TOKEN || '')) return json(401, { error: 'acces' });
@@ -818,13 +846,21 @@ export async function onRequest({ request, env }) {
       const deja = await etatDm('lecture_doublon', () => base.prepare(`SELECT 1 FROM dm_instagram WHERE (evenement = ?1 AND origine <> 'hors_creneau') OR (?5 = 0 AND contact = ?2 AND post = ?3 AND jour = ?4 AND ${ENVOYE}) LIMIT 1`)
         .bind(evenement, contact, mediaNatif||idReel(post), jour, story ? 1 : 0).first());
       if (deja) return sansMessage('doublon');
-      // Déclencheur « tous les Reels » (source=reel_tous) : il passe 1 minute après les déclencheurs par Reel.
+      // Le flux général ne doit pas doubler une réponse déjà remise par le flux du bien.
       // Si ce contact a déjà reçu une réponse à un COMMENTAIRE dans les 15 dernières minutes, c'est le même commentaire : on ne répond pas deux fois.
       // Un DM, une story ou un message resté sans réponse (hors sujet, refus) ne bloque jamais un commentaire (bug du 27/10 : « Je veux vendre ma maison » ignoré).
       if (source === 'reel_tous') {
         const recent = await etatDm('lecture_doublon', () => base.prepare(`SELECT 1 FROM dm_instagram WHERE contact = ?1 AND ${ENVOYE} AND post NOT IN ('dm','wa') AND post NOT LIKE 'story%' AND cree > ?2 LIMIT 1`)
           .bind(contact, new Date(Date.now() - 15 * 60000).toISOString()).first());
         if (recent) return sansMessage('doublon_reel_tous');
+      }
+      const generalVide = source === 'reel_tous' && !post && !commentaire && !intention && !mediaNatif;
+      const dedie = !prive && !testEntree && !!post && !intention && (source === 'reel' || source === 'reel_identifie');
+      if (generalVide || dedie) {
+        const voie = await prioriteReel(base, contact, generalVide);
+        if (voie === 'silence') return sansMessage('doublon_priorite_reel');
+        if (voie === 'attente') return json(200, { envoyer: 'plus_tard', attendre_minutes: 1, raison: 'priorite_reel' });
+        if (voie !== (generalVide ? 'general' : 'dedie')) throw new EtatDmIndisponible('priorite_reel');
       }
     }
 

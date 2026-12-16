@@ -651,3 +651,55 @@ test('Sans catalogue, une date de fin reste nécessaire', async t => {
   delete c.jusqu_au;
   await verifierIndisponibilite(f, VISITE_ND);
 });
+
+// Corps observés dans les flux dédiés et le flux général, avec les identifiants
+// vides. Simuler les rappels ManyChat en vieillissant la réservation locale.
+const VIDE_GENERAL = {source:'reel_tous', post:'', comment:'', event_id:''};
+const vieillir = f => f.sql.exec('UPDATE dm_priorite_ig SET instant=instant-61000');
+const nbSorties = f => f.sql.prepare("SELECT COUNT(*) n FROM dm_fil WHERE sens='out'").get().n;
+for (const [mot, pdf] of [['notredame',PDF_ND],['neuilly',PDF_525]]) {
+  for (const ordre of ['général puis ciblé','ciblé puis général','ensemble','ensemble inversé']) {
+    test('Le flux dédié conserve la priorité, ' + mot + ', ' + ordre, async t => {
+      const f=visiteMaison(t);
+      const cible={...VISITE_ND, post:'mot:'+mot,event_id:''};
+      const appels=ordre==='général puis ciblé'||ordre==='ensemble' ? [VIDE_GENERAL,cible] : [cible,VIDE_GENERAL];
+      const resultats=ordre.startsWith('ensemble') ? await Promise.all(appels.map(x=>f.call(x))) :
+        [await f.call(appels[0]),await f.call(appels[1])];
+      vieillir(f);
+      resultats.push(await f.call(VIDE_GENERAL));
+      const oui=resultats.filter(r=>r.body.envoyer==='oui');
+      assert.deepEqual(oui.map(r=>r.body.fiche_url),[pdf]);
+      assert.equal(nbSorties(f),1);
+      assert.equal(f.modelCalls,0);
+    });
+  }
+}
+test('Le général seul attend puis demande le lien une seule fois après le délai', async t=>{
+  const f=visite(t);
+  const premier=await f.call(VIDE_GENERAL);
+  assert.equal(premier.body.envoyer,'plus_tard');
+  assert.equal(premier.body.attendre_minutes,1);
+  assert.equal(nbSorties(f),0);
+  assert.equal((await f.call(VIDE_GENERAL)).body.envoyer,'non');
+  vieillir(f);
+  const rappels=await Promise.all([f.call(VIDE_GENERAL),f.call(VIDE_GENERAL)]);
+  assert.deepEqual(rappels.map(r=>r.body.envoyer).sort(),['non','oui']);
+  verifierPrecision(f,rappels.find(r=>r.body.envoyer==='oui'));
+  assert.equal(nbSorties(f),1);
+  assert.equal((await f.call(VISITE_ND)).body.envoyer,'non');
+});
+test('Un STOP reçu pendant le délai annule le rappel',async t=>{
+  const f=visite(t);
+  await f.call(VIDE_GENERAL);
+  await f.call({source:'dm',post:'dm',comment:'STOP'});
+  vieillir(f);
+  assert.equal((await f.call(VIDE_GENERAL)).body.raison,'stop');
+  assert.equal(nbSorties(f),0);
+});
+test('Une panne de réservation ne donne pas une seconde réponse',async t=>{
+  const f=visite(t);
+  f.fault=x=>x.query.startsWith('INSERT INTO dm_priorite_ig')?unavailable():null;
+  blocked(await f.call(VISITE_ND),'priorite_reel');
+  blocked(await f.call(VIDE_GENERAL),'priorite_reel');
+  assert.equal(nbSorties(f),0);
+});
