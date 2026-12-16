@@ -50,16 +50,16 @@ _DOSSIERS = {
         trajet=('Divia L7 (PDF)', _DIVIA + 'l7.pdf'),
     ),
     'chenove': dict(
-        nom='Chenôve', serie=('Maisons', 38),
+        nom='Chenôve', serie=('Maisons', 38), modification='2026-12-16T09:43:00+01:00', maj_fr='16 décembre 2026',
         titre='Quel budget pour cinq pièces à Chenôve ?',
         exemple='Les 38 ventes de maisons de cinq pièces retenues à Chenôve de 2023 à 2025 donnent un '
                 '<strong>prix médian de 235 000 €</strong>. La surface bâtie médiane est de 92 m².',
         analyse='Ces deux médianes sont calculées séparément. Pour estimer une maison de 92 m², '
                 'repérez les pièces de plain-pied et celles aménagées sous les combles. '
                 'Dans une chambre mansardée, quelle longueur de mur peut accueillir une armoire ?',
-        terrain='Pour une famille qui emprunte le T2, il y a deux arrêts à distinguer. Divia indique Chenôve Centre pour le collège Édouard Herriot '
-                'et Valendons pour le collège Henri Dunant. Vérifiez le collège de secteur avant de chronométrer le trajet à pied. '
-                'La même ligne dessert Foch Gare à Dijon.',
+        terrain='Les deux collèges de Chenôve, Édouard Herriot et Le Chapitre, sont indiqués à l’arrêt Chenôve Centre sur le plan du tram T2. '
+                'Le collège Henri Dunant, près de l’arrêt Valendons, se trouve à Dijon. '
+                'Avant de choisir un logement, vérifiez le collège de secteur de l’adresse et faites le trajet à pied jusqu’à l’entrée.',
         ecole=('Écoles et collèges de Chenôve', 'https://chenove.fr/ecoles-colleges-et-lycee'),
         trajet=('Divia T2 (PDF)', _DIVIA + 't2.pdf'),
     ),
@@ -380,6 +380,11 @@ def appliquer(s, chemin):
     page = corps[:debut] + main + corps[fin:]
     if '<!-- village-bloc -->' in main:
         page = page.replace('Mis à jour le 18 novembre 2026','Mis à jour le 13 décembre 2026')
+        if d.get('modification'):
+            maj = d['modification']
+            page = page.replace('Mis à jour le 13 décembre 2026', 'Mis à jour le ' + d['maj_fr'])
+            page = re.sub(r'("dateModified"\s*:\s*")([0-9-]{10})(T[^"]+)?"',
+                          lambda m: m[0] if m[2] >= maj[:10] else m[1] + (maj if m[3] else maj[:10]) + '"', page)
         page = re.sub(r'("dateModified"\s*:\s*")([0-9]{4}-[0-9]{2}-[0-9]{2})"',
                       lambda m: m[1]+max(m[2], '2026-12-13')+'"', page)
     return page

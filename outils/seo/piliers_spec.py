@@ -132,7 +132,7 @@ P.append(dict(
 
 # ---------------------------------------------------------------------------------------------- 3. FONDS DE COMMERCE À VENDRE
 P.append(dict(
-  id="fonds", path="/fonds-de-commerce-a-vendre-dijon/", date="2026-12-14", date_fr="14 décembre 2026",
+  id="fonds", path="/fonds-de-commerce-a-vendre-dijon/", date="2026-12-16", date_fr="16 décembre 2026",
   service="Vente de fonds de commerce à Dijon", service_type="Cession de fonds de commerce", city="Dijon",
   title="Fonds de commerce à vendre à Dijon : reprendre une affaire",
   description="Restaurant, hôtel, boutique : les fonds de commerce à vendre à Dijon et la reprise avec Shawez Ali, agent immobilier. Dossier sous confidentialité.",
@@ -149,6 +149,7 @@ P.append(dict(
      '<ul><li><strong>Hôtel de 21 chambres dans le centre de Dijon.</strong> Le projet réunissait les murs et le fonds. Pour le comparer avec une reprise du seul fonds, séparez la valeur du bâtiment de celle de l’activité. <a class="link" href="/videos/dijon-hotel-21-chambres/">Voir la visite de l’hôtel</a>.</li>'
      '<li><strong>Restaurant près de la place des Cordeliers.</strong> Pour un fonds seul, demandez le bail et la liste du matériel compris dans le prix. Vérifiez notamment à qui appartiennent les équipements de cuisine.</li>'
      '<li><strong>Boutique de trottinettes électriques.</strong> Distinguez le prix du fonds du montant du stock de pièces et d’accessoires à reprendre.</li></ul>'
+     '<p>Dans cette <a class="link" href="/videos/chenove-restaurant-salle-cuisine/">visite filmée d’un restaurant de 135 places à Chenôve</a>, la cuisine apparaît à 16 secondes et le comptoir à 29 secondes. Cette vidéo d’archive permet de préparer une visite. Quels équipements restent sur place, lesquels sont loués et lesquels faudra-t-il racheter ? Comparez vos notes avec l’inventaire écrit du matériel inclus dans la cession.</p>'
      '<p>Pour <a class="link" href="/contact/">vérifier les affaires disponibles à Dijon</a>, précisez votre activité, le secteur recherché, votre apport et votre budget, en indiquant si vous souhaitez aussi acheter les murs.</p>'),
     ("le-dossier", "Recevoir le dossier complet",
      "<p>Vous recevez tout de suite les informations publiques : activité, surface, prix, loyer. Pour les chiffres détaillés (bilans, chiffre d'affaires, bail, liste du personnel, inventaire), je vous envoie un engagement de confidentialité à signer, avec une copie de votre pièce d'identité. Dès qu'il me revient signé, je vous envoie le dossier, sans attendre.</p>"),
