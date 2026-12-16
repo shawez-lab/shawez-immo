@@ -245,16 +245,23 @@ async function dossierVisite(env, request, { jour, post, commentaire, aveugle, r
   if (parNom.some(([r]) => r !== ref)) return ambigu;
   if (!d.jusqu_au || d.jusqu_au < jour || (d.depuis && d.depuis > jour)) throw new BienIndisponible();
   // Refuser aussi une configuration contradictoire ou le retrait de l'alias canonique.
-  const bien = await trouverBien(env, request, 'mot:' + d.mot);
-  if (!bien || String(bien.ref) !== ref || bien.lien !== d.fiche) throw new BienIndisponible();
+  const bien = await trouverBien(env, request, 'mot:' + d.mot, true);
+  if (!bien || String(bien.ref) !== ref || bien.lien !== d.fiche || !d.prix_eur ||
+      prixEnNombre(bien.prix) !== d.prix_eur) throw new BienIndisponible();
   if (parMot.length || Object.hasOwn(registre.videos || {}, id)) {
     const explicite = await trouverBien(env, request, post);
     if (!explicite || String(explicite.ref) !== ref || explicite.lien !== d.fiche) throw new BienIndisponible();
   }
   // Une fiche ou un engagement de confidentialité ne tient jamais lieu de PDF de vente.
   const dossier = String(d.pdf || '').match(/^https:\/\/shawez-immo\.com\/dossier\/([a-z0-9-]+)\/\1\.pdf$/);
-  if (!dossier || !d.message || d.video !== d.pdf.slice(0, d.pdf.lastIndexOf('/') + 1) ||
-      (!d.fiche.startsWith('https://shawez-immo.com/biens/') && d.video !== d.fiche)) throw new BienIndisponible();
+  if (!dossier || !d.message) throw new BienIndisponible();
+  const nom = dossier[1];
+  const catalogue = d.fiche === 'https://shawez-immo.com/biens/' + nom + '/' && nom.startsWith(ref + '-');
+  if (catalogue) {
+    if (d.video !== 'https://shawez-immo.com/videos/' + nom + '/') throw new BienIndisponible();
+  } else if (d.video !== 'https://shawez-immo.com/dossier/' + nom + '/' || d.video !== d.fiche) {
+    throw new BienIndisponible();
+  }
   const en = d.reels?.[id] === 'en' && !!d.message_en;
   return { bien, pdf: d.pdf, video: d.video, en, texte: en ? d.message_en : d.message, cle: 'mot:' + d.mot };
 }
@@ -267,9 +274,8 @@ function reponseVisite(d, prenom, dejaEcrit, fil, publicIg) {
     return { ...blocManyChat(texte, null, false), fiche_url: '' };
   }
   const question = d.en ? 'Which days and times would work for you to come and see it?' :
-    'Quels jours et à quelles heures pourriez-vous venir pour la visite ?';
-  const debut = avecRappelAbo(salut + d.texte, fil, { commentairePublic: publicIg, en: d.en });
-  const texte = debut + '\n' + question;
+    'Quels jours et à quelles heures seriez-vous disponible pour une visite ?';
+  const texte = avecRappelAbo(salut + d.texte + '\n' + question, fil, { commentairePublic: publicIg, en: d.en });
   if (texte.length > 640) throw new BienIndisponible();
   const buttons = [
     { type: 'url', caption: d.en ? 'Open the PDF' : 'Ouvrir le PDF', url: d.pdf },
@@ -283,7 +289,7 @@ function reponseVisite(d, prenom, dejaEcrit, fil, publicIg) {
 // un autre bien par mot-clé, budget ou réponse de secours.
 class BienIndisponible extends Error {}
 
-async function trouverBien(env, request, post) {
+async function trouverBien(env, request, post, pourVisite = false) {
   const id = idReel(post);
   if (!id) return null;
   let registre;
@@ -321,6 +327,7 @@ async function trouverBien(env, request, post) {
   const ref = Object.keys(annonces || {}).find(k => refs.every(r => slug(r) === slug(k)));
   const a = ref && annonces[ref];
   if (!a || !['en vente', 'sous offre', 'sous compromis'].includes(a.status)) throw new BienIndisponible();
+  if (pourVisite && a.status !== 'en vente') throw new BienIndisponible();
   return { ...ficheDepuisAnnonce(ref, a), ...langue };
 }
 

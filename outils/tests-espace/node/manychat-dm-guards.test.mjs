@@ -588,3 +588,43 @@ test('Une seconde demande sur une autre publication du même bien ne renvoie pas
   assert.equal(body.envoyer, 'non');
   assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM dm_fil WHERE sens='out'").get().n, 1);
 });
+
+const MAISON_525 = 'DgZpcd4t7f_';
+const PDF_525 = 'https://shawez-immo.com/dossier/525-maison-neuilly-crimolois/525-maison-neuilly-crimolois.pdf';
+function visiteMaison(t) {
+  const f = visite(t);
+  const campagne = f.registre.dossiers_visite['525'];
+  campagne.depuis = '2000-01-01';
+  campagne.jusqu_au = '2099-12-31';
+  f.annonces['525'] = {type:'Maison', commune:'Neuilly-Crimolois', status:'en vente',
+    caracteristiques:{prix_vente:'399 000 €'}};
+  return f;
+}
+
+for (const post of ['mot:neuilly', MAISON_525]) {
+  test('Le dossier de Neuilly est distinct de Notre-Dame sur ' + post, async t => {
+    const f = visiteMaison(t);
+    verifierPDF(f, await f.call(VISITE_ND));
+    const {body} = await f.call({...VISITE_ND, post, event_id:'autre-bien'});
+    assert.equal(body.envoyer, 'oui');
+    assert.equal(body.fiche_url, PDF_525);
+    assert.equal(body.bien_ref, '525');
+    assert.match(body.message, /Neuilly-Crimolois/);
+    assert.doesNotMatch(body.message, /Notre-Dame|Bonjour|@shawez_immo/);
+    assert.deepEqual(body.content.messages[0].buttons.map(b => b.url),
+      [PDF_525,'https://shawez-immo.com/videos/525-maison-neuilly-crimolois/']);
+    assert.equal(f.modelCalls, 0);
+  });
+}
+for (const [motif, patch] of Object.entries({
+  'prix modifié': {caracteristiques: {prix_vente:'395 000 €'}},
+  'prix manquant': {caracteristiques:{}},
+  'sous compromis': {status:'sous compromis'},
+  'retirée': {status:'retirée'},
+})) {
+  test('Le PDF de Neuilly reste bloqué si ' + motif, async t => {
+    const f = visiteMaison(t);
+    Object.assign(f.annonces['525'], patch);
+    await verifierIndisponibilite(f, {...VISITE_ND, post:MAISON_525});
+  });
+}

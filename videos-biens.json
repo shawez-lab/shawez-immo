@@ -254,6 +254,23 @@
         "Dg-1tubtaWM": "fr",
         "Dg-1NZhtiSU": "fr",
         "Dg-0wm3tXIJ": "fr"
+      },
+      "prix_eur": 329900
+    },
+    "525": {
+      "mot": "neuilly",
+      "alias": [
+        "neuilly crimolois"
+      ],
+      "depuis": "2026-12-16",
+      "jusqu_au": "2027-01-15",
+      "fiche": "https://shawez-immo.com/biens/525-maison-neuilly-crimolois/",
+      "pdf": "https://shawez-immo.com/dossier/525-maison-neuilly-crimolois/525-maison-neuilly-crimolois.pdf",
+      "video": "https://shawez-immo.com/videos/525-maison-neuilly-crimolois/",
+      "prix_eur": 399000,
+      "message": "Voici le dossier de la maison de Neuilly-Crimolois. L’une des cinq chambres et une salle d’eau se trouvent au rez-de-chaussée.",
+      "reels": {
+        "DgZpcd4t7f_": "fr"
       }
     }
   },
