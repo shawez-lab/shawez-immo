@@ -3,7 +3,7 @@ from pathlib import Path
 import re, json, hashlib
 from xml.etree import ElementTree as ET
 from urllib.parse import urlparse
-import guide_reponses, observatoire_dijon, secteurs_acq
+import guide_reponses, observatoire_dijon, secteurs_acq, ventes_dijon
 from seo.fraicheur import appliquer_page, appliquer_sitemap
 base='https://shawez-immo.com/'
 def corriger(m):
@@ -53,7 +53,8 @@ def finaliser(racine, partiel=False):
         if not fichier.is_file():continue
         s=fichier.read_text(encoding='utf-8')
         z=pat.sub(corriger,s) if '#agent' in s else s
-        if chemin in pages:
+        z=ventes_dijon.appliquer(z, chemin, root)
+        if chemin in pages or chemin==ventes_dijon.AGENT:
             z=appliquer_page(z,chemin,root)
         if chemin in pages or chemin=='/' or chemin.startswith(('/biens/','/videos/')):
             if '/assets/mesure-locale.js' not in z:

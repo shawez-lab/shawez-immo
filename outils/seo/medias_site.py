@@ -96,6 +96,42 @@ def champ(tag, attr, texte):
     return tag.replace('>', ' '+attr+'="'+valeur+'">',1)
 
 
+# Certaines photographies du catalogue changent de dossier ou de numéro
+# lorsque la fiche de l’agence remplace la fiche initiale. Vérifier la vue,
+# sans déduire le contenu de la photo de son rang ni de l’adresse du bien.
+VUES_PAR_EMPREINTE = {
+    "c1b4c860213e472a93f69359e4be566d963a6f26c482f5099cd45e87e5565264": "Projection 3D du séjour meublé sous les poutres apparentes, appartement à Dijon",
+    "27a2a0facae079eff88f3fbc5049048119bc0a7547bbb0f474ee5893dffdf030": "Couloir avec fenêtres donnant sur la cour, appartement à Dijon",
+    "78376fe5df4e086719b47589d062594d4f846356df13abe32d2e766a1b7af51a": "Cuisine ouverte en angle et mur en pierre du séjour, appartement à Dijon",
+    "1d3ba1c2636c7391cd7e60b003177a7f0447cf8e56b0dd0c4e393542778082bf": "Pièce de vie vide côté fenêtres, mur en pierre et poutres apparentes, appartement à Dijon",
+    "bea890e85ffa29cb514e93b7032db7e1a8f0142539f30546177c36ea65187218": "Coin repas arrondi et colonnes de rangement de la cuisine, appartement à Dijon",
+    "a0783d7e049db364452a551854ed443c4a95272209d4df84117a9df0454acdd5": "Séjour dans son état actuel, sans mobilier de salon, avec cuisine au fond, appartement à Dijon",
+    "688f7b405102b83f18136f6318d7387f2cdc2149336c63c217ff41494f6535a4": "Pièce avec poutres apparentes et fenêtre donnant sur les façades voisines, appartement à Dijon",
+    "fd6bc966cb97f22248f864c4f6a3deb45f320177d90ad74f256dc753085d34d6": "Salle d’eau avec paroi de douche, miroir rond et sèche-serviettes, appartement à Dijon",
+    "c88fd680080c51fda5367e69090ee0af13f2c71118359695c0cc22884f35c8d0": "Vue sur les façades depuis le garde-corps en ferronnerie, appartement à Dijon",
+    "febb2d6a4286a4780dea26fe63e3d228093b9ddf557f2357555ccc146f4c2efb": "Pièce aux murs blancs avec porte en bois et fenêtres, appartement à Dijon",
+    "40efff341bc78d3598d44d780e3a5cc8852e52a9af31aeb8c3e560eda6362239": "Pièce de vie avec canapé bleu et bureau sous les pavés de verre, studio à Dijon",
+    "25cd7ffa5da7cd0c98366439f566ffaca26907bc64ad5ad5f4d6dcc7b2060dd2": "Canapé bleu face au coin cuisine et table basse, studio à Dijon",
+    "8f997f1ae2e6bfc9f7598f34de4fcd990f10dd5deef9101c36fec5cf7872be8c": "Cuisine en angle avec four et lave-linge sous le plan de travail, studio à Dijon",
+    "b962e8acbd57d7bba8566066da3ca828056e106171245b5b5540cec1e9db5c60": "Salle d’eau avec douche vitrée, WC suspendus et vasque, studio à Dijon",
+    "0d269968c492dd4e3ebfec7102e8a6e05464903e45184a131d1a262fd7885f9f": "Cuisine ouverte sur le séjour, plaque de cuisson et four, studio à Dijon",
+    "b457a85465dfd4c70a88fd7296595538ef108e5015cf68a4577e3a1a1be61ab4": "Salle d’eau avec douche, rangements ouverts et lave-linge, studio à Dijon",
+    "cfd9ff42e4266517ff2af75b64c2469fe5fdcbb737d144c807ff0e31b9a8a444": "Alcôve avec plateau en bois sous la fenêtre intérieure, studio à Dijon"
+}
+
+
+def description_photo(src):
+    if src in ALT:
+        return ALT[src]
+    if not re.fullmatch(r'assets/biens/[a-zA-Z0-9_-]+/[0-9]+-640[.]webp',src):
+        return ''
+    photo = ROOT / src
+    if not photo.is_file() or photo.is_symlink():
+        return ''
+    import hashlib
+    return VUES_PAR_EMPREINTE.get(hashlib.sha256(photo.read_bytes()).hexdigest(), '')
+
+
 def appliquer(s, chemin):
     s = urls(s)
     art = EDITION.search(s)
@@ -116,8 +152,9 @@ def appliquer(s, chemin):
             return tag
         if 'aria-hidden="true"' in tag or 'alt=""' in tag:
             return tag
-        if fr and k in ALT and not (chemin=='index.html' and k.startswith('assets/journal/portraits/')):
-            tag = champ(tag,'alt',ALT[k])
+        texte = description_photo(k) if fr else ''
+        if texte and not (chemin=='index.html' and k.startswith('assets/journal/portraits/')):
+            tag = champ(tag,'alt',texte)
         elif k.startswith('assets/') and not k.startswith('assets/logo'):
             # L'illustration n'a pas à répéter le titre de la page après sa description.
             tag = re.sub(r'( alt="[^"]{12,}?) — [^"]{12,}"',r'\1"',tag)
@@ -133,7 +170,7 @@ def appliquer(s, chemin):
             # garder la légende de la pièce sans répéter la commune sous chaque photo.
             def legende(m):
                 src = SOURCE.search(m[1])
-                texte = ALT.get(src[1].lstrip('/'), '') if src else ''
+                texte = description_photo(src[1].lstrip('/')) if src else ''
                 court = texte.rsplit(', ', 1)[0].strip()
                 caption = '<figcaption aria-hidden="true">'+escape(court)+'</figcaption>' if court else ''
                 precision = legende_verifiee(src[1].lstrip('/')) if src else ''

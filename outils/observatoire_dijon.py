@@ -106,8 +106,9 @@ def marche(root):
 <div class="ga-liens"><a href="/estimation-immobiliere-dijon/universite/">Étudier le quartier Université</a></div></details>
 <details><summary>Comment refaire le calcul ?</summary>
 <p>Ces chiffres couvrent les ventes de janvier à juin 2025 et 2026 de la publication DVF du 20 octobre 2026. La sélection suit la <a href="#methode">méthode détaillée ci-dessous</a>. Les quartiles sont calculés par interpolation inclusive. Les groupes par nombre de pièces, surface et lots se recoupent. Seules les lignes « Ensemble » donnent les totaux de chaque type de logement.</p>
-<div class="ga-liens"><a href="/{DOSSIER}/{FICHIER}" download data-document-public>Chiffres par secteur et type de bien (CSV)</a><a href="https://api-carto.dijon.fr/arcgis/rest/services/OPENDATA/opendata/FeatureServer/66">Limites des quartiers de Dijon Métropole</a></div></details>
+<div class="ga-liens" id="donnees-dvf"><a href="/{DOSSIER}/{FICHIER}" download data-document-public>Chiffres par secteur et type de bien (CSV)</a><a href="https://api-carto.dijon.fr/arcgis/rest/services/OPENDATA/opendata/FeatureServer/66">Limites des quartiers de Dijon Métropole</a></div></details>
 </section>
+<div class="ga-liens"><a href="/estimation-immobiliere-dijon/#ventes-comparables-dijon">Comparer les prix de vente à Dijon par surface et nombre de pièces</a></div>
 <section class="ga-section" aria-labelledby="poids-quartiers"><h2 id="poids-quartiers">A-t-on vendu davantage dans les quartiers les plus chers ?</h2><div>
 <p>À Dijon, le prix médian des appartements passe de 2 625 à 2 687 €/m² entre les premiers semestres 2025 et 2026. Si chaque quartier avait gardé sa part des ventes de 2025, la médiane de 2026 aurait atteint <strong>2 683 €/m²</strong>. L’écart avec le chiffre observé est de 4 €/m².</p>
 <p>Le centre-ville passe de 280 ventes sur 1 217 à 253 sur 1 151. J’ai donné à chacune de ses 253 ventes un poids de 280 divisé par 253. J’ai fait le même calcul dans les huit autres secteurs, puis cherché le prix qui partage en deux le total pondéré.</p>
@@ -126,6 +127,15 @@ PLAN = '''<section class="pt-bloc shell" id="od-plan" aria-labelledby="od-plan-t
 
 FILM = '''<section id="od-film" aria-labelledby="od-film-titre"><h2 id="od-film-titre">À Dijon, quel balcon donne sur les arbres ?</h2>
 <p>Dans <a href="/videos/519-appartement-dijon/">le film de ce quatre-pièces</a>, le premier balcon apparaît à 00:20. Sept secondes plus tard, vous voyez l’autre, côté rue. À 00:34, les deux vues sont côte à côte. Le film est muet. Pour comparer le bruit, nous pourrons ouvrir les fenêtres de chaque côté pendant la visite.</p>
+<div class="od-col" id="visites-courtes">
+<div><h3>Que cache la porte de cette cuisine ?</h3>
+<p>À Neuilly-Crimolois, elle ressemble à une porte de placard. Quand je l’ouvre, vous découvrez une pièce entière derrière la cuisine.</p>
+<p><a href="https://www.instagram.com/reel/De96mNoN1jl/">Voir l’arrière-cuisine sur Instagram</a></p></div>
+<div><h3>À deux pas de Notre-Dame ?</h3>
+<p>Dans le centre de Dijon, j’ai lancé le chronomètre au pied de l’église. Suivez le trajet jusqu’à la porte de l’appartement, puis regardez la vue depuis la fenêtre.</p>
+<p><a href="https://www.tiktok.com/@shawez_immo/video/7719634515500535073">Suivre le trajet sur TikTok</a></p></div>
+</div>
+<p>Ces deux visites montrent les lieux au moment du tournage. Retrouvez mes autres vidéos sur <a href="https://www.instagram.com/shawez_immo/">Instagram</a> et <a href="https://www.tiktok.com/@shawez_immo">TikTok</a>.</p>
 <details><summary>Comment je prépare une visite filmée avec vous</summary><div class="od-col"><div>
 <p>Je suis <a href="/shawez-ali-agent-immobilier-dijon/">Shawez Ali</a>, chez GRAVELIN IMMO à Dijon. Quand vous me confiez la vente, je refais avec vous le trajet d’un visiteur. Faut-il traverser le salon pour rejoindre la chambre ? Peut-on encore sortir sur la terrasse une fois la table en place ?</p>
 <p>Je note ce qui doit rester privé. Robin prépare les photos et Jason filme les déplacements entre les pièces. Une marche ou des travaux visibles font partie de la visite.</p></div>
