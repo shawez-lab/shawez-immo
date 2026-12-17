@@ -320,7 +320,7 @@ def mailler(root, quartiers, an):
         s = bloc(s, 'prix-quartiers-accueil', prix_accueil(quartiers, an))
     intro = ('<section class="shell dq dq-section"><p class="dq-kicker">Le marché réel, près de chez vous</p><h2>À Dijon, votre quartier fait la différence.</h2>'
              '<p>Prix médians, ventes signées et évolution : consultez les repères DVF de votre quartier avant de demander votre estimation offerte.</p>'
-             f'<a class="dq-button" href="{PILIER}#quartiers">Voir les prix par quartier à Dijon →</a></section>')
+             f'<a class="dq-button" href="{PILIER}#quartiers">Voir les prix par quartier à Dijon →</a><p><a class="link" href="/marche-immobilier-dijon/#comparateur-dijon">Comparer les ventes de 16 communes</a> · <a class="link" href="/lexique-immobilier/#questions-dijon">100 questions sur l’immobilier à Dijon</a></p></section>')
     ecrire(accueil, bloc(css(s), 'dijon-quartiers-accueil', intro, '<!-- CE QUE VOUS AVEZ AVEC SHAWEZ'))
     plan = root / 'plan-du-site/index.html'
     if plan.exists():

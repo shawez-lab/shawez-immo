@@ -72,7 +72,7 @@
   commande.href = '/assets/maison/reels/' + numero + '.mp4';
   commande.querySelector('[href="#ma-bas"]').textContent = 'LE FILM · ' + secondes + ' S';
   const legende = 'Lire la visite « ' + titre + ' », ' + secondes + ' secondes, sans son';
-  commande.setAttribute('aria-label',legende);
+  commande.setAttribute('aria-label',commande.textContent.trim().replace(/\s+/g,' ')+' — '+legende);
   commande.title = legende;
   const secours = commande.href;
   let index = 0, film, minuterie, fin, demande = 0, enAttente = false;
@@ -110,7 +110,7 @@
   });
   function afficher(texte, actif) {
     cadre.classList.toggle('ma-lecture',actif);
-    commande.setAttribute('aria-label',texte);
+    commande.setAttribute('aria-label',commande.textContent.trim().replace(/\s+/g,' ')+' — '+texte);
     commande.title = texte;
   }
   function arreter(effacer = false) {

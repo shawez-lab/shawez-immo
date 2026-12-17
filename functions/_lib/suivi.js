@@ -36,7 +36,7 @@ export const quandFr = (d) => `${jourLong(d)} à ${heureFr(d)}`;
 export const quandCourt = (d) => `${jourCourt(d)} ${heureFr(d)}`;
 
 /* ---------- Créneaux de visite d'estimation ----------
-   Du lundi au samedi, de 9 h à 19 h, 45 minutes : un début par heure, de 9 h à 18 h. Le vendeur en propose jusqu'à trois,
+   Du lundi au vendredi, de 9 h à 19 h, 45 minutes : un début par heure, de 9 h à 18 h. Le vendeur en propose jusqu'à trois,
    l'agence confirme. Un créneau commence au plus tôt deux heures après la demande. */
 export const DUREE_VISITE = 45;
 export const HEURES_VISITE = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
@@ -49,7 +49,7 @@ export function creneaux(maintenant = new Date(), nJours = 6) {
   for (let k = 0; jours.length < nJours && k < HORIZON_JOURS; k++) {
     const midi = deParis(p0.a, p0.m, p0.j + k, 12);          // Date.UTC normalise un jour au-delà de la fin du mois
     const p = paris(midi);
-    if (p.jour === 0) continue;                                // pas le dimanche
+    if (p.jour === 0 || p.jour === 6) continue;                                // semaine uniquement
     const heures = [];
     for (const h of HEURES_VISITE) {
       const debut = deParis(p.a, p.m, p.j, h);
@@ -62,7 +62,7 @@ export function creneaux(maintenant = new Date(), nJours = 6) {
   return jours;
 }
 
-/* Un créneau proposé par le vendeur est-il recevable ? (heure pleine de 9 h à 18 h, du lundi au samedi, à venir) */
+/* Un créneau proposé par le vendeur est-il recevable ? (heure pleine de 9 h à 18 h, du lundi au vendredi, à venir) */
 export function creneauValide(iso, maintenant = new Date()) {
   if (typeof iso !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/.test(iso)) return false;
   const d = new Date(iso);
@@ -70,16 +70,19 @@ export function creneauValide(iso, maintenant = new Date()) {
   const dans = d.getTime() - maintenant.getTime();
   if (dans < AVANCE_MS - 45 * 60000 || dans > (HORIZON_JOURS + 1) * 86400000) return false;   // tolérance : la liste a pu être affichée un moment avant
   const p = paris(d);
-  return p.jour !== 0 && p.min === 0 && d.getUTCSeconds() === 0 && HEURES_VISITE.includes(p.h);
+  return p.jour >= 1 && p.jour <= 5 && p.min === 0 && d.getUTCSeconds() === 0 && HEURES_VISITE.includes(p.h);
 }
 
-/* ---------- Promesse n° 2 : l'appel dans le quart d'heure (9 h–19 h), sinon le lendemain à 9 h ---------- */
+/* ---------- Promesse n° 2 : l'appel dans le quart d'heure (9 h–19 h), sinon le prochain matin ouvré à 9 h ---------- */
 export function echeanceAppel(creeLe) {
   const d = new Date(creeLe);
   const p = paris(d);
-  const minutes = p.h * 60 + p.min;
-  if (minutes < 9 * 60) return deParis(p.a, p.m, p.j, 9, 15);
-  if (minutes + 15 > 19 * 60) return deParis(p.a, p.m, p.j + 1, 9, 15);
+  const minutes = p.h * 60 + p.min + d.getUTCSeconds() / 60 + d.getUTCMilliseconds() / 60000;
+  if (p.jour === 0 || p.jour === 6 || minutes < 9 * 60 || minutes + 15 > 19 * 60) {
+    let j = p.j + Number(minutes + 15 > 19 * 60);
+    while ([0,6].includes(paris(deParis(p.a, p.m, j, 12)).jour)) j++;
+    return deParis(p.a, p.m, j, 9, 15);
+  }
   return new Date(d.getTime() + 15 * 60000);
 }
 
@@ -150,7 +153,7 @@ export function suiteVendeur(d, visite, conseiller = 'Shawez', offres = {}) {
   switch (d.statut) {
     case 'recue':
       if (v && v.etat === 'demandee') return `${conseiller} vous appelle et confirme votre créneau de visite.`;
-      return `${conseiller} vous appelle : dans le quart d'heure entre 9 h et 19 h, sinon le lendemain à 9 h.`;
+      return `${conseiller} vous rappelle du lundi au vendredi, entre 9 h et 19 h.`;
     case 'appele':
       if (v && v.etat === 'demandee') return `${conseiller} confirme votre créneau de visite dans l'heure (entre 9 h et 19 h).`;
       return 'La visite d\'estimation : choisissez votre créneau ci-dessous.';

@@ -30,7 +30,7 @@ import { rattacherDemande } from '../../_lib/attribution-reels.js';
      GET  /api/espace/flux/site.csv?cle=…   demandes pour le Google Sheet (IMPORTDATA), protégé par une clé
      GET  /api/espace/flux/promesses.csv?cle=…   les 7 promesses en chiffres (7 et 30 jours), sans aucun nom : pour un onglet
                                             du Google Sheet et pour le contrôle du soir ; même clé
-     GET  /api/espace/creneaux              créneaux de visite d'estimation proposables (lundi-samedi, 9 h-19 h, 45 min),
+     GET  /api/espace/creneaux              créneaux de visite d'estimation proposables (lundi-vendredi, 9 h-19 h, 45 min),
                                             sans les moments déjà pris (visites fixées, agenda Google si relié : _lib/agenda.js)
      POST /api/espace/rdv                   rendez-vous en 2 clics sans estimation (accueil, contact, /merci/) :
                                             { creneau, prenom, telephone, adresse, email?, consentement: true } → demande
@@ -1339,6 +1339,11 @@ async function adminDemande(ctx) {
   const base = await db(env);
   let r = await base.prepare('SELECT * FROM demandes WHERE id = ?1').bind(id).first();
   if (!r) throw new Erreur(404, 'introuvable');
+  // Laisser intact un rappel historique si seule une autre rubrique est modifiée.
+  if (d.rappel_le && d.rappel_le !== r.rappel_le && d.rappel_le >= paris().date &&
+      [0, 6].includes(new Date(d.rappel_le + 'T12:00:00Z').getUTCDay())) {
+    throw new Erreur(400, 'champs', { champ: 'rappel_le' });
+  }
   if (sets.length) {
     sets.push('maj_le = ?');
     vals.push(maintenant(), id);
@@ -2268,6 +2273,10 @@ async function adminVisite(ctx) {
   }
   const maintenantMs = Date.now();
   if (!debut || Number.isNaN(debut.getTime()) || debut.getTime() < maintenantMs - 30 * 86400000 || debut.getTime() > maintenantMs + 200 * 86400000) throw new Erreur(400, 'champs', { champ: 'debut' });
+  // Ne pas empêcher la correction de l'historique ou une annulation.
+  if (debut.getTime() >= maintenantMs && [0,6].includes(paris(debut).jour)) {
+    throw new Erreur(400, 'champs', { champ: 'debut' });
+  }
   const iso = debut.toISOString();
   const deplacee = !!(ancienne && ancienne.etat === 'fixee' && ancienne.debut && ancienne.debut !== iso);
   const v = ancienne && ancienne.etat !== 'annulee'

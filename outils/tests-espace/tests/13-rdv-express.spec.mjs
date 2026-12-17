@@ -38,10 +38,10 @@ test('accueil : « Prendre rendez-vous » mène au bloc, 2 clics, la demande arr
   await expect(bloc.locator('.rdvx-day').first()).toBeVisible();
   await capture(page, info, 'rdv-1-creneaux');
 
-  // du lundi au samedi, 6 jours
+  // du lundi au vendredi, 6 jours
   const jours = await bloc.locator('.rdvx-day').allTextContents();
   expect(jours.length).toBe(6);
-  for (const j of jours) expect(j).not.toMatch(/^dim/i);
+  for (const j of jours) expect(j).not.toMatch(/^(?:sam|dim)/i);
 
   // clic 1 : le 2e jour, la 1re heure
   await bloc.locator('.rdvx-day').nth(1).click();

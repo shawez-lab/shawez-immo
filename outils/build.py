@@ -221,6 +221,8 @@ if __name__ == '__main__':
             if n != s:
                 open(P(f), 'w', encoding='utf-8').write(n); total += 1
         print('Assistant :', total, 'pages mises à jour.')
+        from dijon_public import finaliser
+        finaliser(ROOT, partiel=True)
         raise SystemExit(0)
     sys.path.insert(0, P('outils', 'seo'))
     from seo.search_services import construire as services_search
@@ -302,3 +304,5 @@ if __name__ == '__main__':
     import marque
     refaits = []
     print('marque :', marque.tout(ROOT, refaits), 'fichiers mis à jour', ', '.join(refaits[:12]))
+    from dijon_public import finaliser
+    finaliser(ROOT)

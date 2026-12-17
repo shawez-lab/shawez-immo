@@ -103,6 +103,13 @@ def appliquer(s,slug):
     depart = s.index('</h1>',s.index('<section class="dq-hero">'))+5
     intro = ('<!-- sq-repere --><p class="sq-repere" id="ventes-2026">'+accroche.replace(' €','&nbsp;€').replace(' m²','&nbsp;m²')+'</p>'
              '<p class="sq-liens"><a href="#detail-semestre">Détail du semestre</a> · <a href="#methode">Source DVF et méthode</a></p><!-- /sq-repere -->')
+    if 'id="comparaison-ventes"' in s:
+        if __package__:
+            from .secteurs_acq import marque
+        else:
+            from secteurs_acq import marque
+        lien = marque('lien', '<a href="#comparaison-ventes">Comparer les ventes</a> · ')
+        intro = intro.replace('<a href="#methode">', lien+'<a href="#methode">', 1)
     s = s[:depart]+intro+s[depart:]
     # La réponse éditoriale reste attachée au nouveau repère de prix
     # lors du prochain passage du générateur search_reponses.

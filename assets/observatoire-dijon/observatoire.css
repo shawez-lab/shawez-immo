@@ -1,0 +1,30 @@
+#od-marche{border-top:1px solid var(--line);padding:clamp(26px,4vw,55px) 0;color:#251e1a}
+#od-marche h2,#od-film h2,#od-plan{scroll-margin-top:100px}
+#od-marche p,#od-film p{font-size:1.02rem;line-height:1.68;margin:14px 0;max-width:72ch}
+#od-marche .od-choix,#od-resultat,#od-film .od-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#od-marche .od-choix{grid-template-columns:minmax(0,3fr) minmax(0,2fr);margin:24px 0 16px}
+#od-marche label,#od-marche select{display:block;width:100%;font:600 1rem/1.5 var(--sans);min-width:0}
+#od-marche select{margin-top:5px;border:1px solid #867267;min-height:48px;background:#fffdf9;color:#251e1a;appearance:auto;padding:10px;border-radius:3px;text-overflow:ellipsis}
+#od-resultat{background:#30151e;color:#fff9f0;padding:clamp(18px,3vw,34px);border-radius:3px}
+#od-resultat h3{grid-column:1/-1;color:#f0d7b6;font:430 clamp(1.55rem,3vw,2.2rem)/1.07 var(--serif);margin:0;letter-spacing:-.03em}
+#od-resultat>div{border-top:1px solid #846d68;padding-top:16px}
+#od-resultat span{display:block;color:#fff9f0;font:500 .96rem/1.55 var(--sans);max-width:41ch}
+#od-resultat strong{display:block;font:400 clamp(1.9rem,4vw,3rem)/1.1 var(--serif);letter-spacing:-.04em;margin:10px 0;color:#f0d7b6}
+#od-marche details,#od-film details{border-top:1px solid #ded5c9;margin-top:18px}
+#od-marche summary,#od-film summary{display:list-item;cursor:pointer;font:640 1rem/1.55 var(--sans);padding:16px 0}
+#od-marche summary{color:#641e32}
+#od-marche .od-barre{position:relative;background:#e6dcd0;height:6px;margin:.65rem 0 1.15rem}
+#od-marche .od-barre>span{position:absolute;background:#905568;top:0;bottom:0}
+#od-marche .od-barre>i{position:absolute;top:-5px;height:16px;width:4px;background:#30151e}
+#od-marche .od-chiffres{font:500 .94rem/1.5 var(--sans);margin-bottom:20px;max-width:74ch}
+#od-marche .od-chiffres b{font-weight:730}
+#od-marche .od-chiffres a,#od-plan a{color:#641e32;text-decoration:underline;text-underline-offset:4px}
+#od-film{padding:18px 0 26px;color:#fff9f0}
+#od-film details{border-color:#795c64}
+#od-film h2{color:#fff9f0;font:420 clamp(2rem,4vw,3rem)/1.06 var(--serif);max-width:30ch;letter-spacing:-.035em;margin:0}
+#od-film a,#od-film summary{color:#f0d7b6}
+#od-film a{text-decoration:underline;text-underline-offset:4px}
+#od-film .od-col{gap:clamp(16px,4vw,44px)}
+#od-film .od-col p{margin:0 0 18px}
+#od-plan{padding-top:0}
+@media(max-width:740px){#od-marche .od-choix,#od-resultat,#od-film .od-col{grid-template-columns:minmax(0,1fr)}#od-film .od-col{gap:0}#od-marche select{padding-inline:6px}}

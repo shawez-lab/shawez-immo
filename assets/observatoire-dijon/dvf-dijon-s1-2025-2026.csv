@@ -1,0 +1,535 @@
+﻿Année S1;Échelle;Lieu;Logement;Axe;Groupe;Ventes retenues;Q1 €/m²;Médiane €/m²;Q3 €/m²;Prix médian €;Surface médiane m²
+2025;Commune;Ahuy;Appartement;Ensemble;Tous;1;;;;;
+2025;Commune;Ahuy;Maison;Ensemble;Tous;5;;;;;
+2025;Commune;Chenôve;Appartement;Ensemble;Tous;52;905;1337;2048;88100;68
+2025;Commune;Chenôve;Maison;Ensemble;Tous;24;;;;;
+2025;Commune;Chevigny-Saint-Sauveur;Appartement;Ensemble;Tous;52;1877;2506;2957;141750;62,5
+2025;Commune;Chevigny-Saint-Sauveur;Maison;Ensemble;Tous;20;;;;;
+2025;Commune;Corcelles-les-Monts;Appartement;Ensemble;Tous;0;;;;;
+2025;Commune;Corcelles-les-Monts;Maison;Ensemble;Tous;6;;;;;
+2025;Commune;Daix;Appartement;Ensemble;Tous;0;;;;;
+2025;Commune;Daix;Maison;Ensemble;Tous;7;;;;;
+2025;Commune;Dijon;Appartement;Ensemble;Tous;1217;2063;2625;3161;125900;53
+2025;Commune;Dijon;Appartement;Pièces;1;248;2544;3079;3593;75000;26
+2025;Commune;Dijon;Appartement;Pièces;2;332;2250;2744;3128;112750;43
+2025;Commune;Dijon;Appartement;Pièces;3;337;2012;2431;2935;147500;62
+2025;Commune;Dijon;Appartement;Pièces;4;221;1852;2286;2880;175000;79
+2025;Commune;Dijon;Appartement;Pièces;5 et plus;79;1938;2482;3010;242900;102
+2025;Commune;Dijon;Appartement;Surface bâtie;9 à 29 m²;185;2763;3227;3760;70000;22
+2025;Commune;Dijon;Appartement;Surface bâtie;30 à 49 m²;353;2167;2741;3163;107000;41
+2025;Commune;Dijon;Appartement;Surface bâtie;50 à 69 m²;344;1930;2324;2790;135000;60
+2025;Commune;Dijon;Appartement;Surface bâtie;70 à 89 m²;205;1928;2387;2918;189000;77
+2025;Commune;Dijon;Appartement;Surface bâtie;90 à 1000 m²;130;2037;2694;3223;277825;100,5
+2025;Commune;Dijon;Appartement;Trimestre;1;596;2067;2650;3173;126250;53
+2025;Commune;Dijon;Appartement;Trimestre;2;621;2057;2606;3149;125000;53
+2025;Commune;Dijon;Appartement;Dépendance;Sans ligne dédiée;198;2310;3000;3591;80750;30
+2025;Commune;Dijon;Appartement;Dépendance;Déclarée;1019;2037;2561;3047;132000;58
+2025;Commune;Dijon;Appartement;Lots;Aucun déclaré;1;;;;;
+2025;Commune;Dijon;Appartement;Lots;Un seul;281;2222;2816;3464;97000;38
+2025;Commune;Dijon;Appartement;Lots;Plusieurs;935;2037;2569;3059;132020;59
+2025;Commune;Dijon;Appartement;Sensibilité;Une seule ligne et un seul lot;161;2300;3000;3598;80000;29
+2025;Commune;Dijon;Maison;Ensemble;Tous;173;2705;3214;3821;273580;86
+2025;Commune;Dijon;Maison;Pièces;1;1;;;;;
+2025;Commune;Dijon;Maison;Pièces;2;7;;;;;
+2025;Commune;Dijon;Maison;Pièces;3;22;;;;;
+2025;Commune;Dijon;Maison;Pièces;4;66;2848;3173;3529;245000;80
+2025;Commune;Dijon;Maison;Pièces;5 et plus;77;2532;2983;3741;352500;108
+2025;Commune;Dijon;Maison;Surface bâtie;9 à 29 m²;0;;;;;
+2025;Commune;Dijon;Maison;Surface bâtie;30 à 49 m²;7;;;;;
+2025;Commune;Dijon;Maison;Surface bâtie;50 à 69 m²;32;3132;3402;4023;212300;61
+2025;Commune;Dijon;Maison;Surface bâtie;70 à 89 m²;51;2767;3118;3565;245000;80
+2025;Commune;Dijon;Maison;Surface bâtie;90 à 1000 m²;83;2532;3137;3742;374000;110
+2025;Commune;Dijon;Maison;Trimestre;1;95;2709;3159;3804;279800;93
+2025;Commune;Dijon;Maison;Trimestre;2;78;2678;3319;3801;265700;83,5
+2025;Commune;Dijon;Maison;Dépendance;Sans ligne dédiée;107;2640;3158;3740;270000;86
+2025;Commune;Dijon;Maison;Dépendance;Déclarée;66;2852;3300;3924;315475;89
+2025;Commune;Dijon;Maison;Lots;Aucun déclaré;146;2752;3236;3811;285050;86,5
+2025;Commune;Dijon;Maison;Lots;Un seul;19;;;;;
+2025;Commune;Dijon;Maison;Lots;Plusieurs;8;;;;;
+2025;Commune;Dijon;Maison;Sensibilité;Une seule ligne et un seul lot;10;;;;;
+2025;Commune;Fontaine-lès-Dijon;Appartement;Ensemble;Tous;37;2353;2710;2981;155000;57
+2025;Commune;Fontaine-lès-Dijon;Maison;Ensemble;Tous;50;2870;3372;3933;412640;129
+2025;Commune;Hauteville-lès-Dijon;Appartement;Ensemble;Tous;0;;;;;
+2025;Commune;Hauteville-lès-Dijon;Maison;Ensemble;Tous;2;;;;;
+2025;Commune;Longvic;Appartement;Ensemble;Tous;40;1570;1993;2520;106000;58
+2025;Commune;Longvic;Maison;Ensemble;Tous;21;;;;;
+2025;Commune;Marsannay-la-Côte;Appartement;Ensemble;Tous;4;;;;;
+2025;Commune;Marsannay-la-Côte;Maison;Ensemble;Tous;21;;;;;
+2025;Commune;Neuilly-Crimolois;Appartement;Ensemble;Tous;3;;;;;
+2025;Commune;Neuilly-Crimolois;Maison;Ensemble;Tous;5;;;;;
+2025;Commune;Perrigny-lès-Dijon;Appartement;Ensemble;Tous;4;;;;;
+2025;Commune;Perrigny-lès-Dijon;Maison;Ensemble;Tous;10;;;;;
+2025;Commune;Plombières-lès-Dijon;Appartement;Ensemble;Tous;4;;;;;
+2025;Commune;Plombières-lès-Dijon;Maison;Ensemble;Tous;14;;;;;
+2025;Commune;Quetigny;Appartement;Ensemble;Tous;23;;;;;
+2025;Commune;Quetigny;Maison;Ensemble;Tous;15;;;;;
+2025;Commune;Saint-Apollinaire;Appartement;Ensemble;Tous;16;;;;;
+2025;Commune;Saint-Apollinaire;Maison;Ensemble;Tous;29;;;;;
+2025;Commune;Talant;Appartement;Ensemble;Tous;43;2035;2443;2999;149245;72
+2025;Commune;Talant;Maison;Ensemble;Tous;21;;;;;
+2025;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Appartement;Ensemble;Tous;94;2000;2336;2755;125000;57
+2025;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Appartement;Pièces;1;11;;;;;
+2025;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Appartement;Pièces;2;24;;;;;
+2025;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Appartement;Pièces;3;33;2012;2338;2537;145000;61
+2025;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Appartement;Pièces;4;24;;;;;
+2025;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Appartement;Pièces;5 et plus;2;;;;;
+2025;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Appartement;Surface bâtie;9 à 29 m²;5;;;;;
+2025;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Appartement;Surface bâtie;30 à 49 m²;27;;;;;
+2025;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Appartement;Surface bâtie;50 à 69 m²;40;1958;2296;2571;136000;61,5
+2025;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Appartement;Surface bâtie;70 à 89 m²;18;;;;;
+2025;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Appartement;Surface bâtie;90 à 1000 m²;4;;;;;
+2025;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Maison;Ensemble;Tous;46;2630;2835;3297;234500;82
+2025;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Maison;Pièces;1;0;;;;;
+2025;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Maison;Pièces;2;0;;;;;
+2025;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Maison;Pièces;3;1;;;;;
+2025;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Maison;Pièces;4;21;;;;;
+2025;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Maison;Pièces;5 et plus;24;;;;;
+2025;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Maison;Surface bâtie;9 à 29 m²;0;;;;;
+2025;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Maison;Surface bâtie;30 à 49 m²;1;;;;;
+2025;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Maison;Surface bâtie;50 à 69 m²;11;;;;;
+2025;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Maison;Surface bâtie;70 à 89 m²;14;;;;;
+2025;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Maison;Surface bâtie;90 à 1000 m²;20;;;;;
+2025;Conseil de quartier;Centre-Ville;Appartement;Ensemble;Tous;280;2377;2999;3602;130000;46
+2025;Conseil de quartier;Centre-Ville;Appartement;Pièces;1;85;2750;3221;3654;82675;26
+2025;Conseil de quartier;Centre-Ville;Appartement;Pièces;2;80;2356;2985;3651;119198;40
+2025;Conseil de quartier;Centre-Ville;Appartement;Pièces;3;55;2197;2685;3265;170500;64
+2025;Conseil de quartier;Centre-Ville;Appartement;Pièces;4;43;2332;2959;3652;243000;83
+2025;Conseil de quartier;Centre-Ville;Appartement;Pièces;5 et plus;17;;;;;
+2025;Conseil de quartier;Centre-Ville;Appartement;Surface bâtie;9 à 29 m²;61;2800;3250;3815;70900;22
+2025;Conseil de quartier;Centre-Ville;Appartement;Surface bâtie;30 à 49 m²;90;2469;3036;3607;111100;39
+2025;Conseil de quartier;Centre-Ville;Appartement;Surface bâtie;50 à 69 m²;50;2067;2421;2909;143658;59
+2025;Conseil de quartier;Centre-Ville;Appartement;Surface bâtie;70 à 89 m²;32;2359;2870;3415;234500;80
+2025;Conseil de quartier;Centre-Ville;Appartement;Surface bâtie;90 à 1000 m²;47;2504;3049;3648;333200;103
+2025;Conseil de quartier;Centre-Ville;Maison;Ensemble;Tous;3;;;;;
+2025;Conseil de quartier;Centre-Ville;Maison;Pièces;1;0;;;;;
+2025;Conseil de quartier;Centre-Ville;Maison;Pièces;2;1;;;;;
+2025;Conseil de quartier;Centre-Ville;Maison;Pièces;3;1;;;;;
+2025;Conseil de quartier;Centre-Ville;Maison;Pièces;4;0;;;;;
+2025;Conseil de quartier;Centre-Ville;Maison;Pièces;5 et plus;1;;;;;
+2025;Conseil de quartier;Centre-Ville;Maison;Surface bâtie;9 à 29 m²;0;;;;;
+2025;Conseil de quartier;Centre-Ville;Maison;Surface bâtie;30 à 49 m²;0;;;;;
+2025;Conseil de quartier;Centre-Ville;Maison;Surface bâtie;50 à 69 m²;1;;;;;
+2025;Conseil de quartier;Centre-Ville;Maison;Surface bâtie;70 à 89 m²;1;;;;;
+2025;Conseil de quartier;Centre-Ville;Maison;Surface bâtie;90 à 1000 m²;1;;;;;
+2025;Conseil de quartier;Chevreul - Parc;Appartement;Ensemble;Tous;143;2126;2550;3045;115000;49
+2025;Conseil de quartier;Chevreul - Parc;Appartement;Pièces;1;30;2570;3290;3713;66500;18
+2025;Conseil de quartier;Chevreul - Parc;Appartement;Pièces;2;45;2302;2717;2991;112850;42
+2025;Conseil de quartier;Chevreul - Parc;Appartement;Pièces;3;41;1982;2240;2699;127220;59
+2025;Conseil de quartier;Chevreul - Parc;Appartement;Pièces;4;21;;;;;
+2025;Conseil de quartier;Chevreul - Parc;Appartement;Pièces;5 et plus;6;;;;;
+2025;Conseil de quartier;Chevreul - Parc;Appartement;Surface bâtie;9 à 29 m²;30;2846;3425;3713;66775;18
+2025;Conseil de quartier;Chevreul - Parc;Appartement;Surface bâtie;30 à 49 m²;47;2089;2617;2968;110000;42
+2025;Conseil de quartier;Chevreul - Parc;Appartement;Surface bâtie;50 à 69 m²;35;1951;2203;2433;125000;60
+2025;Conseil de quartier;Chevreul - Parc;Appartement;Surface bâtie;70 à 89 m²;20;;;;;
+2025;Conseil de quartier;Chevreul - Parc;Appartement;Surface bâtie;90 à 1000 m²;11;;;;;
+2025;Conseil de quartier;Chevreul - Parc;Maison;Ensemble;Tous;21;;;;;
+2025;Conseil de quartier;Chevreul - Parc;Maison;Pièces;1;0;;;;;
+2025;Conseil de quartier;Chevreul - Parc;Maison;Pièces;2;2;;;;;
+2025;Conseil de quartier;Chevreul - Parc;Maison;Pièces;3;4;;;;;
+2025;Conseil de quartier;Chevreul - Parc;Maison;Pièces;4;6;;;;;
+2025;Conseil de quartier;Chevreul - Parc;Maison;Pièces;5 et plus;9;;;;;
+2025;Conseil de quartier;Chevreul - Parc;Maison;Surface bâtie;9 à 29 m²;0;;;;;
+2025;Conseil de quartier;Chevreul - Parc;Maison;Surface bâtie;30 à 49 m²;1;;;;;
+2025;Conseil de quartier;Chevreul - Parc;Maison;Surface bâtie;50 à 69 m²;4;;;;;
+2025;Conseil de quartier;Chevreul - Parc;Maison;Surface bâtie;70 à 89 m²;7;;;;;
+2025;Conseil de quartier;Chevreul - Parc;Maison;Surface bâtie;90 à 1000 m²;9;;;;;
+2025;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Appartement;Ensemble;Tous;112;1173;1920;2557;93000;53
+2025;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Appartement;Pièces;1;13;;;;;
+2025;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Appartement;Pièces;2;40;1373;2179;2786;99375;48
+2025;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Appartement;Pièces;3;28;;;;;
+2025;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Appartement;Pièces;4;21;;;;;
+2025;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Appartement;Pièces;5 et plus;10;;;;;
+2025;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Appartement;Surface bâtie;9 à 29 m²;5;;;;;
+2025;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Appartement;Surface bâtie;30 à 49 m²;42;1445;2096;2741;85000;45
+2025;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Appartement;Surface bâtie;50 à 69 m²;33;1138;1717;2463;99500;61
+2025;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Appartement;Surface bâtie;70 à 89 m²;23;;;;;
+2025;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Appartement;Surface bâtie;90 à 1000 m²;9;;;;;
+2025;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Maison;Ensemble;Tous;19;;;;;
+2025;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Maison;Pièces;1;0;;;;;
+2025;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Maison;Pièces;2;1;;;;;
+2025;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Maison;Pièces;3;3;;;;;
+2025;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Maison;Pièces;4;6;;;;;
+2025;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Maison;Pièces;5 et plus;9;;;;;
+2025;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Maison;Surface bâtie;9 à 29 m²;0;;;;;
+2025;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Maison;Surface bâtie;30 à 49 m²;0;;;;;
+2025;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Maison;Surface bâtie;50 à 69 m²;1;;;;;
+2025;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Maison;Surface bâtie;70 à 89 m²;5;;;;;
+2025;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Maison;Surface bâtie;90 à 1000 m²;13;;;;;
+2025;Conseil de quartier;Grésilles;Appartement;Ensemble;Tous;22;;;;;
+2025;Conseil de quartier;Grésilles;Appartement;Pièces;1;1;;;;;
+2025;Conseil de quartier;Grésilles;Appartement;Pièces;2;4;;;;;
+2025;Conseil de quartier;Grésilles;Appartement;Pièces;3;5;;;;;
+2025;Conseil de quartier;Grésilles;Appartement;Pièces;4;10;;;;;
+2025;Conseil de quartier;Grésilles;Appartement;Pièces;5 et plus;2;;;;;
+2025;Conseil de quartier;Grésilles;Appartement;Surface bâtie;9 à 29 m²;1;;;;;
+2025;Conseil de quartier;Grésilles;Appartement;Surface bâtie;30 à 49 m²;4;;;;;
+2025;Conseil de quartier;Grésilles;Appartement;Surface bâtie;50 à 69 m²;10;;;;;
+2025;Conseil de quartier;Grésilles;Appartement;Surface bâtie;70 à 89 m²;5;;;;;
+2025;Conseil de quartier;Grésilles;Appartement;Surface bâtie;90 à 1000 m²;2;;;;;
+2025;Conseil de quartier;Grésilles;Maison;Ensemble;Tous;3;;;;;
+2025;Conseil de quartier;Grésilles;Maison;Pièces;1;0;;;;;
+2025;Conseil de quartier;Grésilles;Maison;Pièces;2;0;;;;;
+2025;Conseil de quartier;Grésilles;Maison;Pièces;3;0;;;;;
+2025;Conseil de quartier;Grésilles;Maison;Pièces;4;1;;;;;
+2025;Conseil de quartier;Grésilles;Maison;Pièces;5 et plus;2;;;;;
+2025;Conseil de quartier;Grésilles;Maison;Surface bâtie;9 à 29 m²;0;;;;;
+2025;Conseil de quartier;Grésilles;Maison;Surface bâtie;30 à 49 m²;0;;;;;
+2025;Conseil de quartier;Grésilles;Maison;Surface bâtie;50 à 69 m²;1;;;;;
+2025;Conseil de quartier;Grésilles;Maison;Surface bâtie;70 à 89 m²;1;;;;;
+2025;Conseil de quartier;Grésilles;Maison;Surface bâtie;90 à 1000 m²;1;;;;;
+2025;Conseil de quartier;Maladière - Drapeau - Clemenceau;Appartement;Ensemble;Tous;123;2092;2658;3183;130000;55
+2025;Conseil de quartier;Maladière - Drapeau - Clemenceau;Appartement;Pièces;1;26;;;;;
+2025;Conseil de quartier;Maladière - Drapeau - Clemenceau;Appartement;Pièces;2;33;2333;2837;3225;122000;45
+2025;Conseil de quartier;Maladière - Drapeau - Clemenceau;Appartement;Pièces;3;31;1885;2478;2796;135000;60
+2025;Conseil de quartier;Maladière - Drapeau - Clemenceau;Appartement;Pièces;4;26;;;;;
+2025;Conseil de quartier;Maladière - Drapeau - Clemenceau;Appartement;Pièces;5 et plus;7;;;;;
+2025;Conseil de quartier;Maladière - Drapeau - Clemenceau;Appartement;Surface bâtie;9 à 29 m²;18;;;;;
+2025;Conseil de quartier;Maladière - Drapeau - Clemenceau;Appartement;Surface bâtie;30 à 49 m²;34;2432;2869;3210;113675;42,5
+2025;Conseil de quartier;Maladière - Drapeau - Clemenceau;Appartement;Surface bâtie;50 à 69 m²;40;1889;2234;2654;134000;60
+2025;Conseil de quartier;Maladière - Drapeau - Clemenceau;Appartement;Surface bâtie;70 à 89 m²;20;;;;;
+2025;Conseil de quartier;Maladière - Drapeau - Clemenceau;Appartement;Surface bâtie;90 à 1000 m²;11;;;;;
+2025;Conseil de quartier;Maladière - Drapeau - Clemenceau;Maison;Ensemble;Tous;9;;;;;
+2025;Conseil de quartier;Maladière - Drapeau - Clemenceau;Maison;Pièces;1;0;;;;;
+2025;Conseil de quartier;Maladière - Drapeau - Clemenceau;Maison;Pièces;2;0;;;;;
+2025;Conseil de quartier;Maladière - Drapeau - Clemenceau;Maison;Pièces;3;3;;;;;
+2025;Conseil de quartier;Maladière - Drapeau - Clemenceau;Maison;Pièces;4;2;;;;;
+2025;Conseil de quartier;Maladière - Drapeau - Clemenceau;Maison;Pièces;5 et plus;4;;;;;
+2025;Conseil de quartier;Maladière - Drapeau - Clemenceau;Maison;Surface bâtie;9 à 29 m²;0;;;;;
+2025;Conseil de quartier;Maladière - Drapeau - Clemenceau;Maison;Surface bâtie;30 à 49 m²;1;;;;;
+2025;Conseil de quartier;Maladière - Drapeau - Clemenceau;Maison;Surface bâtie;50 à 69 m²;1;;;;;
+2025;Conseil de quartier;Maladière - Drapeau - Clemenceau;Maison;Surface bâtie;70 à 89 m²;3;;;;;
+2025;Conseil de quartier;Maladière - Drapeau - Clemenceau;Maison;Surface bâtie;90 à 1000 m²;4;;;;;
+2025;Conseil de quartier;Montchapet;Appartement;Ensemble;Tous;245;2128;2700;3128;147000;58
+2025;Conseil de quartier;Montchapet;Appartement;Pièces;1;42;2309;3054;3459;76750;29
+2025;Conseil de quartier;Montchapet;Appartement;Pièces;2;53;2439;2883;3141;107000;42
+2025;Conseil de quartier;Montchapet;Appartement;Pièces;3;90;2102;2624;3081;158600;62
+2025;Conseil de quartier;Montchapet;Appartement;Pièces;4;37;2036;2433;2937;196999;83
+2025;Conseil de quartier;Montchapet;Appartement;Pièces;5 et plus;23;;;;;
+2025;Conseil de quartier;Montchapet;Appartement;Surface bâtie;9 à 29 m²;34;2697;3117;3479;71500;25
+2025;Conseil de quartier;Montchapet;Appartement;Surface bâtie;30 à 49 m²;56;2239;2759;3142;105175;40
+2025;Conseil de quartier;Montchapet;Appartement;Surface bâtie;50 à 69 m²;70;2206;2624;2996;150775;59
+2025;Conseil de quartier;Montchapet;Appartement;Surface bâtie;70 à 89 m²;55;1978;2433;2921;185000;77
+2025;Conseil de quartier;Montchapet;Appartement;Surface bâtie;90 à 1000 m²;30;2034;2667;3069;291513;103
+2025;Conseil de quartier;Montchapet;Maison;Ensemble;Tous;31;2974;3529;4684;380000;99
+2025;Conseil de quartier;Montchapet;Maison;Pièces;1;1;;;;;
+2025;Conseil de quartier;Montchapet;Maison;Pièces;2;2;;;;;
+2025;Conseil de quartier;Montchapet;Maison;Pièces;3;3;;;;;
+2025;Conseil de quartier;Montchapet;Maison;Pièces;4;13;;;;;
+2025;Conseil de quartier;Montchapet;Maison;Pièces;5 et plus;12;;;;;
+2025;Conseil de quartier;Montchapet;Maison;Surface bâtie;9 à 29 m²;0;;;;;
+2025;Conseil de quartier;Montchapet;Maison;Surface bâtie;30 à 49 m²;3;;;;;
+2025;Conseil de quartier;Montchapet;Maison;Surface bâtie;50 à 69 m²;3;;;;;
+2025;Conseil de quartier;Montchapet;Maison;Surface bâtie;70 à 89 m²;9;;;;;
+2025;Conseil de quartier;Montchapet;Maison;Surface bâtie;90 à 1000 m²;16;;;;;
+2025;Conseil de quartier;Université;Appartement;Ensemble;Tous;114;2061;2488;3024;113500;53
+2025;Conseil de quartier;Université;Appartement;Pièces;1;30;2785;3171;3483;74000;25
+2025;Conseil de quartier;Université;Appartement;Pièces;2;25;;;;;
+2025;Conseil de quartier;Université;Appartement;Pièces;3;32;1864;2189;2634;128250;60
+2025;Conseil de quartier;Université;Appartement;Pièces;4;23;;;;;
+2025;Conseil de quartier;Université;Appartement;Pièces;5 et plus;4;;;;;
+2025;Conseil de quartier;Université;Appartement;Surface bâtie;9 à 29 m²;24;;;;;
+2025;Conseil de quartier;Université;Appartement;Surface bâtie;30 à 49 m²;26;;;;;
+2025;Conseil de quartier;Université;Appartement;Surface bâtie;50 à 69 m²;44;1823;2151;2494;124450;61,5
+2025;Conseil de quartier;Université;Appartement;Surface bâtie;70 à 89 m²;12;;;;;
+2025;Conseil de quartier;Université;Appartement;Surface bâtie;90 à 1000 m²;8;;;;;
+2025;Conseil de quartier;Université;Maison;Ensemble;Tous;24;;;;;
+2025;Conseil de quartier;Université;Maison;Pièces;1;0;;;;;
+2025;Conseil de quartier;Université;Maison;Pièces;2;0;;;;;
+2025;Conseil de quartier;Université;Maison;Pièces;3;5;;;;;
+2025;Conseil de quartier;Université;Maison;Pièces;4;11;;;;;
+2025;Conseil de quartier;Université;Maison;Pièces;5 et plus;8;;;;;
+2025;Conseil de quartier;Université;Maison;Surface bâtie;9 à 29 m²;0;;;;;
+2025;Conseil de quartier;Université;Maison;Surface bâtie;30 à 49 m²;0;;;;;
+2025;Conseil de quartier;Université;Maison;Surface bâtie;50 à 69 m²;6;;;;;
+2025;Conseil de quartier;Université;Maison;Surface bâtie;70 à 89 m²;6;;;;;
+2025;Conseil de quartier;Université;Maison;Surface bâtie;90 à 1000 m²;12;;;;;
+2025;Conseil de quartier;Varennes - Toison d'Or - Joffre;Appartement;Ensemble;Tous;84;2487;2894;3251;160000;61
+2025;Conseil de quartier;Varennes - Toison d'Or - Joffre;Appartement;Pièces;1;10;;;;;
+2025;Conseil de quartier;Varennes - Toison d'Or - Joffre;Appartement;Pièces;2;28;;;;;
+2025;Conseil de quartier;Varennes - Toison d'Or - Joffre;Appartement;Pièces;3;22;;;;;
+2025;Conseil de quartier;Varennes - Toison d'Or - Joffre;Appartement;Pièces;4;16;;;;;
+2025;Conseil de quartier;Varennes - Toison d'Or - Joffre;Appartement;Pièces;5 et plus;8;;;;;
+2025;Conseil de quartier;Varennes - Toison d'Or - Joffre;Appartement;Surface bâtie;9 à 29 m²;7;;;;;
+2025;Conseil de quartier;Varennes - Toison d'Or - Joffre;Appartement;Surface bâtie;30 à 49 m²;27;;;;;
+2025;Conseil de quartier;Varennes - Toison d'Or - Joffre;Appartement;Surface bâtie;50 à 69 m²;22;;;;;
+2025;Conseil de quartier;Varennes - Toison d'Or - Joffre;Appartement;Surface bâtie;70 à 89 m²;20;;;;;
+2025;Conseil de quartier;Varennes - Toison d'Or - Joffre;Appartement;Surface bâtie;90 à 1000 m²;8;;;;;
+2025;Conseil de quartier;Varennes - Toison d'Or - Joffre;Maison;Ensemble;Tous;17;;;;;
+2025;Conseil de quartier;Varennes - Toison d'Or - Joffre;Maison;Pièces;1;0;;;;;
+2025;Conseil de quartier;Varennes - Toison d'Or - Joffre;Maison;Pièces;2;1;;;;;
+2025;Conseil de quartier;Varennes - Toison d'Or - Joffre;Maison;Pièces;3;2;;;;;
+2025;Conseil de quartier;Varennes - Toison d'Or - Joffre;Maison;Pièces;4;6;;;;;
+2025;Conseil de quartier;Varennes - Toison d'Or - Joffre;Maison;Pièces;5 et plus;8;;;;;
+2025;Conseil de quartier;Varennes - Toison d'Or - Joffre;Maison;Surface bâtie;9 à 29 m²;0;;;;;
+2025;Conseil de quartier;Varennes - Toison d'Or - Joffre;Maison;Surface bâtie;30 à 49 m²;1;;;;;
+2025;Conseil de quartier;Varennes - Toison d'Or - Joffre;Maison;Surface bâtie;50 à 69 m²;4;;;;;
+2025;Conseil de quartier;Varennes - Toison d'Or - Joffre;Maison;Surface bâtie;70 à 89 m²;5;;;;;
+2025;Conseil de quartier;Varennes - Toison d'Or - Joffre;Maison;Surface bâtie;90 à 1000 m²;7;;;;;
+2026;Commune;Ahuy;Appartement;Ensemble;Tous;1;;;;;
+2026;Commune;Ahuy;Maison;Ensemble;Tous;4;;;;;
+2026;Commune;Chenôve;Appartement;Ensemble;Tous;43;932;1130;1745;85000;73
+2026;Commune;Chenôve;Maison;Ensemble;Tous;19;;;;;
+2026;Commune;Chevigny-Saint-Sauveur;Appartement;Ensemble;Tous;54;2135;2594;3075;142000;65
+2026;Commune;Chevigny-Saint-Sauveur;Maison;Ensemble;Tous;23;;;;;
+2026;Commune;Corcelles-les-Monts;Appartement;Ensemble;Tous;0;;;;;
+2026;Commune;Corcelles-les-Monts;Maison;Ensemble;Tous;5;;;;;
+2026;Commune;Daix;Appartement;Ensemble;Tous;0;;;;;
+2026;Commune;Daix;Maison;Ensemble;Tous;5;;;;;
+2026;Commune;Dijon;Appartement;Ensemble;Tous;1151;2156;2687;3211;130000;53
+2026;Commune;Dijon;Appartement;Pièces;1;248;2578;3131;3651;76080;26
+2026;Commune;Dijon;Appartement;Pièces;2;307;2340;2826;3240;122000;45
+2026;Commune;Dijon;Appartement;Pièces;3;331;2076;2450;2932;155000;63
+2026;Commune;Dijon;Appartement;Pièces;4;190;1868;2256;2955;174500;78,5
+2026;Commune;Dijon;Appartement;Pièces;5 et plus;74;2048;2641;3015;257792;106
+2026;Commune;Dijon;Appartement;Pièces;Inconnu;1;;;;;
+2026;Commune;Dijon;Appartement;Surface bâtie;9 à 29 m²;191;2871;3293;3803;72000;22
+2026;Commune;Dijon;Appartement;Surface bâtie;30 à 49 m²;309;2326;2811;3229;110000;41
+2026;Commune;Dijon;Appartement;Surface bâtie;50 à 69 m²;350;2017;2360;2868;141000;61
+2026;Commune;Dijon;Appartement;Surface bâtie;70 à 89 m²;187;1908;2468;2926;186000;76
+2026;Commune;Dijon;Appartement;Surface bâtie;90 à 1000 m²;114;2183;2849;3416;285500;104,5
+2026;Commune;Dijon;Appartement;Trimestre;1;561;2143;2686;3176;124840;53
+2026;Commune;Dijon;Appartement;Trimestre;2;590;2176;2687;3222;133000;55
+2026;Commune;Dijon;Appartement;Dépendance;Sans ligne dédiée;154;2723;3191;3750;85755;29
+2026;Commune;Dijon;Appartement;Dépendance;Déclarée;997;2109;2612;3111;135000;57
+2026;Commune;Dijon;Appartement;Lots;Aucun déclaré;2;;;;;
+2026;Commune;Dijon;Appartement;Lots;Un seul;243;2298;2849;3489;100000;38
+2026;Commune;Dijon;Appartement;Lots;Plusieurs;906;2140;2654;3117;136250;59
+2026;Commune;Dijon;Appartement;Sensibilité;Une seule ligne et un seul lot;130;2701;3184;3711;85013;29
+2026;Commune;Dijon;Maison;Ensemble;Tous;156;2416;2973;3632;263010;87
+2026;Commune;Dijon;Maison;Pièces;1;3;;;;;
+2026;Commune;Dijon;Maison;Pièces;2;8;;;;;
+2026;Commune;Dijon;Maison;Pièces;3;28;;;;;
+2026;Commune;Dijon;Maison;Pièces;4;43;2409;2777;3486;215000;84
+2026;Commune;Dijon;Maison;Pièces;5 et plus;74;2326;2923;3523;356400;115
+2026;Commune;Dijon;Maison;Surface bâtie;9 à 29 m²;1;;;;;
+2026;Commune;Dijon;Maison;Surface bâtie;30 à 49 m²;9;;;;;
+2026;Commune;Dijon;Maison;Surface bâtie;50 à 69 m²;20;;;;;
+2026;Commune;Dijon;Maison;Surface bâtie;70 à 89 m²;53;2521;2926;3647;231000;80
+2026;Commune;Dijon;Maison;Surface bâtie;90 à 1000 m²;73;2223;2743;3498;367750;120
+2026;Commune;Dijon;Maison;Trimestre;1;78;2502;3066;4013;263010;85
+2026;Commune;Dijon;Maison;Trimestre;2;78;2343;2923;3523;265000;88,5
+2026;Commune;Dijon;Maison;Dépendance;Sans ligne dédiée;88;2336;2748;3354;241000;85
+2026;Commune;Dijon;Maison;Dépendance;Déclarée;68;2694;3476;4599;317500;90
+2026;Commune;Dijon;Maison;Lots;Aucun déclaré;137;2412;2991;3609;270000;87
+2026;Commune;Dijon;Maison;Lots;Un seul;11;;;;;
+2026;Commune;Dijon;Maison;Lots;Plusieurs;8;;;;;
+2026;Commune;Dijon;Maison;Sensibilité;Une seule ligne et un seul lot;6;;;;;
+2026;Commune;Fontaine-lès-Dijon;Appartement;Ensemble;Tous;41;2356;2676;3261;160000;67
+2026;Commune;Fontaine-lès-Dijon;Maison;Ensemble;Tous;23;;;;;
+2026;Commune;Hauteville-lès-Dijon;Appartement;Ensemble;Tous;0;;;;;
+2026;Commune;Hauteville-lès-Dijon;Maison;Ensemble;Tous;4;;;;;
+2026;Commune;Longvic;Appartement;Ensemble;Tous;23;;;;;
+2026;Commune;Longvic;Maison;Ensemble;Tous;17;;;;;
+2026;Commune;Marsannay-la-Côte;Appartement;Ensemble;Tous;1;;;;;
+2026;Commune;Marsannay-la-Côte;Maison;Ensemble;Tous;36;2139;2474;2770;214500;82
+2026;Commune;Neuilly-Crimolois;Appartement;Ensemble;Tous;4;;;;;
+2026;Commune;Neuilly-Crimolois;Maison;Ensemble;Tous;15;;;;;
+2026;Commune;Perrigny-lès-Dijon;Appartement;Ensemble;Tous;8;;;;;
+2026;Commune;Perrigny-lès-Dijon;Maison;Ensemble;Tous;7;;;;;
+2026;Commune;Plombières-lès-Dijon;Appartement;Ensemble;Tous;6;;;;;
+2026;Commune;Plombières-lès-Dijon;Maison;Ensemble;Tous;9;;;;;
+2026;Commune;Quetigny;Appartement;Ensemble;Tous;21;;;;;
+2026;Commune;Quetigny;Maison;Ensemble;Tous;15;;;;;
+2026;Commune;Saint-Apollinaire;Appartement;Ensemble;Tous;23;;;;;
+2026;Commune;Saint-Apollinaire;Maison;Ensemble;Tous;22;;;;;
+2026;Commune;Talant;Appartement;Ensemble;Tous;39;1788;2078;2487;138000;70
+2026;Commune;Talant;Maison;Ensemble;Tous;23;;;;;
+2026;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Appartement;Ensemble;Tous;78;1983;2231;2757;130000;59,5
+2026;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Appartement;Pièces;1;12;;;;;
+2026;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Appartement;Pièces;2;21;;;;;
+2026;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Appartement;Pièces;3;20;;;;;
+2026;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Appartement;Pièces;4;21;;;;;
+2026;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Appartement;Pièces;5 et plus;4;;;;;
+2026;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Appartement;Surface bâtie;9 à 29 m²;7;;;;;
+2026;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Appartement;Surface bâtie;30 à 49 m²;18;;;;;
+2026;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Appartement;Surface bâtie;50 à 69 m²;36;2005;2231;2598;134750;61
+2026;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Appartement;Surface bâtie;70 à 89 m²;10;;;;;
+2026;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Appartement;Surface bâtie;90 à 1000 m²;7;;;;;
+2026;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Maison;Ensemble;Tous;37;2348;2628;3192;214000;82
+2026;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Maison;Pièces;1;1;;;;;
+2026;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Maison;Pièces;2;1;;;;;
+2026;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Maison;Pièces;3;4;;;;;
+2026;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Maison;Pièces;4;14;;;;;
+2026;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Maison;Pièces;5 et plus;17;;;;;
+2026;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Maison;Surface bâtie;9 à 29 m²;0;;;;;
+2026;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Maison;Surface bâtie;30 à 49 m²;1;;;;;
+2026;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Maison;Surface bâtie;50 à 69 m²;6;;;;;
+2026;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Maison;Surface bâtie;70 à 89 m²;17;;;;;
+2026;Conseil de quartier;Bourroches - Port du Canal - Valendons - Montagne Sainte-Anne;Maison;Surface bâtie;90 à 1000 m²;13;;;;;
+2026;Conseil de quartier;Centre-Ville;Appartement;Ensemble;Tous;253;2480;3025;3583;131500;47
+2026;Conseil de quartier;Centre-Ville;Appartement;Pièces;1;76;2929;3426;3999;80000;22,5
+2026;Conseil de quartier;Centre-Ville;Appartement;Pièces;2;76;2442;3013;3460;126500;42,5
+2026;Conseil de quartier;Centre-Ville;Appartement;Pièces;3;46;2225;2618;3010;163750;64,5
+2026;Conseil de quartier;Centre-Ville;Appartement;Pièces;4;35;2417;3037;3426;265000;88
+2026;Conseil de quartier;Centre-Ville;Appartement;Pièces;5 et plus;20;;;;;
+2026;Conseil de quartier;Centre-Ville;Appartement;Surface bâtie;9 à 29 m²;68;3089;3574;4124;75059;21,5
+2026;Conseil de quartier;Centre-Ville;Appartement;Surface bâtie;30 à 49 m²;66;2463;3013;3420;119335;39,5
+2026;Conseil de quartier;Centre-Ville;Appartement;Surface bâtie;50 à 69 m²;52;2160;2562;3080;156000;60
+2026;Conseil de quartier;Centre-Ville;Appartement;Surface bâtie;70 à 89 m²;27;;;;;
+2026;Conseil de quartier;Centre-Ville;Appartement;Surface bâtie;90 à 1000 m²;40;2276;2940;3459;329503;111
+2026;Conseil de quartier;Centre-Ville;Maison;Ensemble;Tous;6;;;;;
+2026;Conseil de quartier;Centre-Ville;Maison;Pièces;1;0;;;;;
+2026;Conseil de quartier;Centre-Ville;Maison;Pièces;2;0;;;;;
+2026;Conseil de quartier;Centre-Ville;Maison;Pièces;3;2;;;;;
+2026;Conseil de quartier;Centre-Ville;Maison;Pièces;4;1;;;;;
+2026;Conseil de quartier;Centre-Ville;Maison;Pièces;5 et plus;3;;;;;
+2026;Conseil de quartier;Centre-Ville;Maison;Surface bâtie;9 à 29 m²;0;;;;;
+2026;Conseil de quartier;Centre-Ville;Maison;Surface bâtie;30 à 49 m²;0;;;;;
+2026;Conseil de quartier;Centre-Ville;Maison;Surface bâtie;50 à 69 m²;0;;;;;
+2026;Conseil de quartier;Centre-Ville;Maison;Surface bâtie;70 à 89 m²;2;;;;;
+2026;Conseil de quartier;Centre-Ville;Maison;Surface bâtie;90 à 1000 m²;4;;;;;
+2026;Conseil de quartier;Chevreul - Parc;Appartement;Ensemble;Tous;112;2133;2483;3107;127900;56
+2026;Conseil de quartier;Chevreul - Parc;Appartement;Pièces;1;15;;;;;
+2026;Conseil de quartier;Chevreul - Parc;Appartement;Pièces;2;31;2302;2651;2977;104000;41
+2026;Conseil de quartier;Chevreul - Parc;Appartement;Pièces;3;44;2121;2373;2803;152250;62
+2026;Conseil de quartier;Chevreul - Parc;Appartement;Pièces;4;16;;;;;
+2026;Conseil de quartier;Chevreul - Parc;Appartement;Pièces;5 et plus;6;;;;;
+2026;Conseil de quartier;Chevreul - Parc;Appartement;Surface bâtie;9 à 29 m²;15;;;;;
+2026;Conseil de quartier;Chevreul - Parc;Appartement;Surface bâtie;30 à 49 m²;30;2301;2671;3193;105810;40,5
+2026;Conseil de quartier;Chevreul - Parc;Appartement;Surface bâtie;50 à 69 m²;39;1940;2349;2802;139700;61
+2026;Conseil de quartier;Chevreul - Parc;Appartement;Surface bâtie;70 à 89 m²;21;;;;;
+2026;Conseil de quartier;Chevreul - Parc;Appartement;Surface bâtie;90 à 1000 m²;7;;;;;
+2026;Conseil de quartier;Chevreul - Parc;Maison;Ensemble;Tous;16;;;;;
+2026;Conseil de quartier;Chevreul - Parc;Maison;Pièces;1;2;;;;;
+2026;Conseil de quartier;Chevreul - Parc;Maison;Pièces;2;2;;;;;
+2026;Conseil de quartier;Chevreul - Parc;Maison;Pièces;3;1;;;;;
+2026;Conseil de quartier;Chevreul - Parc;Maison;Pièces;4;3;;;;;
+2026;Conseil de quartier;Chevreul - Parc;Maison;Pièces;5 et plus;8;;;;;
+2026;Conseil de quartier;Chevreul - Parc;Maison;Surface bâtie;9 à 29 m²;1;;;;;
+2026;Conseil de quartier;Chevreul - Parc;Maison;Surface bâtie;30 à 49 m²;2;;;;;
+2026;Conseil de quartier;Chevreul - Parc;Maison;Surface bâtie;50 à 69 m²;2;;;;;
+2026;Conseil de quartier;Chevreul - Parc;Maison;Surface bâtie;70 à 89 m²;2;;;;;
+2026;Conseil de quartier;Chevreul - Parc;Maison;Surface bâtie;90 à 1000 m²;9;;;;;
+2026;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Appartement;Ensemble;Tous;108;1103;1973;2625;86850;56
+2026;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Appartement;Pièces;1;26;;;;;
+2026;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Appartement;Pièces;2;27;;;;;
+2026;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Appartement;Pièces;3;30;1135;2075;2440;120550;64
+2026;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Appartement;Pièces;4;17;;;;;
+2026;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Appartement;Pièces;5 et plus;8;;;;;
+2026;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Appartement;Surface bâtie;9 à 29 m²;19;;;;;
+2026;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Appartement;Surface bâtie;30 à 49 m²;31;1708;2438;2842;94600;44
+2026;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Appartement;Surface bâtie;50 à 69 m²;29;;;;;
+2026;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Appartement;Surface bâtie;70 à 89 m²;21;;;;;
+2026;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Appartement;Surface bâtie;90 à 1000 m²;8;;;;;
+2026;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Maison;Ensemble;Tous;15;;;;;
+2026;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Maison;Pièces;1;0;;;;;
+2026;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Maison;Pièces;2;2;;;;;
+2026;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Maison;Pièces;3;2;;;;;
+2026;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Maison;Pièces;4;4;;;;;
+2026;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Maison;Pièces;5 et plus;7;;;;;
+2026;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Maison;Surface bâtie;9 à 29 m²;0;;;;;
+2026;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Maison;Surface bâtie;30 à 49 m²;1;;;;;
+2026;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Maison;Surface bâtie;50 à 69 m²;1;;;;;
+2026;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Maison;Surface bâtie;70 à 89 m²;4;;;;;
+2026;Conseil de quartier;Fontaine d'Ouche - Faubourg Raines - Larrey - Motte Giron;Maison;Surface bâtie;90 à 1000 m²;9;;;;;
+2026;Conseil de quartier;Grésilles;Appartement;Ensemble;Tous;16;;;;;
+2026;Conseil de quartier;Grésilles;Appartement;Pièces;1;2;;;;;
+2026;Conseil de quartier;Grésilles;Appartement;Pièces;2;6;;;;;
+2026;Conseil de quartier;Grésilles;Appartement;Pièces;3;3;;;;;
+2026;Conseil de quartier;Grésilles;Appartement;Pièces;4;5;;;;;
+2026;Conseil de quartier;Grésilles;Appartement;Pièces;5 et plus;0;;;;;
+2026;Conseil de quartier;Grésilles;Appartement;Surface bâtie;9 à 29 m²;2;;;;;
+2026;Conseil de quartier;Grésilles;Appartement;Surface bâtie;30 à 49 m²;6;;;;;
+2026;Conseil de quartier;Grésilles;Appartement;Surface bâtie;50 à 69 m²;3;;;;;
+2026;Conseil de quartier;Grésilles;Appartement;Surface bâtie;70 à 89 m²;5;;;;;
+2026;Conseil de quartier;Grésilles;Appartement;Surface bâtie;90 à 1000 m²;0;;;;;
+2026;Conseil de quartier;Grésilles;Maison;Ensemble;Tous;3;;;;;
+2026;Conseil de quartier;Grésilles;Maison;Pièces;1;0;;;;;
+2026;Conseil de quartier;Grésilles;Maison;Pièces;2;0;;;;;
+2026;Conseil de quartier;Grésilles;Maison;Pièces;3;0;;;;;
+2026;Conseil de quartier;Grésilles;Maison;Pièces;4;2;;;;;
+2026;Conseil de quartier;Grésilles;Maison;Pièces;5 et plus;1;;;;;
+2026;Conseil de quartier;Grésilles;Maison;Surface bâtie;9 à 29 m²;0;;;;;
+2026;Conseil de quartier;Grésilles;Maison;Surface bâtie;30 à 49 m²;0;;;;;
+2026;Conseil de quartier;Grésilles;Maison;Surface bâtie;50 à 69 m²;2;;;;;
+2026;Conseil de quartier;Grésilles;Maison;Surface bâtie;70 à 89 m²;1;;;;;
+2026;Conseil de quartier;Grésilles;Maison;Surface bâtie;90 à 1000 m²;0;;;;;
+2026;Conseil de quartier;Maladière - Drapeau - Clemenceau;Appartement;Ensemble;Tous;116;2198;2673;3224;124500;53
+2026;Conseil de quartier;Maladière - Drapeau - Clemenceau;Appartement;Pièces;1;23;;;;;
+2026;Conseil de quartier;Maladière - Drapeau - Clemenceau;Appartement;Pièces;2;30;2449;2960;3284;122500;45,5
+2026;Conseil de quartier;Maladière - Drapeau - Clemenceau;Appartement;Pièces;3;43;2061;2463;2878;142000;60
+2026;Conseil de quartier;Maladière - Drapeau - Clemenceau;Appartement;Pièces;4;16;;;;;
+2026;Conseil de quartier;Maladière - Drapeau - Clemenceau;Appartement;Pièces;5 et plus;4;;;;;
+2026;Conseil de quartier;Maladière - Drapeau - Clemenceau;Appartement;Surface bâtie;9 à 29 m²;14;;;;;
+2026;Conseil de quartier;Maladière - Drapeau - Clemenceau;Appartement;Surface bâtie;30 à 49 m²;37;2433;2898;3293;113000;41
+2026;Conseil de quartier;Maladière - Drapeau - Clemenceau;Appartement;Surface bâtie;50 à 69 m²;45;1919;2299;2731;130000;60
+2026;Conseil de quartier;Maladière - Drapeau - Clemenceau;Appartement;Surface bâtie;70 à 89 m²;14;;;;;
+2026;Conseil de quartier;Maladière - Drapeau - Clemenceau;Appartement;Surface bâtie;90 à 1000 m²;6;;;;;
+2026;Conseil de quartier;Maladière - Drapeau - Clemenceau;Maison;Ensemble;Tous;14;;;;;
+2026;Conseil de quartier;Maladière - Drapeau - Clemenceau;Maison;Pièces;1;0;;;;;
+2026;Conseil de quartier;Maladière - Drapeau - Clemenceau;Maison;Pièces;2;0;;;;;
+2026;Conseil de quartier;Maladière - Drapeau - Clemenceau;Maison;Pièces;3;4;;;;;
+2026;Conseil de quartier;Maladière - Drapeau - Clemenceau;Maison;Pièces;4;4;;;;;
+2026;Conseil de quartier;Maladière - Drapeau - Clemenceau;Maison;Pièces;5 et plus;6;;;;;
+2026;Conseil de quartier;Maladière - Drapeau - Clemenceau;Maison;Surface bâtie;9 à 29 m²;0;;;;;
+2026;Conseil de quartier;Maladière - Drapeau - Clemenceau;Maison;Surface bâtie;30 à 49 m²;0;;;;;
+2026;Conseil de quartier;Maladière - Drapeau - Clemenceau;Maison;Surface bâtie;50 à 69 m²;1;;;;;
+2026;Conseil de quartier;Maladière - Drapeau - Clemenceau;Maison;Surface bâtie;70 à 89 m²;8;;;;;
+2026;Conseil de quartier;Maladière - Drapeau - Clemenceau;Maison;Surface bâtie;90 à 1000 m²;5;;;;;
+2026;Conseil de quartier;Montchapet;Appartement;Ensemble;Tous;242;2261;2750;3227;143500;60
+2026;Conseil de quartier;Montchapet;Appartement;Pièces;1;40;2387;2775;3230;75750;30
+2026;Conseil de quartier;Montchapet;Appartement;Pièces;2;62;2455;2894;3323;130650;45,5
+2026;Conseil de quartier;Montchapet;Appartement;Pièces;3;85;2167;2612;3082;173300;67
+2026;Conseil de quartier;Montchapet;Appartement;Pièces;4;41;2085;2429;3157;198400;80
+2026;Conseil de quartier;Montchapet;Appartement;Pièces;5 et plus;14;;;;;
+2026;Conseil de quartier;Montchapet;Appartement;Surface bâtie;9 à 29 m²;26;;;;;
+2026;Conseil de quartier;Montchapet;Appartement;Surface bâtie;30 à 49 m²;57;2300;2638;3239;102000;38
+2026;Conseil de quartier;Montchapet;Appartement;Surface bâtie;50 à 69 m²;80;2169;2529;2964;150500;60,5
+2026;Conseil de quartier;Montchapet;Appartement;Surface bâtie;70 à 89 m²;50;2043;2588;2956;188000;75
+2026;Conseil de quartier;Montchapet;Appartement;Surface bâtie;90 à 1000 m²;29;;;;;
+2026;Conseil de quartier;Montchapet;Maison;Ensemble;Tous;25;;;;;
+2026;Conseil de quartier;Montchapet;Maison;Pièces;1;0;;;;;
+2026;Conseil de quartier;Montchapet;Maison;Pièces;2;2;;;;;
+2026;Conseil de quartier;Montchapet;Maison;Pièces;3;7;;;;;
+2026;Conseil de quartier;Montchapet;Maison;Pièces;4;3;;;;;
+2026;Conseil de quartier;Montchapet;Maison;Pièces;5 et plus;13;;;;;
+2026;Conseil de quartier;Montchapet;Maison;Surface bâtie;9 à 29 m²;0;;;;;
+2026;Conseil de quartier;Montchapet;Maison;Surface bâtie;30 à 49 m²;3;;;;;
+2026;Conseil de quartier;Montchapet;Maison;Surface bâtie;50 à 69 m²;4;;;;;
+2026;Conseil de quartier;Montchapet;Maison;Surface bâtie;70 à 89 m²;5;;;;;
+2026;Conseil de quartier;Montchapet;Maison;Surface bâtie;90 à 1000 m²;13;;;;;
+2026;Conseil de quartier;Université;Appartement;Ensemble;Tous;138;2233;2761;3288;115000;49,5
+2026;Conseil de quartier;Université;Appartement;Pièces;1;46;2784;3087;3628;76500;20
+2026;Conseil de quartier;Université;Appartement;Pièces;2;26;;;;;
+2026;Conseil de quartier;Université;Appartement;Pièces;3;28;;;;;
+2026;Conseil de quartier;Université;Appartement;Pièces;4;22;;;;;
+2026;Conseil de quartier;Université;Appartement;Pièces;5 et plus;15;;;;;
+2026;Conseil de quartier;Université;Appartement;Pièces;Inconnu;1;;;;;
+2026;Conseil de quartier;Université;Appartement;Surface bâtie;9 à 29 m²;37;2778;3250;3655;66100;19
+2026;Conseil de quartier;Université;Appartement;Surface bâtie;30 à 49 m²;32;2485;2850;3328;107500;40
+2026;Conseil de quartier;Université;Appartement;Surface bâtie;50 à 69 m²;37;1869;2246;2906;133000;58
+2026;Conseil de quartier;Université;Appartement;Surface bâtie;70 à 89 m²;23;;;;;
+2026;Conseil de quartier;Université;Appartement;Surface bâtie;90 à 1000 m²;9;;;;;
+2026;Conseil de quartier;Université;Maison;Ensemble;Tous;24;;;;;
+2026;Conseil de quartier;Université;Maison;Pièces;1;0;;;;;
+2026;Conseil de quartier;Université;Maison;Pièces;2;1;;;;;
+2026;Conseil de quartier;Université;Maison;Pièces;3;4;;;;;
+2026;Conseil de quartier;Université;Maison;Pièces;4;7;;;;;
+2026;Conseil de quartier;Université;Maison;Pièces;5 et plus;12;;;;;
+2026;Conseil de quartier;Université;Maison;Surface bâtie;9 à 29 m²;0;;;;;
+2026;Conseil de quartier;Université;Maison;Surface bâtie;30 à 49 m²;2;;;;;
+2026;Conseil de quartier;Université;Maison;Surface bâtie;50 à 69 m²;1;;;;;
+2026;Conseil de quartier;Université;Maison;Surface bâtie;70 à 89 m²;8;;;;;
+2026;Conseil de quartier;Université;Maison;Surface bâtie;90 à 1000 m²;13;;;;;
+2026;Conseil de quartier;Varennes - Toison d'Or - Joffre;Appartement;Ensemble;Tous;88;2393;2789;3126;148500;59
+2026;Conseil de quartier;Varennes - Toison d'Or - Joffre;Appartement;Pièces;1;8;;;;;
+2026;Conseil de quartier;Varennes - Toison d'Or - Joffre;Appartement;Pièces;2;28;;;;;
+2026;Conseil de quartier;Varennes - Toison d'Or - Joffre;Appartement;Pièces;3;32;2238;2682;3119;186500;64
+2026;Conseil de quartier;Varennes - Toison d'Or - Joffre;Appartement;Pièces;4;17;;;;;
+2026;Conseil de quartier;Varennes - Toison d'Or - Joffre;Appartement;Pièces;5 et plus;3;;;;;
+2026;Conseil de quartier;Varennes - Toison d'Or - Joffre;Appartement;Surface bâtie;9 à 29 m²;3;;;;;
+2026;Conseil de quartier;Varennes - Toison d'Or - Joffre;Appartement;Surface bâtie;30 à 49 m²;32;2656;2927;3211;131500;44,5
+2026;Conseil de quartier;Varennes - Toison d'Or - Joffre;Appartement;Surface bâtie;50 à 69 m²;29;;;;;
+2026;Conseil de quartier;Varennes - Toison d'Or - Joffre;Appartement;Surface bâtie;70 à 89 m²;16;;;;;
+2026;Conseil de quartier;Varennes - Toison d'Or - Joffre;Appartement;Surface bâtie;90 à 1000 m²;8;;;;;
+2026;Conseil de quartier;Varennes - Toison d'Or - Joffre;Maison;Ensemble;Tous;16;;;;;
+2026;Conseil de quartier;Varennes - Toison d'Or - Joffre;Maison;Pièces;1;0;;;;;
+2026;Conseil de quartier;Varennes - Toison d'Or - Joffre;Maison;Pièces;2;0;;;;;
+2026;Conseil de quartier;Varennes - Toison d'Or - Joffre;Maison;Pièces;3;4;;;;;
+2026;Conseil de quartier;Varennes - Toison d'Or - Joffre;Maison;Pièces;4;5;;;;;
+2026;Conseil de quartier;Varennes - Toison d'Or - Joffre;Maison;Pièces;5 et plus;7;;;;;
+2026;Conseil de quartier;Varennes - Toison d'Or - Joffre;Maison;Surface bâtie;9 à 29 m²;0;;;;;
+2026;Conseil de quartier;Varennes - Toison d'Or - Joffre;Maison;Surface bâtie;30 à 49 m²;0;;;;;
+2026;Conseil de quartier;Varennes - Toison d'Or - Joffre;Maison;Surface bâtie;50 à 69 m²;3;;;;;
+2026;Conseil de quartier;Varennes - Toison d'Or - Joffre;Maison;Surface bâtie;70 à 89 m²;6;;;;;
+2026;Conseil de quartier;Varennes - Toison d'Or - Joffre;Maison;Surface bâtie;90 à 1000 m²;7;;;;;

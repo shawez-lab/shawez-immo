@@ -1,0 +1,852 @@
+[
+  {
+    "theme": "Estimer mon bien",
+    "questions": [
+      {
+        "numero": 1,
+        "question": "Combien vaut mon appartement à Dijon ?",
+        "texte": "À Dijon, je pars des ventes de votre secteur, puis je regarde ce qui distingue votre appartement. Au premier semestre 2026, la médiane des appartements atteint 2 687 €/m² dans la sélection DVF de la ville. Pour un trois-pièces, je resserre la comparaison par surface et par immeuble.",
+        "exemple": "Comparez par exemple les trois-pièces de Montchapet à ceux de Dijon sur le même semestre. Le prix médian du logement passe de 155 000 € pour la ville à 173 300 € à Montchapet. L’écart ne mesure pas la valeur de votre adresse.",
+        "page": "/estimation-immobiliere-dijon/",
+        "lien": "Demander un avis de valeur à Dijon"
+      },
+      {
+        "numero": 2,
+        "question": "Comment savoir à quel prix présenter ma maison à Dijon ?",
+        "texte": "Pour une maison dijonnaise, séparez la partie habitable, le terrain utilisable et les dépendances. Les maisons de la sélection DVF de Dijon se situent autour de 2 970 €/m² de médiane au premier semestre 2026. Avant d’appliquer un chiffre, regardez la largeur du passage et l’accès au jardin.",
+        "exemple": "Aux Bourroches, un chiffre commun couvre aussi le Port du Canal, les Valendons et la Montagne Sainte-Anne. Une maison qui s’ouvre sur le jardin et une autre dont le sous-sol impose un escalier donnent deux parcours différents.",
+        "page": "/vendre-maison-dijon/",
+        "lien": "Vendre sa maison à Dijon"
+      },
+      {
+        "numero": 3,
+        "question": "Est-ce que la fourchette obtenue en ligne suffit pour vendre à Dijon ?",
+        "texte": "En ligne, vous obtenez un repère que la visite permet de préciser. Le formulaire peut décrire une surface et un étage. Dans le centre de Dijon, il faut aussi voir la lumière derrière une cour étroite, compter les marches et comprendre comment on accède à la seconde pièce.",
+        "exemple": "Prenez une feuille et notez ce que le calcul ignore. Une chambre traversante, des fenêtres donnant sur un passage et une cave difficile d’accès donnent autant de questions à vérifier avant de retenir une fourchette.",
+        "page": "/estimation-immobiliere-dijon/",
+        "lien": "Demander un avis de valeur à Dijon"
+      },
+      {
+        "numero": 4,
+        "question": "Comment savoir si le prix de mon appartement dijonnais est trop haut ?",
+        "texte": "Un premier indice utile est l’écart avec des ventes réellement comparables, confirmé par les retours des visiteurs. À Dijon, une annonce vue mais peu ouverte peut aussi souffrir d’une photo peu claire. Avant de revoir le prix, vérifiez qui clique, qui visite et quelle objection revient.",
+        "exemple": "Classez séparément les personnes qui ont décliné à cause de l’escalier et celles qui ont acheté un autre trois-pièces. Dans le second cas, comparez le quartier, les travaux et le prix si la vente est documentée.",
+        "page": "/conseils-vendeurs/trois-premieres-semaines-vente/",
+        "lien": "Vente à Dijon et premières offres reçues"
+      },
+      {
+        "numero": 5,
+        "question": "Comment intégrer un garage à l’estimation de mon logement à Dijon ?",
+        "texte": "Un garage se compare avec des stationnements offrant un usage voisin et un accès similaire. Dans le centre de Dijon, mesurez le passage au portail, la rampe et la largeur au point le plus étroit. Vérifiez aussi si les ventes retenues comprennent déjà une place.",
+        "exemple": "Un prix payé pour l’ensemble logement et garage ne permet pas de retrouver la valeur de chaque lot par simple division. Cherchez une vente séparée si elle existe. À défaut, indiquez clairement cette incertitude dans la fourchette.",
+        "page": "/vendre-appartement-dijon/",
+        "lien": "Vendre son appartement à Dijon"
+      },
+      {
+        "numero": 6,
+        "question": "Comment estimer mon T3 à Dijon avec une grande terrasse ?",
+        "texte": "Pour une terrasse, l’usage change avec la profondeur, l’exposition et le vis-à-vis. À Chevreul-Parc, je commencerais par deux trois-pièces de surface intérieure voisine. Une bande longue et étroite n’offre pas la même possibilité de déjeuner dehors qu’un espace où l’on peut circuler autour de la table.",
+        "exemple": "Sur un plan coté, tracez la porte ouverte puis une table et deux chaises reculées. Vérifiez le passage restant, l’ombre aux heures de repas et la nature des droits attachés à cet extérieur.",
+        "page": "/vendre-appartement-dijon/",
+        "lien": "Vendre son appartement à Dijon"
+      },
+      {
+        "numero": 7,
+        "question": "Mon jardin en pente change-t-il l’estimation de ma maison à Dijon ?",
+        "texte": "Commencez par mesurer la partie du jardin réellement accessible depuis les pièces de vie. Dans le secteur du Port du Canal, le repère des maisons couvre plusieurs secteurs voisins. Comparez près de chez vous les accès, les niveaux et les espaces où l’on peut s’installer.",
+        "exemple": "Une partie plate devant la cuisine, un talus planté et un fond de parcelle accessible par un chemin ne rendent pas les mêmes services. Distinguez-les sur un croquis sans annoncer de possibilité de construire non vérifiée.",
+        "page": "/vendre-maison-dijon/",
+        "lien": "Vendre sa maison à Dijon"
+      },
+      {
+        "numero": 8,
+        "question": "Comment retrouver le prix réellement payé dans mon immeuble à Dijon ?",
+        "texte": "Sur l’explorateur DVF de l’État, cherchez Dijon puis la parcelle et la date de mutation. Repérez les biens compris dans la vente avant de lire le montant. Si plusieurs appartements ont changé de propriétaire ensemble, le prix global ne donne pas celui du vôtre.",
+        "exemple": "Relevez le type de bien, le nombre de pièces, la surface déclarée et les dépendances. Vérifiez séparément l’étage, la lumière et les rénovations. Deux logements de même surface peuvent avoir des configurations très différentes.",
+        "page": "/prix-immobilier-dijon/",
+        "lien": "Prix immobilier à Dijon"
+      },
+      {
+        "numero": 9,
+        "question": "Pourquoi mes deux avis de valeur à Dijon sont-ils aussi éloignés ?",
+        "texte": "Alignez la date, les surfaces, les annexes et les ventes retenues dans les deux avis. Pour un trois-pièces à Montchapet, vérifiez en particulier si l’un se fonde sur tout Dijon et l’autre sur le quartier. Cherchez ensuite le traitement des travaux et des honoraires.",
+        "exemple": "Réécrivez chaque estimation sur une ligne avec le montant prévu pour le vendeur. Si un avis additionne un garage alors que ses références le comprenaient déjà, vous avez une raison précise de demander une correction.",
+        "page": "/estimation-immobiliere-dijon/",
+        "lien": "Demander un avis de valeur à Dijon"
+      },
+      {
+        "numero": 34,
+        "question": "Dois-je refaire la cuisine avant de mettre en vente à Dijon ?",
+        "texte": "Commencez par documenter les désordres et les réparations nécessaires avant de prévoir un changement de décoration. Dans l’ancien à Dijon, demandez un devis pour la cause d’une trace d’humidité. Les acheteurs pourront alors distinguer une dépense technique du choix personnel d’une cuisine.",
+        "exemple": "Comparez un scénario de vente dans l’état et un autre après intervention. Intégrez le temps des travaux, leur coût et les éléments qui resteraient à traiter. Une dépense ne se retrouve pas automatiquement dans le prix final.",
+        "page": "/vendre-appartement-dijon/",
+        "lien": "Vendre son appartement à Dijon"
+      },
+      {
+        "numero": 86,
+        "question": "Mon sous-sol aménagé à Dijon vaut-il autant que le séjour ?",
+        "texte": "Décrivez séparément le niveau principal et le sous-sol en précisant l’usage réel de chaque espace. Pour une maison à Dijon, vérifiez la hauteur, la lumière naturelle, la ventilation et l’accès. Faites confirmer les surfaces et la situation administrative avant de rapprocher les prix.",
+        "exemple": "Un bureau utilisé occasionnellement et une chambre disposant d’une fenêtre sur jardin n’apportent pas la même information. Demandez les documents de travaux et conservez les réserves éventuelles dans le dossier transmis aux candidats.",
+        "page": "/vendre-maison-dijon/",
+        "lien": "Vendre sa maison à Dijon"
+      },
+      {
+        "numero": 89,
+        "question": "Une chambre traversante réduit-elle le prix de mon T3 à Dijon ?",
+        "texte": "Montrez la circulation sur un plan et cherchez des ventes de logements aménagés de façon voisine. Au centre de Dijon, une pièce accessible uniquement en traversant une chambre peut convenir à un bureau. Vérifiez le trajet vers les sanitaires avant de présenter les espaces.",
+        "exemple": "Testez deux usages, par exemple un couple qui travaille à domicile et deux adultes qui souhaitent une chambre indépendante. La même disposition peut satisfaire un projet et bloquer l’autre. Une réduction forfaitaire masquerait cette différence.",
+        "page": "/estimation-immobiliere-dijon/centre-ville/",
+        "lien": "Estimation immobilière dans le centre-ville de Dijon"
+      },
+      {
+        "numero": 90,
+        "question": "Combien retirer pour un quatrième sans ascenseur à Dijon ?",
+        "texte": "Cherchez des ventes à étage et accès comparables avant de retenir une correction de prix. Dans le centre de Dijon, comptez les marches depuis la rue, y compris les demi-niveaux. Montrez aussi ce que l’étage apporte éventuellement en lumière ou en dégagement.",
+        "exemple": "Deux quatrièmes étages peuvent avoir des escaliers de largeur et de pente très différentes. Examinez les paliers, le rangement des vélos et les possibilités de livraison. Mentionnez l’absence d’ascenseur dès le premier échange pour éviter un déplacement inutile.",
+        "page": "/vendre-appartement-dijon/",
+        "lien": "Vendre son appartement à Dijon"
+      },
+      {
+        "numero": 95,
+        "question": "Je compte vendre à Dijon dans un an, faut-il déjà faire estimer ?",
+        "texte": "Un premier avis peut servir à préparer un projet de vente à moyen terme. Pour votre logement à Dijon, datez les références choisies et notez les travaux susceptibles d’intervenir d’ici au lancement. Actualisez le dossier avec les ventes disponibles lorsque votre calendrier se précise.",
+        "exemple": "Gardez une version de départ avec les surfaces, les annexes et les hypothèses incertaines. Lors de la mise à jour, distingue-t-on un changement de marché ou une évolution du bien lui-même ? Ce rapprochement facilite une nouvelle discussion du prix.",
+        "page": "/estimation-immobiliere-dijon/",
+        "lien": "Demander un avis de valeur à Dijon"
+      },
+      {
+        "numero": 99,
+        "question": "Comment faire estimer ma maison à Dijon sans publier d’annonce ?",
+        "texte": "Une demande d’avis de valeur et une décision de commercialiser sont deux démarches distinctes. Pour votre maison à Dijon, précisez dès le début si vous souhaitez uniquement un repère de prix. Vérifiez ensuite les documents et autorisations avant toute présentation à des tiers.",
+        "exemple": "Pour une première analyse, préparez le secteur, les surfaces et les particularités utiles. Conservez les pièces d’identité et informations financières pour les seuls échanges qui les nécessitent par un canal adapté. Clarifiez aussi les conditions de l’intervention.",
+        "page": "/estimation-immobiliere-dijon/",
+        "lien": "Demander un avis de valeur à Dijon"
+      },
+      {
+        "numero": 100,
+        "question": "Que faut-il préparer pour une estimation sur place à Dijon ?",
+        "texte": "Indiquez le secteur, le type de logement et la période envisagée pour votre projet. Pour un appartement à Dijon, ajoutez l’étage, la surface et les éventuelles annexes. Indiquez les jours et heures qui vous conviennent en semaine et attendez la confirmation du rendez-vous avant de vous organiser.",
+        "exemple": "Pour la visite, prévoyez l’accès à la cave et au stationnement s’ils sont inclus. Un plan, le diagnostic disponible et les dernières décisions de travaux aideront à distinguer les éléments vérifiés des points à reprendre ensuite.",
+        "page": "/estimation-immobiliere-dijon/",
+        "lien": "Demander un avis de valeur à Dijon"
+      }
+    ]
+  },
+  {
+    "theme": "Comparer les prix à Dijon",
+    "questions": [
+      {
+        "numero": 51,
+        "question": "Mon T3 de Montchapet vaut-il plus que la médiane de Dijon ?",
+        "texte": "À Montchapet, le prix médian des 85 T3 retenus au premier semestre 2026 atteint 173 300 €. À Dijon, la médiane des T3 est de 155 000 € sur la même période. Pour situer le vôtre, regardez la surface, la distribution et l’étage de chaque référence.",
+        "exemple": "La différence de 18 300 € est une comparaison de deux groupes dont l’un inclut le quartier. Elle ne s’ajoute pas au prix estimé d’un appartement. Comparez deux chambres indépendantes avec une distribution réellement équivalente.",
+        "page": "/estimation-immobiliere-dijon/montchapet/",
+        "lien": "Estimation immobilière à Montchapet, Dijon"
+      },
+      {
+        "numero": 52,
+        "question": "Quel repère utiliser pour mon petit appartement au centre de Dijon ?",
+        "texte": "Dans le centre de Dijon, les 76 T1 retenus au premier semestre 2026 ont un prix médian de 80 000 €. Les 76 deux-pièces affichent 126 500 € de médiane. Avant de comparer, vérifiez si le coin nuit est une pièce indépendante et quelle surface reste utilisable.",
+        "exemple": "Le prix médian au mètre carré des T1 atteint 3 426 € contre 3 013 € pour les T2. Le budget total et le ratio de surface ne classent donc pas ces deux groupes dans le même ordre.",
+        "page": "/estimation-immobiliere-dijon/centre-ville/",
+        "lien": "Estimation immobilière dans le centre-ville de Dijon"
+      },
+      {
+        "numero": 53,
+        "question": "Mon studio de vingt mètres carrés près du campus est-il atypique ?",
+        "texte": "Aux Facultés, la surface médiane des 46 T1 retenus au premier semestre 2026 est de 20 m². Elle atteint 26 m² pour les T1 de Dijon. Un logement de vingt mètres carrés mérite donc une comparaison ciblée sur les petites surfaces du secteur.",
+        "exemple": "Le prix médian du groupe Université atteint 76 500 €. Diviser ce montant par la surface médiane ne donne pas la médiane des ratios individuels, qui est de 3 087 €/m². Calculez chaque ratio avant de les ordonner.",
+        "page": "/estimation-immobiliere-dijon/universite/",
+        "lien": "Estimation immobilière à Dijon, Université et Facultés"
+      },
+      {
+        "numero": 54,
+        "question": "Pourquoi n’ai-je pas de prix semestriel récent aux Grésilles ?",
+        "texte": "Aux Grésilles, la sélection compte 16 ventes d’appartements au premier semestre 2026, en dessous des 30 ventes que je retiens pour présenter une médiane semestrielle. Le repère annuel de 2025 porte sur 42 ventes et atteint 2 096 €/m². Vérifiez les particularités de votre immeuble avant d’utiliser cet historique.",
+        "exemple": "Une période plus longue apporte des références mais les rend moins récentes. Notez les changements intervenus depuis chaque vente dans l’immeuble, en particulier les travaux de parties communes et le chauffage. Signalez les écarts au lieu de les masquer.",
+        "page": "/estimation-immobiliere-dijon/gresilles/",
+        "lien": "Estimation immobilière à Dijon, quartier des Grésilles"
+      },
+      {
+        "numero": 55,
+        "question": "Comment comparer les prix des T2 et des T3 vers Drapeau ?",
+        "texte": "Sur Maladière, Drapeau et Clemenceau, la médiane des T3 est de 142 000 € au premier semestre 2026. Par mètre carré, elle atteint 2 463 € pour les T3 contre 2 960 € pour les T2. Les groupes diffèrent par leur taille et leur composition.",
+        "exemple": "Les T2 restent moins chers en prix total médian, à 122 500 €. Pour un T2 transformé en T3, regardez la surface des chambres et la circulation. Le nouveau nombre de pièces ne suffit pas à fixer la valeur.",
+        "page": "/estimation-immobiliere-dijon/maladiere-drapeau-clemenceau/",
+        "lien": "Estimation immobilière à Dijon, Maladière et Drapeau"
+      },
+      {
+        "numero": 56,
+        "question": "Le prix indiqué pour la Toison d’Or couvre-t-il uniquement ma résidence ?",
+        "texte": "Le repère de 186 500 € correspond au prix médian de 32 T3 sur Varennes, Toison d’Or et Joffre au premier semestre 2026. Pour votre résidence, comparez ensuite l’année de construction, la présence d’un ascenseur et les stationnements inclus dans la vente.",
+        "exemple": "Cherchez dans le même ensemble des logements à l’étage et avec un extérieur de profondeur voisine. Si vous devez élargir à Joffre ou Varennes, notez ce qui change dans l’environnement et le bâtiment.",
+        "page": "/estimation-immobiliere-dijon/varennes-toison-d-or-joffre/",
+        "lien": "Estimation immobilière à Dijon, Varennes et Toison d’Or"
+      },
+      {
+        "numero": 57,
+        "question": "Puis-je prendre la médiane des Bourroches pour ma maison près du canal ?",
+        "texte": "Au premier semestre 2026, le prix médian de 37 maisons atteint 214 000 € sur le secteur élargi. Le périmètre comprend Bourroches, Port du Canal, Valendons et Montagne Sainte-Anne. Vérifiez la surface et les usages du jardin avant de retenir une référence.",
+        "exemple": "La surface bâtie médiane est de 82 m². Faites donc attention si votre maison comprend un niveau entier de rangement ou un grand sous-sol. Mettez ces annexes sur une ligne séparée et précisez comment on y accède.",
+        "page": "/estimation-immobiliere-dijon/bourroches-port-du-canal-valendons-montagne-sainte-anne/",
+        "lien": "Estimation immobilière à Dijon, Bourroches et Port du Canal"
+      },
+      {
+        "numero": 58,
+        "question": "La médiane de Fontaine d’Ouche convient-elle à mon T3 à Larrey ?",
+        "texte": "La sélection commune à Fontaine d’Ouche, Faubourg Raines, Larrey et Motte Giron réunit 30 T3 au premier semestre 2026. Leur prix médian atteint 120 550 €. Pour votre résidence, vérifiez en plus les services compris dans les charges et les travaux votés.",
+        "exemple": "Ce groupe atteint juste les 30 ventes nécessaires pour que je présente une médiane semestrielle. Une sous-sélection à l’échelle d’une seule résidence risque de compter peu de ventes. Gardez la période et le nombre de cas visibles à chaque étape.",
+        "page": "/estimation-immobiliere-dijon/fontaine-d-ouche-faubourg-raines-larrey-motte-giron/",
+        "lien": "Estimation immobilière à Dijon, Fontaine d’Ouche et Larrey"
+      },
+      {
+        "numero": 59,
+        "question": "Quel écart de budget entre deux et trois pièces vers le Parc à Dijon ?",
+        "texte": "À Chevreul-Parc, le prix médian des 44 T3 vendus au premier semestre 2026 atteint 152 250 €. Celui des 31 T2 s’établit à 104 000 €. Cet écart entre groupes ne mesure pas ce que rapporterait un cloisonnement de votre séjour.",
+        "exemple": "Avant de comparer un deux-pièces divisible à un trois-pièces existant, vérifiez la lumière de la future chambre, l’accès depuis le couloir et la taille du séjour restant. Toute faisabilité technique ou administrative doit être confirmée.",
+        "page": "/estimation-immobiliere-dijon/chevreul-parc/",
+        "lien": "Estimation immobilière à Dijon, Chevreul et Parc"
+      },
+      {
+        "numero": 60,
+        "question": "Comment estimer mon appartement ancien entre Darcy et la gare de Dijon ?",
+        "texte": "Près de Darcy, vérifiez le trajet depuis l’entrée et l’orientation de chaque fenêtre. Le nom du secteur ne suffit pas pour affecter un prix de quartier. Comparez le séjour et la chambre à l’heure où vous les utiliserez, fenêtres ouvertes puis fermées.",
+        "exemple": "Tracez séparément le chemin vers la gare avec et sans bagage. Dans l’ancien, la largeur du palier et la présence de marches entre deux niveaux peuvent compter autant que la distance affichée sur la carte.",
+        "page": "/conseils-vendeurs/centre-ville-dijon-distribution-copropriete-appartement/",
+        "lien": "Centre-ville de Dijon · bien présenter son appartement"
+      },
+      {
+        "numero": 76,
+        "question": "Les prix des appartements ont-ils progressé à Dijon entre les deux premiers semestres ?",
+        "texte": "Entre les premiers semestres 2025 et 2026, la médiane des appartements retenus à Dijon passe de 2 625 à 2 687 €/m². L’écart de 62 €/m² représente environ 2,4 %. Les logements vendus ne sont pas nécessairement les mêmes d’une période à l’autre.",
+        "exemple": "La sélection passe de 1 217 à 1 151 ventes. Une hausse de médiane avec moins de transactions reste possible si les biens vendus changent. Regardez la taille, le secteur et le nombre de pièces avant de réviser un prix individuel.",
+        "page": "/marche-immobilier-dijon/",
+        "lien": "Comparer les ventes à Dijon"
+      },
+      {
+        "numero": 77,
+        "question": "La baisse des maisons à Dijon signifie-t-elle que je dois baisser mon prix ?",
+        "texte": "La médiane des maisons retenues à Dijon passe d’environ 3 210 à 2 970 €/m² entre les premiers semestres 2025 et 2026. Cette variation d’environ 7,5 % à la baisse concerne deux ensembles différents. Elle ne s’applique pas mécaniquement à une maison donnée.",
+        "exemple": "La sélection porte sur 173 ventes puis 156. Vérifiez les surfaces, la composition des quartiers et les extérieurs avant de rapprocher les périodes. Pour une maison atypique, expliquez pourquoi les écarts de terrain limitent la comparaison.",
+        "page": "/marche-immobilier-dijon/",
+        "lien": "Comparer les ventes à Dijon"
+      },
+      {
+        "numero": 78,
+        "question": "Pourquoi le prix médian divisé par la surface médiane donne-t-il un autre résultat à Dijon ?",
+        "texte": "On calcule d’abord un prix par mètre carré pour chaque vente avant de chercher le milieu de la série. Aux Facultés, les T1 du premier semestre 2026 donnent 76 500 € de prix médian, 20 m² de surface médiane et 3 087 €/m² de médiane des ratios.",
+        "exemple": "La division de 76 500 par 20 produit 3 825 €/m². Elle rapproche deux points centraux qui peuvent appartenir à des logements différents. Pour retrouver les 3 087 €, il faut partir des couples prix et surface de chaque vente.",
+        "page": "/marche-immobilier-dijon/",
+        "lien": "Comparer les ventes à Dijon"
+      },
+      {
+        "numero": 79,
+        "question": "Pourquoi les prix des annonces à Dijon sont-ils différents des prix de vente ?",
+        "texte": "Une annonce décrit une attente tandis que la base DVF décrit une mutation enregistrée. À Dijon, comparez les mêmes périodes, le même type de logement et les mêmes annexes. Une différence entre deux listes de biens ne mesure pas une négociation.",
+        "exemple": "Pour documenter une marge, il faudrait rapprocher le même logement, son prix initial daté, les changements éventuels et le montant de la vente sur un périmètre comparable. Écartez les doublons d’annonce et les ventes groupées ambiguës.",
+        "page": "/conseils-vendeurs/prix-affiche-prix-signe-dijon/",
+        "lien": "Prix affiché et prix de vente à Dijon pour un T3"
+      },
+      {
+        "numero": 80,
+        "question": "Pourquoi le même prix apparaît-il plusieurs fois pour une adresse de Dijon ?",
+        "texte": "Vérifiez d’abord si les lignes décrivent différentes parties d’une même mutation. À Dijon, une vente peut réunir un studio, une cave et un stationnement. Additionner les lignes qui reprennent le montant de l’acte risquerait de compter plusieurs fois la même somme.",
+        "exemple": "Rapprochez l’identifiant de mutation et les lots concernés dans les données disponibles. Si deux appartements sont cédés ensemble sans prix séparés, retirez cette mutation des comparaisons unitaires. Conservez le motif pour rendre le calcul vérifiable.",
+        "page": "/conseils-vendeurs/prix-affiche-prix-signe-dijon/",
+        "lien": "Prix affiché et prix de vente à Dijon pour un T3"
+      }
+    ]
+  },
+  {
+    "theme": "Trouver des ventes dans les communes voisines",
+    "questions": [
+      {
+        "numero": 61,
+        "question": "Comment situer mon trois-pièces de 70 m² parmi les ventes à Talant ?",
+        "texte": "À Talant, les 39 appartements de la sélection du premier semestre 2026 ont une surface médiane de 70 m². Le prix médian du groupe atteint 138 000 €. Pour un T3, comparez aussi des trois-pièces dont le plan et les dimensions sont proches.",
+        "exemple": "Dans une pièce irrégulière, mesurez la longueur des murs droits disponibles pour une armoire ou un canapé. Dessinez le trajet entre les portes. Deux plans de surface identique peuvent laisser une place très différente pour les meubles.",
+        "page": "/prix-immobilier-talant/",
+        "lien": "Prix immobilier à Talant"
+      },
+      {
+        "numero": 62,
+        "question": "Puis-je vendre ma maison et acheter un appartement à Fontaine-lès-Dijon ?",
+        "texte": "Estimez séparément la maison à vendre et les appartements adaptés à votre quotidien. À Fontaine-lès-Dijon, les 41 appartements sélectionnés au premier semestre 2026 atteignent 160 000 € de prix médian pour une surface médiane de 67 m². Vérifiez aussi l’accès sans marches.",
+        "exemple": "Au premier semestre 2025, la surface médiane était de 57 m². Une comparaison directe des budgets entre périodes mélange donc des logements différents. Pour un relogement, fixez votre surface minimale avant de sélectionner les références.",
+        "page": "/prix-immobilier-fontaine-les-dijon/",
+        "lien": "Prix immobilier à Fontaine-lès-Dijon"
+      },
+      {
+        "numero": 63,
+        "question": "Comment tenir compte d’une extension pour ma maison à Saint-Apollinaire ?",
+        "texte": "À Saint-Apollinaire, comparez la maison dans son état actuel à des surfaces réellement utilisables équivalentes. La sélection compte 22 maisons au premier semestre 2026. Pour élargir le regard, la médiane des maisons sur 2023 à 2025 atteint 2 970 €/m².",
+        "exemple": "Dessinez le plan avant et après extension, puis retrouvez les pièces qui documentent les travaux. Faites contrôler leur situation administrative. Si le nouveau séjour exige de traverser une chambre, le gain de surface ne raconte pas tout.",
+        "page": "/prix-immobilier-saint-apollinaire/",
+        "lien": "Prix immobilier à Saint-Apollinaire"
+      },
+      {
+        "numero": 64,
+        "question": "Comment trouver des ventes comparables à ma maison à Quetigny ?",
+        "texte": "À Quetigny, la sélection du premier semestre 2026 comprend 15 maisons et 21 appartements. Le prix médian des maisons sur 2023 à 2025 atteint 2 660 €/m². Près du Parc du Château, cherchez d’abord des constructions qui ont gardé une distribution comparable.",
+        "exemple": "Pour une maison transformée, distinguez le volume d’origine, les agrandissements et le garage aménagé. Vérifiez l’usage, l’isolation et les documents de ce dernier avant de le rapprocher d’une chambre prévue dès la construction.",
+        "page": "/prix-immobilier-quetigny/",
+        "lien": "Prix immobilier à Quetigny"
+      },
+      {
+        "numero": 65,
+        "question": "Comment présenter le jardin de mon appartement à Chevigny-Saint-Sauveur ?",
+        "texte": "À Chevigny-Saint-Sauveur, les 54 appartements retenus au premier semestre 2026 affichent 2 594 €/m² de médiane. Pour un rez-de-jardin, vérifiez dans les documents de copropriété quels droits portent sur l’extérieur avant de choisir les ventes comparables pour votre propre logement.",
+        "exemple": "Un accès direct depuis le séjour, l’entretien des haies et la possibilité de placer une table hors des regards sont trois informations distinctes. Faites confirmer le statut de la surface extérieure avant de la décrire dans l’annonce.",
+        "page": "/prix-immobilier-chevigny-saint-sauveur/",
+        "lien": "Prix immobilier à Chevigny-Saint-Sauveur"
+      },
+      {
+        "numero": 66,
+        "question": "Comment montrer le confort d’été de mon appartement à Longvic ?",
+        "texte": "À Longvic, commencez par documenter l’exposition, les protections solaires et la toiture de l’immeuble. La sélection du premier semestre 2026 ne comprend que 23 appartements, tous étages confondus. La médiane de 2 180 €/m² couvre les ventes de 2023 à 2025.",
+        "exemple": "Préparez le détail des travaux de toiture, la nature des volets et les possibilités d’aération traversante. Une photo prise tôt le matin ne suffit pas à décrire l’ensoleillement d’une pièce orientée vers le couchant.",
+        "page": "/prix-immobilier-longvic/",
+        "lien": "Prix immobilier à Longvic"
+      },
+      {
+        "numero": 67,
+        "question": "Comment situer mon appartement à Chenôve par rapport aux ventes récentes ?",
+        "texte": "À Chenôve, la sélection DVF de 43 appartements atteint 1 130 €/m² de médiane au premier semestre 2026. L’échantillon ne suffit pas à isoler l’effet de la proximité du Cèdre. Examinez l’immeuble, les services inclus et le trajet depuis l’entrée.",
+        "exemple": "Le premier semestre 2025 regroupe 52 appartements à 1 337 €/m² de médiane. Avant de conclure à une baisse de votre logement, vérifiez la répartition des ventes entre résidences et la nature des rénovations.",
+        "page": "/prix-immobilier-chenove/",
+        "lien": "Prix immobilier à Chenôve"
+      },
+      {
+        "numero": 68,
+        "question": "Comment estimer ma maison jumelée à Marsannay-la-Côte ?",
+        "texte": "À Marsannay-la-Côte, le prix médian des 36 maisons retenues au premier semestre 2026 atteint 214 500 €. La surface médiane est de 82 m². Pour une maison jumelée, vérifiez ce qui relie les bâtiments, par exemple un garage ou un mur de chambre.",
+        "exemple": "Sur le plan de la maison, colorez les pièces en contact avec l’autre logement puis indiquez les accès indépendants. Une maison reliée uniquement par le rangement pose des questions différentes d’un séjour en contact direct.",
+        "page": "/prix-immobilier-marsannay-la-cote/",
+        "lien": "Prix immobilier à Marsannay-la-Côte"
+      },
+      {
+        "numero": 69,
+        "question": "Comment comparer ma maison de Daix avec celles du village ?",
+        "texte": "À Daix, les 41 maisons de la sélection 2023 à 2025 donnent une médiane de 3 370 €/m². Cinq maisons seulement figurent dans la sélection du premier semestre 2026. Évitez de présenter ce petit groupe comme une tendance communale récente.",
+        "exemple": "Distinguez le cœur du village des maisons plus éloignées. Décrivez le trajet jusqu’aux services, l’accès automobile et l’environnement immédiat. Les déplacements quotidiens peuvent varier au sein d’une même commune.",
+        "page": "/prix-immobilier-daix/",
+        "lien": "Prix immobilier à Daix"
+      },
+      {
+        "numero": 70,
+        "question": "Comment montrer l’intimité de ma maison qui donne sur rue à Ahuy ?",
+        "texte": "À Ahuy, la médiane des maisons retenues entre 2023 et 2025 atteint 3 180 €/m². Quatre maisons seulement sont retenues au premier semestre 2026. Pour la vôtre, vérifiez la hauteur du seuil et ce qu’un passant voit réellement du séjour.",
+        "exemple": "Depuis l’intérieur, observez la fenêtre à hauteur des yeux en position assise puis debout. Filmez le passage entre l’entrée et la première pièce sans identifier les passants. Cette séquence répond mieux à la question de l’intimité qu’un gros plan de façade.",
+        "page": "/prix-immobilier-ahuy/",
+        "lien": "Prix immobilier à Ahuy"
+      },
+      {
+        "numero": 71,
+        "question": "Que vaut ma maison de Plombières-lès-Dijon avec un jardin non attenant ?",
+        "texte": "À Plombières-lès-Dijon, la médiane des maisons de 2023 à 2025 est de 2 700 €/m². Un jardin séparé demande un examen particulier. Chronométrez le trajet, repérez les marches et faites vérifier le rattachement de la parcelle et les droits d’accès.",
+        "exemple": "Neuf maisons ont été retenues au premier semestre 2026. Chercher un jardin non attenant dans ce seul groupe peut laisser trop peu de références. Décrivez séparément la distance et l’usage possible sans appliquer un coefficient universel.",
+        "page": "/prix-immobilier-plombieres-les-dijon/",
+        "lien": "Prix immobilier à Plombières-lès-Dijon"
+      },
+      {
+        "numero": 72,
+        "question": "Que préciser sur le puits de ma maison à Hauteville-lès-Dijon ?",
+        "texte": "À Hauteville-lès-Dijon, décrivez le puits selon ce que vous avez réellement constaté. Distinguez sa présence, son état, l’équipement de pompage et l’usage documenté. Avant d’annoncer un avantage ou un usage particulier, faites vérifier la situation technique et les règles qui s’appliquent.",
+        "exemple": "Si le puits est fermé depuis longtemps, montrez simplement son emplacement et rassemblez les anciens documents disponibles. N’affirmez ni débit, ni potabilité, ni économie sur la facture. Une visite avec un spécialiste peut lever ces réserves.",
+        "page": "/conseils-vendeurs/hauteville-les-dijon-maison-puits/",
+        "lien": "Hauteville-lès-Dijon · vendre une maison avec un puits"
+      },
+      {
+        "numero": 73,
+        "question": "Comment montrer la vue depuis ma maison à Corcelles-les-Monts ?",
+        "texte": "À Corcelles-les-Monts, cinq maisons seulement ont été retenues au premier semestre 2026. Pour évaluer votre maison, je regarde ce que l’on voit depuis les pièces de vie, à la hauteur où vous vous trouvez en journée.",
+        "exemple": "Montrez la vue depuis la place où l’on s’assoit, puis depuis la fenêtre. Gardez dans le cadre le premier plan et les obstacles. Cette comparaison aide à comprendre ce qui est visible au quotidien, sans promettre une vue durable.",
+        "page": "/prix-immobilier-corcelles-les-monts/",
+        "lien": "Prix immobilier à Corcelles-les-Monts"
+      },
+      {
+        "numero": 74,
+        "question": "Comment valoriser mes fenêtres neuves à Perrigny-lès-Dijon ?",
+        "texte": "À Perrigny-lès-Dijon, les 41 maisons de la sélection 2023 à 2025 atteignent 2 910 €/m² de médiane. Pour des fenêtres remplacées, précisez chaque ouverture concernée et la date d’intervention. Le montant d’une facture ne mesure pas directement le gain de valeur.",
+        "exemple": "La sélection du premier semestre 2026 se limite à sept maisons. Pour comparer utilement, relevez pièce par pièce le vitrage, la fermeture et la protection solaire. Distinguez les travaux effectués de ceux qui restent en projet.",
+        "page": "/prix-immobilier-perrigny-les-dijon/",
+        "lien": "Prix immobilier à Perrigny-lès-Dijon"
+      },
+      {
+        "numero": 75,
+        "question": "Pourquoi le nom sur mon acte diffère-t-il de celui de ma recherche à Neuilly-Crimolois ?",
+        "texte": "À Neuilly-Crimolois, rapprochez l’ancienne désignation de la parcelle actuelle avant de choisir les références. La sélection du premier semestre 2026 comprend 15 maisons et quatre appartements. La médiane de 2 720 €/m² des maisons couvre la période 2023 à 2025.",
+        "exemple": "Si deux noms apparaissent dans le dossier, faites vérifier leur correspondance par le notaire. Notez le lieu exact de chaque vente sur une carte. Un changement de libellé ne justifie pas à lui seul d’élargir aux rues voisines.",
+        "page": "/prix-immobilier-neuilly-crimolois/",
+        "lien": "Prix immobilier à Neuilly-Crimolois"
+      }
+    ]
+  },
+  {
+    "theme": "Choisir mon agence et mon mandat",
+    "questions": [
+      {
+        "numero": 11,
+        "question": "Comment choisir un agent pour vendre à Dijon ?",
+        "texte": "Demandez à chaque professionnel de justifier une vente retenue et une vente écartée. Prenez votre propre rue à Dijon. Un candidat capable d’expliquer pourquoi une mutation comprenant deux logements fausserait votre prix vous donne un élément concret pour comparer sa méthode aux autres.",
+        "exemple": "Poursuivez avec trois questions. Qui fera visiter le bien, comment les objections vous seront-elles rapportées et quel événement conduira à revoir le prix ? Demandez un exemple anonymisé du bilan proposé.",
+        "page": "/agent-immobilier-dijon/",
+        "lien": "Découvrir comment je prépare une vente"
+      },
+      {
+        "numero": 12,
+        "question": "Que comparer entre deux agences de Dijon avant de signer ?",
+        "texte": "Comparez les engagements proposés sur le même logement et au même prix de présentation. Dans le centre de Dijon, demandez à chaque agence comment elle montrerait la cour, les escaliers et la lumière, puis quel dossier elle remettrait avant une seconde visite.",
+        "exemple": "Notez le prix annoncé, le montant qui vous reviendrait, la durée du mandat, le nom de la personne chargée des visites et la fréquence du bilan. Un écart de prix doit pouvoir s’expliquer ligne par ligne.",
+        "page": "/conseils-vendeurs/choisir-agent-immobilier-dijon/",
+        "lien": "Choisir son agent immobilier à Dijon"
+      },
+      {
+        "numero": 13,
+        "question": "Quels avis sont utiles pour choisir quelqu’un à Dijon ?",
+        "texte": "Lisez les avis qui décrivent précisément une situation proche de votre projet. Distinguez le nom du conseiller de celui de l’agence. Pour une vente en copropriété à Dijon, cherchez par exemple une explication sur le dossier de travaux ou le suivi après l’offre.",
+        "exemple": "Vérifiez aussi la date et l’activité concernée. Un retour sur une gestion locative peut renseigner sur la qualité des échanges sans rien dire du travail d’estimation d’une maison. Croisez ensuite avec un exemple de dossier de vente.",
+        "page": "/conseils-vendeurs/choisir-agent-immobilier-dijon/",
+        "lien": "Choisir son agent immobilier à Dijon"
+      },
+      {
+        "numero": 14,
+        "question": "Qu’est-ce que l’exclusivité change pour ma vente à Dijon ?",
+        "texte": "Dans le mandat que je propose, je suis votre interlocuteur pour la vente. Demandez quelles actions sont prévues, à quel rythme vous recevrez un bilan et comment le mandat s’applique si un proche se porte acquéreur. Faites préciser la durée et les conditions du contrat avant de le signer.",
+        "exemple": "Faites inscrire les actions qui comptent pour vous. Pour une visite filmée, clarifiez les supports prévus, les autorisations et ce qui sera retiré une fois le bien indisponible. Faites relire toute clause ambiguë avant de signer.",
+        "page": "/conseils-vendeurs/mandat-exclusif-ou-mandat-simple/",
+        "lien": "Mandat exclusif ou mandat simple · mon choix à Dijon"
+      },
+      {
+        "numero": 15,
+        "question": "Est-ce que plusieurs agences feront mieux vendre mon T3 à Dijon ?",
+        "texte": "Le bon choix dépend du degré de coordination souhaité et des clauses que vous acceptez. Dans le cas d’un T3 à Dijon, vérifiez que les agences parlent des mêmes surfaces, des mêmes annexes et du même prix. Un acquéreur peut voir plusieurs versions de votre bien.",
+        "exemple": "Gardez une fiche de référence datée et comparez-la à chaque support. Pour une offre transmise par plusieurs intermédiaires, faites vérifier la situation contractuelle avant d’agir. Le nombre d’annonces ne mesure pas le nombre de candidats distincts.",
+        "page": "/conseils-vendeurs/mandat-exclusif-ou-mandat-simple/",
+        "lien": "Mandat exclusif ou mandat simple · mon choix à Dijon"
+      },
+      {
+        "numero": 16,
+        "question": "Comment comparer le montant que je toucherai après la vente à Dijon ?",
+        "texte": "Demandez un calcul écrit qui distingue le prix affiché, les honoraires et la personne qui les règle. Le montant qui vous reviendra à la signature dépend aussi de votre dossier. Faites préciser les autres déductions éventuelles par le notaire.",
+        "exemple": "Sur deux offres, alignez les montants avant de comparer les dates. Le remboursement d’un crédit ou d’autres frais personnels peut encore modifier les fonds réellement disponibles pour votre prochain achat. Faites chiffrer ces éléments séparément.",
+        "page": "/honoraires/",
+        "lien": "Honoraires de l'agent immobilier"
+      },
+      {
+        "numero": 18,
+        "question": "Un bureau dans mon quartier de Dijon suffit-il pour choisir ?",
+        "texte": "Demandez au professionnel de tracer le secteur qu’il utilise pour l’estimation et d’en expliquer les limites. À Dijon, la rubrique Toison d’Or peut regrouper aussi Varennes et Joffre. Vérifiez ce que le nom de quartier recouvre avant d’en tirer un prix pour votre rue.",
+        "exemple": "Demandez ensuite comment l’agent tiendra compte du trajet jusqu’aux services, des bruits de circulation et du stationnement. Un plan de secteur annoté vous aidera à vérifier ces points lors du rendez-vous.",
+        "page": "/agent-immobilier-dijon/",
+        "lien": "Découvrir comment je prépare une vente"
+      },
+      {
+        "numero": 19,
+        "question": "J’ai déjà publié mon annonce à Dijon, que peut changer une agence ?",
+        "texte": "Commencez par identifier le moment où les candidats renoncent à poursuivre. Si votre annonce dijonnaise entraîne des visites mais aucune seconde visite, demandez à l’agence ce qu’elle vérifierait sur place, quels documents manquent et comment elle traiterait les objections déjà entendues.",
+        "exemple": "Réunissez la version initiale de l’annonce, les changements de prix et les motifs de refus sans les coordonnées des visiteurs. La première correction peut être un plan coté ou une explication sur les charges avant toute discussion de prix.",
+        "page": "/conseils-vendeurs/trois-premieres-semaines-vente/",
+        "lien": "Vente à Dijon et premières offres reçues"
+      },
+      {
+        "numero": 92,
+        "question": "Qu’attendre du bilan de mon agence après trois semaines à Dijon ?",
+        "texte": "Demandez le nombre de visiteurs distincts, les questions répétées et la prochaine action proposée. À Dijon, des visiteurs différents peuvent tous hésiter sur une même dépense de copropriété. Un devis ou une réponse du syndic devient alors plus utile qu’un nouveau discours sur la pièce de vie.",
+        "exemple": "Séparez les demandes non abouties, les premières visites et les retours sur place. Si une même personne revient avec un proche, comptez un seul projet et deux rendez-vous. Faites consigner la date du prochain contrôle.",
+        "page": "/conseils-vendeurs/trois-premieres-semaines-vente/",
+        "lien": "Vente à Dijon et premières offres reçues"
+      }
+    ]
+  },
+  {
+    "theme": "Préparer ma vente et examiner les offres",
+    "questions": [
+      {
+        "numero": 10,
+        "question": "Dois-je attendre le printemps pour vendre mon bien à Dijon ?",
+        "texte": "Le bon moment dépend d’abord de votre calendrier et de ce que vous pouvez montrer dès maintenant. Une vente signée au printemps à Dijon a pu commencer bien avant. Les dates de mutation de la base DVF ne donnent pas la date de première annonce.",
+        "exemple": "Partez de la date à laquelle vous souhaitez libérer les lieux. Faites préciser les étapes de signature par le notaire, puis ajoutez une marge pour les visites, les travaux en cours et votre propre relogement.",
+        "page": "/vendre-bien-immobilier-dijon/",
+        "lien": "Vendre sa maison ou son appartement à Dijon"
+      },
+      {
+        "numero": 20,
+        "question": "Comment vendre un appartement à Dijon quand j’habite loin ?",
+        "texte": "Définissez qui garde les clés, ouvre le logement et vous rend compte après chaque visite. Pour un appartement à Dijon, prévoyez un premier relevé daté de son état. Faites vérifier par le notaire les pouvoirs nécessaires pour les actes que vous ne signerez pas sur place.",
+        "exemple": "Un relevé des accès et des équipements limite les déplacements inutiles. Si la cave dépend d’une seconde entrée, ajoutez son chemin sur le plan et identifiez les clés sans associer adresse et code d’accès sur le même document.",
+        "page": "/conseils-vendeurs/vendre-son-bien-en-vivant-a-l-etranger/",
+        "lien": "Vendre son bien à Dijon quand on vit à l'étranger"
+      },
+      {
+        "numero": 26,
+        "question": "Comment enchaîner la vente de mon appartement et l’achat d’une maison à Dijon ?",
+        "texte": "Comparez deux calendriers avec votre banque et votre notaire avant de prendre un engagement. À Dijon, retenez une hypothèse où la vente prend plus de temps que prévu. Notez le coût du logement temporaire dans un cas et des financements qui se chevauchent dans l’autre.",
+        "exemple": "Placez sur une même ligne les dates souhaitées de signature, de déblocage des fonds et de remise des clés. Faites confirmer le traitement des conditions de financement et les conséquences d’un décalage. Une date envisagée reste provisoire.",
+        "page": "/vendre-bien-immobilier-dijon/",
+        "lien": "Vendre sa maison ou son appartement à Dijon"
+      },
+      {
+        "numero": 27,
+        "question": "Quelle valeur donner à ma banque pour mon projet de rachat à Dijon ?",
+        "texte": "Une estimation documente le bien à vendre. La banque décide du financement qu’elle peut proposer. Pour votre maison dijonnaise, apportez une fourchette datée et les références retenues. Demandez une simulation si la vente intervient plus tard ou à un prix inférieur à celui envisagé.",
+        "exemple": "Faites distinguer dans chaque scénario le coût du crédit, l’assurance, les sommes restant à rembourser et la date d’échéance. Le prix d’une annonce concurrente ne constitue ni une offre ferme ni un accord de financement.",
+        "page": "/vendre-maison-dijon/",
+        "lien": "Vendre sa maison à Dijon"
+      },
+      {
+        "numero": 35,
+        "question": "Combien de temps faut-il prévoir pour vendre une maison à Dijon ?",
+        "texte": "Il faut séparer le temps de recherche d’un acquéreur et celui qui mène de l’accord à la signature. Les ventes DVF de Dijon donnent des dates de mutation. Elles ne suffisent pas à calculer la durée écoulée depuis la parution des annonces.",
+        "exemple": "Fixez un premier bilan après le lancement puis suivez chaque étape, de la demande à la seconde visite. Pour la suite, les clauses de l’avant-contrat et le financement influencent le calendrier que le notaire pourra préciser.",
+        "page": "/conseils-vendeurs/trois-premieres-semaines-vente/",
+        "lien": "Vente à Dijon et premières offres reçues"
+      },
+      {
+        "numero": 36,
+        "question": "Que préparer pour ne pas perdre de temps après une visite à Dijon ?",
+        "texte": "Préparez les réponses aux questions qui peuvent empêcher une seconde visite. Pour un T3 dijonnais en copropriété, réunissez un plan, les charges détaillées, les diagnostics et les dernières décisions de travaux. Fixez aussi les conditions d’accès à la cave et au stationnement.",
+        "exemple": "Testez le dossier sur trois demandes concrètes. Le futur occupant peut-il installer un lit dans la seconde chambre, combien coûte le chauffage et quels travaux sont déjà décidés ? Notez l’origine et la date de chaque réponse.",
+        "page": "/vendre-appartement-dijon/",
+        "lien": "Vendre son appartement à Dijon"
+      },
+      {
+        "numero": 37,
+        "question": "Mon logement à Dijon est très consulté mais personne ne visite, pourquoi ?",
+        "texte": "Cherchez le premier élément qui fait hésiter entre l’ouverture de l’annonce et la prise de contact. À Dijon, vérifiez si le quartier indiqué, la première photo et le plan correspondent à la même attente. Rendez visibles l’étage, l’ascenseur et les charges avant le formulaire.",
+        "exemple": "Modifiez un seul élément puis comparez deux périodes suffisamment exposées sur le même support. Regardez les demandes qualifiées et les visites tenues. Si les consultations sont trop rares, ne tirez aucune conclusion du changement.",
+        "page": "/conseils-vendeurs/trois-premieres-semaines-vente/",
+        "lien": "Vente à Dijon et premières offres reçues"
+      },
+      {
+        "numero": 38,
+        "question": "Que répondre à une offre nettement inférieure au prix de mon bien à Dijon ?",
+        "texte": "Demandez d’abord ce qui motive le montant proposé et faites vérifier les conditions de l’offre. Pour un appartement à Dijon, comparez les travaux invoqués aux devis disponibles et vérifiez que le prix initial ne les intégrait pas déjà. Faites relire la réponse engageante par votre notaire.",
+        "exemple": "Distinguez le montant, la date souhaitée, les conditions de financement et les éléments meubles éventuellement inclus. Classez les objections documentées à part des préférences personnelles. Vous pourrez ensuite décider sur une base commune.",
+        "page": "/vendre-bien-immobilier-dijon/",
+        "lien": "Vendre sa maison ou son appartement à Dijon"
+      },
+      {
+        "numero": 91,
+        "question": "Comment départager deux offres proches pour ma maison à Dijon ?",
+        "texte": "Comparez le montant qui vous reviendrait, les conditions et le calendrier avant toute réponse engageante. Pour votre maison à Dijon, relevez les demandes liées au mobilier, aux travaux et à la date de départ. Transmettez les offres au notaire pour vérifier leur portée.",
+        "exemple": "Mettez en regard deux projets de remise des clés. L’un peut convenir à votre relogement et l’autre imposer une solution temporaire. Faites chiffrer cette différence avant de vous déterminer, sans diffuser les pièces financières d’un candidat à l’autre.",
+        "page": "/vendre-maison-dijon/",
+        "lien": "Vendre sa maison à Dijon"
+      },
+      {
+        "numero": 93,
+        "question": "Quels documents préparer pour rassurer l’acquéreur de mon appartement à Dijon ?",
+        "texte": "Préparez les pièces qui permettent de confirmer les informations données lors de la première visite. Pour un appartement dijonnais, cela comprend notamment le plan disponible, les charges et les décisions de travaux. Le notaire précise les pièces exigées pour la suite selon votre situation.",
+        "exemple": "Classez les documents par date avec une ligne pour chaque question en attente. Masquez les coordonnées inutiles avant une communication autorisée et séparez les pièces privées des supports accessibles au public. Une visite filmée complète ce dossier sans le remplacer.",
+        "page": "/vendre-appartement-dijon/",
+        "lien": "Vendre son appartement à Dijon"
+      },
+      {
+        "numero": 94,
+        "question": "Comment préparer une vente à Dijon avant un changement d’école ?",
+        "texte": "Fixez la date souhaitée d’installation puis identifiez les étapes dont le calendrier reste incertain. À Dijon, vérifiez les démarches scolaires auprès du service compétent et les conditions d’entrée dans le futur logement. Anticipez une solution de transition si les deux signatures se décalent.",
+        "exemple": "Notez les dates confirmées et les dates souhaitées avec deux couleurs. Les visites, la signature de l’avant-contrat et la libération des lieux répondent à des contraintes différentes. Demandez au notaire d’identifier ce qui reste à confirmer.",
+        "page": "/vendre-maison-dijon/",
+        "lien": "Vendre sa maison à Dijon"
+      }
+    ]
+  },
+  {
+    "theme": "Vendre à plusieurs ou avec un locataire",
+    "questions": [
+      {
+        "numero": 21,
+        "question": "Par où commencer pour vendre la maison de mes parents à Dijon ?",
+        "texte": "Demandez au notaire de confirmer les droits en présence avant de fixer une date de vente. Pour une maison héritée à Dijon, une estimation peut éclairer la discussion familiale. Elle ne donne à personne, à elle seule, le pouvoir de signer pour les autres héritiers.",
+        "exemple": "Séparez trois décisions dans votre dossier. Qui peut faire ouvrir la maison, qui peut autoriser les démarches de vente et qui peut signer l’acte ? Une succession avec usufruit ou mineur nécessite une vérification particulièrement attentive.",
+        "page": "/conseils-vendeurs/vendre-maison-succession-dijon/",
+        "lien": "Vendre une maison en succession à Dijon"
+      },
+      {
+        "numero": 22,
+        "question": "Faut-il la même valeur pour la succession et pour vendre à Dijon ?",
+        "texte": "Faites préciser par le notaire la date de référence nécessaire pour le dossier de succession. Pour la vente à Dijon, il faudra aussi regarder les transactions proches du lancement. Un chantier achevé depuis le décès ou des dégradations apparues entre-temps peuvent changer la comparaison.",
+        "exemple": "Dressez une chronologie courte avec l’état du bien à chaque étape et les factures datées. Un avis commercial actuel ne doit pas servir automatiquement à répondre à une question fiscale portant sur une autre date.",
+        "page": "/conseils-vendeurs/vendre-maison-succession-dijon/",
+        "lien": "Vendre une maison en succession à Dijon"
+      },
+      {
+        "numero": 23,
+        "question": "Comment avancer si nous ne sommes pas d’accord sur le prix à Dijon ?",
+        "texte": "En cas de désaccord, faites vérifier la situation juridique par le notaire avant de vous engager. À Dijon, commencez par une base commune de ventes comparables. Demandez à chacun de distinguer ses objections sur le prix de celles qui concernent le principe même de la vente.",
+        "exemple": "Préparez un tableau commun avec la date, la surface, les annexes et les travaux de chaque référence. Si le désaccord persiste sur les pouvoirs ou la décision de vendre, le professionnel chargé de la succession doit reprendre ce point.",
+        "page": "/conseils-vendeurs/vendre-maison-succession-dijon/",
+        "lien": "Vendre une maison en succession à Dijon"
+      },
+      {
+        "numero": 24,
+        "question": "Comment obtenir un repère commun pour notre maison à Dijon si nous nous séparons ?",
+        "texte": "Demandez un avis de valeur daté qui repose sur les mêmes pièces pour les deux personnes. Pour une maison à Dijon, précisez si les dépendances, les travaux et les espaces extérieurs ont tous été visités. Réservez le calcul des droits de chacun aux professionnels du dossier.",
+        "exemple": "Une valeur de marché décrit le bien. Le titre de propriété, le régime du couple et le financement doivent ensuite être examinés pour savoir comment traiter les sommes. Évitez de déduire une répartition égale de la seule estimation.",
+        "page": "/vente-divorce-dijon/",
+        "lien": "Vente et divorce à Dijon"
+      },
+      {
+        "numero": 25,
+        "question": "Comment organiser les visites de notre appartement à Dijon pendant la séparation ?",
+        "texte": "Convenez d’un mode d’accès et de compte rendu accepté par les personnes concernées. Pour votre logement à Dijon, identifiez les pièces à préserver et les plages possibles avant de proposer un rendez-vous. Faites vérifier les autorisations nécessaires si l’occupation ou les pouvoirs sont discutés.",
+        "exemple": "Préparez un message factuel commun après chaque passage. Il peut préciser les questions sur le bien et la prochaine étape sans mentionner la situation familiale. Sur les visuels, écartez documents, images d’enfants et éléments personnels.",
+        "page": "/vente-divorce-dijon/",
+        "lien": "Vente et divorce à Dijon"
+      },
+      {
+        "numero": 28,
+        "question": "Puis-je vendre mon appartement dijonnais avec le locataire en place ?",
+        "texte": "Pour préparer la vente, distinguez un appartement vendu avec son locataire et une vente après son départ. Avant de choisir, faites vérifier par le notaire le type de bail, les dates et les éventuels droits du locataire. Le calendrier du futur acquéreur en dépend.",
+        "exemple": "Préparez la date d’effet du bail, le loyer hors charges et les travaux déjà réalisés. Une annonce ne doit pas annoncer une disponibilité libre tant que le calendrier de libération des lieux demeure incertain.",
+        "page": "/vendre-appartement-dijon/",
+        "lien": "Vendre son appartement à Dijon"
+      },
+      {
+        "numero": 29,
+        "question": "Quel prix viser pour mon studio déjà loué près des facultés de Dijon ?",
+        "texte": "Aucune décote fixe ne permet de passer du prix libre au prix occupé. Aux Facultés, commencez par comparer des surfaces voisines puis précisez le bail, le loyer hors charges et les travaux. L’acquéreur qui souhaite y habiter aura une question supplémentaire sur le calendrier.",
+        "exemple": "Dans la sélection Université, les quarante-six T1 vendus au premier semestre 2026 ont une surface médiane de 20 m². Ce groupe ne renseigne pas à lui seul sur les conditions de location de chaque vente.",
+        "page": "/estimation-immobiliere-dijon/universite/",
+        "lien": "Estimation immobilière à Dijon, Université et Facultés"
+      },
+      {
+        "numero": 30,
+        "question": "Comment présenter mon bien à Dijon sans déranger son occupant ?",
+        "texte": "Commencez par convenir des créneaux et des conditions d’accès avec l’occupant. Pour présenter un studio dijonnais, un plan coté peut répondre à plusieurs questions avant le déplacement. Distinguez l’accord de visite des autorisations nécessaires pour prendre et diffuser des images de l’intérieur.",
+        "exemple": "Rassemblez les questions sur l’agencement et les rangements. Si les images sont exclues, un croquis des passages reste utile. Faites vérifier les modalités juridiques de visite selon le bail avant toute démarche en cas de désaccord.",
+        "page": "/conseils-vendeurs/film-immobilier-confidentialite-occupants/",
+        "lien": "Film immobilier · préserver la vie privée des occupants"
+      }
+    ]
+  },
+  {
+    "theme": "Comprendre les diagnostics et les travaux",
+    "questions": [
+      {
+        "numero": 31,
+        "question": "Comment vendre un logement avec un mauvais DPE à Dijon ?",
+        "texte": "Pour une maison à Dijon, réunissez le diagnostic de performance énergétique (DPE) et les devis disponibles. Demandez au diagnostiqueur de vérifier les obligations d’audit pour le bien. Dissociez les scénarios de travaux et les dépenses que les entreprises ont effectivement chiffrées.",
+        "exemple": "Une maison individuelle et un appartement en copropriété peuvent appeler des démarches différentes. Pour comparer votre bien, je vérifie aussi le terrain, l’état général et les ventes voisines. Un devis de travaux ne suffit pas à fixer la décote.",
+        "page": "/vendre-bien-immobilier-dijon/",
+        "lien": "Vendre sa maison ou son appartement à Dijon"
+      },
+      {
+        "numero": 32,
+        "question": "Je vends tout mon immeuble à Dijon, dois-je prévoir un audit ?",
+        "texte": "Faites confirmer par le diagnostiqueur et le notaire les obligations applicables à votre immeuble en fonction de sa configuration, de la propriété des lots, du classement énergétique et de la date de vente. Des diagnostics par logement ne répondent pas forcément à la question sur l’ensemble de l’immeuble.",
+        "exemple": "Tracez sur un plan les logements, communs et éventuels locaux professionnels. Montrez au diagnostiqueur le mode de chauffage et les diagnostics existants pour qu’il détermine les documents nécessaires, notamment dans un ensemble mixte.",
+        "page": "/vendre-immeuble-dijon/",
+        "lien": "Vendre un immeuble à Dijon"
+      },
+      {
+        "numero": 33,
+        "question": "La classe de l’annonce de mon appartement à Dijon diffère du rapport, que faire ?",
+        "texte": "Vérifiez le numéro du diagnostic, sa date et le logement auquel il se rapporte. Dans un immeuble dijonnais avec plusieurs studios semblables, comparez le niveau, la surface et l’équipement de chauffage. Demandez au diagnostiqueur de clarifier l’écart avant de reprendre une étiquette dans l’annonce.",
+        "exemple": "Distinguez le document d’origine d’une éventuelle attestation actualisée. Conservez la référence de ce qui a été vérifié et corrigez chaque support qui reprend la classe. N’extrapolez pas un nouveau classement à partir d’une facture.",
+        "page": "/conseils-vendeurs/dpe-francais-verifier-document-annonce-ademe/",
+        "lien": "DPE français · retrouver le document derrière la lettre"
+      },
+      {
+        "numero": 49,
+        "question": "Comment savoir si le ravalement évoqué pendant la visite à Dijon est décidé ?",
+        "texte": "Retrouvez la résolution exacte et son résultat dans le procès-verbal d’assemblée générale. À Dijon, une étude de façade commandée et un chantier voté peuvent apparaître sous des titres très proches. Cherchez l’entreprise retenue, le montant et les dates d’appels de fonds.",
+        "exemple": "Suivez le même sujet sur plusieurs assemblées. Un vote peut avoir été complété ou le chantier divisé en phases. Faites confirmer par le syndic l’état d’avancement et par le notaire les conséquences pour votre vente.",
+        "page": "/conseils-vendeurs/copropriete-suivre-chantier-trois-ans-pv/",
+        "lien": "Copropriété à Dijon, suivre les travaux sur trois ans"
+      },
+      {
+        "numero": 50,
+        "question": "Quel document demander au syndic pour vendre à Dijon ?",
+        "texte": "Demandez à votre notaire comment préparer l’état daté avec le syndic. Pour un appartement à Dijon vendu avec un garage distinct, signalez tous les lots compris. Vérifiez avec eux les sommes déjà réglées et celles qui restent à payer.",
+        "exemple": "Un relevé trimestriel de charges aide à expliquer les frais courants pendant les visites. Il ne couvre pas toute l’information attendue pour l’acte. Préparez aussi les décisions d’assemblée et les documents de copropriété réellement applicables.",
+        "page": "/vendre-appartement-dijon/",
+        "lien": "Vendre son appartement à Dijon"
+      },
+      {
+        "numero": 84,
+        "question": "Comment répondre aux questions sur la façade de mon immeuble ancien à Dijon ?",
+        "texte": "Reprenez les derniers procès-verbaux et demandez au syndic l’avancement du dossier de façade. Dans le centre de Dijon, faites vérifier les contraintes applicables à l’adresse avant d’annoncer un calendrier. Une étude de restauration et un devis accepté correspondent à deux étapes différentes.",
+        "exemple": "Archivez la date de chaque décision et la version du devis concernée. Pendant la visite, montrez les zones visibles sans minimiser les traces ni diagnostiquer leur origine. Le technicien et le syndic pourront préciser les interventions envisagées.",
+        "page": "/conseils-vendeurs/dijon-facade-ancienne-histoire-appartement/",
+        "lien": "Dijon · raconter un appartement ancien avant de vendre"
+      },
+      {
+        "numero": 97,
+        "question": "Les travaux de toiture doivent-ils être déduits de l’estimation de mon T3 à Dijon ?",
+        "texte": "Vérifiez d’abord ce qui a été voté, ce qui a déjà été payé et ce que le prix retenu intègre. À Dijon, comparer un T3 rénové et un autre avant toiture oblige à distinguer le coût du chantier de son effet sur la valeur.",
+        "exemple": "Faites confirmer la situation du lot par le syndic et les accords éventuels avec le notaire. Si les références incluent déjà des immeubles avant rénovation, déduire une seconde fois la totalité d’un devis peut fausser le raisonnement.",
+        "page": "/conseils-vendeurs/copropriete-suivre-chantier-trois-ans-pv/",
+        "lien": "Copropriété à Dijon, suivre les travaux sur trois ans"
+      }
+    ]
+  },
+  {
+    "theme": "Acheter et préparer une visite",
+    "questions": [
+      {
+        "numero": 40,
+        "question": "Que demander dans une visite à distance avant de venir à Dijon ?",
+        "texte": "Demandez un parcours continu depuis l’accès de l’immeuble jusqu’à la pièce qui décidera de votre visite. Dans le centre ancien de Dijon, observez les paliers, le passage des portes et la vue à hauteur des yeux. Une belle séquence du séjour laisse ces questions ouvertes.",
+        "exemple": "Gardez une seconde liste pour la visite physique. Elle peut comprendre l’odeur de cave, le bruit réel fenêtres ouvertes et la sensation de lumière à un autre moment. Un film ne permet pas de trancher ces points seul.",
+        "page": "/conseils-vendeurs/visiter-un-bien-a-distance-video/",
+        "lien": "Visite immobilière à distance en vidéo"
+      },
+      {
+        "numero": 41,
+        "question": "Comment choisir entre deux quartiers de Dijon pour ma famille ?",
+        "texte": "Comparez les trajets qui reviennent chaque semaine avant de comparer les prix de quartier. À Dijon, placez sur une carte le travail, les écoles envisagées et les lieux de garde. Faites ensuite le trajet réel depuis les deux entrées et chronométrez les portions à pied.",
+        "exemple": "Relevez aussi les passages avec une poussette, le local à vélos et les possibilités de rentrer les courses. Une adresse proche à vol d’oiseau peut être moins pratique si l’entrée principale se trouve de l’autre côté du bâtiment.",
+        "page": "/acheter-a-dijon/",
+        "lien": "Acheter à Dijon"
+      },
+      {
+        "numero": 42,
+        "question": "Puis-je loger mes deux enfants dans un trois-pièces à Dijon ?",
+        "texte": "Vérifiez sur le plan le nombre de pièces fermées accessibles sans traverser une autre chambre. Dans un appartement ancien du centre de Dijon, comptez l’espace restant une fois le lit, le bureau et la porte ouverte dessinés. La mention T3 laisse plusieurs distributions possibles.",
+        "exemple": "Demandez les mesures prises sous les rampants et le chemin vers la salle d’eau la nuit. Si le séjour est double, vérifiez avec un professionnel la faisabilité d’un cloisonnement avant de retenir cette hypothèse.",
+        "page": "/estimation-immobiliere-dijon/centre-ville/",
+        "lien": "Estimation immobilière dans le centre-ville de Dijon"
+      },
+      {
+        "numero": 43,
+        "question": "Comment comparer deux maisons à Dijon avec des travaux différents ?",
+        "texte": "Comparez le coût d’entrée dans chaque maison et les travaux que vous ne pouvez pas reporter. À Dijon, partez du prix proposé, faites confirmer les frais d’acquisition et ajoutez des devis pour les interventions prioritaires. Gardez une ligne pour le logement pendant le chantier.",
+        "exemple": "Séparez ce qui doit fonctionner à l’emménagement des améliorations de confort. Un chauffage à reprendre immédiatement et une terrasse à refaire plus tard n’ont pas le même effet sur le financement. Faites valider l’ensemble par la banque.",
+        "page": "/acheter-a-dijon/",
+        "lien": "Acheter à Dijon"
+      },
+      {
+        "numero": 44,
+        "question": "Comment comparer deux annonces à Dijon quand le chauffage est inclus dans une seule ?",
+        "texte": "Ramenez les dépenses à un périmètre et à une période identiques. Pour deux appartements à Dijon, vérifiez si l’eau chaude et le chauffage figurent dans les charges. Ajoutez les dépenses individuelles absentes et séparez les appels exceptionnels des frais courants.",
+        "exemple": "Utilisez les décomptes annuels plutôt que la seule provision mensuelle. Notez le nombre d’occupants quand il est connu et les écarts de consommation possibles. Demandez les décisions concernant les équipements collectifs avant de conclure.",
+        "page": "/acheter-a-dijon/",
+        "lien": "Acheter à Dijon"
+      },
+      {
+        "numero": 81,
+        "question": "Comment faire estimer un hôtel particulier dans le centre de Dijon ?",
+        "texte": "Pour un hôtel particulier dijonnais, décomposez la propriété par bâtiment et par usage avant de comparer des ventes. Les surfaces de réception, les logements indépendants et les annexes demandent des références différentes. Vérifiez aussi l’accès à la cour et la circulation entre les niveaux.",
+        "exemple": "Sur un plan, tracez le parcours des invités et celui des occupants. Si une même cage d’escalier dessert deux espaces présentés comme indépendants, montrez précisément le passage. Faites confirmer les usages et les éventuelles protections avant de les annoncer.",
+        "page": "/conseils-vendeurs/centre-ville-dijon-distribution-copropriete-appartement/",
+        "lien": "Centre-ville de Dijon · bien présenter son appartement"
+      },
+      {
+        "numero": 83,
+        "question": "Comment visiter un appartement mansardé dans le centre de Dijon ?",
+        "texte": "Mesurez les espaces où l’on tient debout et ceux qui permettent seulement de ranger. Dans le centre ancien de Dijon, comparez le plan au sol avec la surface indiquée dans les documents. Essayez aussi l’accès au dernier palier et l’ouverture des fenêtres.",
+        "exemple": "Dessinez la hauteur disponible à la tête du lit et devant les placards. Un fauteuil peut passer dans la pièce une fois installé mais rester bloqué dans l’escalier. Faites confirmer le mesurage applicable au lot par un professionnel.",
+        "page": "/conseils-vendeurs/centre-ville-dijon-distribution-copropriete-appartement/",
+        "lien": "Centre-ville de Dijon · bien présenter son appartement"
+      },
+      {
+        "numero": 85,
+        "question": "Comment vérifier qu’une maison à Dijon permet vraiment de vivre de plain-pied ?",
+        "texte": "Vérifiez le trajet complet entre le stationnement, le séjour, la chambre et la salle d’eau. À Dijon, une maison peut réunir toutes les pièces sur un niveau et conserver plusieurs marches avant la porte. Mesurez aussi le seuil de la douche et les passages étroits.",
+        "exemple": "Ajoutez à cette vérification le lave-linge, les poubelles et l’accès au jardin. Si un équipement indispensable reste au sous-sol, précisez-le. Ne déduisez pas une conformité d’accessibilité de la seule mention de plain-pied.",
+        "page": "/vendre-maison-dijon/",
+        "lien": "Vendre sa maison à Dijon"
+      },
+      {
+        "numero": 87,
+        "question": "Puis-je habiter tout de suite un appartement acheté loué à Dijon ?",
+        "texte": "Pour un appartement occupé à Dijon, demandez au notaire de vérifier le bail, sa date d’effet et les conditions de reprise avant de retenir un calendrier. Le type de location est déterminant. Attendez la confirmation de la date à laquelle le logement pourra être disponible.",
+        "exemple": "Présentez au notaire la date de votre propre départ et les contraintes de relogement. Demandez une vérification écrite des étapes applicables avant de prendre un engagement de déménagement ou de résilier votre location actuelle.",
+        "page": "/acheter-a-dijon/",
+        "lien": "Acheter à Dijon"
+      },
+      {
+        "numero": 98,
+        "question": "Comment vérifier le bruit avant d’acheter dans le centre de Dijon ?",
+        "texte": "Choisissez un second passage à une heure où vous serez habituellement chez vous. Dans le centre de Dijon, écoutez séparément la chambre côté cour et le séjour côté rue. Recommencez fenêtres fermées, puis ouvertes, en gardant quelques instants de silence.",
+        "exemple": "Repérez les sources intermittentes que la première visite a pu manquer, comme une livraison ou une porte commune. Demandez un autre créneau en semaine selon les disponibilités. L’enregistrement d’un téléphone ne constitue pas une mesure acoustique.",
+        "page": "/acheter-a-dijon/",
+        "lien": "Acheter à Dijon"
+      }
+    ]
+  },
+  {
+    "theme": "Investir ou mettre en location",
+    "questions": [
+      {
+        "numero": 45,
+        "question": "Comment choisir entre le centre et les facultés pour investir à Dijon ?",
+        "texte": "Comparez des logements que le même locataire pourrait réellement utiliser. Au premier semestre 2026, la sélection DVF donne 80 000 € de prix médian pour un T1 du centre et 76 500 € aux Facultés. Les surfaces, les charges et les loyers restent à rapprocher.",
+        "exemple": "Les 76 T1 du centre et les 46 du secteur Université ne sont pas des biens jumeaux. Testez le trajet porte à porte, l’installation d’un bureau et la séparation possible du coin nuit avant de retenir une hypothèse locative.",
+        "page": "/investir-a-dijon/",
+        "lien": "Investir à Dijon"
+      },
+      {
+        "numero": 46,
+        "question": "Comment calculer ce qui me resterait chaque mois pour un studio à Dijon ?",
+        "texte": "Partez du loyer hors charges réellement envisageable puis retirez les dépenses du propriétaire et le financement. Pour un studio à Dijon, distinguez les charges non récupérées, l’assurance, les frais de gestion, l’entretien, la vacance et l’impôt. Vérifiez chaque montant avant de conclure.",
+        "exemple": "Pour tester votre calcul, prévoyez aussi une période sans loyer. Le crédit, les charges et l’assurance peuvent continuer à courir. Faites vérifier les hypothèses de financement et les conséquences fiscales selon votre situation.",
+        "page": "/investir-a-dijon/",
+        "lien": "Investir à Dijon"
+      },
+      {
+        "numero": 47,
+        "question": "Comment vérifier les revenus annoncés d’un immeuble à Dijon ?",
+        "texte": "Reconstituez les sommes encaissées logement par logement sur une période complète. À Dijon, séparez les loyers des provisions pour charges, les périodes vacantes et les impayés. Demandez aussi les dépenses de toiture, les contrats communs et les éventuels travaux à programmer.",
+        "exemple": "Faites deux colonnes, l’une avec les recettes observées et l’autre avec les hypothèses après travaux. Reliez chaque hausse supposée à une condition vérifiable. Ne valorisez pas un local vide comme s’il rapportait déjà un loyer.",
+        "page": "/vendre-immeuble-dijon/",
+        "lien": "Vendre un immeuble à Dijon"
+      },
+      {
+        "numero": 48,
+        "question": "Que regarder si je revends le studio après les études de mon enfant à Dijon ?",
+        "texte": "Comparez d’abord le coût total d’achat et de revente au coût d’une location sur la durée envisagée. Près des facultés de Dijon, testez la place d’un vrai bureau et les trajets. Gardez un scénario où le logement doit être revendu plus tôt que prévu.",
+        "exemple": "Dans le calcul, séparez la part du crédit qui rembourse le capital, les intérêts et les frais. Faites vérifier les hypothèses de financement et simulez une revente à prix stable puis inférieur. Le résultat dépend de votre durée réelle.",
+        "page": "/conseils-vendeurs/etudiant-dijon-acheter-logement-adapte/",
+        "lien": "Étudiant à Dijon · acheter le logement qui lui convient"
+      },
+      {
+        "numero": 88,
+        "question": "Comment vérifier qu’un studio à Dijon pourra être mis en location après travaux ?",
+        "texte": "Vérifiez les conditions de location applicables avant d’intégrer un loyer au projet. Pour un studio près des facultés de Dijon, contrôlez notamment le diagnostic énergétique, la surface, l’équipement et les règles de copropriété. Faites chiffrer les interventions nécessaires avant de signer.",
+        "exemple": "Préparez un calendrier avec la réception du chantier, les contrôles complémentaires et une éventuelle période sans occupant. Une hypothèse de location immédiate rendrait le calcul fragile si une intervention dans les parties communes reste nécessaire.",
+        "page": "/location-etudiante-dijon/",
+        "lien": "Location étudiante à Dijon · louer près du campus"
+      },
+      {
+        "numero": 96,
+        "question": "Comment comparer deux studios de même prix au centre et vers l’Université à Dijon ?",
+        "texte": "À prix égal, comparez l’usage quotidien, les dépenses et les contraintes de location de chaque studio. Les T1 du centre et des Facultés ont des médianes différentes au premier semestre 2026. Vérifiez la surface, l’accès à pied et la place pour cuisiner dans chacun.",
+        "exemple": "Chronométrez les deux trajets jusqu’à la destination du locataire visé, puis rapprochez les décomptes de charges. Si une hypothèse de loyer reste sans source, laissez-la en attente. Un prix d’achat comparable ne garantit pas des recettes identiques.",
+        "page": "/investir-a-dijon/",
+        "lien": "Investir à Dijon"
+      }
+    ]
+  },
+  {
+    "theme": "Photographier et filmer un bien",
+    "questions": [
+      {
+        "numero": 17,
+        "question": "Qu’apporte une visite filmée à mon annonce à Dijon ?",
+        "texte": "Une vidéo utile permet de comprendre comment on passe d’une pièce à l’autre avant de se déplacer. Dans un appartement ancien du centre de Dijon, un seul plan allant de l’entrée à la cour peut montrer une chambre traversante que les photos isolées laissent difficilement deviner.",
+        "exemple": "Pour juger un film, essayez de redessiner le plan après l’avoir vu. Si vous ignorez encore où donnent les fenêtres ou comment on rejoint la salle d’eau, demandez un passage plus explicite. Une visite sur place reste nécessaire.",
+        "page": "/videos-immobilier-dijon/",
+        "lien": "Voir les visites filmées"
+      },
+      {
+        "numero": 39,
+        "question": "Comment faire visiter en vidéo sans montrer mes affaires à Dijon ?",
+        "texte": "Préparez les angles avec les occupants et contrôlez les images et le son avant toute diffusion. Dans un appartement du centre de Dijon, le reflet d’un miroir peut montrer le courrier sur la console. Pensez aussi aux écrans, photos, clés et voix hors champ.",
+        "exemple": "Faites un premier passage sans enregistrer. Écartez les objets privés avec accord, gardez visibles les défauts du bien et vérifiez les autorisations pour chaque usage. Une séquence incertaine peut être remplacée par un plan de circulation.",
+        "page": "/conseils-vendeurs/film-immobilier-confidentialite-occupants/",
+        "lien": "Film immobilier · préserver la vie privée des occupants"
+      },
+      {
+        "numero": 82,
+        "question": "Comment faire connaître ma propriété en Bourgogne sans tout exposer ?",
+        "texte": "Définissez avant le tournage ce qui peut être montré publiquement et ce qui restera réservé aux échanges autorisés. Pour une demeure près de Dijon, le portail, la vue et la suite des bâtiments peuvent suffire à reconnaître le lieu. Examinez chaque plan avec cette contrainte.",
+        "exemple": "Prévoyez une présentation publique limitée aux volumes autorisés et un dossier distinct dont les accès seront contrôlés. Faites valider les droits sur les images et les mentions obligatoires. N’incluez pas de données financières dans une vidéo publique.",
+        "page": "/conseils-vendeurs/film-immobilier-confidentialite-occupants/",
+        "lien": "Film immobilier · préserver la vie privée des occupants"
+      }
+    ]
+  }
+]

@@ -121,12 +121,12 @@ test('l\'agence reçoit l\'alerte tout de suite, avec le rappel d\'agenda qui di
   const description = /DESCRIPTION:(.*)/.exec(ics)[1].replace(/\\n/g, '\n').replace(/\\([,;])/g, '$1');
   for (const t of ['QUI\nMme Lina Essai\n06 11 22 33 44\n' + emailLina, 'D\'OÙ\nEstimation en ligne sur shawez-immo.com', `Référence ${ref}.`, 'Prix en tête : 260 000 €.', 'LE BIEN\n', 'L\'ESTIMATION\n', 'ventes comparables',
     'À DIRE\nProposer la visite d\'estimation, offerte, sous 48 heures.', `LIENS\nDossier : ${site.base}/admin/?q=${ref}`, 'Estimation complète en PDF : dans le dossier']) assert.ok(description.includes(t), t);
-  // le créneau : 15 minutes, jamais le dimanche, entre 9 h et 19 h à Paris
+  // le créneau : 15 minutes, jamais le week-end, entre 9 h et 19 h à Paris
   const debut = /DTSTART:(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z/.exec(ics), fin = /DTEND:(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z/.exec(ics);
   const date = (x) => new Date(Date.UTC(+x[1], x[2] - 1, +x[3], +x[4], +x[5], +x[6]));
   assert.equal(date(fin) - date(debut), 15 * 60000);
   const parties = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', weekday: 'short', hour: '2-digit', hourCycle: 'h23' }).formatToParts(date(debut));
-  assert.notEqual(parties.find((x) => x.type === 'weekday').value, 'Sun');
+  assert.ok(!['Sat','Sun'].includes(parties.find((x) => x.type === 'weekday').value));
   const h = +parties.find((x) => x.type === 'hour').value;
   assert.ok(h >= 9 && h < 19, `heure du rappel : ${h} h`);
   assert.ok(date(debut) > Date.now() - 60000, 'un rappel à venir');

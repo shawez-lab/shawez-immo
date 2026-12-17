@@ -8,18 +8,18 @@ import { paris, deParis } from './suivi.js';
 const MINUTE = 60000;
 
 /* Quand rappeler : tout de suite en journée (dans le quart d'heure, promesse n° 2), sinon à 9 h le prochain jour
-   ouvré. Jamais le dimanche, jamais avant 9 h ni après 19 h. Rend { debut, fin } (Date). */
+   ouvré. Du lundi au vendredi, jamais avant 9 h ni après 19 h. Rend { debut, fin } (Date). */
 export function creneauRappel(maintenant = new Date()) {
   const p = paris(maintenant);
-  const minutes = p.h * 60 + p.min;
+  const minutes = p.h * 60 + p.min + maintenant.getUTCSeconds() / 60 + maintenant.getUTCMilliseconds() / 60000;
   let debut;
-  if (p.jour !== 0 && minutes >= 9 * 60 && minutes + 20 <= 19 * 60) {
+  if (p.jour >= 1 && p.jour <= 5 && minutes >= 9 * 60 && minutes + 20 <= 19 * 60) {
     // dans 5 minutes, arrondi aux 5 minutes suivantes : le temps d'ouvrir le dossier
     debut = new Date(Math.ceil((maintenant.getTime() + 5 * MINUTE) / (5 * MINUTE)) * 5 * MINUTE);
   } else {
     let j = minutes < 9 * 60 ? 0 : 1;
     debut = deParis(p.a, p.m, p.j + j, 9, 0);
-    while (paris(debut).jour === 0) debut = deParis(p.a, p.m, p.j + (++j), 9, 0);
+    while ([0,6].includes(paris(debut).jour)) debut = deParis(p.a, p.m, p.j + (++j), 9, 0);
   }
   return { debut, fin: new Date(debut.getTime() + 15 * MINUTE) };
 }

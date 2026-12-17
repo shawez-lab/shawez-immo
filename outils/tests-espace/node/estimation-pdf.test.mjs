@@ -385,7 +385,7 @@ test('typographie française : espaces insécables, apostrophes', () => {
 /* ---------- le rappel dans l'agenda ---------- */
 const paris = (iso) => new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', weekday: 'long', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 
-test('créneau du rappel : tout de suite en journée, sinon 9 h le prochain jour ouvré, jamais le dimanche', () => {
+test('créneau du rappel : tout de suite en journée, sinon 9 h le prochain jour ouvré, jamais le week-end', () => {
   const c = (iso) => { const r = creneauRappel(new Date(iso)); assert.equal(r.fin - r.debut, 15 * 60000); return paris(r.debut); };
   assert.equal(c('2026-12-07T10:02:10Z'), 'lundi 07/12 11:10');      // lundi 11 h 02 à Paris : dans 5 minutes, arrondi aux 5 minutes
   assert.equal(c('2026-12-07T10:05:00Z'), 'lundi 07/12 11:10');
@@ -395,7 +395,9 @@ test('créneau du rappel : tout de suite en journée, sinon 9 h le prochain jour
   assert.equal(c('2026-12-05T20:00:00Z'), 'lundi 07/12 09:00');      // samedi soir : lundi
   assert.equal(c('2026-12-06T10:00:00Z'), 'lundi 07/12 09:00');      // dimanche : lundi
   assert.equal(c('2026-12-06T05:00:00Z'), 'lundi 07/12 09:00');      // dimanche très tôt : lundi aussi
-  assert.equal(c('2026-12-05T10:00:00Z'), 'samedi 05/12 11:05');     // samedi en journée : tout de suite
+  assert.equal(c('2026-12-05T10:00:00Z'), 'lundi 07/12 09:00');      // samedi en journée
+  assert.equal(c('2026-12-04T17:40:01Z'), 'lundi 07/12 09:00');
+  assert.equal(c('2026-12-04T17:40:00Z'), 'vendredi 04/12 18:45');
   assert.equal(c('2026-07-06T20:30:00Z'), 'mardi 07/07 09:00');      // heure d'été : 22 h 30 à Paris
   assert.equal(c('2026-07-06T07:10:00Z'), 'lundi 06/07 09:15');      // heure d'été : 9 h 10 à Paris
 });

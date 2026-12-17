@@ -155,9 +155,15 @@ def balisage(s, chemin=''):
                     n['name'] = TITRES[chemin][0]
                 about = n.get('about', [])
                 about = about if isinstance(about, list) else [about]
-                if not any(a.get('@id') == SITE + '/#agent' for a in about if isinstance(a, dict)):
-                    about.append({'@id': SITE + '/#agent'})
-                n['about'] = about[0] if len(about) == 1 else about
+                ids = {x.get('@id') for x in graph}
+                personne = SITE + '/#shawez'
+                agent = SITE + '/#agent'
+                sujet = agent if agent in ids else personne
+                if sujet in ids and not any(a.get('@id') == sujet for a in about if isinstance(a, dict)):
+                    if sujet == agent or not n.get('mainEntity'):
+                        about.append({'@id': sujet})
+                if about:
+                    n['about'] = about[0] if len(about) == 1 and not isinstance(n.get('about'), list) else about
             if n.get('@type') == 'FAQPage':
                 for q in n.get('mainEntity', []):
                     if 'Mandat exclusif ou mandat simple' in q.get('name', ''):
