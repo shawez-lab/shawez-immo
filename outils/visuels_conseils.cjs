@@ -34,10 +34,12 @@ function article(slug,fiche){
     return texte(m[0][1]);
   }
   const titre=meta('title');
+  const sansVersion = v=>v.replace(/(\.jpg)\?v=[0-9a-f]{12}(?="|$)/g,'$1');
+  const cartes=sansVersion(html);
   const lien='https://shawez-immo.com/conseils-vendeurs/'+slug+'/';
   const prefixe='/assets/journal/partages/shawez-ali-'+slug+'-';
-  if(meta('url')!==lien||meta('image')!=='https://shawez-immo.com'+prefixe+'lien.jpg'||
-    !html.includes('href="'+prefixe+'post.jpg"')||!html.includes('href="'+prefixe+'story.jpg"')){
+  if(meta('url')!==lien||sansVersion(meta('image'))!=='https://shawez-immo.com'+prefixe+'lien.jpg'||
+    !cartes.includes('href="'+prefixe+'post.jpg"')||!cartes.includes('href="'+prefixe+'story.jpg"')){
     throw Error('Adresse inattendue '+slug);
   }
   const ancien='assets/journal/portraits/'+fiche.photo+'.webp';

@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[2]
 MANIFESTE = Path(__file__).with_name('tailles-web.json')
 BALISE = re.compile(r'<picture\b.*?</picture>|<img\b[^>]*>', re.S | re.I)
-SOURCE = re.compile(r'\ssrc="/([a-zA-Z0-9_./-]+\.(?:webp|jpe?g))"')
+SOURCE = re.compile(r'\ssrc="/([a-zA-Z0-9_./-]+\.(?:webp|jpe?g))(?:[?]v=[0-9a-f]{12})?"')
 LARGEUR = re.compile(r'\swidth="(\d+)"')
 FORMAT = re.compile(r' data-tailles="auto" srcset="[^"]*" sizes="[^"]*"')
 
