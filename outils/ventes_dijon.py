@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 import preuve_estimation
 import preuve_agent
+import reperes_dijon
 
 SITE = 'https://shawez-immo.com'
 MARCHE = '/marche-immobilier-dijon/'
@@ -60,9 +61,9 @@ def donnees(s):
 
 def appliquer(s: str, chemin: str, root: Path) -> str:
     if chemin == AGENT:
-        return preuve_agent.appliquer(s, root)
+        return reperes_dijon.agent(preuve_agent.appliquer(s, root), root)
     if chemin == ESTIMATION:
-        return preuve_estimation.appliquer(s, root)
+        return reperes_dijon.estimation(preuve_estimation.appliquer(s, root))
     if chemin == MARCHE:
         return donnees(s)
     for repere, ajout in RENVOIS.get(chemin, ()):
