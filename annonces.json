@@ -3140,26 +3140,29 @@
    "ges_kg_co2_m2_an": 22,
    "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "802",
-   "last_seen": "2026-12-15",
+   "last_seen": "2026-12-17",
+   "lien_complet": false,
    "mentions_agence": [
     "Exclusivité"
    ],
    "photos": {
     "fichiers": [
-     "1.jpg",
-     "2.jpg",
-     "3.jpg",
-     "4.jpg",
-     "5.jpg",
-     "6.jpg"
+     "7.jpg",
+     "8.jpg",
+     "9.jpg",
+     "10.jpg",
+     "11.jpg",
+     "12.jpg",
+     "13.jpg"
     ],
     "sources": {
-     "1/6036a39659ce48de97241300bc6168de/photo_3424dc7c525ff71e723527ff956a001f.jpg": "4.jpg",
-     "1/6036a39659ce48de97241300bc6168de/photo_4240650c7b14dcbcd22a2a13f359cd04.jpg": "6.jpg",
-     "1/6036a39659ce48de97241300bc6168de/photo_6f7ede2533f74f7cfcedbdab46dd28a4.jpg": "1.jpg",
-     "1/6036a39659ce48de97241300bc6168de/photo_78cd8636d69436801d04893df8b0dfeb.jpg": "2.jpg",
-     "1/6036a39659ce48de97241300bc6168de/photo_ae6dc7c8a0f0704736444579abc4a10f.jpg": "5.jpg",
-     "1/6036a39659ce48de97241300bc6168de/photo_ccf8ae4e65a78b557f3f6e185ea4c0c6.jpg": "3.jpg"
+     "1/6036a39659ce48de97241300bc6168de/photo_054742f346c066eb9eafb39e6fab2370.jpg": "10.jpg",
+     "1/6036a39659ce48de97241300bc6168de/photo_071ed8015032398cd0c3d9a90dfff8cc.jpg": "11.jpg",
+     "1/6036a39659ce48de97241300bc6168de/photo_23961ebb04819776e38656c896ea4116.jpg": "7.jpg",
+     "1/6036a39659ce48de97241300bc6168de/photo_3afa9c7c8c0136831d3dd2af718196b7.jpg": "12.jpg",
+     "1/6036a39659ce48de97241300bc6168de/photo_3dbc0debe8d885734a76140f9ca6c273.jpg": "9.jpg",
+     "1/6036a39659ce48de97241300bc6168de/photo_9d3306e4c116ca0110e818949c5f6d07.jpg": "8.jpg",
+     "1/6036a39659ce48de97241300bc6168de/photo_c11eb903e01bd04c2c2d049c2d0b4164.jpg": "13.jpg"
     }
    },
    "pieces": 1,
@@ -4265,7 +4268,7 @@
    "visite_virtuelle": null
   }
  },
- "maj": "2026-12-15",
+ "maj": "2026-12-17",
  "posts": [
   {
    "action": "publier",
