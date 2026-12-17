@@ -6,7 +6,7 @@ Logo sur fond clair    https://shawez-immo.com/assets/maison/shawez-encre.svg
 Logo sur fond sombre   https://shawez-immo.com/assets/maison/shawez-ivoire.svg
 Icône seule            https://shawez-immo.com/assets/maison/icone.svg
 Grand format carré     https://shawez-immo.com/assets/icon-512.png
-Aperçu de partage      https://shawez-immo.com/assets/maison/shawez-bourgogne.jpg
+Aperçu de partage      https://shawez-immo.com/assets/maison/shawez-bourgogne-sourire.jpg
 
 Le bordeaux #641E32, la nuit #30151E, le papier #FAF7F1 et l’encre #251E1A sont les couleurs du site.
 Newsreader pour les titres et Manrope pour le texte. Préserver les proportions des fichiers d’origine.

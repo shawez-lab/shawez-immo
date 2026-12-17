@@ -12,7 +12,9 @@ test('accueil : le premier écran rend une image prioritaire et aucun lecteur vi
   assert.doesNotMatch(hero, /<(?:video|source|iframe)\b/i);
   const image = hero.match(/<img\b[^>]*>/i)?.[0];
   assert.ok(image, 'Le premier écran ne contient pas d’image');
-  assert.match(image, /\bsrc="\/assets\/maison\/shawez-ali-1250\.webp"/);
+  assert.match(image, /\bsrc="\/assets\/maison\/shawez-dijon-1000\.webp"/);
+  assert.match(image, /srcset="[^"]*shawez-dijon-1000-768-[0-9a-f]{8}\.webp 768w/);
+  assert.doesNotMatch(image, /shawez-ali-(?:720|1250)\.webp/);
   assert.match(image, /\bwidth="[1-9]\d*"/);
   assert.match(image, /\bheight="[1-9]\d*"/);
   assert.match(image, /\balt="[^"]+"/);

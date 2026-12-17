@@ -259,7 +259,7 @@ html body #hero .ma-histoire h2{color:inherit;font:350 clamp(2.6rem,4.5vw,5.25re
  .ma-une{padding-bottom:99px}
 }
 @media(max-width:340px){
- .ma-cadre{height:211px}
+ .ma-cadre{height:clamp(211px,calc(100svh - 365px),min(100vw,330px))}
  .ma-sceau{--sceau:62px}
  #hero .ma-estime{min-height:48px}
 }

@@ -116,7 +116,7 @@ def construire():
     tpl = open(TPL, encoding='utf-8').read()
     h = re.sub(r'<!-- edition-meta -->.*?<!-- /edition-meta -->\s*','',tpl,flags=re.S)
     h = re.sub(r'(<meta (?:name|property)="(?:og:image|twitter:image)" content=")[^"]*(")',
-               lambda m: m[1]+BASE+'/assets/maison/shawez-bourgogne.jpg'+m[2],h)
+               lambda m: m[1]+BASE+'/assets/maison/shawez-bourgogne-sourire.jpg'+m[2],h)
     url = BASE + '/plan-du-site/'
     # Le guide de départ n'est pas une traduction de cette page.
     h = re.sub(r'(<link rel="alternate" hreflang="(?:fr-FR|x-default)" href=")[^"]*(")',

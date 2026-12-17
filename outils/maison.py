@@ -82,7 +82,7 @@ def appliquer(s, chemin):
     if not re.search(r'/assets/journal/(?:editions|partages)/', s.split('</head>', 1)[0]):
         s = re.sub(r'<!-- edition-meta -->.*?<!-- /edition-meta -->\s*','',s,flags=re.S)
     s = s.replace('viewBox="0 0 620 720" role="img"', 'viewBox="0 0 620 720" role="group"')
-    s = s.replace('/assets/og.jpg', _BASE+'shawez-bourgogne.jpg')
+    s = s.replace('/assets/og.jpg', _BASE+'shawez-bourgogne-sourire.jpg')
     s = s.replace('/assets/shawez-ali-portrait-veste-verte.webp',_BASE+'shawez-dijon-1000.webp')
     s = s.replace('/assets/logo-full-ink.webp',_BASE+'shawez-encre.svg')
     s = s.replace('property="og:site_name" content="Shawez Ali — Immobilier, Dijon"', 'property="og:site_name" content="Shawez Ali — Agent immobilier à Dijon et en Bourgogne"')
