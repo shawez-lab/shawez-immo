@@ -189,3 +189,9 @@ Chaque passage de `outils/sync_annonces.py` ajoute ici les changements constaté
 ## 2026-12-17
 
 - Nouvelle annonce SLIMANI-SHAWEZ-20261209 : Appartement à Dijon, 329 900 €.
+
+## 2026-12-17
+
+- Nouvelle annonce 545 : Studio à Dijon, 79 500 €.
+- Nouvelle annonce 544 : Studio à Dijon, 79 500 €.
+- Annonce 543 : visible dans la liste de l'agence mais sa fiche ne s'ouvre pas ; non reprise.

@@ -4011,6 +4011,107 @@
    "type": "Terrain",
    "visite_virtuelle": null
   },
+  "544": {
+   "caracteristiques": {
+    "copropriete": "OUI",
+    "copropriete_lot": "23, 27",
+    "copropriete_nb_lot": "7",
+    "cp": "21000",
+    "format_chauffage": "Individuel",
+    "mode_chauffage": "Electrique",
+    "nbpiecees": "1",
+    "nbse": "1",
+    "prix_vente": "79 500 €",
+    "type_chauffage": "Radiateur"
+   },
+   "chemin": "/vente/1-dijon/studio/804-bien",
+   "commune": "Dijon",
+   "compo_agence": "1 pièces - 22,15 m²",
+   "cp": "21000",
+   "description_expurgee": "[adresse retirée] à Dijon, le bureau a trouvé sa place sous les pavés de verre. La cuisine en L est en retrait, ce qui laisse près de 16 m² pour la pièce de vie. Ce studio de 22,15 m² Carrez se situe au rez-de-chaussée, côté rue. Il est vendu libre avec une cave. Il dispose d’un placard à portes coulissantes et d’une salle d’eau avec douche vitrée et WC suspendus. Chauffage électrique individuel et double vitrage. Le diagnostic électrique signale des anomalies. Pour visiter, appelez-moi au 07 67 57 92 28. Shawez Ali, Gravelin Immo Copropriété de 7 lots déclarés avant division. Charges estimées à 207 € par an sur la base d’un partage égal entre les deux studios, répartition définitive à confirmer. Projet d’isolation voté, coût à préciser. Aucune procédure connue à ce jour. DPE C (211 kWh/m²/an). GES B (8 kg CO2/m²/an). Dépenses annuelles d’énergie estimées entre 510 et 740 € pour un usage standard, aux prix moyens de 2021, 2022 et 2023, abonnements compris. Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques www.georisques.gouv.fr.",
+   "dpe": "C",
+   "dpe_kwh_m2_an": 211,
+   "energie": "entre 510 € et 740 €",
+   "first_seen": "2026-12-17",
+   "ges": "B",
+   "ges_kg_co2_m2_an": null,
+   "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
+   "id": "804",
+   "last_seen": "2026-12-17",
+   "mentions_agence": [],
+   "photos": {
+    "fichiers": [
+     "1.jpg",
+     "2.jpg",
+     "3.jpg",
+     "4.jpg"
+    ],
+    "sources": {
+     "1/3c1ce83a6157bff85a39939bdbb56226/photo_85e8e64a8579e66ee9154e3c3005ddd9.jpg": "3.jpg",
+     "1/3c1ce83a6157bff85a39939bdbb56226/photo_9a6d0e33a7285262258b0e3c3465712f.jpg": "1.jpg",
+     "1/3c1ce83a6157bff85a39939bdbb56226/photo_d298ded4d7beb98b8de6f7331f1d2298.jpg": "2.jpg",
+     "1/3c1ce83a6157bff85a39939bdbb56226/photo_de2db8f7b86dc7c8e0ec07824596eefa.jpg": "4.jpg"
+    }
+   },
+   "pieces": 1,
+   "prix": 79500.0,
+   "ref": "544",
+   "status": "en vente",
+   "status_changed": "2026-12-17",
+   "surface": 22.15,
+   "type": "Studio",
+   "visite_virtuelle": null
+  },
+  "545": {
+   "caracteristiques": {
+    "copropriete": "OUI",
+    "copropriete_lot": "24, 28, 25, 26",
+    "copropriete_nb_lot": "7",
+    "cp": "21000",
+    "format_chauffage": "Individuel",
+    "mode_chauffage": "Electrique",
+    "nb_garage": "1",
+    "nbpiecees": "1",
+    "nbse": "1",
+    "prix_vente": "79 500 €",
+    "type_chauffage": "Radiateur"
+   },
+   "chemin": "/vente/1-dijon/studio/805-bien",
+   "commune": "Dijon",
+   "compo_agence": "1 pièces - 28 m²",
+   "cp": "21000",
+   "description_expurgee": "À l’angle de la [adresse retirée] et de la [adresse retirée] à Dijon, ce studio de 28 m² habitables donne côté cour. Il est au rez-de-chaussée et se vend loué meublé, avec un loyer de 500 € par mois hors charges. En entrant, on longe le plan de travail de la cuisine ouverte jusqu’au salon. Les WC sont séparés de la salle d’eau. Une cave, un bûcher et un petit box sont compris dans la vente. Sur douze mois loués et payés, cela représente 6 000 € de loyers, soit 7,55 % brut sur le prix de 79 500 €, avant frais d’acquisition, travaux, charges et fiscalité. Pour visiter, appelez-moi au 07 67 57 92 28. Shawez Ali, Gravelin Immo Copropriété de 7 lots déclarés avant division. Charges estimées à 207 € par an sur la base d’un partage égal entre les deux studios, répartition définitive à confirmer. Projet d’isolation voté, coût à préciser. Aucune procédure connue à ce jour. DPE D (248 kWh/m²/an). GES B (9 kg CO2/m²/an). Dépenses annuelles d’énergie estimées entre 550 et 800 € pour un usage standard, aux prix du 1er janvier 2021, abonnements compris. Des effets personnels ont été retirés numériquement des photos. Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques www.georisques.gouv.fr.",
+   "dpe": "D",
+   "dpe_kwh_m2_an": 248,
+   "energie": "entre 550 € et 800 €",
+   "first_seen": "2026-12-17",
+   "ges": "B",
+   "ges_kg_co2_m2_an": null,
+   "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
+   "id": "805",
+   "last_seen": "2026-12-17",
+   "mentions_agence": [],
+   "photos": {
+    "fichiers": [
+     "1.jpg",
+     "2.jpg",
+     "3.jpg"
+    ],
+    "sources": {
+     "1/116ccfcc7fa3d0abba2f1aa061962c2d/photo_396115750f001674bfa1ff500b001777.jpg": "3.jpg",
+     "1/116ccfcc7fa3d0abba2f1aa061962c2d/photo_675c85e65a8d1a8fd4a7c1a4240ccf67.jpg": "2.jpg",
+     "1/116ccfcc7fa3d0abba2f1aa061962c2d/photo_a4640ffef599b110f0cf5ee7760b2619.jpg": "1.jpg"
+    }
+   },
+   "pieces": 1,
+   "prix": 79500.0,
+   "ref": "545",
+   "status": "en vente",
+   "status_changed": "2026-12-17",
+   "surface": 28.0,
+   "type": "Studio",
+   "visite_virtuelle": null
+  },
   "Combottes": {
    "caracteristiques": {
     "balcon": "NON",
