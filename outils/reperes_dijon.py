@@ -87,6 +87,11 @@ SCRIPT = r"""<script id="repere-appartements">
   panel.addEventListener('change', direct);
   direct();
   panel.hidden = false;
+  function ouvrirComparaison() {
+    if (window.location.hash === '#prix-dijon-direct') panel.open = true;
+  }
+  ouvrirComparaison();
+  window.addEventListener('hashchange', ouvrirComparaison);
   const form = el('est-form'), zone = el('rd-formulaire');
   if (!form || !zone) return;
   function actualiser() {

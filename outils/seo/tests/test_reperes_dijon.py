@@ -48,3 +48,12 @@ class ReperesDijon(unittest.TestCase):
             self.assertTrue(n>=30 and 0<q1<=med<=q3)
         code = page.split('<script id="repere-appartements">')[1].split('</script>')[0]
         self.assertNotRegex(code,r'fetch\(|XMLHttpRequest|sendBeacon|localStorage|innerHTML|form.submit')
+
+    def test_liens_du_simulateur(self):
+        for source in ('estimer/index.html','outils/espace/estimer-personnel.html'):
+            html = (ROOT/source).read_text()
+            for path,ident in ((ventes_dijon.ESTIMATION,'prix-dijon-direct'), (ventes_dijon.AGENT,'vente-centre-dijon')):
+                self.assertEqual(html.count('href="'+path+'#'+ident+'"'),1)
+                self.assertEqual(self.page(path).count('id="'+ident+'"'),1)
+            self.assertIn('href="#ee-form"',html)
+            self.assertIn('?origine=%2Festimer%2F#formulaire',html)
