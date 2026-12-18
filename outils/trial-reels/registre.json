@@ -17224,7 +17224,15 @@
    },
    "vues_total": 5,
    "verdict": "perdant",
-   "style": "chiffre_choc"
+   "style": "chiffre_choc",
+   "diffusions": {
+    "threads": {
+     "uuid": "7591541998365065416",
+     "url": "",
+     "date": "2026-12-18",
+     "heure": "12:20"
+    }
+   }
   },
   {
    "id": "TR-1312-montchapet-course-originale",
@@ -17253,7 +17261,15 @@
    },
    "vues_total": 947,
    "verdict": "gagnant",
-   "style": "chiffre_choc"
+   "style": "chiffre_choc",
+   "diffusions": {
+    "pinterest": {
+     "uuid": "8753557196831214360",
+     "url": "",
+     "date": "2026-12-18",
+     "heure": "18:20"
+    }
+   }
   },
   {
    "id": "TR-1312-t4-deux-balcons-originale",
@@ -17985,6 +18001,12 @@
      "heure": "18:30",
      "via": "chrome",
      "musique": "Journeyman (bibliothèque audio YouTube)"
+    },
+    "bluesky": {
+     "uuid": "2281245533397077394",
+     "url": "",
+     "date": "2026-12-18",
+     "heure": "17:40"
     }
    },
    "reseaux": {
