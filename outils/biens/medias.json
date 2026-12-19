@@ -590,6 +590,27 @@
     "source": "Montchapet, visite Instagram DgxYGW3NAJ8 du 10 décembre. Extrait du master V7 conservé par Shawez, entrée et visite du 10,24 au 53,84 s."
    }
   },
+  "543": {
+   "video": {
+    "duree": 54.7,
+    "extrait": {
+     "debut": 0.0,
+     "duree": 54.7,
+     "recadrer_haut": 0
+    },
+    "fichier": "video.mp4",
+    "hauteur": 1280,
+    "largeur": 720,
+    "octets": 17202299,
+    "poster": "video-poster.webp",
+    "poster_jpg": "video-poster.jpg",
+    "source": "Reel Instagram Dg-9N_2N7Wy du 15/12 (version premium, Notre-Dame), en entier.",
+    "webm": "video.webm"
+   },
+   "instagram": [
+    "Dg-9N_2N7Wy"
+   ]
+  },
   "5430963": {
    "drive": {
     "dossier": "1bl9iM_rCOQ-xIOAU1izWpjAHFwFXMB8B",
@@ -669,10 +690,5 @@
     "seules": true
    }
   }
- },
- "543": {
-  "instagram": [
-   "Dg-9N_2N7Wy"
-  ]
  }
 }
