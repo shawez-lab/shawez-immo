@@ -10780,6 +10780,12 @@
      "url": "https://www.threads.com/@shawez_immo/post/Dgr4g7SS-fq",
      "date": "2026-12-08",
      "heure": "12:20"
+    },
+    "linkedin": {
+     "uuid": "6739561834713139918",
+     "url": "",
+     "date": "2026-12-19",
+     "heure": "13:10"
     }
    }
   },
@@ -14404,6 +14410,12 @@
      "url": "",
      "date": "2026-12-15",
      "heure": "18:20"
+    },
+    "bluesky": {
+     "uuid": "6414617805225282849",
+     "url": "",
+     "date": "2026-12-19",
+     "heure": "17:40"
     }
    },
    "reseaux": {
@@ -14476,6 +14488,12 @@
      "heure": "19:45",
      "via": "chrome",
      "musique": "Les-ly (bibliothèque audio YouTube)"
+    },
+    "threads": {
+     "uuid": "-7586349216123109198",
+     "url": "",
+     "date": "2026-12-19",
+     "heure": "12:20"
     }
    },
    "reseaux": {
@@ -14649,6 +14667,12 @@
      "url": "https://bsky.app/profile/shawez.bsky.social/post/3n4xgq3qqyv25",
      "date": "2026-12-18",
      "heure": "17:40"
+    },
+    "pinterest": {
+     "uuid": "6784678813199581829",
+     "url": "",
+     "date": "2026-12-19",
+     "heure": "18:20"
     }
    },
    "reseaux": {
