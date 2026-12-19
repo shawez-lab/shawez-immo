@@ -18,7 +18,7 @@ GROUPES = [
     ('Visites et conseils en vidéo', lambda u: u.startswith('/videos/')),
     ('Estimation et prix par quartier de Dijon', lambda u: u.startswith('/estimation-immobiliere-dijon/') and u != '/estimation-immobiliere-dijon/'),
     ('Agent immobilier à Dijon', lambda u: u in ('/', '/agent-immobilier-dijon/', '/shawez-ali-agent-immobilier-dijon/', '/avis/', '/videos-immobilier-dijon/', '/podcast/', '/secteurs-dijon-nuits-saint-georges-beaune/', '/agent-immobilier-beaune/', '/immobilier-nuits-saint-georges/', '/immobilier-fontaine-les-dijon/')),
-    ('Vendre et estimer', lambda u: u in ('/estimer/', '/estimation-immobiliere-dijon/', '/vendre-bien-immobilier-dijon/', '/honoraires/', '/simulateur-pret-immobilier-dijon/', '/chateau-a-vendre-bourgogne/')),
+    ('Vendre et estimer', lambda u: u in ('/estimer/', '/vendre-en-60-jours/', '/second-avis/', '/estimation-immobiliere-dijon/', '/vendre-bien-immobilier-dijon/', '/honoraires/', '/simulateur-pret-immobilier-dijon/', '/chateau-a-vendre-bourgogne/')),
     ('Commerces et immobilier professionnel', lambda u: u in ('/vendre-commerce-dijon/', '/fonds-de-commerce-a-vendre-dijon/', '/immobilier-professionnel-dijon/')),
     ('Prix immobilier par commune', lambda u: u.startswith('/prix-immobilier-') or u == '/marche-immobilier-dijon/'),
     ('Location (sans gestion)', lambda u: u.startswith('/location-') or u in ('/estimation-loyer-dijon/', '/louer-appartement-dijon/')),

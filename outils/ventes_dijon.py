@@ -60,6 +60,8 @@ def donnees(s):
 
 
 def appliquer(s: str, chemin: str, root: Path) -> str:
+    if chemin == '/contact/':
+        return reperes_dijon.contact(s)
     if chemin == AGENT:
         return reperes_dijon.agent(preuve_agent.appliquer(s, root), root)
     if chemin == ESTIMATION:

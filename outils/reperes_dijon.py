@@ -3,6 +3,8 @@ import json
 import re
 from html import escape
 from preuve_estimation import VENTES
+from seo.piliers_spec import ACCUEIL_DIJON, JOINDRE_DIJON
+from seo.search_reponses import MAP
 
 SERVICE = "https://shawez-immo.com/agent-immobilier-dijon/"
 AGENT = """<div id="choix-dijon">
@@ -140,6 +142,7 @@ def description(s, texte):
 
 
 def estimation(s):
+    s = reperes_visite(s)
     if len(VENTES) != 12 or sum(x[2] for x in VENTES) != 927:
         raise ValueError("Vérifier la période et les tranches de ventes de Dijon.")
     s = description(s, 'Comparez les prix de 927 appartements vendus à Dijon par surface et nombre de pièces, sans coordonnées. Demandez un avis de valeur écrit et offert.')
@@ -150,6 +153,7 @@ def estimation(s):
 
 
 def agent(s, root):
+    s = accueil_agent(s)
     s = description(s, 'Shawez Ali, agent immobilier à Dijon chez GRAVELIN IMMO. Deux ventes du centre comparées, avis clients, honoraires et estimation offerte.')
     s = s.replace('<p class="label">Agent immobilier à Dijon</p>', '<p class="label">30 rue Bannelier · GRAVELIN IMMO</p>', 1)
     s = s.replace('Agent immobilier à Dijon&nbsp;: <em>un seul interlocuteur, toute une équipe.</em></h1>', 'Agent immobilier <em>à Dijon</em></h1>', 1)
@@ -163,3 +167,41 @@ def agent(s, root):
     mois_fr = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split()
     s = re.sub(r'<span>Mis à jour le [^<]+</span>', f'<span>Mis à jour le {numero} {mois_fr[mois-1]} {annee}</span>', s, count=1)
     return s
+
+LIEN_FICHE = f'<a href="{escape(MAP, quote=True)}" style="color:inherit;text-decoration:underline;text-underline-offset:.2em">Voir la fiche de Shawez Ali sur Google Maps</a>'
+LIEN_VISITE = '<a href="/contact/#rdv" style="color:inherit;text-decoration:underline;text-underline-offset:.2em">Demander une estimation à domicile</a>'
+ANCIENNE_REPONSE = "Au 07 67 57 92 28, par WhatsApp, par e-mail à shawez@gravelin-immo.com, ou à l'agence, 30 rue Bannelier, du lundi au vendredi de 9 h à 19 h."
+ANCIEN_ACCUEIL = "<p>Derrière moi, il y a une vraie agence immobilière à Dijon : GRAVELIN IMMO, 30 rue Bannelier, à deux pas des Halles. Vous pouvez prendre rendez-vous avec moi ou appeler l'agence au 03 45 34 35 31. Mon numéro direct reste le 07 67 57 92 28. Les visites des biens se font du lundi au samedi.</p>"
+
+
+def accueil_agent(s):
+    # La FAQ visible et sa réponse JSON-LD partagent le texte du générateur.
+    s = s.replace(ANCIENNE_REPONSE, JOINDRE_DIJON)
+    for version in (ANCIEN_ACCUEIL, ANCIEN_ACCUEIL.replace(
+            'Les visites des biens se font du lundi au samedi.', 'Les visites se font sur rendez-vous.')):
+        s = s.replace(version, ACCUEIL_DIJON)
+    if ACCUEIL_DIJON not in s or s.count(JOINDRE_DIJON) != 2:
+        raise ValueError("Contrôler les horaires de la FAQ et du bureau de Dijon")
+    bloc = ('<p>' + LIEN_FICHE + '</p><p>Pour estimer votre maison ou votre appartement, '
+            'je me déplace chez vous. Comptez 45 minutes. Après votre demande, je vous appelle '
+            'pour confirmer le créneau.</p><p>' + LIEN_VISITE + '</p>')
+    return insertion(s, 'visite-dijon', bloc, '<p>Agent ou agence, quelle différence pour vous ?')
+
+
+def reperes_visite(s):
+    bloc = ('<section aria-labelledby="rdv-dijon-titre" style="margin:1.5rem 0;padding:1.25rem 0;border-block:1px solid #97735565">'
+            '<h2 id="rdv-dijon-titre" style="font-size:1.52rem;line-height:1.2;margin:0 0 .65rem">Une estimation chez vous à Dijon</h2>'
+            '<p>En appartement, je regarde notamment la lumière du séjour, l’étage et les travaux votés. '
+            'En maison, je distingue la surface habitable, les dépendances et le terrain. '
+            'Je vous explique ensuite quelles ventes du quartier j’ai retenues pour votre avis de valeur.</p>'
+            '<p style="margin:.8rem 0">La visite est offerte et dure environ 45 minutes. '
+            'Choisissez un créneau en semaine. Je vous appelle pour le confirmer.</p>'
+            '<p style="margin:.8rem 0">' + LIEN_VISITE + '</p><p>' + LIEN_FICHE + '</p></section>')
+    return insertion(s, 'estimation-domicile-dijon', bloc, '<!-- exemple-montchapet -->')
+
+
+def contact(s):
+    s = s.replace('data-titre="Votre estimation chez vous, <em>en 2 clics.</em>"',
+                  'data-titre="Demander une estimation <em>à domicile</em>"')
+    bloc = '<li><span>Google Maps</span><span>' + LIEN_FICHE + '</span></li>'
+    return insertion(s, 'fiche-personnelle-dijon', bloc, '<li><span>Biens à vendre</span>')

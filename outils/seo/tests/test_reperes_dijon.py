@@ -57,3 +57,28 @@ class ReperesDijon(unittest.TestCase):
                 self.assertEqual(self.page(path).count('id="'+ident+'"'),1)
             self.assertIn('href="#ee-form"',html)
             self.assertIn('?origine=%2Festimer%2F#formulaire',html)
+
+    def test_fiche_et_rendez_vous_a_domicile(self):
+        from html import unescape
+        from seo.search_reponses import MAP
+        for path in (ventes_dijon.AGENT, ventes_dijon.ESTIMATION, '/contact/'):
+            page = self.page(path)
+            self.assertEqual(ventes_dijon.appliquer(page,path,ROOT),page)
+            self.assertEqual(unescape(page).count('href="'+MAP+'"'),1)
+            if path != '/contact/':
+                self.assertIn('href="/contact/#rdv"',page)
+                self.assertIn('45 minutes',page)
+            else:
+                self.assertEqual(page.count('id="rdv" data-rdv'),1)
+                self.assertIn('Demander une estimation <em>à domicile</em>', page)
+
+    def test_faq_bureau_distincte_des_horaires_telephoniques(self):
+        from seo.piliers_spec import JOINDRE_DIJON
+        page = self.page(ventes_dijon.AGENT)
+        graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',page,re.S)[1])['@graph']
+        faq = next(n for n in graph if n['@type']=='FAQPage')
+        rep = [q['acceptedAnswer']['text'] for q in faq['mainEntity'] if q['name']=='Comment vous joindre ?']
+        self.assertEqual(rep,[JOINDRE_DIJON])
+        self.assertIn('<p>'+JOINDRE_DIJON+'</p>',page)
+        self.assertIn('lundis, mardis, jeudis et vendredis de 9 h 30 à 18 h',JOINDRE_DIJON)
+        self.assertNotIn('du lundi au samedi',page)

@@ -14,6 +14,9 @@ DATE, DATE_FR = "2026-10-22", "22 octobre 2026"
 L = lambda href, txt: '<a class="link" href="%s">%s</a>' % (href, txt)
 SP = lambda href, txt: '<a class="link" href="%s" target="_blank" rel="noopener">%s</a>' % (href, txt)
 
+ACCUEIL_DIJON = '<p>Je vous reçois sur rendez-vous chez GRAVELIN IMMO, au 30 rue Bannelier à Dijon, à deux pas des Halles. Pour convenir d’un rendez-vous en semaine, appelez-moi au <a class="link" href="tel:+33767579228">07 67 57 92 28</a>. Vous pouvez aussi joindre l’agence au <a class="link" href="tel:+33345343531">03 45 34 35 31</a>.</p>'
+JOINDRE_DIJON = 'Vous pouvez m’appeler au 07 67 57 92 28 du lundi au vendredi de 9 h à 19 h, m’écrire sur WhatsApp ou à shawez@gravelin-immo.com. Pour me rencontrer au 30 rue Bannelier à Dijon, prenez rendez-vous. L’agence est ouverte les lundis, mardis, jeudis et vendredis de 9 h 30 à 18 h.'
+
 P = []
 
 # ---------------------------------------------------------------------------------------------- 1. AGENT IMMOBILIER À DIJON
@@ -47,7 +50,7 @@ P.append(dict(
      "<li><strong>Mise en location, sans gestion</strong> : je trouve le locataire, je prépare le bail et je fais l'état des lieux d'entrée, puis vous gardez la main. " + L("/location-immobiliere-dijon/", "Mettre en location à Dijon") + ".</li>"
      "</ul>"),
     ("agence-immobiliere-dijon", "Une agence immobilière au centre de Dijon",
-     "<p>Derrière moi, il y a une vraie agence immobilière à Dijon : GRAVELIN IMMO, 30 rue Bannelier, à deux pas des Halles. Vous pouvez prendre rendez-vous avec moi ou appeler l'agence au 03 45 34 35 31. Mon numéro direct reste le 07 67 57 92 28. Les visites des biens se font du lundi au samedi.</p>"
+     ACCUEIL_DIJON +
      "<p>Agent ou agence, quelle différence pour vous ? Les honoraires sont ceux du " + L("/honoraires/", "barème de l'agence") + ", dus seulement si la vente se fait. La différence, c'est que vous parlez toujours à la même personne, qui connaît votre dossier par cœur.</p>"),
     ("ou-j-interviens", "Où j'interviens",
      "<p><strong>Dijon et ses quartiers</strong> : centre historique, Montchapet, République, Grésilles, Drapeau-Maladière, Montmuzard… Les prix réels, quartier par quartier, sont sur la page " + L("/prix-immobilier-dijon/", "prix immobilier à Dijon") + ".</p>"
@@ -72,7 +75,7 @@ P.append(dict(
     ("Êtes-vous une agence immobilière ?", "Je suis agent immobilier, rattaché à l'agence immobilière GRAVELIN IMMO, 30 rue Bannelier à Dijon, qui détient la carte professionnelle. Vous avez donc une agence derrière vous, et une seule personne en face de vous."),
     ("Faites-vous la gestion locative ?", "Non. Je fais la mise en location : loyer conseillé, annonce, visites, vérification du dossier, bail et état des lieux d'entrée. Ensuite, vous gérez vous-même votre location."),
     ("Dans quelles communes intervenez-vous ?", "Je suis basé à Dijon et je me déplace dans toute la Bourgogne, en Côte-d’Or, en Saône-et-Loire, dans l’Yonne et dans la Nièvre."),
-    ("Comment vous joindre ?", "Au 07 67 57 92 28, par WhatsApp, par e-mail à shawez@gravelin-immo.com, ou à l'agence, 30 rue Bannelier, du lundi au vendredi de 9 h à 19 h."),
+    ("Comment vous joindre ?", JOINDRE_DIJON),
   ],
   side_title="Mes pages principales",
   links=[("Estimation immobilière à Dijon", "/estimation-immobiliere-dijon/"), ("Vendre un bien à Dijon", "/vendre-bien-immobilier-dijon/"),

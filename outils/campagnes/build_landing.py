@@ -19,9 +19,18 @@ Ajouter une page : un bloc de plus dans PAGES, puis l'origine dans functions/_li
 import html
 import json
 import os
+import sys
 
 RACINE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SITE = 'https://shawez-immo.com'
+if __package__:
+    from ..seo import entites
+    from ..seo.search_reponses import MAP
+else:
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from seo import entites
+    from seo.search_reponses import MAP
+
+SITE = entites.SITE
 TEL = '+33767579228'
 TEL_LISIBLE = '07 67 57 92 28'
 WA = 'https://wa.me/33767579228'
@@ -35,7 +44,7 @@ PAGES = [
     {
         'slug': 'vendre-en-60-jours',
         'titre': 'Vendre à Dijon avec un plan de vente sur 60 jours',
-        'description': "Un plan de vente écrit, étape par étape, avant même la mise en ligne : prix juste, photos, film, acheteurs du fichier. Pour les propriétaires qui vendent dans les 6 mois.",
+        'description': 'À Dijon, je vous propose un plan écrit sur 60 jours. Du choix du prix aux visites, vous savez ce que je fais et quand on fait le point.',
         'surtitre': 'Propriétaires à Dijon et en Côte-d\'Or',
         'h1': 'Votre bien en vente,<br><em>avec un plan écrit</em> dès le premier jour.',
         'intro': "Une vente qui traîne, c'est rarement le bien : c'est un prix posé au hasard, une annonce qui ne donne pas envie, des acheteurs qu'on attend au lieu d'aller les chercher. Avant de signer quoi que ce soit, vous savez ce qui sera fait, et quand.",
@@ -66,8 +75,8 @@ PAGES = [
     },
     {
         'slug': 'second-avis',
-        'titre': 'Votre bien ne se vend pas ? Demandez un second avis, à Dijon',
-        'description': "Des visites mais pas d'offre, ou plus de visites du tout ? Un regard extérieur pour trouver ce qui bloque vraiment : prix, annonce, photos, présentation. Offert et sans engagement.",
+        'titre': 'Bien en vente à Dijon sans offre ? Un second avis',
+        'description': 'Votre bien à Dijon reçoit peu de visites ou aucune offre ? Je reprends avec vous le prix, les photos et l’annonce pour repérer ce qui bloque.',
         'surtitre': 'Votre bien est déjà en vente',
         'h1': 'Il ne se vend pas ?<br><em>Avant de baisser le prix</em>, trouvez ce qui bloque.',
         'intro': "Baisser trop vite coûte de l'argent. Ne rien changer coûte du temps. Souvent, le problème n'est pas là où on le cherche : un regard extérieur voit ce que vous ne voyez plus.",
@@ -162,11 +171,18 @@ def page(p):
         btn = ''.join(f'<button type="button" data-k="{q["cle"]}" data-v="{v}" aria-pressed="false">{E(l)}</button>' for v, l in q['choix'])
         qs += f'<div class="q"{" hidden" if i else ""}><p class="ql"><span>{i + 1}/{len(p["questions"])}</span> {E(q["q"])}</p><div class="qc" role="group" aria-label="{E(q["q"])}">{btn}</div></div>'
     faq = ''.join(f'<details><summary>{E(q)}</summary><p>{E(r)}</p></details>' for q, r in p['faq'])
+    personne = entites._personne()
+    if MAP not in personne['sameAs']:
+        personne['sameAs'].append(MAP)
     jsonld = {
         '@context': 'https://schema.org',
         '@graph': [
             {'@type': 'WebPage', '@id': url + '#page', 'url': url, 'name': p['titre'], 'description': p['description'], 'inLanguage': 'fr-FR',
-             'isPartOf': {'@id': SITE + '/#website'}, 'about': {'@id': SITE + '/#agent'}},
+             'isPartOf': {'@id': SITE + '/#site'}, 'author': {'@id': entites.PERSONNE}},
+            {'@type': 'WebSite', '@id': SITE + '/#site', 'url': SITE + '/',
+             'name': 'Shawez Ali — Agent immobilier à Dijon et en Bourgogne', 'inLanguage': 'fr-FR',
+             'publisher': {'@id': entites.PERSONNE}},
+            personne, entites._agence(),
             {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': r}} for q, r in p['faq']]},
             {'@type': 'VideoObject', 'name': p['titre'], 'description': p['video_alt'], 'thumbnailUrl': SITE + poster, 'contentUrl': SITE + film, 'uploadDate': '2026-12-19'},
         ],
