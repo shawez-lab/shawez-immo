@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-18T06:50",
+ "maj": "2026-12-19T06:51",
  "regles": {
   "fenetre": "Trial Reels publiés depuis 14 jours, jugés 24 h après publication",
   "gagnant": "au moins 3 fois la médiane du réseau (plancher 30 vues sur Instagram), ou au moins 2 réactions",
@@ -70,7 +70,7 @@
     "perdant_sous": 10,
     "versions_mures_mesurees": 5,
     "baseline_valide": true,
-    "versions_mesurees": 5
+    "versions_mesurees": 6
    },
    "bluesky": {
     "mediane_vues": null,
@@ -155,7 +155,7 @@
    "mediane_vues": 118.0,
    "meilleure": {
     "id": "TR-1512-520-x",
-    "vues": 2959
+    "vues": 2968
    }
   },
   "lieu_exception": {
@@ -251,10 +251,10 @@
    "versions_jugees": 1,
    "gagnants": 1,
    "perdants": 0,
-   "mediane_vues": 24869,
+   "mediane_vues": 24917,
    "meilleure": {
     "id": "TR-1412-tabac-521-x",
-    "vues": 24869
+    "vues": 24917
    }
   }
  },
@@ -291,21 +291,21 @@
    "versions_jugees": 4,
    "gagnants": 1,
    "messages_prives": null,
-   "mediane_vues": 287,
+   "mediane_vues": 288,
    "statut": "fort"
   },
   "520": {
    "versions_jugees": 1,
    "gagnants": 1,
    "messages_prives": 1,
-   "mediane_vues": 2959,
+   "mediane_vues": 2968,
    "statut": "fort"
   },
   "527": {
    "versions_jugees": 3,
    "gagnants": 2,
    "messages_prives": null,
-   "mediane_vues": 1079.0,
+   "mediane_vues": 1083.5,
    "statut": "fort"
   },
   "535": {
@@ -319,29 +319,17 @@
    "versions_jugees": 1,
    "gagnants": 1,
    "messages_prives": null,
-   "mediane_vues": 24869,
+   "mediane_vues": 24917,
    "statut": "fort"
   }
  },
  "gagnants_recents": [
   {
-   "id": "TR-1412-tabac-521-x",
-   "ref": "tabac-521",
-   "style": "autre",
-   "vues": 24869,
-   "vues_total": 24869,
-   "gagnant_sur": [
-    "instagram"
-   ],
-   "url": "https://www.instagram.com/reel/Dg7hYorKwpK/",
-   "date": "2026-12-14"
-  },
-  {
    "id": "TR-1512-520-x",
    "ref": "520",
    "style": "chiffre_choc",
-   "vues": 2959,
-   "vues_total": 2959,
+   "vues": 2968,
+   "vues_total": 2968,
    "gagnant_sur": [
     "instagram"
    ],
@@ -353,7 +341,7 @@
    "ref": "527",
    "style": "chiffre_choc",
    "vues": null,
-   "vues_total": 1810,
+   "vues_total": 1838,
    "gagnant_sur": [
     "tiktok",
     "youtube"
