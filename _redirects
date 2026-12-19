@@ -2020,3 +2020,5 @@
 /assets/biens/PREF/1-* /assets/biens/PREF/duplex-3-pieces-dijon-table-dressee-salle-manger-01-:splat 301
 /prix-immobilier/:commune/ /prix-immobilier-:commune/ 301
 /prix-immobilier/:commune /prix-immobilier-:commune/ 301
+/biens/slimani-shawez-20261209-appartement-dijon/ /biens/543-appartement-dijon/ 301
+/biens/slimani-shawez-20261209-appartement-dijon /biens/543-appartement-dijon/ 301
