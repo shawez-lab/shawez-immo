@@ -104,6 +104,7 @@ import { ouvrirGabarit, ecrirePdf, REPERE_VUE } from '../../_lib/pdf-estimation.
 import { vueDuCiel } from '../../_lib/vue-du-ciel.js';
 import { CONTENU_PDF, acheteursPour } from '../../_lib/pdf-contenu.js';
 import { creneauRappel, texteRappel, invitation } from '../../_lib/rappel-agenda.js';
+import { campagneDe, lireQualif, qualifie, texteQualif } from '../../_lib/campagnes.js';
 import { mesurer, tableau, delaiFr, PROMESSES, PERIODES } from '../../_lib/promesses.js';
 import { agendaOccupe, retirerOccupes, adresseIcsValide } from '../../_lib/agenda.js';
 import { ombre, rapportOmbre, socleConfigure } from '../../_lib/socle.js';
@@ -373,6 +374,7 @@ async function estimation(ctx) {
   const rep = lireReponses(d.reponses || {});
   const originePage = await originePublique(env, d.attribution?.origine);
   if (originePage) rep.attribution = { origine: originePage };
+  if (campagneDe(originePage)) { const q = lireQualif(d.qualif); if (q) rep.qualif = q; }
   if (d.consentement !== true) throw new Erreur(400, 'champs', { champ: 'consentement' });
   const base = await db(env);
   const lieu = site(request, env, d);
@@ -1697,20 +1699,25 @@ async function notifier(env, request, ref, rep, c, res, lieu, suspect, { agenda 
   const lignes = [['Contact', nom], ['Téléphone', c.telephone], ['E-mail', c.email], ['Fourchette', fourchette], ...fiche(rep), ['Site', lieu === 'gravelin' ? 'gravelin-immo.com' : 'shawez-immo.com']];
   if (suspect) lignes.unshift(['À vérifier', 'Robot possible (formulaire rempli trop vite ou champ caché rempli)']);
   if (agenda) lignes.push(['Estimation complète', 'Le PDF suit dans un second message, sous le même sujet']);
+  // Pages d'atterrissage des vidéos pub : la campagne et le tri sont dans l'alerte ; l'agenda ne reçoit que les vendeurs sérieux.
+  const campagne = campagneDe(rep.attribution && rep.attribution.origine);
+  const serieux = campagne ? qualifie(rep) : null;
+  if (campagne) lignes.unshift(['Provenance', `${campagne.nom} : ${serieux ? 'VENDEUR SÉRIEUX' : 'pas qualifié (pas de rappel dans l\'agenda)'}${texteQualif(rep) ? ' · ' + texteQualif(rep) : ''}`]);
+  if (campagne && !serieux) agenda = false;
   const tel = 'tel:' + c.telephone.replace(/[^\d+]/g, '');
   const admin = new URL('/admin/?q=' + encodeURIComponent(ref), request.url).toString();
   // rappel pour l'agenda : tout de suite en journée, sinon à 9 h le prochain jour ouvré
   const quand = agenda ? creneauRappel(new Date()) : null;
   const rappel = quand ? {
-    titre: `Rappeler ${[c.prenom, c.nom].filter(Boolean).join(' ')} : estimation ${rep.commune || ''}${res.fourchette ? ` (${euros(res.bas)} à ${euros(res.haut)})` : ''}`.replace(/\s+/g, ' ').trim(),
+    titre: `${campagne ? '★ ' : ''}Rappeler ${[c.prenom, c.nom].filter(Boolean).join(' ')} : estimation ${rep.commune || ''}${res.fourchette ? ` (${euros(res.bas)} à ${euros(res.haut)})` : ''}`.replace(/\s+/g, ' ').trim(),
     description: texteRappel({
       contact: [nom, c.telephone, c.email].filter(Boolean).join('\n'),
-      origine: `Estimation en ligne sur shawez-immo.com${creeLe ? `, ${quandFr(creeLe)}` : ''}.\nRéférence ${ref}.${LIBELLES.delai[rep.delai] ? `\nSon projet de vente : ${LIBELLES.delai[rep.delai].toLowerCase()}.` : ''}${rep.prix_ideal ? `\nPrix en tête : ${euros(rep.prix_ideal)}.` : ''}`,
+      origine: `${campagne ? `${campagne.nom} → page « En savoir plus ».\n${texteQualif(rep)}\n` : ''}Estimation en ligne sur shawez-immo.com${creeLe ? `, ${quandFr(creeLe)}` : ''}.\nRéférence ${ref}.${LIBELLES.delai[rep.delai] ? `\nSon projet de vente : ${LIBELLES.delai[rep.delai].toLowerCase()}.` : ''}${rep.prix_ideal ? `\nPrix en tête : ${euros(rep.prix_ideal)}.` : ''}`,
       bien: fiche(rep).filter(([k]) => !['Prix idéal', 'Délai', 'Message'].includes(k)).map(([k, v]) => `${k} : ${v}`).join('\n') + (rep.message ? `\nSon message : ${rep.message}` : ''),
       estimation: res.fourchette ? `${euros(res.bas)} à ${euros(res.haut)}, soit environ ${euros(res.prix_m2)} le m².\n${res.comparables} ventes comparables, à moins de ${rayonLibelle(res.rayon)}.`
         : res.raison === 'calcul' ? 'Fourchette en cours de calcul sur les ventes de sa commune : elle est dans le dossier et dans le PDF.'
           : 'Pas de fourchette automatique : la valeur est à étudier.',
-      aDire: ['Proposer la visite d\'estimation, offerte, sous 48 heures.',
+      aDire: [campagne ? 'Il vient de la vidéo : il vous a déjà vu, parlez-lui comme à quelqu\'un qui vous connaît.' : '', rep.qualif && (rep.qualif.statut === 'agence' || rep.qualif.statut === 'seul') ? 'Bien déjà en vente : demander depuis quand, le prix affiché, le nombre de visites et d\'offres, puis proposer le second avis sur place.' : '', 'Proposer la visite d\'estimation, offerte, sous 48 heures.',
         rep.prix_ideal && res.fourchette && rep.prix_ideal > res.haut ? `Son prix en tête dépasse le haut de la fourchette de ${euros(rep.prix_ideal - res.haut)} : en parler.` : '',
         !res.fourchette && res.raison !== 'calcul' ? 'Pas de chiffre envoyé : annoncer que la valeur se donne après la visite.' : ''],
       liens: [`Dossier : ${admin}`, 'Estimation complète en PDF : dans le dossier, et dans le second e-mail reçu.'],
@@ -1736,7 +1743,8 @@ ${lignes.map(([k, v]) => `<tr><td style="padding:7px 12px 7px 0;color:#6B655C;bo
   return bilan.partis;
 }
 
-const sujetAlerte = (rep, c) => `Estimation ${rep.commune || ''} — ${[c.civilite, c.prenom, c.nom].filter(Boolean).join(' ')} — ${c.telephone}`;
+const prefixeCampagne = (rep) => { const k = campagneDe(rep && rep.attribution && rep.attribution.origine); return k ? (qualifie(rep) ? '[PUB ★ sérieux] ' : '[pub, non qualifié] ') : ''; };
+const sujetAlerte = (rep, c) => `${prefixeCampagne(rep)}Estimation ${rep.commune || ''} — ${[c.civilite, c.prenom, c.nom].filter(Boolean).join(' ')} — ${c.telephone}`;
 
 /* L'estimation complète en PDF, pour l'agence : un second message, quelques secondes après l'alerte et sous le même
    sujet (même fil dans la boîte). Il dit aussi si le client a reçu la sienne. Rend le nombre de messages partis. */
