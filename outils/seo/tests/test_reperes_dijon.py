@@ -31,7 +31,12 @@ class ReperesDijon(unittest.TestCase):
         for bloc in ('choix-local', 'exemple-visite'):
             partie = page.split('<!-- '+bloc+' -->')[1].split('<!-- /'+bloc+' -->')[0]
             for href in re.findall(r'href="([^"]+)"',partie):
-                url = urlsplit(href)
+                from html import unescape
+                from seo.search_reponses import MAP
+                url = urlsplit(unescape(href))
+                if url.netloc or url.scheme:
+                    self.assertEqual(url.geturl(), MAP)
+                    continue
                 cible = self.page(url.path) if url.path else page
                 if url.fragment:
                     self.assertIn('id="'+url.fragment+'"',cible)
@@ -82,3 +87,49 @@ class ReperesDijon(unittest.TestCase):
         self.assertIn('<p>'+JOINDRE_DIJON+'</p>',page)
         self.assertIn('lundis, mardis, jeudis et vendredis de 9 h 30 à 18 h',JOINDRE_DIJON)
         self.assertNotIn('du lundi au samedi',page)
+
+class ComparaisonQuartiers(unittest.TestCase):
+    def test_effectifs_et_seuil(self):
+        from comparaisons_dijon import groupes
+        data = groupes(ROOT)
+        self.assertEqual(len(data), 10)
+        self.assertEqual(data['dijon']['Maison']['4'], [43, 215000, '84', 2777])
+        self.assertEqual(data['dijon']['Maison']['5'][0:2], [74, 356400])
+        self.assertEqual(data['dijon']['Maison']['3'], [28])
+        self.assertEqual(data['montchapet']['Appartement']['3'][0:2], [85, 173300])
+        self.assertEqual(data['gresilles']['Appartement']['0'], [16])
+        for q in data.values():
+            for type_bien in ('Appartement','Maison'):
+                self.assertEqual(set(q[type_bien]), set('012345'))
+                for chiffres in q[type_bien].values():
+                    self.assertEqual(len(chiffres), 4 if chiffres[0] >= 30 else 1)
+
+    def test_affichage_et_provenance(self):
+        from comparaisons_dijon import groupes, CHEMIN
+        page = (ROOT/CHEMIN[1:]/'index.html').read_text()
+        agent = (ROOT/'agent-immobilier-dijon/index.html').read_text()
+        bloc = agent.split('<!-- secteurs-ventes-dijon -->')[1].split('<!-- /secteurs-ventes-dijon -->')[0]
+        self.assertEqual(bloc.count('<li>'),9)
+        self.assertIn('Moins de 30 ventes', bloc)
+        self.assertNotIn("avec le statut d'agent commercial",agent)
+        data = groupes(ROOT)
+        self.assertEqual(json.loads(re.search('const secteurs = (.*?);',page)[1]),data)
+        for ident in data:
+            self.assertIn('value="'+ident+'"',page)
+            if ident!='dijon':
+                self.assertIn('href="'+CHEMIN+ident+'/"',bloc)
+        for ident in ('rd-type','rd-secteur','rd-pieces','rd-surface'):
+            self.assertEqual(page.count('id="'+ident+'"'),1)
+            self.assertIn('for="'+ident+'"',page)
+        self.assertIn('toutes surfaces',page)
+        self.assertTrue((ROOT/'assets/observatoire-dijon/montchapet-t3-2026.pdf').is_file())
+
+    def test_fiche_et_calendrier(self):
+        fiche = json.loads((ROOT/'avis.json').read_text())['fiche']
+        agent = (ROOT/'agent-immobilier-dijon/index.html').read_text()
+        self.assertIn(str(fiche['nombre'])+' avis Google', agent)
+        self.assertLess(agent.index('Voir la fiche de Shawez Ali'),agent.index('<h2 id="qui-je-suis">'))
+        contact = (ROOT/'contact/index.html').read_text()
+        self.assertIn('rdv-secours',contact)
+        self.assertIn('href="tel:+33767579228"',contact.split('id="rdv"')[1].split('</div>')[0])
+        self.assertNotIn('rendez-vous en 2 clics', contact)

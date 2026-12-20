@@ -65,7 +65,7 @@ def appliquer(s: str, chemin: str, root: Path) -> str:
     if chemin == AGENT:
         return reperes_dijon.agent(preuve_agent.appliquer(s, root), root)
     if chemin == ESTIMATION:
-        return reperes_dijon.estimation(preuve_estimation.appliquer(s, root))
+        return reperes_dijon.estimation(preuve_estimation.appliquer(s, root), root)
     if chemin == MARCHE:
         return donnees(s)
     for repere, ajout in RENVOIS.get(chemin, ()):

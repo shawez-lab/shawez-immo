@@ -5,17 +5,19 @@ from html import escape
 from preuve_estimation import VENTES
 from seo.piliers_spec import ACCUEIL_DIJON, JOINDRE_DIJON
 from seo.search_reponses import MAP
+import comparaisons_dijon as local
 
 SERVICE = "https://shawez-immo.com/agent-immobilier-dijon/"
 AGENT = """<div id="choix-dijon">
 <p class="lede">Dans le centre de Dijon, deux appartements vendus le même mois avaient 12&nbsp;m² de différence et seulement 3&#8239;100&nbsp;€ d’écart. <a href="#vente-centre-dijon">Comment choisir celui qui ressemble au vôtre&nbsp;?</a></p>
-<nav aria-label="Avant de choisir votre agent"><a href="/avis/">Avis clients</a><a href="/honoraires/">Honoraires</a><a href="/conseils-vendeurs/choisir-agent-immobilier-dijon/#7-dix-questions-a-poser">Dix questions à poser</a></nav></div>"""
+<nav aria-label="Avant de choisir votre agent"><a href="#secteurs-agent">Les 9 quartiers</a><a href="/estimation-immobiliere-dijon/#prix-dijon-direct">Appartements vendus</a><a href="/estimation-immobiliere-dijon/#maisons-dijon">Maisons vendues</a><a href="/avis/">Avis clients</a><a href="/honoraires/">Honoraires</a><a href="/conseils-vendeurs/choisir-agent-immobilier-dijon/#7-dix-questions-a-poser">Dix questions à poser</a></nav>__AVIS__</div>"""
 STYLE_AGENT = """<style id="style-choix-dijon">
 #choix-dijon a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
 #choix-dijon nav{display:flex;flex-wrap:wrap;gap:0 1.25rem;align-items:center;margin-top:.65rem}
 #choix-dijon nav a{display:inline-flex;align-items:center;min-height:44px;font-size:.97rem;font-weight:600;color:inherit}
 #choix-dijon a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 #vente-centre-dijon{scroll-margin-top:110px}
+""" + local.STYLE + """
 </style>"""
 STYLE_EST = """<style id="style-reperes-dijon">
 #prix-dijon-direct{margin:1.25rem 0 1rem;max-width:39rem;border-block:1px solid #ffffff61;color:#fff6eb;scroll-margin-top:100px}
@@ -34,16 +36,29 @@ STYLE_EST = """<style id="style-reperes-dijon">
 .rd-resultat small{display:block;margin-top:.55rem;font-size:.86rem;line-height:1.5}
 .rd-resultat a{color:#641e32}
 #rd-formulaire:not(:empty){margin-bottom:1.25rem}
+#prix-dijon-direct [hidden]{display:none!important}
+#prix-dijon-direct .rd-champs>*{min-width:0}
+#prix-dijon-direct label{align-content:end;grid-template-columns:minmax(0,1fr)}
+#prix-dijon-direct select{max-width:100%;text-overflow:ellipsis}
+#prix-dijon-direct .rd-resultat{overflow-wrap:anywhere}
+#prix-dijon-direct .rd-resultat+.rd-resultat:not(:empty){margin-top:.6rem}
+#prix-dijon-direct .rd-resultat a{display:inline-block;margin:.5em .9em 0 0}
+#prix-dijon-direct .rd-resultat small{line-height:1.45}
+#prix-dijon-direct .rd-note a{display:inline-block}
+#prix-dijon-direct summary::marker{color:#f2ccab}
 @media(max-width:380px){#prix-dijon-direct .rd-champs{grid-template-columns:1fr}}
 </style>"""
-PANEL = """<details id="prix-dijon-direct" hidden>
-<summary>Comparer les ventes d’appartements à Dijon<small>Par surface et nombre de pièces, sans coordonnées</small></summary>
+PANEL = """<span id="maisons-dijon" style="display:block;scroll-margin-top:100px"></span><details id="prix-dijon-direct" hidden>
+<summary>Comparer les ventes à Dijon<small>Appartement ou maison · 9 quartiers · sans coordonnées</small></summary>
 <div class="rd-champs">
-<label for="rd-pieces">Pièces principales<select id="rd-pieces"><option value="1">Studio / 1 pièce</option><option value="2">2 pièces</option><option value="3" selected>3 pièces</option><option value="4">4 pièces</option></select></label>
-<label for="rd-surface">Surface en m²<input id="rd-surface" type="number" value="60" min="1" max="2000" step="any" inputmode="decimal" autocomplete="off"></label>
+<label for="rd-type">Type de bien<select id="rd-type"><option value="Appartement">Appartement</option><option value="Maison">Maison</option></select></label>
+<label for="rd-secteur">Quartier<select id="rd-secteur"><option value="dijon">Tout Dijon</option>__SECTEURS__</select></label>
+<label for="rd-pieces">Pièces principales<select id="rd-pieces"><option value="1">Studio / 1 pièce</option><option value="2">2 pièces</option><option value="3" selected>3 pièces</option><option value="4">4 pièces</option><option value="5">5 pièces et plus</option></select></label>
+<label id="rd-taille" for="rd-surface">Surface en m²<input id="rd-surface" type="number" value="60" min="1" max="2000" step="any" inputmode="decimal" autocomplete="off"></label>
 </div>
 <div class="rd-resultat" id="rd-direct" role="status" aria-atomic="true"></div>
-<p class="rd-note">Dijon, janvier à juin 2026. La médiane décrit les ventes du groupe. L’étage, l’état du logement et les annexes peuvent changer le prix de votre bien. <a href="#ventes-comparables-dijon">Voir les 12 groupes et la source DVF</a></p>
+<div class="rd-resultat" id="rd-local" role="status" aria-atomic="true"></div>
+<p class="rd-note">Ventes DVF de janvier à juin 2026. Le prix médian partage les ventes en deux moitiés. Il ne suffit pas pour estimer votre bien. <a href="#ventes-comparables-dijon">Voir les 12 tranches d’appartements</a> · <a href="/contact/#rdv">Demander une visite d’estimation</a></p>
 </details>"""
 FORM = '<div class="rd-resultat" id="rd-formulaire" role="status" aria-atomic="true"></div>'
 SCRIPT = r"""<script id="repere-appartements">
@@ -84,16 +99,72 @@ SCRIPT = r"""<script id="repere-appartements">
       ajouter('a','Comparer les tranches de surface','#ventes-comparables-dijon');
     }
   }
-  const direct = () => render(el('rd-direct'), Number(el('rd-pieces').value), el('rd-surface').valueAsNumber, false);
+  const secteurs = __COMPARAISONS__;
+  const parPieces = (zone, id, type, piece) => {
+    const secteur = secteurs[id];
+    const stats = secteur[type][piece];
+    const titre = type + ' · ' + (piece === '5' ? '5 pièces et plus' : piece + (piece === '1' ? ' pièce' : ' pièces'));
+    const ligne = (tag, texte, url) => {
+      const n = document.createElement(tag);
+      n.textContent = texte;
+      if (url) n.href = url;
+      zone.append(n);
+    };
+    ligne('span', secteur.nom + ' · ' + titre + ' · toutes surfaces');
+    if (stats.length === 1) {
+      ligne('small','Moins de 30 ventes dans ce groupe. Je ne publie pas de médiane sur un si petit échantillon.');
+      if (type === 'Maison' && id === 'dijon') {
+        ligne('small','À Dijon, seules les maisons de 4 pièces et celles de 5 pièces ou plus atteignent ce seuil.');
+      }
+    } else {
+      const [n, mediane, surface] = stats;
+      ligne('strong', 'Prix médian ' + euros(mediane));
+      ligne('span', n + ' ventes · surface médiane de ' + surface + ' m².');
+    }
+    if (id !== 'dijon') {
+      const ville = secteurs.dijon[type][piece];
+      if (ville.length > 1 && type === 'Appartement' && piece !== '5') {
+        ligne('small', 'À Dijon, toutes surfaces confondues pour ce nombre de pièces, la médiane est de ' +
+              euros(ville[1]) + ' sur ' + ville[0] + ' ventes (' + ville[2] + ' m² de surface médiane).');
+      }
+      ligne('a','Voir le quartier','/estimation-immobiliere-dijon/' + id + '/');
+      if (id === 'montchapet' && type === 'Appartement' && piece === '3') {
+        ligne('a','Fiche T3 de Montchapet (PDF)','/assets/observatoire-dijon/montchapet-t3-2026.pdf');
+      }
+    } else if (type === 'Maison') {
+      ligne('small','Pour comparer deux maisons, vérifiez aussi le terrain, les dépendances et les travaux à prévoir.');
+    }
+  };
+  const direct = () => {
+    const type = el('rd-type').value;
+    const piece = el('rd-pieces').value;
+    const cle = el('rd-secteur').value;
+    const principal = el('rd-direct'), local = el('rd-local');
+    principal.replaceChildren();
+    local.replaceChildren();
+    const parSurface = type === 'Appartement' && piece !== '5';
+    el('rd-taille').hidden = !parSurface;
+    if (parSurface) render(principal, Number(piece), el('rd-surface').valueAsNumber, false);
+    else parPieces(principal, 'dijon', type, piece);
+    if (cle !== 'dijon') parPieces(local, cle, type, piece);
+  };
   panel.addEventListener('input', direct);
   panel.addEventListener('change', direct);
   direct();
   panel.hidden = false;
   function ouvrirComparaison() {
     if (window.location.hash === '#prix-dijon-direct') panel.open = true;
+    if (window.location.hash === '#maisons-dijon') {
+      el('rd-type').value = 'Maison';
+      el('rd-pieces').value = '4';
+      el('rd-secteur').value = 'dijon';
+      panel.open = true;
+      direct();
+    }
   }
   ouvrirComparaison();
   window.addEventListener('hashchange', ouvrirComparaison);
+  window.addEventListener('pageshow', direct);
   const form = el('est-form'), zone = el('rd-formulaire');
   if (!form || !zone) return;
   function actualiser() {
@@ -141,24 +212,28 @@ def description(s, texte):
                   lambda m: m[1] + escape(texte, quote=True) + m[2], s)
 
 
-def estimation(s):
+def estimation(s, root=local.ROOT):
+    panneau, script = local.interface(root, PANEL, SCRIPT)
     s = reperes_visite(s)
     if len(VENTES) != 12 or sum(x[2] for x in VENTES) != 927:
         raise ValueError("Vérifier la période et les tranches de ventes de Dijon.")
-    s = description(s, 'Comparez les prix de 927 appartements vendus à Dijon par surface et nombre de pièces, sans coordonnées. Demandez un avis de valeur écrit et offert.')
+    s = description(s, 'Estimation immobilière à Dijon. Comparez les ventes de maisons et d’appartements dans 9 quartiers, sans coordonnées. Demandez votre avis de valeur offert.')
     s = insertion(s,'reperes-style',STYLE_EST,'<!-- maison-bourgogne -->')
-    s = insertion(s,'reperes-direct',PANEL,'<p class="est-explication">')
+    s = insertion(s,'reperes-direct',panneau,'<p class="est-explication">')
     s = insertion(s,'reperes-formulaire',FORM,'<div class="form-nav" style="flex-wrap:wrap;gap:12px"><button type="button" class="btn btn-text" id="est-court"')
-    return insertion(s,'reperes-script', SCRIPT.replace('__VENTES__',json.dumps(VENTES)), '</body>')
+    return insertion(s,'reperes-script', script.replace('__VENTES__',json.dumps(VENTES)), '</body>')
 
 
 def agent(s, root):
     s = accueil_agent(s)
-    s = description(s, 'Shawez Ali, agent immobilier à Dijon chez GRAVELIN IMMO. Deux ventes du centre comparées, avis clients, honoraires et estimation offerte.')
+    s = insertion(s, 'secteurs-ventes-dijon', local.territoires(root), '<p><strong>La métropole</strong>')
+    s = s.replace("Je m'appelle Shawez Ali. Je suis agent immobilier, avec le statut d'agent commercial en immobilier, rattaché à l'agence GRAVELIN IMMO (30 rue Bannelier, 21000 Dijon), titulaire de la carte professionnelle. Les mandats sont signés au nom de l'agence ; moi, je suis votre interlocuteur du premier appel jusqu'à la signature chez le notaire.",
+                  "Je suis Shawez Ali, agent immobilier chez GRAVELIN IMMO, au 30 rue Bannelier à Dijon. L’agence détient la carte professionnelle et les mandats sont signés en son nom. Je reste votre interlocuteur du premier appel à la signature chez le notaire.")
+    s = description(s, 'Agent immobilier à Dijon chez GRAVELIN IMMO, Shawez Ali vous aide à comparer les ventes de votre quartier. Avis clients, honoraires et estimation offerte.')
     s = s.replace('<p class="label">Agent immobilier à Dijon</p>', '<p class="label">30 rue Bannelier · GRAVELIN IMMO</p>', 1)
     s = s.replace('Agent immobilier à Dijon&nbsp;: <em>un seul interlocuteur, toute une équipe.</em></h1>', 'Agent immobilier <em>à Dijon</em></h1>', 1)
     s = re.sub(r' *<p class="lede">Je suis Shawez Ali, agent immobilier chez GRAVELIN IMMO à Dijon[.] Pourquoi filmer.*?</p>', '', s, count=1, flags=re.S)
-    s = insertion(s,'choix-local',AGENT,'<!-- acquisition-estimation -->')
+    s = insertion(s,'choix-local',AGENT.replace('__AVIS__', local.preuve_maps(root, LIEN_FICHE)),'<!-- acquisition-estimation -->')
     s = insertion(s,'choix-style',STYLE_AGENT,'<!-- maison-bourgogne -->')
     semaine = '<h2 id="qui-je-suis">'
     s = insertion(s, 'exemple-visite', '<p>En visite, «&nbsp;à deux pas de Notre-Dame&nbsp;» mérite une vérification. <a href="/videos-immobilier-dijon/#visites-courtes">J’ai chronométré le trajet à pied</a> depuis l’église jusqu’à la porte d’un appartement.</p>', semaine)
@@ -182,7 +257,7 @@ def accueil_agent(s):
         s = s.replace(version, ACCUEIL_DIJON)
     if ACCUEIL_DIJON not in s or s.count(JOINDRE_DIJON) != 2:
         raise ValueError("Contrôler les horaires de la FAQ et du bureau de Dijon")
-    bloc = ('<p>' + LIEN_FICHE + '</p><p>Pour estimer votre maison ou votre appartement, '
+    bloc = ('<p>Pour estimer votre maison ou votre appartement, '
             'je me déplace chez vous. Comptez 45 minutes. Après votre demande, je vous appelle '
             'pour confirmer le créneau.</p><p>' + LIEN_VISITE + '</p>')
     return insertion(s, 'visite-dijon', bloc, '<p>Agent ou agence, quelle différence pour vous ?')
@@ -201,6 +276,10 @@ def reperes_visite(s):
 
 
 def contact(s):
+    s = description(s, "Appelez Shawez Ali ou demandez une estimation à domicile à Dijon. Choisissez un créneau en semaine. Shawez vous appelle pour le confirmer.")
+    # Le calendrier réel remplace ce texte au chargement.
+    s = re.sub(r'(<div id="rdv" data-rdv data-depuis="contact".*?scroll-margin-top:80px;">)(?:<p class="rdv-secours">.*?</p>)?</div>',
+               r'\1<p class="rdv-secours">Pour demander une estimation à domicile, appelez Shawez Ali au <a class="link" href="tel:+33767579228">07 67 57 92 28</a> en semaine. Le créneau est confirmé par téléphone.</p></div>', s, count=1)
     s = s.replace('data-titre="Votre estimation chez vous, <em>en 2 clics.</em>"',
                   'data-titre="Demander une estimation <em>à domicile</em>"')
     bloc = '<li><span>Google Maps</span><span>' + LIEN_FICHE + '</span></li>'
