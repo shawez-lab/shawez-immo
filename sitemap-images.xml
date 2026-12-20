@@ -61,6 +61,12 @@
   <url><loc>https://shawez-immo.com/contact/</loc>
     <image:image><image:loc>https://shawez-immo.com/assets/carte-agence-gravelin-immo-dijon.webp</image:loc></image:image>
   </url>
+  <url><loc>https://shawez-immo.com/vendre-en-60-jours/</loc>
+    <image:image><image:loc>https://shawez-immo.com/assets/campagnes/vendre-en-60-jours-poster.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://shawez-immo.com/second-avis/</loc>
+    <image:image><image:loc>https://shawez-immo.com/assets/campagnes/second-avis-poster.webp</image:loc></image:image>
+  </url>
   <url><loc>https://shawez-immo.com/prix-immobilier-dijon/</loc>
     <image:image><image:loc>https://shawez-immo.com/assets/dijon-eglise-saint-michel.webp</image:loc></image:image>
   </url>
@@ -1688,16 +1694,20 @@
     <image:image><image:loc>https://shawez-immo.com/assets/biens/544/4-1200.webp</image:loc></image:image>
   </url>
   <url><loc>https://shawez-immo.com/biens/543-appartement-dijon/</loc>
-    <image:image><image:loc>https://shawez-immo.com/assets/biens/543/1-1200.webp</image:loc></image:image>
-    <image:image><image:loc>https://shawez-immo.com/assets/biens/543/2-1200.webp</image:loc></image:image>
-    <image:image><image:loc>https://shawez-immo.com/assets/biens/543/3-1200.webp</image:loc></image:image>
-    <image:image><image:loc>https://shawez-immo.com/assets/biens/543/4-1200.webp</image:loc></image:image>
-    <image:image><image:loc>https://shawez-immo.com/assets/biens/543/5-1200.webp</image:loc></image:image>
-    <image:image><image:loc>https://shawez-immo.com/assets/biens/543/6-1200.webp</image:loc></image:image>
-    <image:image><image:loc>https://shawez-immo.com/assets/biens/543/7-1200.webp</image:loc></image:image>
-    <image:image><image:loc>https://shawez-immo.com/assets/biens/543/8-1200.webp</image:loc></image:image>
-    <image:image><image:loc>https://shawez-immo.com/assets/biens/543/9-1200.webp</image:loc></image:image>
-    <image:image><image:loc>https://shawez-immo.com/assets/biens/543/10-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://shawez-immo.com/assets/biens/543/1-1200.webp?v=af6c31897d31</image:loc></image:image>
+    <image:image><image:loc>https://shawez-immo.com/assets/biens/543/2-1200.webp?v=7656c8ccb22c</image:loc></image:image>
+    <image:image><image:loc>https://shawez-immo.com/assets/biens/543/3-1200.webp?v=107316ddbb59</image:loc></image:image>
+    <image:image><image:loc>https://shawez-immo.com/assets/biens/543/4-1200.webp?v=19b570a332f3</image:loc></image:image>
+    <image:image><image:loc>https://shawez-immo.com/assets/biens/543/5-1200.webp?v=0fb8f93e051f</image:loc></image:image>
+    <image:image><image:loc>https://shawez-immo.com/assets/biens/543/6-1200.webp?v=1a0cf7d7449d</image:loc></image:image>
+    <image:image><image:loc>https://shawez-immo.com/assets/biens/543/7-1200.webp?v=a501e63c2e72</image:loc></image:image>
+    <image:image><image:loc>https://shawez-immo.com/assets/biens/543/8-1200.webp?v=8bfb9902faa1</image:loc></image:image>
+    <image:image><image:loc>https://shawez-immo.com/assets/biens/543/9-1200.webp?v=d719633db6b9</image:loc></image:image>
+    <image:image><image:loc>https://shawez-immo.com/assets/biens/543/10-1200.webp?v=58287e740a10</image:loc></image:image>
+    <image:image><image:loc>https://shawez-immo.com/assets/biens/543/11-1200.webp?v=5796d0ffd862</image:loc></image:image>
+    <image:image><image:loc>https://shawez-immo.com/assets/biens/543/12-1200.webp?v=e18734e03450</image:loc></image:image>
+    <image:image><image:loc>https://shawez-immo.com/assets/biens/543/13-1200.webp?v=02c0e30b9696</image:loc></image:image>
+    <image:image><image:loc>https://shawez-immo.com/assets/biens/543/video-poster.webp</image:loc></image:image>
   </url>
   <url><loc>https://shawez-immo.com/biens/516-studio-dijon/</loc>
     <image:image><image:loc>https://shawez-immo.com/assets/biens/516/7-1200.webp</image:loc></image:image>

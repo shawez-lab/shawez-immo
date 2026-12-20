@@ -78,6 +78,27 @@ def legende_verifiee(src):
     return texte
 
 
+# Les URL des treize prises du 543 reprennent les numéros de la galerie précédente.
+# Les dérivés sont en cache sept jours. Une même image garde son URL à chaque génération.
+_PHOTO_543 = re.compile(r'(/assets/biens/543/(?:[0-9]+-(?:640|1200)\.(?:webp|avif)|og\.jpg))(?:\?v=[a-f0-9]{12})?(?![\w.?-])')
+
+
+def versionner_galerie(s, racine=ROOT):
+    if '/assets/biens/543/' not in s:
+        return s
+    import hashlib
+    versions = {}
+    def version(m):
+        chemin = m[1]
+        if chemin not in versions:
+            photo = racine / chemin[1:]
+            if not photo.is_file() or photo.is_symlink():
+                return m[0]
+            versions[chemin] = hashlib.sha256(photo.read_bytes()).hexdigest()[:12]
+        return chemin + '?v=' + versions[chemin]
+    return _PHOTO_543.sub(version, s)
+
+
 def urls(s):
     """Couvre srcset, poster, liens de téléchargement, flux, scripts et JSON-LD sans toucher aux URL externes."""
     def remplace(m):
@@ -170,10 +191,10 @@ def appliquer(s, chemin):
             # garder la légende de la pièce sans répéter la commune sous chaque photo.
             def legende(m):
                 src = SOURCE.search(m[1])
-                texte = description_photo(src[1].lstrip('/')) if src else ''
+                texte = description_photo(src[1].lstrip('/').split('?')[0]) if src else ''
                 court = texte.rsplit(', ', 1)[0].strip()
                 caption = '<figcaption aria-hidden="true">'+escape(court)+'</figcaption>' if court else ''
-                precision = legende_verifiee(src[1].lstrip('/')) if src else ''
+                precision = legende_verifiee(src[1].lstrip('/').split('?')[0]) if src else ''
                 if precision:
                     caption = '<figcaption>'+escape(precision)+'</figcaption>'
                 return '<figure>'+m[1]+caption+'</figure>'
@@ -229,7 +250,7 @@ def plan_images(racine=ROOT):
             photos[f] = True
         if photos:
             out.append('  <url><loc>'+escape(e.text)+'</loc>')
-            out.extend('    <image:image><image:loc>'+SITE+escape(i)+'</image:loc></image:image>' for i in photos)
+            out.extend('    <image:image><image:loc>'+SITE+escape(versionner_galerie(i, racine))+'</image:loc></image:image>' for i in photos)
             out.append('  </url>')
     out.append('</urlset>')
     texte = '\n'.join(out)+'\n'

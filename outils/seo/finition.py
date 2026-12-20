@@ -365,7 +365,7 @@ def traiter(s, chemin):
     from .icones import appliquer as icones_site
     from . import introductions
     s=introductions.appliquer(s,chemin)
-    return optimiser(icones_site(s), chemin)
+    return medias_site.versionner_galerie(optimiser(icones_site(s), chemin))
 
 def finaliser(root):
     root=Path(root)

@@ -230,7 +230,8 @@ def page(modele,slug,ref,player,v,edition=None,actifs=None,fiche=''):
 </main>'''
     return re.sub(r'<main id="main">.*?</main>',lambda _:contenu,s,1,re.S)
 
-def construire():
+def construire(*, fiches_seules=False):
+    """En génération des biens seuls, relier uniquement les films déjà publiés et concordants."""
     catalogue=(ROOT/'biens-a-vendre-dijon/index.html').read_text(encoding='utf-8')
     slugs={s.split('-')[0]:s for s in re.findall(r'href="/biens/([^/]+)/"',catalogue)}
     modele=(ROOT/'videos/longere-en-pierre/index.html').read_text(encoding='utf-8')
@@ -249,7 +250,16 @@ def construire():
         if not video or secondes(video['duration']) <= cues[-1][0]: continue
         cible='/videos/'+slug+'/'
         sortie=ROOT/'videos'/slug/'index.html'
-        sauver(sortie,page(modele,slug,ref,extract[0],video,fiche=texte))
+        if fiches_seules:
+            if not sortie.is_file() or SITE+cible+'<' not in plan or 'noindex' in texte:
+                continue
+            visite = sortie.read_text(encoding='utf-8')
+            if 'noindex' in visite or not any(
+                    v['contentUrl'] == video['contentUrl'] and v.get('duration') == video.get('duration')
+                    for v in videos(visite)):
+                continue
+        else:
+            sauver(sortie,page(modele,slug,ref,extract[0],video,fiche=texte))
         action=bloc(f'<a class="sa-reperes" href="{cible}">Le film et ses repères <span aria-hidden="true">↗</span></a>')
         if ref=='469' and SON[ref]['type']=='parole':
             # Les marqueurs retirent ces ajouts avant de régénérer le lecteur de visite.
@@ -283,10 +293,22 @@ def construire():
             raise ValueError(f'Emplacement du lien vidéo absent pour {ref}')
         if '<!--prestige-links-->' in texte:
             action = action.replace('class="sa-reperes"', 'class="sa-reperes" style="display:flex;width:fit-content"')
-        sauver(fiche,texte.replace(cible_fiche,action+cible_fiche,1))
+        rendu = texte.replace(cible_fiche,action+cible_fiche,1)
+        if fiches_seules:
+            if __package__:
+                from ..marque import appliquer
+            else:
+                from marque import appliquer
+            for url in re.findall(r'href="(/videos/[^"/]+/)"', rendu):
+                if SITE+url+'<' not in plan or not (ROOT / url[1:] / 'index.html').is_file():
+                    raise ValueError(f'Page de visite absente pour {ref}')
+            rendu = appliquer(rendu, fiche.relative_to(ROOT).as_posix())
+        sauver(fiche,rendu)
         if SITE+cible+'<' not in plan:
             plan=plan.replace('</urlset>',f'  <url><loc>{SITE+cible}</loc><lastmod>2026-12-13</lastmod></url>\n</urlset>')
         liens[ref]=(titre_visite(ref,texte),cible,secondes(video['duration']))
+    if fiches_seules:
+        return liens
     films_archives={}
     for cle,edition in COLLECTION.items():
         slug=edition['slug']

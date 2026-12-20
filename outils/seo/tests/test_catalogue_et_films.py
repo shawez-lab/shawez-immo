@@ -100,3 +100,36 @@ class CatalogueEtFilms(unittest.TestCase):
                 continue
             doc = (ROOT/chemin).read_text(encoding='utf-8')
             self.assertEqual(doc, finition.film_annonce(doc, chemin))
+
+    def test_lien_de_la_galerie_et_du_film(self):
+        from outils.seo import films
+        urls = {urlsplit(u.text).path for u in ET.parse(ROOT/'sitemap.xml').iter(
+            '{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
+        variantes = {'483': films.COLLECTION['loft-483']['slug'],
+                     '525': films.COLLECTION['maison-525']['slug'],
+                     '527': 'beaune-hotel-particulier-anglais'}
+        for annonce in sorted(x for x in urls if x.startswith('/biens/')):
+            ref = annonce.split('/')[2].split('-')[0]
+            cible = annonce.replace('/biens/', '/videos/', 1)
+            if ref not in films.FILMS or cible not in urls:
+                continue
+            with self.subTest(fiche=annonce):
+                page = (ROOT / annonce[1:] / 'index.html').read_text(encoding='utf-8')
+                visite = (ROOT / cible[1:] / 'index.html').read_text(encoding='utf-8')
+                self.assertEqual(page.count('href="'+cible+'"'), 1)
+                self.assertIn('cinema.css', page)
+                self.assertTrue(any(v.get('url') == films.SITE+cible
+                                    and v.get('@id', '').startswith(films.SITE+cible)
+                                    and any(v['contentUrl'] == f['contentUrl'] for f in films.videos(visite))
+                                    for v in films.videos(page)))
+                if ref in variantes and '/videos/'+variantes[ref]+'/' in urls:
+                    self.assertEqual(page.count('href="/videos/'+variantes[ref]+'/"'), 1)
+                if ref == '469':
+                    self.assertIn('neuilly-469.vtt', page)
+                    self.assertIn('data-texte-visite', page)
+
+    def test_versions_des_photos(self):
+        from outils.seo.medias_site import versionner_galerie
+        page = (ROOT/'biens-a-vendre-dijon/index.html').read_text(encoding='utf-8')
+        self.assertEqual(page, versionner_galerie(page))
+        self.assertEqual(versionner_galerie('/assets/biens/543/video.mp4'), '/assets/biens/543/video.mp4')

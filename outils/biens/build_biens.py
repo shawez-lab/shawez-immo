@@ -445,7 +445,7 @@ def ecrire(chemin, s):
     sys.path.insert(0, P('outils', 'seo'))
     from search_reponses import balisage
     sys.path.insert(0, P('outils'))
-    from maison import appliquer
+    from marque import appliquer
     s = appliquer(balisage(urls_medias(s)), os.path.relpath(chemin, P()).replace(os.sep, '/'))
     os.makedirs(os.path.dirname(chemin), exist_ok=True)
     with open(chemin, 'w', encoding='utf-8') as o:
@@ -1601,6 +1601,10 @@ def construire(etat=None):
     sitemap(plan)
     from prestige import construire as lier_prestige
     lier_prestige(P(), biens_seuls=True)
+    from films import construire as lier_visites
+    lier_visites(fiches_seules=True)
+    from medias_site import plan_images
+    plan_images()
     n = liens_site()
     print('Fiches : %d (dont %d en ligne) · photos : %d biens · vidéos : %d · pages du site mises à jour : %d'
           % (len(faites), len(plan), len(ph), sum(1 for a in tous if a_video(a['ref'], medias)), n))
