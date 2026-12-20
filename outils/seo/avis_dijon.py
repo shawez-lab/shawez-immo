@@ -10,7 +10,7 @@ QUESTIONS = (
      ('base DVF géolocalisée', 'https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees')),
     ('Combien vaut un T3 à Dijon ?',
      'De janvier à juin 2026, les 331 appartements de trois pièces vendus à Dijon ont atteint un prix médian de 155 000 €. '
-     'La moitié des ventes se situe entre 119 000 et 189 000 €. Pour situer votre T3, consultez les ventes de T3 de 55 à 65 m² par quartier de 2023 à 2025. Comparez ensuite les biens à surface et état proches.',
+     'La moitié des ventes se situe entre 119\u202f000 et 189\u202f000 €. Pour situer votre T3, consultez les ventes de T3 de 55 à 65 m² par quartier de 2023 à 2025. Comparez ensuite les biens à surface et état proches.',
      ('consultez les ventes de T3 de 55 à 65 m² par quartier de 2023 à 2025','#t3-dijon')),
     ('Quel délai prévoir pour recevoir mon avis de valeur ?',
      'Je vous précise le délai lors de notre premier échange. Il dépend des caractéristiques du bien, des documents disponibles et de la nécessité d’une visite. '
