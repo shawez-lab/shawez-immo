@@ -9,8 +9,8 @@ import comparaisons_dijon as local
 
 SERVICE = "https://shawez-immo.com/agent-immobilier-dijon/"
 AGENT = """<div id="choix-dijon">
-<p class="lede">Dans le centre de Dijon, deux appartements vendus le même mois avaient 12&nbsp;m² de différence et seulement 3&#8239;100&nbsp;€ d’écart. <a href="#vente-centre-dijon">Comment choisir celui qui ressemble au vôtre&nbsp;?</a></p>
-<nav aria-label="Avant de choisir votre agent"><a href="#secteurs-agent">Les 9 quartiers</a><a href="/estimation-immobiliere-dijon/#prix-dijon-direct">Appartements vendus</a><a href="/estimation-immobiliere-dijon/#maisons-dijon">Maisons vendues</a><a href="/avis/">Avis clients</a><a href="/honoraires/">Honoraires</a><a href="/conseils-vendeurs/choisir-agent-immobilier-dijon/#7-dix-questions-a-poser">Dix questions à poser</a></nav>__AVIS__</div>"""
+<p class="lede">Selon les données publiques DVF, dans le centre de Dijon, deux appartements vendus le même mois avaient 12&nbsp;m² de différence et seulement 3&#8239;100&nbsp;€ d’écart. <a href="#vente-centre-dijon">Comment choisir celui qui ressemble au vôtre&nbsp;?</a></p>
+<nav aria-label="Avant de choisir votre agent"><a href="#secteurs-agent">Les 9 quartiers</a><a href="/estimation-immobiliere-dijon/#prix-dijon-direct">Prix des appartements (DVF)</a><a href="/estimation-immobiliere-dijon/#maisons-dijon">Prix des maisons (DVF)</a><a href="/avis/">Avis clients</a><a href="/honoraires/">Honoraires</a><a href="/conseils-vendeurs/choisir-agent-immobilier-dijon/#7-dix-questions-a-poser">Dix questions à poser</a></nav>__AVIS__</div>"""
 STYLE_AGENT = """<style id="style-choix-dijon">
 #choix-dijon a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
 #choix-dijon nav{display:flex;flex-wrap:wrap;gap:0 1.25rem;align-items:center;margin-top:.65rem}

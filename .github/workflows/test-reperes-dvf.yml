@@ -1,0 +1,4 @@
+name: Test repères DVF
+on: {pull_request: {paths: ['outils/**', 'agent-immobilier-dijon/**', '.github/workflows/test-reperes-dvf.yml']}}
+permissions: {contents: read}
+jobs: {test: {runs-on: ubuntu-latest, steps: [{uses: actions/checkout@v5}, {run: "sed -i 's/Selon les données publiques DVF, dans le centre de Dijon/AVANT_TEST_DVF/' agent-immobilier-dijon/index.html && grep -Fq AVANT_TEST_DVF agent-immobilier-dijon/index.html && python3 outils/build.py --chat-only && grep -Fq 'Selon les données publiques DVF, dans le centre de Dijon' agent-immobilier-dijon/index.html && ! grep -Fq AVANT_TEST_DVF agent-immobilier-dijon/index.html && grep -Fq 'href=\"/estimation-immobiliere-dijon/#prix-dijon-direct\">Prix des appartements (DVF)' agent-immobilier-dijon/index.html && grep -Fq 'href=\"/estimation-immobiliere-dijon/#maisons-dijon\">Prix des maisons (DVF)' agent-immobilier-dijon/index.html"}]}}
