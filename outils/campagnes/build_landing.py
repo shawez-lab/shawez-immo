@@ -49,6 +49,7 @@ PAGES = [
         'h1': 'Votre bien en vente,<br><em>avec un plan écrit</em> dès le premier jour.',
         'intro': "Une vente qui traîne, c'est rarement le bien : c'est un prix posé au hasard, une annonce qui ne donne pas envie, des acheteurs qu'on attend au lieu d'aller les chercher. Avant de signer quoi que ce soit, vous savez ce qui sera fait, et quand.",
         'video': 'vendre-en-60-jours',
+        'publication_film': '2026-12-19T21:32:34+01:00',  # ajout du MP4, 9968856f8
         'video_alt': "Shawez Ali présente son plan de vente sur 60 jours, dans les rues de Dijon",
         'etapes_titre': 'Le plan, étape par étape',
         'etapes': [
@@ -81,6 +82,7 @@ PAGES = [
         'h1': 'Il ne se vend pas ?<br><em>Avant de baisser le prix</em>, trouvez ce qui bloque.',
         'intro': "Baisser trop vite coûte de l'argent. Ne rien changer coûte du temps. Souvent, le problème n'est pas là où on le cherche : un regard extérieur voit ce que vous ne voyez plus.",
         'video': 'second-avis',
+        'publication_film': '2026-12-19T21:32:34+01:00',  # ajout du MP4, 9968856f8
         'video_alt': "Shawez Ali explique le second avis pour un bien déjà en vente à Dijon",
         'etapes_titre': 'Ce que le second avis regarde',
         'etapes': [
@@ -184,7 +186,7 @@ def page(p):
              'publisher': {'@id': entites.PERSONNE}},
             personne, entites._agence(),
             {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': r}} for q, r in p['faq']]},
-            {'@type': 'VideoObject', 'name': p['titre'], 'description': p['video_alt'], 'thumbnailUrl': SITE + poster, 'contentUrl': SITE + film, 'uploadDate': '2026-12-19'},
+            {'@type': 'VideoObject', 'name': p['titre'], 'description': p['video_alt'], 'thumbnailUrl': SITE + poster, 'contentUrl': SITE + film, 'uploadDate': p['publication_film']},
         ],
     }
     # « depuis » ne s'affiche pas si le bien n'est pas encore en vente (second avis)
@@ -204,6 +206,8 @@ def page(p):
 <link rel="icon" href="/favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256">
 <link rel="icon" href="/favicon.png?v=porte" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=porte">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/assets/maison/icone.svg">
+<link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Shawez Ali — Agent immobilier à Dijon et en Bourgogne">
@@ -212,6 +216,7 @@ def page(p):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}{poster}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{SITE}{poster}">
 <link rel="preload" href="/assets/fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 <style>

@@ -31,12 +31,14 @@ def specifications():
        'et les travaux votés influencent la comparaison. Préparez les documents de copropriété : '
        'règlement, procès-verbaux d’assemblées générales, charges et informations sur les travaux.</p>'
        '<p><a class="link" href="/conseils-vendeurs/centre-ville-dijon-distribution-copropriete-appartement/">Le guide pour présenter un appartement du centre-ville</a> '
-       'et <a class="link" href="/estimation-immobiliere-dijon/centre-ville/">les ventes DVF du Centre-Ville</a>.</p>', []),
+       'et <a class="link" href="/estimation-immobiliere-dijon/centre-ville/">les ventes DVF du Centre-Ville</a>.</p>'
+       '<p>Trois visites d’archives montrent des détails à filmer avant la vente. Aux <a class="link" href="/videos/dijon-antiquaires-sous-les-toits/">Antiquaires</a>, regardez la hauteur de la douche sous la pente. Dans cet <a class="link" href="/videos/appartement-immeuble-ancien/">appartement ancien</a>, regardez où se place la table près des fenêtres. La visite du <a class="link" href="/videos/dijon-appartement-parquet/">séjour sur parquet du centre de Dijon</a> se poursuit dans les deux chambres, dont l’une a conservé sa cheminée.</p>', []),
       ('immeuble', 'Vendre un immeuble à Dijon', 'Vendre votre immeuble <em>à Dijon.</em>',
        '<p>Pour un immeuble de rapport ou mixte, le dossier s’élargit : loyers, baux, occupation, '
        'charges, travaux et diagnostics. L’investisseur examine les revenus et les dépenses du bâtiment '
        'autant que son état et sa situation.</p><p>Réunissez les baux, les quittances, les charges, les '
-       'plans et les factures disponibles ; nous vérifions ensemble les pièces adaptées au dossier.</p>', []),
+       'plans et les factures disponibles ; nous vérifions ensemble les pièces adaptées au dossier.</p>'
+       '<p>Un plan par étage aide à repérer chaque logement du tableau des lots. Dans cette <a class="link" href="/videos/immeuble-appartements-meubles/">visite d’archives d’un immeuble meublé à Dijon</a>, comparez la place du lit et l’agencement de la salle d’eau d’un appartement à l’autre.</p>', []),
     ]
     pages = []
     for type_, titre, h1, preparation, autres in sujets:

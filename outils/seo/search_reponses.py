@@ -269,7 +269,9 @@ def liens(s, chemin):
         '/': [('Choisir un agent immobilier à Dijon', '/conseils-vendeurs/choisir-agent-immobilier-dijon/')],
         '/agent-immobilier-dijon/': [('Choisir un agent immobilier à Dijon', '/conseils-vendeurs/choisir-agent-immobilier-dijon/')],
         '/avis/': [('Choisir un agent immobilier à Dijon', '/conseils-vendeurs/choisir-agent-immobilier-dijon/')],
-        '/vendre-bien-immobilier-dijon/': [('Vendre sa maison à Dijon', '/vendre-maison-dijon/'), ('Vendre son appartement à Dijon', '/vendre-appartement-dijon/'), ('Vendre un immeuble à Dijon', '/vendre-immeuble-dijon/'), ('Pourquoi le mandat exclusif ?', '/conseils-vendeurs/mandat-exclusif-ou-mandat-simple/')],
+        '/vendre-bien-immobilier-dijon/': [('Vendre sa maison à Dijon', '/vendre-maison-dijon/'), ('Vendre son appartement à Dijon', '/vendre-appartement-dijon/'), ('Vendre un immeuble à Dijon', '/vendre-immeuble-dijon/'), ('Pourquoi le mandat exclusif ?', '/conseils-vendeurs/mandat-exclusif-ou-mandat-simple/'),
+            ('Comment organiser les 60 premiers jours de vente ?', '/vendre-en-60-jours/'),
+            ('Votre bien est déjà en vente ? Demander un second avis', '/second-avis/')],
         '/immobilier-professionnel-dijon/': [('Vendre un immeuble à Dijon', '/vendre-immeuble-dijon/')],
     }
     if chemin not in cibles:
