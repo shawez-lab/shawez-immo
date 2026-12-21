@@ -76,8 +76,13 @@ function deuxPointsIA(t) {
 
 // Dans ManyChat, le bouton « Dossier du bien » ouvre toujours le champ dm_fiche_url. S'il est vide, la personne
 // tombe sur une page d'erreur my.many.chat (cas réels du 16 au 21/12/2026). Aucun message ne part donc sans lien.
-const lienSur = (obj) => obj && obj.envoyer === 'oui' && !/^https:\/\/[^\s{}]+$/.test(String(obj.fiche_url || ''))
-  ? { ...obj, fiche_url: BIENS } : obj;
+const LIEN_OK = /^https:\/\/[^\s{}]+$/;
+const lienSur = (obj) => {
+  if (!obj || obj.envoyer !== 'oui') return obj;
+  const fiche_url = LIEN_OK.test(String(obj.fiche_url || '')) ? obj.fiche_url : BIENS;
+  // Même garde pour le bouton « Visite en vidéo » (dm_video_url) des flux dédiés.
+  return { ...obj, fiche_url, video_url: LIEN_OK.test(String(obj.video_url || '')) ? obj.video_url : fiche_url };
+};
 const json = (status, obj) => new Response(JSON.stringify(lienSur(obj)), {
   status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
 });

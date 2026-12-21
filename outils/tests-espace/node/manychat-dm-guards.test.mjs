@@ -723,6 +723,7 @@ for (const [cas, data] of Object.entries({
     assert.equal(body.envoyer, 'oui');
     assert.equal(body.bien_ref, '544-545');
     assert.equal(body.fiche_url, FICHE_544);
+    assert.equal(body.video_url, FICHE_544);
     assert.match(body.message, /159 000 €/);
     assert.match(body.message, /Quels jours/);
     assert.equal(f.modelCalls, 0);
