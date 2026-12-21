@@ -74,7 +74,11 @@ function deuxPointsIA(t) {
   });
 }
 
-const json = (status, obj) => new Response(JSON.stringify(obj), {
+// Dans ManyChat, le bouton « Dossier du bien » ouvre toujours le champ dm_fiche_url. S'il est vide, la personne
+// tombe sur une page d'erreur my.many.chat (cas réels du 16 au 21/12/2026). Aucun message ne part donc sans lien.
+const lienSur = (obj) => obj && obj.envoyer === 'oui' && !/^https:\/\/[^\s{}]+$/.test(String(obj.fiche_url || ''))
+  ? { ...obj, fiche_url: BIENS } : obj;
+const json = (status, obj) => new Response(JSON.stringify(lienSur(obj)), {
   status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
 });
 
@@ -202,8 +206,34 @@ async function videosDuMoment(env, request, jour) {
 
 // Une demande VISITE ne doit jamais hériter du dernier bien d'un contact.
 // Seul le registre public associe le Reel ou le mot de l'automatisation à un PDF validé.
-const PRECISION_VISITE = 'Pouvez-vous me renvoyer la vidéo ou me dire de quel bien il s’agit ? Je pourrai vous envoyer le bon dossier et voir avec vous quand le visiter.';
+// ManyChat ne transmet pas une vidéo partagée en privé : demander le bien ou son prix, jamais de renvoyer la vidéo.
+const PRECISION_VISITE = 'Merci pour votre message. Le bouton « Dossier du bien » ouvre tous mes biens en vente, avec les photos et les prix. Dites-moi lequel vous avez vu, ou simplement le prix affiché dans la vidéo, et vos disponibilités en semaine. On cale la visite ensemble.';
+const PRECISION_AVANT_2112 = 'Pouvez-vous me renvoyer la vidéo ou me dire de quel bien il s’agit ? Je pourrai vous envoyer le bon dossier et voir avec vous quand le visiter.';
 const motsVisite = s => sansAccents(s).replace(/[^a-z0-9]+/g, ' ').trim();
+// Sans PDF dédié, la fiche publique du bien est son dossier. Vaut pour tout bien en vente relié par
+// un mot-clé, un Reel du registre, son nom ou son prix exact. Un bien sous offre ou retiré garde son propre circuit.
+async function ficheVisite(env, request, cle) {
+  let bien;
+  try { bien = await trouverBien(env, request, cle, true); }
+  catch (e) { if (e instanceof BienIndisponible) return null; throw e; }
+  if (!bien || !/^https:\/\/shawez-immo\.com\/biens\/[a-z0-9-]+\/$/.test(bien.lien || '')) return null;
+  const en = /anglais/.test(bien.langue || '');
+  const detail = [bien.type.split(' - ')[0], bien.commune && (en ? 'in ' : 'à ') + bien.commune].filter(Boolean).join(' ');
+  const resume = [detail, bien.prix].filter(Boolean).join(', ');
+  return { bien, pdf: bien.lien, en, cle,
+    texte: en ? `Here is the full file with photos and details. ${resume}.` : bien.message_visite || `Voici le dossier, avec les photos et tous les détails. ${resume}.` };
+}
+
+// « 159 000 € » ou « 159000 » : le prix affiché en grand dans la vidéo désigne le bien s'il est le seul en vente à ce prix.
+async function clePrix(env, request, texte) {
+  const nombres = [...String(texte || '').matchAll(/\d[\d\s.\u00a0\u202f]*\d/g)].map(m => Number(m[0].replace(/\D/g, ''))).filter(n => n >= 20000);
+  if (new Set(nombres).size !== 1) return '';
+  let annonces;
+  try { annonces = (await lireJson(env, request, '/annonces.json')).annonces; } catch { return ''; }
+  const refs = Object.entries(annonces || {}).filter(([, a]) => a?.status === 'en vente' && Number(a.prix) === nombres[0]).map(([ref]) => ref);
+  return refs.length === 1 ? 'ref:' + refs[0] : '';
+}
+
 async function dossierVisite(env, request, { jour, post, commentaire, aveugle, reelEntree, precisionDemandee }) {
   const origine = idReel(post);
   // Une personne peut préciser le logement en collant le lien demandé dans son DM.
@@ -235,8 +265,14 @@ async function dossierVisite(env, request, { jour, post, commentaire, aveugle, r
   if (!candidats.length) {
     if (reelEntree) return null;
     if (aveugle) {
-      if (!generique) await trouverBien(env, request, post);
+      // Flux d'un bien précis (mot-clé ou Reel connu) sans texte transmis : son dossier, jamais une question.
+      if (!generique && await trouverBien(env, request, post)) return ficheVisite(env, request, id);
       return ambigu;
+    }
+    if (generique && nomme) {
+      const cle = await clePrix(env, request, commentaire) || await motCle(env, request, commentaire);
+      const fiche = cle && await ficheVisite(env, request, cle);
+      if (fiche) return fiche;
     }
     if (!demande && mot !== 'visite') {
       if (nomme && !precisionDemandee && generique) return ambigu;
@@ -280,18 +316,18 @@ function reponseVisite(d, prenom, dejaEcrit, fil, publicIg) {
   const salut = dejaEcrit ? '' : (d.en ? 'Hi' : 'Bonjour') + nom + ',\n';
   if (d.preciser) {
     const texte = salut + PRECISION_VISITE;
-    return { ...blocManyChat(texte, null, false), fiche_url: '' };
+    return blocManyChat(texte, null, true);
   }
   const question = d.en ? 'Which days and times would work for you to come and see it?' :
     'Quels jours et à quelles heures seriez-vous disponible pour une visite ?';
   const texte = avecRappelAbo(salut + d.texte + '\n' + question, fil, { commentairePublic: publicIg, en: d.en });
   if (texte.length > 640) throw new BienIndisponible();
-  const buttons = [
+  const buttons = d.video ? [
     { type: 'url', caption: d.en ? 'Open the PDF' : 'Ouvrir le PDF', url: d.pdf },
     { type: 'url', caption: d.en ? 'Watch the tour' : 'Visite en vidéo', url: d.video },
-  ];
+  ] : [{ type: 'url', caption: d.en ? 'See the property' : 'Dossier du bien', url: d.pdf }];
   return { version: 'v2', content: { type: 'instagram', messages: [{ type: 'text', text: texte, buttons }] },
-    message: texte, fiche_url: d.pdf, video_url: d.video, bien_ref: d.bien.ref };
+    message: texte, fiche_url: d.pdf, video_url: d.video || '', bien_ref: d.bien.ref };
 }
 
 // Un Reel identifié sur une annonce indisponible ne doit pas retomber sur
@@ -305,7 +341,7 @@ async function trouverBien(env, request, post, pourVisite = false) {
   try { registre = await lireJson(env, request, '/videos-biens.json'); }
   catch { throw new BienIndisponible(); }
   if (!registre || typeof registre !== 'object') throw new BienIndisponible();
-  const entree = /^mot:/.test(id)
+  const entree = /^ref:/.test(id) ? { ref: id.slice(4) } : /^mot:/.test(id)
     ? Object.entries(registre.motscles || {}).find(([k]) => `mot:${sansAccents(k)}` === id)?.[1]
     : (registre.videos || {})[id];
   if (!entree) return null;
@@ -337,7 +373,7 @@ async function trouverBien(env, request, post, pourVisite = false) {
   const a = ref && annonces[ref];
   if (!a || !['en vente', 'sous offre', 'sous compromis'].includes(a.status)) throw new BienIndisponible();
   if (pourVisite && a.status !== 'en vente') throw new BienIndisponible();
-  return { ...ficheDepuisAnnonce(ref, a), ...langue };
+  return { ...ficheDepuisAnnonce(ref, a), ...langue, ...(entree.message ? { message_visite: entree.message } : {}) };
 }
 
 const CONSIGNES = `Tu écris, au nom de Shawez Ali, agent immobilier chez Gravelin Immo à Dijon, un message privé Instagram
@@ -567,6 +603,7 @@ const FORMULES_CLOTURE = ['pas pour l instant', 'pas pour le moment', 'pas maint
   'non', 'ok', 'okay', 'oki', 'd accord', 'daccord', 'super', 'parfait', 'top', 'cool', 'genial', 'a toi', 'a vous', 'bien', 'aussi', 'et', 'encore', 'de meme'];
 function estCloture(t) {
   let x = String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (/\d/.test(String(t || ''))) return false;   // « 159 000 € » ou « 14 h » répond à une question, ce n'est pas un au revoir
   if (!x) return /\S/.test(String(t || ''));   // seulement des emojis / ponctuation
   for (const f of FORMULES_CLOTURE) x = x.replace(new RegExp('\\b' + f + '\\b', 'g'), ' ');
   return !x.replace(/\s+/g, '');
@@ -920,7 +957,7 @@ export async function onRequest({ request, env }) {
     // Les exclusions, le STOP, la limite de messages et les contrôles D1 précèdent ce point.
     const aveugle = !prive && source !== 'whatsapp' && intention !== 'vendre' && (!commentaire || COMMENTAIRE_INCONNU.test(commentaire));
     const dernierEnvoi = fil.findLast(m => m.sens === 'out');
-    const precisionDemandee = prive && dernierEnvoi?.texte?.endsWith(PRECISION_VISITE) &&
+    const precisionDemandee = prive && [PRECISION_VISITE, PRECISION_AVANT_2112].some(p => dernierEnvoi?.texte?.includes(p)) &&
       Date.parse(dernierEnvoi.cree) >= Date.now() - 864e5;
     const visite = source !== 'whatsapp' && intention !== 'vendre'
       ? await dossierVisite(env, request, { jour, post, commentaire, aveugle, reelEntree, precisionDemandee }) : null;

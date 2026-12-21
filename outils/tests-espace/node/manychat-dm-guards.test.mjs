@@ -409,12 +409,14 @@ function verifierPrecision(f, {status, body}) {
   assert.equal(body.envoyer, 'oui');
   assert.equal(body.origine, 'preciser');
   assert.equal(body.bien_ref, '');
-  assert.equal(body.fiche_url, '');
+  // Un champ vide ouvrait une page d'erreur my.many.chat (16 au 21/12/2026).
+  assert.equal(body.fiche_url, 'https://shawez-immo.com/biens-a-vendre-dijon/');
   assert.match(body.message, /vid[ée]o|reel/i);
+  assert.doesNotMatch(body.message, /renvoyer la vid/i);
   assert.doesNotMatch(body.message, /notre[ -]?dame|329\s*900|119\s*000|https?:\/\//i);
   assert.equal(body.content.messages.length, 1);
   assert.equal(body.content.messages[0].text, body.message);
-  assert.equal(body.content.messages[0].buttons?.length || 0, 0);
+  assert.ok(body.content.messages[0].buttons.every(b => /^https:\/\//.test(b.url)));
 }
 
 for (const post of REELS_ND) {
@@ -702,4 +704,59 @@ test('Une panne de réservation ne donne pas une seconde réponse',async t=>{
   blocked(await f.call(VISITE_ND),'priorite_reel');
   blocked(await f.call(VIDE_GENERAL),'priorite_reel');
   assert.equal(nbSorties(f),0);
+});
+
+const FICHE_544 = 'https://shawez-immo.com/biens/544-545-appartement-dijon/';
+function studios(t) {
+  const f = visite(t);
+  f.annonces['544-545'] = {ref:'544-545', type:'Appartement', commune:'Dijon', prix:159000, status:'en vente', caracteristiques:{prix_vente:'159 000 €'}};
+  return f;
+}
+for (const [cas, data] of Object.entries({
+  'flux du mot sans texte transmis': {source:'reel', post:'mot:moulins', comment:GENERAL.comment},
+  'flux du mot et VISITE': {source:'reel', post:'mot:moulins', comment:''},
+  'message privé qui nomme le bien': {source:'dm', post:'dm', comment:'visite moulins'},
+})) {
+  test('Sans PDF dédié, la fiche du bien est le dossier, ' + cas, async t => {
+    const f = studios(t);
+    const {body} = await f.call(data);
+    assert.equal(body.envoyer, 'oui');
+    assert.equal(body.bien_ref, '544-545');
+    assert.equal(body.fiche_url, FICHE_544);
+    assert.match(body.message, /159 000 €/);
+    assert.match(body.message, /Quels jours/);
+    assert.equal(f.modelCalls, 0);
+  });
+}
+for (const reponse of ['159 000 €', 'celui à 159000', 'les studios rue des Moulins']) {
+  test('Après la demande de précision, « ' + reponse + ' » donne le bon dossier', async t => {
+    const f = studios(t);
+    const dm = {post:'dm', source:'dm', comment:'VISITE'};
+    verifierPrecision(f, await f.call(dm));
+    const {body} = await f.call({...dm, comment:reponse, event_id:'suite'});
+    assert.equal(body.fiche_url, FICHE_544);
+    assert.equal(f.modelCalls, 0);
+  });
+}
+test('Un prix partagé par deux biens ne désigne aucun bien au hasard', async t => {
+  const f = studios(t);
+  f.annonces['999'] = {...f.annonces['544-545'], ref:'999'};
+  const dm = {post:'dm', source:'dm', comment:'VISITE'};
+  await f.call(dm);
+  f.modelReply = 'HORS_SUJET';
+  const {body} = await f.call({...dm, comment:'159 000 €', event_id:'suite'});
+  assert.notEqual(body.fiche_url, FICHE_544);
+});
+test('Le bien vendu ne donne plus son dossier', async t => {
+  const f = studios(t);
+  f.annonces['544-545'].status = 'retirée';
+  const {body} = await f.call({source:'reel', post:'mot:moulins', comment:GENERAL.comment});
+  assert.equal(body.envoyer, 'non');
+});
+test('Aucun message ne part avec un bouton sans lien', async t => {
+  const f = studios(t);
+  f.seedResponses(2);
+  const {body} = await f.call({source:'dm', post:'dm', comment:'bonjour'});
+  assert.equal(body.envoyer, 'oui');
+  assert.match(body.fiche_url, /^https:\/\//);
 });
