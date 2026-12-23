@@ -4902,7 +4902,6 @@
   "assets/maison/reels/loft.mp4": "assets/maison/reels/loft-spa-dijon-extrait.mp4",
   "assets/maison/reels/objectif.mp4": "assets/maison/reels/photo-immobiliere-shawez-ali-extrait.mp4",
   "assets/maison/reels/parcours.mp4": "assets/maison/reels/shawez-ali-photo-immobilier-extrait.mp4",
-  "assets/maison/reels/portail.mp4": "assets/maison/reels/portail-trois-maisons-extrait.mp4",
   "assets/maison/saint-gervais-1200.webp": "assets/maison/chateau-saint-gervais-en-valliere-parc-1200.webp",
   "assets/maison/saint-gervais-640.webp": "assets/maison/chateau-saint-gervais-en-valliere-parc-640.webp",
   "assets/maison/salon-640.webp": "assets/maison/salon-miroir-dore-tapisserie-640.webp",
@@ -4926,8 +4925,6 @@
   "film-equipe-poster-960.webp": "longere-pierre-cour-poster-960.webp",
   "film-equipe-poster.webp": "longere-pierre-cour-poster.webp",
   "film-equipe.mp4": "longere-pierre-cour.mp4",
-  "v1-poster.webp": "trois-maisons-cour-portail-poster.webp",
-  "v1.mp4": "trois-maisons-cour-portail.mp4",
   "v10-poster.webp": "budget-achat-immobilier-poster.webp",
   "v10.mp4": "budget-achat-immobilier.mp4",
   "v13-poster.webp": "hotel-dijon-21-chambres-poster.webp",
@@ -5029,7 +5026,6 @@
   "assets/maison/reels/maison-cheveche-bourgogne-extrait.mp4": "Maison Chevêche en Bourgogne",
   "assets/maison/reels/photo-immobiliere-shawez-ali-extrait.mp4": "Shawez Ali derrière l’objectif",
   "assets/maison/reels/piscine-corcelles-anglais-extrait.mp4": "Présentation en anglais au bord de la piscine à Corcelles",
-  "assets/maison/reels/portail-trois-maisons-extrait.mp4": "Trois maisons derrière le portail",
   "assets/maison/reels/shawez-ali-photo-immobilier-extrait.mp4": "Shawez Ali, de la photographie à l’immobilier",
   "assets/maison/reels/terrasse-chevigny-saint-sauveur-extrait.mp4": "Appartement avec terrasse à Chevigny-Saint-Sauveur",
   "assets/videos/hotel-particulier-beaune-anglais.mp4": "Visite en anglais d’un hôtel particulier à Beaune",
@@ -5060,7 +5056,6 @@
   "t4-chenove-grands-crus-terrasses.mp4": "T4 avec deux terrasses dans le quartier des Grands Crus à Chenôve",
   "t4-dijon-deux-balcons.mp4": "Quatre-pièces avec deux balcons à Dijon",
   "tournage-visite-jardin-hamac.mp4": "Tournage de la visite au jardin avec hamac",
-  "trois-maisons-cour-portail.mp4": "Trois maisons autour d’une cour",
   "verifications-avant-visite.mp4": "Trois vérifications avant de visiter un bien"
  }
 }

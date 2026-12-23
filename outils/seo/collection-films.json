@@ -439,36 +439,6 @@
     "piste": "/assets/maison/t3-dijon-balcon-cave-parking.vtt",
     "partiel": true
   },
-  "v1": {
-    "slug": "trois-maisons-portail",
-    "titre": "Le Presbytère de Culètre, gîte de dix places",
-    "description": "Un portail rouge ouvre sur les trois bâtiments du Presbytère de Culètre. La visite montre les poutres au plafond et la disposition des chambres.",
-    "reperes": [
-      [
-        3,
-        "Le portail rouge"
-      ],
-      [
-        9,
-        "Les poutres apparentes"
-      ],
-      [
-        21,
-        "La chambre"
-      ]
-    ],
-    "categorie": "Visites",
-    "fichier": "/trois-maisons-cour-portail.mp4",
-    "image": "/trois-maisons-cour-portail-poster.webp",
-    "lien": [
-      "/biens-a-vendre-dijon/",
-      "Voir les biens disponibles"
-    ],
-    "largeur": 640,
-    "hauteur": 1136,
-    "transcription": "Derrière ce portail, il y en a pas une maison, il y en a trois. Dix personnes peuvent dormir ici cette nuit et personne se marche dessus. Ici vivait un curé. Maintenant, il y a piano, baby-foot, cheminée et 3 000 mètres carrés de jardin.",
-    "piste": "/assets/maison/trois-maisons-cour-portail.vtt"
-  },
   "v40": {
     "slug": "maison-jardin-fenetres",
     "titre": "Une maison de 230 m² avec jardin",

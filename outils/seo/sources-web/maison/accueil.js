@@ -55,7 +55,6 @@
     ["terrasse-chevigny-saint-sauveur-extrait", "Appartement avec terrasse", "Chevigny-Saint-Sauveur", 8],
     ["jardin-hamac-dijon-extrait", "Du jardin au hamac", "Dijon", 7],
     ["hotel-21-chambres-dijon-extrait", "Les 21 chambres", "Dijon", 6],
-    ["portail-trois-maisons-extrait", "Derrière le portail", "Trois maisons", 4],
     ["maison-cheveche-bourgogne-extrait", "Maison Chevêche", "Bourgogne", 9],
     ["photo-immobiliere-shawez-ali-extrait", "Derrière l’objectif", "La photo immobilière", 9],
     ["shawez-ali-photo-immobilier-extrait", "Shawez Ali", "De la photo à l’immobilier", 6]

@@ -429,15 +429,4 @@
       <video:publication_date>2026-09-23T13:47:38+02:00</video:publication_date>
     </video:video>
   </url>
-  <url>
-    <loc>https://shawez-immo.com/videos/trois-maisons-portail/</loc>
-    <video:video>
-      <video:thumbnail_loc>https://shawez-immo.com/trois-maisons-cour-portail-poster.webp</video:thumbnail_loc>
-      <video:title>Le Presbytère de Culètre, gîte de dix places</video:title>
-      <video:description>Un portail rouge ouvre sur les trois bâtiments du Presbytère de Culètre. La visite montre les poutres au plafond et la disposition des chambres.</video:description>
-      <video:content_loc>https://shawez-immo.com/trois-maisons-cour-portail.mp4</video:content_loc>
-      <video:duration>36</video:duration>
-      <video:publication_date>2026-09-23T13:49:02+02:00</video:publication_date>
-    </video:video>
-  </url>
 </urlset>
