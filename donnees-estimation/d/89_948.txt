@@ -1,0 +1,8 @@
+[116800,"LE VILLAGE","Marcilly Et Dracy",6]
+[160000,"RUE DE LA CHAPELLE","Sainte-Colombe",26]
+[28000,"RUE DU PRE SIMONY","Sainte-Colombe",8]
+[50000,"RUE DES GRANGEOTS","Sainte-Colombe",9]
+[261000,"RUE AVAU","Sainte-Colombe",23]
+[112000,"LE VILLAGE","Arnay-sous-Vitteaux",16]
+[135000,"CHAMP PIQUET","Arnay-sous-Vitteaux",27]
+[150000,"CHAMP PIQUET","Arnay-sous-Vitteaux",8]

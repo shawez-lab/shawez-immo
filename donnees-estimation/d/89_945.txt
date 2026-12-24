@@ -1,0 +1,7 @@
+[138200,"RUE CHARRIERE CAILLOT","Chailly-sur-Armancon",3]
+[178000,"RUE DU MOULIN","Chailly-sur-Armancon",10]
+[130000,"GRANDE RUE","Chailly-sur-Armancon",22]
+[35000,"RUE GRANDE RUE","Chailly-sur-Armancon",9]
+[160000,"GRANDE RUE","Chailly-sur-Armancon",4]
+[314000,"RUE DE LA BRUILLE","Chailly-sur-Armancon",16]
+[87000,"GRANDE RUE","Chailly-sur-Armancon",20]

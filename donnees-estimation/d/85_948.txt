@@ -1,0 +1,5 @@
+[155500,"RUE D AISY","Le-Val-Larrey",14]
+[326750,"PL DU LARREY","Le-Val-Larrey",27]
+[90000,"RUE DE BIERRE","Le-Val-Larrey",17]
+[120000,"RUE DES PUITS","Montigny-Saint-Barthelemy",10]
+[35000,"RUE DE L EGLISE","Montigny-Saint-Barthelemy",24]

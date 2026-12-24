@@ -1,0 +1,7 @@
+[70000,"LE VILLAGE","Champagny",20]
+[50000,"LE VILLAGE","Champagny",26]
+[195000,"RENTE DU VAL DE LA SAULE","Vaux-Saules",18]
+[60000,"RLE DES ARNOTS","Poncey-sur-L Ignon",18]
+[224400,"GRANDE RUE","Poncey-sur-L Ignon",15]
+[15000,"CHE DE FONTENILLE","Poncey-sur-L Ignon",9]
+[245000,"RUE HAUTE","Poncey-sur-L Ignon",20]

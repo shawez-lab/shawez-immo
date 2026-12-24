@@ -1,0 +1,3 @@
+[43000,"CHE DES HUCHES","Asnieres-en-Montagne",24]
+[60500,"GRANDE RUE","Asnieres-en-Montagne",3]
+[91700,"RUE DE LA CROISOTTE","Asnieres-en-Montagne",8]

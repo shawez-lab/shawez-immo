@@ -1,0 +1,7 @@
+[72000,"GRANDE RUE","Samerey",29]
+[130000,"GRANDE RUE","Samerey",14]
+[120000,"GRANDE RUE","Samerey",7]
+[128000,"RTE DE SAINT FRANCOIS","Samerey",12]
+[155000,"ES GRANDS PRES","Saint-Seine-en-Bache",22]
+[260000,"RUE DE SAINT FRANCOIS","Saint-Seine-en-Bache",25]
+[280233,"RUE DE SAINT FRANCOIS","Saint-Seine-en-Bache",29]

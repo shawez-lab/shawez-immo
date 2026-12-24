@@ -1,0 +1,6 @@
+[135550,"GR GRANDE RUE","Grosbois-en-Montagne",20]
+[55000,"GR GRANDE RUE","Grosbois-en-Montagne",28]
+[275000,"GR GRANDE RUE","Grosbois-en-Montagne",27]
+[95100,"GRANDE RUE","Grosbois-en-Montagne",23]
+[187000,"GRANDE RUE","Grosbois-en-Montagne",16]
+[200000,"GRANDE RUE","Uncey-le-Franc",6]

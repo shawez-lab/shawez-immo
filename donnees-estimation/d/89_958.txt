@@ -1,0 +1,7 @@
+[230000,"FERME DE BELLEVUE","Pothieres",27]
+[63000,"RUE DU SAUVAGE","Noiron-sur-Seine",21]
+[70000,"RLE GIROT","Noiron-sur-Seine",11]
+[90000,"PL DE LA MAIRIE","Noiron-sur-Seine",19]
+[59000,"RUE DES CROTS","Noiron-sur-Seine",25]
+[18500,"RUE DU CARON","Noiron-sur-Seine",23]
+[140000,"VOIE DE MUSSY","Noiron-sur-Seine",27]

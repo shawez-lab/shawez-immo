@@ -1,8 +1,16 @@
-/* Fourchette indicative à partir des ventes réelles DVF (donnees-dvf/, produit par outils/dvf.py).
+/* Fourchette indicative à partir des ventes réelles DVF (donnees-estimation/, produit par outils/dvf.py).
 
-   1. Comparables : même type (appartement / maison), surface comparable, vendus dans les 3 dernières années
-      publiées, les plus proches de l'adresse. Le rayon s'élargit tant qu'il y a moins de 12 ventes.
-   2. Prix au m² de référence : la médiane des comparables.
+   1. Comparables : même type (appartement / maison), surface comparable, vendus dans les 36 derniers mois
+      publiés, les plus proches de l'adresse. Le rayon s'élargit tant qu'il y a moins de 12 ventes.
+   2. Prix au m² de référence : chaque vente est ramenée à la surface (et au terrain) du bien, puis on prend la médiane
+      en comptant davantage les ventes les plus proches, les plus semblables et les plus récentes (reference()).
+      L'écart avec la médiane simple est affiché, sur la ligne « Surface, terrain et ventes les plus proches ».
+      Essai du 24/12/2026 : les 14 484 ventes signées en Côte-d'Or de juillet 2024 à juin 2026, chaque semestre estimé
+      avec les 36 mois d'avant. Écart avec le prix signé (la moitié des ventes fait mieux) avec la médiane simple, puis
+      ainsi : à Dijon et 12 km autour, appartements 14,1 puis 13,0 %, maisons 15,3 puis 14,1 % ; ailleurs, appartements
+      19,3 puis 16,8 %, maisons 23,8 puis 21,8 %. Le progrès vaut aussi pour les maisons de 130 m² et plus (18,1 puis
+      16,3 %). Limite connue : les appartements de 90 m² et plus sortent environ 4 % trop bas en moyenne. Remettre en
+      plus chaque vente au niveau de prix du dernier semestre n'aidait pas : on ne le fait pas.
    3. Ajustements bornés selon l'état, l'étage et l'ascenseur, l'extérieur, le stationnement, l'époque.
    4. Fourchette : ± la moitié de l’écart interquartile (entre 5 et 10 % ; jusqu'à 12 % s'il y a peu de ventes
       ou s'il a fallu les chercher loin), arrondie. Le rayon affiché est la distance de la vente retenue la plus éloignée.
@@ -19,8 +27,13 @@ const RAYONS = {
 const VISE = 12;
 const MINI = 5;
 
+/* donnees-estimation/ : les 36 derniers mois publiés. donnees-dvf/ (années complètes, faites pour les pages de prix)
+   ne sert que si le premier dossier n'a pas été copié, par exemple sur le site de l'agence. */
+const DOSSIERS = ['/donnees-estimation', '/donnees-dvf'];
+
 const tuiles = new Map();
 let index = null;
+let dossier = DOSSIERS[0];
 
 async function lireJson(env, base, chemin) {
   const r = await env.ASSETS.fetch(new URL(chemin, base));
@@ -28,13 +41,17 @@ async function lireJson(env, base, chemin) {
   return r.json();
 }
 
-async function chargerIndex(env, base) {
-  if (!index) index = await lireJson(env, base, '/donnees-dvf/index.json');
+export async function chargerIndex(env, base) {
+  if (index) return index;
+  for (const d of DOSSIERS) {
+    const i = await lireJson(env, base, `${d}/index.json`).catch(() => null);
+    if (i) { dossier = d; index = i; break; }
+  }
   return index;
 }
 
 async function tuile(env, base, nom) {
-  if (!tuiles.has(nom)) tuiles.set(nom, index.tuiles.includes(nom) ? (await lireJson(env, base, `/donnees-dvf/t/${nom}.json`)) || [] : []);
+  if (!tuiles.has(nom)) tuiles.set(nom, index.tuiles.includes(nom) ? (await lireJson(env, base, `${dossier}/t/${nom}.json`)) || [] : []);
   return tuiles.get(nom);
 }
 
@@ -51,12 +68,63 @@ function quantile(tri, q) {
   return tri[b] + (tri[Math.min(b + 1, tri.length - 1)] - tri[b]) * (p - b);
 }
 
+/* ---------- Prix au m² de référence ----------
+   Effets mesurés sur les ventes simples de Côte-d'Or de 2021 à 2025, à secteur égal : le prix au m² baisse quand la
+   surface augmente et monte avec le terrain. Un bien 20 % plus grand vaut environ 4 % de moins au m². */
+const EFFET_SURFACE = { appartement: -0.19, maison: -0.23 };
+const EFFET_TERRAIN = 0.125;
+const ECART_MAX = 0.25;   // le prix de référence reste à 25 % au plus de la médiane simple
+const nMois = (aaaamm) => Math.floor(aaaamm / 100) * 12 + (aaaamm % 100);
+
+/* Quantile de valeurs qui n'ont pas toutes le même poids. */
+function quantilePondere(paires, q) {
+  const tri = paires.slice().sort((a, b) => a[0] - b[0]);
+  const vise = tri.reduce((s, p) => s + p[1], 0) * q;
+  let cumul = 0;
+  let avant = null;
+  for (const [v, p] of tri) {
+    const milieu = cumul + p / 2;
+    if (milieu >= vise) return avant ? avant[0] + (v - avant[0]) * ((vise - avant[1]) / (milieu - avant[1])) : v;
+    avant = [v, milieu];
+    cumul += p;
+  }
+  return avant[0];
+}
+
+/* comps : ventes retenues, triées par distance. dernier : mois (aaaamm) de la dernière vente publiée.
+   Rend le prix au m² de référence, son premier et son troisième quart, et « terrain » : le terrain a-t-il compté ? */
+export function reference(comps, r, dernier) {
+  const maison = r.type === 'maison';
+  // portée : la distance à laquelle une vente ne compte plus que pour un tiers, plus courte là où les ventes sont serrées
+  const portee = 0.7 * Math.max(100, comps[Math.min(VISE, comps.length) - 1].d);
+  // le terrain publié comprend le sol de la maison : une maison sans jardin a au moins son emprise
+  const terrain = maison && r.terrain != null && comps.some((c) => c.terrain > 0) ? Math.max(r.terrain, r.surface / 2) : null;
+  const paires = comps.map((c) => {
+    const taille = Math.log(r.surface / c.surface);
+    let prix = Math.log(c.pm2) + EFFET_SURFACE[r.type] * taille;
+    let poids = Math.exp(-c.d / portee - 0.5 * (taille / 0.35) ** 2 - 0.3 * Math.max(0, nMois(dernier) - nMois(c.mois)) / 12);
+    if (terrain != null) {
+      if (c.terrain > 0) {
+        const t = Math.log((terrain + 50) / (c.terrain + 50));
+        prix += EFFET_TERRAIN * t;
+        poids *= Math.exp(-0.5 * t ** 2);
+      } else poids *= 0.5;
+    }
+    return [prix, poids];
+  });
+  return {
+    m2: Math.exp(quantilePondere(paires, 0.5)), bas: Math.exp(quantilePondere(paires, 0.25)), haut: Math.exp(quantilePondere(paires, 0.75)),
+    terrain: terrain != null,
+  };
+}
+
 function arrondi(v) {
   const pas = v >= 500000 ? 5000 : 1000;
   return Math.round(v / pas) * pas;
 }
 
-export function ajustements(r) {
+/* terrainCompte : le terrain est déjà dans le prix de référence, on ne le compte pas une seconde fois. */
+export function ajustements(r, { terrainCompte = false } = {}) {
   const lignes = [];
   const add = (libelle, v) => { if (v) lignes.push([libelle, v]); };
   const etat = { travaux: -0.12, rafraichir: -0.05, bon: 0, neuf: 0.06 }[r.etat] || 0;
@@ -78,7 +146,7 @@ export function ajustements(r) {
     if (r.garage) add('Garage', 0.03);
     if (r.plain_pied) add('Plain-pied', 0.02);
     if (r.terrasse) add('Terrasse', 0.02);
-    if ((r.terrain || 0) >= 1500) add('Grand terrain', 0.03);
+    if (terrainCompte) { /* déjà compté */ } else if ((r.terrain || 0) >= 1500) add('Grand terrain', 0.03);
     else if (r.terrain != null && r.terrain < 150) add('Petit terrain', -0.03);
   }
   let total = lignes.reduce((s, [, v]) => s + v, 0);
@@ -151,6 +219,8 @@ async function chercher(env, base, idx, r, distant = true) {
   return { comps, recherche: rayon };
 }
 
+const moisDe = (jour) => +String(jour).slice(0, 4) * 100 + +String(jour).slice(5, 7);
+
 export async function estimer(env, requestUrl, r, { distant = true } = {}) {
   const base = new URL(requestUrl).origin;
   const idx = await chargerIndex(env, base);
@@ -159,6 +229,7 @@ export async function estimer(env, requestUrl, r, { distant = true } = {}) {
 
   if (!idx) return sans('donnees_absentes');
   const trouve = await chercher(env, base, idx, r, distant);
+  Object.assign(meta, trouve.periode);
   if (trouve.raison) return sans(trouve.raison);
   let { comps } = trouve;
   const recherche = trouve.recherche;
@@ -169,15 +240,16 @@ export async function estimer(env, requestUrl, r, { distant = true } = {}) {
   // rayon affiché : la distance réelle de la vente retenue la plus éloignée (arrondie aux 50 m supérieurs),
   // pas le rayon de recherche — on ne dit pas « à moins de 300 m » si tout est à moins de 150 m, ni l'inverse
   const rayon = Math.min(recherche, Math.max(50, Math.ceil(comps[comps.length - 1].d / 50) * 50));
-  const pm2 = comps.map((c) => c.pm2).sort((a, b) => a - b);
-  const med = quantile(pm2, 0.5);
-  const iqr = quantile(pm2, 0.75) - quantile(pm2, 0.25);
-  let marge = Math.max(0.05, Math.min(0.1, iqr / 2 / med));
+  const med = quantile(comps.map((c) => c.pm2).sort((a, b) => a - b), 0.5);
+  const ref = reference(comps, r, moisDe(meta.donnees_du));
+  const ecart = Math.max(-ECART_MAX, Math.min(ECART_MAX, ref.m2 / med - 1));
+  let marge = Math.max(0.05, Math.min(0.1, (ref.haut - ref.bas) / 2 / ref.m2));
   // peu de ventes, ou ventes cherchées loin : la fourchette s'élargit
   const loin = recherche >= RAYONS[r.type][4];
   if (comps.length < 10 || loin) marge = Math.min(0.12, marge + 0.02);
-  const aj = ajustements(r);
-  const m2 = med * (1 + aj.total);
+  const aj = ajustements(r, { terrainCompte: ref.terrain });
+  if (Math.round(ecart * 100)) aj.lignes.unshift([ref.terrain ? 'Surface, terrain et ventes les plus proches' : 'Surface et ventes les plus proches', ecart]);
+  const m2 = med * (1 + ecart) * (1 + aj.total);
   const centre = m2 * r.surface;
   return {
     fourchette: true,
@@ -202,7 +274,7 @@ const details = new Map();
 async function detail(env, base, nom) {
   if (!details.has(nom)) {
     let lignes = null;
-    try { const r = await env.ASSETS.fetch(new URL(`/donnees-dvf/d/${nom}.txt`, base)); if (r.ok) lignes = (await r.text()).split('\n'); } catch (e) { /* détail absent */ }
+    try { const r = await env.ASSETS.fetch(new URL(`${dossier}/d/${nom}.txt`, base)); if (r.ok) lignes = (await r.text()).split('\n'); } catch (e) { /* détail absent */ }
     details.set(nom, lignes);
   }
   return details.get(nom);
@@ -228,9 +300,10 @@ const communeLisible = (c) => String(c || '').toLowerCase().replace(/(^|[\s-])(?
 export async function ventesComparables(env, requestUrl, r, { n = 12, candidats = 20, choix = null } = {}) {
   const base = new URL(requestUrl).origin;
   const idx = await chargerIndex(env, base);
-  const marche = idx ? { donnees_du: idx.derniere_vente, annees: idx.annees, source: idx.source } : { donnees_du: null };
+  const marche = idx ? { donnees_du: idx.derniere_vente, donnees_depuis: idx.premiere_vente, annees: idx.annees, source: idx.source } : { donnees_du: null };
   if (!idx) return { ventes: [], candidats: [], assez: false, raison: 'donnees_absentes', marche };
   const trouve = await chercher(env, base, idx, r);
+  Object.assign(marche, trouve.periode);
   if (trouve.raison) return { ventes: [], candidats: [], assez: false, raison: trouve.raison, marche };
   const comps = trouve.comps.slice(0, 40);
   // ventes atypiques : prix au m² très loin des autres (au-delà de 1,5 fois l'écart interquartile) ; elles restent
@@ -245,7 +318,7 @@ export async function ventesComparables(env, requestUrl, r, { n = 12, candidats 
       rayon: Math.min(trouve.recherche, Math.max(50, Math.ceil(comps[comps.length - 1].d / 50) * 50)),
       // pour l'estimation en PDF : chaque vente sur l'axe des prix, et la médiane année par année (à partir de 3 ventes)
       points: pm2,
-      par_annee: (idx.annees || []).map((a) => {
+      par_annee: (marche.annees || []).map((a) => {
         const l = comps.filter((c) => Math.floor(c.mois / 100) === a).map((c) => c.pm2).sort((x, y) => x - y);
         return { annee: a, ventes: l.length, m2_median: l.length >= 3 ? Math.round(quantile(l, 0.5)) : null };
       }),
@@ -253,8 +326,8 @@ export async function ventesComparables(env, requestUrl, r, { n = 12, candidats 
   } else Object.assign(marche, { comparables: 0, rayon: trouve.recherche });
   // les plus proches du bien : distance, écart de surface, ancienneté de la vente
   const dmax = Math.max(1, comps.length ? comps[comps.length - 1].d : 1);
-  const dernier = idx.derniere_vente ? +idx.derniere_vente.slice(0, 4) * 12 + +idx.derniere_vente.slice(5, 7) : 0;
-  const note = (c) => c.d / dmax + 1.5 * Math.abs(Math.log(c.surface / r.surface)) + 0.5 * Math.max(0, dernier - (Math.floor(c.mois / 100) * 12 + (c.mois % 100))) / 36;
+  const dernier = marche.donnees_du ? nMois(moisDe(marche.donnees_du)) : 0;
+  const note = (c) => c.d / dmax + 1.5 * Math.abs(Math.log(c.surface / r.surface)) + 0.5 * Math.max(0, dernier - nMois(c.mois)) / 36;
   const proches = comps.map((c) => ({ c, s: note(c) })).sort((a, b) => a.s - b.s).slice(0, candidats).map((x) => x.c);
   const liste = [];
   for (const c of proches) {

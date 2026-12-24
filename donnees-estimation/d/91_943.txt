@@ -1,0 +1,2 @@
+[50000,"IMP DES CHAUMES","Longecourt-les-Culetre",9]
+[370500,"RUE DE CHAUME","Chazilly",25]

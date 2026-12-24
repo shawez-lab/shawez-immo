@@ -1,7 +1,10 @@
-/* Estimation partout en France (hors Côte-d'Or, dont les ventes sont déjà dans donnees-dvf/).
+/* Estimation partout en France (hors Côte-d'Or, dont les ventes sont déjà dans donnees-estimation/).
 
    Les mêmes ventes que outils/dvf.py : DVF géolocalisées d'Etalab (DGFiP, Licence Ouverte 2.0), lues à la demande,
    commune par commune : https://files.data.gouv.fr/geo-dvf/latest/csv/<année>/communes/<département>/<commune>.csv
+   Depuis octobre 2026, Etalab ne publie plus que des fichiers nationaux, trop lourds pour être lus ici. Ce dossier par
+   commune est une archive arrêtée à décembre 2025, dont la suppression est annoncée. Le jour où elle disparaît, on le dit
+   (« donnees_indisponibles » : Shawez rappelle), au lieu de conclure qu'il n'y a pas eu de ventes.
    Ventes retenues, comme pour la Côte-d'Or : nature « Vente », un seul logement (un appartement OU une maison), au plus
    des dépendances, aucun local d'activité, coordonnées connues, surface bâtie de 9 à 1 000 m² ; prix au m² admis de 300
    à 30 000 € (Paris, Neuilly, côte d'Azur dépassent les 12 000 € de la Côte-d'Or).
@@ -15,6 +18,8 @@ const GEO = 'https://geo.api.gouv.fr/communes';
 const ENTETES = { 'User-Agent': 'shawez-immo.com (estimation en ligne)' };
 const UN_MOIS = 2592000;
 const VOISINES = 6;
+const DERNIERE_ANNEE = 2025;                 // dernière année de l'archive par commune
+const TEMOIN = '2025/communes/33/33063.csv'; // Bordeaux : si ce fichier manque, c'est l'archive entière qui a disparu
 export const SANS_DVF = /^(57|67|68|976)/;
 export const PM2_MAX_FRANCE = 30000;
 
@@ -120,12 +125,22 @@ async function cacheLire(base, cle) {
     return r ? await r.json() : null;
   } catch (e) { return null; }
 }
-async function cacheEcrire(base, cle, obj) {
+async function cacheEcrire(base, cle, obj, duree = UN_MOIS) {
   try {
     await caches.default.put(new Request(new URL(cle, base)), new Response(JSON.stringify(obj), {
-      headers: { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${UN_MOIS}` },
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${duree}` },
     }));
   } catch (e) { /* sans cache, la commune sera relue la prochaine fois */ }
+}
+
+/* Un fichier de commune manque : aucune vente cette année-là, ou archive retirée ? Le fichier témoin répond (gardé un jour). */
+async function archiveEnLigne(base) {
+  const cle = '/__dvf/v1/archive.json';
+  if (await cacheLire(base, cle)) return true;
+  const r = await fetch(`${SOURCE}/${TEMOIN}`, { method: 'HEAD', headers: ENTETES });
+  if (!r.ok) return false;
+  await cacheEcrire(base, cle, { le: new Date().toISOString() }, 86400);
+  return true;
 }
 
 /* Ventes simples d'une commune pour une année (fichier absent = aucune vente cette année-là).
@@ -148,7 +163,11 @@ export async function ventesCommune(base, insee, an, pres = null) {
   const r = await fetch(`${SOURCE}/${an}/communes/${departementDe(insee)}/${insee}.csv`, {
     headers: ENTETES, cf: { cacheTtl: UN_MOIS, cacheEverything: true },
   });
-  if (r.status === 404) { await cacheEcrire(base, cle, []); return []; }
+  if (r.status === 404) {
+    if (!(await archiveEnLigne(base))) throw new Error('archive DVF par commune retirée');
+    await cacheEcrire(base, cle, []);
+    return [];
+  }
   if (!r.ok) throw new Error(`dvf ${insee} ${an} : ${r.status}`);
   const txt = await r.text();
   if (zone && txt.length > GRAND) {
@@ -189,14 +208,18 @@ export async function chercherFrance(base, idx, r, { rayonMax, rayonZone, vise, 
   const insee = inseeDe(r);
   if (!insee) return { raison: 'adresse' };
   if (SANS_DVF.test(insee)) return { raison: 'sans_dvf' };
-  const annees = idx && Array.isArray(idx.annees) && idx.annees.length ? idx.annees : [];
-  if (!annees.length) return { raison: 'donnees_absentes' };
+  if (!idx) return { raison: 'donnees_absentes' };
+  const annees = [DERNIERE_ANNEE - 2, DERNIERE_ANNEE - 1, DERNIERE_ANNEE];
   const pres = { lat: r.lat, lon: r.lon, rayon: rayonZone || rayonMax };
   const lire = async (code) => (await Promise.all(annees.map((an) => ventesCommune(base, code, an, pres)))).flat();
   let lignes;
   try { lignes = await lire(insee); } catch (e) { console.log('dvf france', e && e.message); return { raison: 'donnees_indisponibles' }; }
+  const periode = () => {
+    const jour = lignes.reduce((m, v) => Math.max(m, v[5] * 100 + v[11]), 0);
+    return { donnees_du: jour ? `${Math.floor(jour / 10000)}-${String(Math.floor(jour / 100) % 100).padStart(2, '0')}-${String(jour % 100 || 1).padStart(2, '0')}` : `${DERNIERE_ANNEE}-12-31`, donnees_depuis: `${annees[0]}-01-01`, annees };
+  };
   let res = comparer(lignes);
-  if (res.comps.length >= vise) return res;
+  if (res.comps.length >= vise) return { ...res, periode: periode() };
   try {
     const proches = (await communesDuDepartement(base, departementDe(insee)))
       .filter((x) => x[0] !== insee)
@@ -210,5 +233,5 @@ export async function chercherFrance(base, idx, r, { rayonMax, rayonZone, vise, 
       res = comparer(lignes);
     }
   } catch (e) { console.log('dvf voisines', e && e.message); }
-  return res;
+  return { ...res, periode: periode() };
 }

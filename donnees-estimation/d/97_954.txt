@@ -1,0 +1,2 @@
+[30000,"RUE DE CHAMPEY","Bure-les-Templiers",30]
+[153000,"RUE DE LA GROEME","Terrefondree",20]

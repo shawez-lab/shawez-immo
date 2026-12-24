@@ -1,0 +1,4 @@
+[296900,"RTE DE BEAUNE","Detain-Et-Bruant",19]
+[21000,"RTE DE DETAIN","Detain-Et-Bruant",1]
+[222000,"CHEM LARRET GANDEAU","Detain-Et-Bruant",21]
+[280000,"CHE DES BUIS","Detain-Et-Bruant",25]

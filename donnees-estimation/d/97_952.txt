@@ -1,0 +1,5 @@
+[75000,"RENTE DES CHAMPS","Salives",15]
+[22000,"LARCON","Salives",29]
+[90000,"LARCON","Salives",23]
+[93500,"LARCON","Salives",24]
+[93500,"LARCON","Salives",26]

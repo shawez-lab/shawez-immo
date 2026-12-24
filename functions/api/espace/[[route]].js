@@ -92,7 +92,7 @@ import {
   estAdmin, admins, comptepublic, maintenant, STATUTS, STATUTS_CLIENT, PARCOURS, SORTIES, reglerHachage,
   fermerSessions, renouvellement, verifierLeurre,
 } from '../../_lib/base.js';
-import { estimer, ventesComparables } from '../../_lib/estimation.js';
+import { chargerIndex, estimer, ventesComparables } from '../../_lib/estimation.js';
 import {
   paris, deParis, quandFr, quandCourt, creneauValide, prochaineAction, lireCreneaux, frise, suiteVendeur,
   mailStatut, mailVisite, mailOuverture, lienAgenda, heureFr, AGENCE, DUREE_VISITE,
@@ -226,8 +226,8 @@ async function sante({ env, request }) {
   let base = false, dvf = null;
   try { await (await db(env)).prepare('SELECT 1').first(); base = true; } catch (e) { /* base absente */ }
   try {
-    const r = await env.ASSETS.fetch(new URL('/donnees-dvf/index.json', request.url));
-    if (r.ok) { const i = await r.json(); dvf = { ventes: i.ventes, derniere_vente: i.derniere_vente, annees: i.annees }; }
+    const i = await chargerIndex(env, url.origin);
+    if (i) dvf = { ventes: i.ventes, derniere_vente: i.derniere_vente, annees: i.annees };
   } catch (e) { /* pas de données */ }
   const rep = { version: VERSION, base, dvf, email: mailPossible(env), email_clients: mailClients(env) };
   // dernier envoi d'alerte à l'agence : parti ou non, et pourquoi (aucune adresse, aucune donnée de client)

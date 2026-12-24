@@ -1,0 +1,7 @@
+[130000,"CHE DE BOUX","Frolois",24]
+[281200,"CHE DE LA POTELLE","Frolois",7]
+[330000,"RUE DE LA POTELLE","Frolois",1]
+[115000,"RUE DE LA POTELLE","Frolois",21]
+[20000,"RUE DU BOURG","Frolois",30]
+[205500,"RUE DU BOURG","Frolois",12]
+[120000,"RUE DE LA COMBE DE THIL","Corpoyer-la-Chapelle",3]

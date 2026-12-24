@@ -1,0 +1,4 @@
+[153650,"RLE DU CIMETIERE","Pellerey",28]
+[52000,"RUE HAUTE","Pellerey",1]
+[60000,"RUE DES MARTENOTS","Pellerey",24]
+[157100,"CHE D AIGNAY","Pellerey",4]

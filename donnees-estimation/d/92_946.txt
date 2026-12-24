@@ -1,0 +1,8 @@
+[245000,"RUE DU GRAND LARREY","Aubigny-les-Sombernon",31]
+[55000,"RUE DE LA COTE","Aubigny-les-Sombernon",22]
+[315100,"RUE DE LA RUOTTE","Aubigny-les-Sombernon",12]
+[53000,"RLE DE LA GRANDE RUE","Aubigny-les-Sombernon",27]
+[90650,"RUE GRANDE RUE DE L'EGLISE","Aubigny-les-Sombernon",15]
+[100000,"RTE DE PARIS","Aubigny-les-Sombernon",12]
+[225000,"RUE DES OUCHES","Aubigny-les-Sombernon",20]
+[232000,"RTE DE DIJON","Marcellois",10]

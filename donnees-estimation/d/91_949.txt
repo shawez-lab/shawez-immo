@@ -1,0 +1,3 @@
+[95000,"RUE CHEVALLOT","Jailly-les-Moulins",12]
+[155000,"PTR DE L EGLISE","Jailly-les-Moulins",20]
+[95000,"RUE DU CHATEAU","Hauteroche",21]

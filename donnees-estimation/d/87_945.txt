@@ -1,0 +1,7 @@
+[230000,"SOUS LA COMME","Thoisy-la-Berchere",15]
+[28172,"VARENNES","Thoisy-la-Berchere",17]
+[37500,"RUE DU MOULIN DOYEN","Mont-Saint-Jean",26]
+[65000,"RUE DU MOULIN DOYEN","Mont-Saint-Jean",6]
+[85000,"RTE D'EPINAC","Mont-Saint-Jean",29]
+[93000,"RTE D'EPINAC","Mont-Saint-Jean",21]
+[188000,"RUE SAUTE CHIEN","Mont-Saint-Jean",5]

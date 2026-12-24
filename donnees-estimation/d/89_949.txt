@@ -1,0 +1,8 @@
+[65000,"RUE DE L'AXON","Marigny-le-Cahouet",11]
+[66000,"RUE DU CHATEAU","Marigny-le-Cahouet",27]
+[59000,"RUE DES BOURRELIERS","Marigny-le-Cahouet",18]
+[52000,"RUE DE PLACIN","Marigny-le-Cahouet",11]
+[77000,"RUE DES BOURRELIERS","Marigny-le-Cahouet",1]
+[35000,"RTE DE SEMUR","Marigny-le-Cahouet",22]
+[201850,"RUE DE VILLECHARNY","Marigny-le-Cahouet",2]
+[40000,"RTE DEPARTEMENTALE 119","La Roche-Vanneau",27]

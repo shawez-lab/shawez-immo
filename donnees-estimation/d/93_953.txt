@@ -1,0 +1,5 @@
+[53000,"RUE BASSE","Quemigny-sur-Seine",14]
+[30000,"RUE BASSE","Quemigny-sur-Seine",7]
+[57000,"RTE DE BAIGNEUX","Quemigny-sur-Seine",5]
+[78000,"GRANDE RUE","Quemigny-sur-Seine",28]
+[54000,"RUE CHATEAU LUART","Meulson",24]

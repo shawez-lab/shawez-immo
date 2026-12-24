@@ -48,7 +48,7 @@ test('appartement : six étapes, un écran de coordonnées, fourchette affichée
   await expect(res.locator('[data-test="fourchette"]')).toContainText('€');
   await expect(res.locator('[data-test="ventes"]')).toContainText(/\d+ ventes réelles/);
   await expect(res.locator('[data-test="rayon"]')).toContainText(/à moins de \d/);
-  await expect(res.locator('[data-test="donnees"]')).toContainText(/Ventes DVF 2023–2025, à jour de décembre 2025/);
+  await expect(res.locator('[data-test="donnees"]')).toContainText(/Ventes DVF 2023–2026, à jour de juin 2026/);
   await expect(res).toContainText('Indicatif, à confirmer par une visite');
   await expect(res.locator('[data-test="reference"]')).toHaveText(corps.reference);
   // la fourchette affichée est celle du calcul, pas un prix inventé

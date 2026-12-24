@@ -1,0 +1,6 @@
+[130000,"RTE DES VIGNES","Gommeville",11]
+[50000,"LOT EN LAVAUX","Gommeville",22]
+[80500,"RUE DE LA BROCHE","Gommeville",28]
+[22000,"RUE DU CARRON","Gommeville",9]
+[38000,"RUE DU CARRON","Gommeville",5]
+[44500,"RUE DU CARRON","Gommeville",18]

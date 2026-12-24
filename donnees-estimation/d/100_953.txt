@@ -1,0 +1,8 @@
+[151000,"RUE DU CHATELET","Courlon",12]
+[77000,"RUE BASSE","Courlon",20]
+[80700,"RUE DU CARE","Courlon",20]
+[330300,"LE VAL ANE","Courlon",16]
+[95200,"RUE SAINT-ANTOINE","Grancey-le-Chateau-Neuvelle",8]
+[160000,"RUE SAINT GERMAIN","Grancey-le-Chateau-Neuvelle",28]
+[142550,"RUE COPELLEROT","Grancey-le-Chateau-Neuvelle",23]
+[85000,"RUE COPELLEROT","Grancey-le-Chateau-Neuvelle",26]

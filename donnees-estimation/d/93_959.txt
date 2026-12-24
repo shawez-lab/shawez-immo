@@ -1,0 +1,2 @@
+[64000,"RUE DU BUGNON","Riel-les-Eaux",5]
+[98000,"GRANDE RUE","Riel-les-Eaux",17]

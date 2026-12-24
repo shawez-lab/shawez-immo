@@ -1,0 +1,8 @@
+[359000,"CLOS SIMONIN","Flagey-les-Auxonne",4]
+[350000,"FLAGEY","Flagey-les-Auxonne",31]
+[50000,"LA PIECE RONDE","Flagey-les-Auxonne",31]
+[144300,"GRANDE RUE","Billey",31]
+[169500,"GRANDE RUE","Billey",24]
+[220350,"RUE DE LA VELLE","Billey",8]
+[220000,"RUE DE LA PRAIRIE","Billey",27]
+[110000,"RUE DES CROCHERES","Billey",13]

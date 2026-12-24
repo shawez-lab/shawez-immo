@@ -1,0 +1,8 @@
+[145000,"RTE DE THOSTE","Courcelles-les-Semur",10]
+[199500,"RTE DE THOSTE","Courcelles-les-Semur",12]
+[147250,"RUE DE L EGLISE","Courcelles-les-Semur",15]
+[163450,"RUE DE LA LIBERTE","Courcelles-les-Semur",19]
+[170000,"RTE DE THOSTE","Courcelles-les-Semur",22]
+[90000,"RTE DE SAUVIGNY","Vic-de-Chassenay",14]
+[167000,"RUE DES OUCHES","Vic-de-Chassenay",24]
+[89000,"GRANDE RUE","Vic-de-Chassenay",28]

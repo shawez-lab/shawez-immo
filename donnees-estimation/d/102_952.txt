@@ -1,0 +1,6 @@
+[245500,"RUE DU FOURNEAU","Vernois-les-Vesvres",27]
+[198500,"RUE GRANDE RUE","Vernois-les-Vesvres",9]
+[165000,"GRANDE RUE","Vernois-les-Vesvres",15]
+[90000,"GRANDE RUE","Vernois-les-Vesvres",23]
+[107910,"PL DE LA LIBERTE","Vernois-les-Vesvres",24]
+[105000,"COMBE GRANCEY","Vernois-les-Vesvres",30]

@@ -1,0 +1,8 @@
+[175000,"RUE DU MARRONNIER","Massingy-les-Semur",3]
+[47500,"RUE DES TROIS VEUVES","Villars-Et-Villenotte",3]
+[285750,"RUE DE L ABREUVOIR","Villars-Et-Villenotte",19]
+[70000,"RUE DE L ABREUVOIR","Villars-Et-Villenotte",7]
+[95000,"RUE CHEGNOT","Lantilly",27]
+[190000,"VOIE DE SEMUR","Lantilly",27]
+[85000,"CHE DE VILLARS","Lantilly",4]
+[240000,"RUE SAINT ANTOINE","Lantilly",31]

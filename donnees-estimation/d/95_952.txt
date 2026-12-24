@@ -1,0 +1,4 @@
+[40000,"RUE DU MONT","Etalante",30]
+[235000,"RUE DE LA CHARME","Etalante",28]
+[110000,"RUE DE CONGE","Etalante",31]
+[199000,"RUE D'AIGNAY LE DUC","Etalante",31]

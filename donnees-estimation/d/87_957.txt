@@ -1,0 +1,7 @@
+[75000,"RUE DE LA GARE","Laignes",24]
+[40000,"RUE BASSE","Griselles",27]
+[35000,"RLE VALENTIN SERBOURCE","Griselles",16]
+[110000,"CHE DE BOGUENOS","Griselles",13]
+[30000,"ETANG DE BAILLY","Villedieu",13]
+[49000,"ETANG DE BAILLY","Villedieu",10]
+[10000,"ETANG BAILLY","Villedieu",30]

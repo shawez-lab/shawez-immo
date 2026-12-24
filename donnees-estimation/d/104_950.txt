@@ -1,0 +1,8 @@
+[224000,"RUE DE LUX","Veronnes",21]
+[91000,"RUE DE LUX","Veronnes",19]
+[170000,"RUE DE BEZE","Veronnes",6]
+[319500,"RUE DE BEZE","Veronnes",22]
+[73500,"RUE DE BEZE","Veronnes",22]
+[260000,"RUE ENTRE DEUX VILLES","Veronnes",16]
+[200000,"RUE DE TILCHATEL","Veronnes",24]
+[185000,"RUE DE TILCHATEL","Veronnes",28]

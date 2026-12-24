@@ -1,0 +1,6 @@
+[42000,"CRUCHY","Saint-Remy",30]
+[32000,"CRUCHY","Saint-Remy",1]
+[16000,"CRUCHY","Saint-Remy",26]
+[64167,"RUE DES LAMPIONS","Arrans",16]
+[30000,"RUE CHAPE","Arrans",26]
+[29000,"GR GRANDE RUE","Arrans",30]

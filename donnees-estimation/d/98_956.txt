@@ -1,0 +1,2 @@
+[40000,"SEN DES ROCHES","Gurgy-le-Chateau",19]
+[124500,"RUE DU BOURG","Gurgy-le-Chateau",6]

@@ -1,0 +1,4 @@
+[45000,"RUE DE LA FORGE","Chaudenay-la-Ville",16]
+[105000,"RUE SAINT ANTOINE","Sainte-Sabine",23]
+[146500,"RTE DE BEAUNE","Sainte-Sabine",27]
+[159250,"RTE DE SEMUR","Sainte-Sabine",1]

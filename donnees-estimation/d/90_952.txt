@@ -1,0 +1,5 @@
+[72400,"RTE DE BUSSY","Lucenay-le-Duc",17]
+[228000,"RUE DE LA LEVEE","Lucenay-le-Duc",15]
+[304000,"RUE DE L UNIVERSITE","Lucenay-le-Duc",13]
+[145000,"VC LA GRANDE RUE","Fontaines-en-Duesmois",31]
+[110000,"VC LA GRANDE RUE","Fontaines-en-Duesmois",12]

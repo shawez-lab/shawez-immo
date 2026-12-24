@@ -1,0 +1,5 @@
+[135000,"RUE SAINT MARTIN","Nesle-Et-Massoult",19]
+[136000,"RUE SAINT MARTIN","Nesle-Et-Massoult",11]
+[130000,"GRANDE RUE","Nesle-Et-Massoult",23]
+[90000,"IMP DU CHATEAU","Nesle-Et-Massoult",13]
+[481950,"IMP DU CHATEAU","Nesle-Et-Massoult",22]

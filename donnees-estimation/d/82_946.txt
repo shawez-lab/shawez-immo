@@ -1,0 +1,3 @@
+[10000,"HAMEAU DES CORDAINS","Saint-Didier",22]
+[250000,"RUE DU LAVOIR","Saint-Didier",22]
+[68000,"CHAMP DU VERNIS DU PRETE","Saint-Germain-de-Modeon",13]

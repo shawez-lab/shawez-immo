@@ -1,0 +1,8 @@
+[328500,"RUE DU PARC","Pichanges",1]
+[165000,"RUE DU CRAIS","Pichanges",25]
+[285000,"GRANDE RUE","Pichanges",13]
+[319000,"GRANDE RUE","Pichanges",10]
+[272400,"RUE DES PREAUX","Pichanges",5]
+[175000,"RUE DES PREAUX","Pichanges",25]
+[285500,"PL DU LAVOIR","Pichanges",1]
+[254000,"CHE DU POTEY","Pichanges",26]

@@ -163,7 +163,7 @@
       STATUTS=r[0].statuts; D=r[0].demandes; Cp=r[1].comptes||[]; if(r[0].taille_max)TAILLE_MAX=r[0].taille_max; MAIL_CLIENTS=!!r[0].email_clients;
       OFFRES=r[0].statuts_offre||{}; DOCS=r[0].documents||{}; AUJ=r[0].aujourdhui||new Date().toISOString().slice(0,10); SUITE={};
       var ru=$('#ad-rdv-url'); if(ru&&document.activeElement!==ru)ru.value=r[0].rdv_url||'';
-      var ie=$('#ad-ics-out'); if(ie&&ie.hidden&&r[0].agenda_relie){ie.hidden=false;ie.className='ee-ok';ie.textContent='Agenda Google relié : les moments pris dans votre agenda ne sont pas proposés aux vendeurs.';}
+      var ie=$('#ad-ics-out'); if(ie&&ie.hidden&&r[0].agenda_relie){ie.hidden=false;ie.className='ee-ok';ie.textContent='Agenda Google relié : vos rendez-vous ponctuels ne sont pas proposés aux vendeurs.';}
       var s=$('#ad-statut'), v=s.value||s.getAttribute('data-garde')||''; s.removeAttribute('data-garde');
       s.innerHTML='<option value="">Tous les statuts</option>'+Object.keys(STATUTS).map(function(k){return '<option value="'+k+'">'+EE.esc(STATUTS[k])+'</option>';}).join(''); s.value=v;
       $('#ad-in').hidden=false; stats(); filtrer(); comptes();
@@ -697,7 +697,7 @@
       if(d._status!==200){out.className='ee-err';out.textContent=EE.messageChamp(d);return;}
       $('#ad-ics').value='';
       out.className=d.agenda==='illisible'?'ee-err':'ee-ok';
-      out.textContent=d.agenda==='relie'?'Agenda Google relié et lu : les moments pris dans votre agenda ne sont plus proposés aux vendeurs.':d.agenda==='illisible'?'Adresse enregistrée, mais l\'agenda n\'a pas pu être lu. Vérifiez que vous avez copié l\'« Adresse secrète au format iCal » (et pas l\'adresse publique).':'Agenda délié : seuls les rendez-vous fixés ici sont évités.';
+      out.textContent=d.agenda==='relie'?'Agenda Google relié et lu : vos rendez-vous ponctuels ne sont plus proposés aux vendeurs.':d.agenda==='illisible'?'Adresse enregistrée, mais l\'agenda n\'a pas pu être lu. Vérifiez que vous avez copié l\'« Adresse secrète au format iCal » (et pas l\'adresse publique).':'Agenda délié : seuls les rendez-vous fixés ici sont évités.';
     });
   }
   $('#ad-ics-save').addEventListener('click',function(){ var v=$('#ad-ics').value.trim(); if(!v){$('#ad-ics').focus();return;} agendaIcs(v); });

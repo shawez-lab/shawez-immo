@@ -1,0 +1,7 @@
+[112000,"RUE BASSE","Dree",22]
+[165000,"RUE DU CHATEAU (FONTETTE)","Saint-Mesmin",28]
+[14000,"RUE DU CHATEAU (FONTETTE)","Saint-Mesmin",21]
+[150000,"RUE DE LA CARRIERE","Verrey-sous-Dree",14]
+[79000,"RUE DE LA CARRIERE","Verrey-sous-Dree",25]
+[223750,"RUE DE LA CARRIERE","Verrey-sous-Dree",8]
+[95000,"RUE DU CHATEAU","Champrenault",20]

@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
-"""Ventes réelles DVF de la Côte-d'Or pour l'estimation en ligne (/estimer/).
+"""Ventes réelles DVF de la Côte-d'Or, pour l'estimation en ligne (/estimer/) et pour les pages de prix.
 
-Source : DVF géolocalisées d'Etalab, https://files.data.gouv.fr/geo-dvf/latest/csv/<année>/departements/21.csv.gz
-(Licence Ouverte 2.0). On garde les 3 dernières années publiées.
+Source : DVF géolocalisées d'Etalab (DGFiP, Licence Ouverte 2.0), publiées en avril et en octobre :
+https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees
+Un fichier national par année (l'année en cours : un semestre). Leur adresse change à chaque édition, on la lit donc dans
+la fiche du jeu de données. L'ancien dossier files.data.gouv.fr/geo-dvf/latest/ est une archive arrêtée à décembre 2025.
 
 Ventes retenues (« ventes simples ») : nature « Vente », un seul logement (un appartement OU une maison)
 dans la mutation, avec au plus des dépendances (cave, garage) ; aucun local d'activité ; coordonnées connues ;
 surface bâtie entre 9 et 1000 m² ; prix au m² entre 300 et 12 000 €.
 
-Sortie : donnees-dvf/
+Deux dossiers, au même format :
+  donnees-estimation/   les 36 derniers mois publiés, année en cours comprise : l'estimation en ligne et ses PDF
+  donnees-dvf/          les 3 dernières années complètes : les pages de prix (outils/seo/), qui comparent des années
+                        entières. Refait seulement avec --pages, parce que les chiffres écrits dans ces pages en viennent.
+
   index.json            date des données, période, nombre de ventes, taille des tuiles, liste des tuiles
   t/<x>_<y>.json        une tuile de 0,05° × 0,05° (environ 4 × 5,5 km) :
                         [[lat, lon, type, surface, prix_m2, aaaamm, pieces, terrain], ...]
@@ -18,6 +24,7 @@ Sortie : donnees-dvf/
                         voie = nom de la voie sans le numéro, jour = jour du mois de la vente
 
 Lancer : python3 outils/dvf.py  (ou --dossier <dossier contenant 21-<année>.csv.gz> pour travailler hors ligne)
+À refaire deux fois par an, début mai et début novembre, quand la nouvelle édition est en ligne.
 """
 import argparse
 import csv
@@ -26,43 +33,66 @@ import io
 import json
 import math
 import os
+import re
 import shutil
 import sys
+import time
 import urllib.request
 from collections import defaultdict
 from datetime import date
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SORTIE = os.path.join(RACINE, 'donnees-dvf')
+ESTIMATION = os.path.join(RACINE, 'donnees-estimation')
+PAGES = os.path.join(RACINE, 'donnees-dvf')
 DEP = '21'
-BASE = 'https://files.data.gouv.fr/geo-dvf/latest/csv'
+FICHE = 'https://www.data.gouv.fr/api/1/datasets/demandes-de-valeurs-foncieres-geolocalisees/'
+ENTETES = {'User-Agent': 'shawez-immo.com (estimation en ligne)'}
 TUILE = 0.05
+MOIS = 36        # durée de la fenêtre de l'estimation
+ESSAIS = 8       # data.gouv.fr coupe parfois la connexion : on recommence
 
 
-def annees_publiees():
-    """Les années disponibles dans geo-dvf/latest : on essaie les 8 dernières années (requête HEAD)."""
-    trouvees = []
-    for an in range(date.today().year, date.today().year - 8, -1):
-        req = urllib.request.Request(f'{BASE}/{an}/departements/{DEP}.csv.gz', method='HEAD',
-                                     headers={'User-Agent': 'shawez-immo.com (estimation en ligne)'})
+def ouvrir(url, lire):
+    """Ouvre une adresse et rend lire(réponse), en recommençant si la connexion est coupée."""
+    for essai in range(1, ESSAIS + 1):
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                if r.status == 200:
-                    trouvees.append(an)
+            with urllib.request.urlopen(urllib.request.Request(url, headers=ENTETES), timeout=120) as r:
+                return lire(r)
         except Exception as e:
-            print(f'  {an} : indisponible ({e})', flush=True)
-    return sorted(trouvees)
+            if essai == ESSAIS:
+                raise
+            print(f'  essai {essai} : {e}, on recommence', flush=True)
+            time.sleep(2 * essai)
+
+
+def fichiers_publies():
+    """{année: [adresses]} : les fichiers nationaux de l'édition en ligne (« full-2025.csv.gz », « full-2026-s1.csv.gz »)."""
+    fiche = ouvrir(FICHE, lambda r: json.load(r))
+    par_annee = defaultdict(list)
+    for f in fiche.get('resources', []):
+        m = re.search(r'/full-(\d{4})(?:-s[12])?\.csv\.gz$', f.get('url') or '')
+        if m:
+            par_annee[int(m[1])].append(f['url'])
+    return dict(par_annee)
+
+
+def lignes_departement(url):
+    """L'en-tête et les lignes du département d'un fichier national, lu au fil de l'eau (500 Mo une fois ouvert)."""
+    repere = f',{DEP},'.encode()
+
+    def trier(r):
+        flux = gzip.GzipFile(fileobj=r)
+        tete = next(flux)
+        return [tete] + [l for l in flux if repere in l]
+    return ouvrir(url, trier)
 
 
 def lire(source):
+    """Le texte CSV d'un fichier local du département, ou d'un fichier national en ligne."""
     if source.startswith('http'):
-        req = urllib.request.Request(source, headers={'User-Agent': 'shawez-immo.com (estimation en ligne)'})
-        with urllib.request.urlopen(req, timeout=300) as r:
-            brut = r.read()
-    else:
-        with open(source, 'rb') as f:
-            brut = f.read()
-    return io.TextIOWrapper(gzip.GzipFile(fileobj=io.BytesIO(brut)), encoding='utf-8', newline='')
+        return io.StringIO(b''.join(lignes_departement(source)).decode('utf-8'), newline='')
+    with open(source, 'rb') as f:
+        return io.TextIOWrapper(gzip.GzipFile(fileobj=io.BytesIO(f.read())), encoding='utf-8', newline='')
 
 
 def flottant(v):
@@ -76,7 +106,8 @@ def ventes(flux):
     """Regroupe les lignes par mutation et renvoie les ventes simples."""
     mutations = defaultdict(list)
     for l in csv.DictReader(flux):
-        mutations[l['id_mutation']].append(l)
+        if l['code_departement'] == DEP:
+            mutations[l['id_mutation']].append(l)
     for mid, lignes in mutations.items():
         l0 = lignes[0]
         if l0['nature_mutation'] != 'Vente':
@@ -119,39 +150,23 @@ def ventes(flux):
                int(d[:4] + d[5:7]), pieces, min(terrain, 999999)], d, detail
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--dossier', help='dossier local contenant 21-<année>.csv.gz (sinon téléchargement)')
-    ap.add_argument('--annees', type=int, default=3)
-    a = ap.parse_args()
+def debut_fenetre(derniere, mois):
+    """Premier jour de la fenêtre : « mois » mois entiers qui finissent avec le mois de la dernière vente publiée."""
+    n = int(derniere[:4]) * 12 + int(derniere[5:7]) - mois
+    return f'{n // 12:04d}-{n % 12 + 1:02d}-01'
 
-    if a.dossier:
-        annees = sorted(int(n[3:7]) for n in os.listdir(a.dossier) if n.startswith(DEP + '-') and n.endswith('.csv.gz'))
-    else:
-        annees = annees_publiees()
-    annees = annees[-a.annees:]
-    if not annees:
-        sys.exit('Aucune année DVF trouvée.')
 
-    tuiles = defaultdict(list)
-    n = 0
-    derniere = ''
-    for an in annees:
-        src = os.path.join(a.dossier, f'{DEP}-{an}.csv.gz') if a.dossier else f'{BASE}/{an}/departements/{DEP}.csv.gz'
-        print('Lecture', src, flush=True)
-        k = 0
-        for v, d, detail in ventes(lire(src)):
-            tuiles[(math.floor(v[1] / TUILE), math.floor(v[0] / TUILE))].append((v, detail))
-            derniere = max(derniere, d)
-            k += 1
-        print(f'  {an} : {k} ventes simples', flush=True)
-        n += k
-
+def ecrire(liste, sortie, annees, premiere):
+    """Écrit les tuiles, leur détail et l'index d'une liste de ventes [(vente, date, détail), ...]."""
     # Garde-fou : si la source a changé de forme et ne donne presque rien, on ne remplace pas les données en place.
-    if n < 3000:
-        sys.exit(f'Seulement {n} ventes : données non remplacées.')
+    if len(liste) < 3000:
+        sys.exit(f'Seulement {len(liste)} ventes : données non remplacées.')
+    tuiles = defaultdict(list)
+    for v, _, detail in liste:
+        tuiles[(math.floor(v[1] / TUILE), math.floor(v[0] / TUILE))].append((v, detail))
+    derniere = max(d for _, d, _ in liste)
 
-    tmp = SORTIE + '.tmp'
+    tmp = sortie + '.tmp'
     shutil.rmtree(tmp, ignore_errors=True)
     os.makedirs(os.path.join(tmp, 't'))
     os.makedirs(os.path.join(tmp, 'd'))
@@ -170,9 +185,10 @@ def main():
         'source': 'DVF géolocalisées (Etalab, DGFiP), Licence Ouverte 2.0',
         'departement': DEP,
         'annees': annees,
+        'premiere_vente': premiere,
         'derniere_vente': derniere,
         'genere_le': date.today().isoformat(),
-        'ventes': n,
+        'ventes': len(liste),
         'tuile': TUILE,
         'tuiles': noms,
         'colonnes': ['lat', 'lon', 'type(0 appartement, 1 maison)', 'surface', 'prix_m2', 'aaaamm', 'pieces', 'terrain'],
@@ -180,9 +196,52 @@ def main():
     }
     with open(os.path.join(tmp, 'index.json'), 'w') as f:
         json.dump(index, f, ensure_ascii=False, indent=1)
-    shutil.rmtree(SORTIE, ignore_errors=True)
-    os.rename(tmp, SORTIE)
-    print(f'{n} ventes, {len(noms)} tuiles, dernière vente {derniere}.')
+    # ce qu'un autre outil a rangé dans le dossier (quartiers-dijon.json) reste en place
+    if os.path.isdir(sortie):
+        for nom in os.listdir(sortie):
+            if nom not in ('t', 'd', 'index.json'):
+                shutil.move(os.path.join(sortie, nom), os.path.join(tmp, nom))
+    shutil.rmtree(sortie, ignore_errors=True)
+    os.rename(tmp, sortie)
+    print(f'{os.path.basename(sortie)} : {len(liste)} ventes, {len(noms)} tuiles, du {premiere} au {derniere}.')
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--dossier', help='dossier local contenant 21-<année>.csv.gz (sinon téléchargement)')
+    ap.add_argument('--mois', type=int, default=MOIS, help="durée de la fenêtre de l'estimation")
+    ap.add_argument('--annees', type=int, default=3, help='nombre d’années complètes pour les pages de prix')
+    ap.add_argument('--pages', action='store_true', help='refait aussi donnees-dvf/, puis relancer outils/seo/')
+    a = ap.parse_args()
+
+    if a.dossier:
+        sources = {int(n[3:7]): [os.path.join(a.dossier, n)] for n in os.listdir(a.dossier)
+                   if re.fullmatch(DEP + r'-\d{4}\.csv\.gz', n)}
+    else:
+        sources = fichiers_publies()
+    if not sources:
+        sys.exit('Aucune année DVF trouvée.')
+    # une année de plus que la durée demandée : la dernière année publiée s'arrête souvent en juin
+    lues = sorted(sources)[-(max(math.ceil(a.mois / 12), a.annees if a.pages else 0) + 1):]
+
+    toutes = []
+    for an in lues:
+        k = len(toutes)
+        for src in sorted(sources[an]):
+            print('Lecture', src, flush=True)
+            toutes += ventes(lire(src))
+        print(f'  {an} : {len(toutes) - k} ventes simples', flush=True)
+    if not toutes:
+        sys.exit('Aucune vente lue : données non remplacées.')
+
+    derniere = max(d for _, d, _ in toutes)
+    premiere = debut_fenetre(derniere, a.mois)
+    fenetre = [x for x in toutes if x[1] >= premiere]
+    ecrire(fenetre, ESTIMATION, sorted({int(d[:4]) for _, d, _ in fenetre}), premiere)
+
+    if a.pages:
+        completes = [an for an in lues if max((d for _, d, _ in toutes if d[:4] == str(an)), default='') >= f'{an}-12-15'][-a.annees:]
+        ecrire([x for x in toutes if int(x[1][:4]) in completes], PAGES, completes, f'{completes[0]}-01-01')
 
 
 if __name__ == '__main__':

@@ -28,6 +28,7 @@ Disallow: /de-claude/
 Disallow: /admin/
 Disallow: /mon-espace/
 Disallow: /donnees-dvf/
+Disallow: /donnees-estimation/
 Disallow: /api/
 # Les filtres du catalogue ne sont pas des annonces distinctes.
 Disallow: /biens-a-vendre-dijon/?type=

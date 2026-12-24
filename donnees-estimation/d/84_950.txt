@@ -1,0 +1,5 @@
+[212000,"RTE DE SEMUR","Torcy-Et-Pouligny",28]
+[127150,"RTE DE SEMUR","Torcy-Et-Pouligny",24]
+[180000,"RUE ETIENNE BOUHOT","Bard-les-Epoisses",11]
+[34800,"RUE ETIENNE BOUHOT","Bard-les-Epoisses",25]
+[128000,"RUE DE MOUTIERS A CORSAINT","Corsaint",28]

@@ -1,0 +1,4 @@
+[55000,"RUE GOURGNIAUT","Coulmier-le-Sec",26]
+[70000,"RUE DE CHATILLON","Coulmier-le-Sec",17]
+[140000,"RUE DE LA CROIX","Coulmier-le-Sec",11]
+[90000,"IMP DE JOUANCEY","Coulmier-le-Sec",13]

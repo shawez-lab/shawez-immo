@@ -12,7 +12,7 @@ Fichiers fabriqués par `python3 outils/espace.py` : ne pas les modifier à la m
 5. Avant `</body>` : `<script src="/espace-estimation.js"></script>` (réglages possibles juste avant, dans `window.EE_CONF`).
 6. Cloudflare Pages du site de l'agence → Settings → Bindings : base D1 `espace-estimation` sous le nom `DB` (la même que shawez-immo.com), service `shawez-mailer` sous le nom `MAILER`.
 7. Même écran, variables : `SOURCE = gravelin` ; `ADMIN_EMAILS` et `NOTIFY_EMAILS` comme sur shawez-immo.com.
-8. Copier aussi le dossier `donnees-dvf/` (ou l'action `.github/workflows/dvf.yml` et `outils/dvf.py`, qui le refont chaque mois).
+8. Copier aussi le dossier `donnees-estimation/` (refait deux fois par an par `outils/dvf.py`).
 9. Pictogramme de l'en-tête : `<a href="/mon-espace/" data-compte aria-label="Mon espace : se connecter">…</a>` ; il reçoit la classe `is-in` quand on est connecté.
 10. Autoriser `https://api-adresse.data.gouv.fr` et `https://data.geopf.fr` dans `connect-src` si le site a une CSP ; `/mon-espace/` et `/admin/` en `noindex`.
 

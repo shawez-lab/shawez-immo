@@ -758,7 +758,9 @@ function pageMarche(D, x) {
       D.texte(fr(pluriel(a.ventes, 'vente', 'ventes')), xi + w - 14, D.y - 23, { taille: 9, couleur: 'gris', droite: true, tnum: true });
     });
     D.y -= h + 10;
-    D.note('Prix médian des ventes comparables signées chaque année. Sur peu de ventes, l’écart d’une année à l’autre ne fait pas une tendance.');
+    // la première et la dernière année sont souvent incomplètes : on dit de quand à quand vont les ventes publiées
+    const periode = m.donnees_depuis && m.donnees_du ? ` Les ventes publiées vont de ${moisAnnee(m.donnees_depuis)} à ${moisAnnee(m.donnees_du)}.` : '';
+    D.note(`Prix médian des ventes comparables signées chaque année.${periode} Sur peu de ventes, l’écart d’une année à l’autre ne fait pas une tendance.`);
     D.y -= 8;
   }
   for (const s of m.sources || []) D.note(s);
@@ -918,7 +920,7 @@ function pagePrix(D, x) {
       D.y -= 20.5; D.trait(MARGE, D.y, MARGE + lg, D.y, fort ? { couleur: 'nuit', ep: 0.9 } : {});
     }
     D.y -= 10;
-    if (x.marge) D.paragraphe(`La fourchette va de ${x.marge} % en dessous à ${x.marge} % au-dessus de ce prix : c’est l’écart observé entre les ventes du secteur.`, { largeur: lg, couleur: 'gris', taille: 9.2, interligne: 13.8, coule: false });
+    if (x.marge) D.paragraphe(`La fourchette va de ${x.marge} % en dessous à ${x.marge} % au-dessus de ce prix. Plus les ventes du secteur se ressemblent, plus elle est étroite.`, { largeur: lg, couleur: 'gris', taille: 9.2, interligne: 13.8, coule: false });
     yGauche = D.y;
   }
   D.y = yTop;

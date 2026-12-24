@@ -1,9 +1,8 @@
 name: Données DVF pour l'estimation
 
-# Ventes réelles DVF de la Côte-d'Or (3 dernières années) → donnees-dvf/, lues par l'API d'estimation (/estimer/).
-# Une fois par mois (le 5, DVF est mis à jour deux fois par an, en avril et en octobre), à la demande,
-# et quand le script change.
-# Déclenchement manuel uniquement. Les fréquences historiques sont suspendues.
+# Ventes réelles DVF de la Côte-d'Or (36 derniers mois publiés) → donnees-estimation/, lues par l'API d'estimation (/estimer/).
+# À lancer à la main début mai et début novembre : DVF est mis à jour deux fois par an, en avril et en octobre.
+# Les pages de prix gardent leurs propres données (donnees-dvf/, années complètes) : rien à reconstruire ici.
 on:
   workflow_dispatch: {}
 
@@ -28,16 +27,11 @@ jobs:
       - name: Téléchargement et préparation
         run: python3 outils/dvf.py
 
-      # Le push avec GITHUB_TOKEN ne déclenche pas le workflow de construction.
-      # Finaliser ici les pages, leurs liens de contact et leurs métadonnées.
-      - name: Construction des pages depuis les ventes publiées
-        run: python3 outils/build.py
-
       - name: Commit s'il y a des changements
         run: |
           git config user.name "donnees-dvf"
           git config user.email "donnees-dvf@users.noreply.github.com"
-          git add -A donnees-dvf conseils '*.html' sitemap.xml sitemap-videos.xml _redirects
+          git add -A donnees-estimation
           if git diff --cached --quiet; then
             echo "Données inchangées."
           else

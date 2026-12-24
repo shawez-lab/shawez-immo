@@ -1,0 +1,5 @@
+[41000,"RUE D'AMPILLY","Balot",20]
+[41000,"RUE NOIROT","Balot",25]
+[38000,"RUE NOIROT","Balot",26]
+[56000,"RUE SAINT ANTOINE","Bissey-la-Pierre",20]
+[173450,"RUE SAINT ANTOINE","Bissey-la-Pierre",1]

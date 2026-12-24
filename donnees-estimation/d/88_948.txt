@@ -1,0 +1,8 @@
+[119800,"PL DE LA CROIX DE BOLA","Braux",29]
+[143610,"RUE DELA","Braux",5]
+[93180,"RUE DELA","Braux",11]
+[50000,"RUE DU HAUT","Braux",27]
+[72000,"RUE DE LA LOUEE","Braux",13]
+[169000,"RUE DU HAUT","Braux",7]
+[208850,"RUE DU HAUT","Braux",22]
+[260000,"RUE DU HAUT","Braux",21]

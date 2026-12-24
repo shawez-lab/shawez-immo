@@ -1,0 +1,5 @@
+[90000,"RUE DE LA CROIX","Salmaise",24]
+[75000,"LE VILLAGE","Salmaise",5]
+[45000,"LE GRAND PRE","Salmaise",24]
+[107100,"LE VILLAGE","Salmaise",29]
+[65000,"LE VILLAGE","Salmaise",19]

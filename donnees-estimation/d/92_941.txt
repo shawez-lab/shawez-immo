@@ -1,0 +1,8 @@
+[40000,"RUE DE L EGLISE","Saussey",29]
+[310000,"COUR DURAND","Ecutigny",2]
+[190000,"RUE DU GUE","Ecutigny",2]
+[85000,"VILLAGE","Ecutigny",12]
+[18000,"SUR CARLIN","Vic-des-Pres",24]
+[120000,"IMP DE LA CORVEE","Bessey-la-Cour",31]
+[51000,"IMP DU PRATON","Bessey-la-Cour",13]
+[76000,"RUE DE VAU","Bessey-la-Cour",27]

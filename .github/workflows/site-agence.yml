@@ -29,6 +29,7 @@ jobs:
             annonces
             functions
             donnees-dvf
+            donnees-estimation
       - name: Site de l'agence (branche agence)
         uses: actions/checkout@v4
         with:
