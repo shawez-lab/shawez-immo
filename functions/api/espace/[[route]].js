@@ -106,7 +106,7 @@ import { CONTENU_PDF, acheteursPour } from '../../_lib/pdf-contenu.js';
 import { creneauRappel, texteRappel, invitation } from '../../_lib/rappel-agenda.js';
 import { campagneDe, lireQualif, qualifie, texteQualif } from '../../_lib/campagnes.js';
 import { mesurer, tableau, delaiFr, PROMESSES, PERIODES } from '../../_lib/promesses.js';
-import { agendaOccupe, retirerOccupes, adresseIcsValide } from '../../_lib/agenda.js';
+import { agendaOccupe, retirerOccupes, lireAbsences, adresseIcsValide } from '../../_lib/agenda.js';
 import { ombre, rapportOmbre, socleConfigure } from '../../_lib/socle.js';
 
 export async function onRequest(context) {
@@ -2062,11 +2062,11 @@ async function creneauxDispo({ request, env }) {
   return json(200, { duree: DUREE_VISITE, jours, rdv_url: rdv, agenda }, { 'Cache-Control': 'no-store' });
 }
 
-/* Créneaux proposables moins les moments pris : visites déjà fixées, et agenda Google s'il est relié.
+/* Créneaux proposables moins les moments pris : visites déjà fixées, absences notées dans la base, et agenda Google s'il est relié.
    agenda : 'relie' (lu à l'instant), 'illisible' (relié mais pas lu : on le dit à l'agence), 'non' (pas relié). */
 async function creneauxLibres(base, now) {
-  // on calcule 12 jours, puis on garde les 6 premiers qui ont encore un créneau libre
-  const jours = creneaux(now, 12);
+  // on calcule 15 jours ouvrés (trois semaines), puis on garde les 6 premiers qui ont encore un créneau libre
+  const jours = creneaux(now, 15);
   let agenda = 'non';
   if (!base) return { jours: jours.slice(0, 6), agenda };
   const de = now.getTime(), a = de + 22 * 86400000;
@@ -2085,6 +2085,7 @@ async function creneauxLibres(base, now) {
       if (l.length === 1) occupe.push([Date.parse(l[0]), Date.parse(l[0]) + (v.duree || DUREE_VISITE) * 60000]);
     }
   } catch (e) { /* tables du système parfait pas encore créées */ }
+  occupe.push(...lireAbsences(await reglage(base, 'absences')));
   const ics = await reglage(base, 'agenda_ics');
   if (ics) {
     const g = await agendaOccupe(ics, de, a);

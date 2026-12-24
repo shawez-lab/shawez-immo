@@ -9,6 +9,8 @@ import {
   email, motDePasse, telephone, texte, hacher, verifierMdp, verifierLeurre, verifierOrigine, estAdmin, admins, jeton, sha256, reglerHachage, Erreur,
 } from '../../../functions/_lib/base.js';
 import { politique, ENTETES } from '../../../functions/_lib/pages-privees.js';
+import { creneaux, creneauValide, jourFerie, paris } from '../../../functions/_lib/suivi.js';
+import { lireAbsences, lireEvenements, occupations, retirerOccupes } from '../../../functions/_lib/agenda.js';
 
 reglerHachage({ PBKDF2_ITER: '10000' });
 
@@ -121,4 +123,44 @@ test('/visite/ : son adresse porte la clé du dossier, aucune mesure d\'audience
   assert.deepEqual(charge('/visite/', '?c=cle-0000-0000-0000-0000&r=E-20261206-ABCDEF'), [], 'jamais avec la clé d\'un dossier');
   assert.deepEqual(charge('/visite/', '?c=cle-0000-0000-0000-0000&r=E-20261206-ABCDEF&h=2026-12-08T09%3A00%3A00.000Z'), []);
   assert.deepEqual(charge('/mon-espace/', ''), []);
+});
+
+test('jours fériés : les huit dates fixes et les trois qui suivent Pâques', () => {
+  for (const d of ['2026-04-06', '2026-05-14', '2026-05-25', '2027-03-29', '2027-05-06', '2027-05-17', '2027-01-01', '2026-12-25', '2027-07-14']) assert.ok(jourFerie(d), d);
+  for (const d of ['2026-12-24', '2026-12-28', '2027-03-28', '2027-03-26', '2027-05-07', '2027-08-16']) assert.ok(!jourFerie(d), d);
+});
+
+test('créneaux de visite : 11 h puis 14 h à 18 h, jamais un week-end ni un jour férié, deux heures d\'avance', () => {
+  const now = new Date('2026-12-24T14:10:00Z'), jours = creneaux(now, 6);                       // jeudi 24 décembre, 15 h 10 à Paris
+  assert.deepEqual(jours.map((j) => j.date), ['2026-12-24', '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-04']);
+  assert.deepEqual(jours[0].heures.map((h) => h.h), ['18 h']);
+  assert.deepEqual(jours[1].heures.map((h) => h.h), ['11 h', '14 h', '15 h', '16 h', '17 h', '18 h']);
+  for (const j of jours) for (const h of j.heures) assert.ok(creneauValide(h.debut, now), h.debut);
+  // Noël, 9 h, 10 h, midi, 13 h, dimanche, demi-heure : refusés, même demandés directement à l'API
+  for (const iso of ['2026-12-25T14:00:00.000Z', '2026-12-28T08:00:00.000Z', '2026-12-28T09:00:00.000Z', '2026-12-28T11:00:00.000Z', '2026-12-28T12:00:00.000Z', '2026-12-27T14:00:00.000Z', '2026-12-28T14:30:00.000Z']) assert.ok(!creneauValide(iso, now), iso);
+  // l'heure de Paris reste juste après le passage à l'heure d'été
+  assert.equal(paris(new Date(creneaux(new Date('2027-03-28T20:00:00Z'), 1)[0].heures[0].debut)).h, 11);
+});
+
+test('absences notées dans la base : journées entières, demi-journée, ligne illisible ignorée', () => {
+  const now = new Date('2027-02-07T10:00:00Z');
+  const reste = (v) => Object.fromEntries(retirerOccupes(creneaux(now, 5), lireAbsences(v), 45).map((j) => [j.date, j.heures.map((h) => h.h)]));
+  const r = reste(JSON.stringify([{ du: '2027-02-08', au: '2027-02-09' }, { du: '2027-02-10T13:00', au: '2027-02-10T16:00' }, { du: 'mardi' }, null, { du: '2027-02-12' }]));
+  assert.deepEqual(Object.keys(r), ['2027-02-10', '2027-02-11']);
+  assert.deepEqual(r['2027-02-10'], ['11 h', '17 h', '18 h']);
+  assert.equal(r['2027-02-11'].length, 6);
+  for (const v of [null, '', 'pas du JSON', '{}', '[{"du":"2027-02-10","au":"2027-02-08"}]']) assert.equal(Object.keys(reste(v)).length, 5, String(v));
+});
+
+test('agenda Google : une série de la semaine type ne bloque rien, un rendez-vous ponctuel ou une occurrence modifiée bloque', () => {
+  const evt = (...l) => ['BEGIN:VEVENT', ...l, 'END:VEVENT'];
+  const ics = ['BEGIN:VCALENDAR',
+    ...evt('DTSTART;TZID=Europe/Paris:20270201T140000', 'DTEND;TZID=Europe/Paris:20270201T190000', 'RRULE:FREQ=DAILY'),
+    ...evt('DTSTART;TZID=Europe/Paris:20270208T150000', 'DTEND;TZID=Europe/Paris:20270208T160000', 'RECURRENCE-ID;TZID=Europe/Paris:20270208T140000'),
+    ...evt('DTSTART;TZID=Europe/Paris:20270209T110000', 'DTEND;TZID=Europe/Paris:20270209T114500'), 'END:VCALENDAR'].join('\r\n');
+  const now = new Date('2027-02-07T10:00:00Z'), occ = occupations(lireEvenements(ics), now.getTime(), now.getTime() + 10 * 86400000);
+  const j = Object.fromEntries(retirerOccupes(creneaux(now, 3), occ, 45).map((x) => [x.date, x.heures.map((h) => h.h)]));
+  assert.deepEqual(j['2027-02-08'], ['11 h', '17 h', '18 h']);                                  // 15 h–16 h, trajet compris
+  assert.deepEqual(j['2027-02-09'], ['14 h', '15 h', '16 h', '17 h', '18 h']);
+  assert.equal(j['2027-02-10'].length, 6);
 });

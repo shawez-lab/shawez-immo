@@ -1,15 +1,16 @@
 /* Agenda réel de l'agent : les créneaux proposés aux vendeurs ne tombent jamais sur un moment déjà pris.
 
-   Deux sources, sans aucun abonnement :
+   Trois sources, sans aucun abonnement :
    1. les visites d'estimation déjà fixées dans la base (table visites) ;
-   2. l'agenda Google de l'agent, si son « adresse secrète au format iCal » est enregistrée dans /admin/ → Réglages
+   2. les absences et les moments déjà pris, notés dans la base (réglage « absences », jamais publié) ;
+   3. l'agenda Google de l'agent, si son « adresse secrète au format iCal » est enregistrée dans /admin/ → Réglages
       (réglage « agenda_ics » ; l'adresse n'est jamais renvoyée au navigateur). Lecture seule : rien n'est écrit dans l'agenda.
 
    Un créneau de visite (45 min) est retiré s'il chevauche un moment occupé, marge de trajet comprise (30 min avant et après).
-   Événements ignorés : annulés, « Disponible » (TRANSP:TRANSPARENT, c'est le cas par défaut des journées entières Google).
-   Répétitions prises en charge : FREQ=DAILY|WEEKLY (+ INTERVAL, COUNT, UNTIL, BYDAY), EXDATE. Le reste est lu comme un
-   événement unique (plus prudent : on ne perd jamais une répétition qui bloquerait, on peut seulement en oublier). */
-import { paris, deParis } from './suivi.js';
+   Événements ignorés : annulés, « Disponible » (TRANSP:TRANSPARENT, c'est le cas par défaut des journées entières Google), et
+   les séries (RRULE) : la semaine type de l'agent remplit toute la journée, elle ne laisserait presque aucun créneau, et un
+   vendeur passe avant. Une occurrence déplacée ou modifiée à la main compte, elle, comme un vrai rendez-vous. */
+import { deParis } from './suivi.js';
 
 export const MARGE_TRAJET_MS = 30 * 60000;
 const CACHE_MS = 5 * 60000;
@@ -38,7 +39,7 @@ export function lireEvenements(ics) {
   const evts = [];
   let e = null;
   for (const brute of lignes(ics)) {
-    if (brute === 'BEGIN:VEVENT') { e = { exdates: [] }; continue; }
+    if (brute === 'BEGIN:VEVENT') { e = {}; continue; }
     if (brute === 'END:VEVENT') { if (e) evts.push(e); e = null; continue; }
     if (!e) continue;
     const i = brute.indexOf(':');
@@ -50,11 +51,9 @@ export function lireEvenements(ics) {
       case 'DTSTART': e.debut = lireDate(valeur, P); break;
       case 'DTEND': e.fin = lireDate(valeur, P); break;
       case 'DURATION': e.duree = valeur; break;
-      case 'RRULE': e.rrule = Object.fromEntries(valeur.split(';').map((p) => p.split('='))); break;
-      case 'EXDATE': for (const x of valeur.split(',')) { const d = lireDate(x, P); if (d) e.exdates.push(d.d.getTime()); } break;
+      case 'RRULE': e.serie = true; break;
       case 'STATUS': e.statut = valeur.trim().toUpperCase(); break;
       case 'TRANSP': e.transp = valeur.trim().toUpperCase(); break;
-      case 'RECURRENCE-ID': e.recurrence = lireDate(valeur, P); break;
       default:
     }
   }
@@ -70,41 +69,29 @@ function dureeMs(e) {
   return e.debut && e.debut.jour ? 86400000 : 3600000;
 }
 
-const JOURS = { SU: 0, MO: 1, TU: 2, WE: 3, TH: 4, FR: 5, SA: 6 };
-
 /* Moments occupés [début, fin] (ms) entre « de » et « a » */
 export function occupations(evts, de, a) {
   const out = [];
   for (const e of evts) {
-    if (!e.debut || e.statut === 'CANCELLED' || e.transp === 'TRANSPARENT') continue;
-    const d0 = e.debut.d.getTime();
-    const dur = dureeMs(e);
-    const ajouter = (t) => { if (t + dur > de && t < a && !e.exdates.includes(t)) out.push([t, t + dur]); };
-    const r = e.rrule;
-    if (!r || !['DAILY', 'WEEKLY'].includes(r.FREQ)) { ajouter(d0); continue; }
-    const pas = Math.max(1, parseInt(r.INTERVAL, 10) || 1);
-    const fin = r.UNTIL ? (lireDate(r.UNTIL, {}) || { d: new Date(8.64e15) }).d.getTime() : Infinity;
-    const max = r.COUNT ? parseInt(r.COUNT, 10) : Infinity;
-    const p0 = paris(e.debut.d);
-    const jours = r.FREQ === 'WEEKLY' && r.BYDAY
-      ? r.BYDAY.split(',').map((x) => JOURS[x.replace(/^[+-]?\d+/, '')]).filter((x) => x != null)
-      : null;
-    let n = 0;
-    // on avance jour par jour (heure de Paris, changements d'heure compris) ; 400 jours au plus après le début
-    for (let k = 0; k < 400 * pas && n < max; k++) {
-      const t = deParis(p0.a, p0.m, p0.j + k, p0.h, p0.min).getTime();
-      if (t > fin || t > a) break;
-      const semaine = Math.floor(k / 7);
-      let pris;
-      if (r.FREQ === 'DAILY') pris = k % pas === 0;
-      else if (jours) pris = semaine % pas === 0 && jours.includes(paris(new Date(t)).jour);
-      else pris = k % (7 * pas) === 0;
-      if (!pris) continue;
-      n++;
-      ajouter(t);
-    }
+    if (!e.debut || e.serie || e.statut === 'CANCELLED' || e.transp === 'TRANSPARENT') continue;
+    const d = e.debut.d.getTime(), f = d + dureeMs(e);
+    if (f > de && d < a) out.push([d, f]);
   }
   return out;
+}
+
+/* Absences et moments déjà pris (réglage « absences ») : liste JSON de { du, au }, en heure de Paris. Une date seule compte la
+   journée entière ; sans « au », c'est cette seule journée. Une ligne illisible est ignorée, les autres comptent. */
+export function lireAbsences(valeur) {
+  let liste;
+  try { liste = JSON.parse(valeur || '[]'); } catch (e) { return []; }
+  if (!Array.isArray(liste)) return [];
+  const borne = (t, fin) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?$/.exec(String(t || ''));
+    if (!m) return NaN;
+    return (m[4] ? deParis(+m[1], +m[2], +m[3], +m[4], +m[5]) : deParis(+m[1], +m[2], +m[3] + (fin ? 1 : 0))).getTime();
+  };
+  return liste.map((x) => (x ? [borne(x.du, false), borne(x.au || x.du, true)] : [NaN, NaN])).filter(([d, f]) => f > d);
 }
 
 /* L'adresse iCal acceptée : celle que Google donne (« Adresse secrète au format iCal »). */

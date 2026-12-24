@@ -35,11 +35,31 @@ export function heureFr(d) { const p = paris(new Date(d)); return p.min ? `${p.h
 export const quandFr = (d) => `${jourLong(d)} à ${heureFr(d)}`;
 export const quandCourt = (d) => `${jourCourt(d)} ${heureFr(d)}`;
 
+/* ---------- Jours fériés (France) ---------- */
+const FERIES_FIXES = ['01-01', '05-01', '05-08', '07-14', '08-15', '11-01', '11-11', '12-25'];
+
+/* Dimanche de Pâques (calcul de Meeus), en millisecondes UTC à minuit. */
+function paques(annee) {
+  const a = annee % 19, b = Math.floor(annee / 100), c = annee % 100, d = Math.floor(b / 4), e = b % 4;
+  const f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const n = h + l - 7 * m + 114;
+  return Date.UTC(annee, Math.floor(n / 31) - 1, (n % 31) + 1);
+}
+
+/* « AAAA-MM-JJ » est-il un jour férié ? (les huit dates fixes, puis lundi de Pâques, Ascension et lundi de Pentecôte) */
+export function jourFerie(date) {
+  if (FERIES_FIXES.includes(date.slice(5))) return true;
+  const p = paques(+date.slice(0, 4));
+  return [1, 39, 50].some((n) => new Date(p + n * 86400000).toISOString().slice(0, 10) === date);
+}
+
 /* ---------- Créneaux de visite d'estimation ----------
-   Du lundi au vendredi, de 9 h à 19 h, 45 minutes : un début par heure, de 9 h à 18 h. Le vendeur en propose jusqu'à trois,
-   l'agence confirme. Un créneau commence au plus tôt deux heures après la demande. */
+   Du lundi au vendredi, jamais un jour férié, 45 minutes : 11 h, puis 14 h, 15 h, 16 h, 17 h et 18 h. Rien avant 11 h ni pendant
+   le repas : l'agent n'y prend pas de rendez-vous. Le vendeur en propose jusqu'à trois, l'agence confirme. Un créneau commence
+   au plus tôt deux heures après la demande. */
 export const DUREE_VISITE = 45;
-export const HEURES_VISITE = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
+export const HEURES_VISITE = [11, 14, 15, 16, 17, 18];
 const AVANCE_MS = 2 * 3600000;
 const HORIZON_JOURS = 21;
 
@@ -49,7 +69,7 @@ export function creneaux(maintenant = new Date(), nJours = 6) {
   for (let k = 0; jours.length < nJours && k < HORIZON_JOURS; k++) {
     const midi = deParis(p0.a, p0.m, p0.j + k, 12);          // Date.UTC normalise un jour au-delà de la fin du mois
     const p = paris(midi);
-    if (p.jour === 0 || p.jour === 6) continue;                                // semaine uniquement
+    if (p.jour === 0 || p.jour === 6 || jourFerie(p.date)) continue;           // jours ouvrés uniquement
     const heures = [];
     for (const h of HEURES_VISITE) {
       const debut = deParis(p.a, p.m, p.j, h);
@@ -62,7 +82,7 @@ export function creneaux(maintenant = new Date(), nJours = 6) {
   return jours;
 }
 
-/* Un créneau proposé par le vendeur est-il recevable ? (heure pleine de 9 h à 18 h, du lundi au vendredi, à venir) */
+/* Un créneau proposé par le vendeur est-il recevable ? (une des heures ci-dessus, un jour ouvré, à venir) */
 export function creneauValide(iso, maintenant = new Date()) {
   if (typeof iso !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/.test(iso)) return false;
   const d = new Date(iso);
@@ -70,7 +90,7 @@ export function creneauValide(iso, maintenant = new Date()) {
   const dans = d.getTime() - maintenant.getTime();
   if (dans < AVANCE_MS - 45 * 60000 || dans > (HORIZON_JOURS + 1) * 86400000) return false;   // tolérance : la liste a pu être affichée un moment avant
   const p = paris(d);
-  return p.jour >= 1 && p.jour <= 5 && p.min === 0 && d.getUTCSeconds() === 0 && HEURES_VISITE.includes(p.h);
+  return p.jour >= 1 && p.jour <= 5 && !jourFerie(p.date) && p.min === 0 && d.getUTCSeconds() === 0 && HEURES_VISITE.includes(p.h);
 }
 
 /* ---------- Promesse n° 2 : l'appel dans le quart d'heure (9 h–19 h), sinon le prochain matin ouvré à 9 h ---------- */
