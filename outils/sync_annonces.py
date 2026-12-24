@@ -19,7 +19,7 @@ import datetime as dt, html, io, json, os, re, sys, time, urllib.parse, urllib.r
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://www.gravelin-immo.com'
-UA = 'shawez-immo-sync/1.0 (+https://shawez-immo.com ; Shawez Ali, agent GRAVELIN IMMO)'
+UA = 'annonces-sync/1.0'
 PAGES = [BASE + '/vente/%d' % n for n in range(1, 9)]   # on s'arrête à la première page vide
 PASSES = 2   # l'ordre des pages de l'agence varie d'une requête à l'autre : deux lectures, fusionnées
 DELAI = 2.0
@@ -45,7 +45,7 @@ def autorise(url):
     if key not in _robots:
         rp = urllib.robotparser.RobotFileParser()
         try:
-            rp.parse(get(key + '/robots.txt', verif=False).decode('utf-8', 'ignore').splitlines())
+            rp.parse(get(key + '/robots.txt', verif=False, essais=2).decode('utf-8', 'ignore').splitlines())
         except Exception:
             rp.parse([])   # robots.txt absent : tout est permis
         _robots[key] = rp
@@ -199,6 +199,26 @@ def document_probable(im):
     sat = ImageStat.Stat(p.convert('HSV')).mean[1]
     return blanc > 0.55 and sat < 25
 
+# Le serveur d'images de l'agence donne la photo déjà réduite. Quand il n'est pas joignable (copie lancée depuis le
+# nuage), le site de l'agence sert l'original sous le même chemin : on le remet droit et à la même largeur.
+SERVEURS_PHOTOS = ['https://gravelin-immo.staticlbi.com/1200xauto/images/biens/', BASE + '/images/biens/']
+
+def image(chemin):
+    from PIL import Image, ImageOps
+    while True:
+        try:
+            im = Image.open(io.BytesIO(get(SERVEURS_PHOTOS[0] + chemin, essais=2 if len(SERVEURS_PHOTOS) > 1 else 5)))
+            break
+        except urllib.error.HTTPError:
+            raise                      # le serveur répond : c'est cette photo qui manque
+        except Exception:
+            if len(SERVEURS_PHOTOS) == 1:
+                raise
+            SERVEURS_PHOTOS.pop(0)     # serveur injoignable : ne plus l'attendre à chaque photo
+    im = ImageOps.exif_transpose(im)
+    im.thumbnail((1200, 4000), Image.LANCZOS)
+    return im
+
 def photos(ref, liste, deja):
     from PIL import Image
     dossier = P('annonces', ref)
@@ -216,9 +236,8 @@ def photos(ref, liste, deja):
                 gardees.append((chemin, nom)); n = max(n, int(nom.split('.')[0])); continue
             if nom is None:
                 gardees.append((chemin, None)); continue
-        url = 'https://gravelin-immo.staticlbi.com/1200xauto/images/biens/' + chemin
         try:
-            im = Image.open(io.BytesIO(get(url)))
+            im = image(chemin)
         except Exception as e:
             print('  photo ignorée', chemin, e); continue
         if document_probable(im):
