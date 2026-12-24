@@ -7,7 +7,8 @@
 GitHub refuse les passages automatiques depuis le 12/12/2026 (compte impayé). Une tâche planifiée lance ce script
 chaque matin depuis une copie à jour du dépôt. Il s'arrête sans rien publier dès qu'un garde-fou n'est pas respecté.
 Il ne lance pas outils/build.py : la reconstruction complète réécrit des pages retouchées à la main.
-Il faut Pillow 11.3 ou plus (AVIF) et tesseract (lecture des étiquettes énergie).
+Il faut Pillow 11.3 ou plus (AVIF) et tesseract (lecture des étiquettes énergie). Compter 5 à 6 minutes.
+La variable SIGNATURE_COMMIT, si elle existe, est ajoutée à la fin du message d'enregistrement.
 
 Codes de sortie : 0 = en ligne ou rien à changer, 1 = arrêt par un garde-fou, rien n'est publié.
 """
@@ -18,6 +19,7 @@ P = lambda *a: os.path.join(ROOT, *a)
 ACTIFS = ('en vente', 'sous compromis', 'sous offre')
 RETRAITS_MAX = 6        # plus de retraits d'un coup : l'agence a sûrement changé son site, un humain regarde
 ALERTE = P('de-claude', 'alerte-sync.md')
+EMPREINTE = 'de-claude/empreinte-agence.json'   # change à chaque passage (heure de lecture)
 
 
 def arret(raison):
@@ -56,6 +58,19 @@ def liens_casses():
     return sorted(casses)
 
 
+def mettre_en_ligne():
+    """Pousse sur main. Si quelqu'un a publié entre-temps, on se place après son travail et on recommence."""
+    for _ in range(3):
+        r = subprocess.run(['git', 'push', 'origin', 'HEAD:main'], cwd=ROOT, capture_output=True, text=True, timeout=300)
+        if not r.returncode:
+            return
+        git('fetch', 'origin', 'main')
+        if subprocess.run(['git', 'rebase', 'origin/main'], cwd=ROOT, capture_output=True, timeout=300).returncode:
+            subprocess.run(['git', 'rebase', '--abort'], cwd=ROOT, capture_output=True)
+            arret('quelqu\'un a modifié les mêmes pages pendant la copie. Refaire un passage depuis une copie neuve du dépôt.')
+    arret('l\'envoi vers GitHub est refusé.\n' + r.stderr[-800:])
+
+
 def main():
     essai = '--essai' in sys.argv
     from PIL import features
@@ -84,12 +99,16 @@ def main():
         print('Essai : %d fichier(s) changé(s), rien n\'est enregistré.' % len(git('status', '--porcelain').splitlines()))
         return
     git('add', '-A')
-    if not git('diff', '--cached', '--name-only').strip():
-        print('Aucun changement.')
+    if set(git('diff', '--cached', '--name-only').split()) <= {EMPREINTE}:
+        git('checkout', 'HEAD', '--', EMPREINTE)
+        print('Rien n\'a changé depuis le dernier passage.')
         return
-    git('commit', '-q', '-m', 'Annonces : copie du jour (nouveaux : %s ; retirés : %s)'
-        % (', '.join(venues) or 'aucun', ', '.join(parties) or 'aucun'))
-    git('push', 'origin', 'HEAD:main')
+    message = ['-m', 'Annonces : copie du jour (nouveaux : %s ; retirés : %s)'
+               % (', '.join(venues) or 'aucun', ', '.join(parties) or 'aucun')]
+    if os.environ.get('SIGNATURE_COMMIT'):
+        message += ['-m', os.environ['SIGNATURE_COMMIT']]
+    git('commit', '-q', *message)
+    mettre_en_ligne()
     print('Mis en ligne : ' + git('log', '-1', '--format=%h %s').strip())
 
 
