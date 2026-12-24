@@ -280,6 +280,11 @@ PHRASES_HORS = re.compile(r'\[adresse|\[nom|contact|conatct|renseignement|visite
                           r'\b0\s?[67]\b|\+\s?3\s?3|(?:\d\s?){10}|\bO\s?6\b|agent commercial|mandataire|gratuit', re.I)
 
 
+# Signature de l'annonce : la fiche a déjà son propre bloc de contact, et le numéro retiré laissait une phrase coupée.
+_SIGNATURE = re.compile(r'(?:Pour (?:le |la |les )?visiter\s*(?:,\s*appelez-moi(?:\s+au[\s\d.]*\d)?)?\s*\.\s*)?'
+                        r'Shawez Ali,\s*Gravelin Immo\b\.?\s*')
+
+
 def description(a):
     """Description de l'agence, sans adresse, sans nom ni téléphone de collaborateur (phrases retirées entières)."""
     d = re.sub(r'\s+', ' ', a.get('description_expurgee') or '').strip()
@@ -305,6 +310,7 @@ def description(a):
         texte = ('Terrain de la maison avec ' + jardin.partition(' et ')[0].lower()
                  + '. Le parking privé se trouve en face. La surface du terrain reste à confirmer.')
         d = _PARCELLES_BEZE.sub(texte, d)
+    d = _SIGNATURE.sub('', d)                             # « Pour le visiter, appelez-moi au … Shawez Ali, Gravelin Immo »
     d = re.sub(r'\s\d+(?:\.\d+){2,}\b', '', d)           # codes internes (« 2.16.1.2 »)
     d = re.sub(r'\s+([.,])(?=\s|$)', r'\1', d)            # « accueillante . Un » → « accueillante. Un »
     d = d.replace('Appartement de charme – Vue exceptionnelle sur l Situé au 1er', 'Situé au 1er')

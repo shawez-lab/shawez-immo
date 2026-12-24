@@ -200,3 +200,13 @@ Chaque passage de `outils/sync_annonces.py` ajoute ici les changements constaté
 
 - Nouvelle annonce 544-545 : Appartement à Dijon, 159 000 €.
 - Nouvelle annonce 543 : Appartement à Dijon, 329 900 €.
+
+## 2026-12-24
+
+- Annonce 463 : statut « sous offre » → « en vente ».
+- Annonce 474 : absente des pages de l'agence et fiche hors ligne, sans mention → « retirée ».
+- Annonce 520 : absente des pages de l'agence et fiche hors ligne, sans mention → « retirée ».
+- Annonce 529 : absente des pages de l'agence et fiche hors ligne, sans mention → « retirée ».
+- Annonce 533 : absente des pages de l'agence et fiche hors ligne, sans mention → « retirée ».
+- Annonce 543 : photos 13 → 13
+- Annonce 525 : en pause à l'agence jusqu'au 11/01/2027, toujours à vendre (outils/annonces-en-pause.json) → gardée « en vente ».

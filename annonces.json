@@ -39,7 +39,7 @@
    "ges_kg_co2_m2_an": 6,
    "honoraires_texte": null,
    "id": "454",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-24",
    "lien_complet": false,
    "mentions_agence": [
     "Exclusivité",
@@ -114,7 +114,7 @@
    "ges_kg_co2_m2_an": null,
    "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "498",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-24",
    "lien_complet": false,
    "mentions_agence": [
     "Sous-compromis"
@@ -175,7 +175,7 @@
    "ges_kg_co2_m2_an": 49,
    "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "512",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-24",
    "lien_complet": false,
    "mentions_agence": [
     "Sous-offre"
@@ -245,7 +245,7 @@
    "ges_kg_co2_m2_an": null,
    "honoraires_texte": null,
    "id": "528",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-24",
    "lien_complet": false,
    "mentions_agence": [
     "Nouveauté"
@@ -562,7 +562,7 @@
    "ges_kg_co2_m2_an": null,
    "honoraires_texte": null,
    "id": "563",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-24",
    "lien_complet": false,
    "mentions_agence": [
     "Coup de coeur"
@@ -633,7 +633,7 @@
    "ges_kg_co2_m2_an": null,
    "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "579",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-24",
    "lien_complet": false,
    "mentions_agence": [],
    "photos": {
@@ -689,7 +689,7 @@
    "ges_kg_co2_m2_an": null,
    "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "590",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-24",
    "lien_complet": false,
    "mentions_agence": [],
    "photos": {
@@ -748,7 +748,7 @@
    "ges_kg_co2_m2_an": null,
    "honoraires_texte": null,
    "id": "602",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-24",
    "lien_complet": false,
    "mentions_agence": [
     "Coup de coeur"
@@ -822,7 +822,7 @@
    "ges_kg_co2_m2_an": 1,
    "honoraires_texte": null,
    "id": "607",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-24",
    "lien_complet": false,
    "mentions_agence": [
     "Exclusivité",
@@ -904,7 +904,7 @@
    "ges_kg_co2_m2_an": 46,
    "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "620",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-24",
    "lien_complet": false,
    "mentions_agence": [],
    "photos": {
@@ -1287,7 +1287,7 @@
    "ges_kg_co2_m2_an": 7,
    "honoraires_texte": null,
    "id": "666",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-24",
    "lien_complet": false,
    "mentions_agence": [
     "Exclusivité",
@@ -1356,7 +1356,7 @@
    "ges_kg_co2_m2_an": 7,
    "honoraires_texte": null,
    "id": "668",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-24",
    "lien_complet": false,
    "mentions_agence": [
     "Exclusivité"
@@ -1427,10 +1427,9 @@
    "ges_kg_co2_m2_an": 7,
    "honoraires_texte": null,
    "id": "670",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-24",
    "lien_complet": false,
    "mentions_agence": [
-    "Sous-offre",
     "Accord"
    ],
    "photos": {
@@ -1456,8 +1455,8 @@
    "pieces": 3,
    "prix": 392000.0,
    "ref": "463",
-   "status": "sous offre",
-   "status_changed": "2026-10-17",
+   "status": "en vente",
+   "status_changed": "2026-12-24",
    "surface": 60.0,
    "type": "Immeuble",
    "visite_virtuelle": null
@@ -1604,7 +1603,7 @@
    "ges_kg_co2_m2_an": null,
    "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "672",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-24",
    "lien_complet": false,
    "mentions_agence": [
     "Prix en baisse"
@@ -1770,8 +1769,8 @@
    "prix": 69500.0,
    "prix_precedent": 79800.0,
    "ref": "474",
-   "status": "en vente",
-   "status_changed": "2026-09-28",
+   "status": "retirée",
+   "status_changed": "2026-12-24",
    "surface": 25.0,
    "type": "Appartement",
    "visite_virtuelle": null
@@ -1811,7 +1810,7 @@
    "ges_kg_co2_m2_an": 12,
    "honoraires_texte": null,
    "id": "659",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-24",
    "lien_complet": false,
    "mentions_agence": [
     "Exclusivité"
@@ -1877,7 +1876,7 @@
    "ges_kg_co2_m2_an": null,
    "honoraires_texte": null,
    "id": "687",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-24",
    "lien_complet": false,
    "mentions_agence": [
     "Exclusivité",
@@ -2413,7 +2412,7 @@
    "ges_kg_co2_m2_an": 10,
    "honoraires_texte": null,
    "id": "731",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-24",
    "lien_complet": false,
    "mentions_agence": [
     "Sous-offre",
@@ -2625,7 +2624,7 @@
    "ges_kg_co2_m2_an": null,
    "honoraires_texte": null,
    "id": "708",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-24",
    "lien_complet": false,
    "mentions_agence": [
     "Sous-compromis",
@@ -2704,7 +2703,7 @@
    "ges_kg_co2_m2_an": null,
    "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "718",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-24",
    "lien_complet": false,
    "mentions_agence": [],
    "photos": {
@@ -2776,7 +2775,7 @@
    "ges_kg_co2_m2_an": 5,
    "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "751",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-24",
    "lien_complet": false,
    "mentions_agence": [
     "Coup de coeur"
@@ -2893,7 +2892,7 @@
    "ges_kg_co2_m2_an": 7,
    "honoraires_texte": null,
    "id": "763",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-24",
    "lien_complet": false,
    "mentions_agence": [
     "Accord"
@@ -3074,7 +3073,7 @@
    "ges_kg_co2_m2_an": 6,
    "honoraires_texte": null,
    "id": "754",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-24",
    "lien_complet": false,
    "mentions_agence": [
     "Exclusivité",
@@ -3140,7 +3139,7 @@
    "ges_kg_co2_m2_an": 22,
    "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "802",
-   "last_seen": "2026-12-17",
+   "last_seen": "2026-12-24",
    "lien_complet": false,
    "mentions_agence": [
     "Exclusivité"
@@ -3214,7 +3213,7 @@
    "ges_kg_co2_m2_an": 13,
    "honoraires_texte": null,
    "id": "771",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-24",
    "lien_complet": false,
    "mentions_agence": [
     "Accord",
@@ -3349,8 +3348,8 @@
    "pieces": 3,
    "prix": 200000.0,
    "ref": "520",
-   "status": "en vente",
-   "status_changed": "2026-10-14",
+   "status": "retirée",
+   "status_changed": "2026-12-24",
    "surface": 61.49,
    "type": "Appartement",
    "visite_virtuelle": null
@@ -3495,7 +3494,7 @@
    "ges_kg_co2_m2_an": 49,
    "honoraires_texte": null,
    "id": "773",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-24",
    "lien_complet": false,
    "mentions_agence": [
     "Coup de coeur"
@@ -3657,8 +3656,8 @@
    "prix": 329000.0,
    "prix_precedent": 350000.0,
    "ref": "529",
-   "status": "en vente",
-   "status_changed": "2026-11-01",
+   "status": "retirée",
+   "status_changed": "2026-12-24",
    "surface": 100.0,
    "type": "Maison",
    "visite_virtuelle": null
@@ -3697,7 +3696,7 @@
    "ges_kg_co2_m2_an": null,
    "honoraires_texte": null,
    "id": "782",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-24",
    "lien_complet": false,
    "mentions_agence": [
     "Nouveauté"
@@ -3802,8 +3801,8 @@
    "pieces": 2,
    "prix": 111000.0,
    "ref": "533",
-   "status": "en vente",
-   "status_changed": "2026-11-17",
+   "status": "retirée",
+   "status_changed": "2026-12-24",
    "surface": 40.0,
    "type": "Appartement",
    "visite_virtuelle": null
@@ -3848,7 +3847,7 @@
    "ges_kg_co2_m2_an": null,
    "honoraires_texte": null,
    "id": "780",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-24",
    "lien_complet": false,
    "mentions_agence": [
     "Exclusivité",
@@ -3917,10 +3916,11 @@
    "ges_kg_co2_m2_an": null,
    "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "796",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-24",
    "lien_complet": false,
    "mentions_agence": [
-    "Exclusivité"
+    "Exclusivité",
+    "Coup de coeur"
    ],
    "photos": {
     "fichiers": [
@@ -3992,7 +3992,7 @@
    "commune": "Dijon",
    "compo_agence": "3 pièces - 94,90 m²",
    "cp": "21000",
-   "description_expurgee": "Depuis le salon, on voit le clocher de Notre-Dame au-dessus des toits de Dijon. Au premier étage d’un immeuble ancien en pierre, cet appartement rénové de 94,90 m² Carrez offre une pièce de vie de 48 m² sous les poutres d’origine, éclairée par deux grandes fenêtres encadrées de pierre. La cuisine équipée s’y ouvre, avec son îlot pour prendre les repas. Deux chambres, une salle d’eau avec douche à l’italienne et des toilettes séparées. Une cave, un grenier et un bûcher complètent l’appartement. L’appartement est libre. Copropriété de 8 lots. Charges annuelles de 1 496 €. Aucune procédure portée à notre connaissance à ce jour. DPE D (231 kWh/m²/an) · GES B (9 kg CO2/m²/an) Dépenses annuelles d’énergie estimées entre 2 020 € et 2 790 € pour un usage standard, aux prix moyens de 2021, 2022 et 2023. Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques www.georisques.gouv.fr.",
+   "description_expurgee": "Depuis le salon, on voit le clocher de Notre-Dame au-dessus des toits de Dijon. Au premier étage d’un immeuble ancien en pierre, cet appartement rénové de 94,90 m² Carrez offre une pièce de vie de 48 m² sous les poutres d’origine, éclairée par deux grandes fenêtres encadrées de pierre. La cuisine équipée s’y ouvre, avec son îlot pour prendre les repas. Deux chambres, une salle d’eau avec douche à l’italienne et des toilettes séparées. Une cave, un grenier et un bûcher complètent l’appartement. L’appartement est libre. Pour le visiter, appelez-moi au 07 67 57 92 28. Shawez Ali, Gravelin Immo Copropriété de 8 lots. Charges annuelles de 1 496 €. Aucune procédure portée à notre connaissance à ce jour. DPE D (231 kWh/m²/an) · GES B (9 kg CO2/m²/an) Dépenses annuelles d’énergie estimées entre 2 020 € et 2 790 € pour un usage standard, aux prix moyens de 2021, 2022 et 2023. Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques www.georisques.gouv.fr.",
    "dpe": "D",
    "dpe_kwh_m2_an": 231,
    "energie": "entre 2 020 € et 2 790 €",
@@ -4001,35 +4001,39 @@
    "ges_kg_co2_m2_an": null,
    "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "797",
-   "last_seen": "2026-12-17",
+   "last_seen": "2026-12-24",
+   "lien_complet": false,
    "mentions_agence": [],
    "photos": {
     "fichiers": [
-     "1.jpg",
-     "2.jpg",
-     "3.jpg",
-     "4.jpg",
-     "5.jpg",
-     "6.jpg",
-     "7.jpg",
-     "8.jpg",
-     "9.jpg",
-     "10.jpg",
-     "11.jpg",
-     "12.jpg",
-     "13.jpg"
+     "14.jpg",
+     "15.jpg",
+     "16.jpg",
+     "17.jpg",
+     "18.jpg",
+     "19.jpg",
+     "20.jpg",
+     "21.jpg",
+     "22.jpg",
+     "23.jpg",
+     "24.jpg",
+     "25.jpg",
+     "26.jpg"
     ],
     "sources": {
-     "1/8df2edcc84441ffe7a0d6fa19d56658a/photo_0916d0e8f0951f01f2a9d0817749f339.jpg": null,
-     "1/8df2edcc84441ffe7a0d6fa19d56658a/photo_18bdeaaac74f8cb77e8685dd0b6312a8.jpg": null,
-     "1/8df2edcc84441ffe7a0d6fa19d56658a/photo_1b6104703f5db13309c465eedb3e5056.jpg": null,
-     "1/8df2edcc84441ffe7a0d6fa19d56658a/photo_30b0903e1ad72c2dbd58ac84184484bd.jpg": null,
-     "1/8df2edcc84441ffe7a0d6fa19d56658a/photo_34604f734ad991de6019256241eee121.jpg": null,
-     "1/8df2edcc84441ffe7a0d6fa19d56658a/photo_63ac4284898d3f4078b8a716a10351cc.jpg": null,
-     "1/8df2edcc84441ffe7a0d6fa19d56658a/photo_733fe7b569f8cb5e889757e2ff6f9737.jpg": null,
-     "1/8df2edcc84441ffe7a0d6fa19d56658a/photo_89b8b6715ccca9ed122aaab6ac89b50c.jpg": null,
-     "1/8df2edcc84441ffe7a0d6fa19d56658a/photo_ca275ba24ccf2245e9ce1c387646519d.jpg": null,
-     "1/8df2edcc84441ffe7a0d6fa19d56658a/photo_cae6cea0522292edce041db42c97de3e.jpg": null
+     "1/8df2edcc84441ffe7a0d6fa19d56658a/photo_0bd21ed2fca0f68c555b67a99c00e85d.jpg": "15.jpg",
+     "1/8df2edcc84441ffe7a0d6fa19d56658a/photo_12e1cf8e636e7a08ba26964f74088153.jpg": "19.jpg",
+     "1/8df2edcc84441ffe7a0d6fa19d56658a/photo_497468c28f1fd397c32cd824547da40b.jpg": "25.jpg",
+     "1/8df2edcc84441ffe7a0d6fa19d56658a/photo_4a88975fd490f9276ccbe98b79bc9948.jpg": "24.jpg",
+     "1/8df2edcc84441ffe7a0d6fa19d56658a/photo_52bc8b590190b06aef53b7d3ac52409c.jpg": "23.jpg",
+     "1/8df2edcc84441ffe7a0d6fa19d56658a/photo_694c267805a2d877857d707526fa4a05.jpg": "22.jpg",
+     "1/8df2edcc84441ffe7a0d6fa19d56658a/photo_6ed4302c2f49da98ebe00e11b72c808c.jpg": "20.jpg",
+     "1/8df2edcc84441ffe7a0d6fa19d56658a/photo_aefc789159eb6e01084fbe144a0d92af.jpg": "26.jpg",
+     "1/8df2edcc84441ffe7a0d6fa19d56658a/photo_b53143f7619bb1905f5d433e5a858e16.jpg": "17.jpg",
+     "1/8df2edcc84441ffe7a0d6fa19d56658a/photo_c90d576f7dabfae4d8db5979bcd38b6a.jpg": "18.jpg",
+     "1/8df2edcc84441ffe7a0d6fa19d56658a/photo_c96874d5015c7f63b208f588f2fda82e.jpg": "21.jpg",
+     "1/8df2edcc84441ffe7a0d6fa19d56658a/photo_cf03ce35de3a3fe151887ab938dd34a0.jpg": "14.jpg",
+     "1/8df2edcc84441ffe7a0d6fa19d56658a/photo_f858b711711017958364d9fbcd556a8f.jpg": "16.jpg"
     }
    },
    "pieces": 3,
@@ -4065,7 +4069,7 @@
    "ges_kg_co2_m2_an": null,
    "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "71",
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-24",
    "lien_complet": false,
    "mentions_agence": [],
    "photos": {
@@ -4111,7 +4115,8 @@
    "ges_kg_co2_m2_an": null,
    "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "804",
-   "last_seen": "2026-12-17",
+   "last_seen": "2026-12-24",
+   "lien_complet": false,
    "mentions_agence": [],
    "photos": {
     "fichiers": [
@@ -4162,7 +4167,8 @@
    "ges_kg_co2_m2_an": null,
    "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "806",
-   "last_seen": "2026-12-17",
+   "last_seen": "2026-12-24",
+   "lien_complet": false,
    "mentions_agence": [],
    "photos": {
     "fichiers": [
@@ -4222,7 +4228,8 @@
    "ges_kg_co2_m2_an": null,
    "honoraires_texte": "Le prix affiché ne comprend aucun honoraire à votre charge.",
    "id": "805",
-   "last_seen": "2026-12-17",
+   "last_seen": "2026-12-24",
+   "lien_complet": false,
    "mentions_agence": [],
    "photos": {
     "fichiers": [
@@ -4502,7 +4509,7 @@
    "visite_virtuelle": null
   }
  },
- "maj": "2026-12-17",
+ "maj": "2026-12-24",
  "posts": [
   {
    "action": "publier",
@@ -5427,6 +5434,132 @@
    "ref": "425",
    "texte": "N'est plus disponible",
    "titre": "Appartement 2 pièces, 36 m² à Dijon"
+  },
+  {
+   "action": "publier",
+   "cle": "publier",
+   "date": "2026-12-24",
+   "lien": "https://shawez-immo.com/biens/516-studio-dijon/",
+   "photos": [
+    "https://shawez-immo.com/annonces/516/7.jpg",
+    "https://shawez-immo.com/annonces/516/8.jpg",
+    "https://shawez-immo.com/annonces/516/9.jpg"
+   ],
+   "ref": "516",
+   "texte": "Studio de 1 pièce, 11,98 m², à Dijon.\n\nPrix : 54 900 €, honoraires inclus.\n\n• 1er étage\n\nDépenses annuelles d'énergie estimées entre 550 € et 780 € (usage standard).\n\nRéférence 516, GRAVELIN IMMO. Visites et informations : Shawez Ali, 07 67 57 92 28.",
+   "titre": "Studio 1 pièce, 12 m² à Dijon"
+  },
+  {
+   "action": "publier",
+   "cle": "publier",
+   "date": "2026-12-24",
+   "lien": "https://shawez-immo.com/biens/543-appartement-dijon/",
+   "photos": [
+    "https://shawez-immo.com/annonces/543/14.jpg",
+    "https://shawez-immo.com/annonces/543/15.jpg",
+    "https://shawez-immo.com/annonces/543/16.jpg"
+   ],
+   "ref": "543",
+   "texte": "Appartement de 3 pièces, 94,9 m², à Dijon.\n\nPrix : 329 900 €, honoraires inclus.\n\n• Cave\n• 2 chambres\n• Cuisine équipée\n\nDépenses annuelles d'énergie estimées entre 2 020 € et 2 790 € (usage standard).\n\nRéférence 543, GRAVELIN IMMO. Visites et informations : Shawez Ali, 07 67 57 92 28.",
+   "titre": "Appartement 3 pièces, 95 m² à Dijon"
+  },
+  {
+   "action": "publier",
+   "cle": "publier",
+   "date": "2026-12-24",
+   "lien": "https://shawez-immo.com/biens/544-studio-dijon/",
+   "photos": [
+    "https://shawez-immo.com/annonces/544/1.jpg",
+    "https://shawez-immo.com/annonces/544/2.jpg",
+    "https://shawez-immo.com/annonces/544/3.jpg"
+   ],
+   "ref": "544",
+   "texte": "Studio de 1 pièce, 22,15 m², à Dijon.\n\nPrix : 79 500 €, honoraires inclus.\n\nDépenses annuelles d'énergie estimées entre 510 € et 740 € (usage standard).\n\nRéférence 544, GRAVELIN IMMO. Visites et informations : Shawez Ali, 07 67 57 92 28.",
+   "titre": "Studio 1 pièce, 22 m² à Dijon"
+  },
+  {
+   "action": "publier",
+   "cle": "publier",
+   "date": "2026-12-24",
+   "lien": "https://shawez-immo.com/biens/544-545-appartement-dijon/",
+   "photos": [
+    "https://shawez-immo.com/annonces/544-545/1.jpg",
+    "https://shawez-immo.com/annonces/544-545/2.jpg",
+    "https://shawez-immo.com/annonces/544-545/3.jpg"
+   ],
+   "ref": "544-545",
+   "texte": "Appartement de 2 pièces, 50,15 m², à Dijon.\n\nPrix : 159 000 €, honoraires inclus.\n\n• Garage\n• Cave\n• 2 salles de bains ou d'eau\n\nRéférence 544-545, GRAVELIN IMMO. Visites et informations : Shawez Ali, 07 67 57 92 28.",
+   "titre": "Appartement 2 pièces, 50 m² à Dijon"
+  },
+  {
+   "action": "publier",
+   "cle": "publier",
+   "date": "2026-12-24",
+   "lien": "https://shawez-immo.com/biens/545-studio-dijon/",
+   "photos": [
+    "https://shawez-immo.com/annonces/545/1.jpg",
+    "https://shawez-immo.com/annonces/545/2.jpg",
+    "https://shawez-immo.com/annonces/545/3.jpg"
+   ],
+   "ref": "545",
+   "texte": "Studio de 1 pièce, 28 m², à Dijon.\n\nPrix : 79 500 €, honoraires inclus.\n\n• Garage\n\nDépenses annuelles d'énergie estimées entre 550 € et 800 € (usage standard).\n\nRéférence 545, GRAVELIN IMMO. Visites et informations : Shawez Ali, 07 67 57 92 28.",
+   "titre": "Studio 1 pièce, 28 m² à Dijon"
+  },
+  {
+   "action": "mettre à jour",
+   "cle": "retiree",
+   "date": "2026-12-24",
+   "lien": "https://shawez-immo.com/biens/474-appartement-dijon/",
+   "photos": [
+    "https://shawez-immo.com/annonces/474/3.jpg",
+    "https://shawez-immo.com/annonces/474/1.jpg",
+    "https://shawez-immo.com/annonces/474/2.jpg"
+   ],
+   "ref": "474",
+   "texte": "N'est plus disponible",
+   "titre": "Appartement 2 pièces, 25 m² à Dijon"
+  },
+  {
+   "action": "mettre à jour",
+   "cle": "retiree",
+   "date": "2026-12-24",
+   "lien": "https://shawez-immo.com/biens/520-appartement-chevigny-saint-sauveur/",
+   "photos": [
+    "https://shawez-immo.com/annonces/520/3.jpg",
+    "https://shawez-immo.com/annonces/520/14.jpg",
+    "https://shawez-immo.com/annonces/520/18.jpg"
+   ],
+   "ref": "520",
+   "texte": "N'est plus disponible",
+   "titre": "Appartement 3 pièces, 61 m² à Chevigny-Saint-Sauveur"
+  },
+  {
+   "action": "mettre à jour",
+   "cle": "retiree",
+   "date": "2026-12-24",
+   "lien": "https://shawez-immo.com/biens/529-maison-chenove/",
+   "photos": [
+    "https://shawez-immo.com/annonces/529/2.jpg",
+    "https://shawez-immo.com/annonces/529/3.jpg",
+    "https://shawez-immo.com/annonces/529/4.jpg"
+   ],
+   "ref": "529",
+   "texte": "N'est plus disponible",
+   "titre": "Maison 6 pièces, 100 m² à Chenôve"
+  },
+  {
+   "action": "mettre à jour",
+   "cle": "retiree",
+   "date": "2026-12-24",
+   "lien": "https://shawez-immo.com/biens/533-appartement-dijon/",
+   "photos": [
+    "https://shawez-immo.com/annonces/533/1.jpg",
+    "https://shawez-immo.com/annonces/533/2.jpg",
+    "https://shawez-immo.com/annonces/533/3.jpg"
+   ],
+   "ref": "533",
+   "texte": "N'est plus disponible",
+   "titre": "Appartement 2 pièces, 40 m² à Dijon"
   }
  ]
 }

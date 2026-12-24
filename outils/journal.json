@@ -70,13 +70,13 @@
     },
     "prix-affiche-prix-signe-dijon": {
       "photo": "g09",
-      "titre": "Prix affiché, prix signé : ce que j'observe à Dijon",
+      "titre": "Prix affiché et prix de vente à Dijon pour un T3",
       "rubrique": "Prix à Dijon",
       "edition": "1224cb581d88dd"
     },
     "trois-premieres-semaines-vente": {
       "photo": "s6183",
-      "titre": "Les trois premières semaines décident de votre vente",
+      "titre": "Vente à Dijon et premières offres reçues",
       "rubrique": "Le prix de vente",
       "edition": "b014c567eec3df"
     },
@@ -760,7 +760,7 @@
     },
     "daix-village-champmoron-bonvaux": {
       "photo": "film-11",
-      "titre": "Daix : du village à Champmoron et Bonvaux",
+      "titre": "Daix, situer une maison entre le village et Champmoron",
       "rubrique": "Côte-d’Or",
       "edition": "403fe16ed1755f"
     },
@@ -814,7 +814,7 @@
     },
     "chevigny-saint-sauveur-rez-de-jardin-copropriete": {
       "photo": "s8817",
-      "titre": "Chevigny-Saint-Sauveur : préciser le jardin d’un appartement",
+      "titre": "Rez-de-jardin à Chevigny-Saint-Sauveur et copropriété",
       "rubrique": "Côte-d’Or",
       "edition": "88dfa261f9aa2c"
     },
@@ -832,7 +832,7 @@
     },
     "aignay-le-duc-lumiere-pierre": {
       "photo": "film-14",
-      "titre": "Aignay-le-Duc : la lumière et la pierre",
+      "titre": "Aignay-le-Duc, le lavoir de la Margelle et les remparts",
       "rubrique": "Côte-d’Or",
       "edition": "d4200a4bf432aa"
     },
@@ -844,7 +844,7 @@
     },
     "aisey-sur-seine-ecole-entraide-grande-rue": {
       "photo": "g05",
-      "titre": "Aisey-sur-Seine : la mémoire de la Grande Rue",
+      "titre": "Aisey-sur-Seine, la mairie-école et la maison Huguenin",
       "rubrique": "Côte-d’Or",
       "edition": "efb82e87af90dd"
     },
@@ -940,7 +940,7 @@
     },
     "bien-france-preparer-rendez-vous-fiscal-americain": {
       "photo": "film-01",
-      "titre": "Bien en France : préparer votre rendez-vous fiscal américain",
+      "titre": "Achat en Bourgogne et fiscalité américaine",
       "rubrique": "États-Unis",
       "edition": "491e3e97973dae"
     },
@@ -1282,7 +1282,7 @@
     },
     "pension-britannique-france-quatre-semaines-budget": {
       "photo": "film-18",
-      "titre": "Pension britannique en France : quatre semaines ou un mois ?",
+      "titre": "Pension britannique en France, quel rythme de versement ?",
       "rubrique": "Royaume-Uni",
       "edition": "9fcc1808511502"
     },
@@ -1732,7 +1732,7 @@
     },
     "acheter-murs-commerciaux-dijon": {
       "photo": "film-11",
-      "titre": "Acheter des murs commerciaux à Dijon : financement et pièges",
+      "titre": "Acheter des murs commerciaux à Dijon et les financer",
       "rubrique": "Commerces",
       "edition": "4944e024505b3b"
     },

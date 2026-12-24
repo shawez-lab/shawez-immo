@@ -12,6 +12,7 @@ Règles :
   des champs structurés (type, pièces, surface, commune, équipements), la description de l'agence n'est gardée
   qu'expurgée des adresses, pour référence ;
 - « vendu » uniquement si l'agence l'affiche ; une annonce disparue sans mention devient « retirée » ;
+  sauf si outils/annonces-en-pause.json la dit en pause (le bien reste alors affiché à vendre jusqu'à la date écrite) ;
 - 0 annonce trouvée, ou moins de la moitié des annonces actives : rien n'est modifié, alerte dans de-claude/alerte-sync.md.
 """
 import datetime as dt, html, io, json, os, re, sys, time, urllib.parse, urllib.request, urllib.robotparser
@@ -405,6 +406,16 @@ def alerte(msg):
                 % (dt.datetime.now(PARIS).strftime('%d/%m/%Y %H:%M'), msg))
     print('ALERTE :', msg)
 
+def en_pause():
+    """Références que l'agence cache quelques jours sans les retirer de la vente (outils/annonces-en-pause.json).
+    La date « jusqu_au » est le dernier jour de la pause : après elle, la règle normale reprend toute seule."""
+    try:
+        with open(P('outils', 'annonces-en-pause.json'), encoding='utf-8') as f:
+            pauses = json.load(f)
+    except FileNotFoundError:
+        return set()
+    return {ref for ref, p in pauses.items() if dt.date.fromisoformat(p['jusqu_au']) >= AUJ}
+
 def synchronise(etat):
     vues = {}
     for _ in range(PASSES):
@@ -481,7 +492,10 @@ def synchronise(etat):
         if ancien_prix and c['prix'] and ancien_prix != c['prix']:
             a['prix_precedent'] = ancien_prix
             log.append('Annonce %s : prix %s € → %s €.' % (ref, fr_nombre(ancien_prix), fr_nombre(c['prix'])))
+    pauses = en_pause()
     for ref, a in etat['annonces'].items():
+        if ref not in vues and ref in pauses and a['status'] in ACTIFS:
+            continue   # pause passagère demandée par l'agence : le bien reste à vendre, sa fiche et ses liens aussi
         if ref not in vues and a['status'] in ACTIFS:
             # absente de la liste : on vérifie la fiche avant de conclure (la liste de l'agence n'est pas stable)
             en_ligne = False
