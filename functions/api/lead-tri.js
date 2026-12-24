@@ -1,6 +1,8 @@
 import { requeteModele } from '../_lib/modele.js';
 import { listePrivee } from '../_lib/exclusions-privees.js';
 import { sha256 } from '../_lib/base.js';
+import { creneauxLibres, reglage } from '../_lib/agenda.js';
+import { controle, disponibilites, estLocation, nettoyer, texteDisponibilites, CORRECTIONS } from '../_lib/reponse-lead.js';
 
 /* /api/lead-tri — Étape 2 du cahier des charges API : tri et première réponse des leads (mails de portails, formulaires).
 
@@ -26,6 +28,11 @@ import { sha256 } from '../_lib/base.js';
    Tant que ce n'est pas confirmé, un nouvel appel reprend la réponse conservée si le catalogue la permet encore.
    Un bien retiré ou un prix devenu incohérent impose une nouvelle analyse ; aucune réponse confirmée n'est reprise.
 
+   Ce que le code garantit, quel que soit le texte du modèle (_lib/reponse-lead.js) : signature nue, jour pris dans les créneaux
+   libres du site, une seule question, aucun montant ni adresse inventés. Une réponse refusée est réécrite une fois, pas plus.
+   Pas de réponse automatique, « à rappeler » à la place : une location (le catalogue ne contient que les biens à vendre), une
+   référence inconnue du catalogue, et les références que l'agence garde pour elle (réglage « lead_refs_a_la_main »).
+
    Mode : tant que env.LEAD_MODE !== 'live', la décision n'est jamais « envoyer » (brouillon à la place).
    GET ?test=1 → essai sur un faux mail d'acheteur, sans rien écrire dans la base.
 */
@@ -33,9 +40,6 @@ import { sha256 } from '../_lib/base.js';
 const MODELE = 'claude-sonnet-5-5';
 const PLAFOND_JOUR_USD = 0.5;
 const PRIX_ENTREE = 2 / 1e6, PRIX_SORTIE = 10 / 1e6;
-const SIGNATURE = 'Shawez Ali — agent immobilier, Gravelin Immo, Dijon — 07 67 57 92 28';
-const NON_PROUVES = /\b(rare|unique|exceptionnel(le)?|id[ée]al(e)?|incroyable)\b/i;
-const INTERDITS = /\b(mandataire|gratuit|gratuite|gratuitement|ia|robot|automatique|automatiquement|claude|chatgpt|intelligence artificielle)\b/i;
 const AGENT_REGISTRE = 'tri-leads-apps-script';
 const ID_GMAIL = /^[A-Za-z0-9_-]{1,160}$/;
 const JETON_ENVOI = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -80,10 +84,11 @@ function creneauOuvert(d = new Date()) {
 async function annoncesCompactes(env, request) {
   try {
     const r = await env.ASSETS.fetch(new URL('/annonces.json', request.url));
-    if (!r.ok) return { liste: '', index: {}, lisible: false };
+    if (!r.ok) return { liste: '', index: {}, fermes: [], lisible: false };
     const a = (await r.json()).annonces;
-    if (!a || typeof a !== 'object' || Array.isArray(a)) return { liste: '', index: {}, lisible: false };
+    if (!a || typeof a !== 'object' || Array.isArray(a)) return { liste: '', index: {}, fermes: [], lisible: false };
     const index = {};
+    const fermes = Object.entries(a).filter(([, x]) => /^(retirée|vendue?|sous (offre|compromis))$/.test(x.status || '')).map(([ref]) => ref);
     const lignes = Object.entries(a).filter(([, x]) => x.status === 'en vente').map(([ref, x]) => {
       const c = x.caracteristiques || {};
       const prix = c.prix_honoraires_inclus || (x.prix ? `${Number(x.prix).toLocaleString('fr-FR')} €` : '');
@@ -91,21 +96,23 @@ async function annoncesCompactes(env, request) {
       const type = (x.chemin || '').split('/')[3] || '';
       return `${ref} | ${type} ${c.nbpiecees ? c.nbpiecees + ' p.' : ''} | ${x.commune || ''} | ${c.surf_carrez || c.surf_habitable || ''} | ${prix}`;
     });
-    return { liste: lignes.join('\n').slice(0, 12000), index, lisible: true };
-  } catch (e) { console.log('lead-tri annonces', e.message); return { liste: '', index: {}, lisible: false }; }
+    return { liste: lignes.join('\n').slice(0, 12000), index, fermes, lisible: true };
+  } catch (e) { console.log('lead-tri annonces', e.message); return { liste: '', index: {}, fermes: [], lisible: false }; }
 }
 
 const CONSIGNES = `Tu tries les demandes reçues par Shawez Ali, agent immobilier chez Gravelin Immo à Dijon (30 rue Bannelier),
 et tu écris la première réponse par mail, en son nom, comme lui l'écrirait.
 
 Réponds UNIQUEMENT avec un objet JSON valide, sans texte autour :
-{"categorie":"acheteur|vendeur|info|professionnel|spam","serieux":true|false,"raison":"une ligne",
+{"categorie":"acheteur|vendeur|info|professionnel|spam","location":true|false,"serieux":true|false,"raison":"une ligne",
  "prenom":"","nom":"","telephone":"","email":"","bien_ref":"référence de la liste ou vide","ref_citee":"référence ou nom cité dans le mail, ou vide","question":"ce que la personne demande, en une ligne",
  "reponse":{"objet":"","corps":""} ou null,"notification":"une ligne pour Shawez : prénom, bien, ce qu'il veut, téléphone"}
 
 Règles de tri :
 - acheteur : demande sur un bien en vente ou une recherche d'achat ; vendeur : veut vendre ou faire estimer ; info : autre question
   d'un particulier ; professionnel : notaire, banque, diagnostiqueur, autre agence, fournisseur ; spam : publicité, démarchage.
+- location = true si la personne veut louer le bien pour elle : loyer, prix par mois, charges comprises, « Locataire intéressé »,
+  dossier de locataire. Quelqu'un qui achète un bien déjà loué, ou qui le louera ensuite, est un acheteur : location = false.
 - serieux = true si la personne donne un téléphone, une disponibilité, un projet daté ou une question précise.
 - Ne recopie que ce qui est écrit dans le mail : un champ absent reste vide. Ne devine jamais un téléphone ou un nom.
 - bien_ref : la référence de la liste qui correspond au bien demandé. Si le mail cite une référence (« réf. 498 ») ou un nom
@@ -114,25 +121,41 @@ Règles de tri :
 - Une demande sur un local, un fonds de commerce ou sa disponibilité est « acheteur », pas « info ».
 
 Règles de la réponse (TOUJOURS une réponse pour acheteur, vendeur, info, même si le mail ne donne qu'un téléphone ;
-null seulement pour professionnel et spam) :
-- Vouvoiement, 4 à 6 lignes courtes, factuel, chaleureux, humain, sans formule toute faite ni superlatif.
-- Pas d'excuses, pas de promesse d'action future (« je reviens vers vous très vite », « je vais me procurer », « je vérifie
-  et je vous dis ») : une réponse utile maintenant, puis la question de rendez-vous. Si une information manque, dis
-  simplement qu'on en parlera au téléphone ou sur place.
-- Écris comme Shawez écrit sur son téléphone : phrases simples et naturelles, AUCUNE parenthèse, aucun tiret de liste, aucun deux-points d'énumération, aucune formule administrative (« honoraires à la charge du vendeur », « n'hésitez pas »). Si un détail compte, glisse-le dans une phrase normale.
-- Reprends la question exacte de la personne et réponds-y avec les seules données de la liste des biens (prix tel qu'affiché).
-- Si le bien demandé est absent de la liste (ref_citee hors liste : vendu, sous offre ou retiré), ne propose ni visite
-  ni document de ce bien : remercie, dis qu'il n'est plus disponible à la visite pour le moment, et propose de parler
-  de sa recherche pour lui présenter des biens qui y correspondent.
-- Aucun qualificatif non prouvé par les données (« rare », « unique », « exceptionnel », « idéal »).
-- UNE seule question en tout, à la fin, pour obtenir un rendez-vous : visite (acheteur) ou estimation sur place offerte (vendeur),
-  en proposant d'appeler ou de passer, sans donner d'heure précise.
-- Vendeur : jamais de prix ni de fourchette. Jamais l'adresse exacte d'un bien. Jamais de nom d'un autre client.
-- Interdits : « mandataire », « gratuit », « IA », « robot », « automatique », « Claude ». Dis « agent immobilier », « offert ».
-- Termine le corps par : ${SIGNATURE}
-- Objet : « Re: » + l'objet reçu.`;
+null seulement pour professionnel, spam et location) :
+- Vouvoiement. Une ligne de bonjour avec le prénom s'il est donné, sinon « Bonjour Madame Durand » si la civilité est écrite, sinon
+  « Bonjour » tout court. Puis trois ou quatre phrases courtes, de longueurs différentes, comme un message tapé vite sur un
+  téléphone. On entre dans le sujet dès la deuxième ligne. Aucune formule toute faite, aucun compliment, aucun superlatif.
+- Aucune parenthèse, aucun tiret, aucun deux-points, aucune liste, aucune énumération de trois choses, rien en gras.
+- D'abord la réponse à la question exacte de la personne, avec un détail vrai tiré de la liste des biens (commune, surface, nombre de
+  pièces ou prix tel qu'affiché). Ne redis pas ce qu'elle sait déjà. Si l'information manque, dis en une demi-phrase que vous en
+  parlerez sur place.
+- Ensuite le rendez-vous, proposé tout de suite. Acheteur sur un bien de la liste : la visite, à un jour pris dans « Mes
+  disponibilités ». Vendeur : tu passes voir le bien, l'estimation est offerte, à un jour pris dans la même liste. Recopie le jour, son
+  numéro et le moment tels qu'ils sont écrits. Si la personne a donné ses propres disponibilités, choisis dans la liste celle qui
+  colle ; sinon prends la proposition par défaut. N'écris jamais un autre jour ni une autre heure que ceux de la liste. Shawez ne travaille
+  ni le samedi ni le dimanche : si on lui demande un de ces jours, dis-le en quelques mots et propose un jour de la liste.
+- Puis UNE seule question dans tout le message, la dernière phrase.
+  Acheteur : « Vous avez vu votre banque, ou vous avez d'abord un bien à vendre ? », mot pour mot. Si son mail répond déjà à cette
+  question, demande plutôt si le jour proposé lui va.
+  Vendeur : « C'est pour vendre bientôt, ou juste pour avoir une idée du prix ? ». Si son mail le dit déjà, demande plutôt si le jour
+  proposé lui va.
+- Bien qui ne se visite plus : remercie, dis qu'il n'est plus disponible à la visite pour le moment, propose de parler de sa
+  recherche pour lui montrer autre chose, et pose la question de l'acheteur. Aucun jour de visite, aucun document.
+- Pas d'excuses, pas de promesse (« je reviens vers vous », « je vérifie et je vous dis »).
+- Vendeur : jamais de prix ni de fourchette. Jamais l'adresse exacte d'un bien. Jamais le nom d'un autre client.
+- Interdits : « mandataire », « gratuit », « IA », « robot », « automatique », « Claude », « n'hésitez pas ». Dis « agent immobilier », « offert ».
+- Ne signe pas : le prénom et le numéro sont ajoutés après.
+- Objet : « Re: » + l'objet reçu.
 
-async function analyser(env, mail, biens) {
+Le ton voulu, sur une demande inventée : « Bonjour Lucie,
+
+Oui, l'appartement de Chevigny est toujours à vendre. Le samedi je ne fais pas de visite, mais je peux vous le montrer mardi 9 mars
+dans l'après-midi.
+
+Vous avez vu votre banque, ou vous avez d'abord un bien à vendre ? »`;
+
+/* contexte : { biens, fermes, dispo } ; refus : { reponse, raison } pour un second et dernier essai. */
+async function analyser(env, mail, { biens, fermes, dispo }, refus = null) {
   if (!env.ANTHROPIC_API_KEY) throw new Error('cle absente');
   const r = await requeteModele('https://api.anthropic.com/v1/messages', {
     method: 'POST',
@@ -146,7 +169,9 @@ async function analyser(env, mail, biens) {
       messages: [{
         role: 'user',
         content: `Biens en vente (référence | type | commune | surface | prix affiché) :\n${biens || '(liste indisponible)'}\n\n` +
-          `Mail reçu\nDe : ${mail.nom_expediteur} <${mail.de}>\nObjet : ${mail.objet}\nSource : ${mail.source || 'inconnue'}\n\n${mail.corps}`,
+          `Références qui ne se visitent plus : ${fermes.join(', ') || 'aucune'}\n\n${texteDisponibilites(dispo)}\n\n` +
+          `Mail reçu\nDe : ${mail.nom_expediteur} <${mail.de}>\nObjet : ${mail.objet}\nSource : ${mail.source || 'inconnue'}\n\n${mail.corps}` +
+          (refus ? `\n\nUn premier texte a été refusé, parce qu'${CORRECTIONS[refus.raison] || 'il ne respecte pas les règles'} :\n« ${refus.reponse.corps} »\nRéécris-le en corrigeant ce défaut, et redonne le JSON complet.` : ''),
       }],
     }),
   });
@@ -156,24 +181,6 @@ async function analyser(env, mail, biens) {
   let res = null;
   try { res = JSON.parse(brut.slice(debut, fin + 1)); } catch (e) { /* traité plus bas */ }
   return { res, usage: d.usage || null, stop: d.stop_reason || null };
-}
-
-// Contrôle de la réponse avant tout envoi. Renvoie la raison du refus ou null.
-function controle(rep, bienPrix) {
-  if (!rep || !rep.corps) return null;
-  const t = `${rep.objet || ''}\n${rep.corps}`;
-  if (INTERDITS.test(t)) return 'vocabulaire';
-  if (NON_PROUVES.test(t)) return 'qualificatif';
-  if (/[()]/.test(rep.corps)) return 'parentheses';
-  if ((rep.corps.match(/\?/g) || []).length > 1) return 'questions';
-  if (/je reviens vers vous|je vais me procurer|je vais vérifier|je vous recontacte très vite/i.test(t)) return 'promesse';
-  if (/\b\d{1,3}\s?,?\s?(bis|ter)?\s*(rue|avenue|bd|boulevard|place|impasse|allée|chemin|route)\b/i.test(t.replace('30 rue Bannelier', ''))) return 'adresse';
-  const chiffres = v => String(v || '').replace(/\D/g, '');
-  const prix = chiffres(bienPrix);
-  const montants = (t.match(/\d[\d\s. ]*\s?(€|euros|k€)/gi) || []).map(chiffres);
-  if (montants.some(m => m && m !== prix)) return 'montant';
-  if (rep.corps.length > 2000) return 'longueur';
-  return null;
 }
 
 async function journal(env) {
@@ -188,6 +195,11 @@ async function journal(env) {
   // Journal des coûts en ajout seul (plafond du jour, alerte mensuelle) : jamais modifié ni remplacé
   await env.DB.prepare('CREATE TABLE IF NOT EXISTS leads_couts (jour TEXT, id TEXT, cout REAL, essai INTEGER, cree TEXT)').run();
   return env.DB;
+}
+
+/* Une liste JSON de textes rangée dans un réglage ; vide si elle manque ou ne se lit pas. */
+function lireListe(valeur) {
+  try { const l = JSON.parse(valeur || '[]'); return Array.isArray(l) ? l.map(String) : []; } catch (e) { return []; }
 }
 
 const formatValide = (valeur, expression) => typeof valeur === 'string' && expression.test(valeur);
@@ -296,6 +308,8 @@ export async function onRequest({ request, env }) {
     // Une réponse conservée reste soumise aux exclusions actuelles.
     const exclu = regle9(exclusions, mail.de, mail.nom_expediteur, mail.corps.slice(-400));
     let catalogue = null;
+    // Sans base, pas de calendrier : la réponse ne propose alors aucun jour
+    const dispo = base && !exclu ? await creneauxLibres(base, new Date()).then((c) => disponibilites(c)).catch(() => null) : null;
     if (base && !test) {
       // Déjà confirmé par le script (applique:…) ou décision « rien » → doublon.
       // Analysé mais pas confirmé → reprise sans appel facturé si le catalogue reste cohérent ; créneau réévalué.
@@ -316,7 +330,8 @@ export async function onRequest({ request, env }) {
               if (!catalogue.lisible) return json(200, { ...r, decision: 'attente', raison_decision: 'catalogue_indisponible', reponse: null, reprise: true, cout: 0 });
               const bien = catalogue.index[reference];
               // Refaire seulement l'analyse de ce message si disponibilité ou prix cité ont changé.
-              reprendre = r.bien_ref ? !!bien && !controle(r.reponse, bien.prix) : !bien;
+              // … ou si le jour proposé n'est plus libre.
+              reprendre = (r.bien_ref ? !!bien : !bien) && !controle(r.reponse, { prix: bien ? bien.prix : '', dispo });
             }
             if (reprendre) {
               const ouvert = creneauOuvert();
@@ -350,11 +365,30 @@ export async function onRequest({ request, env }) {
         notification: `Nouveau mail de ${mail.nom_expediteur || mail.de} : « ${mail.objet} » (plafond du jour atteint, à traiter à la main)` });
     }
 
-    const { liste, index } = catalogue || await annoncesCompactes(env, request);
+    const { liste, index, fermes } = catalogue || await annoncesCompactes(env, request);
+    const contexte = { biens: liste, fermes, dispo };
+    const verifier = (x) => {
+      const ref = x.bien_ref && index[x.bien_ref] ? x.bien_ref : '';
+      return controle(x.reponse, { prix: ref ? index[ref].prix : '', dispo, jourAttendu: x.categorie === 'vendeur' || (x.categorie === 'acheteur' && !!ref) });
+    };
+    const lireAnalyse = async (refus) => {
+      const a = await analyser(env, mail, contexte, refus);
+      usage = { input_tokens: ((usage && usage.input_tokens) || 0) + ((a.usage && a.usage.input_tokens) || 0), output_tokens: ((usage && usage.output_tokens) || 0) + ((a.usage && a.usage.output_tokens) || 0) };
+      if (a.res && a.res.reponse && a.res.reponse.corps) a.res.reponse.corps = nettoyer(a.res.reponse.corps);
+      return a.res;
+    };
     let res = null, usage = null, origine = 'claude';
     try {
-      ({ res, usage } = await analyser(env, mail, liste));
+      res = await lireAnalyse();
       if (!res || !res.categorie) origine = 'secours_json';
+      else {
+        if (estLocation(mail)) res.location = true;
+        const raison = res.location === true || ['professionnel', 'spam'].includes(res.categorie) ? null : verifier(res);
+        if (raison) {
+          const second = await lireAnalyse({ reponse: res.reponse, raison }).catch((e) => { console.log('lead-tri second essai', e.message); return null; });
+          if (second && second.categorie === res.categorie && second.reponse && !verifier(second)) res = { ...second, location: res.location };
+        }
+      }
     } catch (e) {
       console.log('lead-tri claude', e.message);
       origine = ('secours_api:' + String(e.message || '').replace(/sk-[\w-]+/g, '***')).slice(0, 160);
@@ -365,14 +399,19 @@ export async function onRequest({ request, env }) {
     const ref = res && res.bien_ref && index[res.bien_ref] ? res.bien_ref : '';
     const refCitee = res ? propre(res.ref_citee, 80) : '';
     const emailFiable = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(mail.de || '');
+    const aLaMain = base ? lireListe(await reglage(base, 'lead_refs_a_la_main')) : [];
     if (!res || !res.categorie) { decision = 'brouillon'; raisonDecision = 'analyse_impossible'; }
     else if (['professionnel', 'spam'].includes(res.categorie)) { decision = 'rien'; raisonDecision = res.categorie; }
+    // Trois cas où une réponse toute seule dirait une chose fausse, ou répondrait à la place d'un autre : une personne s'en charge
+    else if (res.location === true) { decision = 'rappel'; raisonDecision = 'location'; res.reponse = null; }
+    else if ([ref, refCitee].some((x) => x && aLaMain.includes(x))) { decision = 'rappel'; raisonDecision = 'reference_a_la_main'; res.reponse = null; }
+    else if (res.categorie === 'acheteur' && refCitee && !ref && !fermes.includes(refCitee)) { decision = 'rappel'; raisonDecision = 'reference_inconnue'; res.reponse = null; }
     else if (!res.reponse || !emailFiable) {
       // Prospect joignable seulement par téléphone (ou sans réponse rédigée) : jamais perdu, il part en « à rappeler »
       decision = 'rappel'; raisonDecision = emailFiable ? 'sans_reponse' : 'sans_email';
     }
     else {
-      const refus = controle(res.reponse, ref ? index[ref].prix : '');
+      const refus = verifier(res);
       if (refus) { decision = 'brouillon'; raisonDecision = `controle_${refus}`; }
       else if (env.LEAD_MODE !== 'live') { decision = 'brouillon'; raisonDecision = 'mode_test'; }
       else if (!creneauOuvert()) { decision = 'attente'; raisonDecision = 'hors_creneau'; }

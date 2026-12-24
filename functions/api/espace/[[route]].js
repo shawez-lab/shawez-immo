@@ -94,7 +94,7 @@ import {
 } from '../../_lib/base.js';
 import { estimer, ventesComparables } from '../../_lib/estimation.js';
 import {
-  paris, deParis, quandFr, quandCourt, creneaux, creneauValide, prochaineAction, lireCreneaux, frise, suiteVendeur,
+  paris, deParis, quandFr, quandCourt, creneauValide, prochaineAction, lireCreneaux, frise, suiteVendeur,
   mailStatut, mailVisite, mailOuverture, lienAgenda, heureFr, AGENCE, DUREE_VISITE,
   OFFRES, ETAPES_NOTAIRE, DOCUMENTS, mailCompteRendu, mailOffre, mailNotaire, heuresCalmes, eurosFr,
 } from '../../_lib/suivi.js';
@@ -106,7 +106,7 @@ import { CONTENU_PDF, acheteursPour } from '../../_lib/pdf-contenu.js';
 import { creneauRappel, texteRappel, invitation } from '../../_lib/rappel-agenda.js';
 import { campagneDe, lireQualif, qualifie, texteQualif } from '../../_lib/campagnes.js';
 import { mesurer, tableau, delaiFr, PROMESSES, PERIODES } from '../../_lib/promesses.js';
-import { agendaOccupe, retirerOccupes, lireAbsences, adresseIcsValide } from '../../_lib/agenda.js';
+import { creneauxLibres, reglage, adresseIcsValide } from '../../_lib/agenda.js';
 import { ombre, rapportOmbre, socleConfigure } from '../../_lib/socle.js';
 
 export async function onRequest(context) {
@@ -1846,10 +1846,6 @@ const avant = (statut, repere) => {
   return i === -1 || i < PARCOURS.indexOf(repere);       // « pause » et « close » comptent comme avant : le dossier reprend
 };
 
-async function reglage(base, cle) {
-  try { const r = await base.prepare('SELECT valeur FROM reglages WHERE cle = ?1').bind(cle).first(); return (r && r.valeur) || null; } catch (e) { return null; }
-}
-
 /* Journal d'un dossier : tout ce qui s'y passe, avec la date (c'est lui qui mesure les promesses). */
 async function journal(base, demandeId, type, par, detail, de = null, vers = null) {
   await base.prepare('INSERT INTO evenements (demande_id, type, de, vers, detail, par, cree_le) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)')
@@ -2060,38 +2056,6 @@ async function creneauxDispo({ request, env }) {
   try { base = await db(env); rdv = await reglage(base, 'rdv_url'); } catch (e) { /* base absente : les créneaux restent proposables */ }
   const { jours, agenda } = await creneauxLibres(base, new Date());
   return json(200, { duree: DUREE_VISITE, jours, rdv_url: rdv, agenda }, { 'Cache-Control': 'no-store' });
-}
-
-/* Créneaux proposables moins les moments pris : visites déjà fixées, absences notées dans la base, et agenda Google s'il est relié.
-   agenda : 'relie' (lu à l'instant), 'illisible' (relié mais pas lu : on le dit à l'agence), 'non' (pas relié). */
-async function creneauxLibres(base, now) {
-  // on calcule 15 jours ouvrés (trois semaines), puis on garde les 6 premiers qui ont encore un créneau libre
-  const jours = creneaux(now, 15);
-  let agenda = 'non';
-  if (!base) return { jours: jours.slice(0, 6), agenda };
-  const de = now.getTime(), a = de + 22 * 86400000;
-  const occupe = [];
-  try {
-    const r = await base.prepare("SELECT debut, duree FROM visites WHERE etat = 'fixee' AND debut >= ?1").bind(new Date(de - 3 * 3600000).toISOString()).all();
-    for (const v of r.results || []) occupe.push([Date.parse(v.debut), Date.parse(v.debut) + (v.duree || DUREE_VISITE) * 60000]);
-    // un rendez-vous pris en 2 clics (un seul créneau demandé, pas encore confirmé) bloque déjà son créneau ;
-    // sauf un essai (prénom « TEST… » ou e-mail @test.invalid) : la base est partagée avec l'aperçu, un essai ne prend jamais
-    // la place d'un vrai client
-    const q = await base.prepare(`SELECT v.creneaux, v.duree FROM visites v LEFT JOIN demandes d ON d.id = v.demande_id
-      WHERE v.etat = 'demandee' AND v.demandee_le >= ?1
-        AND NOT (COALESCE(d.contact, '') LIKE '%"prenom":"test%' OR COALESCE(d.contact, '') LIKE '%@test.invalid%')`).bind(new Date(de - 21 * 86400000).toISOString()).all();
-    for (const v of q.results || []) {
-      const l = lireCreneaux(v);
-      if (l.length === 1) occupe.push([Date.parse(l[0]), Date.parse(l[0]) + (v.duree || DUREE_VISITE) * 60000]);
-    }
-  } catch (e) { /* tables du système parfait pas encore créées */ }
-  occupe.push(...lireAbsences(await reglage(base, 'absences')));
-  const ics = await reglage(base, 'agenda_ics');
-  if (ics) {
-    const g = await agendaOccupe(ics, de, a);
-    if (g) { occupe.push(...g); agenda = 'relie'; } else agenda = 'illisible';
-  }
-  return { jours: retirerOccupes(jours, occupe, DUREE_VISITE).slice(0, 6), agenda };
 }
 
 /* ---------------------- Rendez-vous en 2 clics (sans estimation) ----------------------

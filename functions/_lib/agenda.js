@@ -10,7 +10,7 @@
    Événements ignorés : annulés, « Disponible » (TRANSP:TRANSPARENT, c'est le cas par défaut des journées entières Google), et
    les séries (RRULE) : la semaine type de l'agent remplit toute la journée, elle ne laisserait presque aucun créneau, et un
    vendeur passe avant. Une occurrence déplacée ou modifiée à la main compte, elle, comme un vrai rendez-vous. */
-import { deParis } from './suivi.js';
+import { deParis, creneaux, lireCreneaux, DUREE_VISITE } from './suivi.js';
 
 export const MARGE_TRAJET_MS = 30 * 60000;
 const CACHE_MS = 5 * 60000;
@@ -128,6 +128,43 @@ export function retirerOccupes(jours, occupe, dureeMin) {
     const heures = j.heures.filter((h) => libre(h.debut));
     return { ...j, heures, sous48h: heures.some((x) => x.sous48h) };
   }).filter((j) => j.heures.length);
+}
+
+/* Un réglage de l'agence (table reglages), ou null */
+export async function reglage(base, cle) {
+  try { const r = await base.prepare('SELECT valeur FROM reglages WHERE cle = ?1').bind(cle).first(); return (r && r.valeur) || null; } catch (e) { return null; }
+}
+
+/* Créneaux proposables moins les moments pris : visites déjà fixées, absences notées dans la base, et agenda Google s'il est relié.
+   agenda : 'relie' (lu à l'instant), 'illisible' (relié mais pas lu : on le dit à l'agence), 'non' (pas relié). */
+export async function creneauxLibres(base, now) {
+  // on calcule 15 jours ouvrés (trois semaines), puis on garde les 6 premiers qui ont encore un créneau libre
+  const jours = creneaux(now, 15);
+  let agenda = 'non';
+  if (!base) return { jours: jours.slice(0, 6), agenda };
+  const de = now.getTime(), a = de + 22 * 86400000;
+  const occupe = [];
+  try {
+    const r = await base.prepare("SELECT debut, duree FROM visites WHERE etat = 'fixee' AND debut >= ?1").bind(new Date(de - 3 * 3600000).toISOString()).all();
+    for (const v of r.results || []) occupe.push([Date.parse(v.debut), Date.parse(v.debut) + (v.duree || DUREE_VISITE) * 60000]);
+    // un rendez-vous pris en 2 clics (un seul créneau demandé, pas encore confirmé) bloque déjà son créneau ;
+    // sauf un essai (prénom « TEST… » ou e-mail @test.invalid) : la base est partagée avec l'aperçu, un essai ne prend jamais
+    // la place d'un vrai client
+    const q = await base.prepare(`SELECT v.creneaux, v.duree FROM visites v LEFT JOIN demandes d ON d.id = v.demande_id
+      WHERE v.etat = 'demandee' AND v.demandee_le >= ?1
+        AND NOT (COALESCE(d.contact, '') LIKE '%"prenom":"test%' OR COALESCE(d.contact, '') LIKE '%@test.invalid%')`).bind(new Date(de - 21 * 86400000).toISOString()).all();
+    for (const v of q.results || []) {
+      const l = lireCreneaux(v);
+      if (l.length === 1) occupe.push([Date.parse(l[0]), Date.parse(l[0]) + (v.duree || DUREE_VISITE) * 60000]);
+    }
+  } catch (e) { /* tables du système parfait pas encore créées */ }
+  occupe.push(...lireAbsences(await reglage(base, 'absences')));
+  const ics = await reglage(base, 'agenda_ics');
+  if (ics) {
+    const g = await agendaOccupe(ics, de, a);
+    if (g) { occupe.push(...g); agenda = 'relie'; } else agenda = 'illisible';
+  }
+  return { jours: retirerOccupes(jours, occupe, DUREE_VISITE).slice(0, 6), agenda };
 }
 
 export function viderCache() { cache = { url: null, t: 0, occupe: null }; }
