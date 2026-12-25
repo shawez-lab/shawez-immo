@@ -282,11 +282,30 @@ for (const [cas, data] of Object.entries({
   direct: {},
   muet: {comment: ''},
   lien: {post: 'https://www.instagram.com/reel/DdzDuf0uxln/'},
-  ville: {source: 'dm', post: 'dm', comment: 'Je cherche le bien de Chenôve'},
   budget: {comment: 'Deux balcons pour un budget de 200 000 euros'},
 })) {
   test('512 retirée sans offre de remplacement, ' + cas, t => verifierIndisponibilite(catalogue(t), data));
 }
+
+// Un bien parti, mais la personne a écrit, ou commenté le mot-clé du bien : on le lui dit franchement,
+// sans prix, sans dossier et sans autre bien. Le silence faisait perdre l'acheteur (constat du 25/12/2026).
+function verifierFranchise(f, {status, body}, phrase, {reprendre = true} = {}) {
+  assert.equal(status, 200);
+  assert.equal(body.envoyer, 'oui');
+  assert.match(body.message, phrase);
+  assert.match(body.message, /en ce moment\.\nTu cherches quoi exactement \?/);
+  assert.equal(body.bien_ref, '');
+  assert.equal(body.fiche_url, 'https://shawez-immo.com/biens-a-vendre-dijon/');
+  assert.doesNotMatch(JSON.stringify(body), /€|\/dossier\/|\.pdf/);
+  assert.equal(body.a_reprendre, reprendre || undefined);
+  assert.equal(f.modelCalls, 0);
+  assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM dm_fil WHERE sens='out'").get().n, 1);
+}
+test('512 retirée, ville citée en privé : réponse franche, sans offre de remplacement', async t => {
+  const f = catalogue(t);
+  f.annonces[512].commune = 'Chenôve';
+  verifierFranchise(f, await f.call({source: 'dm', post: 'dm', comment: 'Je cherche le bien de Chenôve'}), /Je n’ai pas d’appartement à Chenôve/);
+});
 
 for (const [cas, entree] of Object.entries({
   numero: {manuel: {ref: 512}},
@@ -362,7 +381,8 @@ test('La présentation indépendante de Corcelles conserve son lien général', 
 test('Un statut de retrait reste prioritaire sur la présentation indépendante', async t => {
   const f = catalogue(t);
   f.registre.motscles.corcelles.manuel.statut = 'retirée';
-  await verifierIndisponibilite(f, {post: 'mot:corcelles'});
+  verifierFranchise(f, await f.call({source: 'reel', post: 'mot:corcelles'}, {ANTHROPIC_API_KEY: 'synthetic-key'}),
+    /La grande maison avec piscine de Corcelles-les-Monts n’est pas disponible/, {reprendre: false});
 });
 
 // VISITE sur les Reels Notre-Dame du 15 décembre 2026. Identifiants relevés dans mesure.json,
@@ -516,7 +536,7 @@ test('VISITE sur un Reel retiré reste sans dossier de remplacement', async t =>
 test('Le retrait de Notre-Dame interdit le PDF du mot ciblé', async t => {
   const f = visite(t);
   f.registre.motscles.notredame.manuel.statut = 'retirée';
-  await verifierIndisponibilite(f, VISITE_ND);
+  verifierFranchise(f, await f.call(VISITE_ND), /vue sur Notre-Dame de Dijon n’est pas disponible/, {reprendre: false});
 });
 
 test('STOP sur le Reel Notre-Dame reste prioritaire et interdit aussi la demande suivante', async t => {
@@ -751,8 +771,8 @@ test('Un prix partagé par deux biens ne désigne aucun bien au hasard', async t
 test('Le bien vendu ne donne plus son dossier', async t => {
   const f = studios(t);
   f.annonces['544-545'].status = 'retirée';
-  const {body} = await f.call({source:'reel', post:'mot:moulins', comment:GENERAL.comment});
-  assert.equal(body.envoyer, 'non');
+  verifierFranchise(f, await f.call({source:'reel', post:'mot:moulins', comment:GENERAL.comment}),
+    /L’appartement de Dijon n’est pas disponible/, {reprendre: false});
 });
 test('Aucun message ne part avec un bouton sans lien', async t => {
   const f = studios(t);
@@ -760,4 +780,180 @@ test('Aucun message ne part avec un bouton sans lien', async t => {
   const {body} = await f.call({source:'dm', post:'dm', comment:'bonjour'});
   assert.equal(body.envoyer, 'oui');
   assert.match(body.fiche_url, /^https:\/\//);
+});
+
+// Vrais messages reçus d'octobre à décembre 2026, sans nom ni numéro. Sans clé d'API, la réponse vient du message de secours.
+function vitrine(t) {
+  const f = catalogue(t);
+  const bien = (type, commune, prix, pieces, status = 'en vente') => ({type, commune, prix, pieces, status,
+    caracteristiques: {prix_vente: String(prix).replace(/\B(?=(\d{3})+$)/g, ' ') + ' €', nbpiecees: String(pieces)}});
+  Object.assign(f.annonces, {
+    446: bien('Appartement', 'Dijon', 115000, 2), 516: bien('Studio', 'Dijon', 54900, 1), 513: bien('Studio', 'Dijon', 129000, 1),
+    520: bien('Appartement', 'Chevigny-Saint-Sauveur', 159000, 3, 'retirée'), 529: bien('Appartement', 'Chenôve', 125000, 4, 'retirée'),
+    535: bien('Maison', 'Dijon', 450000, 5), 543: bien('Appartement', 'Dijon', 329900, 3), 506: bien('Maison', 'Dijon', 280000, 5, 'sous compromis'),
+  });
+  return f;
+}
+const DM = {source: 'dm', post: 'dm'};
+const AGENCE = 'https://www.gravelin-immo.com/vente-pro/';
+for (const [comment, ref, phrase, fiche] of [
+  ['Puis je avoir le dossier du restaurant svp?', 'restaurant-541', /Tu parles bien du restaurant avec terrasse et deux-pièces à Dijon, à 49 000 € \?/, AGENCE],
+  ['Pour le restaurant à Dijon à 49000€', 'restaurant-541', /Le dossier de ce restaurant avec terrasse et deux-pièces à Dijon, à 49 000 €, est juste en dessous/, AGENCE],
+  ['je viens de voir votre vidéo sur le studio Dijon Centre à 54900€ pour un investissement locatif', '516', /Le dossier de ce studio à Dijon, à 54 900 €, est juste en dessous/, 'https://shawez-immo.com/biens/516-studio-dijon/'],
+  ['Maison de montchapet', '535', /Le dossier de cette maison à Dijon, à 450 000 €/, 'https://shawez-immo.com/biens/535-maison-dijon/'],
+  ['je cherche une maison à Dijon', '535', /J'ai une maison à Dijon, à 450 000 €\. Le dossier est juste en dessous\.\nTu cherches quoi exactement \?/, 'https://shawez-immo.com/biens/535-maison-dijon/'],
+  ['la maison à 280 000 € est toujours dispo ?', '506', /La maison à Dijon, à 280 000 €, est déjà sous compromis\.\nTu cherches quelque chose dans ce genre \?/, 'https://shawez-immo.com/biens/506-maison-dijon/'],
+]) {
+  test('Message privé, « ' + comment.slice(0, 50) + ' »', async t => {
+    const f = vitrine(t);
+    const {body} = await f.call({...DM, comment});
+    assert.equal(body.envoyer, 'oui');
+    assert.equal(body.bien_ref, ref);
+    assert.match(body.message, phrase);
+    assert.ok(body.fiche_url.startsWith(fiche));
+    assert.doesNotMatch(body.message, /undefined|null|\[object/);
+  });
+}
+test('« Le studio » en désigne plusieurs : ils sont cités, aucun n’est choisi au hasard', async t => {
+  const f = vitrine(t);
+  const {body} = await f.call({...DM, comment: 'je veux bien voir le studio'});
+  assert.match(body.message, /J'ai des studios à Dijon à 54 900 € et 129 000 € en ce moment\.\nLequel t’intéresse \?/);
+  assert.equal(body.bien_ref, '');
+});
+test('Un vendeur reçoit une estimation, jamais une maison à visiter', async t => {
+  for (const comment of ['J ai plusieurs commerce à vendre', 'Je vends mon loft à Dijon']) {
+    const f = vitrine(t);
+    const {body} = await f.call({...DM, comment});
+    assert.match(body.message, /estimation offerte/);
+    assert.equal(body.bien_ref, '');
+    assert.equal(body.fiche_url, 'https://shawez-immo.com/estimer/');
+    assert.equal(body.a_reprendre, true);
+    t.mock.restoreAll();
+  }
+});
+test('Un vendeur peut entendre parler de son propre loft, jamais d’un montant', async t => {
+  const f = vitrine(t);
+  f.modelReply = 'Salut Test 👋 merci pour ton message !\nJe peux passer voir ton loft et te faire une estimation offerte.\nJe t’appelle à quel numéro ?';
+  const {body} = await f.call({...DM, comment: 'Je vends mon loft à Dijon'}, {ANTHROPIC_API_KEY: 'synthetic-key'});
+  assert.equal(body.origine, 'claude');
+  assert.match(body.message, /ton loft/);
+  assert.equal(f.modelCalls, 1);
+});
+test('Qui cherche une location ne reçoit aucun bien à vendre', async t => {
+  const f = vitrine(t);
+  const {body} = await f.call({...DM, comment: 'je cherche une maison en location'});
+  assert.equal(body.envoyer, 'oui');
+  assert.equal(body.bien_ref, '');
+  assert.match(body.message, /Pour une location, tu aimerais emménager quand \?/);
+  assert.doesNotMatch(body.message, /€/);
+});
+test('Un bien sans page en ligne : le message ne promet pas de dossier', async t => {
+  const f = vitrine(t);
+  const {body} = await f.call({...DM, comment: 'CORCELLES'});
+  assert.equal(body.bien_ref, 'corcelles');
+  assert.match(body.message, /à 990 000 €, est bien à vendre\.\nTu veux la visiter/);
+  assert.doesNotMatch(body.message, /dossier/);
+});
+test('Le lot des deux studios porte son vrai nom, un seul studio demandé cite les deux', async t => {
+  const f = vitrine(t);
+  const studio = {...f.annonces[516], prix: 79500, caracteristiques: {prix_vente: '79 500 €'}};
+  Object.assign(f.annonces, {544: studio, 545: {...studio}, '544-545': {...studio, type: 'Appartement', prix: 159000, caracteristiques: {prix_vente: '159 000 €'}}});
+  const lot = await f.call({...DM, comment: 'les deux studios à 159 000 €'});
+  assert.match(lot.body.message, /Le dossier de ce lot de deux studios à Dijon, à 159 000 €/);
+  t.mock.restoreAll();
+  const g = vitrine(t);
+  Object.assign(g.annonces, f.annonces);
+  const seul = await g.call({...DM, comment: 'le studio à 79 500 €'});
+  assert.match(seul.body.message, /J'ai deux studios à Dijon à 79 500 € chacun en ce moment\.\nLequel t’intéresse \?/);
+  assert.equal(seul.body.fiche_url, lot.body.fiche_url);
+});
+for (const [comment, phrase] of [
+  ['je cherche un appartement chenove limitrophe', /Je n’ai pas d’appartement à Chenôve/],
+  ['CHEVIGNY', /L’appartement de Chevigny-Saint-Sauveur n’est pas disponible/],
+  ['une maison à Talant ?', /Je n’ai pas de maison à Talant/],
+  ['un T3 à Quetigny', /Je n’ai pas de T3 à Quetigny/],
+]) {
+  test('Rien à vendre là-bas, dit franchement, « ' + comment + ' »', async t => {
+    const f = vitrine(t);
+    verifierFranchise(f, await f.call({...DM, comment}), phrase);
+  });
+}
+test('Un Reel retiré reste muet en public, son mot-clé et un message privé non', async t => {
+  await verifierIndisponibilite(vitrine(t), {source: 'reel', post: 'DdzDuf0uxln', comment: ''});
+  t.mock.restoreAll();
+  const f = vitrine(t);
+  verifierFranchise(f, await f.call({source: 'reel', post: 'mot:chevigny'}, {ANTHROPIC_API_KEY: 'synthetic-key'}),
+    /L’appartement de Chevigny-Saint-Sauveur n’est pas disponible/, {reprendre: false});
+});
+test('État du bien inconnu en privé : silence, mais le message reste dans le fil et Shawez est prévenu', async t => {
+  const f = vitrine(t);
+  f.erreurFlux = true;
+  const {body} = await f.call({...DM, comment: 'CHÂTEAU'});
+  assert.equal(body.envoyer, 'non');
+  assert.equal(body.a_reprendre, true);
+  assert.deepEqual({...f.sql.prepare('SELECT sens, texte FROM dm_fil').get()}, {sens: 'in', texte: 'CHÂTEAU'});
+});
+
+function discussion(t, cle) {
+  const f = vitrine(t);
+  f.seedResponses(1);
+  f.sql.prepare('UPDATE dm_fil SET cle = ?').run(cle);
+  return f;
+}
+for (const [comment, ref] of [
+  ['la maison a un garage ?', '535'], ['elle a combien de chambres ?', '535'], ['et le restaurant, il est toujours à vendre ?', 'restaurant-541'],
+]) {
+  test('Conversation sur une maison, puis « ' + comment + ' »', async t => {
+    const f = discussion(t, 'ref:535');
+    assert.equal((await f.call({...DM, comment})).body.bien_ref, ref);
+  });
+}
+test('Réponse à une story sur le tabac : le chiffre d’affaires est celui du tabac', async t => {
+  const f = vitrine(t);
+  const {body} = await f.call({source: 'story', post: 'story-tabac', comment: "c'est quoi le chiffre d'affaires ?"});
+  assert.equal(body.bien_ref, 'tabac-521');
+});
+
+test('Tabac sous engagement de confidentialité : les chiffres d’abord, jamais une date de visite', async t => {
+  for (const demande of [{source: 'reel', post: 'mot:tabac'}, {...DM, comment: 'visite tabac'}, {...DM, comment: 'TABAC'}]) {
+    const {body} = await vitrine(t).call(demande);
+    assert.equal(body.bien_ref, 'tabac-521');
+    assert.match(body.message, /1,8 million.*engagement de confidentialité/s);
+    assert.doesNotMatch(body.message, /pour une visite/);
+    t.mock.restoreAll();
+  }
+});
+
+// La campagne Notre-Dame suit l'annonce 543 : elle ne s'arrête plus d'elle-même tant que le bien est en vente au même prix.
+for (const [cas, annonce, attendu] of [
+  ['en vente au même prix', {}, 'pdf'], ['prix changé', {prix: 319900, caracteristiques: {prix_vente: '319 900 €'}}, 'fiche'],
+  ['sous compromis', {status: 'sous compromis'}, 'reserve'], ['retirée', {status: 'retirée'}, 'franc'], ['sans statut', {status: ''}, 'silence'],
+]) {
+  test('Campagne Notre-Dame terminée, annonce ' + cas, async t => {
+    const f = visite(t);
+    f.annonces[543] = {type: 'Appartement', commune: 'Dijon', prix: 329900, status: 'en vente', caracteristiques: {prix_vente: '329 900 €'}, ...annonce};
+    f.registre.dossiers_visite['notre-dame'].jusqu_au = '2001-01-01';
+    if (attendu === 'silence') return verifierIndisponibilite(f, VISITE_ND);
+    const r = await f.call(VISITE_ND);
+    if (attendu === 'pdf') verifierPDF(f, r);
+    else if (attendu === 'reserve') {
+      assert.match(r.body.message, /L’appartement trois pièces avec vue sur Notre-Dame à Dijon, à 329 900 €, est déjà sous compromis/);
+      assert.doesNotMatch(JSON.stringify(r.body), /\.pdf/);
+    }
+    else if (attendu === 'franc') verifierFranchise(f, r, /n’est pas disponible/, {reprendre: false});
+    else {
+      assert.equal(r.body.fiche_url, 'https://shawez-immo.com/biens/543-appartement-dijon/');
+      assert.match(r.body.message, /319 900 €/);
+      assert.doesNotMatch(JSON.stringify(r.body), /329 900|\.pdf/);
+    }
+  });
+}
+test('Le rappel d’abonnement garde le « tu » ou le « vous » du message', async t => {
+  const f = visite(t);
+  assert.match((await f.call(VISITE_ND)).body.message, /abonnez-vous à @shawez_immo/);
+  t.mock.restoreAll();
+  const g = vitrine(t);
+  const {body} = await g.call({source: 'reel', post: 'mot:chevigny'});
+  assert.match(body.message, /abonne-toi à @shawez_immo/);
+  assert.doesNotMatch(body.message, /vous/);
 });

@@ -3,6 +3,7 @@ import { requeteModele } from '../_lib/modele.js';
 import { mediaId,noterMedia,attacherMedia } from '../_lib/attribution-reels.js';
 import { listePrivee } from '../_lib/exclusions-privees.js';
 import { sha256 } from '../_lib/base.js';
+import { bienCite,budgetDuTexte,chercheLocation,estEnRecherche,memeGenre,montantsCites,sansAccents,veutAcheter,veutVendre } from '../_lib/bien-cite.js';
 
 /* /api/manychat-dm — DM Instagram personnalisé quand quelqu'un commente une vidéo d'un bien (étape 1 du
    cahier des charges API Claude).
@@ -115,6 +116,14 @@ function ficheUrl(ref, a) {
   return `https://shawez-immo.com/biens/${bout}/`;
 }
 
+// Question la plus fréquente : « il est toujours disponible ? ». Le catalogue du jour y répond.
+const DISPONIBILITE = {
+  'en vente': 'toujours en vente',
+  'sous offre': 'une offre est déjà en cours, pas de visite pour le moment',
+  'sous compromis': 'déjà sous compromis, plus de visite',
+};
+const OCCUPE = /offre|compromis/;
+
 function ficheDepuisAnnonce(ref, a) {
   const c = a.caracteristiques || {};
   return {
@@ -123,6 +132,7 @@ function ficheDepuisAnnonce(ref, a) {
     type: propre([a.type, a.compo_agence].filter(Boolean).join(' - '), 80),
     commune: propre(a.commune, 60),
     prix: propre(c.prix_honoraires_inclus || c.prix_vente || '', 30),
+    disponibilite: DISPONIBILITE[a.status] || '',
     pieces: propre(c.nbpiecees, 5),
     chambres: propre(c.nbchambres, 5),
     surface: propre(c.surf_carrez, 20),
@@ -134,33 +144,9 @@ function ficheDepuisAnnonce(ref, a) {
   };
 }
 
-// Mots-clés des vidéos (« Commente CHÂTEAU ») : registre motscles de /videos-biens.json, sans accents, en minuscules.
-// Sert quand le Reel n'est pas dans le registre (Trial Reels, nouvelles versions) : le mot du commentaire dit le bien.
-const sansAccents = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-
-// Budget annoncé par la personne (« vous avez la même chose à moins de 600 000 € ? », 31/10/2026).
-// Sans ça, le worker n'avait aucun bien à proposer et répondait en demandant ce qu'elle cherchait,
-// alors que le catalogue contient la réponse. Il faut une tournure de budget explicite : un simple
-// prix cité dans une phrase ne déclenche rien.
-const CUE_BUDGET = /\b(moins de|en dessous|au dessous|sous|maxi|maximum|max|budget|jusqu|pas plus de|abordable)\b/i;
-function budgetDuTexte(texte) {
-  const t = sansAccents(texte).replace(/[  ]/g, ' ');
-  if (!CUE_BUDGET.test(t)) return 0;
-  let max = 0;
-  for (const m of t.matchAll(/(\d[\d\s.]{0,12}\d|\d)\s*(k\b|€|euros?\b)?/g)) {
-    let n = parseInt(String(m[1]).replace(/[\s.]/g, ''), 10);
-    if (!Number.isFinite(n)) continue;
-    if (/^k/i.test(m[2] || '')) n *= 1000;
-    if (n >= 20000 && n <= 5000000 && n > max) max = n;
-  }
-  return max;
-}
-
-// « 1 600 000 € » -> 1600000. 0 si la fiche n'a pas de prix lisible, pour ne jamais écarter un bien par erreur.
-function prixEnNombre(p) {
-  const n = parseInt(String(p || '').replace(/[^\d]/g, ''), 10);
-  return Number.isFinite(n) ? n : 0;
-}
+// « 1 600 000 € » -> 1600000, « 181 000 € le fonds seul, ou 286 000 € avec les murs » -> 181000.
+// 0 si la fiche n'a pas de prix lisible, pour ne jamais écarter un bien par erreur.
+const prixEnNombre = (p) => montantsCites(p)[0] || 0;
 
 // Le bien le plus cher qui tient dans le budget, plus un second cité en une ligne. Jamais un bien
 // qui n'est plus « en vente » : sous offre et sous compromis sont écartés.
@@ -184,14 +170,13 @@ async function biensPourBudget(env, request, texte) {
   return bien;
 }
 
-async function motCle(env, request, texte) {
-  let registre = {};
-  try { registre = await lireJson(env, request, '/videos-biens.json'); } catch (e) { return ''; }
-  const t = ` ${sansAccents(texte).replace(/[^a-z0-9]+/g, ' ')} `;
-  for (const k of Object.keys(registre.motscles || {})) {
-    if (t.includes(` ${sansAccents(k)} `)) return `mot:${sansAccents(k)}`;
-  }
-  return '';
+// Le bien cité dans un texte écrit par la personne (_lib/bien-cite.js) : mot d'une vidéo, prix, commune, type.
+// Registre illisible : rien n'est reconnu. Catalogue illisible : les mots des vidéos suffisent, trouverBien tranche ensuite.
+async function lireBienCite(env, request, texte) {
+  let registre, annonces = {};
+  try { registre = await lireJson(env, request, '/videos-biens.json'); } catch (e) { return null; }
+  try { annonces = (await lireJson(env, request, '/annonces.json')).annonces; } catch (e) { /* mots-clés seulement */ }
+  return bienCite(texte, registre, annonces);
 }
 
 // Trial Reels en cours (« Commente LOFT ») : Instagram ne transmet ni le texte du commentaire ni la vidéo,
@@ -217,11 +202,14 @@ const PRECISION_AVANT_2112 = 'Pouvez-vous me renvoyer la vidéo ou me dire de qu
 const motsVisite = s => sansAccents(s).replace(/[^a-z0-9]+/g, ' ').trim();
 // Sans PDF dédié, la fiche publique du bien est son dossier. Vaut pour tout bien en vente relié par
 // un mot-clé, un Reel du registre, son nom ou son prix exact. Un bien sous offre ou retiré garde son propre circuit.
+// Un fonds de commerce n'est pas au catalogue du site : sa fiche est celle du site de l'agence. S'il faut d'abord signer
+// un engagement de confidentialité, aucune date de visite n'est demandée ici : la réponse écrite l'explique.
+const FICHE_PUBLIQUE = /^https:\/\/(shawez-immo\.com\/biens\/[a-z0-9-]+\/|www\.gravelin-immo\.com\/vente-pro\/[a-z0-9/-]+)$/;
 async function ficheVisite(env, request, cle) {
   let bien;
   try { bien = await trouverBien(env, request, cle, true); }
   catch (e) { if (e instanceof BienIndisponible) return null; throw e; }
-  if (!bien || !/^https:\/\/shawez-immo\.com\/biens\/[a-z0-9-]+\/$/.test(bien.lien || '')) return null;
+  if (!bien || bien.confidentialite || !FICHE_PUBLIQUE.test(bien.lien || '')) return null;
   const en = /anglais/.test(bien.langue || '');
   const detail = [bien.type.split(' - ')[0], bien.commune && (en ? 'in ' : 'à ') + bien.commune].filter(Boolean).join(' ');
   const resume = [detail, bien.prix].filter(Boolean).join(', ');
@@ -229,17 +217,7 @@ async function ficheVisite(env, request, cle) {
     texte: en ? `Here is the full file with photos and details. ${resume}.` : bien.message_visite || `Voici le dossier, avec les photos et tous les détails. ${resume}.` };
 }
 
-// « 159 000 € » ou « 159000 » : le prix affiché en grand dans la vidéo désigne le bien s'il est le seul en vente à ce prix.
-async function clePrix(env, request, texte) {
-  const nombres = [...String(texte || '').matchAll(/\d[\d\s.\u00a0\u202f]*\d/g)].map(m => Number(m[0].replace(/\D/g, ''))).filter(n => n >= 20000);
-  if (new Set(nombres).size !== 1) return '';
-  let annonces;
-  try { annonces = (await lireJson(env, request, '/annonces.json')).annonces; } catch { return ''; }
-  const refs = Object.entries(annonces || {}).filter(([, a]) => a?.status === 'en vente' && Number(a.prix) === nombres[0]).map(([ref]) => ref);
-  return refs.length === 1 ? 'ref:' + refs[0] : '';
-}
-
-async function dossierVisite(env, request, { jour, post, commentaire, aveugle, reelEntree, precisionDemandee }) {
+async function dossierVisite(env, request, { jour, post, commentaire, aveugle, reelEntree, precisionDemandee, prive }) {
   const origine = idReel(post);
   // Une personne peut préciser le logement en collant le lien demandé dans son DM.
   // Restreindre aux vrais permaliens Instagram, sans déduire le bien d'une URL arbitraire.
@@ -275,9 +253,11 @@ async function dossierVisite(env, request, { jour, post, commentaire, aveugle, r
       return ambigu;
     }
     if (generique && nomme) {
-      const cle = await clePrix(env, request, commentaire) || await motCle(env, request, commentaire);
-      const fiche = cle && await ficheVisite(env, request, cle);
+      const cite = await lireBienCite(env, request, commentaire);
+      const fiche = cite?.cle && cite.precis && await ficheVisite(env, request, cite.cle);
       if (fiche) return fiche;
+      // Bien à confirmer, plus à vendre, ou plusieurs biens possibles : la réponse écrite le dira.
+      if (cite && prive) return null;
     }
     if (!demande && mot !== 'visite') {
       if (nomme && !precisionDemandee && generique) return ambigu;
@@ -292,7 +272,17 @@ async function dossierVisite(env, request, { jour, post, commentaire, aveugle, r
   // Un bien au catalogue suit son statut en temps réel. Sans fiche catalogue,
   // garder une fin de campagne explicite pour ne pas diffuser un dossier périmé.
   const suivi = d.suivi_catalogue === true && registre.motscles?.[d.mot]?.ref === ref;
-  if ((!d.jusqu_au && !suivi) || (d.jusqu_au && d.jusqu_au < jour) ||
+  // Dossier présenté à part mais relié à son annonce (« annonce » dans le registre) : tant qu'elle est en vente
+  // au prix du PDF, la campagne continue après sa date de fin. Prix changé : plus de PDF, la fiche du jour le remplace.
+  const { annonce, manuel } = registre.motscles?.[d.mot] || {};
+  const reliee = annonce ? await lireAnnonce(env, request, annonce) : null;
+  if (reliee && reliee.status !== 'en vente') throw new BienIndisponible(reliee.status && manuel ? { type: manuel.type, commune: manuel.commune } : null);
+  if (reliee && Math.round(Number(reliee.prix)) !== d.prix_eur) {
+    const fiche = await ficheVisite(env, request, 'ref:' + annonce);
+    if (fiche) return fiche;
+    throw new BienIndisponible();
+  }
+  if ((!d.jusqu_au && !suivi) || (d.jusqu_au && d.jusqu_au < jour && !reliee) ||
       (d.depuis && d.depuis > jour)) throw new BienIndisponible();
   // Refuser aussi une configuration contradictoire ou le retrait de l'alias canonique.
   const bien = await trouverBien(env, request, 'mot:' + d.mot, true);
@@ -337,7 +327,17 @@ function reponseVisite(d, prenom, dejaEcrit, fil, publicIg) {
 
 // Un Reel identifié sur une annonce indisponible ne doit pas retomber sur
 // un autre bien par mot-clé, budget ou réponse de secours.
-class BienIndisponible extends Error {}
+// « bien » (type, commune) : le bien est connu et il n'est plus à vendre. Sans lui, l'état est inconnu : on se tait.
+class BienIndisponible extends Error {
+  constructor(bien = null) { super('bien_indisponible'); this.bien = bien; }
+}
+
+async function lireAnnonce(env, request, ref) {
+  try { return (await lireJson(env, request, '/annonces.json')).annonces?.[ref] || null; }
+  catch { return null; }
+}
+
+const SANS_FICHE = 'ce bien n’a pas encore de page en ligne';
 
 async function trouverBien(env, request, post, pourVisite = false) {
   const id = idReel(post);
@@ -346,9 +346,13 @@ async function trouverBien(env, request, post, pourVisite = false) {
   try { registre = await lireJson(env, request, '/videos-biens.json'); }
   catch { throw new BienIndisponible(); }
   if (!registre || typeof registre !== 'object') throw new BienIndisponible();
-  const entree = /^ref:/.test(id) ? { ref: id.slice(4) } : /^mot:/.test(id)
+  // « type » dans le registre : comment appeler ce bien quand le catalogue est trop vague (« Lot de deux studios »)
+  const type = Object.values(registre.motscles || {}).find(e => e.type && `ref:${slug(e.ref)}` === `ref:${slug(id.slice(4))}`)?.type;
+  const trouvee = /^ref:/.test(id) ? { ref: id.slice(4), type } : /^mot:/.test(id)
     ? Object.entries(registre.motscles || {}).find(([k]) => `mot:${sansAccents(k)}` === id)?.[1]
     : (registre.videos || {})[id];
+  // « meme » : autre façon d'écrire un mot déjà déclaré, ou Reel d'un bien déjà décrit
+  const entree = trouvee?.meme ? registre.motscles?.[trouvee.meme] : trouvee;
   if (!entree) return null;
   // Vidéo en anglais (« langue »: « en » dans le registre) : Claude répond en anglais, boutons en anglais
   const langue = entree.langue === 'en' ? { langue: 'anglais, la vidéo est en anglais' } : {};
@@ -356,7 +360,9 @@ async function trouverBien(env, request, post, pourVisite = false) {
   // Une offre indépendante, sans référence de catalogue, conserve ses champs.
   const manuel = entree.manuel;
   const etats = [manuel?.status, manuel?.statut, entree.status, entree.statut];
-  if (etats.some(e => /^(retiree?|vendue?|indisponible|archivee?)$/.test(slug(e)))) throw new BienIndisponible();
+  if (etats.some(e => /^(retiree?|vendue?|indisponible|archivee?)$/.test(slug(e)))) {
+    throw new BienIndisponible(manuel?.type && manuel.commune ? { type: manuel.type, commune: manuel.commune } : null);
+  }
   const chemin = String(manuel?.lien || '').split(/[?#]/, 1)[0];
   const dansUrl = chemin.match(/(?:^|\/)biens\/([a-z0-9]+)(?:[-/]|$)/i)?.[1];
   const refManuelle = String(manuel?.ref || '').trim();
@@ -364,21 +370,33 @@ async function trouverBien(env, request, post, pourVisite = false) {
   // Une présentation indépendante peut porter un nom sans numéro d’annonce.
   // Un numéro, une URL de fiche ou un statut de retrait restent prioritaires.
   if (entree.hors_catalogue === true && !entree.ref && !chemin && /^[a-z]+$/i.test(refManuelle)) {
-    return { ...manuel, ...langue, lien: BIENS };
+    return { ...manuel, ...langue, lien: BIENS, sans_fiche: SANS_FICHE };
   }
   const refs = [entree.ref, dansUrl, numero || (/^[a-z0-9]+$/i.test(refManuelle) && refManuelle)].filter(Boolean);
   if (!refs.length) {
     if (/(?:^|\/)biens\//i.test(chemin)) throw new BienIndisponible();
-    return manuel ? { ...manuel, ...langue, lien: manuel.lien || BIENS } : null;
+    // Présentation à part reliée à une annonce : elle en suit le statut, tant que l'annonce est au catalogue
+    const suivie = manuel && entree.annonce ? await lireAnnonce(env, request, entree.annonce) : null;
+    if (suivie && (!DISPONIBILITE[suivie.status] || (pourVisite && suivie.status !== 'en vente'))) {
+      throw new BienIndisponible(suivie.status ? { type: manuel.type, commune: manuel.commune } : null);
+    }
+    // Le prix de l'annonce a changé : ses données du jour passent avant la présentation écrite à la main.
+    if (suivie && Math.round(Number(suivie.prix)) !== prixEnNombre(manuel.prix)) {
+      return { ...ficheDepuisAnnonce(entree.annonce, suivie), ...langue };
+    }
+    return manuel ? { ...manuel, ...langue, lien: manuel.lien || BIENS, ...(manuel.lien ? {} : { sans_fiche: SANS_FICHE }),
+      ...(suivie ? { disponibilite: DISPONIBILITE[suivie.status] } : {}) } : null;
   }
   let annonces;
   try { annonces = (await lireJson(env, request, '/annonces.json')).annonces; }
   catch { throw new BienIndisponible(); }
   const ref = Object.keys(annonces || {}).find(k => refs.every(r => slug(r) === slug(k)));
   const a = ref && annonces[ref];
-  if (!a || !['en vente', 'sous offre', 'sous compromis'].includes(a.status)) throw new BienIndisponible();
-  if (pourVisite && a.status !== 'en vente') throw new BienIndisponible();
-  return { ...ficheDepuisAnnonce(ref, a), ...langue, ...(entree.message ? { message_visite: entree.message } : {}) };
+  if (!a || !DISPONIBILITE[a.status]) {
+    throw new BienIndisponible(a?.status && a.type && a.commune ? { type: a.type, commune: a.commune } : null);
+  }
+  if (pourVisite && a.status !== 'en vente') throw new BienIndisponible({ type: a.type, commune: a.commune });
+  return { ...ficheDepuisAnnonce(ref, a), ...langue, ...(entree.type ? { type: entree.type } : {}), ...(entree.message ? { message_visite: entree.message } : {}) };
 }
 
 const CONSIGNES = `Tu écris, au nom de Shawez Ali, agent immobilier chez Gravelin Immo à Dijon, un message privé Instagram
@@ -420,6 +438,17 @@ Dès que tu écris un message, règles absolues, sauf le « Salut » de début e
 - Si les données contiennent une ligne « autre_bien_sous_ce_budget » : la personne a donné un budget et ces biens y entrent.
   Présente le bien principal en une phrase avec son prix, cite ce second bien en une phrase, puis UNE seule question pour savoir
   ce qui compte le plus pour elle. Ne dis jamais que tu n'as rien dans son budget.
+- Si les données contiennent « disponibilite » : sers-t'en quand la personne demande si le bien est toujours à vendre. Si une offre est déjà en cours
+  ou s'il est sous compromis, dis-le dès le début, ne propose pas de visite et demande plutôt ce qu'elle cherche.
+- Si les données contiennent « a_confirmer » : la personne n'a pas dit exactement de quel bien elle parle. Cite le bien avec sa commune et son prix,
+  et ta seule question est de savoir si c'est bien celui-là.
+- Si les données contiennent « proposition » : la personne cherche, sans parler d'une vidéo. Présente ce bien en une phrase avec son prix, comme une idée
+  qui peut lui aller, puis demande ce qui compte le plus pour elle.
+- Si les données contiennent « choix » : plusieurs biens correspondent. Cite-les en une seule phrase avec leur prix, sans liste ni deux-points,
+  et ta seule question est de savoir lequel l'intéresse.
+- Si les données contiennent « indisponible » : dis franchement que ce bien n'est pas disponible en ce moment, sans expliquer pourquoi, sans en
+  proposer un autre, puis demande ce qu'elle cherche.
+- Si les données contiennent « sans_fiche » : ne dis pas que le dossier est en dessous. Donne les faits fournis, puis propose une visite ou un appel.
 - Si aucun bien n'est fourni : une phrase chaleureuse et naturelle, puis une seule question simple sur ce qu'il cherche.
   Ne dis jamais que tu n'as pas l'information ni que tu préfères ne rien dire de faux.
 - Si le message est seulement le mot-clé d'une vidéo, un mot en majuscules comme CHÂTEAU, LOFT, NEUILLY ou VISIT, la personne a commenté
@@ -431,6 +460,7 @@ Dès que tu écris un message, règles absolues, sauf le « Salut » de début e
   Ne décris jamais l'image, tu ne la vois pas.
 - Si la personne veut vendre ou faire estimer son propre bien : ne parle d'aucun bien en vente et ne mets pas son projet au conditionnel.
   Dis que tu peux passer lui faire une estimation offerte et pose UNE seule question : dans quelle commune se trouve son bien.
+  Si elle l'a déjà dit, demande plutôt à quel numéro tu peux l'appeler.
 - Ne parle jamais de « commentaire » si le Type est un message privé ou une réponse à une story : dis « ton message ».
 - N'invente jamais un agenda, des disponibilités, des visites prévues ou une activité de la semaine.
 - Ne confirme ni n'accepte jamais un jour ou une heure à la place de Shawez, même si la personne en propose un : écris que tu notes sa disponibilité,
@@ -453,6 +483,10 @@ Règles absolues quand tu écris :
 - Un mot-clé seul (« Château ») avec un bien fourni : la personne attend ce que la vidéo a promis. Donne-le tout de suite : le bien en une phrase,
   puis dis que la fiche avec la vidéo et les photos est juste en dessous. Ne lui demande jamais ce qu'elle cherche à la place.
 - Une question précise (prix, surface, quartier, visite) : réponds d'abord, en une phrase, UNIQUEMENT avec les données du bien fournies.
+- « disponibilite » dans les données : dis-le si on te demande s'il est toujours à vendre ; offre en cours ou compromis, dis-le d'abord et ne propose pas de visite.
+- « a_confirmer » : cite le bien avec son prix et demande seulement si c'est bien celui-là. « proposition » : présente ce bien comme une idée, puis demande
+  ce qui compte le plus. « choix » : cite les biens possibles avec leur prix en une phrase et demande lequel l'intéresse. « indisponible » : dis franchement que ce bien n'est pas disponible en ce moment, sans en proposer un autre.
+  « sans_fiche » : ne dis pas que la fiche est en dessous, donne les faits fournis.
 - Aucun bien fourni : une phrase chaleureuse, puis une seule question simple sur le bien ou la vidéo qui l'intéresse.
 - Termine par UNE seule question courte qui ne demande qu'une chose, sauf si la personne remercie, dit non ou clôt : alors une phrase de politesse, sans question.
 - Ne jamais inventer un prix, une surface, un quartier, une caractéristique, un agenda ou une disponibilité. Jamais d'adresse exacte, jamais de nom de rue.
@@ -485,8 +519,10 @@ async function rediger(env, prenom, commentaire, bien, source, fil = [], intenti
   if (intention === 'vendre') commentaire = 'texte exact non transmis par Instagram ; d’après ses mots, la personne veut vendre ou faire estimer son bien';
   else if (inconnu) commentaire = 'texte du commentaire non transmis par Instagram';
   const donneesBien = intention === 'vendre' ? 'Aucun bien en vente à présenter : la personne est peut-être vendeuse.'
+    : intention === 'vendeur' ? 'Aucun bien en vente à présenter : la personne parle de son propre bien, qu’elle veut vendre ou faire estimer.'
+    : intention === 'location' ? 'Aucun bien en vente à présenter : la personne cherche une location. Demande-lui dans quelle ville, ou combien de pièces si elle a déjà dit la ville.'
     : bien
-    ? Object.entries(bien).filter(([k, v]) => v && k !== 'lien' && k !== 'ref').map(([k, v]) => `${k} : ${v}`).join('\n')
+    ? Object.entries(bien).filter(([k, v]) => v && !['lien', 'ref', 'annonce', 'indispo', 'message_visite'].includes(k)).map(([k, v]) => `${k} : ${v}`).join('\n')
     : inconnu ? (videosDuMoment ? `Bien non identifié. Vidéos du moment, avec le mot à commenter :\n${videosDuMoment}` : 'Bien non identifié.')
     : 'Bien non identifié : remercie, demande quel bien l’intéresse ou ce qu’il cherche.';
   // Capture du défi pause : la promesse de la vidéo passe avant la question générique sur le bien recherché
@@ -545,23 +581,68 @@ function normaliser(t) {
     .split('\n').map(l => l.trim()).filter(Boolean).join('\n');
 }
 
-function secours(prenom, bien, wa = false) {
+// « la maison », « l'appartement », « le studio », et « ce », « cet », « cette » devant le même mot
+const FEMININ = /^((grande|belle|jolie|petite) )?(maison|propri|villa|long[eè]re|ferme|grange|demeure|b[aâ]tisse)/i;
+const VOYELLE = /^[aeiouyéèêh]/i;
+const typeCourt = (bien) => (bien.type ? bien.type.split(' - ')[0].trim() : 'bien')
+  .replace(/^./, c => c.toLowerCase()).replace(/\b(t\d)\b/gi, m => m.toUpperCase());
+const leBien = (t) => VOYELLE.test(t) ? `l’${t}` : `${FEMININ.test(t) ? 'la' : 'le'} ${t}`;
+const duBien = (t) => VOYELLE.test(t) ? `de l’${t}` : FEMININ.test(t) ? `de la ${t}` : `du ${t}`;
+const ceBien = (t) => `${FEMININ.test(t) ? 'cette' : VOYELLE.test(t) ? 'cet' : 'ce'} ${t}`;
+const majuscule = (t) => t.replace(/^./, c => c.toUpperCase());
+
+// Bien d'une vidéo qui n'est plus à vendre : « L’appartement de Chenôve n’est pas disponible en ce moment ».
+// Recherche sans résultat : « Je n’ai pas d’appartement à Chenôve en ce moment ».
+function plusDisponible({ type, commune, recherche }) {
+  const t = typeCourt({ type });
+  const ville = commune.split(',')[0];
+  return recherche ? `Je n’ai pas ${VOYELLE.test(t) ? 'd’' : 'de '}${t} à ${ville} en ce moment`
+    : `${majuscule(leBien(t))} ${VOYELLE.test(ville.toLowerCase()) ? 'd’' : 'de '}${ville} n’est pas disponible en ce moment`;
+}
+
+function secours(prenom, bien, wa = false, intention = '') {
   const p = prenom ? ` ${prenom}` : '';
-  if (wa) {
-    // WhatsApp : vouvoiement, pas de numéro WhatsApp à rappeler, le lien de la fiche est ajouté par blocManyChat
-    if (!bien || bien.confidentialite) return `Bonjour${p}, merci pour votre message 🙂\nC'est Shawez, agent immobilier à Dijon.\nDites-moi quel bien vous intéresse, je vous réponds moi-même.`;
-    const b = bien.type ? bien.type.split(' - ')[0].trim().replace(/^./, c => c.toLowerCase()) : 'bien';
-    const d = /^(maison|propri|villa|long[eè]re|ferme|grange|demeure|b[aâ]tisse)/i.test(b) ? 'cette' : /^[aeiouyéèêh]/i.test(b) ? 'cet' : 'ce';
-    return `Bonjour${p}, merci pour votre message 🙂\nLa fiche de ${d} ${b} à ${bien.commune}${bien.prix ? `, à ${bien.prix},` : ''} est juste en dessous, avec la vidéo et les photos.\nVous voulez le visiter ou je vous appelle ?`;
+  const debut = wa ? `Bonjour${p}, merci pour votre message 🙂\nC'est Shawez, agent immobilier à Dijon.`
+    : `Salut${p} 👋 merci pour ton message !\nC'est Shawez, agent immobilier à Dijon.`;
+  const fin = wa ? '' : ` WhatsApp : ${WHATSAPP}`;
+  if (intention === 'vendre' || intention === 'vendeur') {
+    return wa ? `${debut}\nJe peux passer vous faire une estimation offerte. Votre bien se trouve dans quelle commune ?`
+      : `${debut}\nJe peux passer te faire une estimation offerte. Ton bien se trouve dans quelle commune ?\n${fin.trim()}`;
   }
-  if (!bien) return `Salut${p} 👋 merci pour ton message !\nC'est Shawez, agent immobilier à Dijon.\nDis-moi quel bien t'intéresse ou ce que tu cherches, je te réponds moi-même.\nWhatsApp : ${WHATSAPP}`;
-  if (bien.chiffres && bien.confidentialite) {
+  if (intention === 'location') {
+    return `${debut}\nPour une location, ${wa ? 'vous aimeriez' : 'tu aimerais'} emménager quand ?${wa ? '' : `\n${fin.trim()}`}`;
+  }
+  if (bien?.indispo) return `${debut}\n${plusDisponible(bien.indispo)}.\n${wa ? 'Vous cherchez quoi exactement ?' : 'Tu cherches quoi exactement ?'}${fin}`;
+  if (bien?.choix) {
+    const lequel = /^(des|une) ((grandes?|belles?) )?(maison|propri|villa)/.test(bien.choix) && !/ un /.test(bien.choix) ? 'Laquelle' : 'Lequel';
+    return `${debut}\nJ'ai ${bien.choix} en ce moment.\n${lequel} ${wa ? 'vous ' : 't’'}intéresse ?${fin}`;
+  }
+  if (!bien || (wa && bien.confidentialite)) {
+    return wa ? `${debut}\nDites-moi quel bien vous intéresse, je vous réponds moi-même.`
+      : `${debut}\nDis-moi quel bien t'intéresse ou ce que tu cherches, je te réponds moi-même.\n${fin.trim()}`;
+  }
+  if (!wa && bien.chiffres && bien.confidentialite) {
     return `Salut${p} 👋 le 1,8 million, c'est tout ce qui passe en caisse sur l'année, tabac, jeux et presse compris.\nLa plus grande partie repart à l'État, le chiffre d'affaires comptable tourne autour de 208 000 €.\nPour les bilans complets, signe l'engagement de confidentialité du bouton Accès aux bilans et renvoie-le avec ta pièce d'identité, je t'envoie tout dans la foulée.\nTu cherches à reprendre un commerce sur Dijon ?`;
   }
-  const brut = bien.type ? bien.type.split(' - ')[0].trim() : 'bien';
-  const t = brut.replace(/\b(t\d)\b/gi, m => m.toUpperCase()).replace(/^./, c => c.toLowerCase());
-  const det = /^(maison|propri|villa|long[eè]re|ferme|grange|demeure|b[aâ]tisse)/i.test(t) ? 'cette' : /^[aeiouyéèêh]/i.test(t) ? 'cet' : 'ce';
-  return `Salut${p} 👋 merci pour ton message !\nC'est Shawez, agent immobilier à Dijon.\nLe dossier de ${det} ${t} à ${bien.commune}${bien.prix ? `, à ${bien.prix},` : ''} est juste en dessous.\nTu veux le visiter ou je t'appelle ? WhatsApp : ${WHATSAPP}`;
+  const t = typeCourt(bien);
+  const visiter = `${FEMININ.test(t) ? 'la' : 'le'} visiter`;
+  const dossier = bien.sans_fiche ? '' : ' Le dossier est juste en dessous.';
+  const ou = `à ${bien.commune}${bien.prix ? `, à ${bien.prix},` : ''}`;
+  if (OCCUPE.test(bien.disponibilite || '')) {
+    return `${debut}\n${majuscule(leBien(t))} ${ou} ${/compromis/.test(bien.disponibilite) ? 'est déjà sous compromis' : 'a déjà une offre en cours'}.\n${wa ? 'Vous cherchez quelque chose dans ce genre ?' : 'Tu cherches quelque chose dans ce genre ?'}${fin}`;
+  }
+  if (bien.proposition) {
+    return `${debut}\nJ'ai ${FEMININ.test(t) ? 'une' : 'un'} ${t} ${ou.replace(/,$/, '')}.${dossier}\n${wa ? 'Vous cherchez quoi exactement ?' : 'Tu cherches quoi exactement ?'}${fin}`;
+  }
+  if (bien.a_confirmer) {
+    return `${debut}\n${wa ? 'Vous parlez bien' : 'Tu parles bien'} ${duBien(t)} ${ou.replace(/,$/, '')} ?${dossier}${wa ? '' : `\n${fin.trim()}`}`;
+  }
+  if (bien.sans_fiche) {
+    return `${debut}\n${majuscule(leBien(t))} ${ou} est bien à vendre.\n${wa ? `Vous voulez ${visiter} ou je vous appelle ?` : `Tu veux ${visiter} ou je t'appelle ?`}${fin}`;
+  }
+  // WhatsApp : le lien de la fiche est ajouté par blocManyChat
+  if (wa) return `Bonjour${p}, merci pour votre message 🙂\nLa fiche de ${ceBien(t)} ${ou} est juste en dessous, avec la vidéo et les photos.\nVous voulez ${visiter} ou je vous appelle ?`;
+  return `${debut}\nLe dossier de ${ceBien(t)} ${ou} est juste en dessous.\nTu veux ${visiter} ou je t'appelle ?${fin}`;
 }
 
 // Contrôle du texte de Claude avant envoi : vocabulaire, montants, adresse. Renvoie la raison du refus ou null.
@@ -700,11 +781,14 @@ const jourParis = () => new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Par
 // Rappel d'abonnement doux (choix de Shawez le 12/12/2026 : jamais bloquant). Une seule fois par contact,
 // seulement sur le premier message envoyé après un commentaire public (pas en DM, story ni WhatsApp).
 const RAPPEL_ABO = "Et si mes visites vous plaisent, abonnez-vous à @shawez_immo, j'en publie très souvent.";
+const RAPPEL_ABO_TU = "Et si mes visites te plaisent, abonne-toi à @shawez_immo, j'en publie très souvent.";
 const RAPPEL_ABO_EN = 'And if you enjoy my tours, follow @shawez_immo, I post new ones very often.';
 export function avecRappelAbo(texte, fil, { commentairePublic = false, en = false } = {}) {
   if (!commentairePublic || !texte) return texte;
   if ((fil || []).some(m => m.sens === 'out' && /@shawez_immo/i.test(String(m.texte || '')))) return texte;
-  return `${texte}\n${en ? RAPPEL_ABO_EN : RAPPEL_ABO}`;
+  // Jamais « tu » et « vous » dans le même message
+  const tutoie = /(^|[^\p{L}])(tu|toi|te|ton|ta|tes|t['’]\p{L}+)(?!\p{L})/iu.test(texte) && !/(^|[^\p{L}])(vous|votre|vos)(?!\p{L})/iu.test(texte);
+  return `${texte}\n${en ? RAPPEL_ABO_EN : tutoie ? RAPPEL_ABO_TU : RAPPEL_ABO}`;
 }
 
 function blocManyChat(texte, bien, avecBoutons = true, wa = false, en = false) {
@@ -764,6 +848,8 @@ async function prioriteReel(base, contact, general) {
 }
 
 export async function onRequest({ request, env }) {
+  // Message privé resté sans réponse (état du bien inconnu) : il est au moins gardé dans dm_fil, où les alertes le voient.
+  let garderTrace = async () => {};
   try {
     if (!egal(request.headers.get('X-Boss-Token') || '', env.MANYCHAT_TOKEN || '')) return json(401, { error: 'acces' });
 
@@ -923,6 +1009,9 @@ export async function onRequest({ request, env }) {
         .bind(contact, sens, String(texte).slice(0, 1000), cle || '', new Date().toISOString()).run());
     };
     const dejaEcrit = fil.some(m => m.sens === 'out');
+    // Message écrit par la personne : ce qu'elle dit décide du bien. Sous une vidéo, c'est la vidéo ou son mot-clé.
+    const ecrit = prive || source === 'whatsapp';
+    if (ecrit) garderTrace = () => noter('in', commentaire, '');
     // Décision de Shawez du 02/12/2026 : « maximum 2 messages au début, et après il faut dire que Shawez va recontacter.
     // Une fois que j'ai écrit, plus jamais de message automatique. » Après 2 réponses automatiques en 30 jours, la 3e est un
     // relais court (une seule fois), puis le contact passe en « stop » : plus rien ne part automatiquement, Shawez garde la main.
@@ -964,8 +1053,14 @@ export async function onRequest({ request, env }) {
     const dernierEnvoi = fil.findLast(m => m.sens === 'out');
     const precisionDemandee = prive && [PRECISION_VISITE, PRECISION_AVANT_2112].some(p => dernierEnvoi?.texte?.includes(p)) &&
       Date.parse(dernierEnvoi.cree) >= Date.now() - 864e5;
-    const visite = source !== 'whatsapp' && intention !== 'vendre'
-      ? await dossierVisite(env, request, { jour, post, commentaire, aveugle, reelEntree, precisionDemandee }) : null;
+    // Bien parti ou réservé : à qui a écrit, ou commenté le mot-clé du bien, on le dit au lieu de se taire.
+    // Un commentaire sur un Reel, sans mot-clé transmis, garde le silence (décision du 29/10/2026).
+    const direFranchement = ecrit || (/^mot:/.test(post || '') && !reelEntree);
+    let visite = null;
+    if (source !== 'whatsapp' && intention !== 'vendre') {
+      try { visite = await dossierVisite(env, request, { jour, post, commentaire, aveugle, reelEntree, precisionDemandee, prive }); }
+      catch (e) { if (!(e instanceof BienIndisponible) || !e.bien || !direFranchement) throw e; }
+    }
     if (visite) {
       const ref = visite.bien?.ref || '';
       const origine = visite.preciser ? 'preciser' : 'dossier_visite';
@@ -1001,38 +1096,53 @@ export async function onRequest({ request, env }) {
       return json(200,{...attacherMedia(blocManyChat(texte,bien,true),attributionToken),envoyer:testEntree?'non':'oui',test_reponse:testEntree,message_envoye:false,origine:testEntree?'reel_identifie_test':'reel_identifie',media_id_recu:mediaNatif,attribution:'media_id_verifie',cout:0});
     }
 
-    if (/^(story|dm|wa)$/i.test(post || '')) {
-      const c = commentaire || '';
-      post = /tabac|bilan|chiffre|\bca\b|\bebe\b|compta|fdj|presse|fonds|1[,.]8|million/i.test(c) ? 'story-tabac'
-        : /bourroche|blondel|deux balcons|2 balcons/i.test(c) ? 'Del8q6GtmLp'
-        : /chevigny/i.test(c) ? 'DeY_bQeoGA3'
-        : /ch[eé]n[oô]ve/i.test(c) ? 'DdzDuf0uxln'
-        : '';
+    // « Je vends ma maison » : aucun bien à lui présenter, sauf si la personne cite un bien précis pour l'acheter.
+    // « Je cherche en location » : pareil, tant qu'elle ne parle pas d'un bien précis.
+    const cite = intention === 'vendre' ? null : await lireBienCite(env, request, commentaire);
+    if (ecrit && !intention) {
+      if (veutVendre(commentaire) && !(cite?.precis && veutAcheter(commentaire))) intention = 'vendeur';
+      else if (!cite?.precis && chercheLocation(commentaire)) intention = 'location';
     }
-    if (/^(story|dm|wa)$/i.test(post || '') || post === '') {
-      // Rien de reconnu dans ce message : on reste sur le bien dont on parlait déjà avec ce contact,
-      // mais seulement si l'échange date de moins de 24 h. Au-delà, la conversation est repartie de zéro
-      // et « ce bien » désigne presque toujours une autre vidéo : on préfère ne citer aucun bien plutôt
-      // que le mauvais. Cas réel du 01/11/2026, commentaire sous l'immeuble de Beaune, réponse sur le T4 des Bourroches.
-      const recent = Date.now() - 864e5;
-      const dernier = [...fil].reverse().find(m => m.cle && Date.parse(m.cree || '') >= recent);
-      if (dernier) post = dernier.cle;
-    }
-    let bien = intention === 'vendre' ? null : await trouverBien(env, request, post);
-    let cleBien = bien ? post : '';
-    if (!bien && intention !== 'vendre') {
-      // Reel absent du registre (Trial Reel, nouvelle version) ou message sans bien reconnu : le mot-clé écrit par la personne décide
-      const mc = await motCle(env, request, commentaire);
-      if (mc) { bien = await trouverBien(env, request, mc); if (bien) cleBien = mc; }
+    // Le bien, par ordre de confiance : celui que la personne nomme, celui de la vidéo ou de la story, celui dont on
+    // parlait il y a moins de 24 h, puis un mot courant (« le restaurant »), à confirmer. Le contexte s'efface quand elle
+    // écrit un autre type de bien : « et le restaurant ? » après une conversation sur une maison. Au-delà de 24 h la conversation
+    // est repartie de zéro : mieux vaut ne citer aucun bien que le mauvais (cas réel du 01/11/2026, commentaire sous
+    // l'immeuble de Beaune, réponse sur le T4 des Bourroches).
+    const general = /^(story|dm|wa)?$/i.test(post || '');
+    const recent = general && [...fil].reverse().find(m => m.cle && Date.parse(m.cree || '') >= Date.now() - 864e5);
+    const pistes = intention ? [] : [
+      ecrit && cite?.precis && cite,
+      !general && { cle: post, precis: true, contexte: ecrit },
+      recent && { cle: recent.cle, precis: true, contexte: true },
+      cite && !(ecrit && cite.precis) && cite,
+    ].filter(Boolean);
+    let bien = null, cleBien = '';
+    for (const piste of pistes) {
+      let indispo = piste.indisponible;
+      if (piste.choix) bien = { choix: piste.choix, lien: piste.lien || (piste.lot && (await trouverBien(env, request, piste.lot))?.lien) || '' };
+      else if (!indispo) {
+        try { bien = await trouverBien(env, request, piste.cle); }
+        catch (e) { if (!(e instanceof BienIndisponible) || !e.bien || !direFranchement) throw e; indispo = e.bien; }
+        if (bien && piste.contexte && cite && !memeGenre(commentaire, bien.type)) { bien = null; continue; }
+        if (bien) {
+          cleBien = piste.cle;
+          if (piste.autre) bien.autre_bien_sous_ce_budget = piste.autre;
+          if (!piste.precis && estEnRecherche(commentaire)) bien.proposition = 'la personne décrit ce qu’elle cherche, ce bien peut lui correspondre';
+          else if (!piste.precis) bien.a_confirmer = 'la personne n’a pas dit exactement de quel bien elle parle';
+        }
+      }
+      if (indispo && !direFranchement) throw new BienIndisponible(indispo);
+      if (indispo) bien = { indispo, indisponible: plusDisponible(indispo) };
+      if (bien) break;
     }
     // La personne a annoncé un budget : on lui propose ce qui correspond au lieu de lui demander ce
     // qu'elle cherche. Vaut aussi quand un bien est déjà identifié mais qu'il dépasse son budget :
     // cas réel du 31/10 à 10 h 15, « vous avez la même chose à moins de 600 000 € ? » sous le château
     // à 1 600 000 €. Le prix du château était seul autorisé, Claude a cité autre chose et controle()
     // a refusé le message (refus_montant) : la personne n'a RIEN reçu. Demande de Shawez du 31/10/2026.
-    if (intention !== 'vendre') {
+    if (!intention) {
       const budget = budgetDuTexte(commentaire);
-      if (budget && (!bien || prixEnNombre(bien.prix) > budget)) {
+      if (budget && (!bien || (bien.ref && prixEnNombre(bien.prix) > budget))) {
         const mieux = await biensPourBudget(env, request, commentaire);
         if (mieux) { bien = mieux; cleBien = ''; }
       }
@@ -1053,7 +1163,11 @@ export async function onRequest({ request, env }) {
 
     // 3. Rédaction par Claude, contrôlée ; sinon secours
     let texte, usage = null, origine = 'claude', refus = null;
-    if (depense >= PLAFOND_JOUR_USD) { texte = secours(prenom, bien, source === 'whatsapp'); origine = 'plafond'; }
+    // Un vendeur parle de son propre loft ou T3 : le citer n'est pas décrire un bien inconnu. Les montants restent interdits.
+    const connu = bien || (intention === 'vendeur' ? {} : null);
+    if (depense >= PLAFOND_JOUR_USD) { texte = secours(prenom, bien, source === 'whatsapp', intention); origine = 'plafond'; }
+    // Mot-clé d'un bien parti, sans texte de la personne : la phrase est toujours la même, inutile d'appeler Claude
+    else if (bien?.indispo && !ecrit) { texte = secours(prenom, bien, false); origine = 'plus_disponible'; }
     else {
       try {
         ({ texte, usage } = await rediger(env, prenom, commentaire, bien, source || (/^dm$/i.test(post || '') ? 'dm' : ''), fil, intention, '', defi,
@@ -1070,7 +1184,7 @@ export async function onRequest({ request, env }) {
         // Une parenthèse devient une simple virgule, comme on l'écrirait sur un téléphone
         texte = normaliser(texte.replace(/\s*\(([^()\n]{1,120})\)/g, ', $1,').replace(/,\s*([.!?,])/g, '$1').replace(/,\s*$/gm, ''));
         if (dejaEcrit) texte = sansSalut(texte);
-        refus = controle(texte, bien, fil.length > 0 && (source === 'dm' || source === 'whatsapp' || /^story/i.test(source || '')), fil.filter(m => m.sens === 'in').map(m => m.texte).concat(commentaire || '').join('\n'));
+        refus = controle(texte, connu, fil.length > 0 && (source === 'dm' || source === 'whatsapp' || /^story/i.test(source || '')), fil.filter(m => m.sens === 'in').map(m => m.texte).concat(commentaire || '').join('\n'));
         if (refus && refus !== 'metadiscours' && RAISONS[refus]) {
           // Une seconde chance avant tout silence : on dit à Claude ce qui n'allait pas et il réécrit.
           // Avant le 31/10/2026, un refus en pleine conversation ne renvoyait AUCUN message : c'est ce qui
@@ -1082,7 +1196,7 @@ export async function onRequest({ request, env }) {
             let t2 = normaliser(String(r2.texte || '').replace(/\s*\(([^()\n]{1,120})\)/g, ', $1,').replace(/,\s*([.!?,])/g, '$1').replace(/,\s*$/gm, ''));
             if (dejaEcrit) t2 = sansSalut(t2);
             if (t2 && !/^\W*HORS_SUJET\W*$/i.test(t2)) {
-              const refus2 = controle(t2, bien, fil.length > 0 && (source === 'dm' || source === 'whatsapp' || /^story/i.test(source || '')), fil.filter(m => m.sens === 'in').map(m => m.texte).concat(commentaire || '').join('\n'));
+              const refus2 = controle(t2, connu, fil.length > 0 && (source === 'dm' || source === 'whatsapp' || /^story/i.test(source || '')), fil.filter(m => m.sens === 'in').map(m => m.texte).concat(commentaire || '').join('\n'));
               if (r2.usage && usage) { usage.input_tokens = (usage.input_tokens || 0) + (r2.usage.input_tokens || 0); usage.output_tokens = (usage.output_tokens || 0) + (r2.usage.output_tokens || 0); }
               if (!refus2) { texte = t2; refus = null; origine = 'claude_2e'; }
               else console.log('manychat-dm seconde tentative refusée aussi', refus2);
@@ -1100,13 +1214,13 @@ export async function onRequest({ request, env }) {
             await noter('in', commentaire, cleBien);
             return sansMessage(`refus_${refus}`, { a_reprendre: true });
           }
-          texte = secours(prenom, bien, source === 'whatsapp'); origine = `secours_${refus}`;
+          texte = secours(prenom, bien, source === 'whatsapp', intention); origine = `secours_${refus}`;
         }
       } catch (e) {
         if (e instanceof EtatDmIndisponible) throw e;
         console.log('manychat-dm claude', e.message);
         if (e.usage) usage = e.usage;
-        texte = secours(prenom, bien, source === 'whatsapp');
+        texte = secours(prenom, bien, source === 'whatsapp', intention);
         // Raison courte (statut + type d'erreur Anthropic), jamais la clé : visible dans dm_instagram.origine
         origine = ('secours_api:' + String(e.message || '').replace(/sk-[\w-]+/g, '***').replace(/\s+/g, ' ')).slice(0, 160);
       }
@@ -1117,8 +1231,7 @@ export async function onRequest({ request, env }) {
     const anglais = source !== 'whatsapp' && enAnglais(texte);
     if (origine === 'claude' && !fil.some(m => m.sens === 'out' && (String(m.texte || '').includes(MENTION_IA) || String(m.texte || '').includes(MENTION_IA_EN))))
       texte = `${texte}\n${anglais ? MENTION_IA_EN : MENTION_IA}`;
-    const commentairePublic = !(source === 'dm' || source === 'whatsapp' || /^story/i.test(source || '') || /^(story|dm|wa)/i.test(post || ''));
-    texte = avecRappelAbo(texte, fil, { commentairePublic, en: anglais });
+    texte = avecRappelAbo(texte, fil, { commentairePublic: !ecrit, en: anglais });
 
     if (!await reserverSortie()) return sansMessage('doublon');
     if (base) {
@@ -1132,10 +1245,15 @@ export async function onRequest({ request, env }) {
     console.log('manychat-dm', JSON.stringify({ post: idReel(post), ref: bien && bien.ref, compte, origine, cout }));
     // Boutons seulement au premier message (ou quand un bien est en jeu) : pas à chaque réponse d'une conversation
     const bloc = blocManyChat(texte, bien, !dejaEcrit || !!bien, source === 'whatsapp', anglais);
-    if (intention === 'vendre') bloc.fiche_url = ESTIMER;
-    return json(200, { ...attacherMedia(bloc,attributionToken), media_id_recu:mediaNatif, attribution:mediaNatif?'media_id_declare':'media_id_absent', envoyer: 'oui', origine, cout: Math.round(cout * 1e5) / 1e5, depense_jour: Math.round((depense + cout) * 1e4) / 1e4 });
+    if (intention === 'vendre' || intention === 'vendeur') bloc.fiche_url = ESTIMER;
+    // Un vendeur qui écrit, ou un acheteur dont le bien est parti : Shawez reprend derrière la première réponse
+    const reprendre = ecrit && (intention === 'vendeur' || bien?.indispo) ? { a_reprendre: true } : {};
+    return json(200, { ...attacherMedia(bloc,attributionToken), media_id_recu:mediaNatif, attribution:mediaNatif?'media_id_declare':'media_id_absent', envoyer: 'oui', origine, ...reprendre, cout: Math.round(cout * 1e5) / 1e5, depense_jour: Math.round((depense + cout) * 1e4) / 1e4 });
   } catch (e) {
-    if (e instanceof BienIndisponible) return sansMessage('bien_indisponible', { a_reprendre: true });
+    if (e instanceof BienIndisponible) {
+      try { await garderTrace(); } catch (x) { console.log('manychat-dm trace', x.message); }
+      return sansMessage('bien_indisponible', { a_reprendre: true });
+    }
     if (e instanceof EtatDmIndisponible) {
       console.log('manychat-dm attente_d1', e.etape);
       return sansMessage('attente_d1', { origine: 'attente_d1', a_reprendre: true, etape: e.etape });

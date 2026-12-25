@@ -1,5 +1,5 @@
 {
-  "_lisezmoi": "Registre vidéo → bien pour /api/manychat-dm. Clé = identifiant du Reel Instagram (instagram.com/reel/<id>). « ref » = référence dans annonces.json ; « manuel » = bien sans annonce publique (jamais d'adresse exacte ni de nom de vendeur ici, ce fichier est public). Clé « story-… » : réponses aux stories (le flux ManyChat envoie post=story-<sujet>). « motscles » : mot-clé des vidéos (« Commente CHÂTEAU ») → bien, sans accents et en minuscules ; sert quand le Reel n'est pas dans « videos » (Trial Reels, nouvelles versions) et pour WhatsApp. « en_essai » : biens des Trial Reels en cours (jusqu_au inclus). « commentaires_manychat » : mots-clés qui ont leur automatisation ManyChat « Mot-clé MOT — tous les Reels » (dm_post = mot:<mot>) ; ManyChat ne transmet ni le texte d'un commentaire ni la vidéo, donc une vidéo ne peut dire « Commente MOT » que si MOT est dans cette liste, sinon elle dit « Écris-moi MOT en privé » (fabriquer.py, \"appel\": \"prive\"). Un commentaire sans mot-clé ne reçoit aucun message (décision de Shawez du 29/10/2026). « dossier_du_moment » : repère de campagne uniquement. « dossiers_visite » : PDF public vérifié de chaque bien, son lien vidéo, mot précis, alias, Reels et période de validité. Retirer la campagne dès la vente ou le retrait. En cas de doute, demander quelle vidéo sans fournir de lien.",
+  "_lisezmoi": "Registre vidéo → bien pour /api/manychat-dm. Clé = identifiant du Reel Instagram (instagram.com/reel/<id>). « ref » = référence dans annonces.json ; « manuel » = bien sans annonce publique (jamais d'adresse exacte ni de nom de vendeur ici, ce fichier est public). Clé « story-… » : réponses aux stories (le flux ManyChat envoie post=story-<sujet>). « motscles » : mot-clé des vidéos (« Commente CHÂTEAU ») → bien, sans accents et en minuscules ; sert quand le Reel n'est pas dans « videos » (Trial Reels, nouvelles versions) et pour WhatsApp. Chaque bien filmé doit y avoir son mot, fonds de commerce compris : ils ne sont pas dans annonces.json, donc leur bloc « manuel » porte le lien de l'annonce de l'agence et son prix, à tenir à jour. Le même registre sert à reconnaître un bien dans une phrase (functions/_lib/bien-cite.js), avec ces réglages : « usage » : « seul » = compte seulement écrit seul, « courant » = compte aussi dans une phrase, en dernier recours, et la réponse demande confirmation, sans réglage = compte partout ; « meme » = autre façon d'écrire un mot déjà déclaré ; « choix » = plusieurs biens possibles, cités avec leur prix du jour ; « annonce » = référence dont une présentation à part suit le statut et le prix ; « type » = nom du bien quand celui du catalogue est trop vague ; « quartier » = le mot est un quartier de Dijon ; un « + » dans le mot = tous ses mots, dans n'importe quel ordre. Un bien retiré ou vendu : la réponse le dit en privé et à qui commente son mot-clé, un Reel sans mot-clé reste muet. « en_essai » : biens des Trial Reels en cours (jusqu_au inclus). « commentaires_manychat » : mots-clés qui ont leur automatisation ManyChat « Mot-clé MOT — tous les Reels » (dm_post = mot:<mot>) ; ManyChat ne transmet ni le texte d'un commentaire ni la vidéo, donc une vidéo ne peut dire « Commente MOT » que si MOT est dans cette liste, sinon elle dit « Écris-moi MOT en privé » (fabriquer.py, \"appel\": \"prive\"). Un commentaire sans mot-clé ne reçoit aucun message (décision de Shawez du 29/10/2026). « dossier_du_moment » : repère de campagne uniquement. « dossiers_visite » : PDF public vérifié de chaque bien, son lien vidéo, mot précis, alias, Reels et période de validité. Retirer la campagne dès la vente ou le retrait. En cas de doute, demander quelle vidéo sans fournir de lien.",
   "videos": {
     "test-chevigny": {
       "ref": "520"
@@ -29,16 +29,7 @@
       "ref": "512"
     },
     "story-tabac": {
-      "manuel": {
-        "ref": "tabac-521",
-        "lien": "https://shawez-immo.com/biens-a-vendre-dijon/",
-        "confidentialite": "https://shawez-immo.com/assets/docs/engagement-confidentialite.pdf",
-        "type": "Fonds de commerce tabac-presse - FDJ",
-        "commune": "Dijon",
-        "prix": "181 000 € le fonds seul, ou 286 000 € avec les murs",
-        "chiffres": "environ 1,8 million d'euros encaissés par an en caisse, tabac, jeux et presse compris ; la plus grande partie est reversée à l'État et aux fournisseurs, le commerce garde une commission. Chiffre d'affaires comptable du dernier exercice : environ 208 000 €, surtout des commissions.",
-        "documents": "bilans, relevés des Douanes et de la FDJ envoyés après signature de l'engagement de confidentialité et envoi d'une pièce d'identité"
-      }
+      "meme": "tabac"
     },
     "DfAapeOirjW": {
       "ref": "438"
@@ -112,16 +103,13 @@
       "message": "Voici le dossier des deux studios de Dijon, 159 000 € l’ensemble. Côté rue, 22,15 m² libres. Côté cour, 28 m² loués meublés 500 € par mois hors charges."
     },
     "DhLL2agtnUR": {
-      "manuel": {
-        "ref": "tabac-521",
-        "lien": "https://shawez-immo.com/biens-a-vendre-dijon/",
-        "confidentialite": "https://shawez-immo.com/assets/docs/engagement-confidentialite.pdf",
-        "type": "Fonds de commerce tabac-presse - FDJ",
-        "commune": "Dijon",
-        "prix": "181 000 € le fonds seul, ou 286 000 € avec les murs",
-        "chiffres": "environ 1,8 million d'euros encaissés par an en caisse, tabac, jeux et presse compris ; la plus grande partie est reversée à l'État et aux fournisseurs, le commerce garde une commission. Chiffre d'affaires comptable du dernier exercice : environ 208 000 €, surtout des commissions.",
-        "documents": "bilans, relevés des Douanes et de la FDJ envoyés après signature de l'engagement de confidentialité et envoi d'une pièce d'identité"
-      }
+      "meme": "tabac"
+    },
+    "DgsfPebKW2E": {
+      "meme": "restaurant"
+    },
+    "DgsgCrMqml6": {
+      "meme": "restaurant"
     }
   },
   "motscles": {
@@ -129,13 +117,19 @@
       "ref": "438"
     },
     "chevigny": {
-      "ref": "520"
+      "ref": "520",
+      "usage": "seul"
     },
-    "architecte": {
+    "maison d architecte": {
       "ref": "441"
     },
+    "architecte": {
+      "ref": "441",
+      "usage": "seul"
+    },
     "duplex": {
-      "ref": "415"
+      "ref": "415",
+      "usage": "seul"
     },
     "loft": {
       "ref": "483"
@@ -144,58 +138,108 @@
       "ref": "461"
     },
     "beaune": {
-      "ref": "527"
+      "ref": "527",
+      "usage": "seul"
     },
     "neuilly": {
-      "ref": "525"
+      "ref": "525",
+      "usage": "seul"
     },
     "visit": {
       "ref": "527",
-      "langue": "en"
+      "langue": "en",
+      "usage": "seul"
     },
     "t5": {
-      "ref": "Mandat"
+      "ref": "469",
+      "usage": "seul"
     },
     "bali": {
       "ref": "461BALI"
     },
     "lumiere": {
-      "ref": "501"
+      "ref": "501",
+      "usage": "seul"
     },
     "couchey": {
-      "ref": "509"
+      "ref": "509",
+      "usage": "seul"
     },
     "bistro": {
-      "ref": "494"
+      "ref": "494",
+      "usage": "seul"
     },
     "chenove": {
-      "ref": "529"
+      "ref": "529",
+      "usage": "seul"
     },
     "jardin": {
-      "ref": "394"
+      "ref": "394",
+      "usage": "seul"
     },
     "beze": {
-      "ref": "Combottes"
+      "ref": "349A",
+      "usage": "seul"
     },
     "etudiant": {
-      "ref": "481"
+      "ref": "481",
+      "usage": "seul"
     },
-    "montchapet": {
-      "ref": "446"
-    },
-    "potentiel": {
-      "ref": "507"
-    },
-    "maison": {
+    "maison+montchapet": {
       "ref": "535"
     },
-    "balcons": {
+    "appartement+montchapet": {
+      "ref": "446"
+    },
+    "appart+montchapet": {
+      "ref": "446"
+    },
+    "t2+montchapet": {
+      "ref": "446"
+    },
+    "montchapet": {
+      "ref": "446",
+      "usage": "courant",
+      "quartier": true,
+      "choix": [
+        {
+          "ref": "446",
+          "dit": "un deux-pièces"
+        },
+        {
+          "ref": "535",
+          "dit": "une maison avec quatre chambres"
+        }
+      ]
+    },
+    "potentiel": {
+      "ref": "507",
+      "usage": "seul"
+    },
+    "maison": {
+      "ref": "535",
+      "usage": "courant"
+    },
+    "deux balcons": {
       "ref": "519"
+    },
+    "2 balcons": {
+      "ref": "519"
+    },
+    "bourroches": {
+      "ref": "519"
+    },
+    "bourroche": {
+      "ref": "519"
+    },
+    "balcons": {
+      "ref": "519",
+      "usage": "seul"
     },
     "tabac": {
       "manuel": {
         "ref": "tabac-521",
-        "lien": "https://shawez-immo.com/biens-a-vendre-dijon/",
+        "lien": "https://www.gravelin-immo.com/vente-pro/1-dijon/fonds-de-commerce/768-tabac-presse-fdj-a-dijon-fonds-de-commerce",
         "confidentialite": "https://shawez-immo.com/assets/docs/engagement-confidentialite.pdf",
         "type": "Fonds de commerce tabac-presse - FDJ",
         "commune": "Dijon",
@@ -203,6 +247,131 @@
         "chiffres": "environ 1,8 million d'euros encaissés par an en caisse, tabac, jeux et presse compris ; la plus grande partie est reversée à l'État et aux fournisseurs, le commerce garde une commission. Chiffre d'affaires comptable du dernier exercice : environ 208 000 €, surtout des commissions.",
         "documents": "bilans, relevés des Douanes et de la FDJ envoyés après signature de l'engagement de confidentialité et envoi d'une pièce d'identité"
       }
+    },
+    "fdj": {
+      "meme": "tabac"
+    },
+    "1 8 million": {
+      "meme": "tabac"
+    },
+    "1 8 millions": {
+      "meme": "tabac"
+    },
+    "restaurant": {
+      "usage": "courant",
+      "manuel": {
+        "ref": "restaurant-541",
+        "lien": "https://www.gravelin-immo.com/vente-pro/1-dijon/fonds-de-commerce/799-restaurant-avec-terrasse-et-t2-dijon-centre-49-000",
+        "type": "Restaurant avec terrasse et deux-pièces - fonds de commerce",
+        "commune": "Dijon",
+        "prix": "49 000 €",
+        "surface": "71 m² hors caves",
+        "details": "Dijon centre, salle en pierre de 27 m², cuisine de 21 m², deux-pièces de 23 m², terrasse permanente de 10 couverts, électricité aux normes, pompe à chaleur réversible, vitrine neuve, fenêtre de livraison",
+        "bail": "restauration, 9 ans depuis le 1er juillet 2023, loyer de 856,68 € par mois hors taxes et hors charges"
+      }
+    },
+    "restaurants": {
+      "meme": "restaurant",
+      "usage": "courant"
+    },
+    "resto": {
+      "meme": "restaurant",
+      "usage": "courant"
+    },
+    "restau": {
+      "meme": "restaurant",
+      "usage": "courant"
+    },
+    "100do": {
+      "meme": "restaurant"
+    },
+    "100 do": {
+      "meme": "restaurant"
+    },
+    "cent do": {
+      "meme": "restaurant"
+    },
+    "restaurant+chenove": {
+      "manuel": {
+        "ref": "restaurant-515",
+        "lien": "https://www.gravelin-immo.com/vente-pro/86-chenove/fonds-de-commerce/762-restaurant-130-couverts-entierement-renove-chenove",
+        "type": "Restaurant asiatique de 130 places - fonds de commerce",
+        "commune": "Chenôve",
+        "prix": "223 000 €",
+        "surface": "460 m²",
+        "details": "entièrement rénové et équipé, buffets, espace sushi, cuisine professionnelle, sur place, à emporter et en livraison",
+        "bail": "restauration asiatique uniquement, loyer de 3 363,75 € par mois hors taxes",
+        "documents": "comptes et visite après signature d'un engagement de confidentialité",
+        "message_visite": "Voici l’annonce du restaurant asiatique de Chenôve, 130 places, 223 000 €. Les comptes et la visite viennent après la signature d’un engagement de confidentialité."
+      }
+    },
+    "resto+chenove": {
+      "meme": "restaurant+chenove"
+    },
+    "restaurant+asiatique": {
+      "meme": "restaurant+chenove"
+    },
+    "restaurant+130": {
+      "meme": "restaurant+chenove"
+    },
+    "tacos": {
+      "manuel": {
+        "ref": "restaurant-482",
+        "lien": "https://www.gravelin-immo.com/vente-pro/1-dijon/fonds-de-commerce/683-tacos-factory-dijon-affaire-rentable-boulevard-passant-proche-centre",
+        "type": "Restaurant de tacos et sandwichs - fonds de commerce",
+        "commune": "Dijon",
+        "prix": "80 000 €",
+        "surface": "environ 100 m²",
+        "details": "salle, terrasse, cuisine équipée et réserves, en activité, sur un axe passant proche du centre",
+        "documents": "comptes et bail après signature d'un engagement de confidentialité",
+        "message_visite": "Voici l’annonce du restaurant de tacos à Dijon, 80 000 €. Les comptes et la visite viennent après la signature d’un engagement de confidentialité."
+      }
+    },
+    "fonds de commerce": {
+      "usage": "courant",
+      "lien": "https://www.gravelin-immo.com/vente-pro/1",
+      "choix": [
+        {
+          "mot": "restaurant",
+          "dit": "un restaurant avec terrasse au centre de Dijon"
+        },
+        {
+          "mot": "tabac",
+          "dit": "un tabac-presse"
+        }
+      ]
+    },
+    "fond de commerce": {
+      "meme": "fonds de commerce",
+      "usage": "courant"
+    },
+    "fonds": {
+      "meme": "fonds de commerce",
+      "usage": "courant"
+    },
+    "un commerce": {
+      "meme": "fonds de commerce",
+      "usage": "courant"
+    },
+    "commerce a vendre": {
+      "meme": "fonds de commerce",
+      "usage": "courant"
+    },
+    "commerces a vendre": {
+      "meme": "fonds de commerce",
+      "usage": "courant"
+    },
+    "chiffre d affaires": {
+      "meme": "fonds de commerce",
+      "usage": "courant"
+    },
+    "bilan": {
+      "meme": "fonds de commerce",
+      "usage": "courant"
+    },
+    "bilans": {
+      "meme": "fonds de commerce",
+      "usage": "courant"
     },
     "corcelles": {
       "hors_catalogue": true,
@@ -215,7 +384,25 @@
         "details": "8 chambres, près de 30 couchages, une piscine invisible depuis la rue, 3 studios avec chacun sa cuisine et sa salle de bains, pierre, poutres, cheminée et une pièce voûtée aménagée en salon"
       }
     },
+    "piscine": {
+      "usage": "courant",
+      "choix": [
+        {
+          "mot": "corcelles",
+          "dit": "une grande maison avec piscine à Corcelles-les-Monts"
+        },
+        {
+          "ref": "349A",
+          "dit": "une maison avec piscine à Bèze"
+        }
+      ]
+    },
+    "maison+piscine": {
+      "usage": "courant",
+      "meme": "piscine"
+    },
     "notredame": {
+      "annonce": "543",
       "manuel": {
         "ref": "notre-dame",
         "lien": "https://shawez-immo.com/dossier/appartement-vue-notre-dame-dijon/",
@@ -230,30 +417,18 @@
       }
     },
     "notre dame": {
-      "manuel": {
-        "ref": "notre-dame",
-        "lien": "https://shawez-immo.com/dossier/appartement-vue-notre-dame-dijon/",
-        "type": "Appartement trois pièces avec vue sur Notre-Dame",
-        "commune": "Dijon",
-        "prix": "329 900 €",
-        "surface": "94,90 m² loi Carrez",
-        "pieces": "3",
-        "chambres": "2",
-        "dpe": "D",
-        "atouts": "Vue sur la flèche de Notre-Dame depuis le séjour, premier étage, pièce de vie de 48 m² avec cuisine ouverte équipée, poutres d'origine et mur en pierre, salle d'eau avec douche, cave, grenier et bûcher, libre. Centre de Dijon, en copropriété."
-      }
+      "meme": "notredame"
     },
     "moulins": {
       "ref": "544-545",
+      "type": "Lot de deux studios",
       "message": "Voici le dossier des deux studios de Dijon, 159 000 € l’ensemble. Côté rue, 22,15 m² libres. Côté cour, 28 m² loués meublés 500 € par mois hors charges."
     },
     "deux studios": {
-      "ref": "544-545",
-      "message": "Voici le dossier des deux studios de Dijon, 159 000 € l’ensemble. Côté rue, 22,15 m² libres. Côté cour, 28 m² loués meublés 500 € par mois hors charges."
+      "meme": "moulins"
     },
     "2 studios": {
-      "ref": "544-545",
-      "message": "Voici le dossier des deux studios de Dijon, 159 000 € l’ensemble. Côté rue, 22,15 m² libres. Côté cour, 28 m² loués meublés 500 € par mois hors charges."
+      "meme": "moulins"
     }
   },
   "dossiers_visite": {
