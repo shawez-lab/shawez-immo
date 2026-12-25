@@ -23,7 +23,7 @@ import datetime as dt, glob, html, json, os, re, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from commun import P, SITE, ACTIFS, slug, chemin_fiche, charge_annonces, charge_manuels, charge_medias, enregistre_tailles
 from confidentialite import assainir_annonce
-import commerces, en_vente_commune, terrains
+import bulle, commerces, en_vente_commune, terrains
 from commerces import est_fonds
 
 from paragraphes import aerer
@@ -1578,6 +1578,47 @@ def vue_fonds(a, ph):
     return t, chemin_fiche(a), picture(a['ref'], n, tailles, t, '(max-width:720px) 100vw, 340px')
 
 
+def vue_bulle(a, fiche_en_ligne):
+    """Ce que la bulle de discussion peut dire d'un bien : les valeurs de sa fiche, rien de plus."""
+    from lectures_biens import lecture_valide
+    if est_fonds(a):
+        f = a['fonds']
+        if not fiche_en_ligne:
+            return bulle.bien(a, titre=titre(a), chemin=commerces.PAGE,
+                              points=[f['resume'].rstrip('.'), 'comptes et prix après un engagement de confidentialité'])
+        textes = description(a) + ['%s : %s.' % x for x in map(tuple, f.get('bail', []))] + [f.get('bail_note', '')]
+        if a.get('prix'):
+            textes.append("Droits d'enregistrement payés par le repreneur : %s." % commerces.euros(commerces.droits(a['prix'])))
+        return bulle.bien(a, titre=titre(a), chemin=chemin_fiche(a), textes=textes,
+                          points=[('%s %s' % x).lower() for x in map(tuple, chiffres(a))] + [x.lower() for x in atouts(a)])
+    points = []
+    if re.fullmatch(r'\d+-\d+', str(a['ref'])):
+        points.append('les biens %s et %s vendus ensemble' % tuple(a['ref'].split('-')))
+    for nom, valeur in chiffres(a):
+        if nom == 'Chambres' and a['type'] != 'Studio':
+            points.append('%s chambre%s' % (valeur, '' if valeur == '1' else 's'))
+        elif nom in ('Étage', 'Niveaux') or (nom in ('Surface', 'Pièces') and a.get('titre_commercial')):
+            points.append('%s %s' % (nom.lower(), valeur))
+    lettre, climat = dpe(a)[0], ges(a)
+    if a['type'] not in TERRAINS:
+        points.append('énergie %s' % lettre if lettre else 'classe énergie à confirmer')
+    points += [x[0].lower() + x[1:] for x in atouts(a) if not re.match(r'vue : (interne|rue)$', x, re.I)]
+    ecriture = lecture_valide(a)
+    textes = (list(ecriture['paragraphes']) + list(ecriture['complements'])) if ecriture else description(a)
+    loyer = re.search(r'\bloyer (?:mensuel )?de (\d[\d \u00a0\u202f]*)€', ' '.join(textes))
+    if loyer:
+        points.append('loué %s € par mois' % loyer[1].strip())
+    textes += ['%s : %s.' % x for x in map(tuple, details(a))] + ['%s.' % x for x in copro(a)]
+    if lettre and climat:
+        textes.append('Classe énergie %s, classe climat %s.' % (lettre, climat))
+    if a.get('energie'):
+        textes.append("Dépenses d'énergie estimées : %s." % a['energie'])
+    if a.get('contact'):
+        textes.append('Les visites de ce bien se font avec %s.' % a['contact']['nom'])
+    return bulle.bien(a, titre=titre(a) + (', %s' % a['secteur'] if a.get('secteur') else ''), chemin=chemin_fiche(a),
+                      points=points, textes=textes)
+
+
 def construire(etat=None):
     etat = etat or charge_annonces()
     medias = charge_medias().get('biens', {})
@@ -1651,6 +1692,10 @@ def construire(etat=None):
     from medias_site import plan_images
     plan_images()
     n = liens_site()
+    # Par type, le plus cher d'abord : l'ordre ne change que si un bien change, la consigne de la bulle reste en cache.
+    proposes = sorted([a for a in annonces if a['status'] in ACTIFS and a['ref'] not in _DOUBLONS and (ph.get(a['ref']) or est_fonds(a))],
+                      key=lambda a: (est_fonds(a), a['type'], -(a.get('prix') or 0), str(a['ref'])))
+    bulle.ecrire(P(), [vue_bulle(a, bool(ph.get(a['ref']))) for a in proposes], etat.get('maj'))
     communes = en_vente_commune.remettre_a_jour(P(), [a for a in actifs if a['ref'] not in _DOUBLONS and not est_fonds(a)])
     print('Fiches : %d (dont %d en ligne) · photos : %d biens · vidéos : %d · pages du site mises à jour : %d%s'
           % (len(faites), len(plan), len(ph), sum(1 for a in tous if a_video(a['ref'], medias)), n,

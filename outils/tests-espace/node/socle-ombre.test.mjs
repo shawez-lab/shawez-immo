@@ -393,3 +393,22 @@ test('un rappel de visite hérité de la file du matin ne repart pas', async () 
   const e = await DB.prepare("SELECT detail FROM evenements WHERE demande_id=?1 AND type='mail'").bind(id).first();
   assert.equal(JSON.parse(e.detail).raison, 'perime');
 });
+
+test('les discussions de la bulle s\'effacent aux durées de la page de confidentialité', async () => {
+  assert.equal((await appeler(ENV, 'taches', MATIN)).corps.discussions, 0, 'sans table, la tâche continue');
+  await DB.prepare('CREATE TABLE chat_fil (id INTEGER PRIMARY KEY, session TEXT, texte TEXT)').run();
+  await DB.prepare('CREATE TABLE chat_sessions (session TEXT PRIMARY KEY, notifie INTEGER NOT NULL DEFAULT 0, maj TEXT)').run();
+  for (const [session, notifie, maj] of [
+    ['recente', 0, '2026-05-17T09:00:00.000Z'], ['anonyme', 0, '2026-05-15T09:00:00.000Z'],
+    ['avec-numero', 1, '2023-11-17T09:00:00.000Z'], ['trois-ans', 2, '2023-11-15T09:00:00.000Z'],
+  ]) {
+    await DB.prepare('INSERT INTO chat_sessions VALUES (?1, ?2, ?3)').bind(session, notifie, maj).run();
+    await DB.prepare('INSERT INTO chat_fil (session, texte) VALUES (?1, ?2)').bind(session, 'Bonjour').run();
+  }
+  assert.equal((await appeler(ENV, 'taches', MATIN)).corps.discussions, 2);
+  for (const table of ['chat_sessions', 'chat_fil']) {
+    const reste = (await DB.prepare(`SELECT session FROM ${table} ORDER BY session`).all()).results.map((r) => r.session);
+    assert.deepEqual(reste, ['avec-numero', 'recente'], table);
+  }
+  assert.equal((await appeler(ENV, 'taches', MATIN)).corps.discussions, 0);
+});

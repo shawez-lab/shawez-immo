@@ -24,6 +24,14 @@ _VENDEUR = re.compile(
     r"(?:\.(?=\d)|[^.!?;\n]){0,100}?\b(?:vendeur(?:s|esse)?|venderesse|cédant)\b"
     r"|\b(?:vendeur|venderesse|cédant)\b[^.!?;\n]{0,45}"
     r"\b(?:supporte|règle|paie|prend en charge)\b[^.!?;\n]{0,25}\b(?:honoraires?|commission|frais d['’]agence)\b", re.I)
+# Le numéro d'un diagnostic ou d'un audit donne l'adresse exacte du bien dans la base publique de l'ADEME.
+_NUMERO_ADEME = r'\b(?:\d{4}[A-Z]\d{7}|[A-Z]\d{11})[A-Z]\b'
+_NOM_NUMERO = (r"(?:(?:\bnum[ée]ro\b|\br[ée]f[ée]rence\b|\br[ée]f\b\.?|\bidentifiant\b|\bn\s?[°º])\s*)?"
+               r"(?:(?:de l['’])?ADEME\s*)?(?::\s*)?" + _NUMERO_ADEME)
+_CLAUSE_ADEME = re.compile(
+    r"\s+porte (?:la |le )" + _NOM_NUMERO + r"\s+et\b"
+    r"|(?:\s*,)?\s*\(\s*" + _NOM_NUMERO + r"\s*\)"
+    r"|(?:\s*,)?\s*(?:\b(?:portant|sous)\s+)?(?:\b(?:le|la)\s+)?" + _NOM_NUMERO, re.I)
 _MENTION = "Le prix affiché ne comprend aucun honoraire à votre charge."
 _IDENTIFIANTS = frozenset({
     'id', 'ref', 'cp', 'first_seen', 'last_seen', 'status_changed', 'status',
@@ -114,9 +122,15 @@ def _sans_vendeur(texte):
     return ' '.join(x for x in gardes if x).strip()
 
 
+def sans_numero_ademe(texte):
+    """Retirer le numéro du diagnostic ou de l'audit, garder la lettre, la date et les valeurs."""
+    return _CLAUSE_ADEME.sub('', texte)
+
+
 def nettoyer_texte(texte, telephones=(), courriels=()):
     if not isinstance(texte, str):
         return texte
+    texte = sans_numero_ademe(texte)
     texte = re.sub(r'\b1(?:ère|ere|re) photo\s*:\s*aménagement IA\b',
                    'Première photo avec aménagement virtuel', texte, flags=re.I)
     return _sans_vendeur(_sans_coordonnees(texte, telephones, courriels))

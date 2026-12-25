@@ -118,6 +118,9 @@ async function appelClaude(env, fil, message, etat, correction) {
     body: JSON.stringify({
       model: env.CLAUDE_MODELE_CHAT || MODELE,
       max_tokens: 700,
+      // Comme dans chat.js : sans ces deux lignes la réponse arrive coupée.
+      thinking: { type: 'between_tools' },
+      output_config: { effort: 'low' },
       system: CONSIGNES,
       messages: [{
         role: 'user',

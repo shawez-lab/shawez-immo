@@ -28,6 +28,19 @@ class Confidentialite(unittest.TestCase):
             self.assertEqual('DPE D.', nettoyer_texte('Courriel : ' + x + '. DPE D.'))
         self.assertEqual('DPE A.', nettoyer_texte('Infos & visites : 03 00 00 00 00 ou essai@exemple.test. DPE A.'))
 
+    def test_numero_de_diagnostic(self):
+        for avant, apres in (
+                ('DPE réalisé le 2 décembre 2026, n° 2199E1234567X, actif à l’Observatoire de l’ADEME.',
+                 'DPE réalisé le 2 décembre 2026, actif à l’Observatoire de l’ADEME.'),
+                ('Le diagnostic du 2 décembre 2026 porte la référence ADEME 2199E1234567X et indique une classe E.',
+                 'Le diagnostic du 2 décembre 2026 indique une classe E.'),
+                ('DPE C (numéro 2199E1234567X), 139 kWh/m²/an.', 'DPE C, 139 kWh/m²/an.'),
+                ('DPE n°2199e1234567x et audit A99211234567B faits en 2026.', 'DPE et audit faits en 2026.'),
+                ('Référence ADEME : 2199E1234567X', '')):
+            self.assertEqual(apres, nettoyer_texte(avant))
+            self.assertEqual(apres, nettoyer_texte(apres))
+            self.assertEqual(apres, assainir_annonce({'description_expurgee': avant})['description_expurgee'])
+
     def test_chiffres(self):
         for x in ('DPE C, 139 kWh/m²/an. GES A, 3 kg CO₂/m²/an.',
                   '1 140 000 € et 300 000 € sur 83,50 m². Charges de 1 270 € en 2025.',

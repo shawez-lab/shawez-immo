@@ -2343,12 +2343,26 @@ async function rappels(ctx, now = new Date(), dedie = false) {
   return n;
 }
 
+/* Discussions de la bulle (/api/chat), durées écrites dans la page de confidentialité : six mois sans coordonnées, trois ans
+   quand le visiteur a laissé un numéro ou un e-mail. */
+async function discussionsFinies(base, now) {
+  const ilYA = (mois) => { const d = new Date(now); d.setUTCMonth(d.getUTCMonth() - mois); return d.toISOString(); };
+  const finies = 'FROM chat_sessions WHERE maj < ?1 OR (maj < ?2 AND notifie = 0)';
+  try {
+    const n = await base.prepare(`SELECT COUNT(*) AS n ${finies}`).bind(ilYA(36), ilYA(6)).first('n');
+    if (n) await base.batch([base.prepare(`DELETE FROM chat_fil WHERE session IN (SELECT session ${finies})`).bind(ilYA(36), ilYA(6)),
+      base.prepare(`DELETE ${finies}`).bind(ilYA(36), ilYA(6))]);
+    return n;
+  } catch (e) { return 0; }      // personne n'a encore écrit dans la bulle : pas de table
+}
+
 async function taches(ctx) {
   await limiter(ctx.env, 'taches:' + ip(ctx.request), 60, 3600);
   // tests locaux seulement (variable HORLOGE_TEST) : l'heure peut être donnée, pour vérifier le rappel de la veille
   const faux = String(ctx.env.HORLOGE_TEST || '') === '1' ? new Date(new URL(ctx.request.url).searchParams.get('maintenant') || '') : null;
   const now = faux && !Number.isNaN(faux.getTime()) ? faux : new Date();
-  return json(200, { ok: true, rappels: await rappels(ctx, now), courriers: await courriersDus(ctx, now), suites: await suitesDues(ctx, 3, now) });
+  return json(200, { ok: true, rappels: await rappels(ctx, now), courriers: await courriersDus(ctx, now), suites: await suitesDues(ctx, 3, now),
+    discussions: await discussionsFinies(await db(ctx.env), now) });
 }
 
 /* B03 d'AIMMO, en ombre : la même question posée au socle AIMMO, en tâche de fond. L'envoi du site ne l'attend jamais

@@ -1,6 +1,6 @@
 /* Assistant du site — bulle en bas à droite, branchée sur /api/chat.
    Aucune dépendance. Injecté avant </body> de toutes les pages publiques par outils/build.py.
-   Rien n'est envoyé tant que le visiteur n'a pas écrit : la bulle est muette au chargement. */
+   Rien n'est envoyé ni gardé dans le navigateur tant que le visiteur n'a pas écrit : la bulle est muette au chargement. */
 (function () {
   'use strict';
   if (window.__chatShawez) return;
@@ -8,15 +8,14 @@
   if (/\/(admin|mon-espace)\//.test(location.pathname)) return;
 
   var API = '/api/chat';
-  var CLE = 'se_chat_session';
-  var session = '';
-  try { session = localStorage.getItem(CLE) || ''; } catch (e) { }
+  var CLE = 'se_chat_session', FIL = 'se_chat_fil';
+  var session = '', echanges = [];
+  try { session = localStorage.getItem(CLE) || ''; echanges = JSON.parse(sessionStorage.getItem(FIL)) || []; } catch (e) { }
   if (!/^[a-f0-9]{32}$/.test(session)) {
     var a = new Uint8Array(16);
     if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a);
     else for (var i = 0; i < 16; i++) a[i] = Math.floor(Math.random() * 256);
     session = Array.prototype.map.call(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
-    try { localStorage.setItem(CLE, session); } catch (e) { }
   }
 
   // Le dialogue a son propre périmètre de styles, y compris sur les anciennes pages.
@@ -109,11 +108,13 @@ body:has(#sa-conversation[data-on]) #stickybar { visibility:hidden!important }
 #sa-conversation textarea:focus { outline:2px solid var(--couleur); outline-offset:-2px }
 #sa-conversation .sec-env { color:var(--inverse); background:var(--accent) }
 #sa-conversation .sec-env svg { width:21px; height:21px }
+#sa-conversation .sec-note { flex:none; margin:-6px 12px 6px; font-size:12px; line-height:24px; text-align:center; color:var(--secondaire); text-decoration:underline; text-underline-offset:3px }
 #sa-conversation .sec-env:disabled { background:var(--surface); color:var(--secondaire); cursor:default; opacity:1 }
 #sa-conversation[data-court] { --bord:6px; max-height:calc(var(--visible,100vh) - var(--haut) - var(--bas)) }
 #sa-conversation[data-court] .sec-tete { padding-block:2px }
 #sa-conversation[data-court] .sec-fil { padding:8px 12px }
 #sa-conversation[data-court] .sec-bas { padding:0 8px 8px }
+#sa-conversation[data-court] .sec-note { display:none }
 #sa-conversation[data-court] textarea { max-height:66px }
 `;
 
@@ -131,12 +132,13 @@ body:has(#sa-conversation[data-on]) #stickybar { visibility:hidden!important }
   pan.id = 'sa-conversation'; pan.className = 'sec-pan'; pan.setAttribute('role', 'dialog');
   pan.setAttribute('aria-label', 'Discussion avec l’assistant de Shawez Ali');
   pan.innerHTML = '<div class="sec-tete"><div class="sec-pt" aria-hidden="true"></div>'
-    + '<div><div class="sec-nom">Shawez Ali</div><div class="sec-sous">Assistant du site · Dijon</div></div>'
+    + '<div><div class="sec-nom">Shawez Ali</div><div class="sec-sous">Assistant automatique du site</div></div>'
     + '<button class="sec-x" type="button" aria-label="Fermer la discussion"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M6 18L18 6"/></svg></button></div>'
     + '<div class="sec-fil" role="log" aria-live="polite"></div>'
     + '<form class="sec-bas"><textarea rows="1" placeholder="Votre question…" aria-label="Votre message"></textarea>'
     + '<button class="sec-env" type="submit" aria-label="Envoyer" disabled>'
-    + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></form>';
+    + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></form>'
+    + '<a class="sec-note" href="/politique-de-confidentialite/#discussion">Ce que deviennent vos messages</a>';
 
   document.body.appendChild(btn); document.body.appendChild(pan);
 
@@ -164,6 +166,12 @@ body:has(#sa-conversation[data-on]) #stickybar { visibility:hidden!important }
     e.appendChild(liens(t)); fil.appendChild(e); bas(); return e;
   }
 
+  // Le temps de la visite : le visiteur ouvre un bien que l'assistant lui donne, et retrouve ce qu'ils se sont dit.
+  function noter(t, qui) {
+    dire(t, qui); echanges.push([qui, t]);
+    try { sessionStorage.setItem(FIL, JSON.stringify(echanges.slice(-40))); } catch (e) { }
+  }
+
   function whatsapp(num) {
     if (pan.querySelector('.sec-wa')) return;
     var a = document.createElement('a');
@@ -188,9 +196,12 @@ body:has(#sa-conversation[data-on]) #stickybar { visibility:hidden!important }
   function ouvrir() {
     pan.setAttribute('data-on', ''); btn.style.display = 'none';
     btn.setAttribute('aria-expanded', 'true');
-    if (!fil.children.length) dire(document.getElementById('bf')
-      ? 'Bonjour, une question sur ce bien ?'
-      : 'Bonjour, comment puis-je vous aider dans votre projet immobilier ?', 'eux');
+    if (!fil.children.length) {
+      if (echanges.length) echanges.forEach(function (m) { dire(m[1], m[0]); });
+      else dire(document.getElementById('bf')
+        ? 'Bonjour, une question sur ce bien ?'
+        : 'Bonjour, comment puis-je vous aider dans votre projet immobilier ?', 'eux');
+    }
     ajuster();
     (vue || window).addEventListener('resize', ajuster);
     if (vue) vue.addEventListener('scroll', ajuster);
@@ -227,7 +238,8 @@ body:has(#sa-conversation[data-on]) #stickybar { visibility:hidden!important }
     e.preventDefault();
     var t = champ.value.trim();
     if (!t || fini) return;
-    dire(t, 'moi');
+    try { localStorage.setItem(CLE, session); } catch (e) { }
+    noter(t, 'moi');
     champ.value = ''; champ.style.height = 'auto'; env.disabled = true;
     var attente = document.createElement('div');
     attente.className = 'sec-pts'; attente.innerHTML = '<i></i><i></i><i></i>';
@@ -239,9 +251,8 @@ body:has(#sa-conversation[data-on]) #stickybar { visibility:hidden!important }
     }).then(function (r) { return r.json(); }).then(function (d) {
       attente.remove();
       // Une fin sans texte est volontaire : ne pas créer de réponse de secours.
-      if (!(d.fin === true && d.reponse === '')) {
-      dire(d.reponse || 'Je n’ai pas pu répondre. Écrivez à Shawez depuis shawez-immo.com/contact/.', 'eux');
-      }
+      if (d.reponse) noter(d.reponse, 'eux');
+      else if (!(d.fin === true && d.reponse === '')) dire('Je n’ai pas pu répondre. Écrivez à Shawez depuis shawez-immo.com/contact/.', 'eux');
       if (d.whatsapp) whatsapp(d.whatsapp);
       if (d.fin) { fini = true; champ.disabled = true; champ.placeholder = 'Conversation terminée'; }
     }).catch(function () {

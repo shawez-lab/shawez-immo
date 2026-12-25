@@ -180,7 +180,9 @@ ADRESSE = re.compile(r"\b\d{1,4}\s?(?:bis|ter)?\s*,?\s*(?i:%s)\b[^,.;\n]*|(?<![-
 PERSONNE = re.compile(r"\b(?:M\.|Mme|Mlle|Monsieur|Madame|propriétaire|vendeur|vendeuse)\s+[A-ZÉÈ][a-zéèêëïîôöüç-]+", re.U)
 
 def expurge(t):
-    t = ADRESSE.sub('[adresse retirée]', t or '')
+    sys.path.insert(0, os.path.join(ROOT, 'outils', 'biens'))
+    from confidentialite import sans_numero_ademe
+    t = ADRESSE.sub('[adresse retirée]', sans_numero_ademe(t or ''))
     return PERSONNE.sub('[nom retiré]', t)
 
 def verifie_public(t, ou):
