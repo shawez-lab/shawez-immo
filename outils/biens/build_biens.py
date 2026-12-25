@@ -23,7 +23,7 @@ import datetime as dt, glob, html, json, os, re, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from commun import P, SITE, ACTIFS, slug, chemin_fiche, charge_annonces, charge_manuels, charge_medias, enregistre_tailles
 from confidentialite import assainir_annonce
-import commerces, en_vente_commune
+import commerces, en_vente_commune, terrains
 from commerces import est_fonds
 
 from paragraphes import aerer
@@ -140,11 +140,11 @@ def atouts(a):
         return list(a['atouts'])
     t, out = carac(a), []
     val = lambda k: nombre(t.get(k, ''))
-    terrain = a['type'] in TERRAINS
+    terrain, parc = a['type'] in TERRAINS, terrains.en_m2(t.get('surfterrn'))
     if jardin:
         out.append(jardin)
-    elif val('surfterrn') and not terrain and val('surfterrn') > 10:
-        out.append('Terrain de %s m²%s' % (fr(val('surfterrn')), ', arboré' if oui(t, 'terrain_arbore') else ''))
+    elif parc and not terrain and parc > 10:
+        out.append('Terrain de %s%s' % (terrains.en_clair(parc, fr), ', arboré' if oui(t, 'terrain_arbore') else ''))
     if terrain:
         if oui(t, 'terrain_viabilise'): out.append('Terrain viabilisé')
         if oui(t, 'terrain_constructible'): out.append('Constructible')
@@ -166,6 +166,7 @@ def chiffres(a):
         return commerces.chiffres(a)
     t, out = carac(a), []
     val = lambda k: nombre(t.get(k, ''))
+    parc = terrains.en_m2(t.get('surfterrn'))
     if a.get('surface'):
         out.append(('Surface', '%s m²' % fr(a['surface'], True) + (' (terrain)' if a['type'] in TERRAINS else '')))
     if a.get('pieces') and a['type'] not in TERRAINS:
@@ -178,8 +179,8 @@ def chiffres(a):
         out.append((libelle, fr(bains + douches)))
     if terrain_beze(a) or parcelle_a_confirmer(a):
         out.append(('Surface du terrain', 'À confirmer'))
-    elif val('surfterrn') and a['type'] not in TERRAINS and val('surfterrn') > 10:
-        out.append(('Terrain', '%s m²' % fr(val('surfterrn'))))
+    elif parc and a['type'] not in TERRAINS and parc > 10:
+        out.append(('Terrain', terrains.en_clair(parc, fr)))
     if 'nbetage' in t and val('nbetage') is not None and a['type'] not in TERRAINS + ('Maison', 'Propriété', 'Château'):
         e = int(val('nbetage'))
         out.append(('Étage', 'Rez-de-chaussée' if e == 0 else ('1er' if e == 1 else '%de' % e)))

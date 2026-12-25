@@ -262,6 +262,12 @@ def fr_nombre(x, dec=False):
         return ('%.2f' % x).rstrip('0').rstrip('.').replace('.', ',')
     return '{:,}'.format(int(round(x))).replace(',', '\u202f')
 
+def _terrains():
+    """Unité des surfaces de terrain et cases déjà relues (outils/biens/terrains.py)."""
+    sys.path.insert(0, os.path.join(ROOT, 'outils', 'biens'))
+    import terrains
+    return terrains
+
 def atouts(a):
     """Atouts concrets tirés du tableau de caractéristiques de l'agence (jamais de la description)."""
     t, out = a['caracteristiques'], []
@@ -269,7 +275,8 @@ def atouts(a):
     oui = lambda k: t.get(k, '').upper().startswith('OUI')
     val = lambda k: nombre(t.get(k, ''))
     terrain = a['type'].startswith('Terrain')
-    if val('surfterrn') and not terrain: out.append('terrain de %s m²' % fr_nombre(val('surfterrn')) + (', arboré' if oui('terrain_arbore') else ''))
+    parc = _terrains().en_m2(t.get('surfterrn'))
+    if parc and not terrain: out.append('terrain de ' + _terrains().en_clair(parc, fr_nombre) + (', arboré' if oui('terrain_arbore') else ''))
     if terrain:
         if oui('terrain_viabilise'): out.append('terrain viabilisé')
         if oui('terrain_constructible'): out.append('constructible' + (' sur %s m²' % fr_nombre(val('terrain_surface_constructible')) if val('terrain_surface_constructible') and val('terrain_surface_constructible') != a.get('surface') else ''))
@@ -468,13 +475,14 @@ def synchronise(etat):
             else:
                 a['last_seen'] = now
             continue
-        tab = {k: v for k, (_, v) in f['tableau'].items()}
+        tab = _terrains().relire(ref, {k: v for k, (_, v) in f['tableau'].items()})
         seg = c['chemin'].strip('/').split('/')
         typ = TYPES.get(seg[2], seg[2].replace('-', ' ').capitalize())
         # pièces et surface : d'abord ce que l'agence affiche sur sa carte, puis son tableau de caractéristiques
         m_p = re.search(r'(\d+)\s*pièce', c['compo']); m_s = re.search(r'([\d\s,]+)\s*m²', c['compo'])
         pieces = nombre(m_p.group(1)) if m_p else nombre(tab.get('nbpiecees') or tab.get('nbpieces'))
-        surf = nombre(m_s.group(1)) if m_s else nombre(tab.get('surf_hab') or tab.get('surfhab') or tab.get('surf_carrez') or (tab.get('surfterrn') if seg[2].startswith('terrain') else None))
+        surf = nombre(m_s.group(1)) if m_s else nombre(tab.get('surf_hab') or tab.get('surfhab') or tab.get('surf_carrez')) or (
+            _terrains().en_m2(tab.get('surfterrn')) if seg[2].startswith('terrain') else None)
         mentions = list(dict.fromkeys(c['mentions'] + f['mentions_fiche']))
         vus_st = {STATUTS.get(m_.lower().strip()) for m_ in mentions}
         statut = 'vendu' if 'vendu' in vus_st else 'sous compromis' if 'sous compromis' in vus_st else 'sous offre' if 'sous offre' in vus_st else 'en vente'
@@ -743,7 +751,7 @@ def normalise(etat):
     for a in etat['annonces'].values():
         a['chemin'] = chemin_stocke(a['chemin'], a['id'], a.get('lien_complet'))
         if not a.get('surface') and a['type'].startswith('Terrain') and a['caracteristiques'].get('surfterrn'):
-            a['surface'] = nombre(a['caracteristiques']['surfterrn'])
+            a['surface'] = _terrains().en_m2(a['caracteristiques']['surfterrn'])
 
 def ecrit(etat):
     from biens.confidentialite import export_public, contacts_site

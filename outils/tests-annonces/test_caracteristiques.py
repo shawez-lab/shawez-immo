@@ -5,7 +5,8 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'biens'))
-from build_biens import atouts, carac, chiffres, description, dimensions_logement, terrain_beze
+import terrains
+from build_biens import atouts, carac, chiffres, description, dimensions_logement, fr, terrain_beze
 
 
 class CaracteristiquesTests(unittest.TestCase):
@@ -87,6 +88,29 @@ class TerrainEtPiecesTests(unittest.TestCase):
                                  ({'nbsdb': '2', 'nbse': '1'}, [('Salles de bains et d’eau', '3')]),
                                  ({'nbse': '1'}, [("Salles d'eau", '1')]), ({}, [])):
             self.assertEqual(chiffres({'type': 'Maison', 'caracteristiques': contenu}), attendu)
+
+
+class TerrainEnHectaresTests(unittest.TestCase):
+    def test_la_case_garde_son_unite(self):
+        for case, attendu in (('856 m²', 856), ('5\u202f039 m²', 5039), ('1,59 ha', 15900), ('15,88\u00a0ha', 158800),
+                              ('2 hectares', 20000), ('352', 352), ('12 habitants', 12), ('', None), (None, None), ('null', None)):
+            with self.subTest(case=case):
+                self.assertEqual(terrains.en_m2(case), attendu)
+
+    def test_un_domaine_se_lit_en_hectares(self):
+        a = {'ref': '900', 'type': 'Château', 'caracteristiques': {'surfterrn': '15,88 ha', 'terrain_arbore': 'OUI'}}
+        self.assertEqual(dict(chiffres(a))['Terrain'], '15,88 hectares')
+        self.assertEqual(atouts(a)[0], 'Terrain de 15,88 hectares, arboré')
+        self.assertEqual(terrains.en_clair(15900, fr), '1,59 hectare')
+        self.assertEqual(terrains.en_clair(9999, fr), '%s m²' % fr(9999))
+
+    def test_la_case_relue_s_efface_quand_la_source_change(self):
+        for case, attendu in (('1,59 ha', '15,88 ha'), ('1,59\u00a0ha', '15,88 ha'), ('15,88 ha', '15,88 ha'), ('16 ha', '16 ha')):
+            with self.subTest(case=case):
+                source = {'surfterrn': case, 'nbchambres': '7'}
+                self.assertEqual(terrains.relire('438', source), {'surfterrn': attendu, 'nbchambres': '7'})
+                self.assertEqual(source['surfterrn'], case)
+        self.assertEqual(terrains.relire('469', {'surfterrn': '1,59 ha'}), {'surfterrn': '1,59 ha'})
 
 
 if __name__ == '__main__':

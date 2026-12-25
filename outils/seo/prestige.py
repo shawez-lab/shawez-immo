@@ -53,11 +53,11 @@ GUIDES = [
 BIENS = [
  ('438-chateau-saint-gervais-en-valliere','chateau-saint-gervais-en-valliere',520,'10 hectares de bois',
   'Château for sale in Saint-Gervais-en-Vallière',
-  'An 18-room château near Beaune with seven bedrooms, three reception rooms, a separate guest house, landscaped gardens and woodland.',
+  'An 18-room château near Beaune on a 39-acre estate, with seven bedrooms, three reception rooms, a separate guest house, gardens and woodland.',
   [('facade-principale-pelouse','Main façade of the château seen from the lawn'),('densemble-chateau-jardin','The château and garden at Saint-Gervais-en-Vallière'),('miroir','Gilt mirror between blue curtains inside the château')],
   '/videos/438-chateau-saint-gervais-en-valliere/', EN_C,
   [('Inside the château','The entrance hall leads to a series of reception spaces. The house has three sitting rooms, a dining room, a boudoir and a kitchen. Look for the carved woodwork, mouldings, parquet and fireplaces in the interior photographs. The French count of 18 rooms includes living spaces. Seven are bedrooms.'),
-   ('The guest house and grounds','The separate guest house measures approximately 60 m² and has two bedrooms. The estate also includes a dovecote, barn, stables and cellars beneath the main building. The land areas in the property description and the listing table differ. Ask for the parcel plan to establish exactly how much woodland and open land is included. Closer to the house, the garden has clipped topiary and a pond.'),
+   ('The guest house and grounds','The separate guest house measures approximately 60 m² and has two bedrooms. The estate also includes a dovecote, barn, stables and cellars beneath the main building. The land covers 15.88 hectares, about 39 acres, including 10 hectares of woodland. Local farmers work part of it, so ask for the parcel plan before you travel. Closer to the house, the garden has clipped topiary and a pond.'),
    ('Before travelling to Burgundy','Ask for a plan separating the main house from the guest accommodation and outbuildings. For a first remote viewing, follow the route from the arrival drive to the reception rooms, then ask to see the cellars and roof spaces. Request heating records for each occupied building.')]),
  ('527-immeuble-beaune','historic-townhouse-beaune',360,'139,18',
   'Historic townhouse for sale in central Beaune',
@@ -85,6 +85,9 @@ BIENS = [
    ('The 63 m² house','A 33 m² open kitchen and living space occupies the entrance level. Upstairs is a 22.5 m² bedroom with a shower area. The second vaulted cellar measures 30 m². The sale includes one parking space.'),
    ('What to check in person','The larger house uses an air-to-water heat pump and the smaller house has electric heating. Request separate energy bills and check the access to each cellar. If you plan to use the houses independently, ask which entrance the parking space serves.')])
 ]
+
+# Un acheteur étranger lit la taille d'un domaine en acres.
+DOMAINES = {'438-chateau-saint-gervais-en-valliere': (15.88, '15.88 ha (39 acres)')}
 
 CSS = """
 @font-face{font-family:Newsreader;src:url(/assets/maison/newsreader.woff2);font-display:swap}
@@ -206,6 +209,10 @@ def translate(data,s,urls):
     actions.append((guide,'Buying a château' if guide==EN_C else 'Buying near Beaune'))
     cost=f'€{price:,.2f}'.removesuffix('.00')
     facts=[f'{area} m²']
+    if slug in DOMAINES:
+        hectares,domaine=DOMAINES[slug]
+        facts.append(domaine)
+        listing['about']['additionalProperty'].append({'@type':'PropertyValue','name':'Land area','value':hectares,'unitCode':'HAR'})
     for label,field in [('Energy rating','Classe énergie \\(DPE\\)'), ('Emissions','Émissions de gaz à effet de serre \\(GES\\)')]:
         m=re.search(field+r'\s*:\s*([A-G])\b',plain)
         facts.append(label+' '+m[1] if m else label+' on request')
