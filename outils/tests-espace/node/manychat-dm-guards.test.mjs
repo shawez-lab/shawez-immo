@@ -894,6 +894,56 @@ test('État du bien inconnu en privé : silence, mais le message reste dans le f
   assert.deepEqual({...f.sql.prepare('SELECT sens, texte FROM dm_fil').get()}, {sens: 'in', texte: 'CHÂTEAU'});
 });
 
+// « Une fois que j'ai écrit, plus jamais de message automatique. » ManyChat ignore encore le pseudo de qui répond à un premier message de Shawez.
+const muette = (f, body) => {
+  assert.equal(body.envoyer, 'non');
+  assert.equal(body.raison, 'shawez_a_ecrit');
+  assert.equal(body.a_reprendre, true);
+  assert.equal(f.modelCalls, 0);
+};
+test('Shawez a écrit le premier : silence, le message est gardé, et le suivant reste muet même avec un pseudo', async t => {
+  const f = vitrine(t);
+  muette(f, (await f.call({...DM, ig_username: '', comment: 'Oui ça m’intéresse'}, {ANTHROPIC_API_KEY: 'synthetic-key'})).body);
+  muette(f, (await f.call({...DM, comment: 'CHÂTEAU', event_id: 'deuxieme'})).body);
+  muette(f, (await f.call({...DM, ig_username: '', comment: '', event_id: 'vocal'})).body);
+  assert.deepEqual(f.sql.prepare('SELECT sens, texte FROM dm_fil ORDER BY id').all().map(m => `${m.sens} ${m.texte}`),
+    ['in Oui ça m’intéresse', 'in CHÂTEAU', 'in [message sans texte]']);
+  // Le mot-clé d'une vidéo, en commentaire public, garde sa réponse.
+  assert.equal((await f.call({source: 'reel', post: 'mot:montchapet', event_id: 'commentaire'})).body.envoyer, 'oui');
+});
+test('Pseudo connu, mais les mots répondent à un message de Shawez : silence', async t => {
+  const f = vitrine(t);
+  muette(f, (await f.call({...DM, comment: 'Bonjour, merci à vous pour votre message. Malheureusement ça ne m’intéresse pas.'}, {ANTHROPIC_API_KEY: 'synthetic-key'})).body);
+});
+test('Trace de la conversation illisible : silence', async t => {
+  const f = vitrine(t);
+  f.fault = x => /SELECT 1 AS oui FROM dm_instagram/.test(x.query) ? unavailable() : null;
+  blocked(await f.call({...DM, comment: 'CHÂTEAU'}), 'lecture_conversation');
+});
+
+const VRAI_REGISTRE = JSON.parse(readFileSync(new URL('../../../videos-biens.json', import.meta.url), 'utf8'));
+test('RÉSERVER : le lien du partenaire, une seule fois, jamais le nom du village', async t => {
+  const f = vitrine(t);
+  const {body} = await f.call({...DM, comment: 'RÉSERVER'});
+  assert.equal(body.envoyer, 'oui');
+  assert.equal(body.origine, 'sejour');
+  assert.equal(body.fiche_url, VRAI_REGISTRE.sejour.lien);
+  assert.match(body.message, /n’est pas à vendre, elle se loue pour un séjour avec Les Suites Indivio/);
+  const village = VRAI_REGISTRE.sejour.lien.split('-').at(-1);
+  assert.ok(!body.message.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().includes(village));
+  const suite = await f.call({...DM, comment: 'et pour réserver ?', event_id: 'suite'});
+  assert.equal(suite.body.envoyer, 'non');
+  assert.equal(suite.body.a_reprendre, true);
+  assert.equal(f.modelCalls, 0);
+});
+test('« La maison en pierre » : celle à vendre avec son prix, celle qui se loue avec son lien', async t => {
+  const f = vitrine(t);
+  const {body} = await f.call({...DM, comment: 'je ne vois pas l’annonce de la maison en pierre passée sur Instagram ?'});
+  assert.match(body.message, /Celle de Corcelles-les-Monts, près de Dijon, est à vendre à 990 000 €\.\nCelle entre Arnay et Beaune se loue/);
+  assert.equal(body.message.match(/\?/g).length, 1);
+  assert.ok(body.message.length < 640);
+});
+
 function discussion(t, cle) {
   const f = vitrine(t);
   f.seedResponses(1);

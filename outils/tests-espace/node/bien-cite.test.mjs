@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
-import {bienCite,budgetDuTexte,chercheLocation,estEnRecherche,montantsCites,veutAcheter,veutVendre} from '../../../functions/_lib/bien-cite.js';
+import {bienCite,budgetDuTexte,chercheLocation,estEnRecherche,estUneReponse,montantsCites,sejourCite,veutAcheter,veutVendre} from '../../../functions/_lib/bien-cite.js';
 
 // Le vrai registre des vidéos, et un catalogue figé : les phrases viennent de messages reçus entre octobre et
 // décembre 2026, sans nom, pseudo ni numéro.
@@ -203,6 +203,45 @@ test('Montants : écritures courantes, jamais une surface, une année ou « T3 �
   assert.equal(montantsCites('181 000 € le fonds seul, ou 286 000 € avec les murs')[0], 181000);
 });
 
+// Shawez avait écrit le premier : ces messages lui répondent, ils ne demandent rien.
+for (const texte of ['Bonsoir, désolée de cette réponse tardive. Nous n’avons pas du tout entamé de dossier pour notre projet.',
+  'Bonjour, merci à vous pour votre message. J’ai regardé l’emplacement et malheureusement ça ne m’intéresse pas.',
+  'Bonjour merci pour vos infos mais apres etude du dossier je ne donnetais pas suite', 'Merci fro', 'Merci 😉', 'Cest fait', 'Coucou 👋 c’est fait 😉🤞',
+  'C’est tout bon c’est fait !', 'Hello ! Merci pour ton message. On est en projet appart', 'Merci je passe mon tour pour cette visite',
+  'Salut Shawez Non j\'ai personne pour ton restaurant.', 'Bonjour désolé je vois seulement votre message', '❤️❤️❤️']) {
+  test(`Réponse à un message de Shawez, « ${texte.slice(0, 50)} »`, () => assert.equal(estUneReponse(texte), true));
+}
+test('Une première demande n’est jamais prise pour une réponse', () => {
+  for (const texte of ['Bonjour, je veux bien voir le studio 🔥', 'Oui ça m’intéresse', 'Merci de m\'envoyer les infos sur la maison', 'CHÂTEAU merci', 'Merci CHÂTEAU',
+    'Bonjour, quel est le prix ? Merci d\'avance pour votre retour', 'C\'est tout à fait ce que je cherche, vous avez le prix ?', 'La vente c\'est fait ?',
+    'Bonjour désolé de vous déranger, la maison est toujours à vendre ?', 'Vous n\'êtes plus intéressé par ma maison ?', 'bonjour', '[image envoyée sans texte]', '']) {
+    assert.equal(estUneReponse(texte), false, texte);
+  }
+});
+
+// Une seule maison des vidéos se loue pour un séjour. Celle de Corcelles lui ressemble, elle est à vendre et ne se loue jamais.
+const sejour = (texte) => { const r = sejourCite(texte, registre, catalogue()); return r ? (r.autre ? 'deux' : 'sejour') : null; };
+for (const [attendu, textes] of Object.entries({
+  sejour: ['RÉSERVER', 'Bonjour, comment réserver ?', 'je veux réservé', 'c’est combien la nuit ?', 'Quel est le prix pour un week-end ?', 'la nuit est à combien',
+    'C’est possible de louer pour le nouvel an ?', 'dispo pour un anniversaire en mai ?', 'vous louez la maison ?', 'la maison est à louer ?', 'je cherche un gîte pour 10 personnes',
+    'réserver le gîte', 'Les Suites Indivio c’est vous ?', 'la maison entre Arnay et Beaune est à quel prix ?', 'On aimerait y dormir un week-end en famille'],
+  deux: ['Bonjour, je ne vois pas l’annonce de la maison en pierre qui est passé sur Instagram ? Merci', 'le gîte', 'C’est un gîte ?', 'visiter la maison en pierre', 'réserver la maison avec la piscine',
+    'réserver le gîte de Corcelles', 'le gîte est toujours dispo ?'],
+  null: ['je voudrais réserver un créneau pour visiter', 'je veux réserver une table au restaurant', 'c’est déjà réservé ?', 'il fait combien le séjour ?', 'c’est calme la nuit ?',
+    'une maison à Nuits-Saint-Georges', 'quel est le prix à Nuits ?', 'Vous êtes disponible pendant les vacances ?', 'dispo cette semaine ?', 'je cherche une maison à louer à Dijon',
+    'la maison à louer à Quetigny', 'réserver le studio', 'la maison de Neuilly', 'je cherche une maison en pierre près de Beaune', 'j’ai un gîte à vendre', 'un gîte à acheter', 'visiter le gîte',
+    'je veux acheter une maison et la louer', 'réserver le château pour un mariage', 'aucune réservation ne sera prise par message', 'j’augmente vos réservations en direct',
+    'CORCELLES', 'le gîte de Corcelles', 'MAISON', 'je cherche une maison', 'Quel est le prix de la maison ?', ''],
+})) {
+  test(`Séjour, ${attendu}`, () => { for (const texte of textes) assert.equal(String(sejour(texte)), attendu, texte); });
+}
+test('Maison de Corcelles vendue, ou registre sans séjour : jamais citée à tort', () => {
+  const sansCorcelles = structuredClone(registre);
+  sansCorcelles.motscles.corcelles.status = 'vendue';
+  assert.deepEqual(Object.keys(sejourCite('le gîte', sansCorcelles, catalogue())), ['lien', 'avec', 'ou']);
+  for (const r of [null, {}, {motscles: {}}]) assert.equal(sejourCite('RÉSERVER', r, null), null);
+});
+
 // Chaque alias et chaque choix du registre mène à un vrai mot, et chaque mot à un bien.
 test('Le registre est cohérent', () => {
   for (const [mot, entree] of Object.entries(registre.motscles)) {
@@ -212,6 +251,7 @@ test('Le registre est cohérent', () => {
     else assert.ok(entree.ref || entree.manuel || entree.choix, `« ${mot} » sans bien`);
     for (const c of entree.choix || []) assert.ok(c.dit && (c.ref || registre.motscles[c.mot]), `choix de « ${mot} »`);
   }
+  assert.ok(registre.motscles[registre.sejour.autre]?.manuel, 'la maison qui ressemble à celle du séjour');
   for (const [id, video] of Object.entries(registre.videos)) {
     if (video.meme) assert.ok(registre.motscles[video.meme], `vidéo ${id}`);
   }

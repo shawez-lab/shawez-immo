@@ -20,6 +20,7 @@
    - « quartier » : true    → le mot désigne un quartier de Dijon ;
    - « choix » : [{ « mot » ou « ref », « dit » }] → plusieurs biens possibles, cités avec leur prix du jour ;
    - un mot qui contient « + » (« maison+montchapet ») demande tous ses mots, dans n'importe quel ordre.
+   Le bloc « sejour » du registre décrit la seule maison des vidéos qui se loue pour un séjour (sejourCite).
 
    Résultat : { cle, precis } un bien, { choix, lien ou lot, precis } plusieurs biens possibles,
    { indisponible: { type, commune, recherche }, precis } plus rien de ce genre à vendre là-bas, ou null. */
@@ -83,6 +84,24 @@ export function chercheLocation(texte) {
   const mots = enMots(texte);
   return / (location|louer|colocation|locataire) /.test(mots) && !veutAcheter(texte)
     && !/ (vendre|vente|rapport|rendement|locatif|mettre|saisonniere) /.test(mots);
+}
+
+// « Merci pour votre message », « C'est fait », « Désolée de cette réponse tardive », « Ça ne m'intéresse pas », un cœur : la personne
+// répond à quelqu'un, elle ne demande rien. Une politesse de fin (« merci d'avance pour votre retour ») ne compte pas,
+// et « oui, ça m'intéresse » non plus : c'est peut-être la réponse à une vidéo.
+const SALUT = /^( (bonjour|bonsoir|salut|slt|hello|hey|hi|coucou|cc|shawez|ali|monsieur|mr|a toi|a vous))+(?= )/;
+const REPONSE = [
+  /^ merci (\w+ ){0,3}(pour|de) (ton|ta|tes|votre|vos|l|la|le|les|cette|ces) (message|retour|reponse|infos?|informations?|precisions?|proposition|invitation) /,
+  /^ (\w+ ){0,2}(desolee?|pardon) (\w+ ){0,5}(reponse|repondre|reponds|retard|(ton|votre) message) /,
+  /^ merci( (a|toi|vous|beaucoup|bcp|bien|encore|mille|fois|le|mon|chef|boss|frere|frero|fro|bro|ami|shawez|ali|et|bonne|bon|journee|soiree|week|end|weekend))* $/,
+];
+const FAIT = /^ (\w+ ){0,2}c ?est (tout bon c ?est )?(bien )?fait /;
+const REFUSE = / (passe mon tour|(pas|plus) interess\w*|interesse pas|pas (donner )?suite|personne pour|rien a vendre|pas pour (moi|nous)) /;
+export function estUneReponse(texte) {
+  const mots = enMots(texte);
+  if (!mots.trim()) return /\S/.test(String(texte || ''));
+  const debut = mots.replace(SALUT, '');
+  return REPONSE.some(r => r.test(debut)) || (!/\?/.test(texte) && (FAIT.test(debut) || REFUSE.test(mots)));
 }
 
 /* ---- Reconnaître le bien ---- */
@@ -305,4 +324,53 @@ export function bienCite(texte, registre, annonces) {
   if (catalogue?.precis && !quartier) return catalogue;
   const courant = quartier || presents('courant').find(disponible);
   return (!quartier && catalogue) || (courant ? parMot(courant, registre, annonces, budget, false) : null);
+}
+
+/* ---- Un séjour, pas un achat ---- */
+
+// Une seule maison des vidéos se loue pour un séjour, avec un partenaire (bloc « sejour » du registre). Celle de Corcelles lui ressemble
+// mais elle est à vendre, jamais à louer (Shawez, 24/12/2026).
+const FETE = 'mariage|anniversaire|cousinade|seminaire|reveillon|nouvel an|evjf|evg|vacances|nuits?';
+const DORMIR = [
+  / (reserver|reservation|les reservations|resas?|privatiser) | (veux|voudrais?|aimerais?|souhaite|peu[tx]|puis je|comment|pour|possible de) (\w+ )?reserve /,   // « je veux réservé »
+  new RegExp(` (louer|loue|louez|locations?|dormir) (\\w+ ){0,6}(${FETE}|nuitees?|sejours?|week end|weekend|(?<!cette )semaines?(?! (prochaine|pro|derniere))) `),
+  new RegExp(` (dispo|disponible|libre|possible) (\\w+ ){0,6}(${FETE}) `),   // « dispo cette semaine ? » parle d'un rendez-vous
+  / (prix|tarifs?|combien|coute) ((c|est|ce|la|le|les|une?|du|de|d|par|pour|deux|trois|\d+) )*(nuits?|nuitees?|semaine|week end|weekend) /,
+  / (la|le|une?|par) (nuit|nuitee|semaine|week end|weekend) ((c|est|a|ca|fait|coute|revient) )*(combien|quel prix|quel tarif) /,
+  / (la|cette|votre|ta) (\w+ )?maison (\w+ ){0,4}(louer|loue|location) | (louer|loue|loues|louez) (la|cette|votre|ta) (\w+ )?maison | (se loue|la louer) /,
+  / gites? (\w+ ){0,6}(louer|location|personnes|vacances|week end|weekend|nuits?|semaine|sejour) | (louer|location) (\w+ ){0,3}gites? /,
+];
+// « Réserver un créneau pour visiter », « vous êtes dispo pendant les vacances ? », « acheter et la louer », « j'augmente vos réservations » :
+// ni une nuit ni un week-end là-bas.
+const PAS_DORMIR = new RegExp(' (visit\\w*|creneaux?|places?|rdv|rendez vous|appel\\w*|acompte|offre|option|tables?|couverts?'
+  + '|aucune|(vos|votre|tes|ta|mes|ma) (reservations?|resas?)|(suis|etes|es|est on|on est|sommes|seriez|seras|serez) (vous |tu )?(\\w+ )?(dispo\\w*|libres?)'
+  + '|achat|achet\\w*|acquerir|acquisition|invest\\w*|a vendre|vente|credit|banque|financ\\w*|rendement|rentab\\w*|locati[fv]e?|rapport) ');
+const AUTRE_BIEN = / (studios?|appartements?|apparts?|lofts?|duplex|immeubles?|terrains?|chateaux?|[tf]\d|(a|sur|de) dijon) /;
+
+// Résultat : null, ou { lien, avec, ou, autre }. « autre » (commune, prix) quand la personne peut aussi parler de la maison à vendre :
+// « la maison en pierre », « le gîte », ou un séjour avec piscine. Il faut alors citer les deux.
+export function sejourCite(texte, registre, annonces) {
+  const sejour = registre?.sejour;
+  const t = String(texte || '');
+  if (!sejour?.lien || t.length > 200 || /https?:/i.test(t) || veutVendre(t)) return null;
+  const mots = enMots(t).replace(/ nuits (saint|st) georges(?= )| (a|sur|vers) nuits(?= )/g, '');
+  if (REFUS.test(mots)) return null;
+  const { lien, avec, ou } = sejour;
+  // Un autre bien ou une autre commune nommés précisément : c'est de cela qu'elle parle.
+  const vendue = motDe(registre, sejour.autre);
+  const cite = bienCite(t, registre, annonces);
+  const lesNotres = cite?.cle ? vendue && motDe(registre, cite.cle.slice(4)) === vendue
+    : cite?.indisponible && enMots(ou).includes(enMots(cite.indisponible.commune));
+  if (cite?.precis && !lesNotres) return null;
+  const recherche = estEnRecherche(t);
+  if (sejour.mots.some(m => present(mots, m)) && !recherche) return { lien, avec, ou };
+  if (AUTRE_BIEN.test(mots) || COMMERCE.test(mots)) return null;
+  const pasDormir = PAS_DORMIR.test(mots);
+  const dormir = !pasDormir && DORMIR.some(r => r.test(mots));
+  // « Je cherche une maison en pierre » décrit une recherche, « acheter un gîte » mène à celui qui est à vendre.
+  const ressemblent = / maisons? (\w+ ){0,3}pierres? /.test(mots) ? !recherche : / gites? /.test(mots) && !pasDormir;
+  const nommee = present(mots, sejour.autre);   // « le gîte de Corcelles » : la réponse habituelle de ce bien suffit
+  if (!dormir && (!ressemblent || nommee)) return null;
+  const citerLesDeux = (!dormir || nommee || / (piscine|cave) /.test(mots)) && aVendre({ mot: sejour.autre }, registre, annonces || {});
+  return { lien, avec, ou, ...(citerLesDeux ? { autre: { commune: vendue.manuel.commune, prix: vendue.manuel.prix } } : {}) };
 }

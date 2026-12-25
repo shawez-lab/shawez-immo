@@ -3,7 +3,7 @@ import { requeteModele } from '../_lib/modele.js';
 import { mediaId,noterMedia,attacherMedia } from '../_lib/attribution-reels.js';
 import { listePrivee } from '../_lib/exclusions-privees.js';
 import { sha256 } from '../_lib/base.js';
-import { bienCite,budgetDuTexte,chercheLocation,estEnRecherche,memeGenre,montantsCites,sansAccents,veutAcheter,veutVendre } from '../_lib/bien-cite.js';
+import { bienCite,budgetDuTexte,chercheLocation,estEnRecherche,estUneReponse,memeGenre,montantsCites,sansAccents,sejourCite,veutAcheter,veutVendre } from '../_lib/bien-cite.js';
 
 /* /api/manychat-dm — DM Instagram personnalisé quand quelqu'un commente une vidéo d'un bien (étape 1 du
    cahier des charges API Claude).
@@ -177,6 +177,23 @@ async function lireBienCite(env, request, texte) {
   try { registre = await lireJson(env, request, '/videos-biens.json'); } catch (e) { return null; }
   try { annonces = (await lireJson(env, request, '/annonces.json')).annonces; } catch (e) { /* mots-clés seulement */ }
   return bienCite(texte, registre, annonces);
+}
+
+// La maison qui se loue pour un séjour (bloc « sejour » du registre), quand la personne en parle. Registre ou catalogue illisible : la suite décide.
+async function lireSejour(env, request, texte) {
+  try {
+    const registre = await lireJson(env, request, '/videos-biens.json');
+    return registre.sejour ? sejourCite(texte, registre, (await lireJson(env, request, '/annonces.json')).annonces) : null;
+  } catch (e) { return null; }
+}
+
+// Texte fixe. Le nom du village reste dans le lien, jamais dans le message (demande du partenaire, 22/12/2026).
+function messageSejour(prenom, { avec, ou, autre }) {
+  const debut = `Salut${prenom ? ` ${prenom}` : ''} 👋 merci pour ton message !`;
+  if (!autre) {
+    return `${debut}\nLa maison en pierre ${ou} n’est pas à vendre, elle se loue pour un séjour avec ${avec}.\nLes dates et les prix sont sur le premier bouton juste en dessous, et la réservation se fait directement avec eux.\nEt si un jour tu veux acheter dans le coin, écris-moi.`;
+  }
+  return `${debut}\nIl y a deux maisons en pierre dans mes vidéos. Celle de ${autre.commune}${autre.commune.includes(',') ? ',' : ''} est à vendre à ${autre.prix}.\nCelle ${ou} se loue pour un séjour avec ${avec}, les dates et les prix sont sur le premier bouton juste en dessous.\nLaquelle t’intéresse ?`;
 }
 
 // Trial Reels en cours (« Commente LOFT ») : Instagram ne transmet ni le texte du commentaire ni la vidéo,
@@ -405,6 +422,8 @@ D'ABORD, vérifie que le message parle d'immobilier : acheter, vendre, estimer, 
 ou que c'est la capture du « défi pause » quand les données en parlent.
 Si ce n'est pas le cas (conversation personnelle ou amicale, paiement, virement, sponsoring, partenariat, matériel, rendez-vous déjà en cours,
 remerciement, message qui répond visiblement à une conversation précédente avec Shawez), réponds exactement HORS_SUJET et rien d'autre.
+Sans historique, un message qui répond à quelqu'un (« c'est fait », « oui on peut en discuter », « après étude du dossier je ne donne pas suite »,
+« désolée de cette réponse tardive ») suit un échange que tu ne vois pas, même s'il parle d'immobilier : HORS_SUJET.
 Si un historique est fourni et qu'il parle d'immobilier, un message court comme « oui », « merci », une disponibilité ou une question
 de suite fait partie de la conversation immobilière : ce n'est PAS hors sujet, poursuis-la vers le résultat (visite, appel, estimation).
 Juge le DERNIER message : s'il se rattache à l'échange immobilier de l'historique (visite, disponibilité, prix, « oui »), réponds, même si
@@ -694,6 +713,13 @@ function estCloture(t) {
   for (const f of FORMULES_CLOTURE) x = x.replace(new RegExp('\\b' + f + '\\b', 'g'), ' ');
   return !x.replace(/\s+/g, '');
 }
+// « Une fois que j'ai écrit, plus jamais de message automatique » (Shawez, 02/12/2026), « jamais quand je suis déjà en conversation » (18/12/2026).
+// ManyChat ne dit pas qui a ouvert la conversation, mais il ignore encore le pseudo de quelqu'un à qui Shawez a écrit le premier : du 20/10 au
+// 24/12/2026, 24 des 25 personnes arrivées sans pseudo en privé lui répondaient, et la 25e envoyait des cœurs. Le pseudo arrive ensuite,
+// alors le journal garde la trace. Un pseudo connu ne prouve rien : là, ce sont les mots qui décident (estUneReponse).
+const REPOND_A_SHAWEZ = 'muet_reponse';
+const ouverteParShawez = async (base, contact) => !!await etatDm('lecture_conversation', () =>
+  base.prepare("SELECT 1 AS oui FROM dm_instagram WHERE contact = ?1 AND post = 'dm' AND (compte = '' OR origine = ?2) LIMIT 1").bind(contact, REPOND_A_SHAWEZ).first());
 const MAX_AUTO = 2;
 const RELAIS_IG = 'Je regarde ça et je te réponds moi-même très vite 🙏';
 const RELAIS_WA = 'Je regarde ça et je vous réponds moi-même très vite 🙏';
@@ -1012,6 +1038,13 @@ export async function onRequest({ request, env }) {
     // Message écrit par la personne : ce qu'elle dit décide du bien. Sous une vidéo, c'est la vidéo ou son mot-clé.
     const ecrit = prive || source === 'whatsapp';
     if (ecrit) garderTrace = () => noter('in', commentaire, '');
+    // Shawez a écrit le premier : rien ne part à sa place. Le message reste dans le fil, où la veille le lit, et ManyChat étiquette « À reprendre ».
+    if (base && !test && source === 'dm' && (!compte || (!dejaEcrit && estUneReponse(commentaire)) || await ouverteParShawez(base, contact))) {
+      await noter('in', commentaire || '[message sans texte]', '');
+      await ecritureDm('ecriture_journal', () => base.prepare('INSERT OR IGNORE INTO dm_instagram VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)')
+        .bind(evenement, contact, compte, 'dm', '', jour, REPOND_A_SHAWEZ, 0, 0, 0, new Date().toISOString()).run());
+      return sansMessage('shawez_a_ecrit', { a_reprendre: true });
+    }
     // Décision de Shawez du 02/12/2026 : « maximum 2 messages au début, et après il faut dire que Shawez va recontacter.
     // Une fois que j'ai écrit, plus jamais de message automatique. » Après 2 réponses automatiques en 30 jours, la 3e est un
     // relais court (une seule fois), puis le contact passe en « stop » : plus rien ne part automatiquement, Shawez garde la main.
@@ -1046,6 +1079,21 @@ export async function onRequest({ request, env }) {
       const t = CLOTURES[(fil.length + (commentaire || '').length) % CLOTURES.length];
       await noter('out', t, '');
       return json(200, { ...blocManyChat(t, null, false), envoyer: 'oui', origine: 'cloture', cout: 0 });
+    }
+    // « RÉSERVER », « c'est combien la nuit ? », « la maison en pierre » : une seule maison des vidéos se loue, les autres sont à vendre.
+    const sejour = prive && !intention ? await lireSejour(env, request, commentaire) : null;
+    if (sejour) {
+      const dejaDit = fil.some(m => m.sens === 'out' && m.cle === 'sejour');
+      if (!dejaDit && !await reserverSortie()) return sansMessage('doublon');
+      await noter('in', commentaire, 'sejour');
+      if (dejaDit) return sansMessage('sejour_deja_dit', { a_reprendre: true });
+      const t = dejaEcrit ? sansSalut(messageSejour(prenom, sejour)) : messageSejour(prenom, sejour);
+      if (base && !test) {
+        await ecritureDm('ecriture_journal', () => base.prepare('INSERT OR IGNORE INTO dm_instagram VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)')
+          .bind(evenement, contact, compte, source === 'dm' ? 'dm' : idReel(post), '', jour, 'sejour', 0, 0, 0, new Date().toISOString()).run());
+      }
+      await noter('out', t, 'sejour');
+      return json(200, { ...blocManyChat(t, { lien: sejour.lien }, true), envoyer: 'oui', origine: 'sejour', cout: 0 });
     }
     // VISITE avant le raccourci par media_id, la mémoire du fil et tout appel au modèle.
     // Les exclusions, le STOP, la limite de messages et les contrôles D1 précèdent ce point.

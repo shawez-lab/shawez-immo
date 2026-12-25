@@ -1,5 +1,5 @@
 {
-  "_lisezmoi": "Registre vidéo → bien pour /api/manychat-dm. Clé = identifiant du Reel Instagram (instagram.com/reel/<id>). « ref » = référence dans annonces.json ; « manuel » = bien sans annonce publique (jamais d'adresse exacte ni de nom de vendeur ici, ce fichier est public). Clé « story-… » : réponses aux stories (le flux ManyChat envoie post=story-<sujet>). « motscles » : mot-clé des vidéos (« Commente CHÂTEAU ») → bien, sans accents et en minuscules ; sert quand le Reel n'est pas dans « videos » (Trial Reels, nouvelles versions) et pour WhatsApp. Chaque bien filmé doit y avoir son mot, fonds de commerce compris : ils ne sont pas dans annonces.json, donc leur bloc « manuel » porte le lien de l'annonce de l'agence et son prix, à tenir à jour. Le même registre sert à reconnaître un bien dans une phrase (functions/_lib/bien-cite.js), avec ces réglages : « usage » : « seul » = compte seulement écrit seul, « courant » = compte aussi dans une phrase, en dernier recours, et la réponse demande confirmation, sans réglage = compte partout ; « meme » = autre façon d'écrire un mot déjà déclaré ; « choix » = plusieurs biens possibles, cités avec leur prix du jour ; « annonce » = référence dont une présentation à part suit le statut et le prix ; « type » = nom du bien quand celui du catalogue est trop vague ; « quartier » = le mot est un quartier de Dijon ; un « + » dans le mot = tous ses mots, dans n'importe quel ordre. Un bien retiré ou vendu : la réponse le dit en privé et à qui commente son mot-clé, un Reel sans mot-clé reste muet. « en_essai » : biens des Trial Reels en cours (jusqu_au inclus). « commentaires_manychat » : mots-clés qui ont leur automatisation ManyChat « Mot-clé MOT — tous les Reels » (dm_post = mot:<mot>) ; ManyChat ne transmet ni le texte d'un commentaire ni la vidéo, donc une vidéo ne peut dire « Commente MOT » que si MOT est dans cette liste, sinon elle dit « Écris-moi MOT en privé » (fabriquer.py, \"appel\": \"prive\"). Un commentaire sans mot-clé ne reçoit aucun message (décision de Shawez du 29/10/2026). « dossier_du_moment » : repère de campagne uniquement. « dossiers_visite » : PDF public vérifié de chaque bien, son lien vidéo, mot précis, alias, Reels et période de validité. Retirer la campagne dès la vente ou le retrait. En cas de doute, demander quelle vidéo sans fournir de lien.",
+  "_lisezmoi": "Registre vidéo → bien pour /api/manychat-dm. Clé = identifiant du Reel Instagram (instagram.com/reel/<id>). « ref » = référence dans annonces.json ; « manuel » = bien sans annonce publique (jamais d'adresse exacte ni de nom de vendeur ici, ce fichier est public). Clé « story-… » : réponses aux stories (le flux ManyChat envoie post=story-<sujet>). « motscles » : mot-clé des vidéos (« Commente CHÂTEAU ») → bien, sans accents et en minuscules ; sert quand le Reel n'est pas dans « videos » (Trial Reels, nouvelles versions) et pour WhatsApp. Chaque bien filmé doit y avoir son mot, fonds de commerce compris : ils ne sont pas dans annonces.json, donc leur bloc « manuel » porte le lien de l'annonce de l'agence et son prix, à tenir à jour. Le même registre sert à reconnaître un bien dans une phrase (functions/_lib/bien-cite.js), avec ces réglages : « usage » : « seul » = compte seulement écrit seul, « courant » = compte aussi dans une phrase, en dernier recours, et la réponse demande confirmation, sans réglage = compte partout ; « meme » = autre façon d'écrire un mot déjà déclaré ; « choix » = plusieurs biens possibles, cités avec leur prix du jour ; « annonce » = référence dont une présentation à part suit le statut et le prix ; « type » = nom du bien quand celui du catalogue est trop vague ; « quartier » = le mot est un quartier de Dijon ; un « + » dans le mot = tous ses mots, dans n'importe quel ordre. Un bien retiré ou vendu : la réponse le dit en privé et à qui commente son mot-clé, un Reel sans mot-clé reste muet. « sejour » : la seule maison des vidéos qui se loue pour un séjour, avec un partenaire. Qui écrit RÉSERVER, demande le prix d'une nuit ou parle de « la maison en pierre » reçoit son lien, jamais le nom du village dans le texte ; « autre » = la maison qui lui ressemble mais qui est à vendre, citée à côté si la personne n'est pas claire. « en_essai » : biens des Trial Reels en cours (jusqu_au inclus). « commentaires_manychat » : mots-clés qui ont leur automatisation ManyChat « Mot-clé MOT — tous les Reels » (dm_post = mot:<mot>) ; ManyChat ne transmet ni le texte d'un commentaire ni la vidéo, donc une vidéo ne peut dire « Commente MOT » que si MOT est dans cette liste, sinon elle dit « Écris-moi MOT en privé » (fabriquer.py, \"appel\": \"prive\"). Un commentaire sans mot-clé ne reçoit aucun message (décision de Shawez du 29/10/2026). « dossier_du_moment » : repère de campagne uniquement. « dossiers_visite » : PDF public vérifié de chaque bien, son lien vidéo, mot précis, alias, Reels et période de validité. Retirer la campagne dès la vente ou le retrait. En cas de doute, demander quelle vidéo sans fournir de lien.",
   "videos": {
     "test-chevigny": {
       "ref": "520"
@@ -110,6 +110,123 @@
     },
     "DgsgCrMqml6": {
       "meme": "restaurant"
+    },
+    "DhLUpgMtiTB": {
+      "meme": "tabac"
+    },
+    "DhLUXu2tupA": {
+      "meme": "tabac"
+    },
+    "DhLNvReNB0x": {
+      "meme": "tabac"
+    },
+    "DhI7B84tQku": {
+      "meme": "notredame"
+    },
+    "DhLvUq7tuX4": {
+      "meme": "notredame"
+    },
+    "DhLw66HttTY": {
+      "meme": "notredame"
+    },
+    "DhLxDBCtzyJ": {
+      "meme": "notredame"
+    },
+    "DhLsteutXWp": {
+      "ref": "544"
+    },
+    "DhOjL4AtUgQ": {
+      "ref": "544"
+    },
+    "DhOxjFDtYut": {
+      "ref": "544"
+    },
+    "DhOv9f0tYDt": {
+      "ref": "544"
+    },
+    "DhOuEPYNm0h": {
+      "ref": "544"
+    },
+    "DhOsurwtFEZ": {
+      "ref": "544"
+    },
+    "DhOrZnzNQN0": {
+      "ref": "544"
+    },
+    "DhLr43nN8hP": {
+      "ref": "545"
+    },
+    "DhOh3avNl0Z": {
+      "ref": "545"
+    },
+    "DhOxFUMtTwz": {
+      "ref": "545"
+    },
+    "DhOvfW6tnw-": {
+      "ref": "545"
+    },
+    "DhOtpBJNH2_": {
+      "ref": "545"
+    },
+    "DhOsUHhNYPt": {
+      "ref": "545"
+    },
+    "DhOq589NRyn": {
+      "ref": "545"
+    },
+    "DhLrM8yNVGm": {
+      "meme": "moulins"
+    },
+    "DhLqvYlN4DI": {
+      "meme": "moulins"
+    },
+    "DhLqSuKNl4V": {
+      "meme": "moulins"
+    },
+    "DhOhV_Wt-ec": {
+      "meme": "moulins"
+    },
+    "DhOwmcut7co": {
+      "meme": "moulins"
+    },
+    "DhOuoysNX4e": {
+      "meme": "moulins"
+    },
+    "DhOtNMXt_Pg": {
+      "meme": "moulins"
+    },
+    "DhOr3xQNjNw": {
+      "meme": "moulins"
+    },
+    "DhOqUAWNv-c": {
+      "meme": "moulins"
+    },
+    "DhOKxsNtA0I": {
+      "ref": "535"
+    },
+    "DhOBekBtPKh": {
+      "meme": "corcelles"
+    },
+    "DhV0lSwN_9u": {
+      "meme": "corcelles"
+    },
+    "DhTUO5PtPEf": {
+      "ref": "438"
+    },
+    "DhTXzdPN1MG": {
+      "ref": "438"
+    },
+    "DhTXbCKtKjQ": {
+      "ref": "438"
+    },
+    "DhTXCzytPro": {
+      "ref": "438"
+    },
+    "DhTWbRLtrMh": {
+      "ref": "438"
+    },
+    "DhTV_-5tiw_": {
+      "ref": "438"
     }
   },
   "motscles": {
@@ -384,6 +501,14 @@
         "details": "8 chambres, près de 30 couchages, une piscine invisible depuis la rue, 3 studios avec chacun sa cuisine et sa salle de bains, pierre, poutres, cheminée et une pièce voûtée aménagée en salon"
       }
     },
+    "gite": {
+      "meme": "corcelles",
+      "usage": "courant"
+    },
+    "gites": {
+      "meme": "corcelles",
+      "usage": "courant"
+    },
     "piscine": {
       "usage": "courant",
       "choix": [
@@ -430,6 +555,17 @@
     "2 studios": {
       "meme": "moulins"
     }
+  },
+  "sejour": {
+    "lien": "https://www.les-suites-indivio.com/presbytere-de-culetre",
+    "avec": "Les Suites Indivio",
+    "ou": "entre Arnay et Beaune",
+    "autre": "corcelles",
+    "mots": [
+      "presbytere",
+      "indivio",
+      "arnay"
+    ]
   },
   "dossiers_visite": {
     "notre-dame": {
