@@ -27,6 +27,8 @@ def relire(ref, cases):
     """Remplace une case fausse par la valeur lue sur les documents du bien (cases-relues.json).
 
     La correction ne vaut que pour la valeur fausse notée : dès que l'agence change sa case, c'est la sienne qui passe.
+    « compo » est la ligne « 4 pièces - 125 m² » de sa liste, d'où viennent les pièces et la surface. Une valeur juste
+    vide retire la case.
     """
     with open(CASES_RELUES, encoding='utf-8') as f:
         relues = json.load(f).get(str(ref), {})

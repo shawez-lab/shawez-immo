@@ -105,6 +105,12 @@ def terrain_beze(a):
     return jardin + ' et parking privé en face de la maison'
 
 
+def combles_a_amenager(a):
+    """Les m² de combles à aménager que l'annonce donne : ils se vendent avec la maison, sans compter dans sa surface."""
+    m = re.search(r'\bcombles\s+à\s+aménager\s+de\s+(\d+)\s*m[2²]', a.get('description_expurgee') or '', re.I)
+    return int(m[1]) if m else None
+
+
 def titre(a):
     if a.get('titre_commercial'):
         return a['titre_commercial']
@@ -145,6 +151,8 @@ def atouts(a):
         out.append(jardin)
     elif parc and not terrain and parc > 10:
         out.append('Terrain de %s%s' % (terrains.en_clair(parc, fr), ', arboré' if oui(t, 'terrain_arbore') else ''))
+    if combles_a_amenager(a):
+        out.append('%s m² de combles à aménager' % fr(combles_a_amenager(a)))
     if terrain:
         if oui(t, 'terrain_viabilise'): out.append('Terrain viabilisé')
         if oui(t, 'terrain_constructible'): out.append('Constructible')
@@ -1181,6 +1189,8 @@ def fiche(a, ph, medias, base, voisins, taux, partages=()):
         tags += '<span class="bi-st off">Fonds de commerce</span>'
     keys = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (E(k), E(v)) for k, v in chiffres(a))
     au_m2 = (' · soit %s €/m²' % fr(prix / a['surface'])) if prix and a.get('surface') and not fonds and a['type'] not in TERRAINS else ''
+    if au_m2 and combles_a_amenager(a):
+        au_m2 += ' habitable, combles non comptés'
     prix_html = ('<p class="bf-price">%s €<small>%s%s</small></p>' % (fr(prix), 'Prix du fonds de commerce' if fonds else 'Honoraires inclus' if 'prix_honoraires_inclus' in (a.get('caracteristiques') or {}) else 'Prix de vente', au_m2)
                  if prix else '<p class="bf-price">Prix sur demande</p>')
     ancien = ('<p class="bf-old">%s €</p>' % fr(a['prix_precedent'])) if a.get('prix_precedent') and prix and a['prix_precedent'] > prix else ''

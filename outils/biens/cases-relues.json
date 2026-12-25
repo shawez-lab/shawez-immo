@@ -5,5 +5,17 @@
    "juste": "15,88 ha",
    "relu_le": "2026-12-25"
   }
+ },
+ "530": {
+  "compo": {
+   "affiche": "4 pièces - 125 m²",
+   "juste": "4 pièces - 74,18 m²",
+   "relu_le": "2026-12-25"
+  },
+  "surf_carrez": {
+   "affiche": "125 m²",
+   "juste": "",
+   "relu_le": "2026-12-25"
+  }
  }
 }

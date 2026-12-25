@@ -6,7 +6,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'biens'))
 import terrains
-from build_biens import atouts, carac, chiffres, description, dimensions_logement, fr, terrain_beze
+from build_biens import atouts, carac, chiffres, combles_a_amenager, description, dimensions_logement, fr, terrain_beze
 
 
 class CaracteristiquesTests(unittest.TestCase):
@@ -111,6 +111,20 @@ class TerrainEnHectaresTests(unittest.TestCase):
                 self.assertEqual(terrains.relire('438', source), {'surfterrn': attendu, 'nbchambres': '7'})
                 self.assertEqual(source['surfterrn'], case)
         self.assertEqual(terrains.relire('469', {'surfterrn': '1,59 ha'}), {'surfterrn': '1,59 ha'})
+
+
+class ComblesTests(unittest.TestCase):
+    def test_les_combles_se_montrent_sans_entrer_dans_la_surface(self):
+        a = {'ref': '900', 'type': 'Maison', 'surface': 74.18, 'caracteristiques': {'surfterrn': '510 m²', 'nb_garage': '1'},
+             'description_expurgee': "A l'étage, des combles à aménager de 50m2. Garage attenant de 23m2."}
+        self.assertEqual(atouts(a), ['Terrain de 510 m²', '50 m² de combles à aménager', 'Garage'])
+        self.assertEqual(dict(chiffres(a))['Surface'], '74,18 m²')
+
+    def test_seuls_les_combles_chiffres_sont_comptes(self):
+        for texte, attendu in (('des combles à aménager de 50 m²', 50), ('elle dispose de combles aménageables', None),
+                               ('un plateau à aménager de 26,5m²', None), ('', None), (None, None)):
+            with self.subTest(texte=texte):
+                self.assertEqual(combles_a_amenager({'description_expurgee': texte}), attendu)
 
 
 if __name__ == '__main__':

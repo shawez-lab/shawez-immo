@@ -478,10 +478,11 @@ def synchronise(etat):
                 a['last_seen'] = now
             continue
         tab = _terrains().relire(ref, {k: v for k, (_, v) in f['tableau'].items()})
+        compo = _terrains().relire(ref, {'compo': c['compo']})['compo']
         seg = c['chemin'].strip('/').split('/')
         typ = TYPES.get(seg[2], seg[2].replace('-', ' ').capitalize())
         # pièces et surface : d'abord ce que l'agence affiche sur sa carte, puis son tableau de caractéristiques
-        m_p = re.search(r'(\d+)\s*pièce', c['compo']); m_s = re.search(r'([\d\s,]+)\s*m²', c['compo'])
+        m_p = re.search(r'(\d+)\s*pièce', compo); m_s = re.search(r'([\d\s,]+)\s*m²', compo)
         pieces = nombre(m_p.group(1)) if m_p else nombre(tab.get('nbpiecees') or tab.get('nbpieces'))
         surf = nombre(m_s.group(1)) if m_s else nombre(tab.get('surf_hab') or tab.get('surfhab') or tab.get('surf_carrez')) or (
             _terrains().en_m2(tab.get('surfterrn')) if seg[2].startswith('terrain') else None)
@@ -490,14 +491,14 @@ def synchronise(etat):
         statut = 'vendu' if 'vendu' in vus_st else 'sous compromis' if 'sous compromis' in vus_st else 'sous offre' if 'sous offre' in vus_st else 'en vente'
         # « chemin » est remplacé par sa forme neutre avant l'écriture
         nouveau = {'ref': ref, 'id': c['id'], 'chemin': c['chemin'], 'type': typ, 'commune': c['commune'], 'cp': c['cp'],
-                   'prix': c['prix'], 'surface': surf, 'compo_agence': c['compo'], 'pieces': int(pieces) if pieces else None,
+                   'prix': c['prix'], 'surface': surf, 'compo_agence': compo, 'pieces': int(pieces) if pieces else None,
                    'caracteristiques': tab, 'energie': f['energie'], 'dpe': f.get('dpe'), 'ges': f.get('ges'),
                    'dpe_kwh_m2_an': f.get('dpe_kwh_m2_an'), 'ges_kg_co2_m2_an': f.get('ges_kg_co2_m2_an'),
                    'honoraires_texte': f.get('honoraires_texte'), 'visite_virtuelle': f.get('visite_virtuelle'),
                    'description_expurgee': expurge(f['description']), 'mentions_agence': mentions}
         # Une panne de lecture, un OCR absent ou un diagnostic vide ne retire pas
         # une information déjà vérifiée pour cette référence. DPE et GES restent indépendants.
-        for cle in ('dpe', 'ges', 'dpe_kwh_m2_an', 'ges_kg_co2_m2_an'):
+        for cle in ('dpe', 'ges', 'dpe_kwh_m2_an', 'ges_kg_co2_m2_an', 'energie'):
             if nouveau.get(cle) is None or (isinstance(nouveau.get(cle), str) and not nouveau[cle].strip()):
                 nouveau[cle] = (a or {}).get(cle)
         nouveau['photos'] = photos(ref, f['photos'], (a or {}).get('photos', {}))
