@@ -181,7 +181,9 @@ def _refaire(racine, page, repere, contenu, style=''):
         raise ValueError('Repère « %s » absent ou en double dans %s' % (repere, page))
     apres = avant[:avant.index(debut) + len(debut)] + contenu + avant[avant.index(fin):]
     if style:
-        apres = _STYLE.sub('', apres).replace('</head>', '<style id="commerces-css">%s</style>\n</head>' % style, 1)
+        # La couche de marque reste la dernière du <head> (outils/marque.py) : ce style se pose juste avant elle.
+        suite = '<!-- maison-bourgogne -->' if '<!-- maison-bourgogne -->' in apres else '</head>'
+        apres = _STYLE.sub('', apres).replace(suite, '<style id="commerces-css">%s</style>\n%s' % (style, suite), 1)
     if apres != avant:
         with open(chemin, 'w', encoding='utf-8') as f:
             f.write(apres)

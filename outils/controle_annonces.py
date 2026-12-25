@@ -6,6 +6,9 @@
 Pourquoi : la copie automatique s'est arrêtée le 17/12/2026 et personne ne l'a su avant le 24/12. Ce contrôle ne
 dépend pas de la copie : il lit les deux sites tels qu'un visiteur les voit et les compare. Lecture seule, aucun
 module à installer, aucun fichier du dépôt nécessaire (il peut tourner depuis n'importe quel dossier).
+
+Les fonds de commerce ne passent pas par la copie : leur prix est écrit à la main dans outils/biens/manuels.json et
+dans videos-biens.json (réponse Instagram). Ils sont comparés aux pages « vente-pro » de l'agence.
 """
 import datetime as dt, html, json, re, sys, time, urllib.error, urllib.request
 
@@ -42,20 +45,20 @@ def nombre(s):
     return int(m[0]) if m else None
 
 
-def agence():
-    """{ref: (prix, statut)}. L'ordre des pages change d'une lecture à l'autre : deux lectures, réunies."""
+def agence(rubrique='vente', cle=r'Ref\s*:\s*([A-Za-z0-9_-]+)'):
+    """{clé: (prix, statut)}. L'ordre des pages change d'une lecture à l'autre : deux lectures, réunies."""
     vus = {}
     for _ in range(2):
         for n in range(1, 9):
-            blocs = re.findall(r'<article class="property-listing-v3__item[ "].*?</article>', lire('%s/vente/%d' % (AGENCE, n)), re.S)
+            blocs = re.findall(r'<article class="property-listing-v3__item[ "].*?</article>', lire('%s/%s/%d' % (AGENCE, rubrique, n)), re.S)
             if not blocs:
                 break
             for b in blocs:
-                ref = re.search(r'Ref\s*:\s*([A-Za-z0-9_-]+)', b)
-                if ref:
+                trouve = re.search(cle, b)
+                if trouve:
                     prix = re.search(r'price-value">(.*?)</span>', b, re.S)
                     mentions = ' '.join(T(x) for x in re.findall(r'property-status__content">(.*?)</span>', b, re.S))
-                    vus.setdefault(ref[1].lower(), (nombre(T(prix[1])) if prix else None, statut(mentions)))
+                    vus.setdefault(trouve[1].lower(), (nombre(T(prix[1])) if prix else None, statut(mentions)))
             time.sleep(1)
     return vus
 
@@ -72,10 +75,39 @@ def site(refs):
     return vus
 
 
+def commerces(registre, manuels):
+    """{référence: (numéro de l'annonce de l'agence, [(où, prix écrit)])} : les fonds que le site propose encore.
+    Le numéro vient du lien : à l'agence, un fonds de commerce ne porte pas toujours son numéro de mandat."""
+    vus = {}
+    for e in [*registre.get('motscles', {}).values(), *registre.get('videos', {}).values()]:
+        m = e.get('manuel') or {}
+        numero = re.search(r'/vente-pro/.*/(\d+)-[^/]*$', m.get('lien') or '')
+        if numero:
+            ref = m['ref'].split('-')[-1]
+            fiche = manuels.get(ref) or {}
+            vus[ref] = numero[1], [('la réponse Instagram', nombre(m.get('prix')))] + (
+                [('shawez-immo.com', fiche.get('prix'))] if fiche.get('status') == 'en vente' else [])
+    return vus
+
+
+def ecarts_commerces(proposes, la):
+    """Ce que le site dit encore d'un fonds de commerce, alors que l'annonce de l'agence a changé."""
+    ecarts = []
+    for ref, (numero, endroits) in proposes.items():
+        prix, etat = la.get(numero, (None, 'plus d\'annonce'))
+        if etat != 'en vente':
+            ecarts.append('%s (commerce) : %s à l\'agence, encore proposé par %s' % (ref, etat, ' et '.join(ou for ou, _ in endroits)))
+        else:
+            faux = [(ou, p) for ou, p in endroits if p and prix and p != prix]
+            if faux:
+                ecarts.append('%s (commerce) : %s € à l\'agence, %s' % (ref, prix, ' et '.join('%s € pour %s' % (p, ou) for ou, p in faux)))
+    return ecarts
+
+
 def main():
     depot = {n: json.loads(lire(DEPOT + f) or '{}') for n, f in
              (('annonces', 'annonces.json'), ('pauses', 'outils/annonces-en-pause.json'),
-              ('manuels', 'outils/biens/manuels.json'), ('masques', 'outils/biens/masques.json'))}
+              ('manuels', 'outils/biens/manuels.json'), ('masques', 'outils/biens/masques.json'), ('registre', 'videos-biens.json'))}
     jour = dt.datetime.now(dt.timezone(dt.timedelta(hours=1))).date()
     pauses = {r.lower() for r, p in depot['pauses'].items() if dt.date.fromisoformat(p['jusqu_au']) >= jour}
     manuels = {r.lower() for r in depot['manuels'].get('annonces', {})}
@@ -83,8 +115,10 @@ def main():
     connus = {r.lower() for r in depot['annonces'].get('annonces', {})}
     la = agence()
     ici = site(set(la) | connus | manuels)
-    if len(la) < 10 or len(ici) < 10:
-        print('LECTURE DOUTEUSE : %d biens à l\'agence, %d sur le site. Une page a peut-être changé de forme.' % (len(la), len(ici)))
+    proposes = commerces(depot['registre'], depot['manuels'].get('annonces', {}))
+    pro = agence('vente-pro', r'href="/vente-pro/[^"]*/(\d+)-') if proposes else {}
+    if len(la) < 10 or len(ici) < 10 or (proposes and not pro):
+        print('LECTURE DOUTEUSE : %d biens et %d commerces à l\'agence, %d biens sur le site. Une page a peut-être changé de forme.' % (len(la), len(pro), len(ici)))
         return 2
     ecarts = []
     for r in sorted(set(la) - set(ici) - masques):
@@ -102,11 +136,16 @@ def main():
     age = (jour - dt.date.fromisoformat(maj[:10])).days
     if age > RETARD_MAX:
         ecarts.append('dernière copie des annonces il y a %d jours (%s)' % (age, maj[:10]))
-    if ecarts:
-        print('ALARME ANNONCES : %d écart(s)' % len(ecarts))
-        print('\n'.join('- ' + e for e in ecarts))
+    fonds = ecarts_commerces(proposes, pro)
+    if ecarts or fonds:
+        print('ALARME ANNONCES : %d écart(s)' % len(ecarts + fonds))
+        print('\n'.join('- ' + e for e in ecarts + fonds))
+        if fonds:
+            print('Commerces : la copie du jour ne les touche pas. Corriger outils/biens/manuels.json et videos-biens.json, '
+                  'puis python3 -B outils/biens/build_biens.py.')
         return 10
-    print('ANNONCES OK : %d biens à l\'agence, %d sur shawez-immo.com, dernière copie le %s' % (len(la), len(ici), maj[:10]))
+    print('ANNONCES OK : %d biens à l\'agence, %d sur shawez-immo.com, %d commerces suivis, dernière copie le %s'
+          % (len(la), len(ici), len(proposes), maj[:10]))
     return 0
 
 

@@ -29,7 +29,7 @@ from commerces import est_fonds
 from paragraphes import aerer
 
 sys.path.insert(0, P('outils', 'seo'))
-from medias_site import NOMS, urls as urls_medias
+from medias_site import NOMS, appliquer as finir_medias, urls as urls_medias
 
 # Les originaux numérotés restent dans annonces/. Une photo peut être servie
 # en plusieurs tailles. Retrouver les dérivés renommés sans les recompresser.
@@ -1642,7 +1642,7 @@ def construire(etat=None):
     ecrire(P('biens-a-vendre', 'index.html'), REDIR % json.dumps(dict(_IDS)))
     sitemap(plan)
     fonds = [a for a in annonces if est_fonds(a) and a['status'] in ACTIFS]
-    commerces.remplir_pages(P(), fonds, lambda a: vue_fonds(a, ph.get(a['ref'])), urls_medias)
+    commerces.remplir_pages(P(), fonds, lambda a: vue_fonds(a, ph.get(a['ref'])), lambda s: finir_medias(s, commerces.PAGE.strip('/') + '/index.html'))
     from prestige import construire as lier_prestige
     lier_prestige(P(), biens_seuls=True)
     from films import construire as lier_visites
