@@ -13,6 +13,8 @@ Sources : annonces.json (les annonces), outils/biens/medias.json (photos HD du D
 - sitemap.xml : une ligne par fiche en ligne.
 Il remplace aussi, dans les pages du site, les liens vers le catalogue de l'agence par les pages internes.
 
+Un fonds de commerce a sa propre fiche (commerces.py), et la liste de /fonds-de-commerce-a-vendre-dijon/ est refaite ici.
+
 Règles (textes publics) : jamais d'adresse ni de nom ; aucun chiffre qui ne vienne de l'annonce ; si une donnée manque
 (DPE, GES, montant des honoraires…), la fiche le dit au lieu d'inventer.
 """
@@ -21,6 +23,8 @@ import datetime as dt, glob, html, json, os, re, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from commun import P, SITE, ACTIFS, slug, chemin_fiche, charge_annonces, charge_manuels, charge_medias, enregistre_tailles
 from confidentialite import assainir_annonce
+import commerces, en_vente_commune
+from commerces import est_fonds
 
 from paragraphes import aerer
 
@@ -158,6 +162,8 @@ def atouts(a):
 
 def chiffres(a):
     """Les chiffres clés affichés en tête de fiche (tous tirés de l'annonce)."""
+    if est_fonds(a):
+        return commerces.chiffres(a)
     t, out = carac(a), []
     val = lambda k: nombre(t.get(k, ''))
     if a.get('surface'):
@@ -1143,6 +1149,7 @@ def fiche(a, ph, medias, base, voisins, taux, partages=()):
         print("Descriptif à relire avant validation éditoriale", ref)
     desc_paras = ecriture['complements'] if ecriture else description(a)
     at = atouts(a)
+    fonds = est_fonds(a)
 
     # --- scène : vidéo + photos
     nb = len(ph)
@@ -1169,14 +1176,18 @@ def fiche(a, ph, medias, base, voisins, taux, partages=()):
     for mtn in a.get('mentions_agence') or []:
         if mtn in ('Exclusivité', 'Coup de coeur', 'Prix en baisse', 'Nouveauté') and a['status'] == 'en vente':
             tags += '<span class="bi-st off">%s</span>' % E(mtn.replace('Coup de coeur', 'Coup de cœur'))
+    if fonds:
+        tags += '<span class="bi-st off">Fonds de commerce</span>'
     keys = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (E(k), E(v)) for k, v in chiffres(a))
-    au_m2 = (' · soit %s €/m²' % fr(prix / a['surface'])) if prix and a.get('surface') and a['type'] not in TERRAINS else ''
-    prix_html = ('<p class="bf-price">%s €<small>%s%s</small></p>' % (fr(prix), 'Honoraires inclus' if 'prix_honoraires_inclus' in (a.get('caracteristiques') or {}) else 'Prix de vente', au_m2)
+    au_m2 = (' · soit %s €/m²' % fr(prix / a['surface'])) if prix and a.get('surface') and not fonds and a['type'] not in TERRAINS else ''
+    prix_html = ('<p class="bf-price">%s €<small>%s%s</small></p>' % (fr(prix), 'Prix du fonds de commerce' if fonds else 'Honoraires inclus' if 'prix_honoraires_inclus' in (a.get('caracteristiques') or {}) else 'Prix de vente', au_m2)
                  if prix else '<p class="bf-price">Prix sur demande</p>')
     ancien = ('<p class="bf-old">%s €</p>' % fr(a['prix_precedent'])) if a.get('prix_precedent') and prix and a['prix_precedent'] > prix else ''
     wa_txt = 'Bonjour Shawez, je suis intéressé(e) par le bien réf. %s (%s) : %s' % (ref, t, url)
-    wa = 'https://wa.me/%s?text=%s' % (WA, urllib.parse.quote(wa_txt))
     cta = 'Visiter ce bien' if actif else 'Être recontacté'
+    if fonds and actif:
+        wa_txt, cta = commerces.message(a, t, url), commerces.bouton(a)
+    wa = 'https://wa.me/%s?text=%s' % (WA, urllib.parse.quote(wa_txt))
     card = ('<aside class="bf-card %s" aria-label="Prix et contact">%s%s<p class="bf-note" style="margin:0">%s</p>'
             '<a class="btn btn-primary btn-lg" href="#visite">%s</a>'
             '<div class="mini"><a class="btn" href="%s" target="_blank" rel="noopener" aria-label="Écrire à Shawez sur WhatsApp">%s<span>WhatsApp</span></a>'
@@ -1185,8 +1196,9 @@ def fiche(a, ph, medias, base, voisins, taux, partages=()):
             '<p class="bf-share-ok" aria-live="polite"></p>'
             '<p class="bf-ref">Référence %s · mandat de l\'agence GRAVELIN IMMO</p>'
             '<div class="bf-agent"><img src="/assets/biens/shawez-ali-96.webp" alt="" width="48" height="48" loading="lazy" decoding="async">'
-            '<span><b>Shawez Ali</b>, agent immobilier<br>Je vous fais visiter, du lundi au samedi.</span></div></aside>'
-            % ('{cls}', prix_html, ancien, E(hon), cta, wa, ICO['wa'], TEL, TEL_AFF, ICO['tel'], ICO['share'], E(ref)))
+            '<span><b>Shawez Ali</b>, agent immobilier<br>%s</span></div></aside>'
+            % ('{cls}', prix_html, ancien, E(hon), E(cta), wa, ICO['wa'], TEL, TEL_AFF, ICO['tel'], ICO['share'], E(ref),
+               'Je vous envoie le dossier, puis on fixe la visite.' if fonds else 'Je vous fais visiter, du lundi au samedi.'))
 
     # Les deux studios de même surface sont distingués par les mots de l'annonce.
     nom_fiche = t
@@ -1226,8 +1238,8 @@ def fiche(a, ph, medias, base, voisins, taux, partages=()):
     if lecture:
         secs.append(lecture)
     if desc_paras or at:
-        secs.append('<section class="bf-sec" aria-labelledby="h-bien"><h2 id="h-bien">Le bien</h2>%s%s</section>'
-                    % (('<ul class="bf-atouts">%s</ul>' % ''.join('<li>%s</li>' % E(x) for x in at)) if at else '',
+        secs.append('<section class="bf-sec" aria-labelledby="h-bien"><h2 id="h-bien">%s</h2>%s%s</section>'
+                    % ('Le commerce' if fonds else 'Le bien', ('<ul class="bf-atouts">%s</ul>' % ''.join('<li>%s</li>' % E(x) for x in at)) if at else '',
                        ''.join('<p>%s</p>' % E(p) for p in desc_paras)))
     dts = details(a)
     cp = copro(a)
@@ -1238,8 +1250,10 @@ def fiche(a, ph, medias, base, voisins, taux, partages=()):
     if tour:
         secs.append('<section class="bf-sec" aria-labelledby="h-vv"><h2 id="h-vv">Visite virtuelle</h2><div class="bf-tour">'
                     '<iframe src="%s" title="Visite virtuelle du bien" loading="lazy" allow="fullscreen; xr-spatial-tracking" allowfullscreen></iframe></div></section>' % E(tour))
-    # énergie
-    if a['type'] not in TERRAINS:
+    # énergie (un fonds de commerce montre son bail à la place)
+    if fonds:
+        secs.append(commerces.bail(a))
+    elif a['type'] not in TERRAINS:
         dpe_bloc = (('<h3>Classe énergie (DPE) : %s</h3>%s%s' % (lettre, echelle(lettre, DPE_COUL, 'Énergie'),
                      '<p class="bf-note" style="margin-top:8px">Classe indiquée dans la description de l\'annonce.</p>' if src_dpe == 'description' else ''))
                     if lettre else '<h3>Classe énergie (DPE)</h3><p class="nd">Classe non confirmée pour ce bien.</p>')
@@ -1261,16 +1275,18 @@ def fiche(a, ph, medias, base, voisins, taux, partages=()):
                     '<p class="bf-note">Les informations sur les risques auxquels ce bien est exposé sont disponibles sur le site Géorisques : '
                     '<a class="link" href="https://www.georisques.gouv.fr" target="_blank" rel="noopener">www.georisques.gouv.fr</a>.</p></section>'
                     % (dpe_bloc, ges_bloc, cout))
-    # prix et honoraires
-    secs.append('<section class="bf-sec" aria-labelledby="h-prix"><h2 id="h-prix">Prix et honoraires</h2><p>%s%s</p>'
-                '<p class="bf-note">Barème des honoraires de l\'agence GRAVELIN IMMO : <a class="link" href="/honoraires/">consulter le barème</a>. '
-                'Les honoraires ne sont dus qu\'en cas de vente.</p></section>'
-                % (('%s € · ' % fr(prix)) if prix else '', E(hon)))
-    # localisation
-    secs.append('<section class="bf-sec" aria-labelledby="h-loc"><h2 id="h-loc">Localisation</h2><p>%s. L\'adresse exacte est communiquée lors de la prise de rendez-vous, '
-                'pour respecter la tranquillité des occupants.</p></section>' % E(lieu(a)))
+    # prix et honoraires, puis localisation
+    if fonds:
+        secs += [commerces.frais(a, hon), commerces.localisation(a, lieu(a))]
+    else:
+        secs.append('<section class="bf-sec" aria-labelledby="h-prix"><h2 id="h-prix">Prix et honoraires</h2><p>%s%s</p>'
+                    '<p class="bf-note">Barème des honoraires de l\'agence GRAVELIN IMMO : <a class="link" href="/honoraires/">consulter le barème</a>. '
+                    'Les honoraires ne sont dus qu\'en cas de vente.</p></section>'
+                    % (('%s € · ' % fr(prix)) if prix else '', E(hon)))
+        secs.append('<section class="bf-sec" aria-labelledby="h-loc"><h2 id="h-loc">Localisation</h2><p>%s. L\'adresse exacte est communiquée lors de la prise de rendez-vous, '
+                    'pour respecter la tranquillité des occupants.</p></section>' % E(lieu(a)))
     # simulateur
-    if prix and actif and taux[0]:
+    if prix and actif and taux[0] and not fonds:
         secs.append('<section class="bf-sec" aria-labelledby="h-sim"><h2 id="h-sim">Financer ce bien</h2>'
                     '<form class="form bf-sim" id="bf-sim" data-taux=\'%s\' data-date="%s" onsubmit="return false" novalidate>'
                     '<div class="field"><label for="bs-prix">Prix du bien</label><input type="text" id="bs-prix" inputmode="numeric" value="%s"></div>'
@@ -1287,28 +1303,36 @@ def fiche(a, ph, medias, base, voisins, taux, partages=()):
     tete_vis = (('<section class="bf-sec" id="visite"><div data-rdv data-depuis="bien" data-bien="%s" data-bien-titre="%s"></div>'
                  '<details class="bf-ecrire"><summary>Plutôt une question ? Écrivez à Shawez</summary>' % (E(ref), E(t)))
                 if actif else '<section class="bf-sec" id="visite" aria-labelledby="h-vis"><h2 id="h-vis">%s</h2>' % 'Être recontacté')
+    fin_vis, envoi = '</details>' if actif else '', 'Envoyer mon message' if actif else 'Envoyer'
+    dispo, libelle, exemple = 'ex. samedi matin', 'Message (facultatif)', ''
+    if fonds and actif:
+        # un commerce se visite à l'heure choisie avec son vendeur : pas de créneau pris dans l'agenda du site
+        tete_vis, fin_vis, envoi = commerces.invitation(a), commerces.ailleurs(), 'Envoyer ma demande'
+        dispo, libelle, exemple = 'ex. mardi après 15 h', 'Votre projet (facultatif)', a['fonds'].get('projet') or ''
     secs.append(tete_vis +
                 '<form class="form bf-form" id="bf-form" novalidate data-ref="%s" data-titre="%s" data-type="%s" data-commune="%s" data-wa="%s">'
                 '<div class="row"><div class="field"><label for="fv-prenom">Prénom</label><input type="text" id="fv-prenom" name="prenom" autocomplete="given-name" required></div>'
                 '<div class="field"><label for="fv-nom">Nom</label><input type="text" id="fv-nom" name="nom" autocomplete="family-name" required></div></div>'
                 '<div class="row"><div class="field"><label for="fv-email">E-mail</label><input type="email" id="fv-email" name="email" autocomplete="email" required></div>'
                 '<div class="field"><label for="fv-tel">Téléphone (facultatif)</label><input type="tel" id="fv-tel" name="telephone" autocomplete="tel" inputmode="tel" aria-describedby="fv-tel-msg"><span class="msg" id="fv-tel-msg">Vérifiez votre numéro (9 à 15 chiffres, indicatif compris) ou laissez ce champ vide.</span></div></div>'
-                '<div class="field"><label for="fv-cr">Vos disponibilités</label><input type="text" id="fv-cr" name="creneau" maxlength="30" placeholder="ex. samedi matin"></div>'
-                '<div class="field"><label for="fv-msg">Message (facultatif)</label><textarea id="fv-msg" name="message" rows="3" maxlength="1500"></textarea></div>'
+                '<div class="field"><label for="fv-cr">Vos disponibilités</label><input type="text" id="fv-cr" name="creneau" maxlength="30" placeholder="%s"></div>'
+                '<div class="field"><label for="fv-msg">%s</label><textarea id="fv-msg" name="message" rows="3" maxlength="1500"%s></textarea></div>'
                 '<div class="hp" aria-hidden="true"><label for="fv-web">Ne pas remplir</label><input type="text" id="fv-web" name="website" tabindex="-1" autocomplete="off"></div>'
                 '<div class="field"><label class="chk"><input type="checkbox" name="consent" required> J\'accepte d\'être recontacté(e) par Shawez Ali au sujet de ce bien. '
                 'Mes données ne servent qu\'à cela (<a class="link" href="/politique-de-confidentialite/">confidentialité</a>).</label></div>'
                 '<button type="submit" class="btn btn-primary btn-lg">%s</button>'
                 '<div class="bf-msg" id="bf-fmsg" role="status" tabindex="-1" hidden></div></form>%s</section>'
-                % (E(ref), E(t), E(a['type']), E(a['commune']), WA,
-                   'Envoyer mon message' if actif else 'Envoyer', '</details>' if actif else ''))
+                % (E(ref), E(t), 'Local ou commerce' if fonds else E(a['type']), E(a['commune']), WA, dispo, libelle,
+                   ' placeholder="%s"' % E(exemple) if exemple else '', envoi, fin_vis))
     if voisins:
         secs.append('<section class="bf-sec" aria-labelledby="h-sim2"><h2 id="h-sim2">À voir aussi</h2><ul class="bf-sims bl-grid">%s</ul>'
                     '<p style="margin-top:24px"><a class="btn" href="/biens-a-vendre-dijon/">Tous les biens à vendre</a></p></section>'
                     % ''.join('<li class="bl-card">%s</li>' % carte(b, bp, medias) for b, bp in voisins))
 
-    crumbs = ('<ol class="bi-crumb bf-crumbs"><li><a href="/">Accueil</a></li><li><a href="/biens-a-vendre-dijon/">Biens à vendre</a></li><li aria-current="page">Réf. %s</li></ol>' % E(ref))
-    if a['commune'] == 'Dijon':
+    rayon, adresse_rayon = ('Fonds de commerce à vendre', commerces.PAGE) if fonds else ('Biens à vendre', '/biens-a-vendre-dijon/')
+    crumbs = ('<ol class="bi-crumb bf-crumbs"><li><a href="/">Accueil</a></li><li><a href="%s">%s</a></li><li aria-current="page">Réf. %s</li></ol>'
+              % (adresse_rayon, rayon, E(ref)))
+    if a['commune'] == 'Dijon' and not fonds:
         from pathlib import Path
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
         from seo.dijon_quartiers import lien_fiche
@@ -1339,7 +1363,7 @@ def fiche(a, ph, medias, base, voisins, taux, partages=()):
               'primaryImageOfPage': imgs[0] if imgs else None, 'mainEntity': {'@id': url + '#annonce'}},
              {'@type': 'BreadcrumbList', 'itemListElement': [
                  {'@type': 'ListItem', 'position': 1, 'name': 'Accueil', 'item': SITE + '/'},
-                 {'@type': 'ListItem', 'position': 2, 'name': 'Biens à vendre', 'item': SITE + '/biens-a-vendre-dijon/'},
+                 {'@type': 'ListItem', 'position': 2, 'name': rayon, 'item': SITE + adresse_rayon},
                  {'@type': 'ListItem', 'position': 3, 'name': 'Réf. %s' % ref, 'item': url}]}]
     if video:
         preload = '<link rel="preload" as="image" href="/assets/biens/%s/%s" fetchpriority="high">\n' % (urllib.parse.quote(vref), video['poster'])
@@ -1386,7 +1410,8 @@ def raccourcis(liste):
         return ''
     accord = {'Bureaux': 'Bureaux', 'Appartement': 'Appartements', 'Studio': 'Studios', 'Maison': 'Maisons', 'Duplex': 'Duplex',
               'Immeuble': 'Immeubles', 'Loft': 'Lofts', 'Propriete': 'Proprietes', 'Propriété': 'Propriétés',
-              'Château': 'Châteaux', 'Terrain': 'Terrains', 'Terrain à bâtir': 'Terrains à bâtir', 'Viager': 'Viagers'}
+              'Château': 'Châteaux', 'Terrain': 'Terrains', 'Terrain à bâtir': 'Terrains à bâtir', 'Viager': 'Viagers',
+              commerces.TYPE: commerces.TYPE}
     liens = ['<li><a href="/biens-a-vendre-dijon/?commune=Dijon"><b>Tout Dijon</b> <i>%d</i></a></li>' % dijon]
     for t, n in sorted(par_type.items(), key=lambda x: (-x[1], x[0])):
         if n < 2:
@@ -1543,6 +1568,15 @@ def sitemap(fiches):
 
 
 # ------------------------------------------------------------------------------------------------ construction
+def vue_fonds(a, ph):
+    """(titre, adresse de la fiche, photo) pour la page des fonds ; sans photo, un fonds n'a pas de fiche."""
+    t = titre(a)
+    if not ph:
+        return t, '', ''
+    n, tailles = ph[0]
+    return t, chemin_fiche(a), picture(a['ref'], n, tailles, t, '(max-width:720px) 100vw, 340px')
+
+
 def construire(etat=None):
     etat = etat or charge_annonces()
     medias = charge_medias().get('biens', {})
@@ -1572,7 +1606,9 @@ def construire(etat=None):
     partages = galeries_communes(actifs, ph)
     faites, plan = set(), []
     for a in tous:
-        proches = [b for b in actifs if b['ref'] != a['ref'] and (b['commune'] == a['commune'] or b['type'] == a['type'])]
+        # un commerce ne se propose qu'à côté d'un autre commerce, un logement jamais à côté d'un commerce
+        proches = [b for b in actifs if b['ref'] != a['ref'] and est_fonds(b) == est_fonds(a)
+                   and (b['commune'] == a['commune'] or b['type'] == a['type'])]
         # Sans correspondance locale, proposer une demeure comparable selon son
         # type, sa surface et son prix. Ne rien suggérer faute de valeur vérifiée.
         if not proches and a['status'] in ACTIFS and a.get('prix') and a.get('surface'):
@@ -1605,6 +1641,8 @@ def construire(etat=None):
     ecrire(P('biens-a-vendre-dijon', 'index.html'), page_liste(base, [(a, ph[a['ref']]) for a in visibles], [(a, ph[a['ref']]) for a in vendus], medias))
     ecrire(P('biens-a-vendre', 'index.html'), REDIR % json.dumps(dict(_IDS)))
     sitemap(plan)
+    fonds = [a for a in annonces if est_fonds(a) and a['status'] in ACTIFS]
+    commerces.remplir_pages(P(), fonds, lambda a: vue_fonds(a, ph.get(a['ref'])), urls_medias)
     from prestige import construire as lier_prestige
     lier_prestige(P(), biens_seuls=True)
     from films import construire as lier_visites
@@ -1612,8 +1650,10 @@ def construire(etat=None):
     from medias_site import plan_images
     plan_images()
     n = liens_site()
-    print('Fiches : %d (dont %d en ligne) · photos : %d biens · vidéos : %d · pages du site mises à jour : %d'
-          % (len(faites), len(plan), len(ph), sum(1 for a in tous if a_video(a['ref'], medias)), n))
+    communes = en_vente_commune.remettre_a_jour(P(), [a for a in actifs if a['ref'] not in _DOUBLONS and not est_fonds(a)])
+    print('Fiches : %d (dont %d en ligne) · photos : %d biens · vidéos : %d · pages du site mises à jour : %d%s'
+          % (len(faites), len(plan), len(ph), sum(1 for a in tous if a_video(a['ref'], medias)), n,
+             ' · communes : ' + ', '.join(communes) if communes else ''))
 
 
 if __name__ == '__main__':

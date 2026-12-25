@@ -64,7 +64,8 @@ def appliquer(s, chemin):
     if chemin.startswith('biens/') and 'id="bf"' in s:
         s=re.sub(DEBUT+'.*?'+FIN,'',s,flags=re.S)
         ville=re.search(r'<p class="where">([^<]+?) \(\d{5}\)',s)
-        if ville:
+        # le prix des logements n'aide pas à choisir un commerce
+        if ville and 'data-type="Local ou commerce"' not in s:
             nom=unescape(ville[1])
             slug=unicodedata.normalize('NFKD',nom).encode('ascii','ignore').decode().lower()
             cible='prix-immobilier-'+re.sub('[^a-z0-9]+','-',slug).strip('-')

@@ -135,7 +135,7 @@ P.append(dict(
 
 # ---------------------------------------------------------------------------------------------- 3. FONDS DE COMMERCE À VENDRE
 P.append(dict(
-  id="fonds", path="/fonds-de-commerce-a-vendre-dijon/", date="2026-12-16", date_fr="16 décembre 2026",
+  id="fonds", path="/fonds-de-commerce-a-vendre-dijon/", date="2026-12-25", date_fr="25 décembre 2026",
   service="Vente de fonds de commerce à Dijon", service_type="Cession de fonds de commerce", city="Dijon",
   title="Fonds de commerce à vendre à Dijon : reprendre une affaire",
   description="Restaurant, hôtel, boutique : les fonds de commerce à vendre à Dijon et la reprise avec Shawez Ali, agent immobilier. Dossier sous confidentialité.",
@@ -143,17 +143,15 @@ P.append(dict(
   h1="Fonds de commerce à vendre <em>à Dijon.</em>",
   h1_plain="Fonds de commerce à vendre à Dijon",
   lede="Vous cherchez un restaurant, un hôtel ou une boutique à Dijon ? Avant de comparer les prix, vérifiez ce qui est inclus dans la cession et le loyer qui restera à payer.",
-  image="/assets/shawez-ali-hotel-commerce-dijon.webp", image_alt="Shawez Ali dans la réception d'un hôtel à vendre à Dijon", img_w=720, img_h=900,
+  image="/assets/shawez-ali-hotel-commerce-dijon.webp", image_alt="Shawez Ali, agent immobilier à Dijon, présente un commerce", img_w=720, img_h=900,
   crumbs=[("Fonds de commerce à vendre à Dijon", "/fonds-de-commerce-a-vendre-dijon/")],
   intro="Reprendre un commerce, c'est acheter une activité qui tourne déjà : un emplacement, une clientèle, un bail, souvent une équipe. Cette page s'adresse aux repreneurs. Si vous vendez votre affaire, c'est par ici : " + L("/vendre-commerce-dijon/", "céder votre commerce à Dijon") + ".",
   sections=[
-    ("les-affaires-en-vente", "Hôtel, restaurant ou boutique à Dijon, que comprend le prix ?",
-     '<p>Ces trois exemples présentés par GRAVELIN IMMO en octobre 2026 illustrent des projets de reprise différents. Leur disponibilité et leurs conditions restent à vérifier.</p>'
-     '<ul><li><strong>Hôtel de 21 chambres dans le centre de Dijon.</strong> Le projet réunissait les murs et le fonds. Pour le comparer avec une reprise du seul fonds, séparez la valeur du bâtiment de celle de l’activité. <a class="link" href="/videos/dijon-hotel-21-chambres/">Voir la visite de l’hôtel</a>.</li>'
-     '<li><strong>Restaurant près de la place des Cordeliers.</strong> Pour un fonds seul, demandez le bail et la liste du matériel compris dans le prix. Vérifiez notamment à qui appartiennent les équipements de cuisine.</li>'
-     '<li><strong>Boutique de trottinettes électriques.</strong> Distinguez le prix du fonds du montant du stock de pièces et d’accessoires à reprendre.</li></ul>'
-     '<p>Dans cette <a class="link" href="/videos/chenove-restaurant-salle-cuisine/">visite filmée d’un restaurant de 135 places à Chenôve</a>, la cuisine apparaît à 16 secondes et le comptoir à 29 secondes. Cette vidéo d’archive permet de préparer une visite. Quels équipements restent sur place, lesquels sont loués et lesquels faudra-t-il racheter ? Comparez vos notes avec l’inventaire écrit du matériel inclus dans la cession.</p>'
-     '<p>Pour <a class="link" href="/contact/">vérifier les affaires disponibles à Dijon</a>, précisez votre activité, le secteur recherché, votre apport et votre budget, en indiquant si vous souhaitez aussi acheter les murs.</p>'),
+    ("les-affaires-en-vente", "À vendre en ce moment",
+     # liste refaite par outils/biens/build_biens.py (commerces.py), à partir de outils/biens/manuels.json
+     '<!-- commerces-en-vente --><!-- /commerces-en-vente -->'),
+    ("ce-que-comprend-le-prix", "Que comprend le prix d'un fonds de commerce ?",
+     '<p>Vous achetez la clientèle, le nom, le droit au bail et le matériel qui sert à l’activité. Les murs restent à leur propriétaire et le loyer continue chaque mois.</p><p>Demandez la liste écrite du matériel. Elle dit ce qui reste sur place, ce qui est loué à un fournisseur et ce qu’il faudra racheter. Le stock se compte à part, le jour de la vente.</p><p>Les droits d’enregistrement sont à la charge du repreneur. Ils sont de 3&nbsp;% sur la part du prix comprise entre 23&nbsp;000 et 200&nbsp;000&nbsp;€, puis de 5&nbsp;% au-dessus. Pour un fonds à 49&nbsp;000&nbsp;€, cela fait 780&nbsp;€. <a class="link" href="https://entreprendre.service-public.gouv.fr/vosdroits/F32581" target="_blank" rel="noopener">Voir le barème officiel</a>.</p><p>Vous cherchez une autre activité ? <a class="link" href="/contact/">Dites-moi ce que vous voulez reprendre</a>, le secteur, votre apport et votre budget, et si vous souhaitez aussi acheter les murs.</p>'),
     ("le-dossier", "Recevoir le dossier complet",
      "<p>Vous recevez tout de suite les informations publiques : activité, surface, prix, loyer. Pour les chiffres détaillés (bilans, chiffre d'affaires, bail, liste du personnel, inventaire), je vous envoie un engagement de confidentialité à signer, avec une copie de votre pièce d'identité. Dès qu'il me revient signé, je vous envoie le dossier, sans attendre.</p>"),
     ("comment-se-passe-une-reprise", "Comment se passe une reprise",
@@ -176,6 +174,9 @@ P.append(dict(
     ("Faut-il un apport pour reprendre un commerce ?", "La banque le demandera presque toujours, avec votre expérience dans le métier et un prévisionnel. Préparez ce dossier avant de faire une offre."),
     ("Vous vendez aussi des commerces pour les propriétaires ?", "Oui : <a class=\"link\" href=\"/vendre-commerce-dijon/\">céder votre commerce à Dijon</a>, avec un accord de confidentialité avant tout chiffre."),
   ],
+  # page pour les repreneurs : les boutons ne parlent pas d'estimation
+  cta_html='<div class="btn-row" style="margin-top:32px;"><a class="btn btn-primary btn-lg" href="https://wa.me/33767579228?text=Bonjour%20Shawez%2C%20je%20cherche%20un%20commerce%20%C3%A0%20reprendre%20%C3%A0%20Dijon." target="_blank" rel="noopener">Dire à Shawez ce que je cherche</a><a class="btn" href="/vendre-commerce-dijon/">Vendre mon commerce</a></div>',
+  barre_html='\n  <a class="btn btn-primary" href="#les-affaires-en-vente">Voir les commerces</a>\n  <a class="btn ico" href="tel:+33767579228" aria-label="Appeler Shawez"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.7a2 2 0 0 1 1.7 2z"/></svg></a>\n  <a class="btn ico" href="https://wa.me/33767579228?text=Bonjour%20Shawez%2C%20je%20cherche%20un%20commerce%20%C3%A0%20reprendre%20%C3%A0%20Dijon." target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 21l2.2-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg></a>\n',
   side_title="À lire aussi",
   links=[("Acheter un fonds de commerce : 6 points", "/conseils-vendeurs/acheter-fonds-de-commerce-dijon/"), ("Acheter des murs commerciaux", "/conseils-vendeurs/acheter-murs-commerciaux-dijon/"),
          ("Murs, bureaux et locaux à Dijon", "/immobilier-professionnel-dijon/"), ("Céder votre commerce", "/vendre-commerce-dijon/"),

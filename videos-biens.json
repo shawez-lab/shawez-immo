@@ -1,5 +1,5 @@
 {
-  "_lisezmoi": "Registre vidéo → bien pour /api/manychat-dm. Clé = identifiant du Reel Instagram (instagram.com/reel/<id>). « ref » = référence dans annonces.json ; « manuel » = bien sans annonce publique (jamais d'adresse exacte ni de nom de vendeur ici, ce fichier est public). Clé « story-… » : réponses aux stories (le flux ManyChat envoie post=story-<sujet>). « motscles » : mot-clé des vidéos (« Commente CHÂTEAU ») → bien, sans accents et en minuscules ; sert quand le Reel n'est pas dans « videos » (Trial Reels, nouvelles versions) et pour WhatsApp. Chaque bien filmé doit y avoir son mot, fonds de commerce compris : ils ne sont pas dans annonces.json, donc leur bloc « manuel » porte le lien de l'annonce de l'agence et son prix, à tenir à jour. Le même registre sert à reconnaître un bien dans une phrase (functions/_lib/bien-cite.js), avec ces réglages : « usage » : « seul » = compte seulement écrit seul, « courant » = compte aussi dans une phrase, en dernier recours, et la réponse demande confirmation, sans réglage = compte partout ; « meme » = autre façon d'écrire un mot déjà déclaré ; « choix » = plusieurs biens possibles, cités avec leur prix du jour ; « annonce » = référence dont une présentation à part suit le statut et le prix ; « type » = nom du bien quand celui du catalogue est trop vague ; « quartier » = le mot est un quartier de Dijon ; un « + » dans le mot = tous ses mots, dans n'importe quel ordre. Un bien retiré ou vendu : la réponse le dit en privé et à qui commente son mot-clé, un Reel sans mot-clé reste muet. « sejour » : la seule maison des vidéos qui se loue pour un séjour, avec un partenaire. Qui écrit RÉSERVER, demande le prix d'une nuit ou parle de « la maison en pierre » reçoit son lien, jamais le nom du village dans le texte ; « autre » = la maison qui lui ressemble mais qui est à vendre, citée à côté si la personne n'est pas claire. « en_essai » : biens des Trial Reels en cours (jusqu_au inclus). « commentaires_manychat » : mots-clés qui ont leur automatisation ManyChat « Mot-clé MOT — tous les Reels » (dm_post = mot:<mot>) ; ManyChat ne transmet ni le texte d'un commentaire ni la vidéo, donc une vidéo ne peut dire « Commente MOT » que si MOT est dans cette liste, sinon elle dit « Écris-moi MOT en privé » (fabriquer.py, \"appel\": \"prive\"). Un commentaire sans mot-clé ne reçoit aucun message (décision de Shawez du 29/10/2026). « dossier_du_moment » : repère de campagne uniquement. « dossiers_visite » : PDF public vérifié de chaque bien, son lien vidéo, mot précis, alias, Reels et période de validité. Retirer la campagne dès la vente ou le retrait. En cas de doute, demander quelle vidéo sans fournir de lien.",
+  "_lisezmoi": "Registre vidéo → bien pour /api/manychat-dm. Clé = identifiant du Reel Instagram (instagram.com/reel/<id>). « ref » = référence dans annonces.json ; « manuel » = bien sans annonce publique (jamais d'adresse exacte ni de nom de vendeur ici, ce fichier est public). Clé « story-… » : réponses aux stories (le flux ManyChat envoie post=story-<sujet>). « motscles » : mot-clé des vidéos (« Commente CHÂTEAU ») → bien, sans accents et en minuscules ; sert quand le Reel n'est pas dans « videos » (Trial Reels, nouvelles versions) et pour WhatsApp. Chaque bien filmé doit y avoir son mot, fonds de commerce compris : ils ne sont pas dans annonces.json, donc leur bloc « manuel » porte le lien de l'annonce de l'agence et son prix, à tenir à jour ; « page » = la fiche de ce site quand elle existe (outils/biens/commerces.py), c'est elle que la personne reçoit. Le même registre sert à reconnaître un bien dans une phrase (functions/_lib/bien-cite.js), avec ces réglages : « usage » : « seul » = compte seulement écrit seul, « courant » = compte aussi dans une phrase, en dernier recours, et la réponse demande confirmation, sans réglage = compte partout ; « meme » = autre façon d'écrire un mot déjà déclaré ; « choix » = plusieurs biens possibles, cités avec leur prix du jour ; « annonce » = référence dont une présentation à part suit le statut et le prix ; « type » = nom du bien quand celui du catalogue est trop vague ; « quartier » = le mot est un quartier de Dijon ; un « + » dans le mot = tous ses mots, dans n'importe quel ordre. Un bien retiré ou vendu : la réponse le dit en privé et à qui commente son mot-clé, un Reel sans mot-clé reste muet. « sejour » : la seule maison des vidéos qui se loue pour un séjour, avec un partenaire. Qui écrit RÉSERVER, demande le prix d'une nuit ou parle de « la maison en pierre » reçoit son lien, jamais le nom du village dans le texte ; « autre » = la maison qui lui ressemble mais qui est à vendre, citée à côté si la personne n'est pas claire. « en_essai » : biens des Trial Reels en cours (jusqu_au inclus). « commentaires_manychat » : mots-clés qui ont leur automatisation ManyChat « Mot-clé MOT — tous les Reels » (dm_post = mot:<mot>) ; ManyChat ne transmet ni le texte d'un commentaire ni la vidéo, donc une vidéo ne peut dire « Commente MOT » que si MOT est dans cette liste, sinon elle dit « Écris-moi MOT en privé » (fabriquer.py, \"appel\": \"prive\"). Un commentaire sans mot-clé ne reçoit aucun message (décision de Shawez du 29/10/2026). « dossier_du_moment » : repère de campagne uniquement. « dossiers_visite » : PDF public vérifié de chaque bien, son lien vidéo, mot précis, alias, Reels et période de validité. Retirer la campagne dès la vente ou le retrait. En cas de doute, demander quelle vidéo sans fournir de lien.",
   "videos": {
     "test-chevigny": {
       "ref": "520"
@@ -378,6 +378,7 @@
       "usage": "courant",
       "manuel": {
         "ref": "restaurant-541",
+        "page": "https://shawez-immo.com/biens/541-fonds-de-commerce-dijon/",
         "lien": "https://www.gravelin-immo.com/vente-pro/1-dijon/fonds-de-commerce/799-restaurant-avec-terrasse-et-t2-dijon-centre-49-000",
         "type": "Restaurant avec terrasse et deux-pièces - fonds de commerce",
         "commune": "Dijon",
@@ -403,6 +404,9 @@
       "meme": "restaurant"
     },
     "100 do": {
+      "meme": "restaurant"
+    },
+    "541 fonds de commerce": {
       "meme": "restaurant"
     },
     "cent do": {
@@ -446,7 +450,7 @@
     },
     "fonds de commerce": {
       "usage": "courant",
-      "lien": "https://www.gravelin-immo.com/vente-pro/1",
+      "lien": "https://shawez-immo.com/fonds-de-commerce-a-vendre-dijon/",
       "choix": [
         {
           "mot": "restaurant",

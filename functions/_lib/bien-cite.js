@@ -202,7 +202,7 @@ const GENRES = [
   ['duplex', / duplex /, /^duplex/],
   ['loft', / lofts? /, /^loft/],
 ];
-// Les fonds de commerce ne sont pas au catalogue du site : seuls les mots du registre y mènent.
+// Les fonds de commerce ne sont pas dans annonces.json : seuls les mots du registre y mènent.
 const COMMERCE = / (restaurants?|restos?|restau|bars?|cafes?|commerces?|fonds|tabacs?|boutiques?|bureaux) /;
 // « Un T3 » sans autre précision est un appartement, jamais un immeuble de trois lots ni une maison.
 const LOGEMENT = { 1: /^(studio|appartement)/, autre: /^(appartement|duplex)/ };

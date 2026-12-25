@@ -562,5 +562,22 @@
       "Les rangées de fenêtres bordent un espace ouvert. Avant de retenir le principe d’une division, placez sur le plan les circulations, les sanitaires et les accès de chaque partie. Le lot a été déconnecté du chauffage collectif.",
       "La disponibilité annoncée est immédiate. Un autre plateau est proposé dans le bâtiment. Demandez les plans des deux lots et les modalités d’installation du chauffage et des compteurs."
     ]
+  },
+  "541": {
+    "titre": "Une salle en pierre et dix couverts en terrasse",
+    "paragraphes": [
+      "On entre au 100Dô par sa terrasse. À l’intérieur, la salle a gardé ses murs de pierre et ses poutres. En face du comptoir, une table se glisse sous la voûte.",
+      "On y sert aujourd’hui des sandos et des mochis glacés. Le bail autorise la restauration sans imposer de cuisine. Vous pouvez donc venir avec la vôtre."
+    ],
+    "lien": [
+      "/conseils-vendeurs/acheter-fonds-de-commerce-dijon/",
+      "Les 6 points à vérifier avant de reprendre un commerce"
+    ],
+    "complements": [
+      "Le prix comprend les aménagements, le matériel et le mobilier du restaurant, avec son enseigne et son nom.",
+      "Un deux-pièces de 23 m² est loué avec le restaurant. Il se trouve dans un autre bâtiment de la copropriété."
+    ],
+    "sha256": "c0fd871021d8541431f23ac6d99739fb003b2072f790ded142a5826fd3534fef",
+    "sha256_redaction": "e191b453ce537c970f885b570672b6fca029362db4988d7cd9224909baf038ee"
   }
 }

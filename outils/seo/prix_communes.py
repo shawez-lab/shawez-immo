@@ -24,6 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 BASE = 'https://shawez-immo.com'
 sys.path.insert(0, os.path.join(ROOT, 'outils', 'biens'))
 from commun import ACTIFS, chemin_fiche  # noqa: E402
+import en_vente_commune  # noqa: E402
 
 SEUIL, SEUIL_TYPE_DOMINANT, MIN_TYPE, MIN_ANNEE, MIN_EVOL = 30, 20, 10, 5, 10
 MIN_PRECISION = 30
@@ -364,8 +365,7 @@ def page(S, voisins, annonces, annees):
 
     # 6. biens en vente
     if annonces:
-        li = ''.join('<li><a href="%s">%s</a></li>' % (u, html.escape(t)) for u, t in annonces)
-        sections.append(('en-vente', 'Mes biens en vente à %s' % N, '<ul>%s</ul><p>Tous les biens : <a href="/biens-a-vendre-dijon/">biens à vendre</a>.</p>' % li))
+        sections.append(('en-vente', en_vente_commune.titre(N), en_vente_commune.liste(annonces)))
 
     # 7. votre bien
     b = ('<p>Une médiane ne dit pas le prix de votre bien à %s. Je compare votre logement aux ventes les plus proches, '
@@ -604,8 +604,7 @@ def main():
     par_c = {}
     for x in ann.values():
         if x.get('status') in ACTIFS and x.get('commune') and os.path.isfile(os.path.join(ROOT, chemin_fiche(x).strip('/'), 'index.html')):
-            t = '%s%s%s' % (x.get('type') or 'Bien', (', %s' % x['compo_agence']) if x.get('compo_agence') else '', (', %s €' % ent(float(x['prix']), 1)) if x.get('prix') else '')
-            par_c.setdefault(slug(x['commune']), []).append((chemin_fiche(x), t))
+            par_c.setdefault(slug(x['commune']), []).append(x)
     tpl = open(GABARIT, encoding='utf-8').read()
     for S in retenues:
         if a.commune and S['slug'] != a.commune.replace('neuilly-les-dijon', 'neuilly-crimolois'):

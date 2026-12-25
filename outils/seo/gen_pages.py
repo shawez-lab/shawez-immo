@@ -118,6 +118,8 @@ def build(p):
     if p.get('route'):
         h = re.sub(r'<body data-route="[^"]*">', '<body data-route="%s">' % p['route'], h, count=1)
     cta = p.get('cta_html', '<div class="btn-row" style="margin-top:32px;"><a class="btn btn-primary btn-lg" href="/estimer/">Estimer mon bien <span class="arw">→</span></a><a class="btn" href="/estimation-immobiliere-dijon/">Demander l\'avis de valeur de Shawez</a></div>')
+    if p.get('barre_html'):     # barre du bas sur téléphone, quand la page ne s'adresse pas à un vendeur
+        h = re.sub(r'(<div id="stickybar"[^>]*>).*?(</div>)', lambda mm: mm.group(1) + p['barre_html'] + mm.group(2), h, count=1, flags=re.S)
     side_title = p.get('side_title', 'À lire aussi')
     main = f'''<main id="main">
 <section class="route" data-route="{route}" id="r-{p['id']}">

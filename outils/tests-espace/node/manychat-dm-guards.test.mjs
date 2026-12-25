@@ -796,9 +796,12 @@ function vitrine(t) {
 }
 const DM = {source: 'dm', post: 'dm'};
 const AGENCE = 'https://www.gravelin-immo.com/vente-pro/';
+const CENT_DO = 'https://shawez-immo.com/biens/541-fonds-de-commerce-dijon/';   // « page » du registre passe avant l'annonce de l'agence
 for (const [comment, ref, phrase, fiche] of [
-  ['Puis je avoir le dossier du restaurant svp?', 'restaurant-541', /Tu parles bien du restaurant avec terrasse et deux-pièces à Dijon, à 49 000 € \?/, AGENCE],
-  ['Pour le restaurant à Dijon à 49000€', 'restaurant-541', /Le dossier de ce restaurant avec terrasse et deux-pièces à Dijon, à 49 000 €, est juste en dessous/, AGENCE],
+  ['Puis je avoir le dossier du restaurant svp?', 'restaurant-541', /Tu parles bien du restaurant avec terrasse et deux-pièces à Dijon, à 49 000 € \?/, CENT_DO],
+  ['Pour le restaurant à Dijon à 49000€', 'restaurant-541', /Le dossier de ce restaurant avec terrasse et deux-pièces à Dijon, à 49 000 €, est juste en dessous/, CENT_DO],
+  ['https://shawez-immo.com/biens/541-fonds-de-commerce-dijon/ il est toujours à vendre ?', 'restaurant-541', /Le dossier de ce restaurant avec terrasse et deux-pièces à Dijon, à 49 000 €, est juste en dessous/, CENT_DO],
+  ['Le restaurant de Chenôve est toujours à vendre ?', 'restaurant-515', /restaurant asiatique de 130 places à Chenôve, à 223 000 €/, AGENCE],
   ['je viens de voir votre vidéo sur le studio Dijon Centre à 54900€ pour un investissement locatif', '516', /Le dossier de ce studio à Dijon, à 54 900 €, est juste en dessous/, 'https://shawez-immo.com/biens/516-studio-dijon/'],
   ['Maison de montchapet', '535', /Le dossier de cette maison à Dijon, à 450 000 €/, 'https://shawez-immo.com/biens/535-maison-dijon/'],
   ['je cherche une maison à Dijon', '535', /J'ai une maison à Dijon, à 450 000 €\. Le dossier est juste en dessous\.\nTu cherches quoi exactement \?/, 'https://shawez-immo.com/biens/535-maison-dijon/'],

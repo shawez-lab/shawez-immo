@@ -118,7 +118,8 @@ test('Plusieurs biens possibles : ils sont cités avec leur prix du jour', () =>
   assert.equal(lire('le studio à 129 000 €').choix, 'deux studios à Dijon à 129 000 € chacun');
   const commerces = lire('le fonds de commerce est à combien ?');
   assert.match(commerces.choix, /restaurant .*49 000 €.*tabac-presse à 181 000 €/);
-  assert.match(commerces.lien, /^https:\/\/www\.gravelin-immo\.com\/vente-pro\//);
+  assert.equal(commerces.lien, 'https://shawez-immo.com/fonds-de-commerce-a-vendre-dijon/');
+  assert.equal(cible(lire('https://shawez-immo.com/biens/541-fonds-de-commerce-dijon/ il est toujours à vendre ?').cle), 'restaurant-541');
 });
 test('Deux biens au même prix, vendus aussi ensemble', () => {
   assert.deepEqual(lire('le studio à 79 500 €'), {choix: 'deux studios à Dijon à 79 500 € chacun', precis: true, lot: 'ref:544-545'});

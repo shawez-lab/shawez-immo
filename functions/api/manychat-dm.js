@@ -219,7 +219,7 @@ const PRECISION_AVANT_2112 = 'Pouvez-vous me renvoyer la vidéo ou me dire de qu
 const motsVisite = s => sansAccents(s).replace(/[^a-z0-9]+/g, ' ').trim();
 // Sans PDF dédié, la fiche publique du bien est son dossier. Vaut pour tout bien en vente relié par
 // un mot-clé, un Reel du registre, son nom ou son prix exact. Un bien sous offre ou retiré garde son propre circuit.
-// Un fonds de commerce n'est pas au catalogue du site : sa fiche est celle du site de l'agence. S'il faut d'abord signer
+// Un fonds de commerce n'est pas dans annonces.json : sa fiche est « page » dans le registre, sinon celle du site de l'agence. S'il faut d'abord signer
 // un engagement de confidentialité, aucune date de visite n'est demandée ici : la réponse écrite l'explique.
 const FICHE_PUBLIQUE = /^https:\/\/(shawez-immo\.com\/biens\/[a-z0-9-]+\/|www\.gravelin-immo\.com\/vente-pro\/[a-z0-9/-]+)$/;
 async function ficheVisite(env, request, cle) {
@@ -401,8 +401,12 @@ async function trouverBien(env, request, post, pourVisite = false) {
     if (suivie && Math.round(Number(suivie.prix)) !== prixEnNombre(manuel.prix)) {
       return { ...ficheDepuisAnnonce(entree.annonce, suivie), ...langue };
     }
-    return manuel ? { ...manuel, ...langue, lien: manuel.lien || BIENS, ...(manuel.lien ? {} : { sans_fiche: SANS_FICHE }),
-      ...(suivie ? { disponibilite: DISPONIBILITE[suivie.status] } : {}) } : null;
+    if (!manuel) return null;
+    // « page » : la fiche de ce site passe avant l'annonce de l'agence, qui reste dans le registre pour surveiller le prix.
+    const { page, ...presente } = manuel;
+    const lien = page || manuel.lien;
+    return { ...presente, ...langue, lien: lien || BIENS, ...(lien ? {} : { sans_fiche: SANS_FICHE }),
+      ...(suivie ? { disponibilite: DISPONIBILITE[suivie.status] } : {}) };
   }
   let annonces;
   try { annonces = (await lireJson(env, request, '/annonces.json')).annonces; }

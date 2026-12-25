@@ -1,5 +1,5 @@
 {
- "_lisezmoi": "Biens hors Hektor (mandat signé mais annonce pas encore dans annonces.json). Même forme qu'une annonce de annonces.json. Une entrée n'est publiée que si son mandat signé est retrouvé (champ « mandat »). Dès que la même référence arrive dans annonces.json, l'annonce Hektor remplace l'entrée manuelle. Jamais d'adresse exacte ni de nom de vendeur : « secteur » = quartier seulement. Photos : python3 outils/biens/sync_photos.py <ref> --drive <dossier> FICHIERS…, puis python3 outils/biens/build_biens.py.",
+ "_lisezmoi": "Biens hors Hektor (mandat signé mais annonce pas encore dans annonces.json). Même forme qu'une annonce de annonces.json. Une entrée n'est publiée que si son mandat signé est retrouvé (champ « mandat »). Dès que la même référence arrive dans annonces.json, l'annonce Hektor remplace l'entrée manuelle. Jamais d'adresse exacte ni de nom de vendeur : « secteur » = quartier seulement. Photos : python3 outils/biens/sync_photos.py <ref> --drive <dossier> FICHIERS…, puis python3 outils/biens/build_biens.py. Un fonds de commerce y reste toujours, car annonces.json ne reçoit pas ces annonces : champ « fonds » décrit dans outils/biens/commerces.py. Sans photo, il n'a pas de fiche, seulement une ligne sur /fonds-de-commerce-a-vendre-dijon/.",
  "annonces": {
   "519": {
    "ref": "519",
@@ -186,6 +186,150 @@
      "14.jpg",
      "15.jpg"
     ]
+   }
+  },
+  "541": {
+   "ref": "541",
+   "mandat": {
+    "numero": "541",
+    "type": "mandat simple de vente",
+    "signe": "2026-12-06",
+    "signature": "Modelo"
+   },
+   "type": "Fonds de commerce",
+   "commune": "Dijon",
+   "cp": "21000",
+   "secteur": "centre-ville",
+   "prix": 49000,
+   "surface": 71,
+   "status": "en vente",
+   "first_seen": "2026-12-09",
+   "status_changed": "2026-12-09",
+   "titre_commercial": "100Dô, restaurant à vendre à Dijon centre",
+   "titre_seo": "Restaurant à vendre à Dijon centre, 49 000 € | Shawez Ali",
+   "description_seo": "Fonds de commerce du restaurant 100Dô, Dijon centre. Salle en pierre, terrasse de 10 couverts, deux-pièces. 49 000 €, loyer 856,68 € HT par mois.",
+   "atouts": [
+    "Murs en pierre",
+    "Terrasse de 10 couverts",
+    "Vitrine neuve",
+    "Électricité aux normes",
+    "Pompe à chaleur réversible",
+    "Fenêtre de livraison",
+    "Arrière-cuisine",
+    "Cave"
+   ],
+   "caracteristiques": {
+    "honoraires_vendeur": "OUI"
+   },
+   "description_expurgee": "Une salle en pierre, une terrasse permanente et un deux-pièces au centre de Dijon. Ce fonds de commerce de restauration réunit une salle de 27 m² et une cuisine de 21 m², ainsi qu’un deux-pièces de 23 m² dans un autre bâtiment de la copropriété. Le total est de 71 m² hors caves. Une arrière-cuisine et une cave complètent les locaux. La terrasse accueille 10 couverts. Pompe à chaleur réversible, électricité mise aux normes, vitrine neuve et fenêtre de livraison.",
+   "fonds": {
+    "chiffres": [
+     [
+      "Salle",
+      "27 m²"
+     ],
+     [
+      "Cuisine",
+      "21 m²"
+     ],
+     [
+      "Terrasse",
+      "10 couverts"
+     ],
+     [
+      "Deux-pièces",
+      "23 m²"
+     ],
+     [
+      "Loyer mensuel",
+      "856,68 € HT"
+     ],
+     [
+      "Fin du bail",
+      "Juin 2032"
+     ]
+    ],
+    "bail": [
+     [
+      "Activité",
+      "Restauration"
+     ],
+     [
+      "Durée",
+      "9 ans depuis le 1er juillet 2023"
+     ],
+     [
+      "Loyer hors taxes et hors charges",
+      "856,68 € par mois"
+     ],
+     [
+      "Avec les charges et la TVA",
+      "1 243,02 € en décembre 2026"
+     ],
+     [
+      "Sous-location",
+      "Interdite, même partielle"
+     ]
+    ],
+    "bail_note": "Les murs restent au propriétaire. L’énergie, les assurances et les autres dépenses du restaurant s’ajoutent au loyer.",
+    "bouton": "Visiter le restaurant",
+    "visite": "Quelle cuisine aimeriez-vous faire ici ? Dites-moi aussi quels jours vous êtes libre. Je vous envoie le dossier, puis on choisit l’heure de la visite avec le restaurateur, en dehors de son service.",
+    "projet": "ex. cuisine italienne, ouverture au printemps, 15 000 € d’apport",
+    "resume": "Une salle en pierre de 27 m², une cuisine de 21 m² et 10 couverts en terrasse. Le loyer est de 856,68 € HT par mois."
+   },
+   "photos": {
+    "fichiers": []
+   }
+  },
+  "515": {
+   "ref": "515",
+   "mandat": {
+    "numero": "515",
+    "type": "mandat exclusif de cession",
+    "signe": "2026-10-02"
+   },
+   "type": "Fonds de commerce",
+   "commune": "Chenôve",
+   "cp": "21300",
+   "status": "en vente",
+   "first_seen": "2026-10-21",
+   "status_changed": "2026-10-21",
+   "titre_commercial": "Restaurant asiatique de 130 places à Chenôve",
+   "caracteristiques": {},
+   "description_expurgee": "",
+   "fonds": {
+    "chiffres": [],
+    "resume": "460 m² au décor entièrement rénové, avec des buffets, un espace sushi et une cuisine professionnelle. Le bail est réservé à la restauration asiatique.",
+    "film": "/videos/chenove-restaurant-salle-cuisine/",
+    "message": "Bonjour Shawez, le restaurant asiatique de Chenôve m'intéresse (réf. 515). Pouvez-vous m'envoyer l'engagement de confidentialité ?"
+   },
+   "photos": {
+    "fichiers": []
+   }
+  },
+  "482": {
+   "ref": "482",
+   "mandat": {
+    "numero": "482",
+    "type": "mandat exclusif de cession",
+    "signe": "2026-06-17"
+   },
+   "type": "Fonds de commerce",
+   "commune": "Dijon",
+   "cp": "21000",
+   "status": "en vente",
+   "first_seen": "2026-06-17",
+   "status_changed": "2026-06-17",
+   "titre_commercial": "Restaurant de tacos et sandwichs à Dijon",
+   "caracteristiques": {},
+   "description_expurgee": "",
+   "fonds": {
+    "chiffres": [],
+    "resume": "Environ 100 m² sur un axe passant, proche du centre, avec une salle, une terrasse et une cuisine équipée. L’affaire est en activité.",
+    "message": "Bonjour Shawez, le restaurant de tacos à Dijon m'intéresse (réf. 482). Pouvez-vous m'envoyer l'engagement de confidentialité ?"
+   },
+   "photos": {
+    "fichiers": []
    }
   }
  }

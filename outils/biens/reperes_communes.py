@@ -14,7 +14,9 @@ _RESEAUX = {'www.viamobigo.fr','www.bourgognefranchecomte.fr','www.beaunecoteets
 def reperes(annonce):
     nom = annonce.get('commune')
     data = _DONNEES.get(nom)
-    if not data or annonce.get('status') not in ('en vente', 'sous offre', 'sous compromis'):
+    # Qui reprend un commerce ne cherche ni école ni quartier pour y vivre.
+    if (not data or annonce.get('type') == 'Fonds de commerce'
+            or annonce.get('status') not in ('en vente', 'sous offre', 'sous compromis')):
         return ''
     reseau = urlsplit(data['url'])
     if (reseau.scheme != 'https' or reseau.netloc not in _RESEAUX
