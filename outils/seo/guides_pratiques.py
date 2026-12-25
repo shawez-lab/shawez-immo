@@ -128,10 +128,11 @@ def pages(root):
             raise ValueError('Gabarit du guide à vérifier '+slug)
         result[slug+'/index.html']=s
     if __package__:
-        from . import marche
+        from . import dpe_2027, marche
     else:
-        import marche
+        import dpe_2027, marche
     result[marche.SLUG+'/index.html'] = marche.produire(root, modele, base)
+    result[dpe_2027.SLUG+'/index.html'] = dpe_2027.produire(root, modele, base)
     return result
 
 

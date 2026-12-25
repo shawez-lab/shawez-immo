@@ -24,7 +24,8 @@ def specifications():
       ('maison', 'Vendre sa maison à Dijon', 'Vendre votre maison <em>à Dijon.</em>',
        '<p>Le terrain, l’état, les travaux et le DPE complètent la comparaison des ventes réelles. '
        'Préparez le titre de propriété, les plans disponibles, les diagnostics et les factures des travaux. '
-       'La question de l’audit énergétique doit être vérifiée avec les diagnostics de la maison.</p>',
+       'La question de l’audit énergétique doit être vérifiée avec les diagnostics de la maison. '
+       'Le 1er janvier 2027, <a href="/dpe-2027-dijon/">certaines maisons classées E passent en D</a>.</p>',
        [('delai', 'Quel délai pour vendre une maison ?', '<p>' + DELAI + '</p><p><a class="link" href="https://www.notaires.fr/fr/immobilier-fiscalite/achat-et-vente-les-etapes/les-delais-apres-signature">Repère des Notaires de France</a>.</p>')]),
       ('appartement', 'Vendre son appartement à Dijon', 'Vendre votre appartement <em>à Dijon.</em>',
        '<p>Dans le centre-ville comme ailleurs à Dijon, l’étage, l’ascenseur, la lumière, les charges '

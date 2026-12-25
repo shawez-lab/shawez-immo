@@ -195,7 +195,7 @@ P.append(dict(
      ul("Pour un logement classé F ou G, le loyer ne peut plus augmenter depuis le 24 août 2022 : ni entre deux locataires, ni au renouvellement du bail, ni lors de la révision annuelle.",
         "Un logement classé G ne peut plus être loué pour un bail signé ou renouvelé depuis le 1er janvier 2025. Les F suivront au 1er janvier 2028, les E au 1er janvier 2034.",
         "Le DPE doit être fait par un diagnostiqueur certifié. Ceux réalisés entre le 1er janvier 2018 et le 30 juin 2021 ne sont plus valables depuis le 1er janvier 2025.") +
-     "<p>Bon à savoir : au 1er janvier 2027, le calcul du DPE change pour les logements chauffés à l'électricité. Certains pourraient gagner une classe. Avant de fixer le loyer d'un logement classé F ou G, vérifiez ce point.</p>" +
+     "<p>Bon à savoir : au 1er janvier 2027, le calcul du DPE change pour les logements chauffés à l'électricité. Certains pourraient gagner une classe. Avant de fixer le loyer d'un logement classé F ou G, <a class='link' href='/dpe-2027-dijon/'>regardez sa lettre de 2027</a>.</p>" +
      src('anil_fg', 'g2025', 'dpe', 'dpe2027')),
     ("ce-qui-fait-le-loyer", "Ce qui fait le loyer",
      ul("<strong>L'emplacement et les trajets</strong> : distance à pied du centre, du campus ou du CHU, proximité du tram.",

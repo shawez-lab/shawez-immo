@@ -307,6 +307,7 @@ def traiter(s, chemin):
                   'lexique-immobilier/index.html','conseils-vendeurs/index.html') and 'id="guides-pratiques"' not in s:
         bloc = ('<nav id="guides-pratiques" class="shell" aria-label="Guides pratiques à Dijon" '
                 'style="display:flex;flex-wrap:wrap;gap:6px 26px;padding-block:22px 48px">'
+                '<a class="link" style="line-height:44px" href="/dpe-2027-dijon/">DPE 2027</a>'
                 '<a class="link" style="line-height:44px" href="/frais-acquisition-dijon/">Frais d’acquisition</a>'
                 '<a class="link" style="line-height:44px" href="/plus-value-immobiliere-dijon/">Plus-value immobilière</a>'
                 '<a class="link" style="line-height:44px" href="/viager-dijon/">Viager</a>'
