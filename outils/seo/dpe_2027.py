@@ -23,6 +23,8 @@ OBSERVATOIRE = 'https://observatoire-dpe-audit.ademe.fr/'
 SP_2027 = 'https://www.service-public.gouv.fr/particuliers/actualites/A18446'
 SP_DPE = 'https://www.service-public.gouv.fr/particuliers/vosdroits/F16096'
 SP_LOUER = 'https://www.service-public.gouv.fr/particuliers/actualites/A17975'
+# Texte pas encore voté définitivement au 25/12/2026. Le jour où il est promulgué, relire le bloc « louer » et les douze autres pages listées dans MODELES.md.
+LOI_LOGEMENT = 'https://www.assemblee-nationale.fr/dyn/17/dossiers/DLR5L17N54608'
 SP_AUDIT = 'https://www.service-public.gouv.fr/particuliers/vosdroits/F37110'
 ARRETE = 'https://aida.ineris.fr/node/46366'
 SEUILS = 'https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049446315'
@@ -148,10 +150,13 @@ def contenu(partie, lien):
     louer = (
         '<p>Depuis le 1er janvier 2025, un logement classé G ne peut plus être mis en location. La règle vaut aussi quand un bail est renouvelé '
         'ou reconduit. Les F suivront le 1er janvier 2028, puis les E en 2034.</p>'
+        '<p>Une loi en discussion donnerait un délai au propriétaire qui signe un contrat de travaux, trois ans pour une maison et cinq ans '
+        'en copropriété. Les députés l’ont votée le 16 décembre 2026 et le Sénat la reprend en janvier 2027. D’ici là, la règle ne change pas.</p>'
         f'<p>À Dijon, {nb(g["changent"])} des {nb(g["tous"])} logements imprimés G n’y sont plus. Huit sur dix font moins de 40 m². '
         'Avant de commander des travaux ou de vendre un studio vide, '
         'regardez sa vraie lettre.</p>'
-        + liens((SP_LOUER, 'Lire le calendrier officiel'), ('/estimation-loyer-dijon/', 'Estimer un loyer à Dijon')))
+        + liens((SP_LOUER, 'Lire le calendrier officiel'), (LOI_LOGEMENT, 'Suivre la loi en discussion'),
+                ('/estimation-loyer-dijon/', 'Estimer un loyer à Dijon')))
     questions = (
         '<h3>Faut-il refaire le diagnostic ?</h3><p>Non, s’il date de juillet 2021 ou après et s’il a moins de dix ans. '
         'Les DPE plus anciens ne sont plus valables.</p>'
