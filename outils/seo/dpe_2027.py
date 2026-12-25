@@ -111,6 +111,7 @@ def contenu(partie, lien):
     dijon, dep, tab = d['dijon'], d['cote_dor'], d['tableau']
     elec, petits, maisons = dijon['electrique'], dijon['petits'], dep['maisons']
     g = {k: sum(n for p, n in dijon['passages'].items() if p[0] == 'G' and (k == 'tous' or p[1] != 'G')) for k in ('tous', 'changent')}
+    assert round(10 * dijon['g_sortis_petits'] / g['changent']) == 8, 'la phrase « huit sur dix » de la partie location est à revoir'
 
     def liens(*x):
         return '<div class="ga-liens">' + ''.join(lien(*v) for v in x) + '</div>'
@@ -147,7 +148,8 @@ def contenu(partie, lien):
     louer = (
         '<p>Depuis le 1er janvier 2025, un logement classé G ne peut plus être mis en location. La règle vaut aussi quand un bail est renouvelé '
         'ou reconduit. Les F suivront le 1er janvier 2028, puis les E en 2034.</p>'
-        f'<p>À Dijon, {nb(g["changent"])} des {nb(g["tous"])} logements imprimés G n’y sont plus. Avant de commander des travaux ou de vendre un studio vide, '
+        f'<p>À Dijon, {nb(g["changent"])} des {nb(g["tous"])} logements imprimés G n’y sont plus. Huit sur dix font moins de 40 m². '
+        'Avant de commander des travaux ou de vendre un studio vide, '
         'regardez sa vraie lettre.</p>'
         + liens((SP_LOUER, 'Lire le calendrier officiel'), ('/estimation-loyer-dijon/', 'Estimer un loyer à Dijon')))
     questions = (
