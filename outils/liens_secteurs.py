@@ -83,7 +83,7 @@ def _contexte(url, fiche=None):
     if url == _BEZE:
         return 'à Bèze' in s and 'Maison 6 pièces' in s and 'dépendances' in s
     if url == _MAISON:
-        return 'Montchapet' in s and 'Maison 6 pièces' in s and 'quatre chambres au même niveau' in s
+        return bool('Montchapet' in s and 'Maison 6 pièces' in s and re.search(r'(?i)quatre chambres[^.<]*au même niveau', s))
     return False
 
 

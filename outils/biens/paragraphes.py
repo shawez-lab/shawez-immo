@@ -146,8 +146,6 @@ def aerer(html, ref):
             cle = '461bali'
     if cle == '469':
         texte = texte.replace('Neuilly-lès-Dijon','Neuilly-Crimolois')
-        # Le texte annonce 339 m² là où la fiche structurée indique 352 m².
-        texte = re.sub(r'(?<=terrain clos et arboré) de 339 *m[²2](?=, très calme)', '', texte)
     # La mention réglementaire complète, avec lien, doit déjà figurer en clair hors descriptif.
     suite = html[section.end():]
     if re.search(r'<p\b[^>]*>Les informations sur les risques auxquels ce bien est exposé '

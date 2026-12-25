@@ -6,7 +6,8 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'biens'))
 import terrains
-from build_biens import atouts, carac, chiffres, combles_a_amenager, description, dimensions_logement, fr, terrain_beze
+from build_biens import (atouts, carac, chiffres, combles_a_amenager, copro, desc_seo, description, dimensions_logement, fr,
+                         honoraires, mention_energivore)
 
 
 class CaracteristiquesTests(unittest.TestCase):
@@ -59,27 +60,25 @@ class TerrainEtPiecesTests(unittest.TestCase):
             'caracteristiques': {'surfterrn': '856 m²', 'terrain_arbore': 'OUI'},
         }
 
-    def test_conflit_limite_aux_deux_references(self):
+    def test_la_surface_entiere_remplace_les_deux_parcelles(self):
         for ref in ('349A', 'Combottes'):
             a = dict(self.bien, ref=ref)
             copie = copy.deepcopy(a)
-            self.assertEqual(dict(chiffres(a))['Surface du terrain'], 'À confirmer')
+            self.assertEqual(dict(chiffres(a))['Terrain'], '856 m²')
             self.assertEqual(dict(chiffres(a))['Surface'], '132,37 m²')
-            for partie in (atouts(a), description(a)):
-                self.assertIn('jardin arboré', ' '.join(partie).lower())
-                self.assertIn('parking privé', ' '.join(partie))
-                self.assertNotRegex(' '.join(partie), r'\b(?:856|427|254|681)\b')
+            self.assertEqual(atouts(a)[0], 'Terrain de 856 m², arboré')
+            texte = ' '.join(description(a))
+            self.assertIn('856 m² en tout, dont 254 m² de parking privé', texte)
+            self.assertNotRegex(texte, r'\b(?:427|681)\b')
             self.assertEqual(a, copie)
 
-    def test_si_la_source_change_le_chiffre_initial_est_respecte(self):
+    def test_si_la_source_change_sa_phrase_est_gardee(self):
         desc = self.bien['description_expurgee']
-        for changement in ({'ref': '530'}, {'commune': 'Autre'}, {'type': 'Appartement'},
+        for changement in ({'ref': '530'},
                             {'description_expurgee': desc.replace('254', '255')},
                             {'description_expurgee': desc.replace('427', '428')},
-                            {'caracteristiques': {'surfterrn': '856,5 m²'}},
                             {'caracteristiques': {'surfterrn': '681 m²'}}):
             a = dict(self.bien, **changement)
-            self.assertFalse(terrain_beze(a))
             self.assertIn('Terrain', dict(chiffres(a)))
             self.assertEqual(' '.join(description(a)), a['description_expurgee'])
 
@@ -111,6 +110,42 @@ class TerrainEnHectaresTests(unittest.TestCase):
                 self.assertEqual(terrains.relire('438', source), {'surfterrn': attendu, 'nbchambres': '7'})
                 self.assertEqual(source['surfterrn'], case)
         self.assertEqual(terrains.relire('469', {'surfterrn': '1,59 ha'}), {'surfterrn': '1,59 ha'})
+        self.assertEqual(terrains.relire('469', {'surfterrn': '352 m²'}), {'surfterrn': '339 m²'})
+
+    def test_une_case_absente_s_ajoute_au_tableau_seulement(self):
+        self.assertEqual(terrains.relire('516', {'cp': '21000'}), {'cp': '21000'})
+        self.assertEqual(terrains.relire('516', {'cp': '21000'}, tableau=True), {'cp': '21000', 'copropriete_nb_lot': '32'})
+        self.assertEqual(terrains.relire('516', {'copropriete_nb_lot': '33'}, tableau=True), {'copropriete_nb_lot': '33'})
+        self.assertEqual(terrains.relire('900', {'cp': '21000'}, tableau=True), {'cp': '21000'})
+
+
+class EtiquetteTests(unittest.TestCase):
+    def test_l_etiquette_relue_s_efface_quand_la_source_change(self):
+        self.assertEqual(terrains.relire('349A', {'dpe': 'D', 'dpe_kwh_m2_an': 185, 'ges': 'B'}), {'dpe': 'C', 'dpe_kwh_m2_an': 153, 'ges': 'B'})
+        self.assertEqual(terrains.relire('349A', {'dpe': 'B', 'dpe_kwh_m2_an': 120}), {'dpe': 'B', 'dpe_kwh_m2_an': 120})
+        self.assertEqual(terrains.relire('349A', {'dpe': None, 'dpe_kwh_m2_an': None}), {'dpe': None, 'dpe_kwh_m2_an': None})
+
+    def test_l_annee_des_prix_suit_le_montant_lu(self):
+        for ref, montant, attendu in (('516', 'entre 550 € et 780 €', 'au 1er janvier 2021'),
+                                      ('516', 'entre 550\u00a0€ et 780\u202f€', 'au 1er janvier 2021'),
+                                      ('530', 'entre 410 € et 610 €', 'des années 2021, 2022 et 2023')):
+            with self.subTest(ref=ref, montant=montant):
+                phrase = terrains.annee_des_prix({'ref': ref, 'energie': montant})
+                self.assertTrue(phrase.startswith(', abonnements compris, aux prix '))
+                self.assertTrue(phrase.endswith(attendu))
+        for a in ({'ref': '516', 'energie': 'entre 560 € et 790 €'}, {'ref': '900', 'energie': 'entre 550 € et 780 €'}, {'ref': '516'}):
+            with self.subTest(a=a):
+                self.assertEqual(terrains.annee_des_prix(a), '')
+
+    def test_la_mention_imposee_aux_logements_f_et_g(self):
+        for lettre in 'FG':
+            self.assertIn('Logement à consommation énergétique excessive : classe %s.' % lettre, mention_energivore(lettre))
+        for lettre in ('A', 'E', None):
+            self.assertEqual(mention_energivore(lettre), '')
+
+    def test_la_copropriete_affiche_ses_lots(self):
+        self.assertEqual(copro({'ref': '534', 'type': 'Appartement', 'description_expurgee': 'Copropriété de 5 lots seulement',
+                                'caracteristiques': {'copropriete': 'OUI', 'copropriete_nb_lot': '10'}})[0], 'Copropriété de 10 lots')
 
 
 class ComblesTests(unittest.TestCase):
@@ -125,6 +160,24 @@ class ComblesTests(unittest.TestCase):
                                ('un plateau à aménager de 26,5m²', None), ('', None), (None, None)):
             with self.subTest(texte=texte):
                 self.assertEqual(combles_a_amenager({'description_expurgee': texte}), attendu)
+
+
+class TexteDeLaFicheTests(unittest.TestCase):
+    def test_les_honoraires_ne_disent_jamais_que_l_annonce_est_incomplete(self):
+        texte, complet = honoraires({'caracteristiques': {'prix_honoraires_inclus': 'OUI'}})
+        self.assertEqual((texte.startswith("Prix honoraires d'agence inclus."), complet), (True, False))
+        self.assertNotIn("l'annonce", texte)
+        self.assertIn('aucun honoraire à votre charge', honoraires({'caracteristiques': {'honoraires_vendeur': 'OUI'}})[0])
+
+    def test_la_phrase_d_apercu_garde_le_prix_du_jour(self):
+        phrase = 'Le clocher depuis le salon. Appartement de 94,90 m² à Dijon.'
+        self.assertEqual(desc_seo('Appartement', 329900, [], '543', phrase), phrase + ' %s €. Réf. 543.' % fr(329900))
+        self.assertEqual(desc_seo('Maison', None, [], '349A', phrase), phrase + ' Prix sur demande. Réf. 349A.')
+        self.assertTrue(desc_seo('Maison', 1, [], '1', 'x' * 170).startswith('Maison : 1 €.'))
+
+    def test_une_vue_interne_ne_se_vante_pas(self):
+        self.assertFalse([x for x in atouts({'type': 'Appartement', 'caracteristiques': {'vue': 'Interne'}}) if 'Vue' in x])
+        self.assertTrue([x for x in atouts({'type': 'Appartement', 'caracteristiques': {'vue': 'sur le parc'}}) if 'Vue' in x])
 
 
 if __name__ == '__main__':

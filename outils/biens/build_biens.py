@@ -92,17 +92,18 @@ _PARCELLES_BEZE = re.compile(
     r'Terrain\s+parking\s+privé\s+en\s+face\s+de\s+la\s+maison\s+254\s*m[2²]\b', re.I)
 
 
-def terrain_beze(a):
-    """Le détail 427 + 254 ne justifie pas les 856 m² annoncés. Ne déduire aucun total."""
-    if str(a.get('ref', '')).strip().lower() not in ('349a', 'combottes'):
-        return ''
-    t = carac(a)
-    if (a.get('type') != 'Maison' or slug(a.get('commune') or '') != 'beze'
-            or not re.fullmatch(r'856(?:[,.]0+)?(?:\s*m[2²])?', str(t.get('surfterrn', '')).strip(), re.I)
-            or not _PARCELLES_BEZE.search(a.get('description_expurgee') or '')):
-        return ''
-    jardin = 'Jardin arboré' if oui(t, 'terrain_arbore') else 'Jardin'
-    return jardin + ' et parking privé en face de la maison'
+def parcelles_beze(a):
+    """349A : la phrase de l'agence oublie une partie du terrain. Les 856 m² de sa case sont justes (cadastre, 25/12/2026).
+
+    Si la case ou la phrase change, c'est la source qui passe.
+    """
+    texte = a.get('description_expurgee') or ''
+    if (str(a.get('ref', '')).strip().lower() not in ('349a', 'combottes')
+            or terrains.en_m2(carac(a).get('surfterrn')) != 856):
+        return texte
+    # « Terrain de la maison » ouvre la liste attendue par paragraphes.aerer.
+    return _PARCELLES_BEZE.sub('Terrain de la maison et parcelles en face : 856 m² en tout, '
+                               'dont 254 m² de parking privé', texte)
 
 
 def combles_a_amenager(a):
@@ -128,28 +129,13 @@ def lieu(a):
     return s + (', %s' % a['secteur'] if a.get('secteur') else '')
 
 
-def parcelle_a_confirmer(a):
-    # Ne pas trancher entre la description et les caractéristiques contradictoires.
-    ref = str(a.get('ref', '')).lower()
-    mesures = str(carac(a).get('surfterrn', '')).replace(' ', '').replace(',', '.')
-    texte = a.get('description_expurgee') or ''
-    return ((ref in ('469', 'mandat') and mesures in ('352', '352m²', '352m2')
-             and re.search(r'\b339\s*m[²2]', texte, re.I))
-            or (ref == '438' and mesures == '1.59ha' and re.search(r'\b15\s*hectares', texte, re.I)))
-
-
 def atouts(a):
-    jardin = terrain_beze(a)
-    if parcelle_a_confirmer(a):
-        jardin = 'Surface du terrain à confirmer'
-    if not jardin and a.get('atouts'):
+    if a.get('atouts'):
         return list(a['atouts'])
     t, out = carac(a), []
     val = lambda k: nombre(t.get(k, ''))
     terrain, parc = a['type'] in TERRAINS, terrains.en_m2(t.get('surfterrn'))
-    if jardin:
-        out.append(jardin)
-    elif parc and not terrain and parc > 10:
+    if parc and not terrain and parc > 10:
         out.append('Terrain de %s%s' % (terrains.en_clair(parc, fr), ', arboré' if oui(t, 'terrain_arbore') else ''))
     if combles_a_amenager(a):
         out.append('%s m² de combles à aménager' % fr(combles_a_amenager(a)))
@@ -162,7 +148,7 @@ def atouts(a):
     if val('nb_garage'): out.append('Garage' if val('nb_garage') == 1 else '%d garages' % val('nb_garage'))
     if val('nb_parking'): out.append('Place de stationnement' if val('nb_parking') == 1 else '%d places de stationnement' % val('nb_parking'))
     if t.get('mode_chauffage') and 'pompe' in t['mode_chauffage'].lower(): out.append('Pompe à chaleur')
-    if t.get('vue') and t['vue'].lower() not in ('rue', 'cour', 'aucune'):
+    if t.get('vue') and t['vue'].lower() not in ('rue', 'cour', 'aucune', 'interne'):
         out.append('Vue : %s' % t['vue'])
     if t.get('exposition'): out.append('Exposition %s' % t['exposition'])
     return out
@@ -185,9 +171,7 @@ def chiffres(a):
     if bains or douches:
         libelle = 'Salles de bains et d’eau' if bains and douches else "Salles d'eau"
         out.append((libelle, fr(bains + douches)))
-    if terrain_beze(a) or parcelle_a_confirmer(a):
-        out.append(('Surface du terrain', 'À confirmer'))
-    elif parc and a['type'] not in TERRAINS and parc > 10:
+    if parc and a['type'] not in TERRAINS and parc > 10:
         out.append(('Terrain', terrains.en_clair(parc, fr)))
     if 'nbetage' in t and val('nbetage') is not None and a['type'] not in TERRAINS + ('Maison', 'Propriété', 'Château'):
         e = int(val('nbetage'))
@@ -209,7 +193,7 @@ def details(a):
         out.append(('Surface loi Carrez', t['surf_carrez']))
     for k, lib in L:
         v = t.get(k)
-        if v and v.upper() not in ('NON', 'SANS', 'AUTRE'):
+        if v and v.upper() not in ('NON', 'SANS', 'AUTRE', 'INTERNE'):
             # Les flux d'annonces peuvent omettre les accents en début de mot.
             # Harmoniser les deux champs affichés, sans toucher aux données sources.
             if k == 'type_cuisine':
@@ -218,7 +202,8 @@ def details(a):
                      'semi-équipée': 'Semi-équipée'}.get(v.lower(), v)
             elif k == 'mode_chauffage':
                 v = re.sub(r'(?<!\w)electrique(?!\w)', 'Électrique', v, flags=re.I)
-            out.append((lib, v[0].upper() + v[1:]))
+            v = ', '.join(dict.fromkeys(p.strip() for p in v.split(',')))   # « Individuel, Individuel »
+            out.append((lib, 'Oui' if v.upper() in ('OUI', 'AVEC') else v[0].upper() + v[1:]))
     return out
 
 
@@ -228,9 +213,7 @@ def copro(a):
         return []
     out = []
     if t.get('copropriete_nb_lot'):
-        incertain = (str(a.get('ref')) == '534' and str(t['copropriete_nb_lot']) == '10'
-                     and '5 lots' in (a.get('description_expurgee') or ''))
-        out.append('Copropriété de %s lots%s' % (t['copropriete_nb_lot'], ' selon la fiche technique, à confirmer' if incertain else ''))
+        out.append('Copropriété de %s lots' % t['copropriete_nb_lot'])
     else:
         out.append('Bien en copropriété')
     if t.get('copropriete_quote_part'):
@@ -277,6 +260,12 @@ def ges(a):
     return None
 
 
+def mention_energivore(lettre):
+    """Mention imposée dans l'annonce d'un logement F ou G, en caractères au moins aussi grands que le texte
+    (article R. 126-24 du code de la construction, arrêté du 22 décembre 2021)."""
+    return ('<p><b>Logement à consommation énergétique excessive : classe %s.</b></p>' % lettre) if lettre in ('F', 'G') else ''
+
+
 def honoraires(a):
     """Mention des honoraires d'après l'annonce. Renvoie (texte, complet) ; complet=False si une donnée légale manque."""
     t = a.get('caracteristiques') or {}
@@ -286,8 +275,7 @@ def honoraires(a):
         # Règle de Shawez et Marion (12/12/2026) : ne jamais écrire ce que paie le vendeur, seulement ce que paie l'acquéreur
         return 'Le prix affiché ne comprend aucun honoraire à votre charge.', True
     if 'prix_honoraires_inclus' in t:
-        return ('Prix honoraires d\'agence inclus. Le montant des honoraires et le prix hors honoraires ne figurent pas dans '
-                'l\'annonce : ils vous sont communiqués sur simple demande.'), False
+        return 'Prix honoraires d\'agence inclus. Le détail vous est communiqué sur simple demande.', False
     return 'Prix et honoraires sur demande.', False
 
 
@@ -302,7 +290,7 @@ _SIGNATURE = re.compile(r'(?:Pour (?:le |la |les )?visiter\s*(?:,\s*appelez-moi(
 
 def description(a):
     """Description de l'agence, sans adresse, sans nom ni téléphone de collaborateur (phrases retirées entières)."""
-    d = re.sub(r'\s+', ' ', a.get('description_expurgee') or '').strip()
+    d = re.sub(r'\s+', ' ', parcelles_beze(a)).strip()
     if a.get('commune') == 'Neuilly-Crimolois':
         d = d.replace('Neuilly-lès-Dijon', 'Neuilly-Crimolois')
     # Deux lots du même programme. Ne pas publier le prix d’appel du bâtiment sur chaque fiche.
@@ -314,17 +302,11 @@ def description(a):
         prix = fr(a['prix']).replace(' ', '\u00a0')
         if ref == '474':
             return [f'À Dijon, dans le quartier Chevreul, ce plateau de 25\u00a0m² est proposé à {prix}\u00a0€. Une cave privative complète le lot.',
-                    'L’arrivée d’eau et le compteur électrique sont en place. L’aménagement intérieur reste à définir. Sur cette surface, vérifiez notamment la place des arrivées et des évacuations avant de dessiner la cuisine et la salle d’eau.',
+                    'L’arrivée d’eau et le compteur électrique sont en place. L’aménagement intérieur reste à dessiner.',
                     'La toiture est neuve. Les façades et les parties communes ont été rénovées, et les menuiseries remplacées.']
-        return [f'Ce plateau de 40\u00a0m² à Dijon, quartier Chevreul, est affiché à {prix}\u00a0€. La fiche prévoit deux pièces, dont une chambre. Le lot dispose de sa propre cave.',
-                'Le plateau est viabilisé, avec une arrivée d’eau et un compteur électrique. Lors de la visite, repérez les ouvertures côté rue et côté cour pour décider où installer le séjour et la chambre.',
-                'Les travaux de l’immeuble ont porté sur la toiture, les façades, les menuiseries et les parties communes. Demandez les plans du lot avant de faire chiffrer les travaux intérieurs.']
-    jardin = terrain_beze(a)
-    if jardin:
-        # Conserver le début du premier élément attendu par paragraphes.aerer.
-        texte = ('Terrain de la maison avec ' + jardin.partition(' et ')[0].lower()
-                 + '. Le parking privé se trouve en face. La surface du terrain reste à confirmer.')
-        d = _PARCELLES_BEZE.sub(texte, d)
+        return [f'Ce plateau de 40\u00a0m² à Dijon, quartier Chevreul, est affiché à {prix}\u00a0€. Il est prévu pour deux pièces, dont une chambre. Le lot dispose de sa propre cave.',
+                'Le plateau est viabilisé, avec une arrivée d’eau et un compteur électrique. Les ouvertures donnent sur la rue et sur la cour.',
+                'Les travaux de l’immeuble ont porté sur la toiture, les façades, les menuiseries et les parties communes.']
     d = _SIGNATURE.sub('', d)                             # « Pour le visiter, appelez-moi au … Shawez Ali, Gravelin Immo »
     d = re.sub(r'\s\d+(?:\.\d+){2,}\b', '', d)           # codes internes (« 2.16.1.2 »)
     d = re.sub(r'\s+([.,])(?=\s|$)', r'\1', d)            # « accueillante . Un » → « accueillante. Un »
@@ -905,8 +887,7 @@ def carte(a, ph, medias, eager=False):
         tags += '<span class="bi-st %s">%s</span>' % (cls, E(st))
     if a_video(a['ref'], medias):
         tags += '<span class="bi-vid">%sVidéo</span>' % ICO['cam']
-    jardin = terrain_beze(a)
-    at = jardin + '. Surface du terrain à confirmer.' if jardin else ', '.join(atouts(a)[:3])
+    at = ', '.join(atouts(a)[:3])
     prix = ('%s €' % fr(a['prix'])) if a.get('prix') else 'Prix sur demande'
     return ('<a href="%s"><span class="bl-img">%s<span class="bl-tags">%s</span><span class="bl-nb">%d photo%s</span></span>'
             '<span class="bl-body"><span class="bl-p">%s</span><span class="bl-t">%s</span><span class="bl-c">%s</span>%s</span></a>'
@@ -944,7 +925,11 @@ def titre_seo(a, prix):
     return '%s, réf. %s' % (titre_court(a), a['ref'])
 
 
-def desc_seo(t, prix, at, ref):
+def desc_seo(t, prix, at, ref, phrase=''):
+    if phrase:
+        d = '%s %s Réf. %s.' % (phrase, ('%s €.' % fr(prix)) if prix else 'Prix sur demande.', ref)
+        if len(d) <= 160:
+            return d
     px = (' : %s €' % fr(prix)) if prix else ''
     for n in (3, 2, 1, 0):
         d = '%s%s. %s Visite avec Shawez Ali, agent immobilier à Dijon. Réf. %s.' % (t, px, (', '.join(at[:n]) + '.') if at and n else '', ref)
@@ -1191,7 +1176,7 @@ def fiche(a, ph, medias, base, voisins, taux, partages=()):
     au_m2 = (' · soit %s €/m²' % fr(prix / a['surface'])) if prix and a.get('surface') and not fonds and a['type'] not in TERRAINS else ''
     if au_m2 and combles_a_amenager(a):
         au_m2 += ' habitable, combles non comptés'
-    prix_html = ('<p class="bf-price">%s €<small>%s%s</small></p>' % (fr(prix), 'Prix du fonds de commerce' if fonds else 'Honoraires inclus' if 'prix_honoraires_inclus' in (a.get('caracteristiques') or {}) else 'Prix de vente', au_m2)
+    prix_html = ('<p class="bf-price">%s €<small>%s%s</small></p>' % (fr(prix), 'Prix du fonds de commerce' if fonds else 'Honoraires inclus' if hon.startswith('Prix honoraires') or 'honoraires inclus' in hon else 'Prix de vente', au_m2)
                  if prix else '<p class="bf-price">Prix sur demande</p>')
     ancien = ('<p class="bf-old">%s €</p>' % fr(a['prix_precedent'])) if a.get('prix_precedent') and prix and a['prix_precedent'] > prix else ''
     wa_txt = 'Bonjour Shawez, je suis intéressé(e) par le bien réf. %s (%s) : %s' % (ref, t, url)
@@ -1244,7 +1229,7 @@ def fiche(a, ph, medias, base, voisins, taux, partages=()):
     if st and not actif:
         secs.append('<section class="bf-sec"><p class="bf-note" style="font-size:1rem;color:var(--ink)"><b>%s.</b> Ce bien n\'est plus proposé à la vente. '
                     'Les biens disponibles : <a class="link" href="/biens-a-vendre-dijon/">tous les biens à vendre</a>.</p></section>' % E(st))
-    from lectures_biens import introduction
+    from lectures_biens import extrait, introduction, voisinage
     lecture = introduction(a) if actif and ref not in _DOUBLONS else ""
     if lecture:
         secs.append(lecture)
@@ -1267,19 +1252,18 @@ def fiche(a, ph, medias, base, voisins, taux, partages=()):
     elif a['type'] not in TERRAINS:
         dpe_bloc = (('<h3>Classe énergie (DPE) : %s</h3>%s%s' % (lettre, echelle(lettre, DPE_COUL, 'Énergie'),
                      '<p class="bf-note" style="margin-top:8px">Classe indiquée dans la description de l\'annonce.</p>' if src_dpe == 'description' else ''))
-                    if lettre else '<h3>Classe énergie (DPE)</h3><p class="nd">Classe non confirmée pour ce bien.</p>')
+                    if lettre else '<h3>Classe énergie (DPE)</h3><p class="nd">Elle vous est communiquée sur simple demande.</p>')
         ges_bloc = (('<h3>Émissions de gaz à effet de serre (GES) : %s</h3>%s' % (lg, echelle(lg, GES_COUL, 'Climat')))
-                    if lg else '<h3>Émissions de gaz à effet de serre (GES)</h3><p class="nd">Classe climat non confirmée pour ce bien.</p>')
+                    if lg else '<h3>Émissions de gaz à effet de serre (GES)</h3><p class="nd">Classe communiquée sur simple demande.</p>')
         mesures = []
         if lettre and a.get('dpe_kwh_m2_an') is not None:
             mesures.append('%s kWhEP/m²/an' % fr(a['dpe_kwh_m2_an']))
         if lg and a.get('ges_kg_co2_m2_an') is not None:
             mesures.append('%s kg CO₂/m²/an' % fr(a['ges_kg_co2_m2_an']))
-        cout = ('<p class="bf-note">%s.</p>' % E(' · '.join(mesures))) if mesures else ''
-        cout += ('<p class="bf-note" style="margin-top:18px">Montant estimé des dépenses annuelles d\'énergie pour un usage standard : %s.</p>' % E(a['energie'])) if a.get('energie') else ''
-        if not lettre or not lg:
-            cout += ('<p class="bf-note">Avant de comparer les dépenses de chauffage, demandez la date du diagnostic, '
-                     'la surface prise en compte et le document correspondant au bien.</p>')
+        cout = mention_energivore(lettre)
+        cout += ('<p class="bf-note">%s.</p>' % E(' · '.join(mesures))) if mesures else ''
+        cout += ('<p class="bf-note" style="margin-top:18px">Montant estimé des dépenses annuelles d\'énergie pour un usage standard : %s%s.</p>'
+                 % (E(a['energie']), E(terrains.annee_des_prix(a)))) if a.get('energie') else ''
         if a.get('diagnostic_note'):
             cout += '<p class="bf-note">%s</p>' % E(a['diagnostic_note'])
         secs.append('<section class="bf-sec" aria-labelledby="h-nrg"><h2 id="h-nrg">Performance énergétique</h2><div class="bf-nrg"><div>%s</div><div>%s</div></div>%s'
@@ -1296,6 +1280,9 @@ def fiche(a, ph, medias, base, voisins, taux, partages=()):
                     % (('%s € · ' % fr(prix)) if prix else '', E(hon)))
         secs.append('<section class="bf-sec" aria-labelledby="h-loc"><h2 id="h-loc">Localisation</h2><p>%s. L\'adresse exacte est communiquée lors de la prise de rendez-vous, '
                     'pour respecter la tranquillité des occupants.</p></section>' % E(lieu(a)))
+    # la vie autour du bien, une fois le bien décrit
+    if lecture:
+        secs.append(voisinage(a))
     # simulateur
     if prix and actif and taux[0] and not fonds:
         secs.append('<section class="bf-sec" aria-labelledby="h-sim"><h2 id="h-sim">Financer ce bien</h2>'
@@ -1385,18 +1372,11 @@ def fiche(a, ph, medias, base, voisins, taux, partages=()):
     else:
         preload = ''
     titre_page = a.get('titre_seo') or titre_seo(a, prix)
-    d = a.get('description_seo') or desc_seo(t, prix, at, ref)
+    d = a.get('description_seo') or desc_seo(t, prix, at, ref, extrait(a))
     if st and not actif:
         d = '%s — %s. Voir les biens disponibles à Dijon et alentours.' % (t, st)
         if len(d) > 160:
             d = '%s — %s. Biens disponibles à Dijon et alentours.' % (titre_court(a), st)
-    jardin = terrain_beze(a)
-    if jardin:
-        # Éviter la coupure de la ventilation dans les 300 premiers caractères du JSON-LD.
-        note = jardin + '. Surface du terrain à confirmer.'
-        annonce['description'] = t + '. ' + note
-        statut_ou_prix = (' — ' + st) if st and not actif else (' à %s €' % fr(prix) if prix else '')
-        d = t + statut_ou_prix + '. ' + note
     sticky = ('<a class="btn btn-primary" href="#visite">%s</a><a class="btn ico" href="tel:%s" aria-label="Appeler Shawez">%s</a>'
               '<a class="btn ico" href="%s" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">%s</a>' % (cta, TEL, ICO['tel'], wa, ICO['wa']))
     return aerer(contact_fiche(page_html(base, route=chemin_fiche(a), titre_page=titre_page, desc=d, canonical=canon,
@@ -1482,9 +1462,6 @@ def page_liste(base, liste, vendus, medias):
         bien = {'@type': SCHEMA.get(a['type'], 'Place'), 'name': titre(a),
                 'address': {'@type': 'PostalAddress', 'addressLocality': a['commune'], 'postalCode': a.get('cp') or '', 'addressCountry': 'FR'}}
         dimensions_logement(bien, a)
-        jardin = terrain_beze(a)
-        if jardin:
-            bien['description'] = jardin + '. Surface du terrain à confirmer.'
         it = {'@type': 'Offer', 'name': titre(a), 'url': SITE + chemin_fiche(a), 'image': '%s/assets/biens/%s/og.jpg' % (SITE, urllib.parse.quote(a['ref'])),
               'availability': disponibilite(a), 'seller': {'@id': SITE + '/#gravelin'}, 'itemOffered': bien}
         if a.get('prix'):
@@ -1611,7 +1588,7 @@ def vue_bulle(a, fiche_en_ligne):
             points.append('%s %s' % (nom.lower(), valeur))
     lettre, climat = dpe(a)[0], ges(a)
     if a['type'] not in TERRAINS:
-        points.append('énergie %s' % lettre if lettre else 'classe énergie à confirmer')
+        points.append('énergie %s' % lettre if lettre else 'classe énergie sur demande')
     points += [x[0].lower() + x[1:] for x in atouts(a) if not re.match(r'vue : (interne|rue)$', x, re.I)]
     ecriture = lecture_valide(a)
     textes = (list(ecriture['paragraphes']) + list(ecriture['complements'])) if ecriture else description(a)
@@ -1622,7 +1599,7 @@ def vue_bulle(a, fiche_en_ligne):
     if lettre and climat:
         textes.append('Classe énergie %s, classe climat %s.' % (lettre, climat))
     if a.get('energie'):
-        textes.append("Dépenses d'énergie estimées : %s." % a['energie'])
+        textes.append("Dépenses d'énergie estimées : %s par an%s." % (a['energie'].replace(' par an', ''), terrains.annee_des_prix(a)))
     if a.get('contact'):
         textes.append('Les visites de ce bien se font avec %s.' % a['contact']['nom'])
     return bulle.bien(a, titre=titre(a) + (', %s' % a['secteur'] if a.get('secteur') else ''), chemin=chemin_fiche(a),

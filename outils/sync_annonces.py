@@ -477,7 +477,7 @@ def synchronise(etat):
             else:
                 a['last_seen'] = now
             continue
-        tab = _terrains().relire(ref, {k: v for k, (_, v) in f['tableau'].items()})
+        tab = _terrains().relire(ref, {k: v for k, (_, v) in f['tableau'].items()}, tableau=True)
         compo = _terrains().relire(ref, {'compo': c['compo']})['compo']
         seg = c['chemin'].strip('/').split('/')
         typ = TYPES.get(seg[2], seg[2].replace('-', ' ').capitalize())
@@ -498,9 +498,11 @@ def synchronise(etat):
                    'description_expurgee': expurge(f['description']), 'mentions_agence': mentions}
         # Une panne de lecture, un OCR absent ou un diagnostic vide ne retire pas
         # une information déjà vérifiée pour cette référence. DPE et GES restent indépendants.
-        for cle in ('dpe', 'ges', 'dpe_kwh_m2_an', 'ges_kg_co2_m2_an', 'energie'):
+        etiquette = ('dpe', 'ges', 'dpe_kwh_m2_an', 'ges_kg_co2_m2_an', 'energie')
+        for cle in etiquette:
             if nouveau.get(cle) is None or (isinstance(nouveau.get(cle), str) and not nouveau[cle].strip()):
                 nouveau[cle] = (a or {}).get(cle)
+        nouveau.update(_terrains().relire(ref, {cle: nouveau[cle] for cle in etiquette}))
         nouveau['photos'] = photos(ref, f['photos'], (a or {}).get('photos', {}))
         if a is None and not lien_valide(lien_neutre(nouveau)):
             nouveau['lien_complet'] = True

@@ -1,8 +1,139 @@
 {
+ "349A": {
+  "dpe": {
+   "affiche": "D",
+   "juste": "C",
+   "relu_le": "2026-12-25"
+  },
+  "dpe_kwh_m2_an": {
+   "affiche": 185,
+   "juste": 153,
+   "relu_le": "2026-12-25"
+  }
+ },
+ "394": {
+  "dpe_kwh_m2_an": {
+   "affiche": 356,
+   "juste": 346,
+   "relu_le": "2026-12-25"
+  }
+ },
+ "431": {
+  "copropriete": {
+   "affiche": "NON",
+   "juste": "OUI",
+   "relu_le": "2026-12-25"
+  },
+  "copropriete_nb_lot": {
+   "affiche": "",
+   "juste": "198",
+   "relu_le": "2026-12-25"
+  },
+  "dpe": {
+   "affiche": "D",
+   "juste": "C",
+   "relu_le": "2026-12-25"
+  },
+  "dpe_kwh_m2_an": {
+   "affiche": 274,
+   "juste": 226,
+   "relu_le": "2026-12-25"
+  }
+ },
  "438": {
   "surfterrn": {
    "affiche": "1,59 ha",
    "juste": "15,88 ha",
+   "relu_le": "2026-12-25"
+  }
+ },
+ "441": {
+  "dpe_kwh_m2_an": {
+   "affiche": 58,
+   "juste": 48,
+   "relu_le": "2026-12-25"
+  }
+ },
+ "463": {
+  "dpe": {
+   "affiche": "D",
+   "juste": "C",
+   "relu_le": "2026-12-25"
+  },
+  "ges": {
+   "affiche": "B",
+   "juste": "A",
+   "relu_le": "2026-12-25"
+  }
+ },
+ "469": {
+  "surfterrn": {
+   "affiche": "352 m²",
+   "juste": "339 m²",
+   "relu_le": "2026-12-25"
+  }
+ },
+ "481": {
+  "copropriete_nb_lot": {
+   "affiche": "61",
+   "juste": "169",
+   "relu_le": "2026-12-25"
+  },
+  "dpe_kwh_m2_an": {
+   "affiche": 88,
+   "juste": 81,
+   "relu_le": "2026-12-25"
+  }
+ },
+ "501": {
+  "honoraires_vendeur": {
+   "affiche": "",
+   "juste": "OUI",
+   "relu_le": "2026-12-25"
+  }
+ },
+ "509": {
+  "dpe_kwh_m2_an": {
+   "affiche": 174,
+   "juste": 143,
+   "relu_le": "2026-12-25"
+  }
+ },
+ "510": {
+  "dpe_kwh_m2_an": {
+   "affiche": 244,
+   "juste": 201,
+   "relu_le": "2026-12-25"
+  },
+  "honoraires_vendeur": {
+   "affiche": "",
+   "juste": "OUI",
+   "relu_le": "2026-12-25"
+  }
+ },
+ "516": {
+  "copropriete_nb_lot": {
+   "affiche": "",
+   "juste": "32",
+   "relu_le": "2026-12-25"
+  }
+ },
+ "519": {
+  "honoraires_vendeur": {
+   "affiche": "",
+   "juste": "OUI",
+   "relu_le": "2026-12-25"
+  }
+ },
+ "527": {
+  "honoraires_vendeur": {
+   "affiche": "",
+   "juste": "OUI",
+   "relu_le": "2026-12-25"
+  },
+  "nbniveaux": {
+   "affiche": "2",
+   "juste": "3",
    "relu_le": "2026-12-25"
   }
  },
@@ -15,6 +146,27 @@
   "surf_carrez": {
    "affiche": "125 m²",
    "juste": "",
+   "relu_le": "2026-12-25"
+  }
+ },
+ "544-545": {
+  "nb_garage": {
+   "affiche": "1",
+   "juste": "",
+   "relu_le": "2026-12-25"
+  }
+ },
+ "545": {
+  "nb_garage": {
+   "affiche": "1",
+   "juste": "",
+   "relu_le": "2026-12-25"
+  }
+ },
+ "Mandat": {
+  "surfterrn": {
+   "affiche": "352 m²",
+   "juste": "339 m²",
    "relu_le": "2026-12-25"
   }
  }

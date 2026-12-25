@@ -39,7 +39,7 @@
         1
       ]
     },
-    "texte": "Arceau comptait en 2025 une école, une bibliothèque et un commerce de type épicerie ou supérette. La ligne Mobigo 105 vers Dijon distingue les arrêts Fouchanges, Village et Arcelot Les Charmes. Vérifiez celui que dessert le car choisi.",
+    "texte": "Arceau comptait en 2025 une école, une bibliothèque et un commerce de type épicerie ou supérette. La ligne Mobigo 105 relie le village à Dijon, avec trois arrêts, Fouchanges, Village et Arcelot Les Charmes.",
     "url": "https://www.viamobigo.fr/ftp/document/mobigo-lr105-gray-fontaine-francaise-dijon.pdf",
     "ancre": "Horaires du car Mobigo 105"
   },
@@ -61,7 +61,7 @@
         0
       ]
     },
-    "texte": "L’Insee comptait une école à Saulon-la-Rue en 2025. Il ne recensait ni épicerie, ni supérette, ni boulangerie-pâtisserie dans la commune. Pour les courses et les trajets vers Dijon, la fiche du car 112 distingue les arrêts de Saulon-la-Rue et de Saulon-la-Chapelle.",
+    "texte": "Saulon-la-Rue a son école. Les commerces sont dans les communes voisines. Le car 112 relie Dijon à Saulon-la-Rue et à Saulon-la-Chapelle.",
     "url": "https://www.viamobigo.fr/ftp/document/mobigo-lr112-seurre-corcelles-les-citeaux-dijon.pdf",
     "ancre": "Horaires du car Mobigo 112"
   },
@@ -83,7 +83,7 @@
         0
       ]
     },
-    "texte": "En 2025, l’Insee ne recensait ni école, ni épicerie, ni supérette, ni boulangerie-pâtisserie à Saint-Gervais-en-Vallière. Prévoyez les trajets vers les communes voisines. Pour la scolarité, vérifiez l’établissement avec la mairie avant de consulter les circuits régionaux.",
+    "texte": "À Saint-Gervais-en-Vallière, on vit à la campagne. Les écoles et les commerces sont dans les communes voisines, et la région organise le transport scolaire.",
     "url": "https://www.bourgognefranchecomte.fr/transport-scolaire-saone-et-loire",
     "ancre": "Transports scolaires en Saône-et-Loire"
   },
@@ -105,7 +105,7 @@
         10
       ]
     },
-    "texte": "À l’échelle de Dijon, l’Insee dénombrait 88 écoles, 19 collèges et 117 boulangeries-pâtisseries en 2025. Pour comparer les trajets dans le centre, les tramways T1 et T2 ont plusieurs arrêts en commun, dont Darcy et Godrans Les Halles.",
+    "texte": "Dijon comptait 88 écoles, 19 collèges et 117 boulangeries-pâtisseries en 2025. Dans le centre, les tramways T1 et T2 ont plusieurs arrêts en commun, dont Darcy et Godrans Les Halles.",
     "url": "https://static.divia.fr/pdf/thermo-lignes/thermo-t2.pdf",
     "ancre": "Plan du tram T2 et correspondances Divia"
   },
@@ -171,7 +171,7 @@
         1
       ]
     },
-    "texte": "Couchey comptait une école et une bibliothèque en 2025. L’Insee n’y recensait alors ni épicerie, ni supérette, ni boulangerie-pâtisserie. La ligne 113 dessert Couchey sur l’axe Beaune, Nuits-Saint-Georges et Dijon.",
+    "texte": "Couchey a une école et une bibliothèque. Pour les courses, on va dans les communes voisines. La ligne 113 dessert le village sur l’axe Beaune, Nuits-Saint-Georges et Dijon.",
     "url": "https://www.viamobigo.fr/ftp/document/mobigo-lr113-beaune-nuits-st-georges-dijon.pdf",
     "ancre": "Horaires du car Mobigo 113"
   },
@@ -215,7 +215,7 @@
         2
       ]
     },
-    "texte": "Beaune comptait 15 écoles, trois collèges et huit commerces de type épicerie ou supérette en 2025. Pour préparer les trajets dans l’agglomération, consultez les lignes du réseau Côte & Bus.",
+    "texte": "Beaune comptait 15 écoles, trois collèges et huit commerces de type épicerie ou supérette en 2025. Le réseau Côte & Bus dessert la ville et son agglomération.",
     "url": "https://www.beaunecoteetsud.com/vos-services/transports/cote-bus-le-reseau-de-transports-publics-de-lagglomeration/",
     "ancre": "Réseau Côte & Bus de l’agglomération de Beaune"
   },

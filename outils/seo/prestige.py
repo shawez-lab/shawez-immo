@@ -51,39 +51,38 @@ GUIDES = [
 
 # Slugs, surface, extrait indispensable, titre, description, vues, visite et sections.
 BIENS = [
- ('438-chateau-saint-gervais-en-valliere','chateau-saint-gervais-en-valliere',520,'10 hectares de bois',
+ ('438-chateau-saint-gervais-en-valliere','chateau-saint-gervais-en-valliere',520,'dont 10 de bois',
   'Château for sale in Saint-Gervais-en-Vallière',
   'An 18-room château near Beaune on a 39-acre estate, with seven bedrooms, three reception rooms, a separate guest house, gardens and woodland.',
   [('facade-principale-pelouse','Main façade of the château seen from the lawn'),('densemble-chateau-jardin','The château and garden at Saint-Gervais-en-Vallière'),('miroir','Gilt mirror between blue curtains inside the château')],
   '/videos/438-chateau-saint-gervais-en-valliere/', EN_C,
-  [('Inside the château','The entrance hall leads to a series of reception spaces. The house has three sitting rooms, a dining room, a boudoir and a kitchen. Look for the carved woodwork, mouldings, parquet and fireplaces in the interior photographs. The French count of 18 rooms includes living spaces. Seven are bedrooms.'),
-   ('The guest house and grounds','The separate guest house measures approximately 60 m² and has two bedrooms. The estate also includes a dovecote, barn, stables and cellars beneath the main building. The land covers 15.88 hectares, about 39 acres, including 10 hectares of woodland. Local farmers work part of it, so ask for the parcel plan before you travel. Closer to the house, the garden has clipped topiary and a pond.'),
-   ('Before travelling to Burgundy','Ask for a plan separating the main house from the guest accommodation and outbuildings. For a first remote viewing, follow the route from the arrival drive to the reception rooms, then ask to see the cellars and roof spaces. Request heating records for each occupied building.')]),
+  [('Inside the château','The house dates from the 18th century and was enlarged in the 19th. From the hall, with its old tiled floor, a wide staircase leads upstairs. There are three sitting rooms, a dining room and a boudoir. The panelling, the mouldings, the parquet floors and the period fireplaces are all still here. Seven of the 18 rooms are bedrooms.'),
+   ('The guest house and grounds','Clipped topiary and a pond sit close to the house. The estate covers 15.88 hectares, about 39 acres, including 10 hectares of woodland. A dovecote, a barn and stables stand in the grounds, and cellars run beneath the main building. A separate guest house of about 60 m² has a living room with its kitchen, a sitting room and two bedrooms. Local farmers work part of the land.'),
+   ('Seeing it from abroad','The house looks towards the Côte de Beaune, and the town of Beaune is fifteen minutes away. A first viewing by video can be arranged before you travel.')]),
  ('527-immeuble-beaune','historic-townhouse-beaune',360,'139,18',
   'Historic townhouse for sale in central Beaune',
   'A 360 m² hôtel particulier in Beaune with three apartments, a business unit, a courtyard, a vaulted cellar and a garage. Watch the English tour.',
   [('facade-couverte','Plant-covered façade and tower seen from the garden in Beaune'),('hauteur-cour','Overhead view of the courtyard and tree in Beaune'),('arbre','Tree and stone façade in the inner courtyard')],
   '/videos/beaune-hotel-particulier-anglais/', EN_B,
-  [('What is included in the sale?','In this listing, hôtel particulier means a private town mansion. The building is offered as a whole under one ownership. Three separate apartments and a professional unit are arranged around an inner courtyard. There is also a vaulted cellar, a terrace, garden space and a garage.'),
-   ('How the floor areas compare','The ground-floor apartment measures 42.36 m² under the French Carrez measurement. One floor up, the two-bedroom apartment has 139.18 m² of living space and a separate terrace. The apartment above was renovated in 2025. Its measured Carrez area is 117.03 m², while its total floor area is 138.72 m². These figures describe the same apartment.'),
-   ('Which spaces could you use straight away?','The independent professional unit measures 58.08 m². Ask for the current lease schedule before planning a move. Check the occupancy of each apartment and which lease includes use of the garage or garden. Confirm the cellar dimensions during the visit.')]),
+  [('A private town mansion','In France, a hôtel particulier is a private town mansion. This one dates from the 17th century and is sold as a whole. A tower with a tiled roof, a façade covered in leaves and a half-timbered gallery on stone columns surround the courtyard. A stone spiral staircase leads to the upper floors.'),
+   ('Three apartments, floor by floor','On the first floor, the 139.18 m² apartment has a green drawing room with its panelling, a blue one with painted beams, two bedrooms and a separate terrace. The second-floor apartment was renovated in 2025 and has its own heat pump. It measures 117.03 m² under the French Carrez rule and 138.72 m² of floor area. The ground-floor apartment, 42.36 m² Carrez, has one bedroom.'),
+   ('The rest of the property','An independent professional unit of 58.08 m² is vacant. A vaulted cellar of about 60 m² completes the sale. The second-floor lease includes a small garden and the use of the garage. The three fitted kitchens stay, and each apartment has its own water and electricity meters. A first viewing by video can be arranged before you travel.')]),
  ('441-maison-plombieres-les-dijon','architect-house-plombieres-les-dijon',153,'construite en 2023',
   'Modern house in Plombières-lès-Dijon',
   'A 153 m² three-bedroom home built in 2023 near Dijon. Explore the south-facing house, open kitchen, terrace and 770 m² plot on video.',
   [('facade-acces','Façade and garage entrance in Plombières-lès-Dijon'),('salon-ouvert','Living room opening onto the kitchen'),('terrasse','Terrace along the house at Plombières-lès-Dijon')],
   '/videos/441-maison-plombieres-les-dijon/', EN_B,
-  [('From the kitchen to the terrace','Built in 2023, this south-facing house has a large open-plan living room and kitchen. Wide openings connect the living space to a terrace overlooking the surrounding landscape. The plot measures 770 m².'),
-   ('Three bedrooms and three levels','The French listing counts five main rooms, including three bedrooms. The house has three levels, two bathrooms or shower rooms, a garage and two parking spaces. Ask for a floor plan showing each bedroom in relation to the living room and terrace.'),
-   ('Planning a remote visit','Start at the garage and follow the route to the kitchen with the camera at eye level. This makes changes in level easier to assess. Ask to see the terrace from inside the room and check the position of the afternoon sun. The house uses a heat pump and underfloor heating.')]),
+  [('From the kitchen to the terrace','The kitchen and living room open wide onto a paved terrace facing the hills, with no one overlooking. Built in 2023, the house faces south on a 770 m² plot.'),
+   ('Three bedrooms, three levels','The 153 m² are spread over three levels. The kitchen, with its island, and the living room form one large space. There are three bedrooms, two bathrooms or shower rooms, a garage and two parking spaces.'),
+   ('Heating and surroundings','A heat pump feeds the underfloor heating, and the house is rated A for both energy and emissions. The village schools and shops are close, and so are the Burgundy Canal and the walking trails. Dijon and the A38 are quick to reach. A first viewing by video can be arranged before you travel.')]),
  ('509-propriete-couchey','two-village-houses-couchey',141,'deux maisons',
   'Two renovated houses for sale in Couchey',
   'Two houses facing each other in a lane in Couchey, Burgundy. The 78 m² and 63 m² homes are sold together with two vaulted cellars and a parking space.',
   [('facade-cour','Courtyard façade with two roof windows in Couchey'),('sejour-poutre','Timber beam and wooden stairs in the living room'),('cuisine-ouverte','Open kitchen and dining table by the glazed door')],
   '', EN_C,
-  [('One purchase, two front doors','The two houses face each other across a small cul-de-sac in Couchey. The advertised 141 m² is the combined area. The houses have separate entrances, so a walk between them takes you outside.'),
-   ('The 78 m² house','A ground-floor bedroom has its own outside access, a shower and laundry area. Upstairs, the terrace leads into a 27 m² living space with an equipped kitchen. The top floor has another bedroom with a balcony and a shower room. The first vaulted cellar measures 25 m².'),
-   ('The 63 m² house','A 33 m² open kitchen and living space occupies the entrance level. Upstairs is a 22.5 m² bedroom with a shower area. The second vaulted cellar measures 30 m². The sale includes one parking space.'),
-   ('What to check in person','The larger house uses an air-to-water heat pump and the smaller house has electric heating. Request separate energy bills and check the access to each cellar. If you plan to use the houses independently, ask which entrance the parking space serves.')])
+  [('One purchase, two front doors','The two houses face each other in a small cul-de-sac in the old part of Couchey, on the wine slopes south of Dijon. They are sold together, 141 m² in all. You could live in one and have guests in the other, or let it.'),
+   ('The 78 m² house','On the ground floor, a bedroom has its own shower room and its own outside door. Above, the terrace leads into a 27 m² living room with an open kitchen. At the top, a bedroom of almost 14 m² has a balcony over the village roofs. Its vaulted cellar measures 25 m². Heating comes from a heat pump fitted in 2021.'),
+   ('The 63 m² house','The living room and kitchen share 33 m² under a thick timber beam. Upstairs, the 22.5 m² bedroom sits under the rafters, with its own shower room and a separate toilet. Its vaulted cellar measures 30 m² and the heating is electric. One parking space comes with the sale. A first viewing by video can be arranged before you travel.')])
 ]
 
 # Un acheteur étranger lit la taille d'un domaine en acres.
@@ -216,11 +215,14 @@ def translate(data,s,urls):
     for label,field in [('Energy rating','Classe énergie \\(DPE\\)'), ('Emissions','Émissions de gaz à effet de serre \\(GES\\)')]:
         m=re.search(field+r'\s*:\s*([A-G])\b',plain)
         facts.append(label+' '+m[1] if m else label+' on request')
-    budget=re.search(r"usage standard\s*:\s*entre ([0-9 ]+) € et ([0-9 ]+) €",plain)
+    budget=re.search(r"usage standard\s*:\s*(?:entre ([0-9 ]+) € et|environ) ([0-9 ]+) €",plain)
     if budget:
-        facts.append('Estimated yearly energy cost for standard use €'+budget[1].replace(' ',',')+' to €'+budget[2].replace(' ',','))
+        bornes=['€'+x.strip().replace(' ',',') for x in budget.groups() if x]
+        facts.append('Estimated yearly energy cost for standard use '+(' to '.join(bornes) if len(bornes)>1 else 'about '+bornes[0]))
     if "Prix honoraires d'agence inclus" in plain:
         facts.append('Agency fees included')
+    elif 'aucun honoraire à votre charge' in plain:
+        facts.append('No agency fees for the buyer')
     details=f'<p class="price">{cost}</p><p>{" · ".join(facts)}</p><p><a href="https://www.georisques.gouv.fr/">Property risks on Géorisques</a></p>'
     return page(fr,en,title,desc,photos,sections,actions,details,listing)
 
