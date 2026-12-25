@@ -216,6 +216,9 @@ async function videosDuMoment(env, request, jour) {
 // ManyChat ne transmet pas une vidéo partagée en privé : demander le bien ou son prix, jamais de renvoyer la vidéo.
 const PRECISION_VISITE = 'Merci pour votre message. Le bouton « Dossier du bien » ouvre tous mes biens en vente, avec les photos et les prix. Dites-moi lequel vous avez vu, ou simplement le prix affiché dans la vidéo, et vos disponibilités en semaine. On cale la visite ensemble.';
 const PRECISION_AVANT_2112 = 'Pouvez-vous me renvoyer la vidéo ou me dire de quel bien il s’agit ? Je pourrai vous envoyer le bon dossier et voir avec vous quand le visiter.';
+// « Commente PODCAST » (dm_post = mot:podcast) : aucun logement derrière. Texte fixe, un seul lien, aucun appel au modèle.
+const PODCAST = 'https://shawez-immo.com/podcast/';
+const TEXTE_PODCAST = 'Tous les épisodes du podcast sont ici, celui de la vidéo aussi. Tu me diras lequel t’a le plus parlé ?';
 const motsVisite = s => sansAccents(s).replace(/[^a-z0-9]+/g, ' ').trim();
 // Sans PDF dédié, la fiche publique du bien est son dossier. Vaut pour tout bien en vente relié par
 // un mot-clé, un Reel du registre, son nom ou son prix exact. Un bien sous offre ou retiré garde son propre circuit.
@@ -1098,6 +1101,29 @@ export async function onRequest({ request, env }) {
       }
       await noter('out', t, 'sejour');
       return json(200, { ...blocManyChat(t, { lien: sejour.lien }, true), envoyer: 'oui', origine: 'sejour', cout: 0 });
+    }
+    // PODCAST : mêmes garde-fous que VISITE (exclusions, STOP, limite de messages, contrôles D1), puis le lien des épisodes.
+    // Une seule fois par personne : le lien est le même sous toutes les vidéos du podcast.
+    if (/^mot:podcast$/i.test(post || '') && !prive && source !== 'whatsapp' && intention !== 'vendre') {
+      if (base && !test) {
+        const deja = await etatDm('lecture_doublon', () => base.prepare(`SELECT 1 FROM dm_instagram WHERE contact=?1 AND origine='podcast' LIMIT 1`).bind(contact).first());
+        if (deja) return sansMessage('doublon_podcast');
+      }
+      const nom = /^[\p{L}][\p{L}'’ -]{0,25}$/u.test(prenom || '') ? ' ' + prenom : '';
+      const texte = (dejaEcrit ? '' : `Salut${nom} !\n`) + TEXTE_PODCAST;
+      if (!await reserverSortie()) return sansMessage('doublon');
+      if (base && !test) {
+        // Deux commentaires rapprochés sous deux vidéos : un seul message, même s'ils arrivent en même temps.
+        const cle = await sha256(JSON.stringify(['podcast', contact]));
+        const pris = await etatDm('reservation_podcast', () => base.prepare('INSERT OR IGNORE INTO dm_sorties (cle) VALUES (?) RETURNING cle').bind(cle).first());
+        if (!pris) return sansMessage('doublon_podcast');
+        await ecritureDm('ecriture_journal', () => base.prepare('INSERT OR IGNORE INTO dm_instagram VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)')
+          .bind(evenement, contact, compte, idReel(post), '', jour, 'podcast', 0, 0, 0, new Date().toISOString()).run());
+        await noter('out', texte, '');
+      }
+      return json(200, { version: 'v2', content: { type: 'instagram', messages: [{ type: 'text', text: texte,
+        buttons: [{ type: 'url', caption: '🎙️ Voir les épisodes', url: PODCAST }] }] },
+        message: texte, fiche_url: PODCAST, bien_ref: '', envoyer: 'oui', origine: 'podcast', cout: 0 });
     }
     // VISITE avant le raccourci par media_id, la mémoire du fil et tout appel au modèle.
     // Les exclusions, le STOP, la limite de messages et les contrôles D1 précèdent ce point.

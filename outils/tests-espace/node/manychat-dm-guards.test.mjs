@@ -1010,3 +1010,76 @@ test('Le rappel d’abonnement garde le « tu » ou le « vous » du message', a
   assert.match(body.message, /abonne-toi à @shawez_immo/);
   assert.doesNotMatch(body.message, /vous/);
 });
+
+// « Commente PODCAST » : l'automatisation ManyChat envoie post=mot:podcast, sans texte ni vidéo.
+const PODCAST = {source:'reel', post:'mot:podcast', comment:'', event_id:''};
+const PAGE_PODCAST = 'https://shawez-immo.com/podcast/';
+function verifierPodcast(f, {status, body}) {
+  assert.equal(status, 200);
+  assert.equal(body.envoyer, 'oui');
+  assert.equal(body.origine, 'podcast');
+  assert.equal(body.bien_ref, '');
+  assert.equal(body.fiche_url, PAGE_PODCAST);
+  assert.equal(body.content.messages.length, 1);
+  const [bloc] = body.content.messages;
+  assert.equal(bloc.text, body.message);
+  assert.deepEqual(bloc.buttons.map(b => [b.type, b.url]), [['url', PAGE_PODCAST]]);
+  assert.doesNotMatch(body.message, /visite|logement|bien|estim|prix|\bvous\b|—/i);
+  assert.ok(body.message.length <= 640);
+  assert.equal(f.modelCalls, 0);
+}
+test('PODCAST donne le lien des épisodes, sans modèle ni logement', async t => {
+  const f = visite(t);
+  const r = await f.call(PODCAST);
+  verifierPodcast(f, r);
+  assert.match(r.body.message, /^Salut Test !\n/);
+  assert.equal(nbSorties(f), 1);
+  assert.equal(f.sql.prepare("SELECT origine FROM dm_instagram").get().origine, 'podcast');
+});
+test('PODCAST sans prénom utilisable garde une phrase juste', async t => {
+  const f = visite(t);
+  verifierPodcast(f, await f.call({...PODCAST, first_name:'{{first_name}}'}));
+  assert.match(f.sql.prepare("SELECT texte FROM dm_fil WHERE sens='out'").get().texte, /^Salut !\n/);
+});
+test('PODCAST une seule fois par personne, même sous une autre vidéo ou un autre jour', async t => {
+  const f = visite(t);
+  verifierPodcast(f, await f.call(PODCAST));
+  assert.equal((await f.call({...PODCAST, event_id:'autre-video'})).body.raison, 'doublon');
+  f.sql.exec("UPDATE dm_instagram SET jour='2026-01-01', cree='2026-01-01T00:00:00.000Z'");
+  assert.equal((await f.call({...PODCAST, event_id:'autre-jour'})).body.raison, 'doublon_podcast');
+  assert.equal(nbSorties(f), 1);
+});
+test('Deux PODCAST en même temps donnent un seul message', async t => {
+  const f = visite(t);
+  const r = await Promise.all([f.call({...PODCAST, event_id:'a'}), f.call({...PODCAST, event_id:'b'})]);
+  assert.equal(r.filter(x => x.body.envoyer === 'oui').length, 1);
+  assert.equal(nbSorties(f), 1);
+});
+for (const ordre of ['général puis podcast','podcast puis général','ensemble','ensemble inversé']) {
+  test('PODCAST garde la priorité sur le message général, ' + ordre, async t => {
+    const f = visite(t);
+    const appels = ordre === 'général puis podcast' || ordre === 'ensemble' ? [VIDE_GENERAL, PODCAST] : [PODCAST, VIDE_GENERAL];
+    const r = ordre.startsWith('ensemble') ? await Promise.all(appels.map(x => f.call(x))) : [await f.call(appels[0]), await f.call(appels[1])];
+    vieillir(f);
+    r.push(await f.call(VIDE_GENERAL));
+    assert.deepEqual(r.filter(x => x.body.envoyer === 'oui').map(x => x.body.origine), ['podcast']);
+    assert.equal(nbSorties(f), 1);
+  });
+}
+test('PODCAST respecte le STOP, les exclusions et la limite de messages', async t => {
+  const f = visite(t);
+  assert.equal((await f.call({...PODCAST, ig_username:'excluded-fixture'})).body.raison, 'regle9');
+  await f.call({source:'dm', post:'dm', comment:'STOP'});
+  assert.equal((await f.call(PODCAST)).body.raison, 'stop');
+  const g = visite(t); g.seedResponses(2);
+  assert.equal((await g.call(PODCAST)).body.origine, 'relais_shawez');
+  const h = visite(t); h.seedResponses(3);
+  assert.equal((await h.call(PODCAST)).body.envoyer, 'non');
+});
+test('PODCAST : une panne de réservation ou de journal ne laisse rien partir', async t => {
+  for (const debut of ['INSERT OR IGNORE INTO dm_sorties', 'INSERT OR IGNORE INTO dm_instagram', "SELECT 1 FROM dm_instagram WHERE contact=?1 AND origine='podcast'"]) {
+    const f = visite(t);
+    f.fault = x => x.query.startsWith(debut) ? unavailable() : null;
+    blocked(await f.call(PODCAST));
+  }
+});
