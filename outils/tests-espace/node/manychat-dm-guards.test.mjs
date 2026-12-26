@@ -518,6 +518,29 @@ for (const [cas, data] of Object.entries({
   });
 }
 
+for (const [cas, jusqu_au, post, attendu, absent] of [
+  ['avant le jour fixé', '2099-12-31', 'mot:notredame', /mardi 5 janvier, entre 14 h 45 et 16 h 15\. Quelle heure/, /Quels jours/],
+  ['le jour fixé passé', '2000-01-01', 'mot:notredame', /Quels jours et à quelles heures/, /janvier/],
+  ['avant le jour fixé, en anglais', '2099-12-31', 'Dg-4C5otgTD', /Tuesday 5 January, between 2:45 and 4:15 pm/, /Which days|janvier/],
+]) {
+  test('Visites groupées, ' + cas, async t => {
+    const f = visite(t);
+    f.registre.dossiers_visite['notre-dame'].visites.jusqu_au = jusqu_au;
+    const reponse = await f.call({...VISITE_ND, post});
+    verifierPDF(f, reponse, post === 'Dg-4C5otgTD');
+    assert.match(reponse.body.message, attendu);
+    assert.doesNotMatch(reponse.body.message, absent);
+    assert.ok(reponse.body.message.length <= 640);
+  });
+}
+test('Sans jour fixé dans le registre, la question habituelle reste', async t => {
+  const f = visite(t);
+  delete f.registre.dossiers_visite['notre-dame'].visites;
+  const reponse = await f.call(VISITE_ND);
+  verifierPDF(f, reponse);
+  assert.match(reponse.body.message, /Quels jours et à quelles heures/);
+});
+
 for (const [cas, data] of Object.entries({
   'mot:infos générique': GENERAL,
   'commentaire vide': {...GENERAL, comment: ''},

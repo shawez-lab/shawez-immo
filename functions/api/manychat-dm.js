@@ -323,7 +323,10 @@ async function dossierVisite(env, request, { jour, post, commentaire, aveugle, r
     throw new BienIndisponible();
   }
   const en = d.reels?.[id] === 'en' && !!d.message_en;
-  return { bien, pdf: d.pdf, video: d.video, en, texte: en ? d.message_en : d.message, cle: 'mot:' + d.mot };
+  // « visites » : jour de visites groupées déjà fixé. Jusqu'à la veille, la réponse donne ce jour et ses heures
+  // au lieu de demander des disponibilités (règle de Shawez du 21/12/2026) ; ensuite la question habituelle revient.
+  const jourFixe = d.visites?.jusqu_au >= jour ? (en ? d.visites.message_en : d.visites.message) || '' : '';
+  return { bien, pdf: d.pdf, video: d.video, en, jourFixe, texte: en ? d.message_en : d.message, cle: 'mot:' + d.mot };
 }
 
 function reponseVisite(d, prenom, dejaEcrit, fil, publicIg) {
@@ -333,8 +336,8 @@ function reponseVisite(d, prenom, dejaEcrit, fil, publicIg) {
     const texte = salut + PRECISION_VISITE;
     return blocManyChat(texte, null, true);
   }
-  const question = d.en ? 'Which days and times would work for you to come and see it?' :
-    'Quels jours et à quelles heures seriez-vous disponible pour une visite ?';
+  const question = d.jourFixe || (d.en ? 'Which days and times would work for you to come and see it?' :
+    'Quels jours et à quelles heures seriez-vous disponible pour une visite ?');
   const texte = avecRappelAbo(salut + d.texte + '\n' + question, fil, { commentairePublic: publicIg, en: d.en });
   if (texte.length > 640) throw new BienIndisponible();
   const buttons = d.video ? [
