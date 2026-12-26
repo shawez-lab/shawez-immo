@@ -2,7 +2,7 @@ import { requeteModele } from '../_lib/modele.js';
 import { listePrivee } from '../_lib/exclusions-privees.js';
 import { sha256 } from '../_lib/base.js';
 import { creneauxLibres, reglage } from '../_lib/agenda.js';
-import { controle, disponibilites, estLocation, nettoyer, texteDisponibilites, CORRECTIONS } from '../_lib/reponse-lead.js';
+import { controle, disponibilites, estAcheteurProprietaire, estLocation, nettoyer, phraseProprietaire, texteDisponibilites, CORRECTIONS } from '../_lib/reponse-lead.js';
 
 /* /api/lead-tri — Étape 2 du cahier des charges API : tri et première réponse des leads (mails de portails, formulaires).
 
@@ -198,6 +198,15 @@ async function journal(env) {
   return env.DB;
 }
 
+/* Les acheteurs qui ont écrit dans les 48 heures avant ce mail. */
+async function acheteursProches(base, recu) {
+  const lu = Date.parse(recu), fin = Number.isNaN(lu) ? Date.now() : lu;
+  const { results } = await base.prepare(`SELECT r.resultat FROM leads_tri t JOIN leads_reponses r ON r.id = t.id
+      WHERE t.categorie = 'acheteur' AND t.recu >= ?1 AND t.recu < ?2 ORDER BY t.recu DESC LIMIT 4`)
+    .bind(new Date(fin - 48 * 3600000).toISOString(), new Date(fin).toISOString()).all();
+  return (results || []).map((x) => JSON.parse(x.resultat));
+}
+
 /* Une liste JSON de textes rangée dans un réglage ; vide si elle manque ou ne se lit pas. */
 function lireListe(valeur) {
   try { const l = JSON.parse(valeur || '[]'); return Array.isArray(l) ? l.map(String) : []; } catch (e) { return []; }
@@ -379,7 +388,12 @@ export async function onRequest({ request, env }) {
       return a.res;
     };
     let res = null, usage = null, origine = 'claude';
-    try {
+    const proprietaire = estAcheteurProprietaire(mail);
+    if (proprietaire) {
+      const proches = base ? await acheteursProches(base, mail.recu).catch((e) => { console.log('lead-tri acheteurs', e.message); return []; }) : [];
+      origine = 'seloger';
+      res = { categorie: 'vendeur', serieux: true, raison: 'acheteur déjà propriétaire', notification: phraseProprietaire(proches) };
+    } else try {
       res = await lireAnalyse();
       if (!res || !res.categorie) origine = 'secours_json';
       else {
@@ -402,6 +416,7 @@ export async function onRequest({ request, env }) {
     const emailFiable = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(mail.de || '');
     const aLaMain = base ? lireListe(await reglage(base, 'lead_refs_a_la_main')) : [];
     if (!res || !res.categorie) { decision = 'brouillon'; raisonDecision = 'analyse_impossible'; }
+    else if (proprietaire) { decision = 'rappel'; raisonDecision = 'acheteur_proprietaire'; }
     else if (['professionnel', 'spam'].includes(res.categorie)) { decision = 'rien'; raisonDecision = res.categorie; }
     // Trois cas où une réponse toute seule dirait une chose fausse, ou répondrait à la place d'un autre : une personne s'en charge
     else if (res.location === true) { decision = 'rappel'; raisonDecision = 'location'; res.reponse = null; }

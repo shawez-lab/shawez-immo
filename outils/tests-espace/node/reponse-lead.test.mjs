@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {test} from 'node:test';
-import {controle, disponibilites, estLocation, nettoyer, texteDisponibilites, SIGNATURE} from '../../../functions/_lib/reponse-lead.js';
+import {controle, disponibilites, estLocation, nettoyer, phraseProprietaire, texteDisponibilites, SIGNATURE} from '../../../functions/_lib/reponse-lead.js';
 import {creneaux} from '../../../functions/_lib/suivi.js';
 import {onRequest} from '../../../functions/api/lead-tri.js';
 
@@ -146,6 +146,28 @@ test('location, référence inconnue, référence gardée par l\'agence : à rap
   }
   const portail = await passage(t, {mail: {objet: 'Locataire intéressé'}, modele: [analyse(BONNE)]});
   assert.equal(portail.r.raison_decision, 'location'); assert.equal(portail.r.reponse, null);
+});
+
+test('SeLoger signale un acheteur déjà propriétaire : à rappeler avec son nom probable, sans modèle ni réponse', async t => {
+  const signal = {id: 'signal-1', de: '', nom_expediteur: 'My SeLoger Pro', objet: "Mandat potentiel auprès d'un acquéreur", corps: "Un acquéreur a mentionné être actuellement propriétaire.\nNe passez pas à côté d'un potentiel mandat"};
+  const {base} = await passage(t, {mail: {recu: '2027-02-06T08:00:00.000Z', id: 'ancien'}, modele: [analyse(BONNE, {prenom: 'Ancienne'})]});
+  await passage(t, {base, mail: {recu: '2027-02-08T08:30:00.000Z'}, modele: [analyse(BONNE, {nom: 'Exemple'})]});
+  const demain = new Date('2027-02-09T09:00:00Z'), recu = '2027-02-09T08:50:00.000Z';
+  const {r, demandes} = await passage(t, {base, maintenant: demain, mail: {...signal, recu}});
+  assert.equal(demandes.length, 0); assert.equal(r.decision, 'rappel'); assert.equal(r.raison_decision, 'acheteur_proprietaire');
+  assert.equal(r.categorie, 'vendeur'); assert.equal(r.reponse, null); assert.equal(r.cout, 0);
+  assert.equal(r.notification, "SeLoger signale un acheteur déjà propriétaire, sans doute Lucie Exemple, réf. 700. Lui demander s'il vend.");
+  assert.deepEqual({...base.prepare("SELECT categorie, decision, origine FROM leads_tri WHERE id = 'signal-1'").get()}, {categorie: 'vendeur', decision: 'rappel', origine: 'seloger'});
+  const seul = await passage(t, {maintenant: demain, mail: {...signal, recu}});
+  assert.match(seul.r.notification, /aucune demande notée/);
+  // Une publicité de SeLoger qui parle de mandats reste une publicité
+  const pub = await passage(t, {mail: {...signal, id: 'pub-1', corps: 'Gagnez plus de mandats avec notre offre.'}, modele: [{categorie: 'spam'}]});
+  assert.equal(pub.r.decision, 'rien');
+});
+
+test('deux acheteurs possibles : les deux noms, sans choisir', () => {
+  assert.equal(phraseProprietaire([{prenom: 'Lucie', nom: 'Exemple', bien_ref: '700'}, {prenom: 'Paul', ref_citee: '701'}]),
+    "SeLoger signale un acheteur déjà propriétaire, peut-être Lucie Exemple, réf. 700 ou Paul, réf. 701. Lui demander s'il vend.");
 });
 
 test('bien retiré : la réponse part sans proposer de visite', async t => {

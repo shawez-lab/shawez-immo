@@ -28,6 +28,19 @@ export function estLocation(mail) {
   return /locataire (est )?int[ée]ress|candidat(ure)? (à la )?locat|demande de location|(€|euros?) ?(\/|par) ?mois (cc|charges)/i.test(`${(mail && mail.objet) || ''}\n${(mail && mail.corps) || ''}`);
 }
 
+/* « Mandat potentiel auprès d'un acquéreur » : SeLoger prévient, environ un jour après une demande, qu'un acheteur est déjà
+   propriétaire, sans dire lequel. C'est un vendeur possible, pas une publicité. */
+export function estAcheteurProprietaire(mail) {
+  return /mandat potentiel/.test(sansAccents(mail && mail.objet)) && /acquereur[^.]{0,80}proprietaire/.test(sansAccents(mail && mail.corps));
+}
+
+/* La ligne pour Shawez, avec les acheteurs qui ont écrit juste avant (résultats du tri, du plus récent au plus ancien). */
+export function phraseProprietaire(acheteurs = []) {
+  const noms = acheteurs.map((a) => [[a.prenom, a.nom].filter(Boolean).join(' '), a.bien_ref || a.ref_citee ? `réf. ${a.bien_ref || a.ref_citee}` : ''].filter(Boolean).join(', ')).filter(Boolean);
+  const qui = noms.length > 1 ? `peut-être ${noms.join(' ou ')}` : noms.length ? `sans doute ${noms[0]}` : "aucune demande notée les deux jours d'avant";
+  return `SeLoger signale un acheteur déjà propriétaire, ${qui}. Lui demander s'il vend.`;
+}
+
 /* Les jours à proposer, à partir de la sortie de creneauxLibres(). null si aucun jour n'est libre. */
 export function disponibilites({ jours, agenda } = {}, now = new Date()) {
   const precis = agenda === 'relie', liste = [];
