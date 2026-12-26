@@ -91,6 +91,9 @@ def nombre(s):
     m = re.search(r'\d+(?:\.\d+)?', s)
     return float(m.group(0)) if m else None
 
+# Commune écrite par l'agence, gardée le temps du passage : elle sert à la retirer des textes d'un bien discret.
+VRAIES_COMMUNES = {}
+
 def cartes(page_html):
     out = []
     for m in re.finditer(r'<article class="property-listing-v3__item[ "].*?</article>', page_html, re.S):
@@ -109,6 +112,8 @@ def cartes(page_html):
                     'cp': T((re.search(r'title__content-2">(.*?)</span>', a, re.S) or [None, ''])[1]).strip('()'),
                     'prix': nombre(T((re.search(r'price-value">(.*?)</span>', a, re.S) or [None, ''])[1])),
                     'mentions': [s for s in statut if s]})
+        VRAIES_COMMUNES[out[-1]['ref']] = out[-1]['commune']
+        out[-1] = _lieux().carte_discrete(out[-1])
     return out
 
 def lignes_tableau(s):
@@ -264,6 +269,11 @@ def fr_nombre(x, dec=False):
         return ('%.2f' % x).rstrip('0').rstrip('.').replace('.', ',')
     return '{:,}'.format(int(round(x))).replace(',', '\u202f')
 
+def _lieux():
+    sys.path.insert(0, os.path.join(ROOT, 'outils', 'biens'))
+    import lieux
+    return lieux
+
 def _terrains():
     """Unité des surfaces de terrain et cases déjà relues (outils/biens/terrains.py)."""
     sys.path.insert(0, os.path.join(ROOT, 'outils', 'biens'))
@@ -306,7 +316,7 @@ def titre(a):
         bits.append('%d pièce%s' % (a['pieces'], 's' if a['pieces'] > 1 else ''))
     if a.get('surface'):
         bits.append('%s m²' % fr_nombre(a['surface']))
-    t = ' '.join(bits[:1]) + (' ' + ', '.join(bits[1:]) if len(bits) > 1 else '') + ' à ' + a['commune']
+    t = ' '.join(bits[:1]) + (' ' + ', '.join(bits[1:]) if len(bits) > 1 else '') + ' ' + _lieux().a_lieu(a['commune'])
     if len(t) > 58:
         t = t[:57].rsplit(' ', 1)[0] + '…'
     return verifie_public(t, 'titre ' + a['ref'])
@@ -321,7 +331,7 @@ def texte_post(a):
     det = []
     if a.get('pieces'): det.append('%d pièce%s' % (a['pieces'], 's' if a['pieces'] > 1 else ''))
     if a.get('surface'): det.append('%s m²' % fr_nombre(a['surface'], True))
-    p = ['%s%s à %s.' % (a['type'], (' de ' + ', '.join(det) + ',') if det else '', a['commune'])]
+    p = ['%s%s %s.' % (a['type'], (' de ' + ', '.join(det) + ',') if det else '', _lieux().a_lieu(a['commune']))]
     if a.get('prix'):
         p.append('Prix : %s €, honoraires inclus.' % fr_nombre(a['prix']))
     if at:
@@ -478,6 +488,8 @@ def synchronise(etat):
                 a['last_seen'] = now
             continue
         tab = _terrains().relire(ref, {k: v for k, (_, v) in f['tableau'].items()}, tableau=True)
+        if ref in _lieux().DISCRETS:
+            tab = {k: v for k, v in tab.items() if k not in ('cp', 'codepostal', 'ville', 'commune')}
         compo = _terrains().relire(ref, {'compo': c['compo']})['compo']
         seg = c['chemin'].strip('/').split('/')
         typ = TYPES.get(seg[2], seg[2].replace('-', ' ').capitalize())
@@ -495,7 +507,7 @@ def synchronise(etat):
                    'caracteristiques': tab, 'energie': f['energie'], 'dpe': f.get('dpe'), 'ges': f.get('ges'),
                    'dpe_kwh_m2_an': f.get('dpe_kwh_m2_an'), 'ges_kg_co2_m2_an': f.get('ges_kg_co2_m2_an'),
                    'honoraires_texte': f.get('honoraires_texte'), 'visite_virtuelle': f.get('visite_virtuelle'),
-                   'description_expurgee': expurge(f['description']), 'mentions_agence': mentions}
+                   'description_expurgee': _lieux().texte_discret(ref, expurge(f['description']), VRAIES_COMMUNES.get(ref)), 'mentions_agence': mentions}
         # Une panne de lecture, un OCR absent ou un diagnostic vide ne retire pas
         # une information déjà vérifiée pour cette référence. DPE et GES restent indépendants.
         etiquette = ('dpe', 'ges', 'dpe_kwh_m2_an', 'ges_kg_co2_m2_an', 'energie')
@@ -511,7 +523,7 @@ def synchronise(etat):
         if a is None:
             nouveau.update(first_seen=now, last_seen=now, status=statut, status_changed=now)
             etat['annonces'][ref] = nouveau
-            log.append('Nouvelle annonce %s : %s à %s, %s.' % (ref, typ, c['commune'], ('%s €' % fr_nombre(c['prix'])) if c['prix'] else 'prix non affiché par l\'agence'))
+            log.append('Nouvelle annonce %s : %s %s, %s.' % (ref, typ, _lieux().a_lieu(c['commune']), ('%s €' % fr_nombre(c['prix'])) if c['prix'] else 'prix non affiché par l\'agence'))
             continue
         ancien_prix, ancien_statut = a.get('prix'), a['status']
         if any(a.get(k)!=nouveau.get(k) for k in ('dpe','ges','dpe_kwh_m2_an','ges_kg_co2_m2_an')):
@@ -707,7 +719,7 @@ def jsonld(txt, grille):
     g[:] = [x for x in g if x.get('@type') not in ('ItemList',)]
     items = []
     for i, a in enumerate(grille, 1):
-        bien = {'@type': SCHEMA.get(a['type'], 'Place'), 'name': titre(a), 'address': {'@type': 'PostalAddress', 'addressLocality': a['commune'], 'postalCode': a['cp'], 'addressCountry': 'FR'}}
+        bien = {'@type': SCHEMA.get(a['type'], 'Place'), 'name': titre(a), 'address': _lieux().adresse_ld(a)}
         if a.get('pieces'): bien['numberOfRooms'] = a['pieces']
         if a.get('surface'): bien['floorSize'] = {'@type': 'QuantitativeValue', 'value': a['surface'], 'unitCode': 'MTK'}
         offre_prix = {'price': a['prix'], 'priceCurrency': 'EUR'} if a.get('prix') else {}

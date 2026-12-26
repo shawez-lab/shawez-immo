@@ -625,7 +625,7 @@ BIENS_PHOTOS = [
 # commune de chaque référence (source : annonces.json, relevé le 31/10/2026)
 BIEN_COMMUNE = {
  '383': 'Dijon', '394': 'Dijon', '403': 'Arceau', '412': 'Dijon', '415': 'Dijon', '425': 'Dijon',
- '431': 'Dijon', '433': 'Saulon-la-Rue', '438': 'Saint-Gervais-en-Vallière', '441': 'Plombières-lès-Dijon',
+ '431': 'Dijon', '433': 'Saulon-la-Rue', '438': 'Près de Beaune', '441': 'Plombières-lès-Dijon',
  '446': 'Dijon', '450': 'Dijon', '452': 'Dijon', '452IMMEUBLE': 'Dijon', '455': 'Dijon', '460': 'Dijon',
  '461': 'Dijon', '461BALI': 'Dijon', '463': 'Dijon', '464': 'Dijon', '467': 'Dijon', '471': 'Dijon',
  '474': 'Dijon', '481': 'Dijon', '483': 'Dijon', '486': 'Dijon', '493': 'Dijon',
@@ -875,7 +875,7 @@ malain marcilly-sur-tille marsannay-la-cote meloisey messigny-et-vantoux meursau
 mont-saint-jean montbard monthelie morey-saint-denis neuilly-crimolois neuilly-les-dijon nolay
 nuits-saint-georges ouges pernand-vergelesses perrigny-les-dijon perrigny-sur-l-ognon plombieres-les-dijon
 pommard pontailler-sur-saone pouilly-en-auxois puligny-montrachet quetigny recey-sur-ource
-remilly-sur-tille ruffey-les-echirey saint-apollinaire saint-aubin saint-gervais-en-valliere
+remilly-sur-tille ruffey-les-echirey saint-apollinaire saint-aubin pres-de-beaune
 saint-jean-de-losne saint-julien saint-romain saint-seine-l-abbaye saint-usage sainte-marie-la-blanche
 salives santenay saulieu saulon-la-rue savigny-le-sec savigny-les-beaune selongey semur-en-auxois
 sennecey-les-dijon seurre sombernon talant tart thorey-en-plaine til-chatel varois-et-chaignot

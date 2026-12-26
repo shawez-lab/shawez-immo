@@ -23,10 +23,11 @@ export const listeDesBiens = (biens) => (biens.length
   ? `Les biens à vendre aujourd'hui, un par ligne. Il n'y en a pas d'autre :\n${biens.map((b) => b.ligne).join('\n')}`
   : `La liste des biens n'est pas disponible : tu n'en cites aucun et tu donnes ${SITE}/biens-a-vendre-dijon/.`);
 
-/* Fiche du bien, son film, ou sa page en anglais : /biens/438-chateau-x/, /videos/438-chateau-x/, /en/chateau-x/. */
+/* Fiche du bien, son film, ou sa page en anglais : /biens/438-chateau-x/, /videos/438-chateau-x/, /en/chateau-x/.
+   « pres-de » devient « near » dans l'adresse anglaise. */
 function bienDeLaPage(biens, page) {
   const p = String(page || '').split(/[?#]/)[0].replace(/\/*$/, '/');
-  return biens.find((b) => b.fiche && [b.chemin, b.chemin.replace('/biens/', '/videos/'), b.chemin.replace(/^\/biens\/[^-]+-/, '/en/')].includes(p));
+  return biens.find((b) => b.fiche && [b.chemin, b.chemin.replace('/biens/', '/videos/'), b.chemin.replace(/^\/biens\/[^-]+-/, '/en/').replace('-pres-de-', '-near-')].includes(p));
 }
 
 /* Deux fiches au plus : celle de la page, puis celle du bien cité en dernier. « textes » va du plus ancien au plus récent. */

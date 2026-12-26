@@ -24,6 +24,7 @@
 
    Résultat : { cle, precis } un bien, { choix, lien ou lot, precis } plusieurs biens possibles,
    { indisponible: { type, commune, recherche }, precis } plus rien de ce genre à vendre là-bas, ou null. */
+import { aLieu, lieuDiscret } from './lieu.js';
 
 export const sansAccents = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const enMots = (s) => ` ${sansAccents(s).replace(/[^a-z0-9]+/g, ' ').trim()} `;
@@ -189,7 +190,7 @@ function parPrix(texte, registre, annonces) {
   // Plusieurs biens du même type, dans la même ville, à ce prix : on le dit, sans en choisir un au hasard.
   const [a, ...autres] = refs.map(r => annonces[r]);
   const pareils = a?.type && refs.length <= CHOIX_MAX && autres.every(b => b?.type === a.type && b.commune === a.commune);
-  return pareils ? { choix: `${EN_LETTRES[refs.length]} ${a.type.toLowerCase()}s à ${a.commune} à ${enEuros(Math.round(Number(a.prix)))} chacun`, precis: true, ...(lot ? { lot } : {}) } : null;
+  return pareils ? { choix: `${EN_LETTRES[refs.length]} ${a.type.toLowerCase()}s ${aLieu(a.commune)} à ${enEuros(Math.round(Number(a.prix)))} chacun`, precis: true, ...(lot ? { lot } : {}) } : null;
 }
 
 // Type demandé → types du catalogue. « Appartement » ne ramène pas les studios : la personne l'aurait dit.
@@ -222,7 +223,9 @@ const AUTOUR_DE_DIJON = / (autour|alentours?|environs?|proches?|pres|peripherie|
 
 // « Neuilly » suffit pour Neuilly-Crimolois, mais « Fontaine-lès-Dijon » n'est pas Dijon
 // et « Bligny-lès-Beaune » n'est ni Bligny-sur-Ouche ni Beaune.
+// Un bien « Près de Beaune » répond à qui cherche à Beaune : son vrai village ne s'écrit nulle part.
 function communeCitee(commune, mots) {
+  if (lieuDiscret(commune)) return communeCitee(commune.replace(/^\S+ (de |d['’])/, ''), mots);
   const entier = enMots(commune).trim();
   const noms = entier.split(' ');
   if (noms.length > 1 && mots.includes(` ${entier} `)) return true;
@@ -270,7 +273,7 @@ function dansLeCatalogue(mots, annonces, budget) {
   if (!dispo.length && citees.length) {
     const types = [...new Set(trouves.map(([, a]) => a.type.toLowerCase()))];
     const type = pieces ? `T${pieces}` : demandes.length === 1 ? demandes[0][0] : types.length === 1 ? types[0] : '';
-    return { indisponible: { type, commune: ailleurs[0] || 'Dijon', recherche: true }, precis: true };
+    return { indisponible: { type, commune: ailleurs.find(c => !lieuDiscret(c)) || 'Dijon', recherche: true }, precis: true };
   }
   if (!dispo.length) return null;
   const liste = dispo.map(([ref, a]) => ({ cle: `ref:${ref}`, prix: Math.round(Number(a.prix)) || 0, commune: a.commune,
@@ -282,9 +285,9 @@ function dansLeCatalogue(mots, annonces, budget) {
   // Un même type au même endroit se résume par ses prix, sinon chaque bien est nommé.
   if (!budget && distincts.length > 1 && distincts.every(b => b.prix && semblable(b, liste[0]))) {
     const { nom, commune } = liste[0];
-    return { choix: `des ${/^T\d$/.test(nom) ? nom : nom + 's'} à ${commune} à ${phrase(distincts.map(b => enEuros(b.prix)))}`, precis };
+    return { choix: `des ${/^T\d$/.test(nom) ? nom : nom + 's'} ${aLieu(commune)} à ${phrase(distincts.map(b => enEuros(b.prix)))}`, precis };
   }
-  return departager(distincts.map(b => ({ ...b, dit: `${FEMININ.test(sansAccents(b.nom)) ? 'une' : 'un'} ${b.nom} à ${b.commune}` })), budget, precis);
+  return departager(distincts.map(b => ({ ...b, dit: `${FEMININ.test(sansAccents(b.nom)) ? 'une' : 'un'} ${b.nom} ${aLieu(b.commune)}` })), budget, precis);
 }
 
 // « Ma maison », « notre appartement » : son bien à elle, jamais une annonce.

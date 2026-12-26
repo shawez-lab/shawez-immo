@@ -65,28 +65,6 @@
     "url": "https://www.viamobigo.fr/ftp/document/mobigo-lr112-seurre-corcelles-les-citeaux-dijon.pdf",
     "ancre": "Horaires du car Mobigo 112"
   },
-  "Saint-Gervais-en-Vallière": {
-    "code": "71423",
-    "equip": {
-      "EQUIP_T1": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "EQUIP_T3": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ]
-    },
-    "texte": "À Saint-Gervais-en-Vallière, on vit à la campagne. Les écoles et les commerces sont dans les communes voisines, et la région organise le transport scolaire.",
-    "url": "https://www.bourgognefranchecomte.fr/transport-scolaire-saone-et-loire",
-    "ancre": "Transports scolaires en Saône-et-Loire"
-  },
   "Dijon": {
     "code": "21231",
     "equip": {

@@ -3,6 +3,7 @@ import { requeteModele } from '../_lib/modele.js';
 import { mediaId,noterMedia,attacherMedia } from '../_lib/attribution-reels.js';
 import { listePrivee } from '../_lib/exclusions-privees.js';
 import { sha256 } from '../_lib/base.js';
+import { aLieu,aLieuEn,deLieu } from '../_lib/lieu.js';
 import { bienCite,budgetDuTexte,chercheLocation,estEnRecherche,estUneReponse,memeGenre,montantsCites,sansAccents,sejourCite,veutAcheter,veutVendre } from '../_lib/bien-cite.js';
 
 /* /api/manychat-dm — DM Instagram personnalisé quand quelqu'un commente une vidéo d'un bien (étape 1 du
@@ -165,7 +166,7 @@ async function biensPourBudget(env, request, texte) {
   if (second) {
     const c = second.a.caracteristiques || {};
     const prix = c.prix_honoraires_inclus || c.prix_vente || '';
-    bien.autre_bien_sous_ce_budget = propre([second.a.type, second.a.commune && `à ${second.a.commune}`, prix].filter(Boolean).join(' '), 120);
+    bien.autre_bien_sous_ce_budget = propre([second.a.type, second.a.commune && aLieu(second.a.commune), prix].filter(Boolean).join(' '), 120);
   }
   return bien;
 }
@@ -231,7 +232,7 @@ async function ficheVisite(env, request, cle) {
   catch (e) { if (e instanceof BienIndisponible) return null; throw e; }
   if (!bien || bien.confidentialite || !FICHE_PUBLIQUE.test(bien.lien || '')) return null;
   const en = /anglais/.test(bien.langue || '');
-  const detail = [bien.type.split(' - ')[0], bien.commune && (en ? 'in ' : 'à ') + bien.commune].filter(Boolean).join(' ');
+  const detail = [bien.type.split(' - ')[0], bien.commune && (en ? aLieuEn : aLieu)(bien.commune)].filter(Boolean).join(' ');
   const resume = [detail, bien.prix].filter(Boolean).join(', ');
   return { bien, pdf: bien.lien, en, cle,
     texte: en ? `Here is the full file with photos and details. ${resume}.` : bien.message_visite || `Voici le dossier, avec les photos et tous les détails. ${resume}.` };
@@ -452,6 +453,8 @@ Dès que tu écris un message, règles absolues, sauf le « Salut » de début e
 - Si le commentaire pose une question précise (quartier, prix, surface, visite, disponibilité), réponds-y d'abord, en une phrase,
   UNIQUEMENT avec les données du bien fournies. Si la donnée n'y est pas, dis que tu lui envoies la réponse en direct.
 - Cite le bien (type, commune, prix tel qu'écrit dans les données) sans jamais donner d'adresse exacte ni de nom de rue.
+- Si la commune du bien commence par « Près de » : écris « près de Beaune » tel quel, sans « à » devant. Si la personne demande le village ou l'adresse,
+  dis que tu donnes l'endroit exact au moment de préparer la visite, puis demande où en est son projet. Ne confirme ni n'écarte aucun nom de village.
 - Termine par UNE seule question courte qui ne demande qu'une chose : visite, appel, OU ce qu'il cherche, jamais deux demandes reliées par « et » ou « ou ».
   Exception : si la personne n'a pas de projet, dit non, remercie ou clôt la conversation, réponds en UNE phrase courte et chaleureuse, sans question et sans relancer.
 - Quand la conversation continue (historique non vide), ne commence JAMAIS par « Salut », « Bonjour » ni par le prénom : réponds directement, comme dans une vraie discussion.
@@ -625,8 +628,8 @@ const majuscule = (t) => t.replace(/^./, c => c.toUpperCase());
 function plusDisponible({ type, commune, recherche }) {
   const t = typeCourt({ type });
   const ville = commune.split(',')[0];
-  return recherche ? `Je n’ai pas ${VOYELLE.test(t) ? 'd’' : 'de '}${t} à ${ville} en ce moment`
-    : `${majuscule(leBien(t))} ${VOYELLE.test(ville.toLowerCase()) ? 'd’' : 'de '}${ville} n’est pas disponible en ce moment`;
+  return recherche ? `Je n’ai pas ${VOYELLE.test(t) ? 'd’' : 'de '}${t} ${aLieu(ville)} en ce moment`
+    : `${majuscule(leBien(t))} ${deLieu(ville)} n’est pas disponible en ce moment`;
 }
 
 function secours(prenom, bien, wa = false, intention = '') {
@@ -656,7 +659,7 @@ function secours(prenom, bien, wa = false, intention = '') {
   const t = typeCourt(bien);
   const visiter = `${FEMININ.test(t) ? 'la' : 'le'} visiter`;
   const dossier = bien.sans_fiche ? '' : ' Le dossier est juste en dessous.';
-  const ou = `à ${bien.commune}${bien.prix ? `, à ${bien.prix},` : ''}`;
+  const ou = `${aLieu(bien.commune)}${bien.prix ? `, à ${bien.prix},` : ''}`;
   if (OCCUPE.test(bien.disponibilite || '')) {
     return `${debut}\n${majuscule(leBien(t))} ${ou} ${/compromis/.test(bien.disponibilite) ? 'est déjà sous compromis' : 'a déjà une offre en cours'}.\n${wa ? 'Vous cherchez quelque chose dans ce genre ?' : 'Tu cherches quelque chose dans ce genre ?'}${fin}`;
   }

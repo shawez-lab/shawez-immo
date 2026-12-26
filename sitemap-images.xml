@@ -11,7 +11,7 @@
     <image:image><image:loc>https://shawez-immo.com/assets/equipe-05-videaste-tournage-exterieur.webp</image:loc></image:image>
     <image:image><image:loc>https://shawez-immo.com/assets/shawez-ali-echange-devant-chateau.webp</image:loc></image:image>
     <image:image><image:loc>https://shawez-immo.com/longere-pierre-cour-poster-960.webp</image:loc></image:image>
-    <image:image><image:loc>https://shawez-immo.com/assets/biens/438/chateau-saint-gervais-en-valliere-affiche.webp</image:loc></image:image>
+    <image:image><image:loc>https://shawez-immo.com/assets/biens/438/chateau-pres-de-beaune-affiche.webp</image:loc></image:image>
     <image:image><image:loc>https://shawez-immo.com/maison-pierre-piscine-pres-beaune-poster.webp</image:loc></image:image>
     <image:image><image:loc>https://shawez-immo.com/hotel-dijon-21-chambres-poster.webp</image:loc></image:image>
     <image:image><image:loc>https://shawez-immo.com/maison-poutres-billard-poster.webp</image:loc></image:image>
@@ -1546,8 +1546,8 @@
   <url><loc>https://shawez-immo.com/estimation-immobiliere-dijon/varennes-toison-d-or-joffre/</loc>
     <image:image><image:loc>https://shawez-immo.com/assets/maison/shawez-dijon-1000.webp</image:loc></image:image>
   </url>
-  <url><loc>https://shawez-immo.com/videos/438-chateau-saint-gervais-en-valliere/</loc>
-    <image:image><image:loc>https://shawez-immo.com/assets/biens/438/chateau-saint-gervais-en-valliere-affiche.webp</image:loc></image:image>
+  <url><loc>https://shawez-immo.com/videos/438-chateau-pres-de-beaune/</loc>
+    <image:image><image:loc>https://shawez-immo.com/assets/biens/438/chateau-pres-de-beaune-affiche.webp</image:loc></image:image>
   </url>
   <url><loc>https://shawez-immo.com/videos/527-immeuble-beaune/</loc>
     <image:image><image:loc>https://shawez-immo.com/assets/biens/527/hotel-particulier-beaune-galerie-affiche.webp</image:loc></image:image>
@@ -2094,18 +2094,18 @@
     <image:image><image:loc>https://shawez-immo.com/assets/biens/441/maison-5-pieces-plombieres-les-dijon-salon-jardin-terrasse-haute-13-1200.webp</image:loc></image:image>
     <image:image><image:loc>https://shawez-immo.com/assets/biens/441/maison-plombieres-les-dijon-terrasse-affiche.webp</image:loc></image:image>
   </url>
-  <url><loc>https://shawez-immo.com/biens/438-chateau-saint-gervais-en-valliere/</loc>
-    <image:image><image:loc>https://shawez-immo.com/assets/biens/438/chateau-18-pieces-saint-gervais-en-valliere-facade-principale-pelouse-02-1200.webp</image:loc></image:image>
-    <image:image><image:loc>https://shawez-immo.com/assets/biens/438/chateau-18-pieces-saint-gervais-en-valliere-densemble-chateau-jardin-01-1200.webp</image:loc></image:image>
-    <image:image><image:loc>https://shawez-immo.com/assets/biens/438/chateau-18-pieces-saint-gervais-en-valliere-miroir-dore-tentures-bleues-03-1200.webp</image:loc></image:image>
-    <image:image><image:loc>https://shawez-immo.com/assets/biens/438/chateau-18-pieces-saint-gervais-en-valliere-palier-garde-corps-tapisserie-murale-04-1200.webp</image:loc></image:image>
-    <image:image><image:loc>https://shawez-immo.com/assets/biens/438/chateau-18-pieces-saint-gervais-en-valliere-chambre-cheminee-jardin-05-1200.webp</image:loc></image:image>
-    <image:image><image:loc>https://shawez-immo.com/assets/biens/438/chateau-18-pieces-saint-gervais-en-valliere-fenetre-rideaux-dores-lenfilade-06-1200.webp</image:loc></image:image>
-    <image:image><image:loc>https://shawez-immo.com/assets/biens/438/chateau-18-pieces-saint-gervais-en-valliere-piece-parquet-cheminee-07-1200.webp</image:loc></image:image>
-    <image:image><image:loc>https://shawez-immo.com/assets/biens/438/chateau-18-pieces-saint-gervais-en-valliere-cuisine-ilot-sol-damier-08-1200.webp</image:loc></image:image>
-    <image:image><image:loc>https://shawez-immo.com/assets/biens/438/chateau-18-pieces-saint-gervais-en-valliere-hall-escalier-sol-motifs-09-1200.webp</image:loc></image:image>
-    <image:image><image:loc>https://shawez-immo.com/assets/biens/438/chateau-18-pieces-saint-gervais-en-valliere-aerienne-domaine-bois-10-1200.webp</image:loc></image:image>
-    <image:image><image:loc>https://shawez-immo.com/assets/biens/438/chateau-saint-gervais-en-valliere-affiche.webp</image:loc></image:image>
+  <url><loc>https://shawez-immo.com/biens/438-chateau-pres-de-beaune/</loc>
+    <image:image><image:loc>https://shawez-immo.com/assets/biens/438/chateau-18-pieces-pres-de-beaune-facade-principale-pelouse-02-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://shawez-immo.com/assets/biens/438/chateau-18-pieces-pres-de-beaune-densemble-chateau-jardin-01-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://shawez-immo.com/assets/biens/438/chateau-18-pieces-pres-de-beaune-miroir-dore-tentures-bleues-03-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://shawez-immo.com/assets/biens/438/chateau-18-pieces-pres-de-beaune-palier-garde-corps-tapisserie-murale-04-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://shawez-immo.com/assets/biens/438/chateau-18-pieces-pres-de-beaune-chambre-cheminee-jardin-05-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://shawez-immo.com/assets/biens/438/chateau-18-pieces-pres-de-beaune-fenetre-rideaux-dores-lenfilade-06-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://shawez-immo.com/assets/biens/438/chateau-18-pieces-pres-de-beaune-piece-parquet-cheminee-07-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://shawez-immo.com/assets/biens/438/chateau-18-pieces-pres-de-beaune-cuisine-ilot-sol-damier-08-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://shawez-immo.com/assets/biens/438/chateau-18-pieces-pres-de-beaune-hall-escalier-sol-motifs-09-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://shawez-immo.com/assets/biens/438/chateau-18-pieces-pres-de-beaune-aerienne-domaine-bois-10-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://shawez-immo.com/assets/biens/438/chateau-pres-de-beaune-affiche.webp</image:loc></image:image>
   </url>
   <url><loc>https://shawez-immo.com/biens/433-terrain-a-batir-saulon-la-rue/</loc>
     <image:image><image:loc>https://shawez-immo.com/assets/biens/433/terrain-a-batir-saulon-la-rue-terrain-enherbe-bord-voie-01-1200.webp</image:loc></image:image>

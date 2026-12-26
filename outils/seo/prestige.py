@@ -51,11 +51,11 @@ GUIDES = [
 
 # Slugs, surface, extrait indispensable, titre, description, vues, visite et sections.
 BIENS = [
- ('438-chateau-saint-gervais-en-valliere','chateau-saint-gervais-en-valliere',520,'dont 10 de bois',
-  'Château for sale in Saint-Gervais-en-Vallière',
+ ('438-chateau-pres-de-beaune','chateau-near-beaune',520,'dont 10 de bois',
+  'Château for sale near Beaune',
   'An 18-room château near Beaune on a 39-acre estate, with seven bedrooms, three reception rooms, a separate guest house, gardens and woodland.',
-  [('facade-principale-pelouse','Main façade of the château seen from the lawn'),('densemble-chateau-jardin','The château and garden at Saint-Gervais-en-Vallière'),('miroir','Gilt mirror between blue curtains inside the château')],
-  '/videos/438-chateau-saint-gervais-en-valliere/', EN_C,
+  [('facade-principale-pelouse','Main façade of the château seen from the lawn'),('densemble-chateau-jardin','The château and its garden'),('miroir','Gilt mirror between blue curtains inside the château')],
+  '/videos/438-chateau-pres-de-beaune/', EN_C,
   [('Inside the château','The house dates from the 18th century and was enlarged in the 19th. From the hall, with its old tiled floor, a wide staircase leads upstairs. There are three sitting rooms, a dining room and a boudoir. The panelling, the mouldings, the parquet floors and the period fireplaces are all still here. Seven of the 18 rooms are bedrooms.'),
    ('The guest house and grounds','Clipped topiary and a pond sit close to the house. The estate covers 15.88 hectares, about 39 acres, including 10 hectares of woodland. A dovecote, a barn and stables stand in the grounds, and cellars run beneath the main building. A separate guest house of about 60 m² has a living room with its kitchen, a sitting room and two bedrooms. Local farmers work part of the land.'),
    ('Seeing it from abroad','The house looks towards the Côte de Beaune, and the town of Beaune is fifteen minutes away. A first viewing by video can be arranged before you travel.')]),
@@ -86,7 +86,7 @@ BIENS = [
 ]
 
 # Un acheteur étranger lit la taille d'un domaine en acres.
-DOMAINES = {'438-chateau-saint-gervais-en-valliere': (15.88, '15.88 ha (39 acres)')}
+DOMAINES = {'438-chateau-pres-de-beaune': (15.88, '15.88 ha (39 acres)')}
 
 CSS = """
 @font-face{font-family:Newsreader;src:url(/assets/maison/newsreader.woff2);font-display:swap}
@@ -200,7 +200,7 @@ def translate(data,s,urls):
     url=SITE+en
     listing={'@type':'RealEstateListing','@id':url+'#listing','inLanguage':'en','name':title,'description':desc,'url':url,'image':[SITE+x[0] for x in photos],'provider':{'@id':SITE+'/#shawez'},
              'offers':{'@type':'Offer','availability':offer['availability'],'price':price,'priceCurrency':'EUR','url':url,'seller':{'@id':SITE+'/#gravelin'}},
-             'about':{'@type':'Residence','name':title,'address':{k:about['address'][k] for k in ('@type','addressLocality','postalCode','addressCountry')},
+             'about':{'@type':'Residence','name':title,'address':{k:about['address'][k] for k in ('@type','addressLocality','postalCode','addressRegion','addressCountry') if k in about['address']},
                       'additionalProperty':[{'@type':'PropertyValue','name':'Floor area','value':area,'unitCode':'MTK'}]}}
     actions=[(fr,'Full gallery and French listing')]
     if tour and SITE+tour in urls:

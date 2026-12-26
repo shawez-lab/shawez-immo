@@ -407,6 +407,6 @@ test('vraie liste publiée : chaque bien passe son propre contrôle et sa page e
     assert.deepEqual(coordonnees(`${b.ligne}\n${b.fiche}`), [], b.ref);
     if (b.fiche) assert.equal(fichesUtiles(biens, b.chemin, [])[0].ref, b.ref);
   }
-  const chateau = biens.find((b) => b.chemin.includes('chateau-saint-gervais'));
-  if (chateau) assert.equal(fichesUtiles(biens, '/en/chateau-saint-gervais-en-valliere/', [])[0], chateau);
+  const chateau = biens.find((b) => b.chemin.includes('/438-chateau-'));
+  if (chateau) assert.equal(fichesUtiles(biens, '/en/chateau-near-beaune/', [])[0], chateau);
 });

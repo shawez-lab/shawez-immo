@@ -7,7 +7,7 @@
   const detail = cadre.querySelector('.ma-detail');
   const boutons = cadre.querySelector('.ma-pager');
   const adresses = [...document.querySelectorAll('.ma-galerie a')];
-  const entrees = ['Visites vidéo', 'La cour de Beaune', 'Les toits de Dijon', 'Saint-Gervais-en-Vallière'];
+  const entrees = ['Visites vidéo', 'La cour de Beaune', 'Les toits de Dijon', 'Le château près de Beaune'];
   const salle = cadre.querySelector('.ma-vues');
   const commande = cadre.querySelector('.ma-sceau');
   const cercle = commande.querySelector('.ma-temps');

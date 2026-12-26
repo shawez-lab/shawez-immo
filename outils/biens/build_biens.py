@@ -24,6 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from commun import P, SITE, ACTIFS, slug, chemin_fiche, charge_annonces, charge_manuels, charge_medias, enregistre_tailles
 from confidentialite import assainir_annonce
 import bulle, commerces, en_vente_commune, terrains
+from lieux import a_lieu, adresse_ld, discret
 from commerces import est_fonds
 
 from paragraphes import aerer
@@ -120,7 +121,7 @@ def titre(a):
         bits.append('%d pièce%s' % (a['pieces'], 's' if a['pieces'] > 1 else ''))
     if a.get('surface'):
         bits.append('%s m²' % fr(a['surface'], True))
-    return '%s%s à %s' % (a['type'], (' ' + ', '.join(bits)) if bits else '', a['commune'])
+    return '%s%s %s' % (a['type'], (' ' + ', '.join(bits)) if bits else '', a_lieu(a['commune']))
 
 
 def lieu(a):
@@ -772,7 +773,7 @@ function maj(){
   var tri=f.tri.value, cle={recent:function(x){return -(+x.dataset.ordre);},'prix-asc':function(x){return +x.dataset.prix||9e12;},'prix-desc':function(x){return -(+x.dataset.prix||0);},surface:function(x){return -(+x.dataset.surface||0);}}[tri]||function(x){return -(+x.dataset.ordre);};
   items.slice().sort(function(x,y){return cle(x)-cle(y);}).forEach(function(li){ g.appendChild(li); });
   var filtrer=!!(t||c||a||b||s), rappel=document.querySelector('.bl-racc');
-  n.textContent=k+' bien'+(k>1?'s':'')+' à vendre'+(c?' à '+f.commune.options[f.commune.selectedIndex].text:''); vide.hidden=k>0;
+  n.textContent=k+' bien'+(k>1?'s':'')+' à vendre'+(c?(/^Près de /.test(c)?' p'+c.slice(1):' à '+c):''); vide.hidden=k>0;
   if(rappel)rappel.hidden=filtrer;
   effacer.hidden=!k||(!filtrer&&tri==='recent');
   try{ var u=new URL(location.href); [['type',t],['commune',c],['prix_min',a||''],['prix_max',b||''],['surface_min',s||''],['tri',tri==='recent'?'':tri]].forEach(function(x){ if(x[1])u.searchParams.set(x[0],x[1]); else u.searchParams.delete(x[0]); }); history.replaceState(null,'',u); }catch(e){}
@@ -911,7 +912,7 @@ def titre_court(a):
     bits = []
     if a.get('surface'):
         bits.append('%s m²' % fr(round(a['surface']), True))
-    return '%s%s à %s' % (a['type'], (' ' + ', '.join(bits)) if bits else '', a['commune'])
+    return '%s%s %s' % (a['type'], (' ' + ', '.join(bits)) if bits else '', a_lieu(a['commune']))
 
 
 def titre_seo(a, prix):
@@ -1067,7 +1068,7 @@ def fiche_retiree(a, ph, medias, base, voisins):
     if actifs:
         autres = ('<section class="bf-sec" aria-labelledby="h-sim2"><h2 id="h-sim2">%s</h2>'
                   '<ul class="bf-sims bl-grid">%s</ul></section>'
-                  % ('Autres biens à ' + E(commune) if ici else 'Autres biens en Bourgogne',
+                  % ('Autres biens ' + E(a_lieu(commune)) if ici else 'Autres biens en Bourgogne',
                      ''.join('<li class="bl-card">%s</li>' % carte(b, bp, medias) for b, bp in (ici or actifs))))
     if commune == 'Dijon':
         local += '<p><a class="link" href="/estimation-immobiliere-dijon/#quartiers">Comparer les neuf quartiers de Dijon</a></p>'
@@ -1101,7 +1102,7 @@ def fiche_retiree(a, ph, medias, base, voisins):
             % (E(route), E(ref), E(statut(a)), E(nom).replace(' m²', '&nbsp;m²'), E(lieu(a)), E(ref),
                historique, lien_html, photo, chiffres_html, dossier, E(lieu(a)), local, autres))
     bien = {'@type': SCHEMA.get(a['type'], 'Place'), 'name': nom,
-            'address': {'@type': 'PostalAddress', 'addressLocality': commune, 'postalCode': a.get('cp') or '', 'addressCountry': 'FR'}}
+            'address': adresse_ld(a)}
     dimensions_logement(bien, a, fiche=True)
     graph = [
         {'@type': 'RealEstateListing', '@id': url + '#annonce', 'url': url, 'name': titre_archive,
@@ -1282,8 +1283,11 @@ def fiche(a, ph, medias, base, voisins, taux, partages=()):
                     '<p class="bf-note">Barème des honoraires de l\'agence GRAVELIN IMMO : <a class="link" href="/honoraires/">consulter le barème</a>. '
                     'Les honoraires ne sont dus qu\'en cas de vente.</p></section>'
                     % (('%s € · ' % fr(prix)) if prix else '', E(hon)))
-        secs.append('<section class="bf-sec" aria-labelledby="h-loc"><h2 id="h-loc">Localisation</h2><p>%s. L\'adresse exacte est communiquée lors de la prise de rendez-vous, '
-                    'pour respecter la tranquillité des occupants.</p></section>' % E(lieu(a)))
+        # un bien discret : ni le village ni l'adresse avant d'avoir parlé du projet
+        adresse = ("Shawez vous donne l'endroit exact au moment de préparer la visite, une fois votre projet vu ensemble, "
+                   if discret(a.get('commune')) else "L'adresse exacte est communiquée lors de la prise de rendez-vous, ")
+        secs.append('<section class="bf-sec" aria-labelledby="h-loc"><h2 id="h-loc">Localisation</h2><p>%s. %s'
+                    'pour respecter la tranquillité des occupants.</p></section>' % (E(lieu(a)), adresse))
     # la vie autour du bien, une fois le bien décrit
     if lecture:
         secs.append(voisinage(a))
@@ -1346,7 +1350,7 @@ def fiche(a, ph, medias, base, voisins, taux, partages=()):
     # --- données structurées
     imgs = ['%s/assets/biens/%s/%d-%d.webp' % (SITE, urllib.parse.quote(ref), n, tl[-1][0]) for n, tl in ph[:8]]
     bien = {'@type': SCHEMA.get(a['type'], 'Place'), 'name': t,
-            'address': {'@type': 'PostalAddress', 'addressLocality': a['commune'], 'postalCode': a.get('cp') or '', 'addressCountry': 'FR'}}
+            'address': adresse_ld(a)}
     dimensions_logement(bien, a, fiche=True)
     offre = {'@type': 'Offer', 'url': url, 'businessFunction': 'https://purl.org/goodrelations/v1#Sell',
              'availability': disponibilite(a), 'seller': {'@id': SITE + '/#gravelin'}}
@@ -1464,7 +1468,7 @@ def page_liste(base, liste, vendus, medias):
     items = []
     for i, (a, ph) in enumerate(liste, 1):
         bien = {'@type': SCHEMA.get(a['type'], 'Place'), 'name': titre(a),
-                'address': {'@type': 'PostalAddress', 'addressLocality': a['commune'], 'postalCode': a.get('cp') or '', 'addressCountry': 'FR'}}
+                'address': adresse_ld(a)}
         dimensions_logement(bien, a)
         it = {'@type': 'Offer', 'name': titre(a), 'url': SITE + chemin_fiche(a), 'image': '%s/assets/biens/%s/og.jpg' % (SITE, urllib.parse.quote(a['ref'])),
               'availability': disponibilite(a), 'seller': {'@id': SITE + '/#gravelin'}, 'itemOffered': bien}

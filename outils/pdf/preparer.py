@@ -61,7 +61,7 @@ FILMS = [
     ('v21', 'appartement-parquet-dijon-centre-poster.webp', 0, 'Appartement ancien, centre historique'),
     ('v35', 'loft-dijon-charpente-poster.webp', 0, 'Un loft sous la charpente'),
     ('v3', 'outils/pdf/sources/film-v3.jpg', 0, '42 m² esprit Bali, à Dijon'),
-    ('v38', 'chateau-parc-saint-gervais-en-valliere-poster.webp', 0, 'Un château du XIXe siècle et son parc'),
+    ('v38', 'chateau-parc-pres-de-beaune-poster.webp', 0, 'Un château du XIXe siècle et son parc'),
 ]
 
 

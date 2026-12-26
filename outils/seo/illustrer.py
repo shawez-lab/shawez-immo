@@ -44,7 +44,12 @@ MARQ_V0, MARQ_V1 = '<!--illu-video-->', '<!--/illu-video-->'
 MARQ_H0, MARQ_H1 = '<!--illu-hreflang-->', '<!--/illu-hreflang-->'
 
 LANGUE = {'fr': 'fr-FR', 'en': 'en', 'nl': 'nl'}
-LIEU = {'fr': ' à %s', 'en': ' in %s', 'nl': ' in %s'}
+def situe(lang, commune):
+    """« à Talant », ou « près de Beaune » pour un bien dont la commune ne se dit pas (outils/biens/lieux.py)."""
+    pres = 'Près de '
+    if commune.startswith(pres):
+        return {'fr': 'près de ', 'en': 'near ', 'nl': 'bij '}[lang] + commune[len(pres):]
+    return {'fr': 'à ', 'en': 'in ', 'nl': 'in '}[lang] + commune
 
 # mots équivalents en anglais et en néerlandais, pour que le rapprochement
 # fonctionne aussi sur les 131 articles EN et les 15 articles NL
@@ -549,7 +554,7 @@ def banque_photos():
         com = BIEN_COMMUNE.get(ref)
         desc, muet = {}, {}
         for lg, tpl in (('fr', fr), ('en', en), ('nl', nl)):
-            desc[lg] = tpl.format(l=(LIEU[lg] % com) if com else '')
+            desc[lg] = tpl.format(l=' ' + situe(lg, com) if com else '')
             muet[lg] = tpl.format(l='')
         ph = Photo(p640, p1200, desc, list(tags), com, '%s-%d' % (ref, num),
                    max(EXIGEANTS.get(sujet, 0.0), 7.0 if 'chateau' in tags else 0.0))
@@ -615,12 +620,12 @@ def banque_videos():
         if not poster_pour(src, poster):
             continue
         com = BIEN_COMMUNE.get(ref, '')
-        noms = {'fr': 'Visite en vidéo : %s à %s' % (tfr, com),
-                'en': 'Video tour: %s in %s' % (ten, com),
-                'nl': 'Videobezichtiging: %s in %s' % (tnl, com)}
-        leg = {'fr': "La visite en vidéo d'%s à %s." % (tfr, com),
-               'en': 'A video tour of %s in %s.' % (ten, com),
-               'nl': 'Een videobezichtiging van %s in %s.' % (tnl, com)}
+        noms = {'fr': 'Visite en vidéo : %s %s' % (tfr, situe('fr', com)),
+                'en': 'Video tour: %s %s' % (ten, situe('en', com)),
+                'nl': 'Videobezichtiging: %s %s' % (tnl, situe('nl', com))}
+        leg = {'fr': "La visite en vidéo d'%s %s." % (tfr, situe('fr', com)),
+               'en': 'A video tour of %s %s.' % (ten, situe('en', com)),
+               'nl': 'Een videobezichtiging van %s %s.' % (tnl, situe('nl', com))}
         t = list(tags) + [norm(com)]
         dim = webp_dim(os.path.join(ROOT, poster.lstrip('/'))) or (720, 1280)
         v = Video('bien-' + ref, src, poster, noms, leg, t, d, dim[0], dim[1], com)

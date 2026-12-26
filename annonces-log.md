@@ -31,7 +31,7 @@ Chaque passage de `outils/sync_annonces.py` ajoute ici les changements constaté
 - Nouvelle annonce 494 : Maison à Bragny-sur-Saône, 120 000 €.
 - Nouvelle annonce 446 : Appartement à Dijon, 120 000 €.
 - Nouvelle annonce 441 : Maison à Plombières-lès-Dijon, 429 500 €.
-- Nouvelle annonce 438 : Château à Saint-Gervais-en-Vallière, 1 600 000 €.
+- Nouvelle annonce 438 : Château près de Beaune, 1 600 000 €.
 - Nouvelle annonce 504 : Viager à Arceau, 249 000 €.
 - Nouvelle annonce 433 : Terrain à bâtir à Saulon-la-Rue, 160 000 €.
 - Nouvelle annonce 431 : Appartement à Dijon, 54 500 €.

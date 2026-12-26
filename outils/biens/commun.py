@@ -21,7 +21,8 @@ def slug(s):
 
 
 def chemin_fiche(a):
-    """Adresse de la fiche d'un bien : /biens/<ref>-<type>-<commune>/ (même règle dans functions/api/manychat-dm.js)."""
+    """Adresse de la fiche d'un bien : /biens/<ref>-<type>-<commune>/ (même règle dans functions/api/manychat-dm.js).
+    La commune d'un bien discret est un lieu plus large, « Près de Beaune » (lieux.py)."""
     return '/biens/%s/' % '-'.join(x for x in (slug(a['ref']), slug(a.get('type') or 'bien'), slug(a.get('commune') or '')) if x)
 
 
