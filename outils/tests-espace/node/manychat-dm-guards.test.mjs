@@ -1009,13 +1009,60 @@ test('RÉSERVER : le lien du partenaire, une seule fois, jamais le nom du villag
   assert.equal(body.envoyer, 'oui');
   assert.equal(body.origine, 'sejour');
   assert.equal(body.fiche_url, VRAI_REGISTRE.sejour.lien);
-  assert.match(body.message, /n’est pas à vendre, elle se loue pour un séjour avec Les Suites Indivio/);
+  assert.ok(body.message.includes(VRAI_REGISTRE.autres_sejours.corse.lien), 'le lien de la maison en Corse');
+  assert.ok(body.message.length < 640);
+  assert.equal(body.message.match(/\?/g).length, 1);
   const village = VRAI_REGISTRE.sejour.lien.split('-').at(-1);
   assert.ok(!body.message.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().includes(village));
   const suite = await f.call({...DM, comment: 'et pour réserver ?', event_id: 'suite'});
-  assert.equal(suite.body.envoyer, 'non');
-  assert.equal(suite.body.a_reprendre, true);
+  assert.equal(suite.body.envoyer, 'oui');
+  assert.ok(suite.body.message.includes('06 40 85 69 69'));
   assert.equal(f.modelCalls, 0);
+});
+test('La maison entre Arnay et Beaune, nommée : elle se loue, son lien seulement', async t => {
+  const f = vitrine(t);
+  const {body} = await f.call({...DM, comment: 'la maison entre Arnay et Beaune est à quel prix ?'});
+  assert.equal(body.fiche_url, VRAI_REGISTRE.sejour.lien);
+  assert.match(body.message, /n’est pas à vendre, elle se loue pour un séjour avec Les Suites Indivio/);
+  assert.ok(!/corse/i.test(body.message));
+});
+const CORSE = VRAI_REGISTRE.autres_sejours.corse;
+test('RÉSERVATION sous la vidéo de la Corse : le lien de réservation, une fois par personne', async t => {
+  const f = vitrine(t);
+  const {body} = await f.call({source: 'reel', post: 'mot:corse', comment: 'RÉSERVER', event_id: 'corse-1'});
+  assert.equal(body.envoyer, 'oui');
+  assert.equal(body.origine, 'sejour');
+  assert.equal(body.fiche_url, CORSE.lien);
+  assert.deepEqual(body.content.messages[0].buttons.map(b => b.url), [CORSE.lien, CORSE.page]);
+  assert.match(body.message, /Pour réserver la maison au Cap Corse, c’est le premier bouton/);
+  assert.match(body.message, /Ce sont Les Suites Indivio qui la louent/);
+  assert.ok(!/gravelin|à vendre/i.test(body.message));
+  const encore = await f.call({source: 'reel', post: 'mot:corse', comment: 'RÉSERVER', event_id: 'corse-2'});
+  assert.equal(encore.body.envoyer, 'non');
+  assert.equal(f.modelCalls, 0);
+});
+test('La suite en privé va au partenaire, une seule fois, puis quelqu’un reprend', async t => {
+  const f = vitrine(t);
+  await f.call({source: 'reel', post: 'mot:corse', comment: 'RÉSERVER', event_id: 'corse-1'});
+  const {body} = await f.call({...DM, comment: 'en août c’est libre ?', event_id: 'question'});
+  assert.equal(body.envoyer, 'oui');
+  assert.equal(body.fiche_url, CORSE.lien);
+  assert.match(body.message, /voir avec Les Suites Indivio, au 06 40 85 69 69/);
+  assert.equal(f.modelCalls, 0);
+  assert.deepEqual(f.sql.prepare("SELECT cle FROM dm_fil WHERE sens = 'out' ORDER BY id").all().map(m => m.cle), ['sejour:corse', 'sejour:suite']);
+});
+test('La maison en Corse nommée en privé : son lien, et la vérité à qui veut l’acheter', async t => {
+  const f = vitrine(t);
+  const {body} = await f.call({...DM, comment: 'la maison en Corse est à vendre ?'});
+  assert.equal(body.fiche_url, CORSE.lien);
+  assert.match(body.message, /La maison au Cap Corse n’est pas à vendre, elle se loue pour un séjour/);
+});
+test('Le mot de la Corse ne passe jamais pour un bien à vendre, et un vrai mot-clé garde sa réponse', async t => {
+  const f = vitrine(t);
+  const bien = await f.call({source: 'reel', post: 'mot:montchapet', event_id: 'bien'});
+  assert.ok(bien.body.bien_ref);
+  assert.notEqual(bien.body.origine, 'sejour');
+  assert.equal((await f.call({source: 'reel', post: 'mot:corse', comment: 'RÉSERVER', event_id: 'corse'})).body.bien_ref, '');
 });
 test('« La maison en pierre » : celle à vendre avec son prix, celle qui se loue avec son lien', async t => {
   const f = vitrine(t);

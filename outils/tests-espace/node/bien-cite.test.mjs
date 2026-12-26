@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
-import {bienCite,budgetDuTexte,chercheLocation,estEnRecherche,estUneReponse,montantsCites,sejourCite,veutAcheter,veutVendre} from '../../../functions/_lib/bien-cite.js';
+import {bienCite,budgetDuTexte,chercheLocation,estEnRecherche,estUneReponse,montantsCites,sejourCite,suiteSejour,veutAcheter,veutVendre} from '../../../functions/_lib/bien-cite.js';
 
 // Le vrai registre des vidéos, et un catalogue figé : les phrases viennent de messages reçus entre octobre et
 // décembre 2026, sans nom, pseudo ni numéro.
@@ -220,19 +220,26 @@ test('Une première demande n’est jamais prise pour une réponse', () => {
   }
 });
 
-// Une seule maison des vidéos se loue pour un séjour. Celle de Corcelles lui ressemble, elle est à vendre et ne se loue jamais.
-const sejour = (texte) => { const r = sejourCite(texte, registre, catalogue()); return r ? (r.autre ? 'deux' : 'sejour') : null; };
+// Deux maisons des vidéos se louent pour un séjour, une en pierre et une en Corse. Celle de Corcelles ressemble à la première, elle est à
+// vendre et ne se loue jamais.
+const sejour = (texte) => { const r = sejourCite(texte, registre, catalogue()); return r ? (r.autre ? 'corcelles' : r.nom ? r.mot + (r.vente ? ' vente' : '') : r.aussi ? 'choix' : 'pierre') : null; };
 for (const [attendu, textes] of Object.entries({
-  sejour: ['RÉSERVER', 'Bonjour, comment réserver ?', 'je veux réservé', 'c’est combien la nuit ?', 'Quel est le prix pour un week-end ?', 'la nuit est à combien',
-    'C’est possible de louer pour le nouvel an ?', 'dispo pour un anniversaire en mai ?', 'vous louez la maison ?', 'la maison est à louer ?', 'je cherche un gîte pour 10 personnes',
-    'réserver le gîte', 'Les Suites Indivio c’est vous ?', 'la maison entre Arnay et Beaune est à quel prix ?', 'On aimerait y dormir un week-end en famille'],
-  deux: ['Bonjour, je ne vois pas l’annonce de la maison en pierre qui est passé sur Instagram ? Merci', 'le gîte', 'C’est un gîte ?', 'visiter la maison en pierre', 'réserver la maison avec la piscine',
-    'réserver le gîte de Corcelles', 'le gîte est toujours dispo ?'],
+  choix: ['RÉSERVER', 'RESERVATION', 'réservation svp', 'Bonjour, comment réserver ?', 'je veux réservé', 'c’est combien la nuit ?', 'Quel est le prix pour un week-end ?', 'la nuit est à combien',
+    'C’est possible de louer pour le nouvel an ?', 'dispo pour un anniversaire en mai ?', 'vous louez la maison ?', 'la maison est à louer ?', 'Les Suites Indivio c’est vous ?',
+    'On aimerait y dormir un week-end en famille'],
+  pierre: ['je cherche un gîte pour 10 personnes', 'réserver le gîte', 'réserver la maison en pierre', 'la maison entre Arnay et Beaune est à quel prix ?', 'le presbytère se loue ?'],
+  corcelles: ['Bonjour, je ne vois pas l’annonce de la maison en pierre qui est passé sur Instagram ? Merci', 'le gîte', 'C’est un gîte ?', 'visiter la maison en pierre',
+    'réserver la maison avec la cave', 'réserver le gîte de Corcelles', 'le gîte est toujours dispo ?'],
+  corse: ['CORSE', 'la Corse', 'réserver la Corse', 'RÉSERVATION maison en Corse', 'la maison en Corse c’est combien ?', 'Bonjour, elle est où exactement cette villa en Corse ?', 'la Maison Capucine',
+    'c’est où au Cap Corse ?', 'réserver la maison avec la piscine', 'c’est combien la nuit avec la vue mer ?', 'on part en vacances en Corse cet été, vous avez quelque chose ?',
+    'je cherche une location en Corse pour deux semaines en août', 'la maison des Suites Indivio en Corse'],
+  'corse vente': ['la maison en Corse est à vendre ?', 'vous vendez la maison Capucine ?', 'je cherche une maison en Corse'],
   null: ['je voudrais réserver un créneau pour visiter', 'je veux réserver une table au restaurant', 'c’est déjà réservé ?', 'il fait combien le séjour ?', 'c’est calme la nuit ?',
     'une maison à Nuits-Saint-Georges', 'quel est le prix à Nuits ?', 'Vous êtes disponible pendant les vacances ?', 'dispo cette semaine ?', 'je cherche une maison à louer à Dijon',
     'la maison à louer à Quetigny', 'réserver le studio', 'la maison de Neuilly', 'je cherche une maison en pierre près de Beaune', 'j’ai un gîte à vendre', 'un gîte à acheter', 'visiter le gîte',
     'je veux acheter une maison et la louer', 'réserver le château pour un mariage', 'aucune réservation ne sera prise par message', 'j’augmente vos réservations en direct',
-    'CORCELLES', 'le gîte de Corcelles', 'MAISON', 'je cherche une maison', 'Quel est le prix de la maison ?', ''],
+    'je rentre de Corse lundi, on peut se voir ?', 'je suis en vacances en Corse jusqu’au 5, je reviens vers vous', 'j’habite en Corse mais je cherche sur Dijon', 'j’ai une maison en Corse à vendre',
+    'le studio est dispo ? Je suis en Corse', 'merci beaucoup', 'CORCELLES', 'le gîte de Corcelles', 'MAISON', 'je cherche une maison', 'Quel est le prix de la maison ?', ''],
 })) {
   test(`Séjour, ${attendu}`, () => { for (const texte of textes) assert.equal(String(sejour(texte)), attendu, texte); });
 }
@@ -241,6 +248,19 @@ test('Maison de Corcelles vendue, ou registre sans séjour : jamais citée à to
   sansCorcelles.motscles.corcelles.status = 'vendue';
   assert.deepEqual(Object.keys(sejourCite('le gîte', sansCorcelles, catalogue())), ['lien', 'avec', 'ou']);
   for (const r of [null, {}, {motscles: {}}]) assert.equal(sejourCite('RÉSERVER', r, null), null);
+});
+test('Sans la maison en Corse au registre : RÉSERVER mène à la maison en pierre', () => {
+  const seule = structuredClone(registre);
+  delete seule.autres_sejours;
+  assert.deepEqual(Object.keys(sejourCite('RÉSERVER', seule, catalogue())), ['lien', 'avec', 'ou']);
+  assert.equal(sejourCite('la maison en Corse', seule, catalogue()), null);
+});
+test('Question sur le séjour, ou tout autre sujet', () => {
+  for (const texte of ['en août c’est libre ?', 'du 10 au 17 ?', 'Les chiens sont acceptés ?', 'on serait 8 adultes', 'c’est combien la semaine ?', 'la première !', 'le lien ne marche pas', 'il y a la clim ?']) {
+    assert.equal(suiteSejour(texte), true, texte);
+  }
+  for (const texte of ['trop beau 😍', 'vous avez un studio à Dijon ?', 'je veux vendre ma maison', 'on peut la visiter avant ?', 'et pour acheter dans le coin c’est quel prix ?', 'le restaurant est toujours dispo ?',
+    'ça a été vendu ?', 'vous estimez les maisons ?', '']) assert.equal(suiteSejour(texte), false, texte);
 });
 
 // Chaque alias et chaque choix du registre mène à un vrai mot, et chaque mot à un bien.
@@ -253,6 +273,12 @@ test('Le registre est cohérent', () => {
     for (const c of entree.choix || []) assert.ok(c.dit && (c.ref || registre.motscles[c.mot]), `choix de « ${mot} »`);
   }
   assert.ok(registre.motscles[registre.sejour.autre]?.manuel, 'la maison qui ressemble à celle du séjour');
+  for (const [mot, maison] of Object.entries(registre.autres_sejours)) {
+    assert.match(mot, /^[a-z0-9]+$/, `« ${mot} » : un mot, minuscules, sans accent`);
+    assert.ok(!registre.motscles[mot], `« ${mot} » mène déjà à un bien à vendre`);
+    for (const cle of ['nom', 'ou', 'avec', 'telephone', 'detail', 'places']) assert.ok(maison[cle], `« ${mot} » sans ${cle}`);
+    for (const lien of [maison.lien, maison.page]) assert.match(lien, /^https:\/\/www\.les-suites-indivio\.com\//);
+  }
   for (const [id, video] of Object.entries(registre.videos)) {
     if (video.meme) assert.ok(registre.motscles[video.meme], `vidéo ${id}`);
   }

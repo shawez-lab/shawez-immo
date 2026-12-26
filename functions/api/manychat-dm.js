@@ -4,7 +4,7 @@ import { mediaId,noterMedia,attacherMedia } from '../_lib/attribution-reels.js';
 import { listePrivee } from '../_lib/exclusions-privees.js';
 import { sha256 } from '../_lib/base.js';
 import { aLieu,aLieuEn,deLieu } from '../_lib/lieu.js';
-import { bienCite,budgetDuTexte,chercheLocation,estEnRecherche,estUneReponse,memeGenre,montantsCites,sansAccents,sejourCite,veutAcheter,veutVendre } from '../_lib/bien-cite.js';
+import { bienCite,budgetDuTexte,chercheLocation,estEnRecherche,estUneReponse,memeGenre,montantsCites,sansAccents,sejourCite,suiteSejour,veutAcheter,veutVendre } from '../_lib/bien-cite.js';
 
 /* /api/manychat-dm — DM Instagram personnalisé quand quelqu'un commente une vidéo d'un bien (étape 1 du
    cahier des charges API Claude).
@@ -180,16 +180,45 @@ async function lireBienCite(env, request, texte) {
   return bienCite(texte, registre, annonces);
 }
 
-// La maison qui se loue pour un séjour (bloc « sejour » du registre), quand la personne en parle. Registre ou catalogue illisible : la suite décide.
-async function lireSejour(env, request, texte) {
+// Une maison qui se loue pour un séjour (blocs « sejour » et « autres_sejours » du registre), quand la personne en parle. Registre ou catalogue
+// illisible : la suite décide. « dejaLoue » : la clé du dernier message, quand c'était déjà le lien d'une de ces maisons.
+async function lireSejour(env, request, texte, dejaLoue = '') {
   try {
     const registre = await lireJson(env, request, '/videos-biens.json');
-    return registre.sejour ? sejourCite(texte, registre, (await lireJson(env, request, '/annonces.json')).annonces) : null;
+    if (!registre.sejour) return null;
+    const trouve = sejourCite(texte, registre, (await lireJson(env, request, '/annonces.json')).annonces);
+    const maison = Object.entries(registre.autres_sejours || {}).find(([mot]) => dejaLoue === `sejour:${mot}`)?.[1];
+    const telephone = Object.values(registre.autres_sejours || {})[0]?.telephone;
+    if (dejaLoue && telephone && (trouve ? trouve.aussi || cleSejour(trouve) === dejaLoue : suiteSejour(texte))) {
+      return { suite: true, avec: registre.sejour.avec, telephone, lien: maison?.lien || registre.sejour.lien };
+    }
+    return trouve;
+  } catch (e) { return null; }
+}
+const cleSejour = (s) => s.suite ? 'sejour:suite' : s.nom ? `sejour:${s.mot}` : s.aussi ? 'sejour:choix' : 'sejour';
+
+// Sous la vidéo d'une de ces maisons (dm_post = mot:corse), que seule son automatisation ManyChat envoie.
+async function lireSejourVideo(env, request, post) {
+  const mot = /^mot:([a-z0-9]+)$/i.exec(sansAccents(post || ''))?.[1];
+  if (!mot) return null;
+  try {
+    const maison = (await lireJson(env, request, '/videos-biens.json')).autres_sejours?.[mot];
+    return maison ? { mot, ...maison } : null;
   } catch (e) { return null; }
 }
 
 // Texte fixe. Le nom du village reste dans le lien, jamais dans le message (demande du partenaire, 22/12/2026).
-function messageSejour(prenom, { avec, ou, autre }) {
+function messageSejour(prenom, { avec, ou, autre, nom, detail, telephone, vente, places, aussi, suite }) {
+  const salut = `Salut${prenom ? ` ${prenom}` : ''} 👋`;
+  if (suite) return `Pour ça, le plus simple est de voir avec ${avec}, au ${telephone}. Ce sont eux qui s’occupent de la maison.\nLes dates libres et les prix sont aussi sur le lien.`;
+  if (nom) {
+    const lien = vente ? `La maison ${ou} n’est pas à vendre, elle se loue pour un séjour. Les dates et les prix sont sur le premier bouton juste en dessous.`
+      : `Pour réserver la maison ${ou}, c’est le premier bouton juste en dessous. Tu choisis tes dates et le prix total s’affiche avant de payer.`;
+    return `${salut}\n${lien}\nElle s’appelle ${nom}, elle est ${detail}.\nCe sont ${avec} qui la louent. Si tu as une question, ils répondent au ${telephone}.`;
+  }
+  if (aussi) {
+    return `${salut}\nDeux maisons se louent pour un séjour, avec ${avec}.\nCelle qui est ${aussi.ou} regarde la mer, pour ${aussi.places} personnes. Les dates et les prix sont ici 👉 ${aussi.lien}\nCelle en pierre est ${ou}, pour ${places} personnes. C’est le premier bouton juste en dessous.\nLaquelle te fait envie ?`;
+  }
   const debut = `Salut${prenom ? ` ${prenom}` : ''} 👋 merci pour ton message !`;
   if (!autre) {
     return `${debut}\nLa maison en pierre ${ou} n’est pas à vendre, elle se loue pour un séjour avec ${avec}.\nLes dates et les prix sont sur le premier bouton juste en dessous, et la réservation se fait directement avec eux.\nEt si un jour tu veux acheter dans le coin, écris-moi.`;
@@ -1124,20 +1153,42 @@ export async function onRequest({ request, env }) {
       await noter('out', t, '');
       return json(200, { ...blocManyChat(t, null, false), envoyer: 'oui', origine: 'cloture', cout: 0 });
     }
-    // « RÉSERVER », « c'est combien la nuit ? », « la maison en pierre » : une seule maison des vidéos se loue, les autres sont à vendre.
-    const sejour = prive && !intention ? await lireSejour(env, request, commentaire) : null;
+    // « RÉSERVER », « c'est combien la nuit ? », « la maison en Corse » : celles-là se louent avec un partenaire, les autres sont à vendre.
+    const cleEnvoyee = fil.findLast(m => m.sens === 'out')?.cle || '';
+    const sejour = prive && !intention ? await lireSejour(env, request, commentaire, /^sejour/.test(cleEnvoyee) ? cleEnvoyee : '') : null;
     if (sejour) {
-      const dejaDit = fil.some(m => m.sens === 'out' && m.cle === 'sejour');
+      const cle = cleSejour(sejour);
+      const dejaDit = fil.some(m => m.sens === 'out' && m.cle === cle);
       if (!dejaDit && !await reserverSortie()) return sansMessage('doublon');
-      await noter('in', commentaire, 'sejour');
+      await noter('in', commentaire, cle);
       if (dejaDit) return sansMessage('sejour_deja_dit', { a_reprendre: true });
       const t = dejaEcrit ? sansSalut(messageSejour(prenom, sejour)) : messageSejour(prenom, sejour);
       if (base && !test) {
         await ecritureDm('ecriture_journal', () => base.prepare('INSERT OR IGNORE INTO dm_instagram VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)')
           .bind(evenement, contact, compte, source === 'dm' ? 'dm' : idReel(post), '', jour, 'sejour', 0, 0, 0, new Date().toISOString()).run());
       }
-      await noter('out', t, 'sejour');
+      await noter('out', t, cle);
       return json(200, { ...blocManyChat(t, { lien: sejour.lien }, true), envoyer: 'oui', origine: 'sejour', cout: 0 });
+    }
+    // « RÉSERVER » sous la vidéo d'une maison à louer : mêmes garde-fous, puis le lien de réservation. Une fois par mois et par personne,
+    // qu'elle commente la vidéo ou ses essais.
+    const louee = !prive && source !== 'whatsapp' && intention !== 'vendre' ? await lireSejourVideo(env, request, post) : null;
+    if (louee) {
+      const cle = cleSejour(louee);
+      if (fil.some(m => m.sens === 'out' && m.cle === cle)) return sansMessage('sejour_deja_dit');
+      const texte = dejaEcrit ? sansSalut(messageSejour(prenom, louee)) : messageSejour(prenom, louee);
+      if (!await reserverSortie()) return sansMessage('doublon');
+      if (base && !test) {
+        const unique = await sha256(JSON.stringify([cle, contact, jour.slice(0, 7)]));
+        const pris = await etatDm('reservation_sejour', () => base.prepare('INSERT OR IGNORE INTO dm_sorties (cle) VALUES (?) RETURNING cle').bind(unique).first());
+        if (!pris) return sansMessage('sejour_deja_dit');
+        await ecritureDm('ecriture_journal', () => base.prepare('INSERT OR IGNORE INTO dm_instagram VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)')
+          .bind(evenement, contact, compte, idReel(post), '', jour, 'sejour', 0, 0, 0, new Date().toISOString()).run());
+        await noter('out', texte, cle);
+      }
+      return json(200, { version: 'v2', content: { type: 'instagram', messages: [{ type: 'text', text: texte, buttons: [
+        { type: 'url', caption: 'Choisir mes dates', url: louee.lien }, { type: 'url', caption: 'Voir la maison', url: louee.page }] }] },
+        message: texte, fiche_url: louee.lien, bien_ref: '', envoyer: 'oui', origine: 'sejour', cout: 0 });
     }
     // PODCAST : mêmes garde-fous que VISITE (exclusions, STOP, limite de messages, contrôles D1), puis le lien des épisodes.
     // Une seule fois par personne : le lien est le même sous toutes les vidéos du podcast.
