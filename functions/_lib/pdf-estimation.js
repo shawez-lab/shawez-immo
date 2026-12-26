@@ -371,6 +371,8 @@ class Document {
       const opt = { taille, tnum: !!c.droite, couleur: 'texte', police: c.police || 'texte', ...extra, ...(t.police ? { police: t.police } : {}), ...(t.couleur ? { couleur: t.couleur } : {}) };
       let s = fr(t.t == null ? '' : t.t);
       const max = c.largeur - (c.droite ? 4 : 10);
+      // un nom de rue un peu long s'écrit d'abord plus petit ; il n'est coupé que s'il ne tient toujours pas
+      while (opt.taille > 7.8 && this.mesure(s, opt) > max) opt.taille = Math.round((opt.taille - 0.2) * 10) / 10;
       if (this.mesure(s, opt) > max) { while (s.length > 2 && this.mesure(s + '…', opt) > max) s = s.slice(0, -1); s = s.replace(/[\s,]+$/, '') + '…'; }
       if (c.droite) this.texte(s, xs[i] + c.largeur - 2, yy, { ...opt, droite: true }); else this.texte(s, xs[i] + (i ? 4 : 0), yy, opt);
     };
@@ -440,6 +442,8 @@ function preparer(d) {
     vue: d.vue && d.vue.octets ? d.vue : null,
     creneaux: Array.isArray(d.creneaux) ? d.creneaux.filter((k) => k && k.debut && k.jour && k.heure).slice(0, 3) : [],
     delai: String(b.delai_cle || ''), contenu: d.contenu || {}, agendaRelie: d.agenda === 'relie',
+    // estimation préparée par l'agent, sans formulaire en ligne : ni questionnaire ni espace du vendeur à citer
+    parAgent: d.origine === 'agent',
   };
   const tel = x.conseiller.tel.replace(/\D/g, '').slice(1), ref = x.reference ? ' ' + x.reference : '';
   x.liens = {
@@ -568,7 +572,7 @@ function pageBien(D, x) {
   const b = x.bien;
   D.page(); D.entete();
   D.rubrique('Votre bien', x.avis ? `Votre ${x.nomBien}, pièce par pièce` : 'Ce que vous m’avez décrit');
-  if (!x.avis) { D.paragraphe('Cette estimation part de vos réponses au questionnaire. Je vérifie chaque point avec vous pendant la visite.', { couleur: 'texte', largeur: 400 }); D.y -= 14; }
+  if (!x.avis) { D.paragraphe(`Cette estimation part de ${x.parAgent ? 'ce que vous m’avez dit de votre bien' : 'vos réponses au questionnaire'}. Je vérifie chaque point avec vous pendant la visite.`, { couleur: 'texte', largeur: 400 }); D.y -= 14; }
   const lignes = [];
   const add = (k, v) => { if (v !== '' && v != null && v !== false) lignes.push([k, String(v)]); };
   add('Adresse', b.adresse);
@@ -985,7 +989,7 @@ function pageSuite(D, x) {
     D.y = y0 - h - 6;
   });
   D.y -= 10;
-  if (blocCalendrier(D, x)) return;
+  if (blocCalendrier(D, x) || x.parAgent) return;
   const t = `Cette estimation, vos documents et l’avancement de votre dossier vous attendent dans votre espace, sur ${x.conseiller.site}/mon-espace.`;
   const h = D.hauteur(t, { largeur: UTILE - 44, interligne: 16 }) + 30;
   D.place(h + 4);

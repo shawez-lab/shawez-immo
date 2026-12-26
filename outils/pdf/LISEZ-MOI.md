@@ -63,6 +63,9 @@ Rien à installer : ni navigateur, ni module. Deux modèles de données à copie
 }
 ```
 
+`"origine": "agent"` : estimation faite à la main, avec ce que le vendeur a dit au téléphone ou par message. Le PDF ne parle
+alors ni du questionnaire en ligne, ni de l'espace du vendeur, qui n'existent pas pour lui. Le site ne met jamais ce champ.
+
 `bien.delai_cle` (`asap`, `6mois`, `plus6mois`…) est la réponse du vendeur à « quand voulez-vous vendre ? » : le
 calendrier de la page « la suite » en sort. `node outils/pdf/vue.mjs <lat> <lon> <type> <terrain> <dossier>` écrit la
 photo aérienne et la parcelle d'une adresse en fichiers, pour un PDF fait à la main.

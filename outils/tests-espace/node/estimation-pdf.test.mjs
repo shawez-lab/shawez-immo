@@ -268,6 +268,27 @@ test('le contenu propre à Shawez : rien n\'est imprimé tant qu\'il ne l\'a pas
   assert.match(CONTENU_PDF.acheteurs.releve, /^\d{4}-\d{2}-\d{2}$/);
 });
 
+test('estimation faite à la main par l\'agent : ni questionnaire ni espace en ligne, tout le reste est pareil', async () => {
+  const site = copie(exemple('exemple-estimation.json')); delete site.bien.delai_cle;
+  const main = { ...copie(site), origine: 'agent' };
+  const [a, b] = [await fabriquer(site), await fabriquer(main)];
+  const [ta, tb] = [a, b].map((r) => r.lues.map((p) => p.texte).join('\n').replace(/\n/g, ' '));
+  assert.match(ta, /vos réponses au questionnaire/); assert.match(ta, /mon-espace/);
+  assert.doesNotMatch(tb, /questionnaire/); assert.doesNotMatch(tb, /mon-espace/);
+  assert.match(tb, /ce que vous m’avez dit de votre bien/);
+  assert.equal(a.pages, b.pages);
+  assert.ok(!b.lues.some((p) => p.liens.some((l) => /mon-espace/.test(l))), 'aucun lien vers un espace qui n\'existe pas');
+});
+
+test('tableau des ventes : un nom de rue long s\'écrit en entier, un nom démesuré est coupé', async () => {
+  const d = copie(exemple('exemple-estimation.json'));
+  d.bien.type = 'maison'; d.bien.terrain = 700;
+  d.ventes = d.ventes.map((v, i) => ({ ...v, terrain: 600, voie: i === 0 ? 'Rue Saint-Ambrosinien' : i === 1 ? 'Rue du Professeur Louis Neel et de la Résistance' : v.voie }));
+  const t = (await fabriquer(d)).lues.map((p) => p.texte).join('\n');
+  assert.match(t, /^Rue Saint-Ambrosinien$/m);
+  assert.match(t, /^Rue du Professeur [^\n]*…$/m);
+});
+
 test('le même dossier donne le même fichier, à l\'octet près', async () => {
   const d = exemple('exemple-estimation.json');
   const a = await ecrirePdf(G, copie(d)), b = await ecrirePdf(G, copie(d));
