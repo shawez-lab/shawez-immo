@@ -1547,6 +1547,39 @@ def liens_site():
 
 
 # ------------------------------------------------------------------------------------------------ sitemap
+LISTE = '/biens-a-vendre-dijon/'
+
+
+def dates_du_plan():
+    """{adresse d'une fiche: sa date} d'après le plan du site."""
+    with open(P('sitemap.xml'), encoding='utf-8') as f:
+        return dict(re.findall(r'<loc>%s(/biens/[^<]+)</loc><lastmod>([\d-]+)' % re.escape(SITE), f.read()))
+
+
+def texte_du_bien(chemin):
+    """Ce que la page dit, sans les cartes « À voir aussi » : elles parlent des autres biens et changent sans lui."""
+    try:
+        with open(P(chemin.strip('/'), 'index.html'), encoding='utf-8') as f:
+            s = f.read()
+    except FileNotFoundError:
+        return ''
+    s = re.search(r'<main\b.*?</main>', s, re.S)[0]
+    s = re.sub(r'<section class="bf-sec" aria-labelledby="h-sim2">.*?</section>|<(script|style)\b.*?</\1>', ' ', s, flags=re.S)
+    return ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', s)).split())
+
+
+def avancer_les_dates(avant):
+    """Met la date du jour aux pages dont le texte vient de changer. `avant` : {adresse: texte d'avant la construction}."""
+    f = P('sitemap.xml')
+    with open(f, encoding='utf-8') as o:
+        s = o.read()
+    for chemin, texte in avant.items():
+        if texte_du_bien(chemin) != texte:
+            s = re.sub(r'(<loc>%s%s</loc><lastmod>)[\d-]+' % (re.escape(SITE), re.escape(chemin)), r'\g<1>' + AUJ.isoformat(), s)
+    with open(f, 'w', encoding='utf-8') as o:
+        o.write(s)
+
+
 def sitemap(fiches):
     f = P('sitemap.xml')
     s = open(f, encoding='utf-8').read()
@@ -1634,6 +1667,8 @@ def construire(etat=None):
     _DOUBLONS.update(doublons(visibles))
     partages = galeries_communes(actifs, ph)
     faites, plan = set(), []
+    dates = dates_du_plan()
+    avant = {c: texte_du_bien(c) for c in [*dates, LISTE]}
     for a in tous:
         # un commerce ne se propose qu'à côté d'un autre commerce, un logement jamais à côté d'un commerce
         proches = [b for b in actifs if b['ref'] != a['ref'] and est_fonds(b) == est_fonds(a)
@@ -1658,7 +1693,7 @@ def construire(etat=None):
         ecrire(P(chemin_fiche(a).strip('/'), 'index.html'), fiche(a, ph[a['ref']], medias, base, [(b, ph[b['ref']]) for b in proches[:3]], taux, partages.get(a['ref'], ())))
         faites.add(chemin_fiche(a))
         if en_ligne(a) and a['ref'] not in _DOUBLONS:
-            plan.append((chemin_fiche(a), max(a.get('status_changed') or a['first_seen'], a['first_seen'])))
+            plan.append((chemin_fiche(a), max(a.get('status_changed') or a['first_seen'], a['first_seen'], dates.get(chemin_fiche(a), ''))))
     # fiches d'anciennes annonces qui ne sont plus dans annonces.json : supprimées (leur adresse renvoie à la page des biens)
     for d in glob.glob(P('biens', '*', 'index.html')):
         c = '/biens/%s/' % os.path.basename(os.path.dirname(d))
@@ -1683,6 +1718,7 @@ def construire(etat=None):
     proposes = sorted([a for a in annonces if a['status'] in ACTIFS and a['ref'] not in _DOUBLONS and (ph.get(a['ref']) or est_fonds(a))],
                       key=lambda a: (est_fonds(a), a['type'], -(a.get('prix') or 0), str(a['ref'])))
     bulle.ecrire(P(), [vue_bulle(a, bool(ph.get(a['ref']))) for a in proposes], etat.get('maj'))
+    avancer_les_dates(avant)
     communes = en_vente_commune.remettre_a_jour(P(), [a for a in actifs if a['ref'] not in _DOUBLONS and not est_fonds(a)])
     print('Fiches : %d (dont %d en ligne) · photos : %d biens · vidéos : %d · pages du site mises à jour : %d%s'
           % (len(faites), len(plan), len(ph), sum(1 for a in tous if a_video(a['ref'], medias)), n,

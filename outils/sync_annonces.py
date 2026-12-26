@@ -719,11 +719,13 @@ def jsonld(txt, grille):
     return json.dumps(d, ensure_ascii=False)
 
 def sitemap(etat):
-    """lastmod = dernier vrai changement (nouvelle annonce, statut, prix), pas la date du passage."""
+    """lastmod = dernier vrai changement (nouvelle annonce, statut, prix), pas la date du passage. Elle ne recule jamais."""
     dates = [a['first_seen'] for a in etat['annonces'].values()] + [a['status_changed'] for a in etat['annonces'].values()] + [p['date'] for p in etat['posts'] if p['action'] != 'publier']
     der = min(max(dates), AUJ.isoformat()) if dates else AUJ.isoformat()
     f = P('sitemap.xml'); s = open(f, encoding='utf-8').read()
     loc = SITE + '/biens-a-vendre-dijon/'
+    deja = re.search(r'<loc>%s</loc><lastmod>([\d-]+)' % re.escape(loc), s)
+    der = max(der, deja[1]) if deja else der
     ligne = '  <url><loc>%s</loc><lastmod>%s</lastmod><priority>0.8</priority></url>\n' % (loc, der)
     s = re.sub(r'  <url><loc>%s</loc>.*?</url>\n' % re.escape(loc), '', s)
     open(f, 'w', encoding='utf-8').write(s.replace('</urlset>', ligne + '</urlset>'))
