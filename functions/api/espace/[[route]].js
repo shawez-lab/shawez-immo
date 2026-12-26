@@ -108,6 +108,7 @@ import { campagneDe, lireQualif, qualifie, texteQualif } from '../../_lib/campag
 import { mesurer, tableau, delaiFr, PROMESSES, PERIODES } from '../../_lib/promesses.js';
 import { creneauxLibres, reglage, adresseIcsValide } from '../../_lib/agenda.js';
 import { ombre, rapportOmbre, socleConfigure } from '../../_lib/socle.js';
+import { panneDeBase, plafondSecours, LIGNE_SECOURS } from '../../_lib/secours.js';
 
 export async function onRequest(context) {
   const { request, env, params } = context;
@@ -364,8 +365,48 @@ function site(request, env, d) {
 const enAttenteDe = async (base, compteId) => (await base.prepare('SELECT COUNT(*) AS n FROM demandes WHERE compte_id = ?1 AND en_attente = 1').bind(compteId).first()).n;
 
 async function estimation(ctx) {
+  const d = await corps(ctx.request);
+  try { return await estimationEnregistree(ctx, d); }
+  catch (e) {
+    if (!panneDeBase(e)) throw e;
+    const secours = await estimationSansBase(ctx, d, e);
+    if (secours) return secours;
+    throw e;
+  }
+}
+
+/* La base refuse (quota du jour atteint, panne) : la fourchette se calcule quand même, elle ne lit que des fichiers du
+   site, et la demande part par e-mail à l'agence. Pas d'espace ni de PDF. Rend null si la demande n'a pas pu partir :
+   la page dit alors que l'envoi a échoué, comme avant. */
+async function estimationSansBase(ctx, d, panne) {
   const { request, env } = ctx;
-  const d = await corps(request);
+  console.log('estimation secours', panne && panne.message);
+  let rep, contact;
+  try {
+    rep = lireReponses(d.reponses || {});
+    if (d.consentement !== true) return null;
+    contact = lireContact(d.contact);          // une personne déjà connectée n'envoie que son téléphone : on ne sait pas qui c'est
+  } catch (e) { return null; }
+  if (adresseDeTest(contact.email)) return null;
+  if (!plafondSecours(request)) throw new Erreur(429, 'trop_de_demandes');
+  const suspect = antiRobot(d);
+  const originePage = await originePublique(env, d.attribution?.origine);
+  if (originePage) rep.attribution = { origine: originePage };
+  if (campagneDe(originePage)) { const q = lireQualif(d.qualif); if (q) rep.qualif = q; }
+  const lieu = site(request, env, d);
+  const res = await estimer(env, request.url, rep, { distant: false }).catch(() => ({ fourchette: false, raison: 'donnees_indisponibles' }));
+  const ref = reference();
+  const partis = await notifier(env, request, ref, rep, contact, res, lieu, suspect, { agenda: lieu === 'shawez' && !suspect, creeLe: maintenant(), secours: true })
+    .catch((e) => { console.log('notification secours', e && e.message); return 0; });
+  if (!partis) return null;
+  return json(201, {
+    reference: ref, resultat: res, demande_id: null, compte: null,
+    espace: { connecte: false, nouveau: false, existant: false, en_attente: false, lien: 'indisponible', mot_de_passe: false },
+  });
+}
+
+async function estimationEnregistree(ctx, d) {
+  const { request, env } = ctx;
   const suspect = antiRobot(d);
   // par adresse IP : 30 par heure et 80 par jour (une box ou un opérateur mobile partage la sienne entre plusieurs personnes)
   await limiter(env, 'est:' + ip(request), 30, 3600);
@@ -1692,13 +1733,13 @@ function fiche(rep) {
 }
 
 /* Alerte immédiate à l'agence : fiche complète, fourchette, bouton appeler, lien vers la demande dans l'admin. */
-async function notifier(env, request, ref, rep, c, res, lieu, suspect, { agenda = false, creeLe = null } = {}) {
+async function notifier(env, request, ref, rep, c, res, lieu, suspect, { agenda = false, creeLe = null, secours = false } = {}) {
   if (!mailPossible(env)) { await noterAlerte(env, { quand: maintenant(), destinataires: destinatairesAlerte(env).length, partis: 0, voies: [], erreurs: ['aucun service d\'envoi relié au site'] }); return 0; }
   const nom = [c.civilite, c.prenom, c.nom].filter(Boolean).join(' ');
   const fourchette = res.fourchette ? `${euros(res.bas)} – ${euros(res.haut)} (${res.comparables} ventes, rayon ${rayonLibelle(res.rayon)})` : res.raison === 'calcul' ? "Hors Côte-d'Or : fourchette calculée dans la foulée sur les ventes DVF de sa commune, à voir dans l'espace agence" : 'Pas de fourchette automatique : rappel promis au plus vite';
   const lignes = [['Contact', nom], ['Téléphone', c.telephone], ['E-mail', c.email], ['Fourchette', fourchette], ...fiche(rep), ['Site', lieu === 'gravelin' ? 'gravelin-immo.com' : 'shawez-immo.com']];
   if (suspect) lignes.unshift(['À vérifier', 'Robot possible (formulaire rempli trop vite ou champ caché rempli)']);
-  if (agenda) lignes.push(['Estimation complète', 'Le PDF suit dans un second message, sous le même sujet']);
+  if (agenda && !secours) lignes.push(['Estimation complète', 'Le PDF suit dans un second message, sous le même sujet']);
   // Pages d'atterrissage des vidéos pub : la campagne et le tri sont dans l'alerte ; l'agenda ne reçoit que les vendeurs sérieux.
   const campagne = campagneDe(rep.attribution && rep.attribution.origine);
   const serieux = campagne ? qualifie(rep) : null;
@@ -1720,16 +1761,17 @@ async function notifier(env, request, ref, rep, c, res, lieu, suspect, { agenda 
       aDire: [campagne ? 'Il vient de la vidéo : il vous a déjà vu, parlez-lui comme à quelqu\'un qui vous connaît.' : '', rep.qualif && (rep.qualif.statut === 'agence' || rep.qualif.statut === 'seul') ? 'Bien déjà en vente : demander depuis quand, le prix affiché, le nombre de visites et d\'offres, puis proposer le second avis sur place.' : '', 'Proposer la visite d\'estimation, offerte, sous 48 heures.',
         rep.prix_ideal && res.fourchette && rep.prix_ideal > res.haut ? `Son prix en tête dépasse le haut de la fourchette de ${euros(rep.prix_ideal - res.haut)} : en parler.` : '',
         !res.fourchette && res.raison !== 'calcul' ? 'Pas de chiffre envoyé : annoncer que la valeur se donne après la visite.' : ''],
-      liens: [`Dossier : ${admin}`, 'Estimation complète en PDF : dans le dossier, et dans le second e-mail reçu.'],
+      liens: secours ? ['Cette demande n\'existe que dans l\'e-mail reçu, la base du site ne répondait pas.'] : [`Dossier : ${admin}`, 'Estimation complète en PDF : dans le dossier, et dans le second e-mail reçu.'],
     }),
   } : null;
+  if (secours) lignes.unshift(LIGNE_SECOURS);
   const html = gabarit(`${rep.commune || 'Nouvelle estimation'} — ${nom}`, `
 <tr><td style="padding:4px 24px 12px;">${bouton(tel, 'Appeler ' + (c.prenom || ''), true, lieu)}${bouton('mailto:' + c.email + '?subject=' + encodeURIComponent('Votre estimation ' + ref), 'Répondre', false, lieu)}</td></tr>
 <tr><td style="padding:0 24px 8px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;line-height:1.45;">
 ${lignes.map(([k, v]) => `<tr><td style="padding:7px 12px 7px 0;color:#6B655C;border-bottom:1px solid #ECE8E0;vertical-align:top;width:38%;">${esc(k)}</td><td style="padding:7px 0;border-bottom:1px solid #ECE8E0;">${esc(v)}</td></tr>`).join('')}
 </table></td></tr>
-<tr><td style="padding:12px 24px 8px;font-size:13px;color:#6B655C;">Référence ${esc(ref)} · <a href="${esc(admin)}" style="color:#8A6614;">ouvrir la demande dans l'espace agence</a></td></tr>`, lieu);
-  const text = `Nouvelle estimation ${ref}\n\n${lignes.map(([k, v]) => `${k} : ${v}`).join('\n')}\n\nAppeler : ${c.telephone}\nAdmin : ${admin}`;
+<tr><td style="padding:12px 24px 8px;font-size:13px;color:#6B655C;">Référence ${esc(ref)}${secours ? '' : ` · <a href="${esc(admin)}" style="color:#8A6614;">ouvrir la demande dans l'espace agence</a>`}</td></tr>`, lieu);
+  const text = `Nouvelle estimation ${ref}\n\n${lignes.map(([k, v]) => `${k} : ${v}`).join('\n')}\n\nAppeler : ${c.telephone}${secours ? '' : `\nAdmin : ${admin}`}`;
   const bilan = { quand: maintenant(), destinataires: 0, partis: 0, voies: [], erreurs: [] };
   for (const to of destinatairesAlerte(env)) {
     const detail = {};
