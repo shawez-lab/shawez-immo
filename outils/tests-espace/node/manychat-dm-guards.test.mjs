@@ -198,6 +198,61 @@ test('STOP réel reste prioritaire et mémorisé', async t => {
   const result = await f.call(); assert.equal(result.body.envoyer, 'non'); assert.equal(result.body.raison, 'stop');
   assert.equal(f.sql.prepare('SELECT COUNT(*) n FROM dm_stop').get().n, 2);
 });
+const REPRISE = {source: 'dm', post: 'dm', comment: 'Oui, 14 h me va', event_id: ''};
+const arreter = (f, motif, cle = 'c:fixture-contact') => {
+  f.sql.exec('CREATE TABLE IF NOT EXISTS dm_stop (cle TEXT PRIMARY KEY, motif TEXT, cree TEXT)');
+  f.sql.prepare('INSERT OR REPLACE INTO dm_stop VALUES (?,?,?)').run(cle, motif, new Date().toISOString());
+};
+const recus = f => f.sql.prepare("SELECT texte FROM dm_fil WHERE contact='fixture-contact' AND sens='in' ORDER BY id").all().map(x => x.texte);
+test('repris par Shawez : rien ne part, et la suite de la personne reste visible, une seule fois', async t => {
+  const f = fixture(t); arreter(f, 'relais_shawez');
+  for (let i = 0; i < 2; i++) {
+    const {body} = await f.call(REPRISE);
+    assert.equal(body.envoyer, 'non'); assert.equal(body.raison, 'stop'); assert.equal(body.a_reprendre, true);
+  }
+  assert.deepEqual(recus(f), ['[@fixture-person, repris par Shawez, lire la vraie discussion] Oui, 14 h me va']);
+  await f.call({...REPRISE, comment: 'Plutôt 15 h ?'});
+  assert.equal(recus(f).length, 2); assert.equal(f.modelCalls, 0);
+});
+test('partenaire connu par son seul pseudo : sa réponse est gardée aussi', async t => {
+  const f = fixture(t); arreter(f, 'partenaire_collab', 'i:fixture-person');
+  assert.equal((await f.call(REPRISE)).body.raison, 'stop');
+  assert.equal(recus(f).length, 1);
+});
+test('après un arrêt demandé, le message est gardé avec l’interdiction d’écrire', async t => {
+  const f = fixture(t);
+  await f.call({...REPRISE, comment: 'Stop'}); await f.call({...REPRISE, comment: 'Finalement je veux vendre'});
+  assert.deepEqual(recus(f), ["[@fixture-person, a demandé l'arrêt des messages, ne rien envoyer] Stop",
+    "[@fixture-person, a demandé l'arrêt des messages, ne rien envoyer] Finalement je veux vendre"]);
+});
+test('un commentaire public d’une personne reprise est gardé et dit d’où il vient', async t => {
+  const f = fixture(t); arreter(f, 'relais_shawez');
+  assert.equal((await f.call({comment: 'VISITE'})).body.raison, 'stop');
+  assert.deepEqual(recus(f), ['[@fixture-person, repris par Shawez, lire la vraie discussion] [commentaire sous une vidéo] VISITE']);
+});
+test('le garde-fou sans modèle garde aussi la trace', async t => {
+  const f = fixture(t); arreter(f, 'relais_shawez');
+  assert.equal((await f.call({action: 'garde', source: 'story', comment: 'Je suis partant'})).body.raison, 'stop');
+  assert.equal(recus(f).length, 1);
+});
+test('vocal ou photo d’une personne reprise, sans pseudo : on sait qu’elle a écrit', async t => {
+  const f = fixture(t); arreter(f, 'relais_shawez');
+  assert.equal((await f.call({...REPRISE, comment: '', ig_username: ''})).body.raison, 'stop');
+  await f.call({...REPRISE, comment: 'https://lookaside.fbsbx.com/ig_messaging_cdn/?asset_id=1&signature=abc', ig_username: ''});
+  assert.deepEqual(recus(f), ['[repris par Shawez, lire la vraie discussion] [message sans texte]',
+    '[repris par Shawez, lire la vraie discussion] [image envoyée sans texte]']);
+});
+test('discussion privée de Shawez : rien n’est gardé, rien ne part', async t => {
+  const f = fixture(t); arreter(f, 'prive'); arreter(f, 'relais_shawez', 'i:fixture-person');
+  assert.equal((await f.call(REPRISE)).body.raison, 'stop');
+  assert.deepEqual(recus(f), []);
+});
+test('trace impossible à écrire : la fonction reste muette', async t => {
+  const f = fixture(t); arreter(f, 'relais_shawez');
+  f.fault = x => /^INSERT INTO dm_fil/.test(x.query) ? unavailable() : null;
+  const {body} = await f.call(REPRISE);
+  assert.equal(body.envoyer, 'non'); assert.equal(body.raison, 'stop');
+});
 test('deux réponses puis un relais et arrêt : politique existante conservée', async t => {
   const f = fixture(t); f.seedResponses(2);
   const result = await f.call(); assert.equal(result.body.envoyer, 'oui'); assert.equal(result.body.origine, 'relais_shawez');

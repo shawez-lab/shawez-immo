@@ -809,6 +809,28 @@ async function memoriserStop(env, contact, compte, motif) {
   }
 }
 
+// Arrêter les réponses automatiques n'est pas arrêter d'écouter. Jusqu'au 26/12/2026, tout ce qu'écrivait une personne inscrite dans
+// dm_stop disparaissait ici : Shawez reprenait la main, elle répondait « oui », et aucune veille ne le voyait.
+// Le message est maintenant gardé dans dm_fil avec une marque lisible. Motif « prive » : rien n'est gardé, Shawez seul suit.
+// Une panne d'écriture ne change pas la réponse : la fonction reste muette.
+async function garderApresArret(env, contact, compte, texte, public_ = false) {
+  const dit = IMAGE_SEULE.test(texte || '') ? '[image envoyée sans texte]' : texte || (public_ ? '' : '[message sans texte]');
+  if (!contact || !dit) return;
+  try {
+    const cles = [`c:${contact}`, compte && `i:${compte}`].filter(Boolean);
+    const { results } = await env.DB.prepare(`SELECT motif FROM dm_stop WHERE cle IN (${cles.map((_, i) => '?' + (i + 1)).join(',')})`).bind(...cles).all();
+    const motifs = results.map(x => x.motif);
+    if (motifs.includes('prive')) return;
+    const etat = motifs.includes('stop') ? "a demandé l'arrêt des messages, ne rien envoyer" : 'repris par Shawez, lire la vraie discussion';
+    // Le pseudo est dans la marque : une personne arrêtée avant son premier message n'a aucune ligne ailleurs pour le donner
+    const ligne = `[${compte ? `@${compte}, ` : ''}${etat}]${public_ ? ' [commentaire sous une vidéo]' : ''} ${dit}`.slice(0, 1000);
+    // ManyChat rejoue parfois le même message : une seule ligne par texte et par dix minutes
+    await env.DB.prepare(`INSERT INTO dm_fil (contact, sens, texte, cle, cree) SELECT ?1, 'in', ?2, '', ?3
+      WHERE NOT EXISTS (SELECT 1 FROM dm_fil WHERE contact = ?1 AND sens = 'in' AND texte = ?2 AND cree > ?4)`)
+      .bind(contact, ligne, new Date().toISOString(), new Date(Date.now() - 10 * 60000).toISOString()).run();
+  } catch (x) { console.log('manychat-dm après arrêt', x.message); }
+}
+
 const jourParis = () => new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris' }).format(new Date());
 
 // Rappel d'abonnement doux (choix de Shawez le 12/12/2026 : jamais bloquant). Une seule fois par contact,
@@ -927,8 +949,12 @@ export async function onRequest({ request, env }) {
         const source = propre(c.source, 40);
         if (jamais(exclusionsIg, env, cpt)) return sansMessage('regle9', { source });
         const ctc = propre(c.contact_id || c.user_id, 80);
-        if (STOP.test(propre(c.comment || c.commentaire, 500))) { await memoriserStop(env, ctc, cpt, 'stop'); return sansMessage('stop', { source, a_reprendre: true }); }
-        if (await estStoppe(env, ctc, cpt)) return sansMessage('stop', { source, a_reprendre: true });
+        const mot = propre(c.comment || c.commentaire, 500);
+        if (STOP.test(mot)) await memoriserStop(env, ctc, cpt, 'stop');
+        if (STOP.test(mot) || await estStoppe(env, ctc, cpt)) {
+          await garderApresArret(env, ctc, cpt, mot);
+          return sansMessage('stop', { source, a_reprendre: true });
+        }
         if (env.DM_MODE !== 'live' && !comptesTest.includes(cpt)) return sansMessage('mode_test', { compte: cpt, source });
         // Décision de Shawez du 24/10/2026 : quand c'est le client qui écrit en premier, on répond tout de suite,
         // y compris le soir et le dimanche (au-delà de 24 h, Meta n'autorise plus la réponse automatique).
@@ -969,8 +995,13 @@ export async function onRequest({ request, env }) {
     // 1. Filtres : règle 9, mode test, doublons
     if (jamais(exclusionsIg, env, compte)) return sansMessage('regle9');
     // La personne demande d'arrêter : aucune réponse automatique, à traiter par Shawez (tag ManyChat « stop »).
-    if (STOP.test(commentaire || '')) { if (!test) await memoriserStop(env, contact, compte, 'stop'); return sansMessage('stop', { a_reprendre: true }); }
-    if (!test && await estStoppe(env, contact, compte)) return sansMessage('stop', { a_reprendre: true });
+    const demandeArret = STOP.test(commentaire || '');
+    if (demandeArret && !test) await memoriserStop(env, contact, compte, 'stop');
+    if (demandeArret || (!test && await estStoppe(env, contact, compte))) {
+      const enPrive = source === 'dm' || source === 'whatsapp' || /^story/i.test(source || '') || /^(story|dm|wa)/i.test(post || '');
+      if (!test) await garderApresArret(env, contact, compte, commentaire, !enPrive);
+      return sansMessage('stop', { a_reprendre: true });
+    }
     if (!testEntree && env.DM_MODE !== 'live' && !comptesTest.includes(compte)) return sansMessage('mode_test', { compte });
     // Décision de Shawez du 24/10/2026 : le client qui écrit en premier reçoit sa réponse tout de suite, à toute heure,
     // dimanche compris. Seuls les envois à l'initiative du réseau (relances, alertes) restent du lundi au samedi, 8 h-20 h.
