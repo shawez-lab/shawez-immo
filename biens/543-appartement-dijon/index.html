@@ -1806,11 +1806,15 @@ var sim=$('#bf-sim');
 if(sim){
   var TAUX=JSON.parse(sim.getAttribute('data-taux')), eur=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
   var num=function(id){ var d=($('#'+id).value||'').replace(/[^\d]/g,''); return d?parseInt(d,10):0; };
-  var calc=function(){ var prix=num('bs-prix'), ap=num('bs-apport'), ans=parseInt($('#bs-duree').value,10)||25, f=$('#bs-type').value==='neuf'?0.025:0.075;
-    var notaire=prix*f, cap=Math.max(0,prix+notaire-ap), r=TAUX[ans]/100/12, nb=ans*12, m=cap>0?cap*r/(1-Math.pow(1+r,-nb)):0;
+  /* droits de Côte-d'Or (5 %) ou du neuf, barème des notaires TTC, sécurité immobilière, 1 200 € de formalités */
+  var fraisAchat=function(p,type){ if(!(p>0))return 0; var e=0, d=0, b=[[6500,.0387],[17000,.01596],[60000,.01064],[Infinity,.00799]];
+    for(var i=0;i<4&&p>d;i++){ e+=(Math.min(p,b[i][0])-d)*b[i][1]; d=b[i][0]; }
+    return p*(type==='neuf'?.0071498:.063185)+e*1.2+Math.max(15,p*.001)+1200; };
+  var calc=function(){ var prix=num('bs-prix'), ap=num('bs-apport'), ans=parseInt($('#bs-duree').value,10)||25, type=$('#bs-type').value;
+    var notaire=fraisAchat(prix,type), cap=Math.max(0,prix+notaire-ap), r=TAUX[ans]/100/12, nb=ans*12, m=cap>0?cap*r/(1-Math.pow(1+r,-nb)):0;
     $('#bs-m').textContent=prix?eur.format(Math.round(m))+' / mois':'—'; $('#bs-n').textContent=prix?eur.format(Math.round(notaire)):'—';
     $('#bs-c').textContent=prix?eur.format(Math.round(cap)):'—'; $('#bs-r').textContent=prix&&m?eur.format(Math.ceil(m/0.35/10)*10)+' / mois':'—';
-    $('#bs-t').textContent='Sur '+ans+' ans à '+String(TAUX[ans]).replace('.',',')+' % (taux indicatif au '+sim.getAttribute('data-date')+', hors assurance), frais de notaire estimés à '+(f*100).toString().replace('.',',')+' % du prix. À confirmer avec votre banque ou votre courtier.'; };
+    $('#bs-t').textContent='Sur '+ans+' ans à '+String(TAUX[ans]).replace('.',',')+' % (taux indicatif au '+sim.getAttribute('data-date')+', hors assurance). Frais de notaire estimés avec les droits de '+(type==='neuf'?'mutation du neuf':'Côte-d’Or, un peu moins pour un premier achat')+'. À confirmer avec votre banque et votre notaire.'; };
   sim.addEventListener('input',calc); sim.addEventListener('change',calc); calc();
 }
 /* ---- demande de visite : /api/lead (même circuit que les autres demandes) ; sinon WhatsApp ou e-mail ---- */

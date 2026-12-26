@@ -246,7 +246,7 @@ fr(
      "offre, compromis, acte authentique. Deux différences à connaître : en France, l'acheteur particulier dispose de "
      "dix jours de rétractation après le compromis, et l'acte est signé en général deux à trois mois après.</p>"),
     ("frais", "Les frais",
-     "<p>En plus du prix, l'acheteur paie les frais de notaire, surtout des taxes : de l'ordre de 7 à 8 % pour un bien "
+     "<p>En plus du prix, l'acheteur paie les frais de notaire, surtout des taxes : environ 8 % en Côte-d'Or pour un bien "
      "ancien, beaucoup moins dans le neuf. Les honoraires d'agence sont indiqués dans l'annonce.</p>"),
     ("impots", "Les impôts",
      '<p>Pour un particulier domicilié fiscalement en Belgique, la dispense de représentant fiscal en France est automatique. En cas de revente, le taux de l’impôt français sur la plus-value imposable est de 19 %. Voir la <a class="link" href="https://www.impots.gouv.fr/international-particulier/questions/je-vends-un-bien-immobilier-comment-et-quel-taux-suis-je-impose" target="_blank" rel="noopener">fiche de la direction générale des Finances publiques du 27 janvier 2026</a>.</p>'

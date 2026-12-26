@@ -301,7 +301,7 @@ en(
      "does not negotiate the price. That is the role of the surveys, of your own checks, and of your agent.</p>"),
     ("costs", "The notaire's costs",
      "<p>The notaire's costs are mostly taxes collected for the State and the local authorities. The notaire's own fee "
-     "is set by law. For an existing home, the total is roughly 7 to 8% of the price, much less for a new build. "
+     "is set by law. For an existing home, the total is about 8% of the price in Côte-d'Or, much less for a new build. "
      "Details in " + L("/en/french-property-buying-costs/", "French property buying costs") + ".</p>"),
     ("own-notaire", "Your own notaire, at no extra cost",
      "<p>You can choose your own notaire, even if the seller already has one. The two notaires then work together and "
@@ -723,7 +723,7 @@ en(
     ("When do I pay for an off-plan home?",
      "Cumulative limits are 35% at foundation completion, 70% when weather-tight and 95% on completion. The final 5% is due at handover if the property conforms to the deed."),
     ("Are the notaire's costs lower for a new build?",
-     "Yes, around 2 to 3% of the price instead of 7 to 8% for an existing home."),
+     "Yes, around 2 to 3% of the price instead of about 8% for an existing home in Côte-d'Or."),
     ("What if there are defects after handover?",
      "Report them in writing: the builder is liable one year for reported defects, two years for equipment and ten "
      "years for the structure."),

@@ -110,7 +110,7 @@ P.append(dict(EN,
      "compromis. You receive the keys the same day.</li>"
      "</ol>"
      "<p><strong>Buying costs.</strong> On top of the price, the buyer pays the notaire's costs, which are mostly "
-     "taxes: roughly 7 to 8% of the price for an existing property, much less for a new build. The agency fee is "
+     "taxes: about 8% of the price for an existing property in Côte-d'Or, much less for a new build. The agency fee is "
      "shown in every listing. Details in " + L("/en/french-property-buying-costs/", "French property buying costs")
      + ". Official information, in French, is on " + X("https://www.notaires.fr/", "notaires.fr") + ".</p>"),
     ("from-abroad", "Buying from abroad",
@@ -145,7 +145,7 @@ P.append(dict(EN,
      "Not for every step. You can watch the film and a live video tour, often sign the compromis electronically, "
      "and sign the final deed through a power of attorney arranged by the notaire."),
     ("How much are the buying costs?",
-     "Mainly the notaire's costs, which are largely taxes: roughly 7 to 8% of the price for an existing property, "
+     "Mainly the notaire's costs, which are largely taxes: about 8% of the price for an existing property in Côte-d'Or, "
      "less for a new build. The agency fee is shown in every listing."),
     ("Which languages do you speak?", LANGUES_EN),
     ("How much does a valuation cost?",
@@ -339,10 +339,10 @@ guide(
      "<p>Everyone calls them notaire's fees, but most of the amount is made of transfer taxes collected for the State "
      "and the local authorities. The notaire's own remuneration is set by law and is the smaller part.</p>"
      "<ul>"
-     "<li><strong>Existing property</strong> (ancien): roughly 7 to 8% of the price.</li>"
+     "<li><strong>Existing property</strong> (ancien): about 8% of the price in Côte-d'Or, a little more on a small flat.</li>"
      "<li><strong>New build</strong> (neuf, including off-plan): roughly 2 to 3% of the price.</li>"
      "</ul>"
-     "<p>For example, applying that range to a €300,000 existing home gives a budget of €21,000 to €24,000 for purchase costs. Request a calculation for your department and circumstances before signing.</p><p>Sources in French, checked on 13 December 2026. <a class=\"link\" href=\"https://www.notaires.fr/fr/immobilier-fiscalite/financement/acquerir-en-frais-de-notaire-reduits\" hreflang=\"fr\">Notaires de France on purchase costs</a> · <a class=\"link\" href=\"https://www.anil.org/outils/outils-de-calcul/frais-dacquisition-dits-frais-de-notaire\" hreflang=\"fr\">ANIL purchase cost calculator</a>.</p>"),
+     "<p>For example, a €300,000 existing home in Dijon or Beaune comes with about €23,800 of purchase costs. The department now charges 5% in transfer duty. It stays at 4.5% if you have not owned your main home in the past two years and are buying one to live in. Ask the notaire for a calculation before signing.</p><p>Sources in French, checked on 26 December 2026. <a class=\"link\" href=\"https://www.impots.gouv.fr/sites/default/files/media/1_metier/3_partenaire/notaires/dmto/dmto_2026-05.pdf\" hreflang=\"fr\">Transfer duty by department</a> · <a class=\"link\" href=\"https://www.notaires.fr/fr/immobilier-fiscalite/financement/acquerir-en-frais-de-notaire-reduits\" hreflang=\"fr\">Notaires de France on purchase costs</a> · <a class=\"link\" href=\"https://www.anil.org/outils/outils-de-calcul/frais-dacquisition-dits-frais-de-notaire\" hreflang=\"fr\">ANIL purchase cost calculator</a>.</p>"),
     ("agency", "The agency fee",
      "<p>Each agency sets its own fee scale and must display it. The listing states who pays the fee, the seller or "
      "the buyer; when the buyer pays it, the listing shows the price with and without the fee. The fee is only due "
