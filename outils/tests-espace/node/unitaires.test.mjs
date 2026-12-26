@@ -164,3 +164,26 @@ test('agenda Google : une série de la semaine type ne bloque rien, un rendez-vo
   assert.deepEqual(j['2027-02-09'], ['14 h', '15 h', '16 h', '17 h', '18 h']);
   assert.equal(j['2027-02-10'].length, 6);
 });
+
+test('agenda Google : les titres disent ce qui bouge ; appels, lettres et places gardées ne vident pas la semaine', () => {
+  const evt = (uid, jour, de, a, titre, ...plus) => ['BEGIN:VEVENT', `UID:${uid}`, `DTSTART;TZID=Europe/Paris:${jour}T${de}00`, `DTEND;TZID=Europe/Paris:${jour}T${a}00`, `SUMMARY:${titre}`, ...plus, 'END:VEVENT'];
+  const ics = ['BEGIN:VCALENDAR',
+    ...evt('s1', '20270201', '1115', '1200', '☕ Rencontre du jour : personne qualifiée', 'RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH'),
+    // lundi : la rencontre seulement avancée d'une heure reste la semaine type ; les appels ferment 17 h, pas 16 h ni 18 h
+    ...evt('s1', '20270208', '1015', '1100', '☕ Rencontre du jour : personne qualifiée', 'RECURRENCE-ID;TZID=Europe/Paris:20270208T111500'),
+    ...evt('a1', '20270208', '1700', '1800', '📞 Appels : quatre personnes'),
+    ...evt('l1', '20270208', '1400', '1430', '✍️ Écrire les lettres\\, à la main'),
+    // mardi : la même rencontre, renommée, est un vrai rendez-vous ; une tâche de dix minutes sans lieu ne compte pas, avec un lieu elle compte
+    ...evt('s1', '20270209', '1115', '1200', '⏳ Passer à la boutique, à confirmer', 'RECURRENCE-ID;TZID=Europe/Paris:20270209T111500'),
+    ...evt('p1', '20270209', '1500', '1510', '🎁 Acheter le bon cadeau'),
+    ...evt('p2', '20270209', '1805', '1815', 'Remise des clés', 'LOCATION:Dijon'),
+    // mercredi : les places gardées pour un vendeur restent ouvertes, une place libérée aussi
+    ...evt('v1', '20270210', '1445', '1645', '🔒 Vendeurs seulement : estimation ou mandat à signer'),
+    ...evt('c1', '20270210', '1115', '1200', '❌ Créneau libéré'), 'END:VCALENDAR'].join('\r\n');
+  const now = new Date('2027-02-07T10:00:00Z'), occ = occupations(lireEvenements(ics), now.getTime(), now.getTime() + 10 * 86400000);
+  const j = Object.fromEntries(retirerOccupes(creneaux(now, 3), occ, 45).map((x) => [x.date, x.heures.map((h) => h.h)]));
+  assert.deepEqual(j['2027-02-08'], ['11 h', '14 h', '15 h', '16 h', '18 h']);
+  assert.deepEqual(j['2027-02-09'], ['14 h', '15 h', '16 h']);                                  // 18 h 05 avec un lieu : 17 h et 18 h fermées
+  assert.equal(j['2027-02-10'].length, 6);
+  assert.ok(occ.every((x) => x.length === 2 && x.every(Number.isFinite)), 'aucun titre ne sort');
+});

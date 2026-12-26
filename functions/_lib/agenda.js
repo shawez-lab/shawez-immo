@@ -9,8 +9,11 @@
    Un créneau de visite (45 min) est retiré s'il chevauche un moment occupé, marge de trajet comprise (30 min avant et après).
    Événements ignorés : annulés, « Disponible » (TRANSP:TRANSPARENT, c'est le cas par défaut des journées entières Google), et
    les séries (RRULE) : la semaine type de l'agent remplit toute la journée, elle ne laisserait presque aucun créneau, et un
-   vendeur passe avant. Une occurrence déplacée ou modifiée à la main compte, elle, comme un vrai rendez-vous. */
-import { deParis, creneaux, lireCreneaux, DUREE_VISITE } from './suivi.js';
+   vendeur passe avant. Une occurrence renommée à la main compte, elle, comme un vrai rendez-vous ; seulement déplacée, avec le
+   titre de sa série, elle reste la semaine type.
+   Le titre sert à dire ce qui peut bouger (genre(), plus bas). Il n'est ni gardé, ni renvoyé au navigateur. Mêmes règles que
+   le script qui remplit le réglage « absences » tant que l'agenda n'est pas relié. */
+import { deParis, paris, creneaux, lireCreneaux, DUREE_VISITE, HEURES_VISITE } from './suivi.js';
 
 export const MARGE_TRAJET_MS = 30 * 60000;
 const CACHE_MS = 5 * 60000;
@@ -54,6 +57,10 @@ export function lireEvenements(ics) {
       case 'RRULE': e.serie = true; break;
       case 'STATUS': e.statut = valeur.trim().toUpperCase(); break;
       case 'TRANSP': e.transp = valeur.trim().toUpperCase(); break;
+      case 'SUMMARY': e.titre = valeur.replace(/\\n/gi, ' ').replace(/\\([,;\\])/g, '$1').trim(); break;
+      case 'LOCATION': e.lieu = !!valeur.trim(); break;
+      case 'UID': e.uid = valeur.trim(); break;
+      case 'RECURRENCE-ID': e.exception = true; break;
       default:
     }
   }
@@ -69,13 +76,36 @@ function dureeMs(e) {
   return e.debut && e.debut.jour ? 86400000 : 3600000;
 }
 
+/* Ce qu'un titre dit du moment. « pris » : un rendez-vous, avec son trajet. « appels » : l'heure des appels, sans trajet.
+   « rien » : ce qui se déplace (lettres, plans, réglages, mails, prières, marche), une place libérée, ou une place gardée pour
+   un vendeur, que le site doit justement proposer. Sans titre, on ne devine pas : c'est pris. */
+const SOUPLES = ['✍', '🧭', '⚙', '✉', '🔴', '🚶', '🕌', '☀', '🌙', '📵'];
+export function genre(titre) {
+  const t = String(titre || '').trim(), bas = t.toLowerCase();
+  if (t.startsWith('❌') || /libéré|pris par|annulé/.test(bas)) return 'rien';
+  if (/vendeur/.test(bas) && (t.includes('🔒') || /gardé/.test(bas))) return 'rien';
+  if (t.startsWith('📞') || bas.startsWith('appels')) return 'appels';
+  return SOUPLES.some((s) => t.startsWith(s)) ? 'rien' : 'pris';
+}
+
 /* Moments occupés [début, fin] (ms) entre « de » et « a » */
 export function occupations(evts, de, a) {
-  const out = [];
+  const out = [], series = new Map(evts.filter((e) => e.serie && e.uid && e.titre).map((e) => [e.uid, e.titre]));
   for (const e of evts) {
     if (!e.debut || e.serie || e.statut === 'CANCELLED' || e.transp === 'TRANSPARENT') continue;
+    if (e.exception && e.titre && series.get(e.uid) === e.titre) continue;
     const d = e.debut.d.getTime(), f = d + dureeMs(e);
-    if (f > de && d < a) out.push([d, f]);
+    if (f <= de || d >= a) continue;
+    const g = genre(e.titre);
+    // une petite tâche d'un quart d'heure, sans lieu, se fait à un autre moment
+    if (g === 'rien' || (g === 'pris' && e.titre && !e.lieu && f - d <= 15 * 60000)) continue;
+    if (g === 'pris') { out.push([d, f]); continue; }
+    // des appels : on ferme l'heure de visite où ils tombent, et elle seule (ni celle d'avant, ni celle d'après)
+    const p = paris(new Date(d));
+    for (const h of HEURES_VISITE) {
+      const v = deParis(p.a, p.m, p.j, h, 0).getTime();
+      if (d < v + DUREE_VISITE * 60000 && f > v) out.push([v + 15 * 60000, v + 30 * 60000]);
+    }
   }
   return out;
 }
