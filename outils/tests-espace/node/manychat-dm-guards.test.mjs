@@ -1057,6 +1057,30 @@ test('La maison en Corse nommée en privé : son lien, et la vérité à qui veu
   assert.equal(body.fiche_url, CORSE.lien);
   assert.match(body.message, /La maison au Cap Corse n’est pas à vendre, elle se loue pour un séjour/);
 });
+test('« Elle est à vendre ? » après le lien : non, elle se loue, sans déranger le modèle', async t => {
+  const f = vitrine(t);
+  await f.call({source: 'reel', post: 'mot:corse', comment: 'RÉSERVER', event_id: 'corse-1'});
+  const {body} = await f.call({...DM, comment: 'elle est à vendre ?', event_id: 'vente'});
+  assert.equal(body.message, 'Elle n’est pas à vendre, elle se loue pour un séjour.\nLes dates libres et les prix sont sur le lien. Pour une question, Les Suites Indivio répondent au 06 40 85 69 69.');
+  assert.equal(f.modelCalls, 0);
+});
+test('La vidéo en anglais : le message, les boutons et le lien en anglais', async t => {
+  const f = vitrine(t);
+  const anglais = VRAI_REGISTRE.autres_sejours.corsica;
+  const {body} = await f.call({source: 'reel', post: 'mot:corsica', comment: 'CORSICA', event_id: 'en-1'});
+  assert.equal(body.fiche_url, anglais.lien);
+  assert.deepEqual(body.content.messages[0].buttons.map(b => b.caption), ['Pick my dates', 'See the house']);
+  assert.match(body.message, /To book the house in Cap Corse, tap the first button below/);
+  assert.ok(!/[éèàç]|réserver|maison en/i.test(body.message));
+  const vente = await f.call({...DM, comment: 'is it for sale?', event_id: 'en-2'});
+  assert.match(vente.body.message, /^It’s not for sale, it’s a holiday rental/);
+});
+test('Une question en anglais après le lien va au partenaire, en anglais', async t => {
+  const f = vitrine(t);
+  await f.call({source: 'reel', post: 'mot:corsica', comment: 'CORSICA', event_id: 'en-1'});
+  const {body} = await f.call({...DM, comment: 'Hi! Is it free in June?', event_id: 'en-2'});
+  assert.match(body.message, /^For that, the easiest is to ask Les Suites Indivio, \+33 6 40 85 69 69/);
+});
 test('Le mot de la Corse ne passe jamais pour un bien à vendre, et un vrai mot-clé garde sa réponse', async t => {
   const f = vitrine(t);
   const bien = await f.call({source: 'reel', post: 'mot:montchapet', event_id: 'bien'});

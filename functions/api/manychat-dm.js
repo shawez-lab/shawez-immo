@@ -4,7 +4,7 @@ import { mediaId,noterMedia,attacherMedia } from '../_lib/attribution-reels.js';
 import { listePrivee } from '../_lib/exclusions-privees.js';
 import { sha256 } from '../_lib/base.js';
 import { aLieu,aLieuEn,deLieu } from '../_lib/lieu.js';
-import { bienCite,budgetDuTexte,chercheLocation,estEnRecherche,estUneReponse,memeGenre,montantsCites,sansAccents,sejourCite,suiteSejour,veutAcheter,veutVendre } from '../_lib/bien-cite.js';
+import { bienCite,budgetDuTexte,chercheLocation,estEnRecherche,estUneReponse,memeGenre,montantsCites,sansAccents,sejourCite,suiteSejour, achatSejour,veutAcheter,veutVendre } from '../_lib/bien-cite.js';
 
 /* /api/manychat-dm — DM Instagram personnalisé quand quelqu'un commente une vidéo d'un bien (étape 1 du
    cahier des charges API Claude).
@@ -189,8 +189,9 @@ async function lireSejour(env, request, texte, dejaLoue = '') {
     const trouve = sejourCite(texte, registre, (await lireJson(env, request, '/annonces.json')).annonces);
     const maison = Object.entries(registre.autres_sejours || {}).find(([mot]) => dejaLoue === `sejour:${mot}`)?.[1];
     const telephone = Object.values(registre.autres_sejours || {})[0]?.telephone;
-    if (dejaLoue && telephone && (trouve ? trouve.aussi || cleSejour(trouve) === dejaLoue : suiteSejour(texte))) {
-      return { suite: true, avec: registre.sejour.avec, telephone, lien: maison?.lien || registre.sejour.lien };
+    const acheter = !!maison && (achatSejour(texte) || !!trouve?.vente);
+    if (dejaLoue && telephone && (trouve ? trouve.aussi || cleSejour(trouve) === dejaLoue : acheter || suiteSejour(texte))) {
+      return { suite: true, vente: acheter, avec: registre.sejour.avec, telephone: maison?.telephone || telephone, lien: maison?.lien || registre.sejour.lien, langue: maison?.langue };
     }
     return trouve;
   } catch (e) { return null; }
@@ -208,8 +209,16 @@ async function lireSejourVideo(env, request, post) {
 }
 
 // Texte fixe. Le nom du village reste dans le lien, jamais dans le message (demande du partenaire, 22/12/2026).
-function messageSejour(prenom, { avec, ou, autre, nom, detail, telephone, vente, places, aussi, suite }) {
+function messageSejour(prenom, { avec, ou, autre, nom, detail, telephone, vente, places, aussi, suite, langue }) {
+  if (langue === 'en') {
+    if (suite && vente) return `It’s not for sale, it’s a holiday rental.\nFree dates and prices are on the link. Any question, ${avec} answer on ${telephone}.`;
+    if (suite) return `For that, the easiest is to ask ${avec}, ${telephone}. They look after the house.\nFree dates and prices are also on the link.`;
+    const lien = vente ? `The house ${ou} is not for sale, it is a holiday rental. Dates and prices are on the first button below.`
+      : `To book the house ${ou}, tap the first button below. You pick your dates and see the full price before you pay.`;
+    return `Hi${prenom ? ` ${prenom}` : ''} 👋\n${lien}\nIt’s called ${nom}. ${detail}.\n${avec} rents it out. Any question, they answer on ${telephone}.`;
+  }
   const salut = `Salut${prenom ? ` ${prenom}` : ''} 👋`;
+  if (suite && vente) return `Elle n’est pas à vendre, elle se loue pour un séjour.\nLes dates libres et les prix sont sur le lien. Pour une question, ${avec} répondent au ${telephone}.`;
   if (suite) return `Pour ça, le plus simple est de voir avec ${avec}, au ${telephone}. Ce sont eux qui s’occupent de la maison.\nLes dates libres et les prix sont aussi sur le lien.`;
   if (nom) {
     const lien = vente ? `La maison ${ou} n’est pas à vendre, elle se loue pour un séjour. Les dates et les prix sont sur le premier bouton juste en dessous.`
@@ -1168,7 +1177,7 @@ export async function onRequest({ request, env }) {
           .bind(evenement, contact, compte, source === 'dm' ? 'dm' : idReel(post), '', jour, 'sejour', 0, 0, 0, new Date().toISOString()).run());
       }
       await noter('out', t, cle);
-      return json(200, { ...blocManyChat(t, { lien: sejour.lien }, true), envoyer: 'oui', origine: 'sejour', cout: 0 });
+      return json(200, { ...blocManyChat(t, { lien: sejour.lien }, true, false, sejour.langue === 'en'), envoyer: 'oui', origine: 'sejour', cout: 0 });
     }
     // « RÉSERVER » sous la vidéo d'une maison à louer : mêmes garde-fous, puis le lien de réservation. Une fois par mois et par personne,
     // qu'elle commente la vidéo ou ses essais.
@@ -1187,7 +1196,8 @@ export async function onRequest({ request, env }) {
         await noter('out', texte, cle);
       }
       return json(200, { version: 'v2', content: { type: 'instagram', messages: [{ type: 'text', text: texte, buttons: [
-        { type: 'url', caption: 'Choisir mes dates', url: louee.lien }, { type: 'url', caption: 'Voir la maison', url: louee.page }] }] },
+        { type: 'url', caption: louee.langue === 'en' ? 'Pick my dates' : 'Choisir mes dates', url: louee.lien },
+        { type: 'url', caption: louee.langue === 'en' ? 'See the house' : 'Voir la maison', url: louee.page }] }] },
         message: texte, fiche_url: louee.lien, bien_ref: '', envoyer: 'oui', origine: 'sejour', cout: 0 });
     }
     // PODCAST : mêmes garde-fous que VISITE (exclusions, STOP, limite de messages, contrôles D1), puis le lien des épisodes.

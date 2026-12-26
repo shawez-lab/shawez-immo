@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
-import {bienCite,budgetDuTexte,chercheLocation,estEnRecherche,estUneReponse,montantsCites,sejourCite,suiteSejour,veutAcheter,veutVendre} from '../../../functions/_lib/bien-cite.js';
+import {bienCite,budgetDuTexte,chercheLocation,estEnRecherche,estUneReponse,montantsCites,sejourCite,suiteSejour, achatSejour,veutAcheter,veutVendre} from '../../../functions/_lib/bien-cite.js';
 
 // Le vrai registre des vidéos, et un catalogue figé : les phrases viennent de messages reçus entre octobre et
 // décembre 2026, sans nom, pseudo ni numéro.
@@ -282,4 +282,9 @@ test('Le registre est cohérent', () => {
   for (const [id, video] of Object.entries(registre.videos)) {
     if (video.meme) assert.ok(registre.motscles[video.meme], `vidéo ${id}`);
   }
+});
+
+test('Acheter la maison du séjour : seulement une phrase courte sur cette maison-là', () => {
+  for (const t of ['elle est à vendre ?', 'Cette maison est en vente ?', 'is it for sale?', 'Can I buy this house?']) assert.equal(achatSejour(t), true, t);
+  for (const t of ['je veux acheter à Dijon', 'je vends ma maison', 'tu as un studio à vendre ? elle est belle', 'elle est belle', 'le restaurant, elle le vend ?']) assert.equal(achatSejour(t), false, t);
 });

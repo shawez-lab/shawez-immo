@@ -349,7 +349,7 @@ const PAS_DORMIR = new RegExp(' (visit\\w*|creneaux?|places?|rdv|rendez vous|app
   + '|aucune|(vos|votre|tes|ta|mes|ma) (reservations?|resas?)|(suis|etes|es|est on|on est|sommes|seriez|seras|serez) (vous |tu )?(\\w+ )?(dispo\\w*|libres?)'
   + '|achat|achet\\w*|acquerir|acquisition|invest\\w*|a vendre|vente|credit|banque|financ\\w*|rendement|rentab\\w*|locati[fv]e?|rapport) ');
 const AUTRE_BIEN = / (studios?|appartements?|apparts?|lofts?|duplex|immeubles?|terrains?|chateaux?|[tf]\d|(a|sur|de) dijon) /;
-const ACHETER = / (a vendre|en vente|vend\w*|achat|achet\w*|acquerir|acquisition|invest\w*) /;
+const ACHETER = / (a vendre|en vente|vend\w*|achat|achet\w*|acquerir|acquisition|invest\w*|for sale|buy\w*|purchas\w*) /;
 
 // Les autres maisons du partenaire (« autres_sejours »). « lieux » ne suffit pas seul dans une phrase : « je rentre de Corse lundi » ne
 // demande rien. « atouts » départage quand la personne veut dormir quelque part : « réserver la maison avec la piscine ».
@@ -407,7 +407,15 @@ export function sejourCite(texte, registre, annonces) {
 const MOIS = 'janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre';
 const QUESTION_SEJOUR = new RegExp(` (dates?|${MOIS}|(cet|l|en) ete|printemps|automne|hiver|noel|paques|toussaint|semaines?|week end|weekend|nuits?|prix|tarifs?|combien|cher`
   + '|dispo\\w*|libres?|personnes|adultes?|enfants?|bebes?|chiens?|chats?|animal|animaux|piscine|menage|draps|linge|caution|acompte|arriver|arrivee|depart|parking|plages?'
-  + '|clim\\w*|wifi|lits?|chambres?|reserv\\w*|resas?|louer|location|liens?|sites?|telephone|numero|appeler|photos?|premiere|deuxieme|seconde|celle|corse|mer) | \\d{1,2} (au|et|a) \\d{1,2} ');
+  + '|clim\\w*|wifi|lits?|chambres?|reserv\\w*|resas?|louer|location|liens?|sites?|telephone|numero|appeler|photos?|premiere|deuxieme|seconde|celle|corse|mer'
+  + '|book|booking|available|availability|free|price|how much|nights?|week|june|july|august|september|people|adults|kids|dogs?|pets?|pool|link|corsica) | \\d{1,2} (au|et|a) \\d{1,2} ');
+// « Elle est à vendre ? », « is it for sale? » juste après le lien : une phrase courte, sur cette maison et aucun autre bien.
+const CETTE_MAISON = / (elle|celle (ci|la)|(cette|la) (maison|villa)|it|(this|the) (house|villa|place)) /;
+export function achatSejour(texte) {
+  const mots = enMots(texte);
+  return ACHETER.test(mots) && CETTE_MAISON.test(mots) && mots.trim().split(' ').length <= 9
+    && !AUTRE_BIEN.test(mots) && !COMMERCE.test(mots) && !veutVendre(texte);
+}
 export function suiteSejour(texte) {
   const mots = enMots(texte);
   return QUESTION_SEJOUR.test(mots) && !ACHETER.test(mots) && !AUTRE_BIEN.test(mots) && !COMMERCE.test(mots)
