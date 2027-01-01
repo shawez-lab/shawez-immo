@@ -21,15 +21,15 @@ STYLE = """<style>
 #sa-renta{border-top:1px solid var(--line);padding:36px 0}
 #sa-renta p{max-width:72ch;line-height:1.6;margin:1em 0}
 #sa-renta .sa-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin-block:26px}
-#sa-renta article{display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:clamp(16px,2vw,27px);border:1px solid #D4CFC5;background:#FBFAF7;border-radius:4px;min-width:0}
-#sa-renta h3{font-size:1.5rem;line-height:1.15;letter-spacing:0}
-#sa-renta label{display:block;font:500 .94rem/1.5 var(--sans, sans-serif);color:#32474C}
-#sa-renta input{margin:4px 0 8px;padding:9px 10px;width:100%;border:1px solid #8C867B;border-radius:4px;font:inherit;font-size:1.06rem;min-height:44px;background:white;color:#272523}
-#sa-renta input:focus{outline:2px solid #32474C;outline-offset:1px}
-#sa-renta output{display:block;color:#32474C;font-weight:600;line-height:1.5;margin:6px 0 0}
-#sa-renta small{display:block;line-height:1.5;color:#58544D;margin-top:8px;font-size:.94rem}
-#sa-renta .sa-source{font-size:.92rem;color:#58544D}
-#sa-renta button{border:1px solid #32474C;border-radius:24px;color:#32474C;padding:12px 20px;min-height:46px;font:inherit}
+#sa-renta article{display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:clamp(16px,2vw,27px);border:1px solid #d6cec3;background:#fffdf9;border-radius:4px;min-width:0}
+#sa-renta h3{font-size:1.5rem;line-height:1.15;letter-spacing:-.02em}
+#sa-renta label{display:block;font:500 .94rem/1.5 var(--sans, sans-serif);color:#4a3230}
+#sa-renta input{margin:4px 0 8px;padding:9px 10px;width:100%;border:1px solid #90837a;border-radius:4px;font:inherit;font-size:1.06rem;min-height:44px;background:white;color:#271c17}
+#sa-renta input:focus{outline:2px solid #631d31;outline-offset:1px}
+#sa-renta output{display:block;color:#661c31;font-weight:600;line-height:1.5;margin:6px 0 0}
+#sa-renta small{display:block;line-height:1.5;color:#664f43;margin-top:8px;font-size:.94rem}
+#sa-renta .sa-source{font-size:.92rem;color:#664f43}
+#sa-renta button{border:1px solid #662038;border-radius:24px;color:#662038;padding:12px 20px;min-height:46px;font:inherit}
 </style>"""
 
 SCRIPT = r"""<script>

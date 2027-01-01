@@ -9,18 +9,18 @@
 #r-apropos figure { margin: 0; min-width: 0; }
 #r-apropos figure img { display: block; width: 100%; object-fit: cover; background: var(--stone); }
 #r-apropos :is(h1,h2,summary) {
-  font:300 clamp(2.6rem, 4.65vw, 5rem)/1.01 var(--serif);
+  font: 370 clamp(2.6rem, 4.65vw, 5rem)/1.01 var(--serif);
   text-wrap: balance;
-  letter-spacing:0;
+  letter-spacing: -.042em;
   margin: 0;
 }
-#r-apropos :is(h1,h2) em { font: inherit; letter-spacing: inherit; font-style:normal; color: var(--vin); }
+#r-apropos :is(h1,h2) em { font: inherit; letter-spacing: inherit; font-style: italic; color: var(--vin); }
 #r-apropos .pt-note {
   display: flex;
   align-items: center;
   gap: 16px;
   margin: 0 0 24px;
-  font: 700 .8125rem/1.5 var(--sans);
+  font: 700 .7rem/1.5 var(--sans);
   color: var(--vin);
   text-transform: uppercase;
   letter-spacing: .16em;
@@ -57,8 +57,8 @@
 #r-apropos .pt-entree { border-bottom: 1px solid var(--line); }
 #r-apropos .pt-ouverture { align-items: center; }
 #r-apropos .pt-intro { padding-block: clamp(60px,6.6vw,104px); }
-#r-apropos #pt-titre { font-size: clamp(4.3rem,8.35vw,8.6rem); font-weight: 300; letter-spacing:0; line-height: 1; }
-#r-apropos #pt-titre span { display: block; margin-top: 6px; font-size: clamp(1.6rem,2.4vw,2.75rem); line-height: 1.12; letter-spacing:0; }
+#r-apropos #pt-titre { font-size: clamp(4.3rem,8.35vw,8.6rem); font-weight: 350; letter-spacing: -.055em; line-height: 1; }
+#r-apropos #pt-titre span { display: block; margin-top: 6px; font-size: clamp(1.6rem,2.4vw,2.75rem); line-height: 1.12; letter-spacing: -.026em; }
 #r-apropos .pt-intro .pt-note { margin-bottom: 38px; }
 #r-apropos .pt-lede { font-size: clamp(1rem,1.26vw,1.2rem); margin: 30px 0 0; max-width: 49ch; }
 #r-apropos .pt-ancre { font-size: .87rem; font-weight: 540; margin-top: 20px; }
@@ -76,7 +76,7 @@
 }
 #r-apropos .pt-album img { height: auto; aspect-ratio: 4/5; }
 #r-apropos .pt-album:not(.pt-reportage) figure:nth-child(even) { margin-top: clamp(32px, 4vw, 64px); }
-#r-apropos figcaption { margin-top: 14px; font:300 clamp(1.17rem, 1.6vw, 1.56rem)/1.2 var(--serif); color: var(--vin); }
+#r-apropos figcaption { margin-top: 14px; font: italic 400 clamp(1.17rem, 1.6vw, 1.56rem)/1.2 var(--serif); color: var(--vin); }
 #r-apropos .pt-langues { background: var(--night); color: var(--night-ink); }
 #r-apropos .pt-dialogue { align-items: center; }
 #r-apropos .pt-dialogue figure { position: relative; align-self: stretch; min-height: 555px; }
@@ -93,7 +93,7 @@
 #r-apropos .agency { margin-top: 28px; }
 #r-apropos .pt-reponses details { border-bottom: 1px solid var(--line); }
 #r-apropos .pt-reponses details:first-child { border-top: 1px solid var(--line); }
-#r-apropos summary { display: flex; align-items: center; justify-content: space-between; gap: 22px; font-size: clamp(1.38rem,1.88vw,1.98rem); line-height: 1.15; cursor: pointer; list-style: none; letter-spacing:0; padding-block: 22px; text-wrap: pretty; }
+#r-apropos summary { display: flex; align-items: center; justify-content: space-between; gap: 22px; font-size: clamp(1.38rem,1.88vw,1.98rem); line-height: 1.15; cursor: pointer; list-style: none; letter-spacing: -.026em; padding-block: 22px; text-wrap: pretty; }
 #r-apropos summary::-webkit-details-marker { display: none; }
 #r-apropos summary::after { content: '+'; color: var(--vin); font: 480 1.42rem/1 var(--sans); }
 #r-apropos details[open] summary::after { content: '−'; }
@@ -125,7 +125,7 @@ body[data-route="/a-propos"] .sec-ouvrir span { display: none; }
   #r-apropos .pt-portrait { order: -1; min-height: 0; margin-top: 24px; height: clamp(244px, 79vw, 440px); max-width: 470px; width: 100%; justify-self: center; }
   #r-apropos .pt-portrait img { object-position: 50% 12%; }
   #r-apropos .pt-intro { padding-block: 30px 22px; }
-  #r-apropos .pt-note, #r-apropos .pt-intro .pt-note { font-size: .8125rem; margin-bottom: 18px; }
+  #r-apropos .pt-note, #r-apropos .pt-intro .pt-note { font-size: .66rem; margin-bottom: 18px; }
   #r-apropos #pt-titre { font-size: clamp(3.75rem,16.9vw,6rem); }
   #r-apropos #pt-titre span { font-size: clamp(1.28rem,5.75vw,2rem); margin-top: 2px; }
   #r-apropos .pt-lede { margin-top: 16px; line-height: 1.58; }

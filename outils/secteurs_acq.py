@@ -134,26 +134,26 @@ SECTEURS = {
 }
 
 STYLE = """
-#comparaison-ventes{scroll-margin-top:114px;margin:clamp(34px,5vw,62px) 0;color:#2A2826;overflow-wrap:anywhere;font:450 1rem/1.65 Figtree,Arial,sans-serif}
+#comparaison-ventes{scroll-margin-top:114px;margin:clamp(34px,5vw,62px) 0;color:#251e1a;overflow-wrap:anywhere;font:450 1rem/1.65 Manrope,Arial,sans-serif}
 #comparaison-ventes p{max-width:70ch;margin:0 0 15px;font:inherit;color:inherit;text-wrap:pretty}
-#comparaison-ventes h2{color:#32474C;font:410 clamp(2rem,4vw,3.2rem)/1.07 Montserrat,Georgia,serif;letter-spacing:0;margin:10px 0 16px;max-width:26ch;text-wrap:balance}
-#comparaison-ventes .sc-date{font:650 .76rem/1.55 Figtree,Arial,sans-serif;color:#32474C;letter-spacing:.13em;text-transform:uppercase}
+#comparaison-ventes h2{color:#30151e;font:410 clamp(2rem,4vw,3.2rem)/1.07 Newsreader,Georgia,serif;letter-spacing:-.04em;margin:10px 0 16px;max-width:26ch;text-wrap:balance}
+#comparaison-ventes .sc-date{font:650 .76rem/1.55 Manrope,Arial,sans-serif;color:#641e32;letter-spacing:.13em;text-transform:uppercase}
 #comparaison-ventes .sc-paire{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:18px;margin:20px 0 10px}
-#comparaison-ventes .sc-chiffres{background:#EAECF0;color:#32474C;padding:clamp(16px,2.1vw,25px);border-radius:3px;min-width:0;font:500 .92rem/1.55 Figtree,Arial,sans-serif;font-variant-numeric:tabular-nums}
-#comparaison-ventes .sc-chiffres strong{display:block;color:#32474C;font:410 clamp(1.95rem,3vw,2.6rem)/1 Montserrat,Georgia,serif;letter-spacing:0;margin:15px 0 8px}
+#comparaison-ventes .sc-chiffres{background:#f1ebe0;color:#30151e;padding:clamp(16px,2.1vw,25px);border-radius:3px;min-width:0;font:500 .92rem/1.55 Manrope,Arial,sans-serif;font-variant-numeric:tabular-nums}
+#comparaison-ventes .sc-chiffres strong{display:block;color:#641e32;font:410 clamp(1.95rem,3vw,2.6rem)/1 Newsreader,Georgia,serif;letter-spacing:-.045em;margin:15px 0 8px}
 #comparaison-ventes .sc-chiffres b{font-weight:680;display:block}
-#comparaison-ventes .sc-echelle{position:relative;background:#D2CDC3;height:2px;margin:18px 0}
-#comparaison-ventes .sc-echelle:before{content:"";position:absolute;top:-3px;left:var(--q1);width:var(--largeur);height:8px;background:#77949B}
-#comparaison-ventes .sc-echelle:after{content:"";position:absolute;transform:translateX(-50%) rotate(45deg);top:-5px;left:var(--mediane);width:12px;height:12px;background:#32474C}
-#comparaison-ventes .sc-note{font-size:.875rem;line-height:1.55;color:#4C4843;margin-bottom:20px}
-#comparaison-ventes h3{margin:0 0 8px;padding:14px 0 0;border-top:1px solid #D0CBC2;font:400 1.65rem/1.08 Montserrat,Georgia,serif;letter-spacing:0;color:#32474C}
-#comparaison-ventes details{margin:0;padding:0;border:none;border-top:1px solid #D0CBC2;background:none;color:inherit}
-#comparaison-ventes summary{padding:14px 0;cursor:pointer;line-height:1.5;font:650 1rem/1.5 Figtree,Arial,sans-serif;color:#32474C;display:list-item;list-style:revert}
+#comparaison-ventes .sc-echelle{position:relative;background:#d7cabe;height:2px;margin:18px 0}
+#comparaison-ventes .sc-echelle:before{content:"";position:absolute;top:-3px;left:var(--q1);width:var(--largeur);height:8px;background:#a86a76}
+#comparaison-ventes .sc-echelle:after{content:"";position:absolute;transform:translateX(-50%) rotate(45deg);top:-5px;left:var(--mediane);width:12px;height:12px;background:#641e32}
+#comparaison-ventes .sc-note{font-size:.875rem;line-height:1.55;color:#57483e;margin-bottom:20px}
+#comparaison-ventes h3{margin:0 0 8px;padding:14px 0 0;border-top:1px solid #d5cabc;font:400 1.65rem/1.08 Newsreader,Georgia,serif;letter-spacing:-.035em;color:#641e32}
+#comparaison-ventes details{margin:0;padding:0;border:none;border-top:1px solid #d5cabc;background:none;color:inherit}
+#comparaison-ventes summary{padding:14px 0;cursor:pointer;line-height:1.5;font:650 1rem/1.5 Manrope,Arial,sans-serif;color:#641e32;display:list-item;list-style:revert}
 #comparaison-ventes summary::after{display:none}
-#comparaison-ventes a{color:#32474C;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px;font-weight:650}
+#comparaison-ventes a{color:#641e32;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px;font-weight:650}
 #comparaison-ventes .sc-liens{margin:14px 0;display:flex;flex-wrap:wrap;gap:8px 26px}
 #comparaison-ventes .sc-liens a{display:inline-block;padding:8px 0}
-#comparaison-ventes :focus-visible{outline:2px solid #32474C;outline-offset:3px}
+#comparaison-ventes :focus-visible{outline:2px solid #641e32;outline-offset:3px}
 """.strip()
 
 

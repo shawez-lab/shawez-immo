@@ -185,17 +185,17 @@ def contenu(partie, lien):
 
 STYLE = """<style>
 #r-dpe-2027-dijon .ga-ouverture{align-items:start}
-#r-dpe-2027-dijon .ga-index{background:#32474C;color:#F8F7F2;border-radius:4px}
-#r-dpe-2027-dijon .ga-index :is(h2,p,a,label,summary){color:#F8F7F2}
-#r-dpe-2027-dijon .ga-index a{color:#DCE5E6;padding-right:0}
+#r-dpe-2027-dijon .ga-index{background:#391822;color:#fff9ed;border-radius:4px}
+#r-dpe-2027-dijon .ga-index :is(h2,p,a,label,summary){color:#fff9ed}
+#r-dpe-2027-dijon .ga-index a{color:#f3d9ac;padding-right:0}
 #r-dpe-2027-dijon .ga-index h2{margin:0 0 14px}
 #dpe-outil label{display:block;font-weight:600;font-size:1rem;margin:16px 0 8px}
 #dpe-recherche label{margin-top:0}
-#dpe-outil :is(input,select){width:100%;min-height:52px;padding:0 14px;border:1px solid #F8F7F2;border-radius:4px;background:#FBFAF7;color:#2A2826;font:500 17px/1.2 var(--font-text,Figtree,Arial,sans-serif)}
+#dpe-outil :is(input,select){width:100%;min-height:52px;padding:0 14px;border:1px solid #fff9ed;border-radius:4px;background:#fffdf8;color:#251e1a;font:500 17px/1.2 var(--font-text,Manrope,Arial,sans-serif)}
 #dpe-numero{letter-spacing:.06em}
-#dpe-outil :is(input,select):focus-visible,#dpe-outil :is(button,summary,a):focus-visible{outline:3px solid #DCE5E6;outline-offset:2px}
-#dpe-outil input[aria-invalid=true]{border-color:#DCE5E6;box-shadow:0 0 0 2px #DCE5E6}
-#dpe-outil button{width:100%;min-height:52px;margin-top:16px;border:0;border-radius:4px;background:#DCE5E6;color:#2F4348;font:600 17px/1.2 var(--font-text,Figtree,Arial,sans-serif);cursor:pointer}
+#dpe-outil :is(input,select):focus-visible,#dpe-outil :is(button,summary,a):focus-visible{outline:3px solid #f3d9ac;outline-offset:2px}
+#dpe-outil input[aria-invalid=true]{border-color:#f3d9ac;box-shadow:0 0 0 2px #f3d9ac}
+#dpe-outil button{width:100%;min-height:52px;margin-top:16px;border:0;border-radius:4px;background:#f3d9ac;color:#2c111a;font:600 17px/1.2 var(--font-text,Manrope,Arial,sans-serif);cursor:pointer}
 #dpe-outil button:hover{background:#fbe8c6}
 #dpe-outil button:disabled{opacity:.65;cursor:progress}
 #dpe-outil .dp-aide{font-size:.925rem;line-height:1.5;margin:8px 0 0}
@@ -209,20 +209,20 @@ STYLE = """<style>
 #dpe-resultat:not(:empty){margin-top:18px;padding-top:18px;border-top:1px solid rgba(255,249,237,.28);scroll-margin:90px}
 #dpe-resultat p{margin:0 0 10px;line-height:1.55}
 #dpe-resultat .dp-cartes{display:flex;gap:12px;margin-bottom:16px}
-#dpe-resultat .dp-carte{flex:1;margin:0;padding:14px;border-radius:4px;background:#FBFAF7;display:grid;justify-items:start;gap:8px}
-#dpe-resultat .dp-carte span{color:#3C3A36;font-size:.875rem;line-height:1.3}
-#dpe-resultat .dp-gros{font:500 1.55rem/1.25 var(--font-serif,Montserrat,Georgia,serif)}
+#dpe-resultat .dp-carte{flex:1;margin:0;padding:14px;border-radius:4px;background:#fffdf8;display:grid;justify-items:start;gap:8px}
+#dpe-resultat .dp-carte span{color:#453a32;font-size:.875rem;line-height:1.3}
+#dpe-resultat .dp-gros{font:500 1.55rem/1.25 var(--font-serif,Newsreader,Georgia,serif)}
 #dpe-resultat .dp-liens{display:flex;flex-wrap:wrap;gap:4px 24px;margin:6px 0 0}
 #dpe-resultat a{display:inline-flex;align-items:center;min-height:44px}
-.dp-lettre{display:inline-grid;place-items:center;width:2.1em;height:1.75em;border-radius:3px;font:700 1rem/1 Arial,sans-serif;color:#242220}
+.dp-lettre{display:inline-grid;place-items:center;width:2.1em;height:1.75em;border-radius:3px;font:700 1rem/1 Arial,sans-serif;color:#1c1613}
 .dp-carte .dp-lettre{font-size:2.1rem}
 .dp-A{background:#009c6d}.dp-B{background:#52b153}.dp-C{background:#78bd76}.dp-D{background:#f4e70f}.dp-E{background:#f0b50f}.dp-F{background:#eb8235}.dp-G{background:#d7221f;color:#fff}
 .dp-table{width:100%;margin:1.6rem 0;border-collapse:collapse;font-variant-numeric:tabular-nums;line-height:1.35}
-.dp-table caption{text-align:left;font-size:.925rem;font-weight:600;color:#32474C;padding-bottom:12px}
-.dp-table :is(th,td){border-block:1px solid #D0CBC2;padding:11px 8px;text-align:right;font-size:1rem}
+.dp-table caption{text-align:left;font-size:.925rem;font-weight:600;color:#662139;padding-bottom:12px}
+.dp-table :is(th,td){border-block:1px solid #d5c8bc;padding:11px 8px;text-align:right;font-size:1rem}
 .dp-table thead th{font-size:.875rem;font-weight:600;vertical-align:bottom}
 .dp-table th:first-child{text-align:left;padding-left:0;font-weight:500}
-.dp-table :is(td,th):last-child{background:#ECE8E1;padding-right:12px;color:#32474C;font-weight:600}
+.dp-table :is(td,th):last-child{background:#f1e9df;padding-right:12px;color:#681e36;font-weight:600}
 #r-dpe-2027-dijon .ga-section p+p{margin-top:1em}
 #r-dpe-2027-dijon .ga-section h3{font-size:1.12rem;font-weight:600;margin:1.5em 0 .4em}
 #r-dpe-2027-dijon .ga-section h3:first-child{margin-top:0}

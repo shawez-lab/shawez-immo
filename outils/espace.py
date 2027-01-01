@@ -240,7 +240,7 @@ DEMO = """<!doctype html>
 html{{-webkit-text-size-adjust:100%;}}
 body{{margin:0;background:#F6F3EC;color:#14161C;font-family:'Geist','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;}}
 .g-tete{{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px;padding:0 clamp(20px,5vw,96px);background:rgba(246,243,236,.94);backdrop-filter:blur(12px);border-bottom:1px solid #D3CCBC;}}
-.g-logo{{font-family:'Fraunces','Iowan Old Style','Palatino Linotype',Georgia,serif;font-size:1.35rem;color:#20376A;text-decoration:none;letter-spacing:0;white-space:nowrap;}}
+.g-logo{{font-family:'Fraunces','Iowan Old Style','Palatino Linotype',Georgia,serif;font-size:1.35rem;color:#20376A;text-decoration:none;letter-spacing:-.01em;white-space:nowrap;}}
 .g-logo small{{display:block;font-family:inherit;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:#5F626C;}}
 .g-nav{{display:flex;align-items:center;gap:10px;}}
 .g-nav a.g-lien{{display:none;color:#14161C;text-decoration:none;font-weight:500;font-size:.95rem;padding:0 8px;}}

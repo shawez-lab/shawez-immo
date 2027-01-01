@@ -12,8 +12,8 @@ test('accueil : le premier écran rend une image prioritaire et aucun lecteur vi
   assert.doesNotMatch(hero, /<(?:video|source|iframe)\b/i);
   const image = hero.match(/<img\b[^>]*>/i)?.[0];
   assert.ok(image, 'Le premier écran ne contient pas d’image');
-  assert.match(image, /\bsrc="\/assets\/maison\/shawez-ali-agent-immobilier-dijon-signature\.webp"/);
-  assert.match(image, /srcset="[^"]*shawez-ali-agent-immobilier-dijon-signature-480-[0-9a-f]{8}\.webp 480w/);
+  assert.match(image, /\bsrc="\/assets\/maison\/shawez-dijon-1000\.webp"/);
+  assert.match(image, /srcset="[^"]*shawez-dijon-1000-768-[0-9a-f]{8}\.webp 768w/);
   assert.doesNotMatch(image, /shawez-ali-(?:720|1250)\.webp/);
   assert.match(image, /\bwidth="[1-9]\d*"/);
   assert.match(image, /\bheight="[1-9]\d*"/);
@@ -25,7 +25,7 @@ test('accueil : le premier écran rend une image prioritaire et aucun lecteur vi
 test('accueil : le premier écran garde les deux parcours, l’adresse en ligne et l’avis de valeur', () => {
   const hero = accueil.match(/<section\b(?=[^>]*\bid="hero")[^>]*>([\s\S]*?)<\/section>/i)?.[1];
   const titre = hero.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-  assert.match(titre, /agent immobilier/i);
+  assert.match(titre, /agent immobilier/);
   assert.match(titre, /Dijon/);
   // Parcours en ligne : l'adresse part vers /estimer/, qui sait aussi lire ?adresse= sans JavaScript.
   const formulaire = hero.match(/<form\b[^>]*>[\s\S]*?<\/form>/i)?.[0];

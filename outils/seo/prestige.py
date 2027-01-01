@@ -89,25 +89,24 @@ BIENS = [
 DOMAINES = {'438-chateau-pres-de-beaune': (15.88, '15.88 ha (39 acres)')}
 
 CSS = """
-@font-face{font-family:Montserrat;src:url(/assets/maison/montserrat.woff2);font-weight:300 500;font-display:swap;size-adjust:80%}
-@font-face{font-family:Figtree;src:url(/assets/maison/figtree.woff2);font-weight:300 900;font-display:swap}
-*{box-sizing:border-box}body{margin:0 auto;width:min(90%,1110px);background:#F7F5F0;color:#2A2826;font:17px/1.76 Figtree,Arial,sans-serif}
-header,footer,.links{display:flex;align-items:center;justify-content:space-between;gap:8px 26px;flex-wrap:wrap;border-bottom:1px solid #CFCAC0;padding:18px 0}
-a{color:#32474C;text-decoration-thickness:1px;text-underline-offset:5px;padding-block:8px}a:hover{text-decoration-thickness:2px}
-header img{width:min(48vw,225px);display:block;height:auto}header a:last-child{padding:10px 0}
+@font-face{font-family:Newsreader;src:url(/assets/maison/newsreader.woff2);font-display:swap}
+@font-face{font-family:Manrope;src:url(/assets/maison/manrope.woff2);font-display:swap}
+*{box-sizing:border-box}body{margin:0 auto;width:min(90%,1110px);background:#faf7f0;color:#28221e;font:17px/1.76 Manrope,Arial,sans-serif}
+header,footer,.links{display:flex;align-items:center;justify-content:space-between;gap:8px 26px;flex-wrap:wrap;border-bottom:1px solid #d6cec2;padding:18px 0}
+a{color:#631c34;text-decoration-thickness:1px;text-underline-offset:5px;padding-block:8px}a:hover{text-decoration-thickness:2px}
+header img{width:min(44vw,205px);display:block;height:auto}header a:last-child{padding:10px 0}
 nav,footer{font-size:.875rem}nav{margin:16px 0 42px}nav ol{padding:0;display:flex;flex-wrap:wrap;list-style:none;gap:8px}
-nav li+li:before{content:' / ';margin-right:8px;color:#6B665E}
-h1,h2,.price{font:300 clamp(1.9rem,4.1vw,4rem)/1.26 Montserrat,Arial,sans-serif;text-wrap:balance;margin:.35em 0;overflow-wrap:break-word}
-h1{text-transform:uppercase;letter-spacing:.1em}
-h2,.price{font-size:clamp(1.7rem,2.9vw,2.5rem);color:#2A2826;margin-top:1.5em}
-.eyebrow{letter-spacing:.14em;text-transform:uppercase;color:#3C616B;font-size:13px;font-weight:600}
+nav li+li:before{content:' / ';margin-right:8px;color:#8e7c6a}
+h1,h2,.price{font:400 clamp(2.45rem,6.3vw,5.25rem)/1.03 Newsreader,Georgia,serif;letter-spacing:-.04em;text-wrap:balance;margin:.25em 0;overflow-wrap:anywhere}
+h2,.price{font-size:clamp(1.95rem,3.8vw,2.95rem);color:#611b31;margin-top:1.35em}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;color:#682337;font-size:13px;font-weight:bold}
 .intro{max-width:62ch;font-size:clamp(1.08rem,1.9vw,1.3rem)}.price{margin:0}
-.links{border:0;justify-content:flex-start;padding:12px 0 26px}.links a:first-child{color:#F7F5F0;background:#2A2826;padding:12px 24px;text-decoration:none}
+.links{border:0;justify-content:flex-start;padding:12px 0 26px}.links a:first-child{color:#fffaf4;background:#5b1d30;padding:12px 20px;text-decoration:none}
 figure{margin:12px auto 34px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 figure img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}figure.single img{grid-column:span 2;max-height:620px}figure.single{margin-top:24px}figure.pair{margin-top:16px}
-article{max-width:720px;margin:auto}aside{padding:20px 0;margin-top:40px;border-block:1px solid #CFCAC0}aside p{margin:4px 0}
-footer{justify-content:flex-start;border-block:1px solid #CFCAC0;margin:50px 0}
-@media(max-width:600px){body{font-size:16px}h1{letter-spacing:.06em}nav{margin-bottom:20px}.links{display:grid;gap:8px}.links a{width:fit-content}footer{display:grid;gap:2px}}
+article{max-width:720px;margin:auto}aside{padding:20px 0;margin-top:40px;border-block:1px solid #d6cec2}aside p{margin:4px 0}
+footer{justify-content:flex-start;border-block:1px solid #d6cec2;margin:50px 0}
+@media(max-width:600px){body{font-size:16px}nav{margin-bottom:20px}.links{display:grid;gap:8px}.links a{width:fit-content}footer{display:grid;gap:2px}}
 """
 
 def alternates(fr,en):
@@ -157,11 +156,11 @@ def page(fr,en,title,desc,photos,sections,actions,details='',listing=None):
 <meta property="og:url" content="{url}"><meta property="og:type" content="website">
 <meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}">
 <meta property="og:image" content="{SITE}{photos[0][0]}"><meta property="og:image:alt" content="{escape(photos[0][1])}">
-<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/maison/icone.svg?v=charte">
-<link rel="preload" href="/assets/maison/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/maison/icone.svg?v=vin">
+<link rel="preload" href="/assets/maison/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{ld}</script>
 <style>{CSS}</style></head>
-<body><header><a href="{crumb[0][0]}"><img src="/assets/maison/shawez-encre.svg?v=charte" width="573" height="118" alt="Shawez Ali"></a><a href="{other}" lang="{"fr" if english else "en"}">{label} ↗</a></header>
+<body><header><a href="{crumb[0][0]}"><img src="/assets/maison/shawez-encre.svg?v=vin" width="573" height="118" alt="Shawez Ali"></a><a href="{other}" lang="{"fr" if english else "en"}">{label} ↗</a></header>
 <main id="main"><nav aria-label="{'Breadcrumb' if english else 'Fil d’Ariane'}"><ol>{trail}</ol></nav>
 <p class="eyebrow">{intro}</p><h1>{escape(title)}</h1>{cover}<p class="intro">{escape(desc)}</p>
 {details}<div class="links"><a href="/contact/">{cta}</a>{links}</div>
@@ -274,7 +273,7 @@ def construire(root,biens_seuls=False):
             if s.count(canonical)!=1: raise ValueError('Canonique à vérifier '+path)
             s=s.replace(canonical,canonical+'<!--prestige-lang-->'+alternates(fr,en)+'<!--/prestige-lang-->',1)
             label,l=('English version','en') if path==fr else ('Version française','fr')
-            a=f'<!--prestige-links--><a lang="{l}" hreflang="{l}" href="{other}" style="display:inline-block;font-size:16px;text-decoration:underline;text-underline-offset:4px;padding-block:10px;color:#32474C">{label} ↗</a><!--/prestige-links-->'
+            a=f'<!--prestige-links--><a lang="{l}" hreflang="{l}" href="{other}" style="display:inline-block;font-size:16px;text-decoration:underline;text-underline-offset:4px;padding-block:10px;color:#611b31">{label} ↗</a><!--/prestige-links-->'
             anchor='</p>' if path==fr and '<p class="where">' in s else '</h1>'
             start=s.index('<p class="where">') if anchor=='</p>' else s.index('<main')
             s=s[:start]+s[start:].replace(anchor,anchor+a,1)

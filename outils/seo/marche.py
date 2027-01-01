@@ -97,17 +97,17 @@ def contenu(partie,lien):
 
 
 STYLE = """<style>
-#r-marche-immobilier-dijon .ga-index{background:#32474C;color:#F8F7F2;border-radius:4px}
-#r-marche-immobilier-dijon .ga-index :is(h2,p,a){color:#F8F7F2}
-#r-marche-immobilier-dijon .ga-index a{color:#DCE5E6}
+#r-marche-immobilier-dijon .ga-index{background:#391822;color:#fff9ed;border-radius:4px}
+#r-marche-immobilier-dijon .ga-index :is(h2,p,a){color:#fff9ed}
+#r-marche-immobilier-dijon .ga-index a{color:#f3d9ac}
 .md-table{font-variant-numeric:tabular-nums;width:100%;margin:1.75rem 0;border-spacing:0;border-collapse:collapse;line-height:1.35}
-.md-table caption{font-size:.92rem;text-align:left;font-weight:600;color:#32474C;padding-bottom:14px}
-.md-table th,.md-table td{border-block:1px solid #D0CBC2;padding:12px 6px;text-align:right}
+.md-table caption{font-size:.92rem;text-align:left;font-weight:600;color:#662139;padding-bottom:14px}
+.md-table th,.md-table td{border-block:1px solid #d5c8bc;padding:12px 6px;text-align:right}
 .md-table th{font-weight:500;font-size:.92rem}
 .md-table th:first-child{text-align:left;padding-left:0;width:31%}
-.md-table b{font:500 clamp(1.45rem,3vw,2.1rem)/1.12 var(--serif);display:block;letter-spacing:0}
-.md-table span{font-size:.8rem;color:#5B5750}
-.md-table :is(td,th):last-child{color:#32474C;background:#ECE8E1;padding-right:12px}
+.md-table b{font:500 clamp(1.45rem,3vw,2.1rem)/1.12 var(--serif);display:block;letter-spacing:-.02em}
+.md-table span{font-size:.8rem;color:#61554e}
+.md-table :is(td,th):last-child{color:#681e36;background:#f1e9df;padding-right:12px}
 #r-marche-immobilier-dijon .ga-section p+p{margin-top:1em}
 @media(max-width:900px){
 #r-marche-immobilier-dijon .ga-index .ga-liens{padding-right:26px}

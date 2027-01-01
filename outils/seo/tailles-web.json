@@ -14659,36 +14659,6 @@
    ]
   ]
  ],
- "assets/maison/chateau-pres-de-beaune-facade-encre.webp": [
-  "f725cf5235a83a4c7058130ede58296b21e03d4e1e5df12019b3173282cd6fd8",
-  [
-   [
-    "assets/apercus/chateau-pres-de-beaune-facade-encre-320-17b61b43.webp",
-    320,
-    "17b61b438bad9e07e1e6a1cea27b5c84224053d7f2058a879afb328776a99ca3"
-   ],
-   [
-    "assets/apercus/chateau-pres-de-beaune-facade-encre-480-e5b4c27a.webp",
-    480,
-    "e5b4c27a60a8a934a5fe3da6aa2b19dd665ddd533b697e4e68c9c1b6e250c9cc"
-   ],
-   [
-    "assets/apercus/chateau-pres-de-beaune-facade-encre-768-dd2cb4f2.webp",
-    768,
-    "dd2cb4f2e667355e91617e1b73bd15ebd051cf3d1bc651cfa8a36e83f6151977"
-   ],
-   [
-    "assets/apercus/chateau-pres-de-beaune-facade-encre-1080-bcb97e82.webp",
-    1080,
-    "bcb97e828955887d9f074367633c5f417f22bc8bce7b44ff919956c10daa555f"
-   ],
-   [
-    "assets/maison/chateau-pres-de-beaune-facade-encre.webp",
-    1920,
-    "f725cf5235a83a4c7058130ede58296b21e03d4e1e5df12019b3173282cd6fd8"
-   ]
-  ]
- ],
  "assets/maison/episodes/bastien-menage.jpg": [
   "2c3d5671181eddb7ba72f106194e4220c0d753d0d0e7e586ea82c62741997190",
   [
@@ -14906,41 +14876,6 @@
     "assets/maison/salon-miroir-dore-tapisserie-640.webp",
     640,
     "0e375638894e05b6d7a1cba1835a26b796add01c4e572b79e90021b768d1a539"
-   ]
-  ]
- ],
- "assets/maison/shawez-ali-agent-immobilier-dijon-signature.webp": [
-  "f7e682a035967672f0f3ea729b81e3c66a777645c1ad19f813edf069ad29650b",
-  [
-   [
-    "assets/apercus/shawez-ali-agent-immobilier-dijon-signature-320-bc61375a.webp",
-    320,
-    "bc61375aa7d4d40bf7ffeb7645d5f3f5a558b1c0491f93aaac3068598e873206"
-   ],
-   [
-    "assets/apercus/shawez-ali-agent-immobilier-dijon-signature-480-0d4bc3de.webp",
-    480,
-    "0d4bc3de704ab9a9631a2e20a82b9bf2f000427f1bd32f866094ec1346790a52"
-   ],
-   [
-    "assets/maison/shawez-ali-agent-immobilier-dijon-signature.webp",
-    820,
-    "f7e682a035967672f0f3ea729b81e3c66a777645c1ad19f813edf069ad29650b"
-   ]
-  ]
- ],
- "assets/maison/shawez-ali-allee-chateau-pres-de-beaune.webp": [
-  "4c1b730428426ad9c44380a2b0128787b6d65952cb2db1972f35c4136dc2fd8a",
-  [
-   [
-    "assets/apercus/shawez-ali-allee-chateau-pres-de-beaune-320-cd8babb9.webp",
-    320,
-    "cd8babb9f421941b3d1752871500c1ab5e355b1f8f2cdeb1498b7e51f802bfe2"
-   ],
-   [
-    "assets/maison/shawez-ali-allee-chateau-pres-de-beaune.webp",
-    472,
-    "4c1b730428426ad9c44380a2b0128787b6d65952cb2db1972f35c4136dc2fd8a"
    ]
   ]
  ],

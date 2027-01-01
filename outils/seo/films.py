@@ -136,7 +136,7 @@ def page(modele,slug,ref,player,v,edition=None,actifs=None,fiche=''):
             # L'ancien montant est incrusté dans le fichier, y compris en plein écran.
             legende='<p class="sa-muet">Film d’archive. Les conditions de vente ont changé depuis le tournage.</p>'
             repere=('<span style="position:absolute;inset:0 0 auto;z-index:2;pointer-events:none;'
-                    'padding:.45rem .2rem;text-align:center;background:#32474Cf2;color:#fff;'
+                    'padding:.45rem .2rem;text-align:center;background:#34161ff2;color:#fff;'
                     'font:600 .78rem/1.3 var(--sans)">Archive · ancien prix</span>')
             player=player.replace('</video>', '</video>'+repere,1)
         if edition.get('extrait'):
@@ -278,14 +278,14 @@ def construire(*, fiches_seules=False):
             # avant que le visiteur le choisisse dans la galerie de l’annonce.
             version=bloc(f'<a href="/videos/{autre["slug"]}/" aria-label="{escape(autre["titre"])} · {temps}" '
                          'style="position:absolute;top:8px;left:8px;z-index:3;display:grid;place-items:center;'
-                         'min-height:44px;padding:0 .7rem;border-radius:22px;background:#22211Fe8;color:#fff;'
+                         'min-height:44px;padding:0 .7rem;border-radius:22px;background:#1a0d13e8;color:#fff;'
                          f'font:600 .78rem/1.2 var(--sans);text-decoration:none">Autre visite · {temps} ↗</a>')
             texte=texte.replace(extract[0],extract[0].replace('</video>','</video>'+version,1),1)
         if ref=='527':
             # Deux montages du même bien. Charger le second seulement sur demande.
             version=bloc('<a lang="en" href="/videos/beaune-hotel-particulier-anglais/" '
                          'style="position:absolute;top:8px;left:8px;z-index:3;display:grid;place-items:center;'
-                         'min-height:44px;padding:0 .7rem;border-radius:22px;background:#22211Fd9;color:#fff;'
+                         'min-height:44px;padding:0 .7rem;border-radius:22px;background:#1a0d13d9;color:#fff;'
                          'font:600 .78rem/1.2 var(--sans);text-decoration:none">English tour ↗</a>')
             texte=texte.replace(extract[0],extract[0].replace('</video>','</video>'+version,1),1)
         cible_fiche = '</div><dl class="bf-keys">'

@@ -17,18 +17,18 @@ ORIENTATIONS = [
     ('Je souhaite transmettre vos coordonnées', 'Vous pouvez donner ce lien à votre proche. Il pourra me joindre directement quand il le souhaitera, sans que vous ayez à me communiquer ses coordonnées.', '/shawez-ali-agent-immobilier-dijon/', 'La page de Shawez Ali à partager'),
 ]
 STYLE = """
-.sa-reperes-dijon{color:var(--ink,#2A2826);font-family:var(--font-text);border-top:1px solid var(--line-strong);padding:clamp(28px,4vw,60px) 0;scroll-margin-top:110px;min-width:0;overflow-wrap:anywhere}
-.sa-reperes-dijon [hidden]{display:none!important}.sa-reperes-dijon details{scroll-margin-top:110px;border-bottom:1px solid var(--line)}.sa-reperes-dijon h2{font:410 clamp(2rem,4vw,3.55rem)/1.07 var(--font-serif,Montserrat,Georgia,serif);letter-spacing:0;text-wrap:balance;margin:0 0 15px}
-.sa-reperes-dijon h2 em{color:#32474C}.sa-reperes-dijon summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:54px;padding:15px 3px;list-style:none;font:600 1rem/1.5 var(--font-text)}
-.sa-reperes-dijon summary::-webkit-details-marker{display:none}.sa-reperes-dijon summary::after{content:"+";font:400 1.5rem/1 var(--font-text);color:#32474C}
-.sa-reperes-dijon details[open]>summary::after{content:"−"}.sa-reperes-dijon .sa-theme>summary{font:435 clamp(1.43rem,2.1vw,1.98rem)/1.15 var(--font-serif,Montserrat,Georgia,serif);letter-spacing:0;color:#32474C;padding:20px 3px}.sa-reperes-dijon .sa-theme>div{padding-left:clamp(10px,2.3vw,30px)}
+.sa-reperes-dijon{color:var(--ink,#251e1a);font-family:var(--font-text);border-top:1px solid var(--line-strong);padding:clamp(28px,4vw,60px) 0;scroll-margin-top:110px;min-width:0;overflow-wrap:anywhere}
+.sa-reperes-dijon [hidden]{display:none!important}.sa-reperes-dijon details{scroll-margin-top:110px;border-bottom:1px solid var(--line)}.sa-reperes-dijon h2{font:410 clamp(2rem,4vw,3.55rem)/1.07 var(--font-serif,Newsreader,Georgia,serif);letter-spacing:-.04em;text-wrap:balance;margin:0 0 15px}
+.sa-reperes-dijon h2 em{color:#641e32}.sa-reperes-dijon summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:54px;padding:15px 3px;list-style:none;font:600 1rem/1.5 var(--font-text)}
+.sa-reperes-dijon summary::-webkit-details-marker{display:none}.sa-reperes-dijon summary::after{content:"+";font:400 1.5rem/1 var(--font-text);color:#641e32}
+.sa-reperes-dijon details[open]>summary::after{content:"−"}.sa-reperes-dijon .sa-theme>summary{font:435 clamp(1.43rem,2.1vw,1.98rem)/1.15 var(--font-serif,Newsreader,Georgia,serif);letter-spacing:-.025em;color:#641e32;padding:20px 3px}.sa-reperes-dijon .sa-theme>div{padding-left:clamp(10px,2.3vw,30px)}
 .sa-reperes-dijon .sa-theme details:last-child{border-bottom:0}.sa-reperes-dijon .sa-theme details{border-top:1px solid var(--line);border-bottom:0}.sa-reperes-dijon .sa-answer{max-width:70ch;line-height:1.72;padding:0 4px 20px}
 .sa-reperes-dijon .sa-answer p,.sa-reperes-dijon .sa-note{max-width:72ch;margin:0 0 12px;line-height:1.65;font-size:1rem}
-.sa-reperes-dijon a{color:#32474C;text-decoration:underline;text-underline-offset:.2em}.sa-reperes-dijon .sa-label{font-size:.84rem;line-height:1.6;color:var(--ink-2);margin:0 0 14px}
-.sa-reperes-dijon .sa-filter{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) auto;gap:12px;align-items:end;background:#EAECF0;padding:clamp(14px,2.5vw,25px);margin:20px 0 14px}
-.sa-reperes-dijon label{font:635 .91rem/1.45 var(--font-text);min-width:0}.sa-reperes-dijon :is(input,select,button){display:block;font:480 1rem/1.4 var(--font-text);border:1px solid #7F7A70;border-radius:3px;box-sizing:border-box;padding:10px 12px;min-height:48px;min-width:0;width:100%;margin-top:5px;color:#2A2826;background:white}
-.sa-reperes-dijon button{background:#32474C;color:#F7F5F0;border-color:#32474C;cursor:pointer;font-weight:625}.sa-reperes-dijon .sa-types{margin:12px 0;border-top:1px solid var(--line)}
-.sa-reperes-dijon :focus-visible{outline:2px solid #32474C!important;outline-offset:3px}.sa-reperes-dijon input::placeholder{color:#6B665E}
+.sa-reperes-dijon a{color:#641e32;text-decoration:underline;text-underline-offset:.2em}.sa-reperes-dijon .sa-label{font-size:.84rem;line-height:1.6;color:var(--ink-2);margin:0 0 14px}
+.sa-reperes-dijon .sa-filter{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) auto;gap:12px;align-items:end;background:#f1ebe0;padding:clamp(14px,2.5vw,25px);margin:20px 0 14px}
+.sa-reperes-dijon label{font:635 .91rem/1.45 var(--font-text);min-width:0}.sa-reperes-dijon :is(input,select,button){display:block;font:480 1rem/1.4 var(--font-text);border:1px solid #85766c;border-radius:3px;box-sizing:border-box;padding:10px 12px;min-height:48px;min-width:0;width:100%;margin-top:5px;color:#251e1a;background:white}
+.sa-reperes-dijon button{background:#641e32;color:#faf7f1;border-color:#641e32;cursor:pointer;font-weight:625}.sa-reperes-dijon .sa-types{margin:12px 0;border-top:1px solid var(--line)}
+.sa-reperes-dijon :focus-visible{outline:2px solid #641e32!important;outline-offset:3px}.sa-reperes-dijon input::placeholder{color:#685c54}
 @media(max-width:900px){.sa-reperes-dijon .sa-filter{grid-template-columns:minmax(0,1fr)}}
 """
 SCRIPT = """

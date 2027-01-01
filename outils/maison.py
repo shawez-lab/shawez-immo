@@ -9,12 +9,12 @@ if __package__:
     from .seo import dates_films
     from . import lecture_dijon, parcours_guides, prix_pieces, liens_secteurs
     from .profil import appliquer as accorder_profil
-    from . import galerie, liaisons, parcours_local, quartiers, villages, semestre, concordance, charte
+    from . import galerie, liaisons, parcours_local, quartiers, villages, semestre, concordance
 else:
     from seo import dates_films
     import lecture_dijon, parcours_guides, prix_pieces, liens_secteurs
     from profil import appliquer as accorder_profil
-    import galerie, liaisons, parcours_local, quartiers, villages, semestre, concordance, charte
+    import galerie, liaisons, parcours_local, quartiers, villages, semestre, concordance
 
 _BASE = '/assets/maison/'
 _DOSSIER = Path(__file__).resolve().parents[1] / 'assets' / 'maison'
@@ -43,16 +43,15 @@ _TEINTE = re.compile(r'#([0-9A-Fa-f]{6})\b|(?<=\()(14,26,79|142,197,255|43,107,2
 
 
 def teinter(s):
-    s = _TEINTE.sub(lambda m: '#' + _COULEURS.get(m[1].upper(), m[1]) if m[1] else _RGB[m[2]], s)
-    return charte.convertir(s)
+    return _TEINTE.sub(lambda m: '#' + _COULEURS.get(m[1].upper(), m[1]) if m[1] else _RGB[m[2]], s)
 
 
 def _dessin(m):
     if m[2]=='mono':
-        return m[1]+_BASE+'icone.svg?v=charte'+m[4]
+        return m[1]+_BASE+'icone.svg?v=vin'+m[4]
     nom = 'ivoire' if m[3]=='ivory' else 'encre'
     apres = re.sub('width="[0-9]+" height="[0-9]+"','width="573" height="118"',m[4])
-    return m[1]+_BASE+'shawez-'+nom+'.svg?v=charte'+apres
+    return m[1]+_BASE+'shawez-'+nom+'.svg?v=vin'+apres
 
 
 def appliquer(s, chemin):
@@ -85,14 +84,13 @@ def appliquer(s, chemin):
     s = s.replace('viewBox="0 0 620 720" role="img"', 'viewBox="0 0 620 720" role="group"')
     s = s.replace('/assets/og.jpg', _BASE+'shawez-bourgogne-sourire.jpg')
     s = s.replace('/assets/shawez-ali-portrait-veste-verte.webp',_BASE+'shawez-dijon-1000.webp')
-    s = s.replace('/assets/logo-full-ink.webp',_BASE+'shawez-encre.svg?v=charte')
+    s = s.replace('/assets/logo-full-ink.webp',_BASE+'shawez-encre.svg?v=vin')
     s = s.replace('property="og:site_name" content="Shawez Ali — Immobilier, Dijon"', 'property="og:site_name" content="Shawez Ali — Agent immobilier à Dijon et en Bourgogne"')
     s = _ANC.sub('',s)
     s = _ANCHOR.sub('',_MARQUE.sub('',s))
     s = _STYLE.sub(lambda m:m[1]+teinter(m[2])+m[3],s)
-    s = charte.attributs(s)
     s = _IMAGE.sub(_dessin, s)
-    s = re.sub(r'(<meta name="theme-color" content=")[^"]+',r'\1#F7F5F0',s)
+    s = re.sub(r'(<meta name="theme-color" content=")[^"]+',r'\1#FAF7F1',s)
     styles = ['identite']
     js = []
     s = liaisons.appliquer(s,chemin)
@@ -184,8 +182,12 @@ def appliquer(s, chemin):
     if (tableaux or chemin in ('index.html','vendre-bien-immobilier-dijon/index.html','vendre-commerce-dijon/index.html')
             or 'class="dq-shell dq-footer"' in s or '<h2 id="biens">' in s):
         styles.append('lecture-mobile')
-    bloc=['<!-- maison-bourgogne -->','<link rel="icon" type="image/svg+xml" sizes="any" href="'+_BASE+'icone.svg?v=charte">']
-    for police in charte.POLICES:
+    bloc=['<!-- maison-bourgogne -->','<link rel="icon" type="image/svg+xml" sizes="any" href="'+_BASE+'icone.svg?v=vin">']
+    titre = re.search(r'<h1\b[^>]*>.*?</h1>',s,re.S)
+    polices = ['newsreader','manrope']
+    if titre and '<em' in titre[0]:
+        polices.append('newsreader-italic')
+    for police in polices:
         bloc.append(f'<link rel="preload" href="{_BASE}{police}.woff2" as="font" type="font/woff2" crossorigin>')
     for style in styles:
         bloc.append('<link rel="stylesheet" href="' + ressource(style + '.css') + '">')
@@ -193,7 +195,7 @@ def appliquer(s, chemin):
         bloc.append('<script defer src="' + ressource(script + '.js') + '"></script>')
     bloc.append('<!-- /maison-bourgogne -->')
     if '--font-display' in s:
-        bloc.append('<style id="marque-v1">:root{color-scheme:light;--font-serif:Montserrat,Arial,sans-serif;--font-text:Figtree,Arial,sans-serif;--font-display:var(--font-text);--font-note:var(--font-text)}</style>')
+        bloc.append('<style id="marque-v1">:root{color-scheme:light;--font-serif:Newsreader,Georgia,serif;--font-text:Manrope,Arial,sans-serif;--font-display:var(--font-text);--font-note:var(--font-text)}</style>')
     if __package__:
         from .seo.finition import traiter as finaliser_page
     else:

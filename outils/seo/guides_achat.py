@@ -74,7 +74,7 @@ STYLE = """<style id="guide-achat">
 .sa-guide .ga-section li+li{margin-top:12px}
 .sa-guide .ga-liens{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:18px}
 .sa-guide .ga-liens a,.sa-guide dd a{display:inline-flex;align-items:center;min-height:44px}
-.sa-guide .ga-index{background:#EAE7DF;padding:clamp(18px,3vw,38px)}
+.sa-guide .ga-index{background:#efe8de;padding:clamp(18px,3vw,38px)}
 .sa-guide .ga-index a{display:inline-flex;align-items:center;min-height:44px;padding-right:18px}
 .sa-guide dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,80px);margin:0 0 32px}
 .sa-guide dl div{border-top:1px solid var(--line);padding:26px 0}
