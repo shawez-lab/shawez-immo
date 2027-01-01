@@ -106,7 +106,7 @@ html,body{{margin:0;height:100%;background:#0F0E0C;color:#F3EFE6;font-family:'Sc
 .sas-back:focus-visible,.sas-logo:focus-visible,.sas-help a:focus-visible{{outline:2px solid #E3B341;outline-offset:2px;}}
 .sas-logo{{display:inline-flex;align-items:center;min-height:44px;}}
 .sas-logo img{{display:block;width:104px;height:auto;}}
-.sas-note{{justify-self:end;margin:0;max-width:13.5em;text-align:right;font-size:12px;line-height:1.3;color:#A9A297;}}
+.sas-note{{justify-self:end;margin:0;max-width:13.5em;text-align:right;font-size:12px;line-height:1.3;color:#A7A297;}}
 .sas-note strong{{color:#F3EFE6;font-weight:600;}}
 .sas-stage{{position:relative;height:calc(100svh - var(--bar));background:#F7F6F2;}}
 .sas-stage iframe{{display:block;width:100%;height:100%;border:0;background:#F7F6F2;}}
@@ -114,7 +114,7 @@ html,body{{margin:0;height:100%;background:#0F0E0C;color:#F3EFE6;font-family:'Sc
 .sas-load i{{width:34px;height:34px;border-radius:50%;border:3px solid rgba(243,239,230,.22);border-top-color:#F3EFE6;animation:sas-spin .8s linear infinite;}}
 .sas-ready .sas-load{{opacity:0;visibility:hidden;}}
 @keyframes sas-spin{{to{{transform:rotate(360deg);}}}}
-.sas-help{{margin:0;padding:18px 20px calc(22px + env(safe-area-inset-bottom,0px));font-size:14px;line-height:1.5;color:#A9A297;text-align:center;}}
+.sas-help{{margin:0;padding:18px 20px calc(22px + env(safe-area-inset-bottom,0px));font-size:14px;line-height:1.5;color:#A7A297;text-align:center;}}
 .sas-help a{{color:#E3B341;}}
 @media(max-width:360px){{.sas-logo img{{width:88px;}}.sas-note{{font-size:11px;}}}}
 @media(prefers-reduced-motion:reduce){{.sas-load i{{animation-duration:2.4s;}}}}

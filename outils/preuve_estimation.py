@@ -27,13 +27,13 @@ CSS = """
 #ventes-comparables-dijon h2{font-size:clamp(2rem,4vw,3.8rem);line-height:1.04;margin:14px 0 22px}
 #ventes-comparables-dijon p:not(.label){font-size:1rem;line-height:1.6;margin:0 0 1em}
 #ventes-comparables-dijon details{border-bottom:1px solid var(--line)}
-#ventes-comparables-dijon summary{cursor:pointer;padding:15px 0;font:500 1.4rem/1.2 var(--font-serif);color:#641e32}
+#ventes-comparables-dijon summary{cursor:pointer;padding:15px 0;font:500 1.4rem/1.2 var(--font-serif);color:#32474C}
 #ventes-comparables-dijon summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 #ventes-comparables-dijon dl{margin:0 0 12px;font-variant-numeric:tabular-nums}
 #ventes-comparables-dijon dl>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-top:1px solid var(--line)}
 #ventes-comparables-dijon dt{font-weight:600;white-space:nowrap}
-#ventes-comparables-dijon dd{margin:0;text-align:right;font-size:1.2rem;font-weight:650;color:#641e32}
-#ventes-comparables-dijon small{display:block;font:500 .84rem/1.55 var(--font-text);color:#523a3c}
+#ventes-comparables-dijon dd{margin:0;text-align:right;font-size:1.2rem;font-weight:650;color:#32474C}
+#ventes-comparables-dijon small{display:block;font:500 .84rem/1.55 var(--font-text);color:#32474C}
 #ventes-comparables-dijon .vd-notes{margin-top:24px}
 #ventes-comparables-dijon .vd-notes summary{font:650 .96rem/1.35 var(--font-text)}
 #ventes-comparables-dijon .vd-notes p{font-size:.9rem}

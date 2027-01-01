@@ -20,21 +20,21 @@ STYLE_AGENT = """<style id="style-choix-dijon">
 """ + local.STYLE + """
 </style>"""
 STYLE_EST = """<style id="style-reperes-dijon">
-#prix-dijon-direct{margin:1.25rem 0 1rem;max-width:39rem;border-block:1px solid #ffffff61;color:#fff6eb;scroll-margin-top:100px}
+#prix-dijon-direct{margin:1.25rem 0 1rem;max-width:39rem;border-block:1px solid #ffffff61;color:#F8F6F1;scroll-margin-top:100px}
 #prix-dijon-direct summary{cursor:pointer;padding:1rem 0;font:600 1.04rem/1.4 var(--font-text);color:#fff}
-#prix-dijon-direct summary small{display:block;font-size:.88rem;font-weight:400;color:#ffe1c5;margin-top:.18rem}
+#prix-dijon-direct summary small{display:block;font-size:.88rem;font-weight:400;color:#DCE5E6;margin-top:.18rem}
 #prix-dijon-direct .rd-champs{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:14px}
 #prix-dijon-direct label{display:grid;gap:5px;min-width:0;font-size:.9rem;color:inherit}
-#prix-dijon-direct :is(input,select){color:#301822;background:#fffaf4;padding:.6rem .72rem;width:100%;min-width:0;border:1px solid #d8bdb0;font:500 1rem/1.25 var(--font-text);min-height:46px;border-radius:5px}
+#prix-dijon-direct :is(input,select){color:#32474C;background:#FAF9F5;padding:.6rem .72rem;width:100%;min-width:0;border:1px solid #DCE5E6;font:500 1rem/1.25 var(--font-text);min-height:46px;border-radius:5px}
 #prix-dijon-direct :focus-visible{outline:2px solid currentColor;outline-offset:3px}
 #prix-dijon-direct :is(input,select):focus-visible{outline-color:white}
 #prix-dijon-direct .rd-note,#prix-dijon-direct .rd-note a{color:inherit;font-size:.9rem;line-height:1.5}
 #prix-dijon-direct .rd-note{margin:.8rem 0 1rem}
 .rd-note a,.rd-resultat a{text-decoration:underline;text-underline-offset:3px}
-.rd-resultat:not(:empty){background:#fbf2e7;padding:clamp(14px,2vw,22px);border-left:3px solid #ae774b;color:#3d2227;font-size:.96rem;line-height:1.5;text-align:left}
-.rd-resultat strong{display:block;font:550 clamp(1.55rem,2.25vw,2rem)/1.15 var(--font-serif);font-variant-numeric:tabular-nums;margin:.35rem 0;color:#641e32}
+.rd-resultat:not(:empty){background:#F5F2ED;padding:clamp(14px,2vw,22px);border-left:3px solid #8A5A2B;color:#32474C;font-size:.96rem;line-height:1.5;text-align:left}
+.rd-resultat strong{display:block;font:550 clamp(1.55rem,2.25vw,2rem)/1.15 var(--font-serif);font-variant-numeric:tabular-nums;margin:.35rem 0;color:#32474C}
 .rd-resultat small{display:block;margin-top:.55rem;font-size:.86rem;line-height:1.5}
-.rd-resultat a{color:#641e32}
+.rd-resultat a{color:#32474C}
 #rd-formulaire:not(:empty){margin-bottom:1.25rem}
 #prix-dijon-direct [hidden]{display:none!important}
 #prix-dijon-direct .rd-champs>*{min-width:0}
@@ -45,7 +45,7 @@ STYLE_EST = """<style id="style-reperes-dijon">
 #prix-dijon-direct .rd-resultat a{display:inline-block;margin:.5em .9em 0 0}
 #prix-dijon-direct .rd-resultat small{line-height:1.45}
 #prix-dijon-direct .rd-note a{display:inline-block}
-#prix-dijon-direct summary::marker{color:#f2ccab}
+#prix-dijon-direct summary::marker{color:#DCE5E6}
 @media(max-width:380px){#prix-dijon-direct .rd-champs{grid-template-columns:1fr}}
 </style>"""
 PANEL = """<span id="maisons-dijon" style="display:block;scroll-margin-top:100px"></span><details id="prix-dijon-direct" hidden>
@@ -264,7 +264,7 @@ def accueil_agent(s):
 
 
 def reperes_visite(s):
-    bloc = ('<section aria-labelledby="rdv-dijon-titre" style="margin:1.5rem 0;padding:1.25rem 0;border-block:1px solid #97735565">'
+    bloc = ('<section aria-labelledby="rdv-dijon-titre" style="margin:1.5rem 0;padding:1.25rem 0;border-block:1px solid #8A5A2B65">'
             '<h2 id="rdv-dijon-titre" style="font-size:1.52rem;line-height:1.2;margin:0 0 .65rem">Une estimation chez vous à Dijon</h2>'
             '<p>En appartement, je regarde notamment la lumière du séjour, l’étage et les travaux votés. '
             'En maison, je distingue la surface habitable, les dépendances et le terrain. '

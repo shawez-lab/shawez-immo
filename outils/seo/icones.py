@@ -5,7 +5,7 @@ ICO = '<link rel="icon" href="/favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64
 PNG = '<link rel="icon" href="/favicon.png?v=porte" type="image/png" sizes="96x96">'
 APPLE = '<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=porte">'
 MANIFESTE = '<link rel="manifest" href="/site.webmanifest">'
-THEME = '<meta name="theme-color" content="#FAF7F1">'
+THEME = '<meta name="theme-color" content="#F7F5F0">'
 SVG = '<link rel="icon" type="image/svg+xml" sizes="any" href="/assets/maison/icone.svg">'
 _IMAGE = re.compile(r'<meta property="og:image" content="([^"]+)">')
 

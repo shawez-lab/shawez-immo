@@ -9,12 +9,12 @@ if __package__:
     from .seo import dates_films
     from . import lecture_dijon, parcours_guides, prix_pieces, liens_secteurs
     from .profil import appliquer as accorder_profil
-    from . import galerie, liaisons, parcours_local, quartiers, villages, semestre, concordance
+    from . import galerie, liaisons, parcours_local, quartiers, villages, semestre, concordance, charte
 else:
     from seo import dates_films
     import lecture_dijon, parcours_guides, prix_pieces, liens_secteurs
     from profil import appliquer as accorder_profil
-    import galerie, liaisons, parcours_local, quartiers, villages, semestre, concordance
+    import galerie, liaisons, parcours_local, quartiers, villages, semestre, concordance, charte
 
 _BASE = '/assets/maison/'
 _DOSSIER = Path(__file__).resolve().parents[1] / 'assets' / 'maison'
@@ -43,7 +43,8 @@ _TEINTE = re.compile(r'#([0-9A-Fa-f]{6})\b|(?<=\()(14,26,79|142,197,255|43,107,2
 
 
 def teinter(s):
-    return _TEINTE.sub(lambda m: '#' + _COULEURS.get(m[1].upper(), m[1]) if m[1] else _RGB[m[2]], s)
+    s = _TEINTE.sub(lambda m: '#' + _COULEURS.get(m[1].upper(), m[1]) if m[1] else _RGB[m[2]], s)
+    return charte.convertir(s)
 
 
 def _dessin(m):
@@ -89,8 +90,9 @@ def appliquer(s, chemin):
     s = _ANC.sub('',s)
     s = _ANCHOR.sub('',_MARQUE.sub('',s))
     s = _STYLE.sub(lambda m:m[1]+teinter(m[2])+m[3],s)
+    s = charte.attributs(s)
     s = _IMAGE.sub(_dessin, s)
-    s = re.sub(r'(<meta name="theme-color" content=")[^"]+',r'\1#FAF7F1',s)
+    s = re.sub(r'(<meta name="theme-color" content=")[^"]+',r'\1#F7F5F0',s)
     styles = ['identite']
     js = []
     s = liaisons.appliquer(s,chemin)
@@ -183,11 +185,7 @@ def appliquer(s, chemin):
             or 'class="dq-shell dq-footer"' in s or '<h2 id="biens">' in s):
         styles.append('lecture-mobile')
     bloc=['<!-- maison-bourgogne -->','<link rel="icon" type="image/svg+xml" sizes="any" href="'+_BASE+'icone.svg">']
-    titre = re.search(r'<h1\b[^>]*>.*?</h1>',s,re.S)
-    polices = ['newsreader','manrope']
-    if titre and '<em' in titre[0]:
-        polices.append('newsreader-italic')
-    for police in polices:
+    for police in charte.POLICES:
         bloc.append(f'<link rel="preload" href="{_BASE}{police}.woff2" as="font" type="font/woff2" crossorigin>')
     for style in styles:
         bloc.append('<link rel="stylesheet" href="' + ressource(style + '.css') + '">')
@@ -195,7 +193,7 @@ def appliquer(s, chemin):
         bloc.append('<script defer src="' + ressource(script + '.js') + '"></script>')
     bloc.append('<!-- /maison-bourgogne -->')
     if '--font-display' in s:
-        bloc.append('<style id="marque-v1">:root{color-scheme:light;--font-serif:Newsreader,Georgia,serif;--font-text:Manrope,Arial,sans-serif;--font-display:var(--font-text);--font-note:var(--font-text)}</style>')
+        bloc.append('<style id="marque-v1">:root{color-scheme:light;--font-serif:Montserrat,Arial,sans-serif;--font-text:Figtree,Arial,sans-serif;--font-display:var(--font-text);--font-note:var(--font-text)}</style>')
     if __package__:
         from .seo.finition import traiter as finaliser_page
     else:

@@ -7,7 +7,7 @@
     <svg viewBox="0 0 480 336" role="radiogroup" aria-label="Choisir un quartier de Dijon pour comparer les prix au mètre carré">
       <g class="atlas-nord" transform="translate(30 42)" aria-hidden="true">
         <circle r="16"/><path d="M-21 0H21 M0 -22V22 M-10 -10L10 10 M10 -10L-10 10"/>
-        <path d="M0 -21L5 0L0 21L-5 0Z" fill="#faf7f1"/>
+        <path d="M0 -21L5 0L0 21L-5 0Z" fill="#F7F5F0"/>
         <path d="M0 -21L5 0H-5Z" fill="currentColor"/>
         <text y="-27" text-anchor="middle">N</text>
       </g>
