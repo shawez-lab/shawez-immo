@@ -157,11 +157,11 @@ def page(fr,en,title,desc,photos,sections,actions,details='',listing=None):
 <meta property="og:url" content="{url}"><meta property="og:type" content="website">
 <meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}">
 <meta property="og:image" content="{SITE}{photos[0][0]}"><meta property="og:image:alt" content="{escape(photos[0][1])}">
-<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/maison/icone.svg">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/maison/icone.svg?v=charte">
 <link rel="preload" href="/assets/maison/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{ld}</script>
 <style>{CSS}</style></head>
-<body><header><a href="{crumb[0][0]}"><img src="/assets/maison/shawez-encre.svg" width="573" height="118" alt="Shawez Ali"></a><a href="{other}" lang="{"fr" if english else "en"}">{label} ↗</a></header>
+<body><header><a href="{crumb[0][0]}"><img src="/assets/maison/shawez-encre.svg?v=charte" width="573" height="118" alt="Shawez Ali"></a><a href="{other}" lang="{"fr" if english else "en"}">{label} ↗</a></header>
 <main id="main"><nav aria-label="{'Breadcrumb' if english else 'Fil d’Ariane'}"><ol>{trail}</ol></nav>
 <p class="eyebrow">{intro}</p><h1>{escape(title)}</h1>{cover}<p class="intro">{escape(desc)}</p>
 {details}<div class="links"><a href="/contact/">{cta}</a>{links}</div>

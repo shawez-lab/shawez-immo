@@ -204,9 +204,9 @@ def page(p):
 <link rel="canonical" href="{url}">
 <meta name="theme-color" content="#F7F5F0">
 <link rel="icon" href="/favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256">
-<link rel="icon" href="/favicon.png?v=porte" type="image/png" sizes="96x96">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=porte">
-<link rel="icon" type="image/svg+xml" sizes="any" href="/assets/maison/icone.svg">
+<link rel="icon" href="/favicon.png?v=charte" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=charte">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/assets/maison/icone.svg?v=charte">
 <link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -288,7 +288,7 @@ footer{{padding:36px 0 120px;font-size:14px;color:var(--muted);border-top:1px so
 </style>
 </head>
 <body>
-<header><a href="/" aria-label="Shawez Ali — accueil"><img src="/assets/maison/shawez-encre.svg" alt="Shawez Ali" width="127" height="26"></a><a class="tel" href="tel:{TEL}">{TEL_LISIBLE}</a></header>
+<header><a href="/" aria-label="Shawez Ali — accueil"><img src="/assets/maison/shawez-encre.svg?v=charte" alt="Shawez Ali" width="127" height="26"></a><a class="tel" href="tel:{TEL}">{TEL_LISIBLE}</a></header>
 <main>
 <div class="wrap">
   <div class="hero">

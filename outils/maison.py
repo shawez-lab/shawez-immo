@@ -49,10 +49,10 @@ def teinter(s):
 
 def _dessin(m):
     if m[2]=='mono':
-        return m[1]+_BASE+'icone.svg'+m[4]
+        return m[1]+_BASE+'icone.svg?v=charte'+m[4]
     nom = 'ivoire' if m[3]=='ivory' else 'encre'
     apres = re.sub('width="[0-9]+" height="[0-9]+"','width="573" height="118"',m[4])
-    return m[1]+_BASE+'shawez-'+nom+'.svg'+apres
+    return m[1]+_BASE+'shawez-'+nom+'.svg?v=charte'+apres
 
 
 def appliquer(s, chemin):
@@ -85,7 +85,7 @@ def appliquer(s, chemin):
     s = s.replace('viewBox="0 0 620 720" role="img"', 'viewBox="0 0 620 720" role="group"')
     s = s.replace('/assets/og.jpg', _BASE+'shawez-bourgogne-sourire.jpg')
     s = s.replace('/assets/shawez-ali-portrait-veste-verte.webp',_BASE+'shawez-dijon-1000.webp')
-    s = s.replace('/assets/logo-full-ink.webp',_BASE+'shawez-encre.svg')
+    s = s.replace('/assets/logo-full-ink.webp',_BASE+'shawez-encre.svg?v=charte')
     s = s.replace('property="og:site_name" content="Shawez Ali — Immobilier, Dijon"', 'property="og:site_name" content="Shawez Ali — Agent immobilier à Dijon et en Bourgogne"')
     s = _ANC.sub('',s)
     s = _ANCHOR.sub('',_MARQUE.sub('',s))
@@ -184,7 +184,7 @@ def appliquer(s, chemin):
     if (tableaux or chemin in ('index.html','vendre-bien-immobilier-dijon/index.html','vendre-commerce-dijon/index.html')
             or 'class="dq-shell dq-footer"' in s or '<h2 id="biens">' in s):
         styles.append('lecture-mobile')
-    bloc=['<!-- maison-bourgogne -->','<link rel="icon" type="image/svg+xml" sizes="any" href="'+_BASE+'icone.svg">']
+    bloc=['<!-- maison-bourgogne -->','<link rel="icon" type="image/svg+xml" sizes="any" href="'+_BASE+'icone.svg?v=charte">']
     for police in charte.POLICES:
         bloc.append(f'<link rel="preload" href="{_BASE}{police}.woff2" as="font" type="font/woff2" crossorigin>')
     for style in styles:

@@ -73,7 +73,7 @@ html body .sec-pan :is(.sec-pt,.sec-m.moi,.sec-go){background:#32474C;color:#fff
 html body .sec-pan :is(.sec-sous,.sec-x){color:#5A564F}
 html .dq {--dq-ink:#2A2826;--dq-muted:#6B665E;--dq-line:#D3CEC4}
 body.dq .dq-header{background:var(--papier);border-bottom:1px solid var(--line)}
-body.dq .dq-brand{background:url(shawez-encre.svg) no-repeat center left/contain;width:176px;height:46px;color:transparent;font-size:0}
+body.dq .dq-brand{background:url(shawez-encre.svg?v=charte) no-repeat center left/contain;width:176px;height:46px;color:transparent;font-size:0}
 body.dq .dq-brand small{display:none}
 body.dq .dq-hero{background:transparent}
 body.dq .dq-cta{background:#32474C;color:#F9F8F4}
@@ -252,6 +252,7 @@ html body main :is(.etapes b,nav a,nav li,.sc-date,.bi-sh span,.pt-note span,td,
 html body main :is(nav ol a,nav ol li,.sc-date,.bf-all,td){font-size:.8125rem!important}
 html body main :is(.sq-liens,.sq-liens a){color:var(--muted)!important}
 html body main :is(.sc-chiffres,.bf-all,video,img[width="48"]){border-radius:0}
+html body .sb3,html body .sb3 *{border-radius:0!important}
 html body main .cway{border-radius:0!important}
 html body main .btn-primary:not(.tone-dark *):not(.hero *):not(.page-hero *){background:var(--encre);color:#F7F5F0;border-color:var(--encre)}
 html body #r-apropos .pt-langues h2{color:#C3D1D3}html body #r-apropos .pt-langues h2 em{color:#F7F5F0}
